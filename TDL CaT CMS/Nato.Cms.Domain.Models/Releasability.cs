@@ -104,6 +104,16 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Nation> Nations { get; set; }
 
         /// <summary>
+        /// Gets whether the <see cref="Nation"/> is contained by the <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="nation">The <see cref="Nation"/> to check.</param>
+        /// <returns>Whether the <see cref="Nation"/> is contained by the <see cref="Releasability"/>.</returns>
+        public bool ContainsNation(Nation nation)
+        {
+            return Nations.Contains(nation) || Communities.Any(community => community.Nations.Contains(nation));
+        }
+
+        /// <summary>
         /// Gets the display name for use on originator choice releasabilities.
         /// </summary>
         /// <returns>The names of the communities and nations within an originators choice releasability.</returns>

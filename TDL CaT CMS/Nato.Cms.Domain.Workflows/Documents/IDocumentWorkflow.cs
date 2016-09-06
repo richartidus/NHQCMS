@@ -10,7 +10,8 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <summary>
         /// Publishes a document.
         /// </summary>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The revision that has been published.</returns>
-        Revision Publish();
+        Revision Publish(User userPerformingAction);
     }
 }

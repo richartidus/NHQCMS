@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -69,9 +70,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Service for interacting with SharePoint files.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
@@ -83,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Service to use for creating notifications.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -92,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentService sharePointDocumentService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -101,13 +102,14 @@ namespace Nato.Cms.App.Web.Controllers
                 UnitOfWork,
                 Logger,
                 imsHeaderLogoService,
-                groupLogoService);
+                groupLogoService,
+                documentRevisionService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker);
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -190,15 +192,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.CheckInDraft(
-                    documentCheckingIn.Draft,
-                    model.UploadedFile,
-                    model.CheckInMessage,
-                    GetCurrentUser());
+                var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
+                _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), model.CheckInMessage);
+                UnitOfWork.GetRepository<Revision>().Save(documentCheckingIn.Draft);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
@@ -261,22 +257,22 @@ namespace Nato.Cms.App.Web.Controllers
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
-            var builder = builderFactory.GetBuilder(requestedDocument, _sharePointDocumentService);
+            var builder = builderFactory.GetBuilder(requestedDocument, _documentRevisionService);
             var viewModel = builder.Build(
+                _documentRevisionService,
                 requestedDocument,
                 GetCurrentUser(),
-                GetSharePointContext(),
                 UnitOfWork,
                 Logger);
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
-                var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
-                model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(
-                    Logger,
-                    GetCurrentUser());
+
+                var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
+                model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
+
                 result = View(builder.ViewName, model);
             }
             else
@@ -311,11 +307,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
+                _documentRevisionService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
@@ -339,13 +331,20 @@ namespace Nato.Cms.App.Web.Controllers
                     throw;
                 }
             }
-            catch (RevisionNotFoundException)
-            {
-                result = HttpNotFound("Requested document does not contain a draft revision.");
-            }
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Requested document does not contain a draft revision.");
             }
 
             return result;
@@ -375,11 +374,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
+                _documentRevisionService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
@@ -392,6 +387,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
 
             return result;
@@ -759,12 +761,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
-                var documentRevisioner = new DocumentRevisioner(
-                    documentBeingRevised,
-                    UnitOfWork,
-                    GetSharePointContext(),
-                    Logger);
-                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
+
+                var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
+                documentRevisioner.NewRevisionAtCurrentMeeting(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
             }
@@ -801,11 +800,10 @@ namespace Nato.Cms.App.Web.Controllers
                 document => document.PublishRejectPermission);
 
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(),
                 UnitOfWork,
-                Logger,
-                documentPublishing);
-            documentWorkflow.Publish();
+                documentPublishing,
+                _documentRevisionService);
+            documentWorkflow.Publish(GetCurrentUser());
 
             var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
             notificationService.NotifyDraftPublish(documentPublishing);
@@ -915,7 +913,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
 
-                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
+                var documentLoader = new DocumentLoader(UnitOfWork, Logger);
 
                 var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
                 unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
@@ -958,11 +956,7 @@ namespace Nato.Cms.App.Web.Controllers
                         "User does not have permission to view draft of document ID: " + id);
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
+                var documentStream = _documentRevisionService.DraftFileStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
                 {
@@ -972,6 +966,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
 
             return result;
@@ -991,6 +992,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var revision = GetRepository<Revision>().Get(id);
+
                 var revisionFile = revision.PublishedFile;
                 if (original)
                 {
@@ -1003,11 +1005,7 @@ namespace Nato.Cms.App.Web.Controllers
                     revision.Document,
                     document => document.ViewPublishedRevisionPermission);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                var documentStream = documentSharePointConnector.GetRevisionStream(revision, revisionFile, GetCurrentUser());
+                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {
@@ -1017,6 +1015,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionFileNotFoundException exception)
             {
@@ -1072,7 +1077,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if file type is in the system, false otherwise.</returns>
         private bool CheckUploadedFile(HttpPostedFileBase file)
         {
-            var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
+            var fileExtension = GetFileExtension(file.FileName);
             var isValid = GetRepository<FileType>().Get(
                 fileType =>
                     fileType.ContentType == file.ContentType
@@ -1263,6 +1268,39 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
 
             return generatedOriginatorsChoiceReleasability;
+        }
+
+        /// <summary>
+        /// Gets the file extension from a file name.
+        /// </summary>
+        /// <param name="fileName">File name or path containing the extension to extract.</param>
+        /// <returns>File extension with the dot removed.</returns>
+        private string GetFileExtension(string fileName)
+        {
+            var fileExtension = Path.GetExtension(fileName);
+
+            if (fileExtension == null)
+            {
+                throw new FileExtensionErrorException(
+                    string.Format("Could not get extension from string '{0}'.", fileName));
+            }
+
+            return fileExtension.Replace(".", string.Empty);
+        }
+
+        /// <summary>
+        /// Gets an <see cref="ErrorAlertView"/> containing an error message for when a
+        /// <see cref="Domain.Models.User"/> is denied access to a document.
+        /// </summary>
+        /// <returns><see cref="ErrorAlertView"/> containing document access denied error message.</returns>
+        private ErrorAlertView GetDocumentAccessDeniedErrorView()
+        {
+            return new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You cannot access this document.",
+                Description = "Access has been restricted based on your account information."
+            };
         }
     }
 }

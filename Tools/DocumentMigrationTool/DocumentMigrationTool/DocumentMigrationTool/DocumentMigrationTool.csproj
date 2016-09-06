@@ -99,6 +99,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\ConsoleHelpers.cs" />
+    <Compile Include="SharePointHelpers\DocumentSharePointConnector.cs" />
     <Compile Include="Migration\Documents.cs" />
     <Compile Include="Migration\MigrationMode.cs" />
     <Compile Include="Common\Output.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="Migration\SharePointSites.cs" />
     <Compile Include="Migration\UserCreator.cs" />
     <Compile Include="Common\Repositories.cs" />
+    <Compile Include="SharePointHelpers\SharePointDraftCreator.cs" />
     <Compile Include="SuperUserCreation\SuperUserCreationMode.cs" />
     <Compile Include="Verification\HtmlBuilder.cs" />
     <Compile Include="Verification\VerificationMode.cs" />

@@ -10,14 +10,12 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
+using Nato.Cms.SharePoint.Exceptions;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace DocumentMigrationTool.SharePointHelpers
 {
-    /// <summary>
-    /// Creates and stores draft documents within SharePoint.
-    /// </summary>
-    public class SharePointDraftCreator
+    class SharePointDraftCreator
     {
         /// <summary>
         /// SharePoint context to use for SharePoint communications.
@@ -105,8 +103,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
             }
 
-            var sharePointFileHandler = new SharePointFileHandler(m_context);
-            var sharePointFile = sharePointFileHandler.StoreFileInList(draftsList, fileName, editableStream);
+            var sharePointFile = StoreFileInList(draftsList, fileName, editableStream);
             m_context.Load(sharePointFile);
             m_context.ExecuteQuery();
 
@@ -252,6 +249,44 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             return createdList;
+        }
+
+        /// <summary>
+        /// Creates a file in a SharePoint list.
+        /// </summary>
+        /// <param name="list">The list to store the file in.</param>
+        /// <param name="fileName">The file name to use in the URL.</param>
+        /// <param name="stream">The contents of the file being created.</param>
+        /// <returns>The SharePoint file created.</returns>
+        private SharePointFile StoreFileInList(List list, string fileName, Stream stream)
+        {
+            stream.Position = 0;
+            var fileCreationInformation = new FileCreationInformation
+            {
+                ContentStream = stream,
+                Overwrite = false,
+                Url = SharePointFilenameValidator.GetValidSharePointFilename(fileName)
+            };
+
+            var createdFile = list.RootFolder.Files.Add(fileCreationInformation);
+
+            try
+            {
+                m_context.ExecuteQuery();
+            }
+            catch (ServerException serverException)
+            {
+                switch (serverException.ServerErrorCode)
+                {
+                    case ClientErrorCodes.DocAlreadyExists:
+                        throw new DocumentAlreadyExistsException(serverException);
+                    default:
+                        // Don't know what this error is, rethrow it.
+                        throw;
+                }
+            }
+
+            return createdFile;
         }
     }
 }

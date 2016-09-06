@@ -3,20 +3,19 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
-using Nato.Cms.Logging;
-using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.DGWM;
-using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Workflows.Documents;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -28,21 +27,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Notification service for sending out notifications to users within the system
         /// </summary>
-        private INotificationService m_notificationService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
-        /// Create a new instance of the DocumentReviewWorkflow controller.
+        /// Document revision service.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            INotificationService notificationService)
+            INotificationService notificationService,
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
-            m_notificationService = notificationService;
+            _notificationService = notificationService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -517,7 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="message">Body of the email and notification</param>
         private void SendEmailAndNotification(string message, User user, DgwmWorkflow workflow)
         {
-            m_notificationService.SendNotification(
+            _notificationService.SendNotification(
                 user,
                 workflow.GetGroup(),
                 Notification.Categories.Action,
@@ -536,13 +543,13 @@ namespace Nato.Cms.App.Web.Controllers
             var returnModel = default(DgwmWorkflowProcessViewModel);
             var workflowProcess = GetWorkflowProcess(id);
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(),
                 UnitOfWork,
-                Logger,
-                workflowProcess.Workflow.Document);
+                workflowProcess.Workflow.Document,
+                _documentRevisionService);
+
             try
             {
-                documentWorkflowFactory.Publish();
+                documentWorkflowFactory.Publish(GetCurrentUser());
                 workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
@@ -617,14 +624,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (currentLine.ReviewerId == currentUser.Id ||
                         (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
                     {
-                        var helper = new SharePointDocumentHelper(
-                            domainModel.Workflow.Document,
-                            UnitOfWork,
-                            GetSharePointContext());
-                        if (
-                            !helper.DocumentIsCheckedOutToUser(
-                                Logger,
-                                GetCurrentUser()))
+                        if (!DocumentCheckedOutToUser(domainModel.Workflow.Document))
                         {
                             switch (viewModel.Decision)
                             {
@@ -1220,14 +1220,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of query</returns>
         private bool DocumentCheckedOutToUser(Document document)
         {
-            var documentHelper = new SharePointDocumentHelper(
-                document,
-                UnitOfWork,
-                GetSharePointContext());
+            var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(document.GetLatestCreatedRevision());
 
-            return documentHelper.DocumentIsCheckedOutToUser(
-                Logger,
-                GetCurrentUser());
+            return checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
         }
 
         /// <summary>
