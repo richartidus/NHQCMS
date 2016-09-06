@@ -7,10 +7,10 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
@@ -20,34 +20,34 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     internal class AgendaDocumentBodyWriter
     {
         /// <summary>
-        /// Writer that will write the Action Items to the document
+        /// Writer to use when writing <see cref="SectionHeader"/>s.
         /// </summary>
-        private IAgendaActionItemWriter m_actionItemWriter = default(IAgendaActionItemWriter);
+        private readonly ISectionHeaderWriter _agendaSectionHeaderWriter;
 
         /// <summary>
-        /// Writer that will write the agendaItem to the document
+        /// Writer to use when writing <see cref="AgendaItem"/>s.
         /// </summary>
-        private IAgendaItemWriter m_agendaItemWriter = default(IAgendaItemWriter);
+        private readonly IAgendaItemWriter _agendaAgendaItemWriter;
 
         /// <summary>
-        /// Current Meeting for the Agenda
+        /// Writer to use when writing <see cref="AgendaReferences"/>s.
         /// </summary>
-        private Meeting m_meeting;
+        private readonly IAgendaReferenceWriter _agendaReferenceWriter;
 
         /// <summary>
-        /// List of <see cref="AgendaActionItem"/> that need to be written in the document.
+        /// Writer to use when writing <see cref="AgendaAction"/>s.
         /// </summary>
-        private IEnumerable<AgendaActionItem> _agendaActionItems = default(IEnumerable<AgendaActionItem>);
+        private readonly IMeetingActionWriter _agendaActionWriter;
 
         /// <summary>
-        /// Writer that will write the Meeting Action to the document
+        /// Writer to use when writing <see cref="AgendaActionItem"/>s.
         /// </summary>
-        private IMeetingActionWriter m_meetingActionWriter = default(IMeetingActionWriter);
+        private readonly IAgendaActionItemWriter _agendaActionItemWriter;
 
         /// <summary>
-        /// Writer that will write the Reference to the document
+        /// Document that the Agenda will be written to.
         /// </summary>
-        private IAgendaReferenceWriter m_referenceWriter = default(IAgendaReferenceWriter);
+        private WordprocessingDocumentFacade _wordDocument;
 
         /*
          *   Writes AgendaDocument with the following Format:
@@ -71,22 +71,26 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         */
 
         /// <summary>
-        /// Writer that will write the section header to the document
+        /// Current Meeting for the Agenda.
         /// </summary>
-        private ISectionHeaderWriter m_sectionHeaderWriter = default(ISectionHeaderWriter);
+        private Meeting m_meeting;
 
         /// <summary>
-        /// Document that the agenda will be written to.
+        /// List of <see cref="AgendaActionItem"/> that need to be written in the document.
         /// </summary>
-        private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
+        private IEnumerable<AgendaActionItem> m_agendaActionItems;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaDocumentBodyWriter"/> class.
+        /// </summary>
+        /// <param name="setUpParameters">The setup resources.</param>
         public AgendaDocumentBodyWriter(AgendaDocumentBodyWriterSetUpParameters setUpParameters)
         {
-            m_sectionHeaderWriter = setUpParameters.SectionHeaderWriter;
-            m_agendaItemWriter = setUpParameters.AgendaItemWriter;
-            m_meetingActionWriter = setUpParameters.MeetingActionWriter;
-            m_referenceWriter = setUpParameters.ReferenceWriter;
-            m_actionItemWriter = setUpParameters.ActionItemWriter;
+            _agendaSectionHeaderWriter = setUpParameters.SectionHeaderWriter;
+            _agendaAgendaItemWriter = setUpParameters.AgendaItemWriter;
+            _agendaActionWriter = setUpParameters.MeetingActionWriter;
+            _agendaReferenceWriter = setUpParameters.ReferenceWriter;
+            _agendaActionItemWriter = setUpParameters.ActionItemWriter;
         }
 
         public bool WithLinks { get; set; }
@@ -100,19 +104,19 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             IEnumerable<AgendaActionItem> agendaActionItems,
             WordprocessingDocumentFacade wordDocument)
         {
+            _wordDocument = wordDocument;
+
             m_meeting = agenda.Meeting;
+            m_agendaActionItems = agendaActionItems;
 
-            m_wordDocument = wordDocument;
-            _agendaActionItems = agendaActionItems;
-
-            // order section headers before writing
+            // Write each section, ordered by position.
             foreach (var header in agenda.SectionHeaders.OrderBy(sh => sh.Position))
             {
                 WriteSectionHeaderWithSubContent(header);
             }
 
-            m_wordDocument.SetDocumentPageProperties();
-            m_wordDocument.SetDocumentPageMargins(
+            _wordDocument.SetDocumentPageProperties();
+            _wordDocument.SetDocumentPageMargins(
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(2)));
         }
@@ -123,10 +127,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <param name="header"></param>
         private void WriteSectionHeaderWithSubContent(SectionHeader header)
         {
-            List<Paragraph> sectionHeaderParagraph = m_sectionHeaderWriter.WriteParagraph(header);
+            List<Paragraph> sectionHeaderParagraph = _agendaSectionHeaderWriter.WriteParagraph(header);
             foreach (Paragraph P in sectionHeaderParagraph)
             {
-                m_wordDocument.AppendParagraph(P);
+                _wordDocument.AppendParagraph(P);
             }
 
             // sort agenda items into agenda order
@@ -142,10 +146,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <param name="agendaItem"></param>
         private void WriteAgendaItemWithSubContent(AgendaItem agendaItem)
         {
-            List<Paragraph> agendaItemParagraph = m_agendaItemWriter.WriteParagraph(agendaItem);
+            List<Paragraph> agendaItemParagraph = _agendaAgendaItemWriter.WriteParagraph(agendaItem);
             foreach (Paragraph P in agendaItemParagraph)
             {
-                m_wordDocument.AppendParagraph(P);
+                _wordDocument.AppendParagraph(P);
             }
 
             // sort action items and references
@@ -156,7 +160,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             var containsActionItem = default(bool);
 
-            foreach (var actionItem in _agendaActionItems)
+            foreach (var actionItem in m_agendaActionItems)
             {
                 if (actionItem.AgendaItem.Id == agendaItem.Id)
                 {
@@ -167,7 +171,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             if (containsActionItem || agendaItem.MeetingActions.Any())
             {
                 Paragraph actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
-                m_wordDocument.AppendParagraph(actionHeadingParagraph);
+                _wordDocument.AppendParagraph(actionHeadingParagraph);
             }
 
             if (agendaItem.MeetingActions.Any())
@@ -177,7 +181,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             if (containsActionItem)
             {
-                WriteAgendaActionItem(_agendaActionItems, agendaItem);
+                WriteAgendaActionItem(m_agendaActionItems, agendaItem);
             }
         }
 
@@ -190,10 +194,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             // iterate meeting actions
             foreach (var meetingAction in agendaitem.MeetingActions.OrderBy(a => a.Position))
             {
-                List<Paragraph> meetingActionParagraph = m_meetingActionWriter.WriteParagraph(meetingAction);
+                List<Paragraph> meetingActionParagraph = _agendaActionWriter.WriteParagraph(meetingAction);
                 foreach (Paragraph P in meetingActionParagraph)
                 {
-                    m_wordDocument.AppendParagraph(P);
+                    _wordDocument.AppendParagraph(P);
                 }
             }
         }
@@ -206,7 +210,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             // add a heading for references  and then iterate the references
             Paragraph referenceHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Reference:");
-            m_wordDocument.AppendParagraph(referenceHeadingParagraph);
+            _wordDocument.AppendParagraph(referenceHeadingParagraph);
             foreach (var reference in agendaitem.References.OrderBy(r => r.Position))
             {
                 var paragraph = default(Paragraph);
@@ -221,7 +225,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     var fileUri = new Uri(
                         string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id),
                         UriKind.RelativeOrAbsolute);
-                    var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
+                    var hlRelationship = _wordDocument.AddHyperLinkRelationshipToDocument(
                         fileUri,
                         true,
                         "rs" + reference.Id.ToString());
@@ -272,7 +276,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     }
                 }
 
-                m_wordDocument.AppendParagraph(paragraph);
+                _wordDocument.AppendParagraph(paragraph);
             }
         }
 
@@ -296,7 +300,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         var fileUri = new Uri(
                             string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id),
                             UriKind.RelativeOrAbsolute);
-                        var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
+                        var hlRelationship = _wordDocument.AddHyperLinkRelationshipToDocument(
                             fileUri,
                             true,
                             "ai" + actionItem.Id.ToString());
@@ -354,7 +358,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         };
                     }
 
-                    m_wordDocument.AppendParagraph(paragraph);
+                    _wordDocument.AppendParagraph(paragraph);
 
                     List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
                     foreach (var actionee in actionItem.ExplicitlyIncludedActionees)
@@ -384,7 +388,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
                     foreach (var paragraphs in agendaItemParagraphs)
                     {
-                        m_wordDocument.AppendParagraph(paragraphs);
+                        _wordDocument.AppendParagraph(paragraphs);
                     }
                 }
             }

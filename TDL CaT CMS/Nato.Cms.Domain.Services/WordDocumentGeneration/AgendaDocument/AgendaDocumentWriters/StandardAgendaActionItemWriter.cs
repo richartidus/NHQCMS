@@ -8,8 +8,16 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocum
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
+    /// <summary>
+    /// A standard implementation of a writer for <see cref="AgendaActionItem"/>s.
+    /// </summary>
     internal class StandardAgendaActionItemWriter : IAgendaActionItemWriter
     {
+        /// <summary>
+        /// Writes a paragraph for the <see cref="AgendaActionItem"/> item.
+        /// </summary>
+        /// <param name="agendaActionItem">The <see cref="AgendaActionItem"/> item to use.</param>
+        /// <returns>The populated paragraph.</returns>
         public List<Paragraph> WriteParagraph(AgendaActionItem agendaActionItem)
         {
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();

@@ -16,16 +16,28 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
     /// </summary>
     public class RecordOfMeetingDocumentBodyWriter
     {
-        private readonly IROMActionWriter m_actionWriter;
-
-        private readonly IROMAgendaItemWriter m_agendaItemWriter;
-
-        private readonly IROMReferenceWriter m_referenceWriter;
-
-        private readonly IROMSectionHeaderWriter m_sectionHeaderWriter;
+        /// <summary>
+        /// Writer to use when writing <see cref="ReportSectionHeader"/>s.
+        /// </summary>
+        private readonly IROMSectionHeaderWriter _recordSectionHeaderWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="RecordActionItem"/>.
+        /// Writer to use when writing <see cref="ReportAgendaItem"/>s.
+        /// </summary>
+        private readonly IROMAgendaItemWriter _recordAgendaItemWriter;
+
+        /// <summary>
+        /// Writer to use when writing <see cref="ReportReference"/>s.
+        /// </summary>
+        private readonly IROMReferenceWriter _recordReferenceWriter;
+
+        /// <summary>
+        /// Writer to use when writing <see cref="ReportAction"/>s.
+        /// </summary>
+        private readonly IROMActionWriter _recordActionWriter;
+
+        /// <summary>
+        /// Writer to use when writing <see cref="RecordActionItem"/>s.
         /// </summary>
         private readonly IRecordActionItemWriter _recordActionItemWriter;
 
@@ -35,7 +47,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Document that the agenda will be written to.
+        /// Document that the Record of Meeting will be written to.
         /// </summary>
         private WordprocessingDocumentFacade _wordDocument;
 
@@ -46,10 +58,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="unitOfWork">The <see cref="UnitOfWork"/> to use.</param>
         public RecordOfMeetingDocumentBodyWriter(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, UnitOfWork unitOfWork)
         {
-            m_sectionHeaderWriter = setUpParameters.RecordOfMeetingSectionHeaderWriter;
-            m_agendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
-            m_referenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
-            m_actionWriter = setUpParameters.RecordOfMeetingActionWriter;
+            _recordSectionHeaderWriter = setUpParameters.RecordOfMeetingSectionHeaderWriter;
+            _recordAgendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
+            _recordReferenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
+            _recordActionWriter = setUpParameters.RecordOfMeetingActionWriter;
             _recordActionItemWriter = setUpParameters.RecordActionItemWriter;
             _unitOfWork = unitOfWork;
         }
@@ -83,7 +95,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private void WriteSectionWithSubContent(ReportSectionHeader recordSectionHeader)
         {
             // Write the section header.
-            var paragraphs = m_sectionHeaderWriter.WriteParagraph(recordSectionHeader);
+            var paragraphs = _recordSectionHeaderWriter.WriteParagraph(recordSectionHeader);
             foreach (var paragraph in paragraphs)
             {
                 _wordDocument.AppendParagraph(paragraph);
@@ -103,7 +115,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to write.</param>
         private void WriteAgendaItemWithSubContent(ReportAgendaItem recordAgendaItem)
         {
-            var paragraphs = m_agendaItemWriter.WriteParagraph(recordAgendaItem);
+            var paragraphs = _recordAgendaItemWriter.WriteParagraph(recordAgendaItem);
             foreach (var paragraph in paragraphs)
             {
                 _wordDocument.AppendParagraph(paragraph);
@@ -142,7 +154,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             foreach (var reference in recordReferences.OrderBy(r => r.Order))
             {
-                var paragraphs = m_referenceWriter.WriteParagraph(reference);
+                var paragraphs = _recordReferenceWriter.WriteParagraph(reference);
                 foreach (var paragraph in paragraphs)
                 {
                     _wordDocument.AppendParagraph(paragraph);
@@ -158,7 +170,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             foreach (var action in recordActions.OrderBy(r => r.Order))
             {
-                var paragraphs = m_actionWriter.WriteParagraph(action);
+                var paragraphs = _recordActionWriter.WriteParagraph(action);
                 foreach (var paragraph in paragraphs)
                 {
                     _wordDocument.AppendParagraph(paragraph);
