@@ -192,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
-            AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(
+            AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateStandardAgendaDocument(
                 document,
                 meeting.Releasability.DisplayName,
                 meetingActionItems);
@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meeting = GetRepository<Meeting>().Get(id);
 
-            var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
+            var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
 
             return new FileStreamResult(
                 wordDocument.GetStream(),

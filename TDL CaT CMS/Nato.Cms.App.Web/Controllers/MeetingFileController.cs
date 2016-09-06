@@ -311,7 +311,7 @@ namespace Nato.Cms.App.Web.Controllers
                 document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
                 var meetingActionItem = GetRepository<AgendaActionItem>().Get()
                     .Where(agendaActionItem => agendaActionItem.Meeting.Id == meetingId);
-                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(
+                AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateStandardAgendaDocument(
                     document,
                     GetReleasability(meetingId),
                     meetingActionItem,
@@ -326,7 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (document.IsClosed)
                 {
                     var meeting = GetRepository<Meeting>().Get(meetingId);
-                    var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(
+                    var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(
                         meeting,
                         UnitOfWork,
                         true);

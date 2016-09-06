@@ -261,7 +261,7 @@
     <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemResponseWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AiStatusListWordDocument.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocumentFactory.cs" />
+    <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentNumberingStyler.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentStyleInformation.cs" />
