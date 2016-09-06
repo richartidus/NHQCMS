@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -43,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the Meeting Action Item.</param>
         /// <returns>Whether or not the update was successful</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportActionId)]
         public JsonResult UpdateActionStatus(int id, string status)
         {
             var response = new SaveResultViewModel();
@@ -66,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model containing the Meeting Action Item Id to delete</param>
         /// <returns>Json data describing the success of the operation</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
         public JsonResult DeleteMeetingActionItem(ActionItemViewModel viewModel)
         {
             var result = new SaveResultViewModel();
@@ -93,7 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
             return response.OrderBy(r => r.ActionItemNumber).ToList();
         }
 
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", ResolverIdSource.MeetingId)]
         public JsonResult GetAgendaActions(ActionItemViewModel viewModel)
         {
             var response = FindMeetingActionsForAgenda(viewModel);

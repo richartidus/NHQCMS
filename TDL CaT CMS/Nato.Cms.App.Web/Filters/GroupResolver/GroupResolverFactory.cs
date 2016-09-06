@@ -26,53 +26,53 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <summary>
         /// Gets the correct group resolver for the passed group ID source.
         /// </summary>
-        /// <param name="groupSource">The type of source to use to get the group.</param>
+        /// <param name="resolverSource">The type of source to use to get the group.</param>
         /// <returns>Resolver for getting a group from a source object ID.</returns>
-        public IGroupResolver GetGroupSource(GroupIdSource groupSource)
+        public IGroupResolver GetResolver(ResolverIdSource resolverSource)
         {
-            switch (groupSource)
+            switch (resolverSource)
             {
-                case GroupIdSource.AccountId:
+                case ResolverIdSource.AccountId:
                     return new AccountResolver(_unitOfWork);
-                case GroupIdSource.BaseActionItemId:
+                case ResolverIdSource.BaseActionItemId:
                     return new BaseActionItemResolver(_unitOfWork);
-                case GroupIdSource.AgendaActionId:
+                case ResolverIdSource.AgendaActionId:
                     return new AgendaActionResolver(_unitOfWork);
-                case GroupIdSource.AgendaItemId:
+                case ResolverIdSource.AgendaItemId:
                     return new AgendaItemResolver(_unitOfWork);
-                case GroupIdSource.AgendaReferenceId:
+                case ResolverIdSource.AgendaReferenceId:
                     return new AgendaReferenceResolver(_unitOfWork);
-                case GroupIdSource.ChangeProposalGroupId:
+                case ResolverIdSource.ChangeProposalGroupId:
                     return new ChangeProposalGroupResolver(_unitOfWork);
-                case GroupIdSource.ChangeProposalId:
+                case ResolverIdSource.ChangeProposalId:
                     return new ChangeProposalResolver(_unitOfWork);
-                case GroupIdSource.ConfigurationItemId:
+                case ResolverIdSource.ConfigurationItemId:
                     return new ConfigurationItemResolver(_unitOfWork);
-                case GroupIdSource.ConfigurationItemEditionId:
+                case ResolverIdSource.ConfigurationItemEditionId:
                     return new ConfigurationItemEditionResolver(_unitOfWork);
-                case GroupIdSource.DocumentId:
+                case ResolverIdSource.DocumentId:
                     return new DocumentResolver(_unitOfWork);
-                case GroupIdSource.GroupId:
+                case ResolverIdSource.GroupId:
                     return new IdResolver(_unitOfWork);
-                case GroupIdSource.MeetingId:
+                case ResolverIdSource.MeetingId:
                     return new MeetingResolver(_unitOfWork);
-                case GroupIdSource.MovementId:
+                case ResolverIdSource.MovementId:
                     return new MovementResolver(_unitOfWork);
-                case GroupIdSource.ReportId:
+                case ResolverIdSource.ReportId:
                     return new ReportResolver(_unitOfWork);
-                case GroupIdSource.ReportActionId:
+                case ResolverIdSource.ReportActionId:
                     return new ReportActionResolver(_unitOfWork);
-                case GroupIdSource.ReportAgendaItemId:
+                case ResolverIdSource.ReportAgendaItemId:
                     return new ReportAgendaItemResolver(_unitOfWork);
-                case GroupIdSource.ReportReferenceId:
+                case ResolverIdSource.ReportReferenceId:
                     return new ReportReferenceResolver(_unitOfWork);
-                case GroupIdSource.ReportSectionHeaderId:
+                case ResolverIdSource.ReportSectionHeaderId:
                     return new ReportSectionHeaderResolver(_unitOfWork);
-                case GroupIdSource.RevisionId:
+                case ResolverIdSource.RevisionId:
                     return new RevisionResolver(_unitOfWork);
-                case GroupIdSource.SectionHeaderId:
+                case ResolverIdSource.SectionHeaderId:
                     return new SectionHeaderResolver(_unitOfWork);
-                case GroupIdSource.VotingPeriodId:
+                case ResolverIdSource.VotingPeriodId:
                     return new VotingPeriodResolver(_unitOfWork);
 
                 default:

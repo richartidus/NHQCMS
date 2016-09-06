@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -102,6 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
+                MockObject.Get<IDocumentRevisionService>(),
                 MockObject.Get<INotificationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);

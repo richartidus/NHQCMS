@@ -12,7 +12,7 @@
             @using (Html.BeginForm(null, null, FormMethod.Post, new { @class = "form-horizontal reset-password-form" }))
             {
                 <div class="panel-body">
-                    @Html.ValidationSummary(false, null, new {@class = "alert alert-danger"})
+                    @Html.ValidationSummary(true, "Unable to reset password.", new {@class = "alert alert-danger"}, "strong")
                     @Html.AntiForgeryToken()
                     @Html.HiddenFor(model => model.Key)
 

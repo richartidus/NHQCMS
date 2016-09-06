@@ -30,9 +30,15 @@
                         <td>
                             @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
                         </td>
-                        <td>
-                            @viewModel.CheckedOutStatus
-                        </td>
+
+                        @if (viewModel.CheckedOutTo == null)
+                        {
+                            <td>Checked In</td>
+                        }
+                        else
+                        {
+                            <td>Checked Out To @Html.ActionLink(viewModel.CheckedOutTo.FullName, "Details", "User", new { id = viewModel.CheckedOutTo.Id }, null)</td>
+                        }
                     </tr>
                 }
             }

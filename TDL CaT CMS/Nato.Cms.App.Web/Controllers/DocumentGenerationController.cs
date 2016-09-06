@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NewDocument;
@@ -17,11 +17,11 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -48,11 +48,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoService imsHeaderLogoService,
-            IGroupLogoService groupLogoService)
+            IGroupLogoService groupLogoService,
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -60,7 +62,8 @@ namespace Nato.Cms.App.Web.Controllers
                 unitOfWork,
                 logger,
                 _imsHeaderLogoService,
-                groupLogoService);
+                groupLogoService,
+                documentRevisionService);
         }
 
         /// <summary>
@@ -178,7 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
-            GroupIdSource.ConfigurationItemId)]
+            ResolverIdSource.ConfigurationItemId)]
         public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
         {
             var result = new JsonContainer();
@@ -276,7 +279,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
-            GroupIdSource.ConfigurationItemId)]
+            ResolverIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewChangeProposal(NewChangeProposalViewModel model)
         {
@@ -540,7 +543,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON container containing information about the multi document group.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.ChangeProposalCreate, "id", GroupIdSource.ChangeProposalGroupId)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalCreate, "id", ResolverIdSource.ChangeProposalGroupId)]
         public JsonResult GetMultiDocumentGroupDetails(int id)
         {
             var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
@@ -568,7 +571,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(
             Permission.ChangeProposalCreate,
             "configurationItemId",
-            GroupIdSource.ConfigurationItemId)]
+            ResolverIdSource.ConfigurationItemId)]
         public JsonResult GetConfigurationItemEditions(int configurationItemId)
         {
             var jsonContainer = new JsonContainer

@@ -13,9 +13,8 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// </summary>
         /// <param name="commentSheet">Comment Sheet that the view model represents.</param>
         /// <param name="checkedOutTo">User that the document is checked out to.</param>
-        /// <param name="fileStatus">Status of the file.</param>
-        public MySubmissionsCommentSheetViewModel(CommentSheet commentSheet, User checkedOutTo, DraftSharePointFileStatus fileStatus)
-             : base(checkedOutTo, fileStatus)
+        public MySubmissionsCommentSheetViewModel(CommentSheet commentSheet, User checkedOutTo)
+             : base(checkedOutTo)
         {
             CommentSheet = commentSheet;
         }

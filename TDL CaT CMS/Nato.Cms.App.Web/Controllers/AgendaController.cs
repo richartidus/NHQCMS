@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
@@ -50,9 +49,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given a Meeting Id, we return the matching Agenda for the Meeting.
         /// </summary>
         /// <returns>View with Manage Agenda options.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
-        [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {
             var meetingForGroup = GetRepository<Meeting>().Get(id);
@@ -123,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>SectionHeaderItems in JSON format.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", ResolverIdSource.MeetingId)]
         public JsonResult GetSectionHeaders(int meetingId)
         {
             var sectionHeaders = GetRepository<SectionHeader>().Get()
@@ -159,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
         /// </returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Section_Header_Meeting_Id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Section_Header_Meeting_Id", ResolverIdSource.MeetingId)]
         public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
         {
             var success = default(bool);
@@ -191,7 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Section_Header_Id", GroupIdSource.SectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Section_Header_Id", ResolverIdSource.SectionHeaderId)]
         public JsonResult UpdateSectionHeader(AgendaViewModel saveSectionHeader)
         {
             var success = default(bool);
@@ -228,7 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.SectionHeaderId)]
         public JsonResult GetAgendaItems(int Id)
         {
             var agendaItems = GetRepository<AgendaItem>().Get()
@@ -264,7 +263,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Exception = null if Success = true. Else, the exception message and validation message.
         /// </returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", GroupIdSource.SectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", ResolverIdSource.SectionHeaderId)]
         public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
         {
             var success = default(bool);
@@ -296,7 +295,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
             var model = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
@@ -317,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda Item.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.SectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.SectionHeaderId)]
         public JsonResult GetNextAgendaItemPosition(int id)
         {
             var model = GetRepository<AgendaItem>().Get(ai => ai.SectionHeaderId == id);
@@ -338,7 +337,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the next position for the Agenda Action.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaItemId)]
         public JsonResult GetNextActionPosition(int id)
         {
             var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
@@ -364,7 +363,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populated partial view of <see cref="AgendaActionItem"/> for the <see cref="AgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", GroupIdSource.AgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
         public PartialViewResult AgendaActionItemPanel(int agendaAgendaItemId)
         {
             var viewModel = new AgendaActionItemPartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
@@ -377,7 +376,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="AgendaActionItem"/> to update.</param>
         /// <returns>Modal contents with form to update an <see cref="AgendaActionItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.BaseActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionItemId)]
         public PartialViewResult UpdateAgendaActionItemModal(int id)
         {
             var viewModel = new UpdateAgendaActionItemViewModelBuilder(UnitOfWork)
@@ -394,7 +393,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
         public PartialViewResult UpdateAgendaActionItemModal(UpdateAgendaActionItemViewModel viewModel)
         {
             var result = default(PartialViewResult);
@@ -427,7 +426,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="AgendaActionItem"/> to delete.</param>
         /// <returns>Modal contents with form to delete an <see cref="AgendaActionItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.BaseActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionItemId)]
         public PartialViewResult DeleteAgendaActionItemModal(int id)
         {
             var viewModel = new DeleteAgendaActionItemViewModel(_agendaActionItemService.Get(id));
@@ -441,7 +440,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
         public PartialViewResult DeleteAgendaActionItemModal(DeleteAgendaActionItemViewModel viewModel)
         {
             _agendaActionItemService.Delete(_agendaActionItemService.Get(viewModel.Id));
@@ -454,7 +453,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="updatedAgendaItem">The values passed in from the view.</param>
         /// <returns>A JSON object representation with information on the success of the update operation.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
         public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
         {
             var success = default(bool);
@@ -494,7 +493,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id">The Id of the Section Header that you want to delete.</param>
         /// <returns>A JSON result containing whether the action was successful or not.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.SectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.SectionHeaderId)]
         public JsonResult DeleteSectionHeader(int Id)
         {
             var success = default(bool);
@@ -521,7 +520,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="Id">The Id of the Agenda that we want to delete.</param>
         /// <returns>A JSON result containing whether the action was successful or not.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.AgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaItemId)]
         public JsonResult DeleteAgendaItem(int Id)
         {
             var success = default(bool);
@@ -546,7 +545,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
         /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", GroupIdSource.AgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
         public ActionResult DisplayAgendaActionItems(int AgendaItemId)
         {
             var returnable = default(ActionResult);
@@ -599,7 +598,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="postData">All required parameters of the AgendaActionViewModel object.</param>
         /// <returns>JSON which contains whether or not the update was successful (and any exception message).</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Agenda_Item_Id", GroupIdSource.AgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Agenda_Item_Id", ResolverIdSource.AgendaItemId)]
         public JsonResult SaveAction(AgendaActionViewModel postData)
         {
             var success = default(bool);
@@ -640,7 +639,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The unique identifier of the object to be updated.</param>
         /// <returns>Partial view with the model existing populated with the existing properties.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaActionId)]
         public PartialViewResult EditAction(int id)
         {
             var ActionToBeEdited = GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
@@ -666,7 +665,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the Action that we want to delete.</param>
         /// <returns>JSON object with two properties; Error is only populated when success = false.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.AgendaActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaActionId)]
         public JsonResult DeleteAction(int id)
         {
             var success = default(bool);
@@ -835,7 +834,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="ReferenceIdToDelete">The Unique Id of the Reference within the Reference table in the database.</param>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReferenceIdToDelete", GroupIdSource.AgendaReferenceId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReferenceIdToDelete", ResolverIdSource.AgendaReferenceId)]
         public JsonResult DeleteAgendaReference(int ReferenceIdToDelete)
         {
             var deleteWasSuccessful = false;
@@ -1007,7 +1006,7 @@ namespace Nato.Cms.App.Web.Controllers
             return reportAgendaActions;
         }
 
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public ViewResult AgreeAgenda(int id)
         {
             var model = new AgreeAgendaViewModel
@@ -1017,7 +1016,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("AgreeAgenda", model);
         }
 
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         [HttpGet]
         public ActionResult CreateReport(int id)
         {

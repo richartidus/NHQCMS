@@ -7,11 +7,9 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
@@ -28,8 +26,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
         private WordprocessingDocumentFacade m_Document = default(WordprocessingDocumentFacade);
 
-        private DocumentSharePointConnector m_sharePointConnector;
-
         private UnitOfWork m_unitOfWork;
 
         private bool m_withLinks = false;
@@ -38,7 +34,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             IActionItemReferenceWriter referenceWriter,
             IActionItemResponseWriter responseWriter,
             UnitOfWork unitOfWork,
-            DocumentSharePointConnector sharePoint,
             User currentUser,
             bool withLinks = false)
         {
@@ -46,7 +41,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             m_responseWriter = responseWriter;
             m_withLinks = withLinks;
             m_unitOfWork = unitOfWork;
-            m_sharePointConnector = sharePoint;
             m_currentUser = currentUser;
         }
 
@@ -251,7 +245,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                                 matchedAI.Element("RecievedResponses").Elements(),
                                 m_unitOfWork,
                                 m_Document,
-                                m_sharePointConnector,
                                 m_currentUser,
                                 m_withLinks));
                     cellsToAdd.Enqueue(responsesCell);

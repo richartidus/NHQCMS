@@ -3,7 +3,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MySubmissions;
 using Nato.Cms.Domain.Models;
@@ -17,9 +16,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class MySubmissionsController : CmsController
     {
         /// <summary>
-        /// Document Service for interacting with SharePoint documents.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Current Meeting for the group.
@@ -36,14 +35,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="documentService">Document service for interaction with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public MySubmissionsController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IDocumentService documentService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
-            _sharePointDocumentService = documentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -52,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group (from the sidebar).</param>
         /// <returns>View with documents or error if no Meeting is open.</returns>
         [RequireInGroup("id")]
-        [GroupSideBar("id", GroupIdSource.GroupId)]
+        [GroupSideBar("id", ResolverIdSource.GroupId)]
         public ActionResult Index(int id)
         {
             try
@@ -114,8 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     return new MySubmissionsChangeProposalViewModel(
                         changeProposal,
-                        _sharePointDocumentService.GetCheckedOutToUser(revision),
-                        _sharePointDocumentService.GetDraftCheckOutStatus(revision));
+                        _documentRevisionService.DraftCheckedOutTo(revision));
                 });
 
             _viewModel.ChangeProposalsViewModels = changeProposals.ToList();
@@ -149,8 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                      return new MySubmissionsCommentSheetViewModel(
                          commentSheet,
-                         _sharePointDocumentService.GetCheckedOutToUser(revision),
-                         _sharePointDocumentService.GetDraftCheckOutStatus(revision));
+                         _documentRevisionService.DraftCheckedOutTo(revision));
                  });
 
             _viewModel.CommentSheetViewModels = commentSheets.ToList();
@@ -177,8 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     return new MySubmissionsPaperViewModel(
                         paper,
-                        _sharePointDocumentService.GetCheckedOutToUser(revision),
-                        _sharePointDocumentService.GetDraftCheckOutStatus(revision));
+                        _documentRevisionService.DraftCheckedOutTo(revision));
                 });
 
             _viewModel.PaperViewModels = papers.ToList();
