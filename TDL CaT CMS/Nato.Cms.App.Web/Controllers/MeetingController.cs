@@ -479,8 +479,6 @@ namespace Nato.Cms.App.Web.Controllers
                     : MeetingStatus.Closed;
                 try
                 {
-                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
-
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
 
                     var meeting = new Meeting(
@@ -511,7 +509,8 @@ namespace Nato.Cms.App.Web.Controllers
                         : null;
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
-                    meetingToUpdate.Releasability = releasabilityMembersHelper.DetermineReleasabilityFromViewModel(model.ReleasabilityId, model.OriginatorsChoice.Members);
+                    meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        model.ReleasabilityId, model.OriginatorsChoice.Members);
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     if (meetingToUpdate.Status == MeetingStatus.Planned || !(meetingToUpdate.Group is CapabilityTeam))
