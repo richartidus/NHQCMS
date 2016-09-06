@@ -30,8 +30,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var result = controller.Index() as ViewResult;
 
-            Assert.AreEqual("Index", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<SupportStaff>));
+            Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<SupportStaffViewModel>));
         }
 
         /// <summary>
@@ -44,7 +43,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var result = controller.New() as ViewResult;
 
-            Assert.AreEqual("New", result.ViewName);
+            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
         }
 
         /// <summary>
@@ -96,7 +95,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var result = controller.Update(1) as ViewResult;
 
-            Assert.AreEqual("Update", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
         }
 
@@ -110,9 +108,15 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
             participatingEntityRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws(new EntityNotFoundException());
 
-            var result = controller.Update(2) as HttpStatusCodeResult;
-
-            Assert.AreEqual((int)HttpStatusCode.NotFound, result.StatusCode);
+            try
+            {
+                var result = controller.Update(2) as HttpStatusCodeResult;
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException exception)
+            {
+                // Expected
+            }
         }
 
         /// <summary>
@@ -158,33 +162,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var result = controller.Update(supportStaff) as ViewResult;
 
             participatingEntityRepo.Verify(repo => repo.Save(It.IsAny<SupportStaff>()), Times.Never);
-            Assert.AreEqual("Update", result.ViewName);
+
             Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
-        }
-
-        /// <summary>
-        /// Ensures the Update action returns the update form if the save action throws a unique error.
-        /// </summary>
-        [TestMethod]
-        public void SupportStaffUpdatePostUniqueException_Test()
-        {
-            var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
-            var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var dbUpdateException =
-                SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
-            participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
-            var supportStaff = new SupportStaffViewModel
-            {
-                Id = 1,
-                Name = "Data Link Support Staff",
-                Abbreviation = "DLSS"
-            };
-
-            var result = controller.Update(supportStaff) as ViewResult;
-
-            Assert.AreEqual("Update", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
-            Assert.IsTrue(result.ViewData.ModelState.Count > 0);
         }
 
         /// <summary>

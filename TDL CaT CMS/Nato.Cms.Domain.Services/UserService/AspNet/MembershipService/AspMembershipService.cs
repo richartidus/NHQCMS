@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
-using System;
+﻿using System;
+using System.Text.RegularExpressions;
 using System.Web.Security;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
@@ -68,6 +68,17 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         }
 
         /// <summary>
+        /// Validates that the provided username and password combination is correct.
+        /// </summary>
+        /// <param name="userName">The user name of the user being validated.</param>
+        /// <param name="password">The password for the user being validated.</param>
+        /// <returns>True if valid, false if username and/or password is incorrect.</returns>
+        public bool ValidatePassword(string userName, string password)
+        {
+            return Membership.ValidateUser(userName, password);
+        }
+
+        /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
         /// <param name="membershipUser">The Membership User to change the password for.</param>
@@ -82,17 +93,9 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// </exception>
         public void ChangePassword(MembershipUser membershipUser, string oldPassword, string newPassword)
         {
-            try
+            if (!membershipUser.ChangePassword(oldPassword, newPassword))
             {
-                if (!membershipUser.ChangePassword(oldPassword, newPassword))
-                {
-                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
-                }
-            }
-            catch (ArgumentException exception)
-            {
-                // Appears to be thrown on password requirements not being met.
-                throw new PasswordRequirementException(exception.Message);
+                throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
             }
         }
 
@@ -111,6 +114,33 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
                     throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
                 }
             }
+        }
+
+        /// <summary>
+        /// Gets the minimum length that passwords must meet.
+        /// </summary>
+        /// <returns>Minimum length that passwords must meet.</returns>
+        public int GetMinimumPasswordLength()
+        {
+            return Membership.Provider.MinRequiredPasswordLength;
+        }
+
+        /// <summary>
+        /// Gets the minimum number of non-alphanumeric characters that password must contain.
+        /// </summary>
+        /// <returns>Minimum number of non-alphanumeric characters that password must contain.</returns>
+        public int GetMinimumPasswordNonAlphaNumericCharacters()
+        {
+            return Membership.Provider.MinRequiredNonAlphanumericCharacters;
+        }
+
+        /// <summary>
+        /// Gets <see cref="Regex"/> that passwords must match to be valid.
+        /// </summary>
+        /// <returns><see cref="Regex"/> that passwords must match to be valid.</returns>
+        public Regex GetPasswordStrengthRegex()
+        {
+            return new Regex(Membership.Provider.PasswordStrengthRegularExpression);
         }
     }
 }

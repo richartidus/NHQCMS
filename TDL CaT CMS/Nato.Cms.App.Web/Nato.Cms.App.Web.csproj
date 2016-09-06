@@ -178,6 +178,7 @@
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
@@ -194,15 +195,21 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
+    <Compile Include="Filters\UserResolver\IdResolver.cs" />
+    <Compile Include="Filters\UserResolver\AccountResolver.cs" />
+    <Compile Include="Filters\UserResolver\BaseUserResolver.cs" />
+    <Compile Include="Filters\UserResolver\UserResolverFactory.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
-    <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
@@ -277,7 +284,7 @@
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
-    <Compile Include="Ninject\SharePointDocumentServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Content Include="Content\bootstrap-datetimepicker.css" />
@@ -579,6 +586,8 @@
     <Content Include="Scripts\NotificationManager.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
+    <Compile Include="Validators\CurrentPasswordAttribute.cs" />
+    <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
@@ -615,7 +624,7 @@
     <Compile Include="Filters\Authorization\RequireInTdlCatWithPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireInGroupWithPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireInGroupAttribute.cs" />
-    <Compile Include="Filters\GroupResolver\GroupIdSource.cs" />
+    <Compile Include="Filters\ResolverIdSource.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingAgendaReleasabilityAttribute.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\Authorization\ValidateAjaxAntiForgeryTokenAttribute.cs" />
@@ -664,7 +673,6 @@
     <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
     <Compile Include="Models\ChangePasswordViewModel.cs" />
     <Compile Include="Models\MeetingDatesViewModel.cs" />
-    <Compile Include="Models\RemoveParticipantViewModel.cs" />
     <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
     <Compile Include="Models\MeetingLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
@@ -753,7 +761,6 @@
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
-    <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
@@ -903,6 +910,10 @@
     <Content Include="Views\Releasability\Reinstate.cshtml" />
     <Content Include="Views\NatoBody\Archived.cshtml" />
     <Content Include="Views\NatoBody\Reinstate.cshtml" />
+    <Content Include="Views\SupportStaff\Archived.cshtml" />
+    <Content Include="Views\SupportStaff\Archive.cshtml" />
+    <Content Include="Views\SupportStaff\Reinstate.cshtml" />
+    <Content Include="Views\Account\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -1128,10 +1139,7 @@
     <Content Include="Views\Group\Manage.cshtml" />
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
-    <Content Include="Views\Group\Remove.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
-    <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
-    <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
     <Content Include="Views\Home\Disclaimer.cshtml" />
     <Content Include="Views\Home\Edit.cshtml" />
     <Content Include="Views\Home\Error.cshtml" />

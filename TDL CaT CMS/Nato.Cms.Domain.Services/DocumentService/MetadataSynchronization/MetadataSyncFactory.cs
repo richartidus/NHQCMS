@@ -6,7 +6,7 @@ using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
-    internal class MetadataSyncFactory
+    public class MetadataSyncFactory
     {
         /// <summary>
         /// The revision containing metadata to update.
@@ -36,6 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             var remoteFileStream = m_sharePointFile.OpenBinaryStream();
             m_sharePointFile.Context.Load(m_sharePointFile);
             m_sharePointFile.Context.ExecuteQuery();
+
             var localStream = new MemoryStream();
             remoteFileStream.Value.CopyTo(localStream);
 

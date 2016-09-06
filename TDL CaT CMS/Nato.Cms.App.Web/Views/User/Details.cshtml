@@ -22,16 +22,16 @@
 </div>
 
 <h3>Authorised Groups</h3>
-<table class="table sortable-table table-middle">
+<table class="table table-hover table-middle sortable-table">
     <thead>
     <tr>
         <th>Name</th>
         <th>User Type</th>
         @if (Model.IsCurrentUser)
         {
-            <th>Email Notifications</th>
+            <th class="dt-no-sort">Email Notifications</th>
         }
-        <th style="width: 300px;" class="dt-no-sort"></th>
+        <th class="dt-no-sort"></th>
     </tr>
     </thead>
 
@@ -59,7 +59,7 @@
             <td style="text-align: right;">
                 @if (Model.IsCurrentUser)
                 {
-                    @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
+                    @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
                 }
             </td>
         </tr>
@@ -96,7 +96,13 @@
 
 </script>
 
-@section styles
-{@Styles.Render("~/Content/bootstraptoggle")}
-@section scripts
-{@Scripts.Render("~/bundles/bootstraptoggle")}
+@section Styles
+{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+    @Styles.Render("~/Content/bootstraptoggle")
+}
+@section Scripts
+{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/bootstraptoggle")
+}

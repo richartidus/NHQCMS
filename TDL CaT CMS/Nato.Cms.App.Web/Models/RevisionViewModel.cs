@@ -2,7 +2,6 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -15,8 +14,8 @@ namespace Nato.Cms.App.Web.Models
         /// Initializes a new instance of the <see cref="RevisionViewModel"/> class.
         /// </summary>
         /// <param name="revision">Domain object to create view model for.</param>
-        /// <param name="fileStatus">The status of the file.</param>
-        public RevisionViewModel(Revision revision, DraftSharePointFileStatus fileStatus = DraftSharePointFileStatus.CheckedIn)
+        /// <param name="checkedOut">The status of the file.</param>
+        public RevisionViewModel(Revision revision, bool checkedOutTo = false)
         {
             if (revision == null)
             {
@@ -29,7 +28,7 @@ namespace Nato.Cms.App.Web.Models
             ApprovedDate = revision.ApprovedDate;
             Status = revision.Status;
             DocumentNumberForRevision = revision.DocumentNumberForRevision;
-            DraftStatus = fileStatus;
+            DraftCheckedOut = checkedOutTo;
 
             if (revision.PublishedFile != null)
             {
@@ -51,9 +50,9 @@ namespace Nato.Cms.App.Web.Models
         public int RevisionNumber { get; }
 
         /// <summary>
-        /// Gets the status of the draft file status.
+        /// Gets a value indicating whether the draft is checked out.
         /// </summary>
-        public DraftSharePointFileStatus DraftStatus { get; }
+        public bool DraftCheckedOut { get; }
 
         /// <summary>
         /// Gets the number of the <see cref="Meeting"/> the <see cref="Revision"/> was raised at.

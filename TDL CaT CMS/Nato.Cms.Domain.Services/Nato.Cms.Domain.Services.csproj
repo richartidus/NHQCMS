@@ -53,6 +53,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Drawing" />
@@ -93,24 +94,26 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
+    <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
+    <Compile Include="EntityServices\AccountService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="EntityServices\ClassificationService.cs" />
     <Compile Include="EntityServices\CommunityService.cs" />
     <Compile Include="DocConversionService\DocumentConversionService.cs" />
     <Compile Include="DocumentService\CollaborationService.cs" />
-    <Compile Include="DocumentService\Enums\DraftSharePointFileStatus.cs" />
     <Compile Include="DocumentService\Enums\ShowOnNewPartialAttribute.cs" />
     <Compile Include="DocumentService\Enums\TemplateType.cs" />
     <Compile Include="DocumentService\Exceptions\PublishedPdfNotFoundException.cs" />
     <Compile Include="DocumentService\Extensions\ImageExtensions.cs" />
-    <Compile Include="DocumentService\Interfaces\IDocumentService.cs" />
+    <Compile Include="DocumentService\Interfaces\IDocumentRevisionService.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncException.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\Models\IMS\NewMcmDocumentDetails.cs" />
     <Compile Include="DocumentService\Models\PresentationModel.cs" />
-    <Compile Include="DocumentService\SharePointDocumentService.cs" />
+    <Compile Include="DocumentService\SharePointDocumentRevisionService.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\PaperMetadataMapper.cs" />
@@ -171,7 +174,6 @@
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
-    <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
     <Compile Include="DocumentService\Enums\CollaborationChangeReason.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
@@ -181,7 +183,6 @@
     <Compile Include="DocumentService\TemplateCreators\PresentationCreator.cs" />
     <Compile Include="DocumentService\TemplateCreators\SpreadsheetCreator.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorFactory.cs" />
-    <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="DocumentService\GenerateDocumentResult.cs" />
     <Compile Include="DocumentService\DocumentsService.cs" />
     <Compile Include="DocumentService\TemplateCreators\ChangeProposalCreator.cs" />
@@ -242,8 +243,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
-    <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRegexStrengthException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumNonAlphaNumericException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumLengthException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\BasePasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
+    <Compile Include="UserService\PasswordValidationService.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />

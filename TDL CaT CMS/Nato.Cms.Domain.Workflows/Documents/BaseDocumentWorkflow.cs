@@ -1,11 +1,10 @@
 ﻿using System;
-using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Workflows.Documents.Exceptions;
 using Nato.Cms.Domain.Models;
-using SharePointFile = Microsoft.SharePoint.Client.File;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Workflows.Documents.Exceptions;
+using CmsUser = Nato.Cms.Domain.Models.User;
+
 
 namespace Nato.Cms.Domain.Workflows.Documents
 {
@@ -17,42 +16,33 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <summary>
         /// The document the work flow is operating on.
         /// </summary>
-        private readonly Document m_document;
+        private readonly Document _document;
 
         /// <summary>
-        /// Logger to use for writing log messages.
+        /// Document revision service.
         /// </summary>
-        private readonly ILogger m_logger;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// SharePoint context to use for SharePoint operations.
+        /// Initializes a new instance of the <see cref="BaseDocumentWorkflow"/> class.
         /// </summary>
-        private readonly ClientContext m_sharePointContext;
-
-        /// <summary>
-        /// Unit of Work to use for database access.
-        /// </summary>
-        protected readonly UnitOfWork UnitOfWork;
-
-        /// <summary>
-        /// Creates a new instance of the base document work flow.
-        /// </summary>
-        /// <param name="sharePointContext">SharePoint context to use for SharePoint operations.</param>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
-        /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="document">The document the work flow is operating on.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public BaseDocumentWorkflow(
-            ClientContext sharePointContext,
             UnitOfWork unitOfWork,
-            ILogger logger,
-            Document document)
+            Document document,
+            IDocumentRevisionService documentRevisionService)
         {
-            m_sharePointContext = sharePointContext;
             UnitOfWork = unitOfWork;
-            m_logger = logger;
-
-            m_document = document;
+            _document = document;
+            _documentRevisionService = documentRevisionService;
         }
+
+        /// <summary>
+        /// Gets unit of Work to use for database access.
+        /// </summary>
+        protected UnitOfWork UnitOfWork { get; }
 
         /// <summary>
         /// Publishes a documents revision.
@@ -64,19 +54,19 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// The published date of the draft document is then set to now.
         /// The <see cref="Revision"/> is then saved.
         /// </summary>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
         /// <returns>The revision that has been published.</returns>
         /// <exception cref="NoDraftDocumentException">Thrown if a draft document does not contain a revision.</exception>
-        public virtual Revision Publish()
+        public virtual Revision Publish(CmsUser userPerformingAction)
         {
-            var revisionToPublish = m_document.GetUnpublishedRevision();
+            var revisionToPublish = _document.GetUnpublishedRevision();
 
             if (revisionToPublish == null)
             {
                 throw new NoDraftDocumentException("Document does not contain a draft revision.");
             }
 
-            var documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, UnitOfWork, m_logger);
-            documentSharePointConnector.PublishDraft(revisionToPublish);
+            _documentRevisionService.DraftPublish(revisionToPublish, userPerformingAction);
 
             revisionToPublish.SetToApproved(DateTime.Now);
 

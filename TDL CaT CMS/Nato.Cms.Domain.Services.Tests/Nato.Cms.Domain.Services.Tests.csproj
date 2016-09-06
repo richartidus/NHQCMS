@@ -125,6 +125,7 @@
     <Compile Include="EntityServices\NatoBodyServiceTests.cs" />
     <Compile Include="EntityServices\NatoRankTitleServiceTests.cs" />
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
+    <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
@@ -134,6 +135,7 @@
     <Compile Include="EntityServices\SupportStaffServiceTests.cs" />
     <Compile Include="EntityServices\OfficeSymbolServiceTests.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipServiceTests.cs" />
+    <Compile Include="UserService\PasswordValidationServiceTests.cs" />
     <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
   <ItemGroup>

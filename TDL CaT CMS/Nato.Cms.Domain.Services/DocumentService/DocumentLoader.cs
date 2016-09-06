@@ -1,63 +1,43 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Domain.Models.Group;
 using CmsUser = Nato.Cms.Domain.Models.User;
-using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
-    /// Loads files from SharePoint.
+    /// Find draft files for a group.
     /// </summary>
     public class DocumentLoader
     {
         /// <summary>
-        /// The SharePoint context to use for SP operations.
+        /// Unit of Work to use when working with databases.
         /// </summary>
-        private readonly ClientContext m_context;
-
-        /// <summary>
-        /// Logger to write logs to.
-        /// </summary>
-        private readonly ILogger m_logger;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Service to use for checking document and user permissions.
         /// </summary>
-        private readonly IPermissionChecker m_permissionChecker;
+        private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
-        /// Unit of Work to use when working with databases.
+        /// Initializes a new instance of the <see cref="DocumentLoader"/> class.
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
-        /// Creates a new instance of DocumentLoader.
-        /// </summary>
-        /// <param name="context">The SharePoint context to use for SP operations.</param>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
         /// <param name="logger">Logger for log messages.</param>
-        public DocumentLoader(ClientContext context, UnitOfWork unitOfWork, ILogger logger)
+        public DocumentLoader(UnitOfWork unitOfWork, ILogger logger)
         {
             logger.Trace("Entering DocumentLoader constructor.");
 
-            m_context = context;
-            m_unitOfWork = unitOfWork;
-            m_logger = logger;
-            m_permissionChecker = new PermissionChecker(
-                unitOfWork.GetRepository<GlobalPermission>(),
-                unitOfWork.GetRepository<AccountPermission>());
+            _unitOfWork = unitOfWork;
+            _permissionChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(), unitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -68,7 +48,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
         public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, CmsUser user)
         {
-            var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(
+            var unpublishedRevisions = _unitOfWork.GetRepository<Revision>().Get(
                 revision =>
                     revision.Meeting.Group.Id == group.Id
                     &&
@@ -97,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             CmsGroup group)
         {
             var groupAccount = group.GetAccount(user);
-            var usersGroupPermissions = m_permissionChecker.GetAllAccountPermissions(groupAccount);
+            var usersGroupPermissions = _permissionChecker.GetAllAccountPermissions(groupAccount);
             return
                 unpublishedRevisions.Where(
                     revision => usersGroupPermissions.Contains(revision.Document.ViewDraftPermission));
@@ -131,37 +111,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     throw new NotImplementedException(
                         string.Format("User role ({0}) is not implemented for draft list filtering.", role));
             }
-        }
-
-        public File GetRevisionDraftSharePointFile(Revision revision)
-        {
-            m_logger.Trace("Entering GetRevisionDraftSharePointFile.");
-
-            if (revision?.DraftFile == null)
-            {
-                m_logger.Trace("Revision does not contain a draft file.");
-                throw new RevisionFileNotFoundException($"{nameof(Revision)} does not contain a {nameof(Revision.DraftFile)}.");
-            }
-
-            m_context.Load(m_context.Web);
-            m_context.ExecuteQuery();
-
-            var documentOwner = revision.Document.Originator;
-
-            var fileUrl = string.Format(
-                "{0}/{1}/{2}/{3}/{4}",
-                m_context.Web.ServerRelativeUrl,
-                SharePointHelper.GetUrlOfString(
-                    SharePointWebService.GetDocumentOwnerContainerTitle(documentOwner.GetType())),
-                SharePointHelper.GetUrlOfString(documentOwner.Name),
-                SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)),
-                SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName));
-            m_logger.Trace("File URL is: " + fileUrl);
-            var file = m_context.Web.GetFileByServerRelativeUrl(fileUrl);
-            m_context.Load(file);
-            m_context.ExecuteQuery();
-
-            return file;
         }
     }
 }
