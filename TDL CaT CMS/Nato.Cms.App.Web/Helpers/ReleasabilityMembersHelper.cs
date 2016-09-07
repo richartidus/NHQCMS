@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -24,16 +25,19 @@ namespace Nato.Cms.App.Web.Helpers
         private readonly GenericRepository<Nation> m_nationRepository;
 
         /// <summary>
+        /// Repository to use when working with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly GenericRepository<Releasability> _releasabilityRepository;
+
+        /// <summary>
         /// Creates a new helper using the passed data sources.
         /// </summary>
-        /// <param name="communityRepository">Repository to use for community data.</param>
-        /// <param name="nationRepository">Repository to use for nation data.</param>
-        public ReleasabilityMembersHelper(
-            GenericRepository<Community> communityRepository,
-            GenericRepository<Nation> nationRepository)
+        /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for repository access.</param>
+        public ReleasabilityMembersHelper(UnitOfWork unitOfWork)
         {
-            m_communityRepository = communityRepository;
-            m_nationRepository = nationRepository;
+            m_communityRepository = unitOfWork.GetRepository<Community>();
+            m_nationRepository = unitOfWork.GetRepository<Nation>();
+            _releasabilityRepository = unitOfWork.GetRepository<Releasability>();
         }
 
         /// <summary>
@@ -133,6 +137,37 @@ namespace Nato.Cms.App.Web.Helpers
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Determines the <see cref="Releasability"/> to use based on an id and model.
+        /// </summary>
+        /// <param name="releasabilityId">Data store ID of the selected releasability.</param>
+        /// <param name="members">
+        /// View model of <see cref="Community"/> and <see cref="Nation"/> entities that were selected.
+        /// </param>
+        /// <returns>The releasability for the passed model. See remarks.</returns>
+        /// <remarks>
+        /// If Originators Choice is selected this method creates and returns a generated releasability containing the
+        /// selected communities and nations. If Originators Choice is not selected, the selected releasability is
+        /// returned.
+        /// </remarks>
+        public Releasability DetermineReleasabilityFromViewModel(int releasabilityId, ReleasabilityMembersViewModel members)
+        {
+            // Get the provided releasability.
+            var releasability = _releasabilityRepository.Get(releasabilityId);
+
+            // Check if the provided releasability was Originators Choice. If it was create and use a generated
+            // Originators Choice releasability instead.
+            if (releasability.Id == _releasabilityRepository.GetOriginatorsChoice().Id)
+            {
+                var generatedOriginatorsChoiceReleasability =
+                    ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
+                _releasabilityRepository.Save(generatedOriginatorsChoiceReleasability);
+                releasability = generatedOriginatorsChoiceReleasability;
+            }
+
+            return releasability;
         }
 
         /// <summary>

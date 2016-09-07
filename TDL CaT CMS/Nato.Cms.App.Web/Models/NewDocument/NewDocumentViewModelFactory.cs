@@ -50,9 +50,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns></returns>
         private ReleasabilityMembersViewModelModal GetOriginatorsChoiceModal()
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =

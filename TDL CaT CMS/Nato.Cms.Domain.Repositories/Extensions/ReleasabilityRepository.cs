@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// The name of the Originators Choice releasability in the database.
         /// </summary>
-        private const string ORIGINATORS_CHOICE = "Originators Choice";
+        public const string ORIGINATORS_CHOICE = "Originators Choice";
 
         /// <summary>
         /// Gets the Originators Choice releasability from the database.
