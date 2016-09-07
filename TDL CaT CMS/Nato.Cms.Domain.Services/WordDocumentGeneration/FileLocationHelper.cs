@@ -34,13 +34,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             // Is it a Comment Sheet?
             if (recordActionItemResponse.Revision.Document is CommentSheet)
             {
-                if (!recordActionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
+                if (recordActionItemResponse.Meeting.Id == currentMeeting.Id)
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Dcs;
                 }
                 else
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Dcs;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets;
                 }
             }
 

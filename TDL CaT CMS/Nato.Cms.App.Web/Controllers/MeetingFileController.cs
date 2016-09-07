@@ -443,10 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             XElement Responses = new XElement("RecievedResponses");
-            var responses = GetRepository<RecordActionItemResponse>()
-                .Get(response => response.RecordActionItem.Id == recordActionItem.Id)
-                .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(recordActionItem.Meeting));
-            foreach (var response in responses)
+            foreach (var response in recordActionItem.ActionItemResponses)
             {
                 Responses.Add(GenerateResponseXml(response));
             }
@@ -461,12 +458,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             XElement Response = new XElement(
                 "Response",
-                new XElement("Ntion", recordActionItemResponse.User.GetParticipatingEntity().Abbreviation));
+                new XElement("Ntion", recordActionItemResponse.CreatedBy.GetParticipatingEntity().Abbreviation));
             Response.Add(new XElement("DocumentName", recordActionItemResponse.Revision.DocumentNumberForRevision));
             Response.Add(new XElement("FileName", recordActionItemResponse.Revision.PublishedFile.Name));
             Response.Add(new XElement("Classification", recordActionItemResponse.Revision.Document.Classification.Name));
             Response.Add(new XElement("Releasability", recordActionItemResponse.Revision.Document.Releasability.DisplayName));
-            Response.Add(new XElement("MeetingSubmitted", recordActionItemResponse.IntroducedAtMeeting.Id));
+            Response.Add(new XElement("MeetingSubmitted", recordActionItemResponse.Meeting.Id));
             Response.Add(new XElement("Id", recordActionItemResponse.Id));
             return Response;
         }

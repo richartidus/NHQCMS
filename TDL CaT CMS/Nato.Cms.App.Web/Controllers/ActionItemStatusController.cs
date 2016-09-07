@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
@@ -319,7 +320,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.RecordActionItem.Id == viewModel.ActionItemId);
             foreach (var document in documents)
             {
-                if (document.RevisionId == viewModel.RevisionId)
+                if (document.Revision.Id == viewModel.RevisionId)
                 {
                     result = true;
                 }
@@ -453,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var revisionItem = new RevisionViewModel(item.Revision)
                 {
-                    AddedAtThisMeeting = item.ItemWasAddedAtMeeting(meeting)
+                    AddedAtThisMeeting = item.Meeting.Id == meeting.Id
                 };
 
                 returnable.Add(revisionItem);
@@ -521,13 +522,14 @@ namespace Nato.Cms.App.Web.Controllers
         private void SaveResponse(AddResponseViewModel viewModel)
         {
             var actionItem = GetRepository<RecordActionItem>().Get(viewModel.ActionItemId);
+            var revision = GetRepository<Revision>().Get(viewModel.RevisionId);
 
             var response = new RecordActionItemResponse
             {
-                UserId = GetCurrentUser().Id,
+                CreatedAt = DateTimeOffset.UtcNow,
+                CreatedBy = GetCurrentUser(),
                 RecordActionItem = actionItem,
-                RevisionId = viewModel.RevisionId,
-                IntroducedAtMeeting = actionItem.Meeting
+                Revision = revision
             };
             GetRepository<RecordActionItemResponse>().Save(response);
         }

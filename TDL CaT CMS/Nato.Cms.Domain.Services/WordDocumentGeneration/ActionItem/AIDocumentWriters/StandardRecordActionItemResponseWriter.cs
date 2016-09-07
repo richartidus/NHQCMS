@@ -139,7 +139,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             var colour = new Color { Val = "242990" };
             var bold = new Bold();
 
-            if (recordActionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
+            if (recordActionItemResponse.Meeting.Id == currentMeeting.Id)
             {
                 runProperties.Append(bold);
             }

@@ -316,9 +316,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Create and add the response we expect to be in the model.
             var expectedResponse = new RecordActionItemResponse
             {
-                User = UserModels.GetValidUser(),
+                CreatedBy = UserModels.GetValidUser(),
                 Revision = RevisionModels.GetValidRevision(),
-                IntroducedAtMeeting = MeetingModels.GetValidMeeting(),
                 RecordActionItem = actionItem
             };
             actionItem.ActionItemResponses.Add(expectedResponse);

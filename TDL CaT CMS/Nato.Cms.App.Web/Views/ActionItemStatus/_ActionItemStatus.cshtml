@@ -120,7 +120,7 @@ else
                             @foreach (var document in actionItem.ResponsesReceived)
                             {
                                 <li>
-                                    @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
+                                    @if (document.Meeting.Id == Model.MeetingBeingViewed.Id)
                                     {
                                         <strong>
                                             @Html.ActionLink(

@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class RefactorActionItems : IMigrationMetadata
+    public sealed partial class RefactorActionItem : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(RefactorActionItems));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(RefactorActionItem));
         
         string IMigrationMetadata.Id
         {
-            get { return "201609071254481_RefactorActionItems"; }
+            get { return "201609071451244_RefactorActionItem"; }
         }
         
         string IMigrationMetadata.Source
