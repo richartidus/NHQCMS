@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
         /// Unit of work to be used by the factory.
@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
             User currentUser,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             Group group)
         {
             _unitOfWork = unitOfWork;

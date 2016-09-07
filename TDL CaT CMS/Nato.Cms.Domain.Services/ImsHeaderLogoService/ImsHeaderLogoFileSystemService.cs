@@ -9,13 +9,14 @@ using System.Linq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using File = System.IO.File;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
     /// <summary>
     /// Service for working with IMS Header Logos.
     /// </summary>
-    public class ImsHeaderLogoFileSystemService : IImsHeaderLogoService
+    public class ImsHeaderLogoFileSystemService : IImsHeaderLogoFileService
     {
         /// <summary>
         /// Maximum width of a header image in pixels.

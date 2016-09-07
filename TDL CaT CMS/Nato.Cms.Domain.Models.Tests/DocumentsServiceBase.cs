@@ -147,7 +147,7 @@ namespace Nato.Cms.Domain.Models.Tests
             DocumentsService = new DocumentsService(
                 unitOfWorkMock.Object,
                 mockLogger.Object,
-                new Mock<IImsHeaderLogoService>().Object,
+                new Mock<IImsHeaderLogoFileService>().Object,
                 new Mock<IGroupLogoService>().Object,
                 new Mock<IDocumentRevisionService>().Object);
 

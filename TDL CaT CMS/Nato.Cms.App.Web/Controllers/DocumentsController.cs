@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
         /// Document revision service.
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler,
             IUrlService urlService,
             INotificationService notificationService,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)

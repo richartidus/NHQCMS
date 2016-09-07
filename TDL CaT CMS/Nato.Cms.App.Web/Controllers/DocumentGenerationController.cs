@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)

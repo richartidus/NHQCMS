@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private IImsHeaderLogoService m_imsHeaderLogoService;
+        private IImsHeaderLogoFileService m_imsHeaderLogoService;
 
         /// <summary>
         /// Factory that will build a view model for the Create AC/322 extension view.
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             User currentUser,
             Group sourceGroup,
             Ac322Document document,
-            IImsHeaderLogoService imsHeaderLogoService)
+            IImsHeaderLogoFileService imsHeaderLogoService)
             : base(unitOfWork, currentUser, sourceGroup)
         {
             if (document == null)
