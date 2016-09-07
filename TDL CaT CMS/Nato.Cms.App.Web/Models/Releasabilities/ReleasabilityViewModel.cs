@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Releasabilities
 {
@@ -21,6 +22,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// The name of the Releasability.
         /// </summary>
         [Required]
+        [MaxLength(Releasability.NameMaxLength, ErrorMessage = "{0} cannot exceed {1} characters.")]
         public string Name { get; set; }
 
         /// <summary>
