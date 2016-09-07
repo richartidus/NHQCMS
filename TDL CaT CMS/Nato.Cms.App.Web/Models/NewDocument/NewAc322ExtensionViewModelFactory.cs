@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -18,12 +19,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// The base Ac322 Document that the view model will be extending
         /// </summary>
-        private Ac322Document m_BaseAc322Document;
+        private Ac322Document _BaseAc322Document;
 
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private IImsHeaderLogoFileService m_imsHeaderLogoService;
+        private ImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
         /// Factory that will build a view model for the Create AC/322 extension view.
@@ -45,9 +46,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 throw new ArgumentNullException("document", "Document cannot be null.");
             }
 
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
 
-            m_BaseAc322Document = document;
+            _BaseAc322Document = document;
         }
 
         public override NewAc322ExtensionViewModel Build()
@@ -57,23 +58,23 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 CurrentUser,
                 SourceGroup);
             ViewModelBeingBuilt = documentViewFactory.Build();
-            ViewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
-            ViewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;
-            ViewModelBeingBuilt.SubType = m_BaseAc322Document.SubType;
-            ViewModelBeingBuilt.ActionOfficers.SelectedValuesString = string.Join(";", m_BaseAc322Document.ActionOfficers.Select(user => user.Id));
-            ViewModelBeingBuilt.ActionSheetRequired = m_BaseAc322Document.ActionSheetRequired;
-            ViewModelBeingBuilt.Addressee = m_BaseAc322Document.Addressee;
-            ViewModelBeingBuilt.ClassificationId = m_BaseAc322Document.Classification.Id;
-            ViewModelBeingBuilt.EndOfCommentOrSilence = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
-                ? m_BaseAc322Document.EndOfCommentOrSilence.Value.Date
+            ViewModelBeingBuilt.Ac322DocumentId = _BaseAc322Document.Id;
+            ViewModelBeingBuilt.ActionType = _BaseAc322Document.ActionType;
+            ViewModelBeingBuilt.SubType = _BaseAc322Document.SubType;
+            ViewModelBeingBuilt.ActionOfficers.SelectedValuesString = string.Join(";", _BaseAc322Document.ActionOfficers.Select(user => user.Id));
+            ViewModelBeingBuilt.ActionSheetRequired = _BaseAc322Document.ActionSheetRequired;
+            ViewModelBeingBuilt.Addressee = _BaseAc322Document.Addressee;
+            ViewModelBeingBuilt.ClassificationId = _BaseAc322Document.Classification.Id;
+            ViewModelBeingBuilt.EndOfCommentOrSilence = _BaseAc322Document.EndOfCommentOrSilence.HasValue
+                ? _BaseAc322Document.EndOfCommentOrSilence.Value.Date
                 : default(DateTime);
-            ViewModelBeingBuilt.FrenchTranslationRequired = m_BaseAc322Document.FrenchTranslationRequired;
-            ViewModelBeingBuilt.ReleasabilityId = m_BaseAc322Document.Releasability.Id;
-            ViewModelBeingBuilt.Remarks = m_BaseAc322Document.Remarks;
-            ViewModelBeingBuilt.Time = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
-                ? m_BaseAc322Document.EndOfCommentOrSilence.Value.ToShortTimeString()
+            ViewModelBeingBuilt.FrenchTranslationRequired = _BaseAc322Document.FrenchTranslationRequired;
+            ViewModelBeingBuilt.ReleasabilityId = _BaseAc322Document.Releasability.Id;
+            ViewModelBeingBuilt.Remarks = _BaseAc322Document.Remarks;
+            ViewModelBeingBuilt.Time = _BaseAc322Document.EndOfCommentOrSilence.HasValue
+                ? _BaseAc322Document.EndOfCommentOrSilence.Value.ToShortTimeString()
                 : null;
-            ViewModelBeingBuilt.Title = m_BaseAc322Document.Title;
+            ViewModelBeingBuilt.Title = _BaseAc322Document.Title;
             PopulateViewModelSelectLists();
             return ViewModelBeingBuilt;
         }
@@ -103,7 +104,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateImsHeaderLogos()
         {
             var ac322DocumentType = UnitOfWork.GetRepository<ImsDocumentType>().GetAc322DocumentType();
-            var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
+            var imsHeaderLogos = _imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
             ViewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }

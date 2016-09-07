@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -18,10 +19,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private IImsHeaderLogoFileService m_imsHeaderLogoService;
+        private ImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Factory that will build a view model for the generate AC/322 document view.
+        /// Initializes a new instance of the <see cref="NewAc322DocumentViewModelFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
@@ -30,10 +31,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             UnitOfWork unitOfWork,
             User currentUser,
             Group sourceGroup,
-            IImsHeaderLogoFileService imsHeaderLogoService)
+            ImsHeaderLogoService imsHeaderLogoService)
             : base(unitOfWork, currentUser, sourceGroup)
         {
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -90,7 +91,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateImsHeaderLogos()
         {
             var ac322DocumentType = UnitOfWork.GetRepository<ImsDocumentType>().GetAc322DocumentType();
-            var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
+            var imsHeaderLogos = _imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
             ViewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
