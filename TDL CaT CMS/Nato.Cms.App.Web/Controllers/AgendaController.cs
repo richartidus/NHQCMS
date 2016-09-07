@@ -946,8 +946,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Action = agendaActionItem.Action,
                     Deadline = agendaActionItem.Deadline,
                     SilentProcedure = agendaActionItem.SilentProcedure,
-                    IncludeAllActionees = agendaActionItem.IncludeAllActionees,
-                    MeetingRaisedAt = agendaActionItem.MeetingRaisedAt
+                    IncludeAllActionees = agendaActionItem.IncludeAllActionees
                 };
 
                 // Copy any explicitly included actionees if include all is false.

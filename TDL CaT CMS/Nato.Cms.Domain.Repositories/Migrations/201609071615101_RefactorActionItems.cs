@@ -2,7 +2,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 {
     using System;
     using System.Data.Entity.Migrations;
-    
+
     public partial class RefactorActionItems : DbMigration
     {
         public override void Up()
@@ -43,14 +43,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         IncludeAllActionees = c.Boolean(nullable: false),
                         Archived = c.Boolean(nullable: false),
                         CarriedOverFrom_Id = c.Int(),
-                        MeetingRaisedAt_Id = c.Int(),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.BaseActionItem", t => t.CarriedOverFrom_Id)
-                .ForeignKey("dbo.Meeting", t => t.MeetingRaisedAt_Id)
-                .Index(t => t.CarriedOverFrom_Id)
-                .Index(t => t.MeetingRaisedAt_Id);
-            
+                .Index(t => t.CarriedOverFrom_Id);
+
             CreateTable(
                 "dbo.RecordActionItemResponse",
                 c => new
@@ -69,7 +66,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.CreatedBy_Id)
                 .Index(t => t.RecordActionItem_Id)
                 .Index(t => t.Revision_Id);
-            
+
             CreateTable(
                 "dbo.BaseActionItemDocumentOwnerExplicitlyIncluded",
                 c => new
@@ -82,7 +79,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.DocumentOwner", t => t.DocumentOwner_Id, cascadeDelete: true)
                 .Index(t => t.BaseActionItem_Id)
                 .Index(t => t.DocumentOwner_Id);
-            
+
             CreateTable(
                 "dbo.BaseActionItemDocumentOwnerSelfExempt",
                 c => new
@@ -95,7 +92,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.DocumentOwner", t => t.DocumentOwner_Id, cascadeDelete: true)
                 .Index(t => t.BaseActionItem_Id)
                 .Index(t => t.DocumentOwner_Id);
-            
+
             CreateTable(
                 "dbo.AgendaActionItem",
                 c => new
@@ -108,7 +105,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.AgendaItem", t => t.AgendaItem_Id, cascadeDelete: true)
                 .Index(t => t.Id)
                 .Index(t => t.AgendaItem_Id);
-            
+
             CreateTable(
                 "dbo.RecordActionItem",
                 c => new
@@ -123,13 +120,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.ReportAgendaItem", t => t.ReportAgendaItem_Id, cascadeDelete: true)
                 .Index(t => t.Id)
                 .Index(t => t.ReportAgendaItem_Id);
-            
+
             DropTable("dbo.MeetingActionItem");
             DropTable("dbo.ActionItem");
             DropTable("dbo.ActionItemNations");
             DropTable("dbo.ActionItemResponse");
         }
-        
+
         public override void Down()
         {
             CreateTable(
@@ -144,7 +141,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         IntroducedAtMeeting_Id = c.Int(),
                     })
                 .PrimaryKey(t => t.Id);
-            
+
             CreateTable(
                 "dbo.ActionItemNations",
                 c => new
@@ -156,7 +153,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id);
-            
+
             CreateTable(
                 "dbo.ActionItem",
                 c => new
@@ -167,7 +164,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id);
-            
+
             CreateTable(
                 "dbo.MeetingActionItem",
                 c => new
@@ -188,7 +185,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         IntroducedAtMeeting_Id = c.Int(),
                     })
                 .PrimaryKey(t => t.Id);
-            
+
             DropForeignKey("dbo.RecordActionItem", "ReportAgendaItem_Id", "dbo.ReportAgendaItem");
             DropForeignKey("dbo.RecordActionItem", "Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.AgendaActionItem", "AgendaItem_Id", "dbo.AgendaItem");
@@ -198,7 +195,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.RecordActionItemResponse", "CreatedBy_Id", "dbo.User");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerSelfExempt", "DocumentOwner_Id", "dbo.DocumentOwner");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerSelfExempt", "BaseActionItem_Id", "dbo.BaseActionItem");
-            DropForeignKey("dbo.BaseActionItem", "MeetingRaisedAt_Id", "dbo.Meeting");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", "DocumentOwner_Id", "dbo.DocumentOwner");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", "BaseActionItem_Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.BaseActionItem", "CarriedOverFrom_Id", "dbo.BaseActionItem");
@@ -213,7 +209,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.RecordActionItemResponse", new[] { "Revision_Id" });
             DropIndex("dbo.RecordActionItemResponse", new[] { "RecordActionItem_Id" });
             DropIndex("dbo.RecordActionItemResponse", new[] { "CreatedBy_Id" });
-            DropIndex("dbo.BaseActionItem", new[] { "MeetingRaisedAt_Id" });
             DropIndex("dbo.BaseActionItem", new[] { "CarriedOverFrom_Id" });
             DropTable("dbo.RecordActionItem");
             DropTable("dbo.AgendaActionItem");

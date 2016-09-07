@@ -101,17 +101,15 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Populates properties which associate the item with a <see cref="ReportAgendaItem"/> and
-        /// <see cref="Meeting"/>.
+        /// Populates properties which associate the item with a <see cref="ReportAgendaItem"/>.
         /// </summary>
         private void PopulateAssociations()
         {
             var reportAgendaItemRaisedAgainst = _reportAgendaItemService.Get(_viewModel.ReportAgendaItemId);
 
             _recordActionItem.ReportAgendaItem = reportAgendaItemRaisedAgainst;
-            _recordActionItem.MeetingRaisedAt = reportAgendaItemRaisedAgainst.Report_Section_Header.Report.Meeting;
             _recordActionItem.Number = reportAgendaItemRaisedAgainst.Report_Section_Header.Report.GetNextRecordActionItemNumber(
-                _recordActionItem.MeetingRaisedAt);
+                _recordActionItem.GetMeetingRaisedAt());
         }
 
         /// <summary>

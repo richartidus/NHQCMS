@@ -43,39 +43,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IsInitialRaising"/> returns true if the item is the initial raising.
-        /// </summary>
-        [TestMethod]
-        public void IsInitialRaising_Initial_True()
-        {
-            // Gets the action item to run the test on.
-            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            // Set the meeting raised at to be the same as the meeting the item belongs to.
-            actionItem.MeetingRaisedAt = actionItem.Meeting;
-
-            // Make sure this is the initial meeting.
-            Assert.IsTrue(actionItem.IsInitialRaising);
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IsInitialRaising"/> returns false if the item is not the initial
-        /// raising.
-        /// </summary>
-        [TestMethod]
-        public void IsInitialRaising_NotInitial_False()
-        {
-            // Gets the action item to run the test on.
-            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            // Set the meeting raised at to be a different meeting to the meeting the item belongs to.
-            actionItem.MeetingRaisedAt = MeetingModels.GetValidMeeting(99999);
-
-            // Make sure this is the initial meeting.
-            Assert.IsFalse(actionItem.IsInitialRaising);
-        }
-
-        /// <summary>
         /// Ensures that <see cref="RecordActionItem.State"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]

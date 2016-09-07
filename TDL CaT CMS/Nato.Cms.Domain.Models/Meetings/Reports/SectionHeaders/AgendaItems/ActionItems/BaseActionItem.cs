@@ -53,10 +53,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <remarks>
         /// An Action Item is formatted in the following way:
         ///     xx/yy where:
-        ///     xx is the <see cref="MeetingRaisedAt"/> number where the item was originally raised.
+        ///     xx is the <see cref="GetMeetingRaisedAt"/> number where the item was originally raised.
         ///     yy is <see cref="Number"/>.
         /// </remarks>
-        public string FormattedNumber => $"{MeetingRaisedAt.Number:D2}/{Number:D2}";
+        public string FormattedNumber => $"{GetMeetingRaisedAt().Number:D2}/{Number:D2}";
 
         /// <summary>
         /// Gets or sets the description of the action to be taken.
@@ -178,7 +178,17 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the <see cref="Meeting"/> the item was originally raised at.
         /// </summary>
-        public virtual Meeting MeetingRaisedAt { get; set; }
+        public Meeting GetMeetingRaisedAt()
+        {
+            var meetingRaisedAt = Meeting;
+
+            if (CarriedOverFrom != null)
+            {
+                meetingRaisedAt = CarriedOverFrom.GetMeetingRaisedAt();
+            }
+
+            return meetingRaisedAt;
+        }
 
         /// <summary>
         /// Gets or sets the <see cref="BaseActionItem"/> that this item carried over.
@@ -192,14 +202,14 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Used to determine if this is the initial raising of the item (i.e. this is a newly raised item) or if the
         /// item is a copy of an item from an earlier item.
         /// </remarks>
-        public bool IsInitialRaising => Meeting.Id == MeetingRaisedAt.Id;
+        public bool IsInitialRaising => Meeting.Id == GetMeetingRaisedAt().Id;
 
         /// <summary>
         /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
         /// <param name="actionee">Actionee that is self-exempting.</param>
         /// <remarks>
-        /// If actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> they will be removed.
+        /// If actionee is currently in <see cref="ExplicitlyIncludedActionees"/> they will be removed.
         /// </remarks>
         public void SelfExemptActionee(DocumentOwner actionee)
         {

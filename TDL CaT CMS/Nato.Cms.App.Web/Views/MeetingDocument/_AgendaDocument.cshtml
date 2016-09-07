@@ -84,7 +84,7 @@
                 {
                     if (actionItem.IsInitialRaising)
                     {
-                        <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
                             <strong>
                                 New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.FormattedNumber
                             </strong>
@@ -92,7 +92,7 @@
                     }
                     else
                     {
-                        <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
                             @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.FormattedNumber
                         </li>
                     }

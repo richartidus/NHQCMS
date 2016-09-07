@@ -123,28 +123,6 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
 
         /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets the
-        /// <see cref="BaseActionItem.MeetingRaisedAt"/> property.
-        /// </summary>
-        [TestMethod]
-        public void Build_Valid_SetsMeetingRaisedAt()
-        {
-            var expectedReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            var expectedMeetingRaisedAt = expectedReportAgendaItem.Report_Section_Header.Report.Meeting;
-
-            var viewModel = GetValidViewModel();
-            viewModel.ReportAgendaItemId = expectedReportAgendaItem.Id;
-
-            var builder = GetBuilderWithMocks();
-
-            var recordActionItem = builder
-                .SetViewModel(viewModel)
-                .Build();
-
-            Assert.AreEqual(expectedMeetingRaisedAt.Id, recordActionItem.MeetingRaisedAt.Id);
-        }
-
-        /// <summary>
-        /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets the
         /// <see cref="BaseActionItem.IncludeAllActionees"/> property.
         /// </summary>
         [TestMethod]

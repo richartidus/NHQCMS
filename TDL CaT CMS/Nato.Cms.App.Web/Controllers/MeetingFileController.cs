@@ -414,12 +414,12 @@ namespace Nato.Cms.App.Web.Controllers
                 "ActionItem",
                 new XElement("Id", recordActionItem.Id),
                 new XElement("Reference", recordActionItem.FormattedNumber),
-                new XElement("MeetingRaised", recordActionItem.MeetingRaisedAt.Id),
+                new XElement("MeetingRaised", recordActionItem.GetMeetingRaisedAt().Id),
                 new XElement("ActionItemSub", recordActionItem.Id),
                 new XElement("Description", recordActionItem.Action),
                 new XElement("Deadline", recordActionItem.Deadline.ToString("dd-MMM-yyyy")),
                 new XElement("SilenceProcedure", recordActionItem.SilentProcedure),
-                new XElement("MeetingRaisedNumber", recordActionItem.MeetingRaisedAt.Number),
+                new XElement("MeetingRaisedNumber", recordActionItem.GetMeetingRaisedAt().Number),
                 new XElement("Status", recordActionItem.Status.ToString()));
 
             XElement Actionees = new XElement("Actionees");

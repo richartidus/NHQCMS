@@ -252,8 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Action = recordActionItem.Action,
                             Deadline = recordActionItem.Deadline,
                             SilentProcedure = recordActionItem.SilentProcedure,
-                            IncludeAllActionees = recordActionItem.IncludeAllActionees,
-                            MeetingRaisedAt = recordActionItem.MeetingRaisedAt
+                            IncludeAllActionees = recordActionItem.IncludeAllActionees
                         };
 
                         // Copy any explicitly included actionees if include all is false.
