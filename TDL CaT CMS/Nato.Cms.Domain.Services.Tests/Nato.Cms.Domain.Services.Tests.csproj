@@ -119,6 +119,7 @@
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />
     <Compile Include="EntityServices\CommunityServiceTests.cs" />
     <Compile Include="EntityServices\GroupServiceTests.cs" />
+    <Compile Include="EntityServices\ImsHeaderLogoSeviceTests.cs" />
     <Compile Include="EntityServices\LogServiceTests.cs" />
     <Compile Include="EntityServices\MilitaryServiceServiceTests.cs" />
     <Compile Include="EntityServices\NationServiceTests.cs" />
