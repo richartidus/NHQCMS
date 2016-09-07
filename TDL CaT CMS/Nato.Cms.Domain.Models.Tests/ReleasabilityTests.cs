@@ -4,18 +4,18 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
-    /// Tests for the Releasability model
+    /// Tests for the <see cref="Releasability"/> model.
     /// </summary>
     [TestClass]
-    public class Releasability_Tests
+    public class ReleasabilityTests
     {
         /// <summary>
-        /// Makes sure the constructor correctly sets values
+        /// Makes sure the constructor correctly sets values.
         /// </summary>
         [TestMethod]
-        public void ReleasabilityConstructor_Test()
+        public void Constructor_Valid_SetsName()
         {
-            var expectedName = "Releasable to EAPC";
+            const string expectedName = "Releasable to EAPC";
 
             var releasability = new Releasability(expectedName);
 
@@ -23,10 +23,10 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Make sure blank names throw an exception
+        /// Make sure blank values passed to <see cref="Releasability.Name"/> throw an exception.
         /// </summary>
         [TestMethod]
-        public void InvalidName_Test()
+        public void Name_Empty_Throws()
         {
             var invalidNames = new[] { string.Empty, string.Empty };
 
@@ -44,12 +44,12 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Makes sure the Name property can be changed
+        /// Makes sure the <see cref="Releasability.Name"/> property can be changed.
         /// </summary>
         [TestMethod]
-        public void SetName_Test()
+        public void Name_Valid_Sets()
         {
-            var expectedNewName = "Releasable to EAPC";
+            const string expectedNewName = "Releasable to EAPC";
 
             var releasability = new Releasability("Releasable to PfP");
             releasability.Name = expectedNewName;
@@ -58,12 +58,12 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the Name property
+        /// Make sure white space is correctly trimmed from the <see cref="Releasability.Name"/> property.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnName_Test()
+        public void Name_WithWhitespace_Trims()
         {
-            var expectedValue = "Releasable to EAPC";
+            const string expectedValue = "Releasable to EAPC";
             var untrimmedValues = new[]
             {
                 " Releasable to EAPC",
