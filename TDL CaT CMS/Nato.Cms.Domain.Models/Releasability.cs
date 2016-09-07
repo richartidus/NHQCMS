@@ -31,7 +31,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         protected Releasability()
         {
-            OriginatorsChoice = false;
         }
 
         /// <summary>
@@ -46,7 +45,6 @@ namespace Nato.Cms.Domain.Models
         public Releasability(string name, int id = default(int))
             : base(id)
         {
-            OriginatorsChoice = false;
             Name = name;
 
             Communities = new List<Community>();
