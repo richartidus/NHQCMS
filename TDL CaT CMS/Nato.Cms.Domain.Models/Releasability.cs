@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -9,6 +10,11 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public class Releasability : DataStoreEntityBase
     {
+        /// <summary>
+        /// Maximum allowed length for <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 60;
+
         /// <summary>
         /// The name of the None releasability.
         /// Used in checks to see if releasability should be added to a document template.
@@ -64,6 +70,12 @@ namespace Nato.Cms.Domain.Models
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("Name");
+                }
+
+                // Ensure value is not too long.
+                if (value.Length > NameMaxLength)
+                {
+                    throw new ModelInvalidException(nameof(Name), $"Cannot exceed {NameMaxLength} characters.");
                 }
 
                 m_name = value;

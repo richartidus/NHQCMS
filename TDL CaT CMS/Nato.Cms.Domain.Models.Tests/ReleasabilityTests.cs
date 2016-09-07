@@ -1,5 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -77,6 +79,30 @@ namespace Nato.Cms.Domain.Models.Tests
                 var releasability = new Releasability("Test");
                 releasability.Name = untrimmedValue;
                 Assert.AreEqual(expectedValue, releasability.Name);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="Releasability.Name"/> throws if provided a value that exceeds
+        /// <see cref="Releasability.NameMaxLength"/>.
+        /// </summary>
+        [TestMethod]
+        public void Name_ExceedsMaxLength_Throws()
+        {
+            // Create a name that is longer than the allowed length.
+            var longName = new string('a', Releasability.NameMaxLength + 1);
+            var releasability = ReleasabilityModels.GetValidReleasability();
+
+            try
+            {
+                // Attempt to set the name longer than allowed.
+                releasability.Name = longName;
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                // Assert the model errors contains the error for the property.
+                Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(Releasability.Name)));
             }
         }
     }
