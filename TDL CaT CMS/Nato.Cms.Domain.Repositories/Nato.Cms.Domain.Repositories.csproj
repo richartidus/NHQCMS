@@ -117,9 +117,9 @@
     <Compile Include="Migrations\201608031347492_AddStartDateToDocumentCollaboration.Designer.cs">
       <DependentUpon>201608031347492_AddStartDateToDocumentCollaboration.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201609071451244_RefactorActionItem.cs" />
-    <Compile Include="Migrations\201609071451244_RefactorActionItem.Designer.cs">
-      <DependentUpon>201609071451244_RefactorActionItem.cs</DependentUpon>
+    <Compile Include="Migrations\201609071534327_RefactorActionItems.cs" />
+    <Compile Include="Migrations\201609071534327_RefactorActionItems.Designer.cs">
+      <DependentUpon>201609071534327_RefactorActionItems.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -245,8 +245,8 @@
     <EmbeddedResource Include="Migrations\201608031347492_AddStartDateToDocumentCollaboration.resx">
       <DependentUpon>201608031347492_AddStartDateToDocumentCollaboration.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201609071451244_RefactorActionItem.resx">
-      <DependentUpon>201609071451244_RefactorActionItem.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201609071534327_RefactorActionItems.resx">
+      <DependentUpon>201609071534327_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

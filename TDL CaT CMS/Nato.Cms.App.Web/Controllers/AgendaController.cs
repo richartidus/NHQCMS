@@ -941,6 +941,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var convertedRecordActionItem = new RecordActionItem
                 {
+                    CarriedOverFrom = agendaActionItem,
                     Number = agendaActionItem.Number,
                     Action = agendaActionItem.Action,
                     Deadline = agendaActionItem.Deadline,

@@ -181,6 +181,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public virtual Meeting MeetingRaisedAt { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="BaseActionItem"/> that this item carried over.
+        /// </summary>
+        public virtual BaseActionItem CarriedOverFrom { get; set; }
+
+        /// <summary>
         /// Gets a value indicating whether this instance of the item is the initial raising of the item.
         /// </summary>
         /// <remarks>
