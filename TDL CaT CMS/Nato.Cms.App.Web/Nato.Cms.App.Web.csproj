@@ -1146,7 +1146,6 @@
     <Content Include="Views\Home\TravelersInfo.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Index.cshtml" />
     <Content Include="Views\ImsHeaderLogo\New.cshtml" />
-    <Content Include="Views\ImsHeaderLogo\_DeleteHeaderLogoModal.cshtml" />
     <Content Include="Views\Logo\Index.cshtml" />
     <Content Include="Views\Logs\Index.cshtml" />
     <Content Include="Views\MeetingDocument\Action.cshtml" />
