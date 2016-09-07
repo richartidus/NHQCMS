@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 
 namespace Nato.Cms.Domain.Models
 {
-    public class ActionItemResponse : BoldItem
+    public class RecordActionItemResponse : BoldItem
     {
         [Required]
         [ForeignKey("User")]

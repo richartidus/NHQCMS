@@ -311,10 +311,10 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Get a valid item and clear its responses so only added test responses are tested.
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-            actionItem.ActionItemResponses = new List<ActionItemResponse>();
+            actionItem.ActionItemResponses = new List<RecordActionItemResponse>();
 
             // Create and add the response we expect to be in the model.
-            var expectedResponse = new ActionItemResponse
+            var expectedResponse = new RecordActionItemResponse
             {
                 User = UserModels.GetValidUser(),
                 Revision = RevisionModels.GetValidRevision(),

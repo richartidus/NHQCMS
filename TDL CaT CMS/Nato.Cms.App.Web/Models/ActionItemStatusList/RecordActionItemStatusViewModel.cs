@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// Gets or sets a list of received responses to the item.
         /// </summary>
         [DisplayName("Responses Received")]
-        public IEnumerable<ActionItemResponse> ResponsesReceived { get; set; }
+        public IEnumerable<RecordActionItemResponse> ResponsesReceived { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the user viewing the model can respond to the item.

@@ -3,11 +3,11 @@ using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    public class ActionItemResponseMap : EntityTypeConfiguration<ActionItemResponse>
+    public class RecordActionItemResponseMap : EntityTypeConfiguration<RecordActionItemResponse>
     {
-        public ActionItemResponseMap()
+        public RecordActionItemResponseMap()
         {
-            ToTable("ActionItemResponse");
+            ToTable("RecordActionItemResponse");
             HasKey(actionItemResponse => actionItemResponse.Id);
 
             HasRequired(actionItemResponse => actionItemResponse.RecordActionItem);

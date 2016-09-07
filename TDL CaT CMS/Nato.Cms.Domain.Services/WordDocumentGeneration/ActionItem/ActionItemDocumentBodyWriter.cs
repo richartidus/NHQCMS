@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
     {
         private readonly IActionItemReferenceWriter m_referenceWriter;
 
-        private readonly IActionItemResponseWriter m_responseWriter;
+        private readonly IRecordActionItemResponseWriter m_responseWriter;
 
         private XDocument m_aiXmlReport = default(XDocument);
 
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
         public ActionItemDocumentBodyWriter(
             IActionItemReferenceWriter referenceWriter,
-            IActionItemResponseWriter responseWriter,
+            IRecordActionItemResponseWriter responseWriter,
             UnitOfWork unitOfWork,
             User currentUser,
             bool withLinks = false)

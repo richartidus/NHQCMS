@@ -117,9 +117,9 @@
     <Compile Include="Migrations\201608031347492_AddStartDateToDocumentCollaboration.Designer.cs">
       <DependentUpon>201608031347492_AddStartDateToDocumentCollaboration.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201608251418498_RefactorActionItems.cs" />
-    <Compile Include="Migrations\201608251418498_RefactorActionItems.Designer.cs">
-      <DependentUpon>201608251418498_RefactorActionItems.cs</DependentUpon>
+    <Compile Include="Migrations\201609071254481_RefactorActionItems.cs" />
+    <Compile Include="Migrations\201609071254481_RefactorActionItems.Designer.cs">
+      <DependentUpon>201609071254481_RefactorActionItems.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -132,7 +132,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
-    <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
+    <Compile Include="ModelMapping\RecordActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
@@ -245,8 +245,8 @@
     <EmbeddedResource Include="Migrations\201608031347492_AddStartDateToDocumentCollaboration.resx">
       <DependentUpon>201608031347492_AddStartDateToDocumentCollaboration.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201608251418498_RefactorActionItems.resx">
-      <DependentUpon>201608251418498_RefactorActionItems.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201609071254481_RefactorActionItems.resx">
+      <DependentUpon>201609071254481_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

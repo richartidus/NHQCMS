@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWrite
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
-    internal class StandardActionItemResponseWriter : IActionItemResponseWriter
+    internal class StandardRecordActionItemResponseWriter : IRecordActionItemResponseWriter
     {
         private const string m_refStyleId = "standardAiResponse";
 
@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
         private WordprocessingDocumentFacade m_wordDocument;
 
-        public StandardActionItemResponseWriter(XDocument aiReport)
+        public StandardRecordActionItemResponseWriter(XDocument aiReport)
         {
             m_aiReport = aiReport;
         }
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
                             var paragraph = default(Paragraph);
 
                             int responseId = int.Parse(response.Element("Id").Value);
-                            var actionItemResponse = unitOfWork.GetRepository<ActionItemResponse>().Get(responseId);
+                            var actionItemResponse = unitOfWork.GetRepository<RecordActionItemResponse>().Get(responseId);
 
                             var groupsMeeting =
                                 unitOfWork.GetRepository<Meeting>()
@@ -115,31 +115,31 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             return result;
         }
 
-        private Paragraph CreateParagraph(ActionItemResponse actionItemResponse, Meeting currentMeeting, bool withLinks)
+        private Paragraph CreateParagraph(RecordActionItemResponse recordActionItemResponse, Meeting currentMeeting, bool withLinks)
         {
             var returnValue = default(Paragraph);
 
-            string directory = FileLocationHelper.DetermineDocumentType(actionItemResponse, currentMeeting);
+            string directory = FileLocationHelper.DetermineDocumentType(recordActionItemResponse, currentMeeting);
 
             var fileLocationRelativeToDocument = string.Format(
                 @"../../{0}/{1}",
                 directory,
-                actionItemResponse.Revision.PublishedFile.FullFileName);
+                recordActionItemResponse.Revision.PublishedFile.FullFileName);
             var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id),
+                string.Format("{0}#{1}", fileLocationRelativeToDocument, recordActionItemResponse.Id),
                 UriKind.RelativeOrAbsolute);
             var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
                 fileUri,
                 true,
-                "rr" + actionItemResponse.Id.ToString());
+                "rr" + recordActionItemResponse.Id.ToString());
 
-            var text = new Text(actionItemResponse.Revision.DocumentNumberForRevision);
+            var text = new Text(recordActionItemResponse.Revision.DocumentNumberForRevision);
             var run = new Run();
             var runProperties = new RunProperties();
             var colour = new Color { Val = "242990" };
             var bold = new Bold();
 
-            if (actionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
+            if (recordActionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
             {
                 runProperties.Append(bold);
             }

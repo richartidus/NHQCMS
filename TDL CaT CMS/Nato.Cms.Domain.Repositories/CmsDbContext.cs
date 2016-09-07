@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
-            modelBuilder.Configurations.Add(new ActionItemResponseMap());
+            modelBuilder.Configurations.Add(new RecordActionItemResponseMap());
             modelBuilder.Configurations.Add(new FileTypeMap());
             modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
             modelBuilder.Configurations.Add(new DocumentCollaborationMap());

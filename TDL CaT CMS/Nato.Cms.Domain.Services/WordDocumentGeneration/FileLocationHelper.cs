@@ -11,16 +11,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <summary>
         /// Figure out the directory for the hyperlink
         /// </summary>
-        /// <param name="actionItemResponse"></param>
+        /// <param name="recordActionItemResponse"></param>
         /// <returns></returns>
-        public static string DetermineDocumentType(ActionItemResponse actionItemResponse, Meeting currentMeeting)
+        public static string DetermineDocumentType(RecordActionItemResponse recordActionItemResponse, Meeting currentMeeting)
         {
             string directory = string.Empty;
 
             // Is it a Change Proposal?
-            if (actionItemResponse.Revision.Document is ChangeProposal)
+            if (recordActionItemResponse.Revision.Document is ChangeProposal)
             {
-                var changeProposal = (ChangeProposal)actionItemResponse.Revision.Document;
+                var changeProposal = (ChangeProposal)recordActionItemResponse.Revision.Document;
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
@@ -32,9 +32,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             }
 
             // Is it a Comment Sheet?
-            if (actionItemResponse.Revision.Document is CommentSheet)
+            if (recordActionItemResponse.Revision.Document is CommentSheet)
             {
-                if (!actionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
+                if (!recordActionItemResponse.ItemWasAddedAtMeeting(currentMeeting))
                 {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets;
                 }
@@ -44,9 +44,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 }
             }
 
-            if (actionItemResponse.Revision.Document is Paper)
+            if (recordActionItemResponse.Revision.Document is Paper)
             {
-                var paper = (Paper)actionItemResponse.Revision.Document;
+                var paper = (Paper)recordActionItemResponse.Revision.Document;
                 var paperType = PaperType.Undefined;
 
                 if (Enum.IsDefined(typeof(PaperType), paper.Type.Id))

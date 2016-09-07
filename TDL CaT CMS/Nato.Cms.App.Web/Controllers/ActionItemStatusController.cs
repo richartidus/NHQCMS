@@ -261,7 +261,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meetingListHelper = new MeetingListHelper();
             var meetings = meetingListHelper.GetListOfNewMeetingsForGroup(meeting.Group);
-            var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
+            var actionItems = CreateRecordActionItemResponseViewModel(actionItemsForMeeting);
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems,
@@ -278,7 +278,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="recordActionItemsForMeeting">Domain model for Action Items.</param>
         /// <returns>View model list.</returns>
-        private IEnumerable<RecordActionItemStatusViewModel> CreateActionItemResponseViewModel(
+        private IEnumerable<RecordActionItemStatusViewModel> CreateRecordActionItemResponseViewModel(
             IEnumerable<RecordActionItem> recordActionItemsForMeeting)
         {
             var recordActionItemStatusListViewModels = new List<RecordActionItemStatusViewModel>();
@@ -315,7 +315,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool DoesResponseAlreadyExist(AddResponseViewModel viewModel)
         {
             var result = default(bool);
-            var documents = GetRepository<ActionItemResponse>()
+            var documents = GetRepository<RecordActionItemResponse>()
                 .Get(r => r.RecordActionItem.Id == viewModel.ActionItemId);
             foreach (var document in documents)
             {
@@ -438,7 +438,7 @@ namespace Nato.Cms.App.Web.Controllers
         private List<RevisionViewModel> GetDocumentNamesSubmittedForActionItem(int actionItemId)
         {
             var returnable = new List<RevisionViewModel>();
-            var result = GetRepository<ActionItemResponse>()
+            var result = GetRepository<RecordActionItemResponse>()
                 .Get(air => air.RecordActionItem.Id == actionItemId)
                 .OrderBy(air => air.Revision.Document.Title)
                 .ToList();
@@ -522,14 +522,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var actionItem = GetRepository<RecordActionItem>().Get(viewModel.ActionItemId);
 
-            var response = new ActionItemResponse
+            var response = new RecordActionItemResponse
             {
                 UserId = GetCurrentUser().Id,
                 RecordActionItem = actionItem,
                 RevisionId = viewModel.RevisionId,
                 IntroducedAtMeeting = actionItem.Meeting
             };
-            GetRepository<ActionItemResponse>().Save(response);
+            GetRepository<RecordActionItemResponse>().Save(response);
         }
 
         /// <summary>
