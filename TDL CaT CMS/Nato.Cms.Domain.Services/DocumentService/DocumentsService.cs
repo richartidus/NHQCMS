@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
         /// Logger used by the service.
@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService)
         {

@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new IMS header logo controller.
@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ImsHeaderLogoController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IImsHeaderLogoService imsHeaderLogoService)
+            IImsHeaderLogoFileService imsHeaderLogoService)
             : base(logger, unitOfWork)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;

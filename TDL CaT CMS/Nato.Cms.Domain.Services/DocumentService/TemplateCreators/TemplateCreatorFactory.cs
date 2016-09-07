@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
 
         /// <summary>
         /// Context the template creator will use to access SharePoint.
@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             string contentTypeId,
             DocumentModel documentModel,
             Revision unpublishedRevision,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
         {
             m_sharePointContext = sharePointContext;

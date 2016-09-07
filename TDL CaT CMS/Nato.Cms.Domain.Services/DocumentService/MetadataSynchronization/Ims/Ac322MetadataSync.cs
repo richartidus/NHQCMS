@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     {
         private readonly ImsHeaderLogo m_headerLogo;
 
-        private readonly IImsHeaderLogoService m_headerLogoService;
+        private readonly IImsHeaderLogoFileService m_headerLogoService;
 
         /// <summary>
         /// Model containing the CMS metadata to sync.
@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         public Ac322MetadataSync(
             Revision ac322Revision,
             Ac322OpenXmlWordprocessingMetadataHandler xmlHandler,
-            IImsHeaderLogoService headerLogoService,
+            IImsHeaderLogoFileService headerLogoService,
             ImsHeaderLogo headerLogo)
             : base(ac322Revision, xmlHandler)
         {

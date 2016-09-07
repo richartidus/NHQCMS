@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.Domain.Services.Tests
 {
     /// <summary>
-    /// Tests for Deleting IMS Logo Headers with the <see cref="IImsHeaderLogoService"/>
+    /// Tests for Deleting IMS Logo Headers with the <see cref="IImsHeaderLogoFileService"/>
     /// </summary>
     [TestClass]
     public class DeleteImsHeaderLogoTests
@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
             imsHeaderLogoRepository.Setup(ims => ims.Delete(Id))
                 .Callback(() => itemWasDeletedFromDatabase = true);
-            IImsHeaderLogoService imsHeaderLogoService =
+            IImsHeaderLogoFileService imsHeaderLogoService =
                 new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
 
             imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject(), new Mock<IFileSystem>().Object);
@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             bool itemWasDeletedFromFileSystem = false;
             var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
-            IImsHeaderLogoService imsHeaderLogoService =
+            IImsHeaderLogoFileService imsHeaderLogoService =
                 new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
             var mockFileSystem = new Mock<IFileSystem>();
             mockFileSystem.Setup(IO => IO.Delete(FileLocation))
