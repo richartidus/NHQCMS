@@ -4,6 +4,9 @@ using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
+    /// <summary>
+    /// Interface for interaction with the file system for a <see cref="ImsHeaderLogo"/>.
+    /// </summary>
     public interface IImsHeaderLogoFileService
     {
         /// <summary>
