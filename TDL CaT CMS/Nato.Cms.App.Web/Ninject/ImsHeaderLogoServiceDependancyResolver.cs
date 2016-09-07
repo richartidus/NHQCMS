@@ -1,6 +1,6 @@
 ﻿using System.Web.Configuration;
 using System.Web.Hosting;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject

@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;

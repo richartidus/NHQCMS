@@ -2,7 +2,7 @@
 using System.IO;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
+namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
 {
     /// <summary>
     /// Interface for interaction with the file system for a <see cref="ImsHeaderLogo"/>.

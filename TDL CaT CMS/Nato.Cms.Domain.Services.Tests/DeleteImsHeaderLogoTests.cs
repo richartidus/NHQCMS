@@ -1,7 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.Tests
@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.Tests
     public class DeleteImsHeaderLogoTests
     {
         /// <summary>
-        /// Path used when constructing an <see cref="ImsHeaderLogoFileSystemService"/>
+        /// Path used when constructing an <see cref="ImsHeaderLogoFileSystemService.ImsHeaderLogoFileSystemService"/>
         /// </summary>
         private const string Path = @"test/path\somewhere";
 
@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.Tests
             imsHeaderLogoRepository.Setup(ims => ims.Delete(Id))
                 .Callback(() => itemWasDeletedFromDatabase = true);
             IImsHeaderLogoFileService imsHeaderLogoService =
-                new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
+                new ImsHeaderLogoFileSystemService.ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
 
             imsHeaderLogoService.DeleteImsHeaderLogo(GetExampleImsHeaderLogoObject(), new Mock<IFileSystem>().Object);
 
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Tests
             bool itemWasDeletedFromFileSystem = false;
             var imsHeaderLogoRepository = new Mock<GenericRepository<ImsHeaderLogo>>();
             IImsHeaderLogoFileService imsHeaderLogoService =
-                new ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
+                new ImsHeaderLogoFileSystemService.ImsHeaderLogoFileSystemService(imsHeaderLogoRepository.Object, Path);
             var mockFileSystem = new Mock<IFileSystem>();
             mockFileSystem.Setup(IO => IO.Delete(FileLocation))
                 .Callback(() => itemWasDeletedFromFileSystem = true);

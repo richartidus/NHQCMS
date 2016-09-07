@@ -6,12 +6,11 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 using File = System.IO.File;
-using Nato.Cms.Domain.Services.EntityServices;
 
-namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
+namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
 {
     /// <summary>
     /// Service for working with IMS Header Logos.
