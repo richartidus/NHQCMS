@@ -60,17 +60,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         }
 
         /// <summary>
-        /// Gets header logos for an IMS document type.
-        /// </summary>
-        /// <param name="documentType">The IMS document type to get the header logos for.</param>
-        /// <returns>All header logos for the provided type.</returns>
-        public IEnumerable<ImsHeaderLogo> GetImsHeaderLogosForDocumentType(ImsDocumentType documentType)
-        {
-            return _imsHeaderLogoRepository.Get()
-                .Where(imsHeaderLogo => imsHeaderLogo.ImsDocumentType.Id == documentType.Id);
-        }
-
-        /// <summary>
         /// Creates and stores a new IMS header logo.
         /// </summary>
         /// <param name="headerLogo">The new ImsHeaderLogo to save.</param>

@@ -17,13 +17,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         Stream GetImsHeaderLogoStream(ImsHeaderLogo headerLogo);
 
         /// <summary>
-        /// Gets header logos for an IMS document type.
-        /// </summary>
-        /// <param name="documentType">The IMS document type to get the header logos for.</param>
-        /// <returns>All header logos for the provided type.</returns>
-        IEnumerable<ImsHeaderLogo> GetImsHeaderLogosForDocumentType(ImsDocumentType documentType);
-
-        /// <summary>
         /// Creates and stores a new IMS header logo.
         /// </summary>
         /// <param name="headerLogo">The new ImsHeaderLogo to save.</param>

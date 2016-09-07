@@ -1,5 +1,6 @@
 ﻿using System;
-using System.Web.ApplicationServices;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -30,6 +31,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
             }
 
             _fileService = fileService;
+        }
+
+        /// <summary>
+        /// Gets header logos for an IMS document type.
+        /// </summary>
+        /// <param name="documentType">The IMS document type to get the header logos for.</param>
+        /// <returns>All header logos for the provided type.</returns>
+        public IEnumerable<ImsHeaderLogo> GetImsHeaderLogosForDocumentType(ImsDocumentType documentType)
+        {
+            return UnitOfWork.GetRepository<ImsHeaderLogo>().Get()
+                .Where(imsHeaderLogo => imsHeaderLogo.ImsDocumentType.Id == documentType.Id);
         }
     }
 }
