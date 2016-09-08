@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
 
@@ -19,10 +20,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
+        private readonly ImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Creates a new IMS header logo controller.
+        /// Service to use when working with IMS header logo files.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImsHeaderLogoController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
@@ -33,7 +39,8 @@ namespace Nato.Cms.App.Web.Controllers
             IImsHeaderLogoFileService imsHeaderLogoService)
             : base(logger, unitOfWork)
         {
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
+            _imsHeaderLogoFileService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -92,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelStateException();
                 }
 
-                m_imsHeaderLogoService.CreateImsHeaderLogo(
+                _imsHeaderLogoFileService.CreateImsHeaderLogo(
                     submittedModel.ConvertToDomainModel(UnitOfWork),
                     submittedModel.HeaderLogoFile.InputStream);
                 result = RedirectToAction("Index");
