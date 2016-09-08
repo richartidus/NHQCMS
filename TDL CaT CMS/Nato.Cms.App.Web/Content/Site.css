@@ -464,3 +464,8 @@ input[type=file] {
     padding-top: 5px;
     padding-bottom: 5px;
 }
+
+.imsHeaderLogo-img-preview {
+    max-width: 800px;
+    max-height: 400px;
+}

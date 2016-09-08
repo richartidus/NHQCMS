@@ -120,6 +120,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of all archived <see cref="ImsHeaderLogo"/> entities.
+        /// </summary>
+        /// <returns>View containging archived <see cref="ImsHeaderLogo"/>.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedHeaderLogos = _imsHeaderLogoService
+                .GetArchivedEntities();
+
+            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(archivedHeaderLogos);
+
+            return View(viewModels);
+        }
+
+        /// <summary>
         /// Handles exceptions thrown when performing an ImsHeaderLogo form action.
         /// Adds appropriate error message to ModelState.
         /// </summary>
