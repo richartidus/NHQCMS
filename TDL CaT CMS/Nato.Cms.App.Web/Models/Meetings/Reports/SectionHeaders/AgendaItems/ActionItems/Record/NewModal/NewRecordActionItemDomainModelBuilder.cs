@@ -2,6 +2,7 @@
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -87,6 +88,15 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 throw new BuilderException(
                     $"{nameof(SetViewModel)} not called or set to null.",
                     nameof(SetViewModel));
+            }
+
+            // Ensure at least one actionee has been selected.
+            if (_viewModel.Actionees.IncludeAllActionees == false
+                && _viewModel.Actionees.ExplicitlyIncludedActionees.Items.Any(actionee => actionee.Checked) == false)
+            {
+                throw new ModelInvalidException(
+                    nameof(_viewModel.Actionees),
+                    "At lease one actionee must be included.");
             }
         }
 

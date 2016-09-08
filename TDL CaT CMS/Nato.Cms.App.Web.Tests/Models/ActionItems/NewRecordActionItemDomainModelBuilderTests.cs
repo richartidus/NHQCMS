@@ -59,6 +59,31 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         }
 
         /// <summary>
+        /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> throws if no actionees have been
+        /// selected.
+        /// </summary>
+        [TestMethod]
+        public void Build_NoActionees_Throws()
+        {
+            var viewModel = GetValidViewModel();
+            viewModel.Actionees.IncludeAllActionees = false;
+            viewModel.Actionees.ExplicitlyIncludedActionees = new ActioneeListViewModel();
+
+            var builder = GetBuilderWithMocks();
+            builder.SetViewModel(viewModel);
+
+            try
+            {
+                builder.Build();
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                CollectionAssert.Contains(exception.ModelErrors.Keys, nameof(NewRecordActionItemViewModel.Actionees));
+            }
+        }
+
+        /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets standard properties on
         /// <see cref="RecordActionItem"/>.
         /// </summary>
@@ -154,6 +179,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             var expectedActionee = NationModels.GetValidNation();
 
             var viewModel = GetValidViewModel();
+            viewModel.Actionees.IncludeAllActionees = false;
             viewModel.Actionees.ExplicitlyIncludedActionees.Items = new List<ActioneeListViewModelItem>
             {
                 new ActioneeListViewModelItem(expectedActionee) { Checked = true }
@@ -175,13 +201,15 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         [TestMethod]
         public void Build_Valid_IgnoresUncheckedActionees()
         {
-            var unexpectedActionee = NationModels.GetValidNation();
+            var actioneeModel = new ActioneeViewModel();
+            actioneeModel.ExplicitlyIncludedActionees.Items = new List<ActioneeListViewModelItem>
+            {
+                new ActioneeListViewModelItem(DocumentOwnerModels.GetValidSupportStaff()) { Checked = true },
+                new ActioneeListViewModelItem(NationModels.GetValidNation()) { Checked = false }
+            };
 
             var viewModel = GetValidViewModel();
-            viewModel.Actionees.ExplicitlyIncludedActionees.Items = new List<ActioneeListViewModelItem>
-            {
-                new ActioneeListViewModelItem(unexpectedActionee) { Checked = false }
-            };
+            viewModel.Actionees = actioneeModel;
 
             var builder = GetBuilderWithMocks();
 
@@ -189,7 +217,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
                 .SetViewModel(viewModel)
                 .Build();
 
-            CollectionAssert.DoesNotContain(recordActionItem.ExplicitlyIncludedActionees.ToList(), unexpectedActionee);
+            Assert.IsTrue(recordActionItem.ExplicitlyIncludedActionees.Count() == 1);
         }
 
         /// <summary>
@@ -229,11 +257,14 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         /// <returns>Valid view model.</returns>
         private static NewRecordActionItemViewModel GetValidViewModel()
         {
+            var actioneesModel = new ActioneeViewModel { IncludeAllActionees = true };
+
             return new NewRecordActionItemViewModel
             {
                 ReportAgendaItemId = ReportAgendaItemModels.GetValidReportAgendaItem().Id,
                 Action = "Test Action",
                 Deadline = DateTimeOffset.UtcNow.AddDays(1),
+                Actionees = actioneesModel,
                 SilentProcedure = true
             };
         }

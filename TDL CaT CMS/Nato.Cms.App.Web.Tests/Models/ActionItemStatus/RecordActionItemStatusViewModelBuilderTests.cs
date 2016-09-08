@@ -117,6 +117,9 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Get the domain model.
             var domainModel = RecordActionItemModels.GetValidRecordActionItem();
 
+            // Testing explicit actionees, so include all needs to be false.
+            domainModel.IncludeAllActionees = false;
+
             // Create a list of actionees we expect to be in the view model, and add them to the domain model.
             var expectedActionees = new DocumentOwner[]
             {

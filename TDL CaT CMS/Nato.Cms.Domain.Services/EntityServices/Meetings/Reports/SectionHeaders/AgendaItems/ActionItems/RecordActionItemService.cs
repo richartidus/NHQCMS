@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
@@ -32,6 +34,21 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
 
             recordActionItem.Status = newStatus;
             Save(recordActionItem);
+        }
+
+        /// <summary>
+        /// Validates an <see cref="RecordActionItem"/> before saving to the data store.
+        /// </summary>
+        /// <param name="entity">Model being validated</param>
+        /// <param name="modelErrors">Dictionary to add model errors to.</param>
+        protected override void Validate(RecordActionItem entity, Dictionary<string, string> modelErrors)
+        {
+            // Ensure that at least one actionee is included, either via IncludeAllActionees or an explicit inclusion.
+            if (entity.IncludeAllActionees == false
+                && entity.ExplicitlyIncludedActionees.Any() == false)
+            {
+                modelErrors.Add(string.Empty, "At least one actionee must be included.");
+            }
         }
     }
 }
