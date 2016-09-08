@@ -17,6 +17,11 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Existing domain model to construct the view model with.
+        /// </summary>
+        private ImsHeaderLogo _domainModel;
+
+        /// <summary>
         /// Existing view model to construct the view model with.
         /// </summary>
         private ImsHeaderLogoViewModel _viewModel;
@@ -31,6 +36,17 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
             {
                 throw new ArgumentNullException(nameof(unitOfWork), $"Unit of Work cannot be null.");
             }
+        }
+
+        /// <summary>
+        /// Set the domain model to construct a new view model with.
+        /// </summary>
+        /// <param name="domainModel">Domain model to construct the new view model with.</param>
+        /// <returns>Builder with the set options.</returns>
+        public ImsHeaderLogoViewModelBuilder WithDomainModel(ImsHeaderLogo domainModel)
+        {
+            _domainModel = domainModel;
+            return this;
         }
 
         /// <summary>
@@ -51,7 +67,16 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         public ImsHeaderLogoViewModel Build()
         {
             var documentTypes = _unitOfWork.GetRepository<ImsDocumentType>().Get();
-            var viewModel = _viewModel == null ? new ImsHeaderLogoViewModel() : _viewModel;
+            var viewModel = _viewModel ?? new ImsHeaderLogoViewModel();
+            if (_domainModel != null)
+            {
+                viewModel.Id = _domainModel.Id;
+                viewModel.ImageFileName = _domainModel.ImageFileName;
+                viewModel.ImsDocumentTypeId = _domainModel.ImsDocumentTypeId;
+                viewModel.ImsDocumentTypeName = _domainModel.ImsDocumentType.Name;
+                viewModel.DisplayName = _domainModel.DisplayName;
+            }
+
             viewModel.ImsDocumentTypes = new SelectList(documentTypes, "Id", "Name");
 
             return viewModel;

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -57,7 +58,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            return View("Index", GetViewModel());
+            var viewModels = GetRepository<ImsHeaderLogo>()
+                .Get()
+                .Select(logo => _imsHeaderLogoViewModelBuilder.WithDomainModel(logo).Build());
+
+            return View("Index", viewModels);
         }
 
         /// <summary>
@@ -69,7 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(int id)
         {
             var imsHeaderLogo = _imsHeaderLogoService.Get(id);
-            var viewModel = new ImsHeaderLogoViewModel(imsHeaderLogo);
+            var viewModel = _imsHeaderLogoViewModelBuilder
+                .WithDomainModel(imsHeaderLogo)
+                .Build();
 
             return View(viewModel);
         }
@@ -169,11 +176,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archived()
         {
             var archivedHeaderLogos = _imsHeaderLogoService
-                .GetArchivedEntities();
+                .GetArchivedEntities()
+                .Select(headerLogo => _imsHeaderLogoViewModelBuilder.WithDomainModel(headerLogo).Build());
 
-            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(archivedHeaderLogos);
-
-            return View(viewModels);
+            return View(archivedHeaderLogos);
         }
 
         /// <summary>
@@ -186,16 +192,6 @@ namespace Nato.Cms.App.Web.Controllers
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
                     viewModel => viewModel.HeaderLogoFile,
                     exceptionThrown.Message);
-        }
-
-        /// <summary>
-        /// Builds a View Model for the Index page
-        /// </summary>
-        private IEnumerable<ImsHeaderLogoViewModel> GetViewModel()
-        {
-            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
-
-            return viewModels;
         }
     }
 }
