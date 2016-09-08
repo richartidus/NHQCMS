@@ -43,9 +43,9 @@
                 <td>@item.ImsDocumentTypeName</td>
                 <td>
                     <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + item.ImageFileName)"
-                         alt="The @item.DisplayName header logo." class="max-width: 800px; max-height: 400px;"/>
+                         alt="The @item.DisplayName header logo." class="imsHeaderLogo-img-preview"/>
                 </td>
-                <td>
+                <td class="text-right">
                     @Html.ActionLink(
                         "Archive",
                         "Archive",
