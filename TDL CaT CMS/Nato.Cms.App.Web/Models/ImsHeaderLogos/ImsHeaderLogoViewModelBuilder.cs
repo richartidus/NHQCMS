@@ -36,6 +36,8 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
             {
                 throw new ArgumentNullException(nameof(unitOfWork), $"Unit of Work cannot be null.");
             }
+
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
