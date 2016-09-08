@@ -83,6 +83,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reinstate an existing <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the header logo to reinstate.</param>
+        /// <returns>Confirmation view to reinstate a <see cref="ImsHeaderLogo"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedImsHeaderLogo = _imsHeaderLogoService.Get(id, true);
+            return View(new ImsHeaderLogoViewModel(archivedImsHeaderLogo));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the <see cref="ImsHeaderLogo"/> to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ImsHeaderLogoViewModel viewModel)
+        {
+            var archivedImsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id, true);
+            _imsHeaderLogoService.Archive(archivedImsHeaderLogo, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Gets a form to create a new IMS header logo.
         /// </summary>
         /// <returns>View containing the New form.</returns>

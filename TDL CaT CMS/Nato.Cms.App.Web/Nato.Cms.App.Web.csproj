@@ -914,6 +914,7 @@
     <Content Include="Views\Account\Delete.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Archived.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Archive.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
