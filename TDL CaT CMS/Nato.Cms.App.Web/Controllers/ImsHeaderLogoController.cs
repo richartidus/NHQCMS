@@ -68,6 +68,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the logo to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ImsHeaderLogoViewModel viewModel)
+        {
+            var imsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id);
+            _imsHeaderLogoService.Archive(imsHeaderLogo);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Gets a form to create a new IMS header logo.
         /// </summary>
         /// <returns>View containing the New form.</returns>
