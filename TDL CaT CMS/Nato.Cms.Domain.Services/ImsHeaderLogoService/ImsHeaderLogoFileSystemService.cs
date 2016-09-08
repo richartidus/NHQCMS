@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         }
 
         /// <summary>
-        /// Creates and stores a new IMS header logo.
+        /// Creates and stores a new <see cref="ImsHeaderLogo"/>  image file.
         /// </summary>
         /// <param name="fileName">The name of the file.</param>
         /// <param name="imageFile">Stream containing the image to use for the logo.</param>
@@ -68,6 +68,23 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         {
             var processedLogoImage = ProcessImageStream(imageFile);
             StoreLogoImageFile(processedLogoImage, fileName);
+        }
+
+        /// <summary>
+        /// Updates an existing <see cref="ImsHeaderLogo"/>  image file.
+        /// </summary>
+        /// <param name="fileName">Name of the file to update.</param>
+        /// <param name="imageFile">Image file to update with.</param>
+        public void UpdateImsHeaderLogo(string fileName, Stream imageFile)
+        {
+            if (Directory.Exists(GetLogoImageFilePath(fileName)))
+            {
+                CreateImsHeaderLogo(fileName, imageFile);
+            }
+            else
+            {
+                throw new FileNotFoundException(nameof(fileName), "Provided image path does not exist.");
+            }
         }
 
         /// <summary>

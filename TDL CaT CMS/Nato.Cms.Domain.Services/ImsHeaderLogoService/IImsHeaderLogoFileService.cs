@@ -24,6 +24,13 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         void CreateImsHeaderLogo(string fileName, Stream imageFile);
 
         /// <summary>
+        /// Updates an existing IMS header log.
+        /// </summary>
+        /// <param name="fileName">The name of the file to update.</param>
+        /// <param name="imageFile">Stream containing the image to use for the logo.</param>
+        void UpdateImsHeaderLogo(string fileName, Stream imageFile);
+
+        /// <summary>
         /// Removes the IMS header logo from the database and file system
         /// </summary>
         /// <param name="imsHeaderLogo">The <see cref="ImsHeaderLogo"/> to delete</param>
