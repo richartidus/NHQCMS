@@ -47,28 +47,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the "confirm" modal for deleting IMS Header Logo Headers
+        /// Returns the view for archiving a <see cref="ImsHeaderLogo"/> entity.
         /// </summary>
-        /// <param name="id">ID of the IMS Logo Header</param>
-        /// <returns>Partial view containing the modal</returns>
+        /// <param name="id">Id for the <see cref="ImsHeaderLogo"/> to archive.</param>
+        /// <returns>View for archiving a <see cref="ImsHeaderLogo"/> </returns>
         [HttpGet]
-        public ActionResult DeleteModal(int id)
+        public ActionResult Archive(int id)
         {
-            return PartialView(
-                "_DeleteHeaderLogoModal",
-                new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
-        }
+            var imsHeaderLogo = _imsHeaderLogoService.Get(id);
+            var viewModel = new ImsHeaderLogoViewModel(imsHeaderLogo);
 
-        /// <summary>
-        /// Removes a logo from the database by Id.
-        /// </summary>
-        /// <param name="id">Id for the <see cref="ImsHeaderLogo"/> to remove</param>
-        /// <returns>Back to the same page that the user was on</returns>
-        public ActionResult Delete(int id)
-        {
-            m_imsHeaderLogoService.DeleteImsHeaderLogo(GetRepository<ImsHeaderLogo>().Get(id), new FileSystem());
-
-            return RedirectToAction("Index", GetViewModel());
+            return View(viewModel);
         }
 
         /// <summary>

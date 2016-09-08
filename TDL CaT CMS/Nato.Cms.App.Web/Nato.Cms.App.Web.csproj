@@ -913,6 +913,7 @@
     <Content Include="Views\SupportStaff\Reinstate.cshtml" />
     <Content Include="Views\Account\Delete.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Archived.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\Archive.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
