@@ -29,6 +29,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         /// <summary>
+        /// Builder for <see cref="ImsHeaderLogoViewModel"/> objects.
+        /// </summary>
+        private readonly ImsHeaderLogoViewModelBuilder _imsHeaderLogoViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ImsHeaderLogoController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages to.</param>
@@ -42,6 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
             _imsHeaderLogoFileService = imsHeaderLogoService;
+            _imsHeaderLogoViewModelBuilder = new ImsHeaderLogoViewModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -117,10 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var viewModel = new ImsHeaderLogoViewModel();
-            ImsHeaderLogoViewModel.PopulateCommonFields(viewModel, UnitOfWork);
-
-            return View("New", viewModel);
+            return View("New", _imsHeaderLogoViewModelBuilder.Build());
         }
 
         /// <summary>
@@ -133,8 +136,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
         {
-            ActionResult result = View("New", submittedModel);
-            ImsHeaderLogoViewModel.PopulateCommonFields(submittedModel, UnitOfWork);
+            var viewModel = _imsHeaderLogoViewModelBuilder.WithViewModel(submittedModel).Build();
+            ActionResult result = View("New", viewModel);
 
             if (ModelState.IsValid)
             {
@@ -180,12 +183,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="exceptionThrown">The exception that was thrown.</param>
         private void HandleImsHeaderLogoException(ImsHeaderLogoImageException exceptionThrown)
         {
-            if (exceptionThrown is ImsHeaderLogoImageException)
-            {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
                     viewModel => viewModel.HeaderLogoFile,
                     exceptionThrown.Message);
-            }
         }
 
         /// <summary>

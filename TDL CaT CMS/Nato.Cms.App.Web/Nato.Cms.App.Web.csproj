@@ -214,6 +214,7 @@
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
