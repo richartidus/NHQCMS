@@ -48,30 +48,37 @@ else
                     <td class="col-md-3">@actionItem.Action</td>
                     <td class="col-md-1">
                         <strong>
-                            @foreach (var actionee in actionItem.IncludedActionees)
+                            @if (actionItem.IncludeAll)
                             {
-                                if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-primary">@actionee.Abbreviation</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation</span>
-                                    }
-                                }
-                                else
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-primary">@actionee.Abbreviation,</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation, </span>
-                                    }
-                                }
+                                <span>Nations and SCs</span>
+                            }
+                            else
+                            {
+                                 foreach (var actionee in actionItem.IncludedActionees)
+                                 {
+                                     if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
+                                     {
+                                         if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                         {
+                                             <span class="label label-primary">@actionee.Abbreviation</span>
+                                         }
+                                         else
+                                         {
+                                             <span>@actionee.Abbreviation</span>
+                                         }
+                                     }
+                                     else
+                                     {
+                                         if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                         {
+                                             <span class="label label-primary">@actionee.Abbreviation,</span>
+                                         }
+                                         else
+                                         {
+                                             <span>@actionee.Abbreviation, </span>
+                                         }
+                                     }
+                                 }
                             }
                         </strong>
                     </td>
