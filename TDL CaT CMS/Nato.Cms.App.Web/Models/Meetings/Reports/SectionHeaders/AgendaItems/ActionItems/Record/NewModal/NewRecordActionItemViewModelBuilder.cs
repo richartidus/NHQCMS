@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -12,13 +10,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
     /// <summary>
     /// Builder to populate a <see cref="NewRecordActionItemViewModel"/>.
     /// </summary>
-    public class NewRecordActionItemViewModelBuilder
+    public class NewRecordActionItemViewModelBuilder : BaseActionItemViewModelBuilder
     {
-        /// <summary>
-        /// Unit of work to use for data access.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// View model to populate.
         /// </summary>
@@ -34,14 +27,14 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         public NewRecordActionItemViewModelBuilder(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork));
-            }
-
-            _unitOfWork = unitOfWork;
         }
+
+        /// <summary>
+        /// Gets the <see cref="Meeting"/> that the <see cref="RecordActionItem"/> will be associated with.
+        /// </summary>
+        protected override Meeting Meeting => _reportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>
         /// Sets the <see cref="ReportAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
@@ -67,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public NewRecordActionItemViewModelBuilder SetViewModel(NewRecordActionItemViewModel viewModel)
         {
             _viewModel = viewModel;
-            SetReportAgendaItem(_unitOfWork.GetRepository<ReportAgendaItem>().Get(_viewModel.ReportAgendaItemId));
+            SetReportAgendaItem(UnitOfWork.GetRepository<ReportAgendaItem>().Get(_viewModel.ReportAgendaItemId));
 
             return this;
         }
@@ -93,7 +86,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Populates <see cref="NewRecordActionItemViewModel.Actionees"/>.
+        /// Populates <see cref="BaseActionItemViewModel.Actionees"/>.
         /// </summary>
         private void PopulateActionees()
         {
@@ -121,29 +114,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                     $"{nameof(SetReportAgendaItem)} not called or set to null.",
                     nameof(SetReportAgendaItem));
             }
-        }
-
-        /// <summary>
-        /// Gets the <see cref="DocumentOwner"/>s that can be actionees for the new action item.
-        /// </summary>
-        /// <returns>List of actionees.</returns>
-        /// <remarks>
-        /// Available actionees consist of:
-        /// 1) All <see cref="NatoBody"/> entities.
-        /// 2) The <see cref="SupportStaff"/> entity assigned to the <see cref="Group"/> the action item is being
-        ///    raised against.
-        /// 3) All <see cref="Nation"/> entities in the <see cref="Releasability"/> of the <see cref="Meeting"/>.
-        /// </remarks>
-        private IEnumerable<DocumentOwner> GetAvailableActionees()
-        {
-            var availableActionees = new List<DocumentOwner>();
-
-            availableActionees.AddRange(_unitOfWork.GetRepository<NatoBody>().Get());
-            availableActionees.Add(_reportAgendaItem.Report_Section_Header.Report.Meeting.Group.SupportStaff);
-            availableActionees.AddRange(
-                _reportAgendaItem.Report_Section_Header.Report.Meeting.Releasability.AllNations);
-
-            return availableActionees;
         }
     }
 }
