@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
@@ -34,6 +36,31 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Create a new <see cref="ImsHeaderLogo"/>, and save the related image file.
+        /// </summary>
+        /// <param name="headerLogo">Header logo to save.</param>
+        /// <param name="imageFile">Image file to save.</param>
+        public void Create(ImsHeaderLogo headerLogo, Stream imageFile)
+        {
+            using (var transaction = UnitOfWork.GetRepository<ImsHeaderLogo>().BeginTransaction())
+            {
+                try
+                {
+                    headerLogo.ImageFileName = $"{Guid.NewGuid().ToString()}.png";
+                    Save(headerLogo);
+                    _fileService.CreateImsHeaderLogo(headerLogo.ImageFileName, imageFile);
+
+                    transaction.Commit();
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
         /// Gets header logos for an IMS document type.
         /// </summary>
         /// <param name="documentType">The IMS document type to get the header logos for.</param>
@@ -42,6 +69,31 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<ImsHeaderLogo>().Get()
                 .Where(imsHeaderLogo => imsHeaderLogo.ImsDocumentType.Id == documentType.Id);
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ImsHeaderLogo"/> is in a valid state to be commited to a data store.
+        /// </summary>
+        /// <param name="imsHeaderLogo">The header logo to validate.</param>
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(ImsHeaderLogo imsHeaderLogo, Dictionary<string, string> modelErrors)
+        {
+            if (DisplayNameExists(imsHeaderLogo))
+            {
+                modelErrors.Add(nameof(imsHeaderLogo.DisplayName), $"A Display Name of '{imsHeaderLogo.DisplayName}' already exists.");
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the display name of a <see cref="ImsHeaderLogo"/> is unique.
+        /// </summary>
+        /// <param name="imsHeaderLogo">The <see cref="ImsHeaderLogo"/>  to ensure is unique.</param>
+        /// <returns>Value indicating whether the <see cref="ImsHeaderLogo.DisplayName"/> property is unique.</returns>
+        private bool DisplayNameExists(ImsHeaderLogo imsHeaderLogo)
+        {
+            return UnitOfWork.GetRepository<ImsHeaderLogo>()
+                .Get(headerLogo => headerLogo.Id != imsHeaderLogo.Id, true)
+                .Any(headerLogo => string.Equals(headerLogo.DisplayName, imsHeaderLogo.DisplayName, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }

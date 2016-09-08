@@ -62,30 +62,12 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         /// <summary>
         /// Creates and stores a new IMS header logo.
         /// </summary>
-        /// <param name="headerLogo">The new ImsHeaderLogo to save.</param>
+        /// <param name="fileName">The name of the file.</param>
         /// <param name="imageFile">Stream containing the image to use for the logo.</param>
-        public void CreateImsHeaderLogo(ImsHeaderLogo headerLogo, Stream imageFile)
+        public void CreateImsHeaderLogo(string fileName, Stream imageFile)
         {
-            using (var transaction = _imsHeaderLogoRepository.BeginTransaction())
-            {
-                try
-                {
-                    EnsureUniqueDisplayName(headerLogo.DisplayName);
-
-                    var processedLogoImage = ProcessImageStream(imageFile);
-                    var logoPath = StoreLogoImageFile(processedLogoImage);
-
-                    headerLogo.ImageFileName = Path.GetFileName(logoPath);
-                    _imsHeaderLogoRepository.Save(headerLogo);
-
-                    transaction.Commit();
-                }
-                catch
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
+            var processedLogoImage = ProcessImageStream(imageFile);
+            StoreLogoImageFile(processedLogoImage, fileName);
         }
 
         /// <summary>
@@ -212,29 +194,14 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         }
 
         /// <summary>
-        /// Ensures that the display name of a new IMS header logo is unique.
-        /// </summary>
-        /// <param name="newDisplayName">The name to ensure is unique.</param>
-        /// <exception cref="NotUniqueException">Thrown if the display name is already in use.</exception>
-        private void EnsureUniqueDisplayName(string newDisplayName)
-        {
-            if (_imsHeaderLogoRepository.Get().Any(logo => logo.DisplayName == newDisplayName))
-            {
-                throw new NotUniqueException("DisplayName", newDisplayName);
-            }
-        }
-
-        /// <summary>
         /// Stores the passed image in the header logo folder on the file system.
         /// </summary>
         /// <param name="logoImage">The image to store.</param>
-        /// <returns>The path to the stored image.</returns>
-        private string StoreLogoImageFile(Image logoImage)
+        /// <param name="fileName">The name of the file.</param>
+        private void StoreLogoImageFile(Image logoImage, string fileName)
         {
-            var targetFilePath = GenerateNewLogoPngImageFilePath();
+            var targetFilePath = GetLogoImageFilePath(fileName);
             logoImage.Save(targetFilePath, ImageFormat.Png);
-
-            return targetFilePath;
         }
 
         /// <summary>
@@ -243,16 +210,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         private void EnsureLogoDirectory()
         {
             Directory.CreateDirectory(_imsHeaderLogoPath);
-        }
-
-        /// <summary>
-        /// Generates a unique path and filename for a new header logo.
-        /// </summary>
-        /// <returns>The generated path for a new logo.</returns>
-        private string GenerateNewLogoPngImageFilePath()
-        {
-            var imageFileName = string.Format("{0}.png", Guid.NewGuid());
-            return GetLogoImageFilePath(imageFileName);
         }
     }
 }

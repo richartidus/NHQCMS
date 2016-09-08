@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -132,26 +134,26 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
         {
-            var result = default(ActionResult);
+            ActionResult result = View("New", submittedModel);
+            ImsHeaderLogoViewModel.PopulateCommonFields(submittedModel, UnitOfWork);
 
-            try
+            if (ModelState.IsValid)
             {
-                if (!ModelState.IsValid)
+                try
                 {
-                    throw new ModelStateException();
+                    _imsHeaderLogoService.Create(
+                        submittedModel.ConvertToDomainModel(UnitOfWork),
+                        submittedModel.HeaderLogoFile.InputStream);
+                    result = RedirectToAction("Index");
                 }
-
-                _imsHeaderLogoFileService.CreateImsHeaderLogo(
-                    submittedModel.ConvertToDomainModel(UnitOfWork),
-                    submittedModel.HeaderLogoFile.InputStream);
-                result = RedirectToAction("Index");
-            }
-            catch (Exception exception)
-            {
-                HandleImsHeaderLogoActionException(exception);
-
-                ImsHeaderLogoViewModel.PopulateCommonFields(submittedModel, UnitOfWork);
-                result = View("New", submittedModel);
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+                catch (ImsHeaderLogoImageException exception)
+                {
+                    HandleImsHeaderLogoException(exception);
+                }
             }
 
             return result;
@@ -177,26 +179,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// Adds appropriate error message to ModelState.
         /// </summary>
         /// <param name="exceptionThrown">The exception that was thrown.</param>
-        private void HandleImsHeaderLogoActionException(Exception exceptionThrown)
+        private void HandleImsHeaderLogoException(ImsHeaderLogoImageException exceptionThrown)
         {
             if (exceptionThrown is ImsHeaderLogoImageException)
             {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
                     viewModel => viewModel.HeaderLogoFile,
                     exceptionThrown.Message);
-            }
-            else if (exceptionThrown is NotUniqueException)
-            {
-                AddErrorToModelState<ImsHeaderLogoViewModel>(
-                    viewModel => viewModel.DisplayName,
-                    "The display name is not unique.");
-            }
-
-            // Don't handle ModelStateException. Errors are already added for ModelState by MVC.
-            else if (!(exceptionThrown is ModelStateException))
-            {
-                // Unknown exception, log it and show generic error message.
-                LogExceptionAndAddToModelStateError(exceptionThrown);
             }
         }
 
