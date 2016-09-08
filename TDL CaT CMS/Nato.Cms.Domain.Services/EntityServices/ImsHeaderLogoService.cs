@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
                     transaction.Commit();
                 }
-                catch (Exception exception)
+                catch (Exception)
                 {
                     transaction.Rollback();
                     throw;
