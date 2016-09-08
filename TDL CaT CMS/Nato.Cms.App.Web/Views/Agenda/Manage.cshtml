@@ -320,6 +320,7 @@
 
         function loadAgendaActionItemPanel() {
             /// <summary>Populates the Agenda Action Items partial panel.</summary>
+
             if ($('#dropDownAgenda').val() !== null) {
                 // Display the panel and show a processing indicator for the user.
                 agendaActionItemAjaxPanel.showPanel();
@@ -332,6 +333,9 @@
 
                 // Start the AJAX request to update the panel.
                 $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                agendaActionItemAjaxPanel.hidePanel();
             }
         }
 
