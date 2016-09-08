@@ -183,6 +183,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the view to update an <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="id">Database ID of the <see cref="ImsHeaderLogo"/> to update.</param>
+        /// <returns>View to update an <see cref="ImsHeaderLogo"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var imsHeader = _imsHeaderLogoService.Get(id);
+            var updateViewModel = _imsHeaderLogoViewModelBuilder
+                .WithDomainModel(imsHeader)
+                .Build();
+
+            return View(updateViewModel);
+        }
+
         /// Handles exceptions thrown when performing an ImsHeaderLogo form action.
         /// Adds appropriate error message to ModelState.
         /// </summary>
