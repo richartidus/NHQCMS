@@ -78,6 +78,10 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             Assert.AreEqual(viewModel.SilentProcedure, recordActionItem.SilentProcedure);
         }
 
+        /// <summary>
+        /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets the
+        /// <see cref="BaseActionItem.Number"/> property.
+        /// </summary>
         [TestMethod]
         public void Build_Valid_SetsNumber()
         {
@@ -190,7 +194,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
 
         /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> ignores the
-        /// <see cref="RecordActionItem.ExplicitlyIncludedActionees"/> property when
+        /// <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> property when
         /// <see cref="BaseActionItem.IncludeAllActionees"/> is true.
         /// </summary>
         [TestMethod]
