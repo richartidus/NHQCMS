@@ -1816,6 +1816,9 @@
             /// <param name="response" type="String">The data returned from the server.</param>
 
             recordActionItemAjaxPanel.setPanelHtml(response);
+
+            // Update the preview once the action items partial has been reloaded.
+            getPreview();
         }
     </script>
 }
