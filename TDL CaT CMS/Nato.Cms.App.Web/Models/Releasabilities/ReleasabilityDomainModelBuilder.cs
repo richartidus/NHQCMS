@@ -90,9 +90,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// </param>
         private void AssociateCommunitiesAndNations(Releasability releasability)
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                _unitOfWork.GetRepository<Community>(),
-                _unitOfWork.GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(_unitOfWork);
 
             releasability.Communities.Clear();
             releasability.Nations.Clear();

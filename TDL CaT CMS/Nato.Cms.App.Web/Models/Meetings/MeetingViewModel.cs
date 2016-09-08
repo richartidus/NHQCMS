@@ -93,6 +93,7 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// </summary>
         [DisplayName("Originators Choice")]
         public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
+            = new ReleasabilityMembersViewModelModal();
 
         /// <summary>
         /// Gets or sets the database ID of the releasability for the meeting.

@@ -18,6 +18,22 @@
         }
 
         /// <summary>
+        /// Gets a mock <see cref="Releasability"/> which is the Originators Choice releasability.
+        /// </summary>
+        /// <returns>Originators Choice releasability for use in tests.</returns>
+        public static Releasability GetOriginatorsChoiceReleasability()
+        {
+            // Id used in tests for Originators Choice.
+            const int originatorsChoiceTestId = 99999;
+
+            var originatorsChoiceReleasability = GetValidReleasability(originatorsChoiceTestId);
+            originatorsChoiceReleasability.Name = "Originators Choice";
+            originatorsChoiceReleasability.OriginatorsChoice = true;
+
+            return originatorsChoiceReleasability;
+        }
+
+        /// <summary>
         /// Gets a releasability considered to be invalid in tests.
         /// </summary>
         /// <param name="id">Id of the releasability.</param>
