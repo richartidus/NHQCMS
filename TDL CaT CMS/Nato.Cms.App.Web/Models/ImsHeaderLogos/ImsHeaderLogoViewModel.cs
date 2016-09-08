@@ -7,7 +7,7 @@ using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
 {
     /// <summary>
     /// Represents an ImsHeaderLogo in views.
