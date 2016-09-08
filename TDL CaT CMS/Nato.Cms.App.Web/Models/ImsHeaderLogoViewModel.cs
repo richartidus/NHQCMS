@@ -15,6 +15,26 @@ namespace Nato.Cms.App.Web.Models
     public class ImsHeaderLogoViewModel
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ImsHeaderLogoViewModel"/> class.
+        /// </summary>
+        /// <param name="headerLogo">Header logo to construct view model with.</param>
+        public ImsHeaderLogoViewModel(ImsHeaderLogo headerLogo)
+        {
+            Id = headerLogo.Id;
+            DisplayName = headerLogo.DisplayName;
+            ImsDocumentTypeId = headerLogo.ImsDocumentType.Id;
+            ImsDocumentTypeName = headerLogo.ImsDocumentType.Name;
+            ImageFileName = headerLogo.ImageFileName;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImsHeaderLogoViewModel"/> class.
+        /// </summary>
+        public ImsHeaderLogoViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the database ID of the header logo.
         /// </summary>
         public int Id { get; set; }
@@ -78,23 +98,6 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Converts a single ImsHeaderLogo to a view model.
-        /// </summary>
-        /// <param name="imsHeaderLogo">The domain ImsHeaderLogo object.</param>
-        /// <returns>View model for passed domain object.</returns>
-        public static ImsHeaderLogoViewModel ConvertToViewModel(ImsHeaderLogo imsHeaderLogo)
-        {
-            return new ImsHeaderLogoViewModel
-            {
-                Id = imsHeaderLogo.Id,
-                DisplayName = imsHeaderLogo.DisplayName,
-                ImsDocumentTypeId = imsHeaderLogo.ImsDocumentType.Id,
-                ImsDocumentTypeName = imsHeaderLogo.ImsDocumentType.Name,
-                ImageFileName = imsHeaderLogo.ImageFileName
-            };
-        }
-
-        /// <summary>
         /// Converts a list of ImsHeaderLogo domain models to view models.
         /// </summary>
         /// <param name="domainModels">Enumerable of ImsHeaderLogo domain objects.</param>
@@ -102,7 +105,7 @@ namespace Nato.Cms.App.Web.Models
         public static IEnumerable<ImsHeaderLogoViewModel> ConvertToViewModels(
             IEnumerable<ImsHeaderLogo> domainModels)
         {
-            return domainModels.Select(ConvertToViewModel);
+            return domainModels.Select(domainModel => new ImsHeaderLogoViewModel(domainModel));
         }
 
         /// <summary>
