@@ -168,7 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateRecordActionItemModal(int id)
         {
             var viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
-                .SetRecordActionItem(_recordActionItemService.Get(id))
+                .SetActionItem(_recordActionItemService.Get(id))
                 .Build();
 
             return PartialView("_UpdateRecordActionItemModal", viewModel);

@@ -1,8 +1,4 @@
-﻿using System.Linq;
-using Nato.Cms.App.Web.Models.Editors.ActioneeList;
-using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal
@@ -10,18 +6,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
     /// <summary>
     /// Builder to populate a <see cref="UpdateRecordActionItemViewModel"/>.
     /// </summary>
-    public class UpdateRecordActionItemViewModelBuilder : BaseActionItemViewModelBuilder
+    public class UpdateRecordActionItemViewModelBuilder
+        : UpdateBaseActionItemViewModelBuilder<RecordActionItem, UpdateRecordActionItemViewModel>
     {
-        /// <summary>
-        /// View model to populate.
-        /// </summary>
-        private UpdateRecordActionItemViewModel _viewModel;
-
-        /// <summary>
-        /// <see cref="RecordActionItem"/> to be represented.
-        /// </summary>
-        private RecordActionItem _recordActionItem;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateRecordActionItemViewModelBuilder"/> class.
         /// </summary>
@@ -32,120 +19,30 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Gets the <see cref="Meeting"/> that the <see cref="RecordActionItem"/> is associated with.
+        /// Gets the <see cref="RecordActionItem"/> that should be used to populate an existing view model.
         /// </summary>
-        protected override Meeting Meeting => _recordActionItem.Meeting;
-
-        /// <summary>
-        /// Sets the <see cref="RecordActionItem"/> that the view model represents.
-        /// </summary>
-        /// <param name="recordActionItem"><see cref="RecordActionItem"/> being edited.</param>
-        /// <returns>This builder.</returns>
-        /// <remarks>
-        /// Setting the item is optional if using <see cref="SetViewModel"/> (it will be set using the value of
-        /// <see cref="UpdateRecordActionItemViewModel.Id"/>).
-        /// </remarks>
-        public UpdateRecordActionItemViewModelBuilder SetRecordActionItem(RecordActionItem recordActionItem)
+        /// <returns><see cref="RecordActionItem"/> to populate view model from.</returns>
+        protected override RecordActionItem GetDomainObject()
         {
-            _recordActionItem = recordActionItem;
-            return this;
+            return UnitOfWork.GetRepository<RecordActionItem>().Get(ViewModel.Id);
         }
 
         /// <summary>
-        /// Sets the view model to populate.
+        /// Creates a new instance of <see cref="UpdateRecordActionItemViewModel"/> to populate.
         /// </summary>
-        /// <param name="viewModel"><see cref="UpdateRecordActionItemViewModel"/> to populate.</param>
-        /// <returns>This builder.</returns>
-        /// <remarks>Setting the view model is optional. If one is not provided, a new model will be created.</remarks>
-        public UpdateRecordActionItemViewModelBuilder SetViewModel(UpdateRecordActionItemViewModel viewModel)
+        /// <returns>Newly create view model.</returns>
+        protected override UpdateRecordActionItemViewModel CreateNewViewModel()
         {
-            _viewModel = viewModel;
-            SetRecordActionItem(UnitOfWork.GetRepository<RecordActionItem>().Get(_viewModel.Id));
-
-            return this;
+            return new UpdateRecordActionItemViewModel();
         }
 
         /// <summary>
-        /// Builds the view model.
+        /// Populates properties unique to <see cref="UpdateRecordActionItemViewModel"/>.
         /// </summary>
-        /// <returns>Populated <see cref="UpdateRecordActionItemViewModel"/>.</returns>
-        public UpdateRecordActionItemViewModel Build()
+        protected override void PopulateAdditionalProperties()
         {
-            Validate();
-
-            if (_viewModel == null)
-            {
-                // View model was not provided, make a new one.
-                _viewModel = new UpdateRecordActionItemViewModel();
-                PopulateProperties();
-            }
-
-            PopulateActionees();
-
-            return _viewModel;
-        }
-
-        private void PopulateProperties()
-        {
-            _viewModel.Id = _recordActionItem.Id;
-            _viewModel.Action = _recordActionItem.Action;
-            _viewModel.Deadline = _recordActionItem.Deadline;
-            _viewModel.SilentProcedure = _recordActionItem.SilentProcedure;
-            _viewModel.State = _recordActionItem.State;
-        }
-
-        /// <summary>
-        /// Populates <see cref="BaseActionItemViewModel.Actionees"/>.
-        /// </summary>
-        private void PopulateActionees()
-        {
-            // Get available actionees.
-            var actionees = GetAvailableActionees();
-
-            // Convert actionees to view models and re-order.
-            var listItems = actionees
-                .Where(actionee => _recordActionItem.SelfExemptedActionees.Contains(actionee) == false)
-                .Select(actionee => new ActioneeListViewModelItem(actionee))
-                .OrderBy(actionee => actionee.Label)
-                .ToList();
-
-            // Assign actionees to view model.
-            _viewModel.Actionees.ExplicitlyIncludedActionees.Items = listItems;
-
-            if (_recordActionItem.SelfExemptedActionees.Any())
-            {
-                _viewModel.Actionees.SelfExemptedActionees = string.Join(
-                    ", ",
-                    _recordActionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation));
-            }
-
-            _viewModel.Actionees.IncludeAllActionees = _recordActionItem.IncludeAllActionees;
-
-            if (_recordActionItem.IncludeAllActionees == false)
-            {
-                foreach (var actioneeOption in _viewModel.Actionees.ExplicitlyIncludedActionees.Items)
-                {
-                    if (
-                        _recordActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Id)
-                            .Contains(actioneeOption.Value))
-                    {
-                        actioneeOption.Checked = true;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ensures that the builder is in a valid state to call <see cref="Build"/>.
-        /// </summary>
-        private void Validate()
-        {
-            if (_recordActionItem == null)
-            {
-                throw new BuilderException(
-                    $"{nameof(SetRecordActionItem)} not called or set to null.",
-                    nameof(SetRecordActionItem));
-            }
+            ViewModel.Id = ActionItem.Id;
+            ViewModel.State = ActionItem.State;
         }
     }
 }

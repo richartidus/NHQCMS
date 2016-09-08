@@ -380,7 +380,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateAgendaActionItemModal(int id)
         {
             var viewModel = new UpdateAgendaActionItemViewModelBuilder(UnitOfWork)
-                .SetAgendaActionItem(_agendaActionItemService.Get(id))
+                .SetActionItem(_agendaActionItemService.Get(id))
                 .Build();
 
             return PartialView("_UpdateAgendaActionItemModal", viewModel);
