@@ -7,24 +7,24 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
 {
     /// <summary>
-    /// Builder for a <see cref="ImsHeaderLogoViewModel"/> entity.
+    /// Builder for a <see cref="ImsHeaderLogoViewModelBase"/> entity.
     /// </summary>
     public class ImsHeaderLogoViewModelBuilder
     {
         /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
-        private readonly UnitOfWork _unitOfWork;
+        protected readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Existing domain model to construct the view model with.
         /// </summary>
-        private ImsHeaderLogo _domainModel;
+        protected ImsHeaderLogo _domainModel;
 
         /// <summary>
         /// Existing view model to construct the view model with.
         /// </summary>
-        private ImsHeaderLogoViewModel _viewModel;
+        protected ImsHeaderLogoViewModelBase _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ImsHeaderLogoViewModelBuilder"/> class.
@@ -56,20 +56,21 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         /// </summary>
         /// <param name="viewModel">View model to construct the new view model with.</param>
         /// <returns>Builder with the set options.</returns>
-        public ImsHeaderLogoViewModelBuilder WithViewModel(ImsHeaderLogoViewModel viewModel)
+        public ImsHeaderLogoViewModelBuilder WithViewModel(ImsHeaderLogoViewModelBase viewModel)
         {
             _viewModel = viewModel;
             return this;
         }
 
         /// <summary>
-        /// Build the <see cref="ImsHeaderLogoViewModel"/>.
+        /// Build the <see cref="ImsHeaderLogoViewModelBase"/>.
         /// </summary>
         /// <returns>Constructed view model.</returns>
-        public ImsHeaderLogoViewModel Build()
+        public T Build<T>()
+            where T : ImsHeaderLogoViewModelBase, new()
         {
             var documentTypes = _unitOfWork.GetRepository<ImsDocumentType>().Get();
-            var viewModel = _viewModel ?? new ImsHeaderLogoViewModel();
+            var viewModel = _viewModel as T ?? new T();
             if (_domainModel != null)
             {
                 viewModel.Id = _domainModel.Id;

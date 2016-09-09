@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         /// <summary>
         /// View model to construct the domain model with.
         /// </summary>
-        private ImsHeaderLogoViewModel _viewModel;
+        private ImsHeaderLogoViewModelBase _viewModel;
 
         /// <summary>
         /// Existing domain model to construct and update the domain model with.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         /// </summary>
         /// <param name="viewModel">View model to create the domain model from.</param>
         /// <returns>The current builder object.</returns>
-        public ImsHeaderLogoDomainModelBuilder WithViewModel(ImsHeaderLogoViewModel viewModel)
+        public ImsHeaderLogoDomainModelBuilder WithViewModel(ImsHeaderLogoViewModelBase viewModel)
         {
             _viewModel = viewModel;
             return this;

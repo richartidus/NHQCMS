@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         /// <summary>
-        /// Builder for <see cref="ImsHeaderLogoViewModel"/> objects.
+        /// Builder for <see cref="ImsHeaderLogoViewModelBase"/> objects.
         /// </summary>
         private readonly ImsHeaderLogoViewModelBuilder _imsHeaderLogoViewModelBuilder;
 
@@ -69,7 +69,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModels = GetRepository<ImsHeaderLogo>()
                 .Get()
-                .Select(logo => _imsHeaderLogoViewModelBuilder.WithDomainModel(logo).Build());
+                .Select(logo => _imsHeaderLogoViewModelBuilder
+                    .WithDomainModel(logo)
+                    .Build<ImsHeaderLogoViewModel>());
 
             return View("Index", viewModels);
         }
@@ -85,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
             var imsHeaderLogo = _imsHeaderLogoService.Get(id);
             var viewModel = _imsHeaderLogoViewModelBuilder
                 .WithDomainModel(imsHeaderLogo)
-                .Build();
+                .Build<ImsHeaderLogoViewModel>();
 
             return View(viewModel);
         }
@@ -97,7 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(ImsHeaderLogoViewModel viewModel)
+        public ActionResult Archive(ImsHeaderLogoViewModelBase viewModel)
         {
             var imsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id);
             _imsHeaderLogoService.Archive(imsHeaderLogo);
@@ -114,7 +116,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Reinstate(int id)
         {
             var archivedImsHeaderLogo = _imsHeaderLogoService.Get(id, true);
-            return View(new ImsHeaderLogoViewModel(archivedImsHeaderLogo));
+            return View(_imsHeaderLogoViewModelBuilder
+                .WithDomainModel(archivedImsHeaderLogo)
+                .Build<ImsHeaderLogoViewModel>());
         }
 
         /// <summary>
@@ -124,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(ImsHeaderLogoViewModel viewModel)
+        public ActionResult Reinstate(ImsHeaderLogoViewModelBase viewModel)
         {
             var archivedImsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id, true);
             _imsHeaderLogoService.Archive(archivedImsHeaderLogo, false);
@@ -139,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", _imsHeaderLogoViewModelBuilder.Build());
+            return View("New", _imsHeaderLogoViewModelBuilder.Build<ImsHeaderLogoViewModel>());
         }
 
         /// <summary>
@@ -152,16 +156,17 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
         {
-            var viewModel = _imsHeaderLogoViewModelBuilder.WithViewModel(submittedModel).Build();
+            var viewModel = _imsHeaderLogoViewModelBuilder
+                .WithViewModel(submittedModel)
+                .Build<ImsHeaderLogoViewModel>();
             ActionResult result = View("New", viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _imsHeaderLogoService.Create(
-                        submittedModel.ConvertToDomainModel(UnitOfWork),
-                        submittedModel.HeaderLogoFile.InputStream);
+                    var domainModel = _imsHeaderLogoDomainBuilder.WithViewModel(submittedModel).Build();
+                    _imsHeaderLogoService.Create(domainModel, submittedModel.HeaderLogoFile.InputStream);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
@@ -186,7 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var archivedHeaderLogos = _imsHeaderLogoService
                 .GetArchivedEntities()
-                .Select(headerLogo => _imsHeaderLogoViewModelBuilder.WithDomainModel(headerLogo).Build());
+                .Select(headerLogo => _imsHeaderLogoViewModelBuilder.WithDomainModel(headerLogo).Build<ImsHeaderLogoViewModel>());
 
             return View(archivedHeaderLogos);
         }
@@ -202,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
             var imsHeader = _imsHeaderLogoService.Get(id);
             var updateViewModel = _imsHeaderLogoViewModelBuilder
                 .WithDomainModel(imsHeader)
-                .Build();
+                .Build<UpdateImsHeaderLogoViewModel>();
 
             return View(updateViewModel);
         }
@@ -214,11 +219,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ImsHeaderLogoViewModel viewModel)
+        public ActionResult Update(UpdateImsHeaderLogoViewModel viewModel)
         {
             ActionResult result = View(_imsHeaderLogoViewModelBuilder
                 .WithViewModel(viewModel)
-                .Build());
+                .Build<UpdateImsHeaderLogoViewModel>());
 
             if (ModelState.IsValid)
             {
@@ -229,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Build();
                 try
                 {
-                    _imsHeaderLogoService.Update(domainModel, viewModel.HeaderLogoFile.InputStream);
+                    _imsHeaderLogoService.Update(domainModel, viewModel.HeaderLogoFile?.InputStream);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
