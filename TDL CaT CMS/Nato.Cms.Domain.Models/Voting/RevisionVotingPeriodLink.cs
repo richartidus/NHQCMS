@@ -18,6 +18,11 @@ namespace Nato.Cms.Domain.Models.Voting
         /// </param>
         public RevisionVotingPeriodLink(Revision revision, VotingPeriod votingPeriod, bool startNow = false)
         {
+            if (revision == null)
+            {
+                throw new ArgumentNullException(nameof(revision));
+            }
+
             Revision = revision;
             VotingPeriod = votingPeriod;
 
