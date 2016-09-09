@@ -89,17 +89,6 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         }
 
         /// <summary>
-        /// Removes an IMS Header Logo from the database and disk
-        /// </summary>
-        /// <param name="imsHeaderLogo">The object to delete</param>
-        /// <param name="fileSystem">Item responsible for removing items from the disk</param>
-        public void DeleteImsHeaderLogo(ImsHeaderLogo imsHeaderLogo, IFileSystem fileSystem)
-        {
-            _imsHeaderLogoRepository.Delete(imsHeaderLogo.Id);
-            fileSystem.Delete(string.Format("{0}/{1}", _imsHeaderLogoPath, imsHeaderLogo.ImageFileName));
-        }
-
-        /// <summary>
         /// Processes an image stream so it meets requirements.
         /// </summary>
         /// <param name="imageStream">The original stream of the image file.</param>
