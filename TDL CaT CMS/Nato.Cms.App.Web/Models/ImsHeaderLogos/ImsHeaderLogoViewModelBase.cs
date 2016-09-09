@@ -11,19 +11,6 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
     public abstract class ImsHeaderLogoViewModelBase
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImsHeaderLogoViewModelBase"/> class.
-        /// </summary>
-        /// <param name="headerLogo">Header logo to construct view model with.</param>
-        public ImsHeaderLogoViewModelBase(ImsHeaderLogo headerLogo)
-        {
-            Id = headerLogo.Id;
-            DisplayName = headerLogo.DisplayName;
-            ImsDocumentTypeId = headerLogo.ImsDocumentType.Id;
-            ImsDocumentTypeName = headerLogo.ImsDocumentType.Name;
-            ImageFileName = headerLogo.ImageFileName;
-        }
-
-        /// <summary>
         /// Gets or sets the database ID of the header logo.
         /// </summary>
         public int Id { get; set; }
