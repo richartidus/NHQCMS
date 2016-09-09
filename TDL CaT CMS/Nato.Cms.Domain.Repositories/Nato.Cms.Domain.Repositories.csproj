@@ -159,7 +159,7 @@
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentMap.cs" />
-    <Compile Include="ModelMapping\DocumentVotingLinkMap.cs" />
+    <Compile Include="ModelMapping\Voting\RevisionVotingPeriodLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingActionItemMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
