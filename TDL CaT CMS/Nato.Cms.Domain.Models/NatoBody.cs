@@ -48,7 +48,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Gets or sets the associated <see cref="NatoAgency"/> entities.
+        /// </summary>
+        public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
 
