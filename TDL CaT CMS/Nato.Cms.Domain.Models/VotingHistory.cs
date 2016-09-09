@@ -1,13 +1,11 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Domain.Models.Voting;
 
 namespace Nato.Cms.Domain.Models
 {
     public class VotingHistory : DataStoreEntityBase
     {
-        [ForeignKey("DocumentVoting")]
-        public int DocumentVotingId { get; private set; }
-
         public int NationId { get; private set; }
 
         [ForeignKey("Section")]
@@ -15,7 +13,7 @@ namespace Nato.Cms.Domain.Models
 
         public DateTime VoteDate { get; private set; }
 
-        public virtual DocumentVotingLink DocumentVoting { get; set; }
+        public virtual RevisionVotingPeriodLink RevisionVotingPeriodLink { get; set; }
 
         public virtual Section Section { get; set; }
 
@@ -25,10 +23,10 @@ namespace Nato.Cms.Domain.Models
         {
         }
 
-        public VotingHistory(int docVoteId, int nationId, int sectionId, int id = default(int))
+        public VotingHistory(RevisionVotingPeriodLink revisionVotingPeriodLink, int nationId, int sectionId, int id = default(int))
             : base(id)
         {
-            DocumentVotingId = docVoteId;
+            RevisionVotingPeriodLink = revisionVotingPeriodLink;
             NationId = nationId;
             SectionId = sectionId;
             VoteDate = DateTime.UtcNow;
