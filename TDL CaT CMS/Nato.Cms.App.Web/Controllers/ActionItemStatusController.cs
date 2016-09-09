@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -29,6 +30,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// List of meetings that have meeting action items still open.
         /// </summary>
         private readonly List<Meeting> _meetingsWithOpenActionItems = new List<Meeting>();
+
+        /// <summary>
+        /// Builder for <see cref="RecordActionItemStatusViewModel"/> entities.
+        /// </summary>
+        private readonly RecordActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
@@ -233,15 +239,14 @@ namespace Nato.Cms.App.Web.Controllers
             // Required to see if user is still valid to respond.
             DetermineUser(actionItemRespondingTo.Meeting.Id);
 
-            var builder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
-            builder.SetCurrentUser(GetCurrentUser());
-            builder.SetRecordActionItem(actionItemRespondingTo);
+            _actionItemStatusViewModelBuilder.SetCurrentUser(GetCurrentUser());
+            _actionItemStatusViewModelBuilder.SetRecordActionItem(actionItemRespondingTo);
 
             var documentTypeViewModel = GenerateDocumentTypeViewModel();
             var groupsViewModel = GenerateGroupViewModel();
             var viewModel = new RespondActionItemViewModel
             {
-                ActionItem = builder.Build(),
+                ActionItem = _actionItemStatusViewModelBuilder.Build(),
                 DocumentTypes = documentTypeViewModel,
                 Groups = groupsViewModel,
                 CurrentGroup = actionItemRespondingTo.Meeting.Group.Id
@@ -285,10 +290,11 @@ namespace Nato.Cms.App.Web.Controllers
             var recordActionItemStatusListViewModels = new List<RecordActionItemStatusViewModel>();
             foreach (var recordActionItem in recordActionItemsForMeeting)
             {
-                var viewModelBuilder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
-                viewModelBuilder.SetCurrentUser(GetCurrentUser());
-                viewModelBuilder.SetRecordActionItem(recordActionItem);
-                recordActionItemStatusListViewModels.Add(viewModelBuilder.Build());
+               var viewModel = _actionItemStatusViewModelBuilder
+                    .SetCurrentUser(GetCurrentUser())
+                    .SetRecordActionItem(recordActionItem)
+                    .Build();
+                recordActionItemStatusListViewModels.Add(viewModel);
 
                 KeepTrackOfMeetingsWithOpenActionItems(recordActionItem.Meeting);
             }
