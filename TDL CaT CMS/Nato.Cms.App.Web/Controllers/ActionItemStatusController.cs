@@ -46,6 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _actionItemStatusViewModelBuilder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
         }
 
         /// <summary>
@@ -294,6 +295,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .SetCurrentUser(GetCurrentUser())
                     .SetRecordActionItem(recordActionItem)
                     .Build();
+
                 recordActionItemStatusListViewModels.Add(viewModel);
 
                 KeepTrackOfMeetingsWithOpenActionItems(recordActionItem.Meeting);
