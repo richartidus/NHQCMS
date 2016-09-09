@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             _viewModel.Id = _recordActionItem.Id;
             _viewModel.FormattedNumber = _recordActionItem.FormattedNumber;
             _viewModel.Action = _recordActionItem.Action;
-            _viewModel.Deadline = _recordActionItem.Deadline.ToString();
+            _viewModel.Deadline = _recordActionItem.Deadline;
             _viewModel.SilentProcedure = _recordActionItem.SilentProcedure;
             _viewModel.State = _recordActionItem.State;
             _viewModel.MeetingId = _recordActionItem.Meeting.Id;

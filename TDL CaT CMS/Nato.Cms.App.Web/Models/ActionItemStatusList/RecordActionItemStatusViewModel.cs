@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
@@ -49,7 +51,8 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Gets or sets the deadline for the item.
         /// </summary>
-        public string Deadline { get; set; }
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm:ss}Z")]
+        public DateTimeOffset Deadline { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the item is under a silent procedure.

@@ -113,10 +113,11 @@ else
                     </td>
                     <td class="col-md-1 text-center">
                         <strong>
-                            @actionItem.Deadline
+                            @Html.DisplayFor(model => actionItem.Deadline)
 
                             @if (actionItem.SilentProcedure)
                             {
+                                <br />
                                 <span>Silence Procedure</span>
                             }
                         </strong>
