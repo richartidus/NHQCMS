@@ -417,8 +417,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var meetingNumber = currentMeeting.Number;
                 var meetingGroup = currentMeeting.Group.Name;
-                actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
+                actionItemListViewModel.DocumentTitle = $"{NumberOrdinal.Ordinal(meetingNumber)} {meetingGroup} Meeting Action Item Status List";
                 actionItemListViewModel.ParticipatingEntity = GetCurrentUser().GetParticipatingEntity().Abbreviation;
+            }
+
+            // Update title if filter specific to user.
+            if (filterByUser)
+            {
+                actionItemListViewModel.DocumentTitle = "Your Action Items";
             }
 
             return actionItemListViewModel;
