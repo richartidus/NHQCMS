@@ -167,7 +167,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(NatoBodyViewModel model)
         {
             var unarchivedNatoBody = _natoBodyService.Get(model.Id);
-            _natoBodyService.Archive(unarchivedNatoBody);
+            if (unarchivedNatoBody.CanArchive())
+            {
+                _natoBodyService.Archive(unarchivedNatoBody);
+            }
 
             return RedirectToAction("Index");
         }
