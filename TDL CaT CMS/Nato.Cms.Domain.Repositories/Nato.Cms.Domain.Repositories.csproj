@@ -83,7 +83,7 @@
     <Compile Include="Extensions\NatoRankTitleRepository.cs" />
     <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
-    <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Extensions\RevisionVotingPeriodLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
     <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
