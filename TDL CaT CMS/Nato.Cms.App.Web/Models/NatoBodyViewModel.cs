@@ -17,6 +17,7 @@ namespace Nato.Cms.App.Web.Models
             Id = natoBody.Id;
             Name = natoBody.Name;
             Abbreviation = natoBody.Abbreviation;
+            CanArchive = natoBody.CanArchive();
         }
 
         /// <summary>
@@ -25,6 +26,11 @@ namespace Nato.Cms.App.Web.Models
         public NatoBodyViewModel()
         {
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether a <see cref="NatoBody"/> can be archived.
+        /// </summary>
+        public bool CanArchive { get; set; }
 
         /// <summary>
         /// Gets or sets the database Id of the Nato Body
