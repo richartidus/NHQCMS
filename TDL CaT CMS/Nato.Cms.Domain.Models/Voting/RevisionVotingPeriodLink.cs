@@ -5,10 +5,10 @@ namespace Nato.Cms.Domain.Models.Voting
     /// <summary>
     /// Represents the link between a <see cref="Revision"/> and a <see cref="VotingPeriod"/>.
     /// </summary>
-    public class DocumentVotingLink : DataStoreEntityBase
+    public class RevisionVotingPeriodLink : DataStoreEntityBase
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DocumentVotingLink"/> class.
+        /// Initializes a new instance of the <see cref="RevisionVotingPeriodLink"/> class.
         /// </summary>
         /// <param name="revision">The revision to assign to a <see cref="VotingPeriod"/>.</param>
         /// <param name="votingPeriod">The <see cref="VotingPeriod"/> to assign the <see cref="Revision"/> to.</param>
@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models.Voting
         /// True to set <see cref="Start"/> to the current date, false to use the end date for the
         /// <see cref="VotingPeriod"/>.
         /// </param>
-        public DocumentVotingLink(Revision revision, VotingPeriod votingPeriod, bool startNow = false)
+        public RevisionVotingPeriodLink(Revision revision, VotingPeriod votingPeriod, bool startNow = false)
         {
             Revision = revision;
             VotingPeriod = votingPeriod;
@@ -34,10 +34,10 @@ namespace Nato.Cms.Domain.Models.Voting
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DocumentVotingLink"/> class.
+        /// Initializes a new instance of the <see cref="RevisionVotingPeriodLink"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected DocumentVotingLink()
+        protected RevisionVotingPeriodLink()
         {
         }
 
