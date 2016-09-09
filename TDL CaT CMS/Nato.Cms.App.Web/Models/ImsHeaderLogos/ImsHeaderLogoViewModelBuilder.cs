@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.ImsHeaderLogos;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 

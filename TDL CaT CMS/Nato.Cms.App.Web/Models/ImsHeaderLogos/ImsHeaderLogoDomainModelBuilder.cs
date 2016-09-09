@@ -100,6 +100,5 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
                 throw new BuilderException("View Model cannot  be null", nameof(_viewModel));
             }
         }
-
     }
 }

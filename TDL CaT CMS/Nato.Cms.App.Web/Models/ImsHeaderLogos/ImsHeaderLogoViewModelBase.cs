@@ -1,11 +1,7 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
 {
@@ -25,13 +21,6 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
             ImsDocumentTypeId = headerLogo.ImsDocumentType.Id;
             ImsDocumentTypeName = headerLogo.ImsDocumentType.Name;
             ImageFileName = headerLogo.ImageFileName;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ImsHeaderLogoViewModelBase"/> class.
-        /// </summary>
-        public ImsHeaderLogoViewModelBase()
-        {
         }
 
         /// <summary>

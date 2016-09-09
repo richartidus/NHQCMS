@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using System.Web.UI;
 using Nato.Cms.App.Web.Extensions;
@@ -56,7 +55,6 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoFileService = imsHeaderLogoService;
             _imsHeaderLogoViewModelBuilder = new ImsHeaderLogoViewModelBuilder(unitOfWork);
             _imsHeaderLogoDomainBuilder = new ImsHeaderLogoDomainModelBuilder(unitOfWork);
-
         }
 
         /// <summary>
@@ -116,9 +114,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Reinstate(int id)
         {
             var archivedImsHeaderLogo = _imsHeaderLogoService.Get(id, true);
-            return View(_imsHeaderLogoViewModelBuilder
+            var viewModel = _imsHeaderLogoViewModelBuilder
                 .WithDomainModel(archivedImsHeaderLogo)
-                .Build<ImsHeaderLogoViewModel>());
+                .Build<ImsHeaderLogoViewModel>();
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -143,7 +143,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", _imsHeaderLogoViewModelBuilder.Build<ImsHeaderLogoViewModel>());
+            var viewModel = _imsHeaderLogoViewModelBuilder.Build<ImsHeaderLogoViewModel>();
+            return View("New", viewModel);
         }
 
         /// <summary>
