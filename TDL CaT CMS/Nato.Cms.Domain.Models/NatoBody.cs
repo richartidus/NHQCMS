@@ -80,5 +80,14 @@ namespace Nato.Cms.Domain.Models
         {
             return Name;
         }
+
+        /// <summary>
+        /// Ensures that the NATO Body can be archived.
+        /// </summary>
+        /// <returns>Boolean value indicating whether the NATO Body can be archived.</returns>
+        public bool CanArchive()
+        {
+            return NatoAgencies.All(agency => agency.Archived);
+        }
     }
 }
