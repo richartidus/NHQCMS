@@ -8,6 +8,7 @@ namespace Nato.Cms.App.Web.Models
     {
         [Required]
         [DisplayName("Date")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime DateTime { get; set; }
 
         [Required]
