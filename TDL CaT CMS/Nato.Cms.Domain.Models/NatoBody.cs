@@ -1,4 +1,7 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -18,7 +21,7 @@ namespace Nato.Cms.Domain.Models
         public const string AbbreviationCharactersRegex = "^[A-Z]+$";
 
         /// <summary>
-        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
         /// </summary>
         public const string NameCharactersRegex = "^[a-zA-Z0-9 ]+$";
 
