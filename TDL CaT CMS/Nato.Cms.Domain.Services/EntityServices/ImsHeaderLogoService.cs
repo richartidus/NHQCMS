@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Create a new <see cref="ImsHeaderLogo"/>, and save the related image file.
         /// </summary>
-        /// <param name="headerLogo">Header logo to save.</param>
+        /// <param name="headerLogo">Header logo to save.</param
         /// <param name="imageFile">Image file to save.</param>
         public void Create(ImsHeaderLogo headerLogo, Stream imageFile)
         {
@@ -49,6 +49,33 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     headerLogo.ImageFileName = $"{Guid.NewGuid().ToString()}.png";
                     Save(headerLogo);
                     _fileService.CreateImsHeaderLogo(headerLogo.ImageFileName, imageFile);
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Update a <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="headerLogo">Header logo to update.</param>
+        /// <param name="imageFile">Image file for the header logo.</param>
+        public void Update(ImsHeaderLogo headerLogo, Stream imageFile)
+        {
+            using (var transaction = UnitOfWork.GetRepository<ImsHeaderLogo>().BeginTransaction())
+            {
+                try
+                {
+                    Save(headerLogo);
+                    if (imageFile != null)
+                    {
+                        _fileService.UpdateImsHeaderLogo(headerLogo.ImageFileName, imageFile);
+                    }
 
                     transaction.Commit();
                 }
