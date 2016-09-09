@@ -1,57 +1,72 @@
 ﻿using System;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Domain.Models
 {
+    /// <summary>
+    /// Represents the link between a <see cref="Revision"/> and a <see cref="VotingPeriod"/>.
+    /// </summary>
     public class DocumentVotingLink : DataStoreEntityBase
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentVotingLink"/> class.
+        /// </summary>
+        /// <param name="revision">The revision to assign to a <see cref="VotingPeriod"/>.</param>
+        /// <param name="votingPeriod">The <see cref="VotingPeriod"/> to assign the <see cref="Revision"/> to.</param>
+        /// <param name="startNow">
+        /// True to set <see cref="Start"/> to the current date, false to use the end date for the
+        /// <see cref="VotingPeriod"/>.
+        /// </param>
+        public DocumentVotingLink(Revision revision, VotingPeriod votingPeriod, bool startNow = false)
+        {
+            Revision = revision;
+            VotingPeriod = votingPeriod;
+
+            if (startNow)
+            {
+                Start = DateTime.UtcNow;
+            }
+            else
+            {
+                Start = votingPeriod.PeriodStart;
+            }
+
+            End = votingPeriod.PeriodEnd;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentVotingLink"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
         protected DocumentVotingLink()
         {
         }
 
-        public DocumentVotingLink(int revId, int votePeriodId, DateTime periodEnd)
-        {
-            RevisionId = revId;
-            VotingPeriodId = votePeriodId;
-            VotingStarted = DateTime.UtcNow;
-            VotingEnded = periodEnd;
-        }
+        /// <summary>
+        /// Gets the date that voting started for the <see cref="Revision"/>.
+        /// </summary>
+        public DateTimeOffset Start { get; private set; }
 
-        public DocumentVotingLink(int revId, int votePeriodId, DateTime periodStart, DateTime periodEnd)
-        {
-            RevisionId = revId;
-            VotingPeriodId = votePeriodId;
-            VotingStarted = periodStart;
-            VotingEnded = periodEnd;
-        }
+        /// <summary>
+        /// Gets or sets the date that voting ends (or ended) on.
+        /// </summary>
+        public DateTimeOffset End { get; set; }
 
-        [ForeignKey("Revision")]
-        public int RevisionId { get; private set; }
+        /// <summary>
+        /// Gets the <see cref="Revision"/> that is linked to <see cref="VotingPeriod"/>.
+        /// </summary>
+        public virtual Revision Revision { get; private set; }
 
-        public int VotingPeriodId { get; private set; }
+        /// <summary>
+        /// Gets the <see cref="VotingPeriod"/> the <see cref="Revision"/> is assigned to.
+        /// </summary>
+        public virtual VotingPeriod VotingPeriod { get; private set; }
 
-        [DisplayName("Voting Began")]
-        public DateTime VotingStarted { get; private set; }
-
-        [DisplayName("Voting Finished")]
-        public DateTime VotingEnded { get; private set; }
-
-        public virtual Revision Revision { get; set; }
-
+        /// <summary>
+        /// Ends voting on the <see cref="Revision"/> during the <see cref="VotingPeriod"/>.
+        /// </summary>
         public void EndVoting()
         {
-            VotingEnded = DateTime.UtcNow;
-        }
-
-        public void ChangeVotingStart(DateTime newDate)
-        {
-            VotingStarted = newDate;
-        }
-
-        public void ChangeVotingEnd(DateTime newDate)
-        {
-            VotingEnded = newDate;
+            End = DateTime.UtcNow;
         }
     }
 }
