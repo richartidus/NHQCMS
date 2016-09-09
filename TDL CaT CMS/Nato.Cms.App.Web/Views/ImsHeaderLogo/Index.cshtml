@@ -39,7 +39,7 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>@item.DisplayName</td>
+                <td>@Html.ActionLink(item.DisplayName, "Update", new { id = item.Id })</td>
                 <td>@item.ImsDocumentTypeName</td>
                 <td>
                     <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + item.ImageFileName)"
