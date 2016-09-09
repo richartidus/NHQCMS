@@ -175,6 +175,7 @@
 
                 // Start the AJAX request to update the panel.
                 $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
+                getPreview();
             } else {
                 // No Agenda Item is selected, so ensure the panel isn't shown.
                 agendaActionItemAjaxPanel.hidePanel();
