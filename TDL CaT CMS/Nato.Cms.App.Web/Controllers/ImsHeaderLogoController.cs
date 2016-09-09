@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using System.Web.UI;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.ImsHeaderLogos;
@@ -54,6 +55,8 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
             _imsHeaderLogoFileService = imsHeaderLogoService;
             _imsHeaderLogoViewModelBuilder = new ImsHeaderLogoViewModelBuilder(unitOfWork);
+            _imsHeaderLogoDomainBuilder = new ImsHeaderLogoDomainModelBuilder(unitOfWork);
+
         }
 
         /// <summary>
