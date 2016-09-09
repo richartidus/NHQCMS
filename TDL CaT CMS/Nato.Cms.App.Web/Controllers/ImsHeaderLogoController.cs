@@ -16,6 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for managing IMS header logos.
     /// </summary>
+    [OutputCache(Location = OutputCacheLocation.None)]
     [RequireSuperUser]
     public class ImsHeaderLogoController : CmsController
     {
@@ -62,7 +63,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing all header logos.</returns>
         [HttpGet]
-        [OutputCache(Location = OutputCacheLocation.None)]
         public ActionResult Index()
         {
             var viewModels = GetRepository<ImsHeaderLogo>()
@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(ImsHeaderLogoViewModelBase viewModel)
+        public ActionResult Archive(ImsHeaderLogoViewModel viewModel)
         {
             var imsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id);
             _imsHeaderLogoService.Archive(imsHeaderLogo);
@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(ImsHeaderLogoViewModelBase viewModel)
+        public ActionResult Reinstate(ImsHeaderLogoViewModel viewModel)
         {
             var archivedImsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id, true);
             _imsHeaderLogoService.Archive(archivedImsHeaderLogo, false);
