@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
 {
     /// <summary>
-    /// View model for a
+    /// View model for a <see cref="ImsHeaderLogo"/>.
     /// </summary>
     public class ImsHeaderLogoViewModel : ImsHeaderLogoViewModelBase
     {
