@@ -3,11 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
@@ -317,15 +321,35 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
+
             if (ModelState.IsValid)
             {
-                model.VotingPeriodEndDate = model.VotingPeriodEndDate.AddDays(1).AddSeconds(-1);
-                VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
-                UpdateDocumentDates(period, period.PeriodEnd, model.VotingPeriodEndDate);
-                period.ChangePeriodEnd(model.VotingPeriodEndDate);
-                period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
-                GetRepository<VotingPeriod>().Save(period);
-                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
+                try
+                {
+                    var meeting = GetRepository<Meeting>().Get(model.MeetingId);
+
+                    // Check that the user provided dates are valid.
+                    var datesHelper = new MeetingDatesHelper(meeting);
+                    datesHelper.Check(model);
+
+                    model.VotingPeriodEndDate = model.VotingPeriodEndDate.ToEndOfDay();
+
+                    VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
+
+                    UpdateDocumentDates(period, period.PeriodEnd, model.VotingPeriodEndDate);
+                    period.ChangePeriodEnd(model.VotingPeriodEndDate);
+                    period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
+
+                    GetRepository<VotingPeriod>().Save(period);
+                    view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                    model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
+
+                    view = View("EditPeriod", model);
+                }
             }
 
             return view;
@@ -609,6 +633,8 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupId = votePeriod.Meeting.Group.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
+                MeetingStartDate = votePeriod.Meeting.Start,
+                MeetingEndDate = votePeriod.Meeting.End,
                 VotingPeriodStartDate = votePeriod.PeriodStart,
                 VotingAssociationEndDate = votePeriod.VotingAssociationDate,
                 VotingPeriodEndDate = votePeriod.PeriodEnd
