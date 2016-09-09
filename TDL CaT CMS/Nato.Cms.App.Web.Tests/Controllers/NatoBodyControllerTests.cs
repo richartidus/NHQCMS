@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -58,7 +56,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 alliedCommandTransformationSystemName,
                 alliedCommandTransformationSystemId)
             {
-                Abbreviation = alliedCommandTransformationSystemAbbreviation
+                Abbreviation = alliedCommandTransformationSystemAbbreviation,
+                NatoAgencies = new List<NatoAgency>()
             };
 
             _mockUnitOfWork = new Mock<UnitOfWork>();
@@ -73,7 +72,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var natoBodies = new[]
             {
                 AlliedCommandTransformationDomainModel,
-                new NatoBody("Allied Command Operations", 2) { Abbreviation = "ACO" }
+                new NatoBody("Allied Command Operations", 2) { Abbreviation = "ACO", NatoAgencies = new List<NatoAgency>() }
             };
 
             var repository = new Mock<GenericRepository<NatoBody>>();
@@ -193,8 +192,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var natoBodies = new List<NatoBody>
             {
-                new NatoBody(expectedName, expectedId) { Abbreviation = expectedAbbreviation },
-                new NatoBody("Allied Command Transformations", 1) { Abbreviation = "ACT" },
+                new NatoBody(expectedName, expectedId) { Abbreviation = expectedAbbreviation, NatoAgencies = new List<NatoAgency>() },
+                new NatoBody("Allied Command Transformations", 1) { Abbreviation = "ACT", NatoAgencies = new List<NatoAgency>() },
             };
 
             var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
@@ -299,6 +298,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void HttpPostDeleteActionRedirectsToIndexOnSuccess_Test()
         {
             var repo = new Mock<GenericRepository<NatoBody>>();
+            repo.Setup(r => r.Get(AlliedCommandTransformationViewModel.Id, It.IsAny<bool>()))
+                .Returns(AlliedCommandTransformationDomainModel);
             repo.Setup(r => r.Archive(It.IsAny<int>()));
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
@@ -314,6 +315,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void HttpPostDeleteActionCallsRepository_Test()
         {
             var repo = new Mock<GenericRepository<NatoBody>>();
+            repo.Setup(r => r.Get(AlliedCommandTransformationViewModel.Id, It.IsAny<bool>()))
+                .Returns(AlliedCommandTransformationDomainModel);
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
