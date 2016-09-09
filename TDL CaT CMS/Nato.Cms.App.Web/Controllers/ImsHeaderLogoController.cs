@@ -35,6 +35,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ImsHeaderLogoViewModelBuilder _imsHeaderLogoViewModelBuilder;
 
         /// <summary>
+        /// Builder for <see cref="ImsHeaderLogo"/> objects.
+        /// </summary>
+        private readonly ImsHeaderLogoDomainModelBuilder _imsHeaderLogoDomainBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ImsHeaderLogoController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages to.</param>
@@ -56,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing all header logos.</returns>
         [HttpGet]
+        [OutputCache(Location = OutputCacheLocation.None)]
         public ActionResult Index()
         {
             var viewModels = GetRepository<ImsHeaderLogo>()
@@ -198,6 +204,45 @@ namespace Nato.Cms.App.Web.Controllers
             return View(updateViewModel);
         }
 
+        /// <summary>
+        /// Processes a request to update an <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="viewModel">View model to update the <see cref="ImsHeaderLogo"/> with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(ImsHeaderLogoViewModel viewModel)
+        {
+            ActionResult result = View(_imsHeaderLogoViewModelBuilder
+                .WithViewModel(viewModel)
+                .Build());
+
+            if (ModelState.IsValid)
+            {
+                var domainModelToUpdate = _imsHeaderLogoService.Get(viewModel.Id);
+                var domainModel = _imsHeaderLogoDomainBuilder
+                    .WithViewModel(viewModel)
+                    .WithDomainModel(domainModelToUpdate)
+                    .Build();
+                try
+                {
+                    _imsHeaderLogoService.Update(domainModel, viewModel.HeaderLogoFile.InputStream);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+                catch (ImsHeaderLogoImageException exception)
+                {
+                    HandleImsHeaderLogoException(exception);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Handles exceptions thrown when performing an ImsHeaderLogo form action.
         /// Adds appropriate error message to ModelState.
         /// </summary>
