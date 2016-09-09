@@ -15,6 +15,6 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         /// </summary>
         [DataType(DataType.Upload)]
         [DisplayName("Header Logo File")]
-        public new HttpPostedFileBase HeaderLogoFile { get; set; }
+        public HttpPostedFileBase HeaderLogoFile { get; set; }
     }
 }
