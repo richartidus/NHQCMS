@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 
@@ -50,7 +51,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Account>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Notification>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingPeriod>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentVotingLink>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RevisionVotingPeriodLink>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingHistory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<File>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SectionHeader>>().Object);

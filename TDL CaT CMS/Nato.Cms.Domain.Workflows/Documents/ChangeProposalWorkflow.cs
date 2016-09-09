@@ -2,6 +2,7 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -91,10 +92,10 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="document">The document to end existing voting periods for.</param>
         private void EndExistingVotingLinksForDocument(Document document)
         {
-            var existingVotingLinks = UnitOfWork.GetRepository<DocumentVotingLink>().Get(
+            var existingVotingLinks = UnitOfWork.GetRepository<RevisionVotingPeriodLink>().Get(
                 votingLink =>
                     votingLink.Revision.Document.Id == document.Id
-                    && votingLink.VotingEnded > DateTime.Now);
+                    && votingLink.End > DateTime.Now);
             foreach (var existingLink in existingVotingLinks)
             {
                 existingLink.EndVoting();
@@ -114,11 +115,11 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 .FirstOrDefault();
             if (activeVotingPeriod != null)
             {
-                var votingLink = new DocumentVotingLink(
-                    publishedRevision.Id,
-                    activeVotingPeriod.Id,
-                    activeVotingPeriod.PeriodEnd);
-                UnitOfWork.GetRepository<DocumentVotingLink>().Save(votingLink);
+                var votingLink = new RevisionVotingPeriodLink(
+                    publishedRevision,
+                    activeVotingPeriod,
+                    true);
+                UnitOfWork.GetRepository<RevisionVotingPeriodLink>().Save(votingLink);
             }
         }
 
