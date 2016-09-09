@@ -621,12 +621,11 @@ namespace Nato.Cms.App.Web.Controllers
             var publishedGroupDocuments = GetRepository<Document>()
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
-                .Where(m => m.GetLatestPublishedRevision().PublishedFile != null)
                 .Select(
                     document => new AgendaReferenceViewModel()
                     {
                         RevisionId = document.GetLatestPublishedRevision().Id,
-                        RevisionName = document.GetLatestPublishedRevision().PublishedFile.Name
+                        RevisionName = document.GetLatestPublishedRevision().DocumentNumberForRevision
                     });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);
@@ -704,7 +703,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Id = reference.Id,
                         Order = reference.Position,
                         RevisionId = reference.RevisionId,
-                        RevisionName = reference.Revision.PublishedFile.Name,
+                        RevisionName = reference.Revision.DocumentNumberForRevision,
                         Group = reference.Revision.Meeting.Group.Name,
                         Type = reference.Revision.Document.Type.Name,
                     });

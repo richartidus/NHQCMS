@@ -29,12 +29,6 @@ namespace Nato.Cms.App.Web.Models
             Status = revision.Status;
             DocumentNumberForRevision = revision.DocumentNumberForRevision;
             DraftCheckedOut = checkedOutTo;
-
-            if (revision.PublishedFile != null)
-            {
-                PublishedFileName = revision.PublishedFile.Name;
-            }
-
             HasPublishedOriginalFile = revision.PublishedOriginalFile != null;
         }
 
@@ -78,15 +72,6 @@ namespace Nato.Cms.App.Web.Models
         /// Gets the full document number for this <see cref="Revision"/>.
         /// </summary>
         public string DocumentNumberForRevision { get; }
-
-        /// <summary>
-        /// Gets the name of the published <see cref="File"/> (without extension).
-        /// </summary>
-        /// <remarks>
-        /// Null if a published file does not exist.
-        /// </remarks>
-        [DisplayName("Electronic Copy")]
-        public string PublishedFileName { get; }
 
         /// <summary>
         /// Gets a value indicating whether the <see cref="Revision"/> has a published original file.
