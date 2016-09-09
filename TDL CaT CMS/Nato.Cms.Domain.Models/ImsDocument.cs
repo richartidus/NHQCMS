@@ -163,12 +163,19 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Formatted action officer string.</returns>
         protected virtual string FormattedActionOfficer(User actionOfficer)
         {
+            // As Office Symbol is optional, only populate name if set.
+            var officeSymbolName = string.Empty;
+            if (actionOfficer.OfficeSymbol != null)
+            {
+                officeSymbolName = $"{actionOfficer.OfficeSymbol.Name} ";
+            }
+
             // Title/Rank Surname, OfficeSymbol (last 4 of phone number)
             return string.Format(
-                "{0} {1}, {2} ({3})",
+                "{0} {1}, {2}({3})",
                 actionOfficer.NatoRankTitle.Name,
                 actionOfficer.LastName,
-                actionOfficer.OfficeSymbol.Name,
+                officeSymbolName,
                 actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
         }
 
