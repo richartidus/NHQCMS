@@ -75,9 +75,10 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
         /// </summary>
         /// <param name="fileName">Name of the file to update.</param>
         /// <param name="imageFile">Image file to update with.</param>
+        /// <exception cref="FileNotFoundException">Thrown if the file to update cannot be updated.</exception>
         public void UpdateImsHeaderLogo(string fileName, Stream imageFile)
         {
-            if (Directory.Exists(GetLogoImageFilePath(fileName)))
+            if (File.Exists(GetLogoImageFilePath(fileName)))
             {
                 CreateImsHeaderLogo(fileName, imageFile);
             }
