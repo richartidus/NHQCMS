@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var meetingID = group.CurrentMeeting.Id;
-                    var actionItems = GetActionItems(meetingID);
+                    var actionItems = GetActionItems(meetingID, true);
                     result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
                 }
                 catch (NoCurrentMeetingException)
@@ -215,7 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
-            var actionItemListViewModel = GetActionItems(id);
+            var actionItemListViewModel = GetActionItems(id, false);
             return View("Index", actionItemListViewModel);
         }
 
@@ -391,22 +391,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// Created for accessing in other controllers
         /// </summary>
         /// <param name="id">The Meeting Id to retrieve action items for</param>
+        /// <param name="filterByUser">Whether to filter list shown by user.</param>
         /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
         [RequireInGroup("id", ResolverIdSource.MeetingId)]
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        private ActionItemListViewModel GetActionItems(int id)
+        private ActionItemListViewModel GetActionItems(int id, bool filterByUser)
         {
             DetermineUser(id);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
 
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting);
-            var userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
-            actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
-                .Where(actionItem =>
-                    actionItem.IncludeAll
-                    || actionItem.IncludedActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
-                    || actionItem.ExemptActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id));
+
+            if (filterByUser)
+            {
+                var userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
+                actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
+                    .Where(actionItem =>
+                        actionItem.IncludeAll
+                        || actionItem.IncludedActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
+                        || actionItem.ExemptActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id));
+            }
 
             if (currentMeeting != null)
             {
