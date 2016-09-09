@@ -215,7 +215,9 @@
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoDomainModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBuilder.cs" />
+    <Compile Include="Models\ImsHeaderLogos\UpdateImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
