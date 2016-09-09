@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Voting
 {
     /// <summary>
     /// Represents the link between a <see cref="Revision"/> and a <see cref="VotingPeriod"/>.

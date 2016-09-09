@@ -123,7 +123,7 @@
     <Compile Include="Extensions\GroupExtensions.cs" />
     <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="Classification.cs" />
-    <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="Voting\DocumentVotingLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
     <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
     <Compile Include="GlobalPermission.cs" />
@@ -213,6 +213,7 @@
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
