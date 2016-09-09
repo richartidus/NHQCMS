@@ -521,6 +521,8 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBody_Id","Archived") VALU
     INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (9, N'Partners Around the Globe', 0, 0);
     INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (10, N'Originators Choice', 0, 0);
     INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (11, N'None', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (12, N'Australia, Austria, Finland, Sweden, Switzerland', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (13, N'Australia, Austria, Finland, Montenegro, Sweden, Switzerland', 0, 0);
     SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
     INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
     INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
@@ -541,6 +543,17 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBody_Id","Archived") VALU
     INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (6, 7);
     INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (7, 8);
     INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (12, 30);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (12, 33);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (12, 41);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (12, 51);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (12, 53);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (13, 30);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (13, 33);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (13, 41);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (13, 49);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (13, 51);
+    INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (13, 53);
 
     SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
     INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType", "Archived") VALUES
@@ -762,7 +775,7 @@ DECLARE @TempNationMatching TABLE (newNationId int,oldNationId int)
 DECLARE @TempConfigurationItemEdition TABLE (Id int, ConfigItemId int,Name nvarchar(100),Active bit,CurrentBaseline bit,StatusOrder int)
 DECLARE @TempMeeting TABLE (Id int,Number int,Start date,EndDate date,location nvarchar(max),hostId int,groupId int)
 DECLARE @FileStatusMatcher TABLE (OldStatusId int,NewStatusId int)
-DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(50))
+DECLARE @ReleasabilityMatcher TABLE (OldReleasabilityId int,NewReleasabilityId int,name nvarchar(60))
 DECLARE @ClassificationMatcher TABLE (OldClassificationId int, NewClassificationId int)
 DECLARE @tempFile TABLE (name nvarchar(max),subDate datetime, approvedDate datetime, statusid int,fileTypeId int,docId int)
 DECLARE @tempRevision TABLE (classificationId int, meetingId int, title nvarchar(max), releasability int,fileId int,revision int,docId int)
@@ -800,8 +813,9 @@ VALUES (1,0),(2,1),(3,1),(4,2),(5,2),(6,3)
 
 ----- populate the releasability matcher ---------------------------------------------------------------------------------
 INSERT INTO @ReleasabilityMatcher (OldReleasabilityId,NewReleasabilityId,name)
-VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC AND Australia'),(12,3,'PfP'),(11,2,'EAPC'),(1,5,'DEFAULT'),
-(3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT'),(null,5,'DEFAULT')
+VALUES (13,4,'Australia'),(7,4,'Australia'),(9,4,'Australia'),(10,1,'EAPC AND Australia'),(12,3,'PfP'),(11,2,'EAPC'),
+(15,12,'Australia, Austria, Finland, Sweden, Switzerland'),(16,13,'Australia, Austria, Finland, Montenegro, Sweden, Switzerland'),(17,12,'Australia, Austria, Finland, Sweden, Switzerland'),
+(1,5,'DEFAULT'),(3,5,'DEFAULT'),(5,5,'DEFAULT'),(6,5,'DEFAULT'),(8,5,'DEFAULT'),(-1,5,'DEFAULT'),(null,5,'DEFAULT')
 --------------------------------------------------------------------------------------------------------------------------
 
 --- populate the classification matcher ----------------------------------------------------------------------------------
