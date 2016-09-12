@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Voting;
 
@@ -95,6 +96,52 @@ namespace Nato.Cms.Domain.Models.Tests.Voting
                 false);
 
             Assert.AreEqual(expectedVotingPeriod.PeriodStart, revisionVotingPeriodLink.Start);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="RevisionVotingPeriodLink.End"/> throws if set to a value which is earlier than
+        /// <see cref="RevisionVotingPeriodLink.Start"/>.
+        /// </summary>
+        [TestMethod]
+        public void End_BeforeStart_Throws()
+        {
+            var revisionVotingPeriodLink = new RevisionVotingPeriodLink(
+                RevisionModels.GetValidRevision(),
+                VotingPeriodModels.GetValidVotingPeriod());
+            var dateBeforeStart = revisionVotingPeriodLink.Start.AddDays(-1);
+
+            try
+            {
+                revisionVotingPeriodLink.End = dateBeforeStart;
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                CollectionAssert.Contains(exception.ModelErrors.Keys, nameof(RevisionVotingPeriodLink.End));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="RevisionVotingPeriodLink.End"/> throws if set to a value which is after the
+        /// associated <see cref="VotingPeriod.PeriodEnd"/> date.
+        /// </summary>
+        [TestMethod]
+        public void End_AfterVotingPeriodEnd_Throws()
+        {
+            var revisionVotingPeriodLink = new RevisionVotingPeriodLink(
+                RevisionModels.GetValidRevision(),
+                VotingPeriodModels.GetValidVotingPeriod());
+            var dateAfterVotingPeriod = revisionVotingPeriodLink.VotingPeriod.PeriodEnd.AddDays(1);
+
+            try
+            {
+                revisionVotingPeriodLink.End = dateAfterVotingPeriod;
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                CollectionAssert.Contains(exception.ModelErrors.Keys, nameof(RevisionVotingPeriodLink.End));
+            }
         }
     }
 }
