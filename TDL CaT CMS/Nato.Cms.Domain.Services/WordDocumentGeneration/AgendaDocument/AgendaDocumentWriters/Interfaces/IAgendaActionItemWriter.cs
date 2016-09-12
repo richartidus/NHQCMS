@@ -1,8 +1,11 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces
 {
-    internal interface IAgendaActionItemWriter : INatoReportContentWriter<MeetingActionItem>
+    /// <summary>
+    /// Interface for a writer of <see cref="AgendaActionItem"/>s.
+    /// </summary>
+    internal interface IAgendaActionItemWriter : INatoReportContentWriter<AgendaActionItem>
     {
     }
 }

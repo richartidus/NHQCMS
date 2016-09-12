@@ -1,0 +1,55 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial.AgendaActionItemPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Previous Meeting Action Items</h3>
+</div>
+
+@if (Model.AgendaActionItems.Any() == false)
+{
+    <div class="panel-body">
+        <p>No action items exist for the selected agenda item.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().FormattedNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().Action)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().Deadline)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().SilentProcedure)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var agendaActionItem in Model.AgendaActionItems)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => agendaActionItem.FormattedNumber)</td>
+                    <td>@Html.DisplayFor(model => agendaActionItem.Action)</td>
+                    <td>@Html.DisplayFor(model => agendaActionItem.Deadline)</td>
+                    <td>@Html.DisplayFor(model => agendaActionItem.SilentProcedure)</td>
+                    <td class="text-right">
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Action Item",
+                            "UpdateAgendaActionItemModal",
+                            "Agenda",
+                            new { id = agendaActionItem.Id },
+                            new { @class = "btn btn-default" })
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Action Item",
+                            "DeleteAgendaActionItemModal",
+                            "Agenda",
+                            new { id = agendaActionItem.Id },
+                            new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

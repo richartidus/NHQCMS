@@ -117,6 +117,10 @@
     <Compile Include="Migrations\201608031347492_AddStartDateToDocumentCollaboration.Designer.cs">
       <DependentUpon>201608031347492_AddStartDateToDocumentCollaboration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201609071615101_RefactorActionItems.cs" />
+    <Compile Include="Migrations\201609071615101_RefactorActionItems.Designer.cs">
+      <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201609091320360_RefactorRevisionVotingPeriodLink.cs" />
     <Compile Include="Migrations\201609091320360_RefactorRevisionVotingPeriodLink.Designer.cs">
       <DependentUpon>201609091320360_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
@@ -129,9 +133,10 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
-    <Compile Include="ModelMapping\ActionItemMap.cs" />
-    <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
-    <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
+    <Compile Include="ModelMapping\RecordActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
@@ -165,7 +170,6 @@
     <Compile Include="ModelMapping\DocumentMap.cs" />
     <Compile Include="ModelMapping\Voting\RevisionVotingPeriodLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
-    <Compile Include="ModelMapping\MeetingActionItemMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
@@ -244,6 +248,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201608031347492_AddStartDateToDocumentCollaboration.resx">
       <DependentUpon>201608031347492_AddStartDateToDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609071615101_RefactorActionItems.resx">
+      <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201609091320360_RefactorRevisionVotingPeriodLink.resx">
       <DependentUpon>201609091320360_RefactorRevisionVotingPeriodLink.cs</DependentUpon>

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -55,11 +56,6 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Populated when building the document for the HTML view. Not used in the database.
-        /// </summary>
-        public List<MeetingActionItem> AgendActionItems { get; set; }
-
-        /// <summary>
         /// The relative position that the <see cref="Name"/> will appear in the drop down list on the view.
         /// </summary>
         public int Position { get; set; }
@@ -94,6 +90,11 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<AgendaReferences> References { get; set; }
 
         public virtual ICollection<AgendaAction> MeetingActions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="AgendaActionItem"/> that belong to this agenda item.
+        /// </summary>
+        public virtual ICollection<AgendaActionItem> AgendaActionItems { get; set; }
 
         #endregion
     }

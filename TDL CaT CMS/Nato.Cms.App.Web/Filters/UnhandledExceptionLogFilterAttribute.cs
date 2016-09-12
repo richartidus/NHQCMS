@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Filters
                     ErrorReference = assignedErrorId,
                     IsSuperUser = UserIsSuperUser(filterContext)
                 };
+                filterContext.HttpContext.Response.StatusCode = 403;
             }
             else
             {
@@ -67,6 +68,7 @@ namespace Nato.Cms.App.Web.Filters
                     ErrorReference = assignedErrorId,
                     IsSuperUser = UserIsSuperUser(filterContext)
                 };
+                filterContext.HttpContext.Response.StatusCode = 500;
             }
 
             if (filterContext.RequestContext.HttpContext.Request.ContentType.StartsWith(

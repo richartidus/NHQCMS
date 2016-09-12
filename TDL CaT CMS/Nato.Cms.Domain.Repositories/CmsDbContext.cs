@@ -2,6 +2,7 @@
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
@@ -81,14 +82,14 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
-            modelBuilder.Configurations.Add(new MeetingActionItemMap());
-            modelBuilder.Configurations.Add(new ActionItemMap());
-            modelBuilder.Configurations.Add(new ActionItemNationsMap());
+            modelBuilder.Configurations.Add(new BaseActionItemMap());
+            modelBuilder.Configurations.Add(new AgendaActionItemMap());
+            modelBuilder.Configurations.Add(new RecordActionItemMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
-            modelBuilder.Configurations.Add(new ActionItemResponseMap());
+            modelBuilder.Configurations.Add(new RecordActionItemResponseMap());
             modelBuilder.Configurations.Add(new FileTypeMap());
             modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
             modelBuilder.Configurations.Add(new DocumentCollaborationMap());
