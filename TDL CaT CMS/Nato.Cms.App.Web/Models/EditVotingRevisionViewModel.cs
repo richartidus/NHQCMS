@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
-        public DateTimeOffset DateTime { get; set; }
+        public DateTimeOffset End { get; set; }
 
         [Required]
         public int RevisionId { get; set; }

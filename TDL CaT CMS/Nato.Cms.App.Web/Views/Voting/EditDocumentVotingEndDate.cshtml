@@ -14,10 +14,10 @@
         @Html.HiddenFor(model => model.GroupId)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.DateTime, new { @class = "control-label col-md-2" })
+            @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.EditorFor(model => model.DateTime)
-                @Html.ValidationMessageFor(model => model.DateTime)
+                @Html.EditorFor(model => model.End)
+                @Html.ValidationMessageFor(model => model.End)
             </div>
         </div>
 
@@ -29,7 +29,7 @@
 
 <script>
     (function () {
-        $('#@Html.IdFor(model => model.DateTime)').datepicker({ dateFormat: "dd/mm/yy" });
-        $('#@Html.IdFor(model => model.DateTime)').addClass("form-control");
+        $('#@Html.IdFor(model => model.End)').datepicker({ dateFormat: "dd/mm/yy" });
+        $('#@Html.IdFor(model => model.End)').addClass("form-control");
     }());
 </script>

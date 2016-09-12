@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Voting;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -23,11 +24,14 @@ namespace Nato.Cms.App.Web.Controllers
     {
         private DocumentOwner m_EnitityUserRepresents;
 
+        private readonly RevisionVotingPeriodLinkService _revisionVotingPeriodLinkService;
+
         public VotingController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _revisionVotingPeriodLinkService = new RevisionVotingPeriodLinkService(unitOfWork);
         }
 
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
@@ -37,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<RevisionVotingPeriodLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
             var viewModel = new EditVotingRevisionViewModel
             {
-                DateTime = documentVotingLink.End,
+                End = documentVotingLink.End,
                 RevisionId = GetRepository<Revision>().Get(revisionId).Id,
                 GroupId = groupId,
                 DocumentName = documentVotingLink.Revision.DocumentNumberForRevision
@@ -49,16 +53,29 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "GroupId")]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
         {
+            var result = default(ActionResult);
+
             if (ModelState.IsValid)
             {
-                var documentToSave = GetRepository<RevisionVotingPeriodLink>()
-                    .Get(r => r.Revision.Id == viewModel.RevisionId)
-                    .FirstOrDefault();
-                documentToSave.End = viewModel.DateTime.AddDays(1).AddSeconds(-1);
-                GetRepository<RevisionVotingPeriodLink>().Save(documentToSave);
+                try
+                {
+                    var linkToUpdate = GetRepository<RevisionVotingPeriodLink>()
+                        .Get(revisionVotingPeriodLink => revisionVotingPeriodLink.Revision.Id == viewModel.RevisionId)
+                        .Single();
+
+                    linkToUpdate.End = viewModel.End.AddDays(1).AddSeconds(-1);
+
+                    _revisionVotingPeriodLinkService.Save(linkToUpdate);
+                    result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                    result = View("EditDocumentVotingEndDate", viewModel);
+                }
             }
 
-            return RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
+            return result;
         }
 
         /// <summary>
