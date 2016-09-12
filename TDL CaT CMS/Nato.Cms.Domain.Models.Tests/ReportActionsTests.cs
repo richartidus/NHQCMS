@@ -2,6 +2,9 @@
 
 namespace Nato.Cms.Domain.Models.Tests
 {
+    /// <summary>
+    /// Tests for the <see cref="ReportAction"/> class.
+    /// </summary>
     [TestClass]
     public class ReportActionsTests
     {
