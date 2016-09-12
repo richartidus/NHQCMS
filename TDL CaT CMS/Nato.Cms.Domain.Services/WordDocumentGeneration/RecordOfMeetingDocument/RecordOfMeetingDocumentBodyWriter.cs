@@ -6,6 +6,7 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 
@@ -39,7 +40,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <summary>
         /// Writer to use when writing <see cref="RecordActionItem"/>s.
         /// </summary>
-        private readonly IRecordActionItemWriter _recordActionItemWriter;
+        private readonly INatoReportContentWriter<RecordActionItem> _recordActionItemWriter;
 
         /// <summary>
         /// The <see cref="UnitOfWork"/> to use.

@@ -7,14 +7,14 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
     /// <summary>
     /// A standard implementation of a writer for <see cref="RecordActionItem"/>s.
     /// </summary>
-    internal class StandardRecordActionItemWriter : IRecordActionItemWriter
+    internal class StandardRecordActionItemWriter : INatoReportContentWriter<RecordActionItem>
     {
         /// <summary>
         /// The document to populate.

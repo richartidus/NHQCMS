@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
@@ -16,6 +17,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <summary>
         /// Gets or sets the writer to use for writing <see cref="RecordActionItem"/>s.
         /// </summary>
-        public IRecordActionItemWriter RecordActionItemWriter { get; set; }
+        public INatoReportContentWriter<RecordActionItem> RecordActionItemWriter { get; set; }
     }
 }
