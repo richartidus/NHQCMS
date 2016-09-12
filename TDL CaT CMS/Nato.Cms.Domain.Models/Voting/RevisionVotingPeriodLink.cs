@@ -23,6 +23,11 @@ namespace Nato.Cms.Domain.Models.Voting
                 throw new ArgumentNullException(nameof(revision));
             }
 
+            if (votingPeriod == null)
+            {
+                throw new ArgumentNullException(nameof(votingPeriod));
+            }
+
             Revision = revision;
             VotingPeriod = votingPeriod;
 
