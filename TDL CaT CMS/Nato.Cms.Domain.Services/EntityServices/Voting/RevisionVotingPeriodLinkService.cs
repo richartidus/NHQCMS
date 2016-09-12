@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Voting
             // Ensure End date is not before the start date.
             if (entity.End < entity.Start)
             {
-                modelErrors.Add(nameof(entity.End), $"{nameof(entity.End)} cannot be before {nameof(entity.Start)}");
+                modelErrors.Add(nameof(entity.End), $"{nameof(entity.End)} cannot be before {nameof(entity.Start)}.");
             }
 
             // Ensure End date is not after the end date of the voting period.
