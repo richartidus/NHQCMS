@@ -12,16 +12,15 @@ using Nato.Cms.Domain.Repositories.Tests;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
+    /// <summary>
+    /// Creates and populates mock <see cref="UnitOfWork"/> objects for use in tests.
+    /// </summary>
     public class UnitOfWorkMocker
     {
         /// <summary>
-        /// Guid of the user created in unit tests
-        /// </summary>
-        private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
-
-        /// <summary>
         /// Mock unit of work facade
         /// </summary>
+        /// <returns>Mock <see cref="UnitOfWork"/> object with un-configured repositories.</returns>
         public static Mock<UnitOfWork> MockUnitOfWork()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
@@ -152,6 +151,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
         {
+            // Guid of the user created in unit tests.
+            var userGuid = Guid.Parse("12341234-1234-1234-1234-123412341234");
+
             var user = UserModels.GetValidUser();
             user.Country = MockNationSetup().Object.Get(1);
             user.Nationality = MockNationSetup().Object.Get(1);
@@ -159,7 +161,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             user.Status = Statuses.Industry;
             user.SubStatus = null;
             user.SuperUser = true;
-            user.AspNetMembershipId = USER_GUID;
+            user.AspNetMembershipId = userGuid;
 
             if (associatedAccount != null)
             {
