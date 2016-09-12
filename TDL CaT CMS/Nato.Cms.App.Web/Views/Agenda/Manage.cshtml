@@ -1,0 +1,194 @@
+﻿@model Nato.Cms.App.Web.Models.AgendaViewModel
+@{
+    ViewBag.Title = "Manage Meeting Agenda";
+}
+
+<script>
+    var keepRunning = true;
+
+    var data = {
+        id: '@Model.MeetingId'
+    };
+    $(window).load(function() {
+        var doesReportExist = '@Model.IsAgendaClosedAndAgreed';
+        console.log(doesReportExist);
+        if (doesReportExist === "True") {
+            console.log("exists");
+            $(".btn").attr("disabled", "disabled");
+            setInterval(function() {
+                $(".btn").attr("disabled", "disabled");
+                $(".quickReportButtons").removeAttr("disabled");
+            }, 50);
+        };
+        getPreview();
+
+        $('#reportActions').hide();
+
+
+        $("#manageWindow").on("click", function() {
+            setTimeout(function() { getPreview() }, 500);
+
+        });
+
+        $("#agendaDropdown #dropDownAgenda").change(function() {
+            loadAgendaActionItemPanel();
+        });
+    });
+
+    setInterval(function() { GetActionItemIfAgendaItemExists() }, 1000);
+
+    function GetActionItemIfAgendaItemExists() {
+        var id = $("#dropDownAgenda option:selected").val();
+        if (id !== undefined && keepRunning === true) {
+            loadAgendaActionItemPanel();
+            keepRunning = false;
+        }
+    };
+
+    function getPreview() {
+        $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function(response) {
+            $('#previewWindow').empty().append(response);
+        });
+    };
+</script>
+
+
+<div class="modal fade" id="agendaAgreed">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Freeze and Agree Agenda</h4>
+            </div>
+            <div class="modal-body">
+                <p>
+                    <mark>Warning!</mark> Agreeing the Agenda will Freeze the Meeting Agenda and Create the Meeting Report.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                @Html.ActionLink("Agree Agenda", "CreateReport", new { Id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+
+<div class="row-fluid">
+    <div id="ErrorMessage"></div>
+
+    <header>
+        <h2 class="pull-left">Manage Agenda for @Model.Group_Name Meeting: @Model.Section_Header_Meeting_Number</h2>
+
+        @if (Model.IsAgendaClosedAndAgreed)
+        {
+            @Html.ActionLink("View Report", "Index", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-success pull-right reportButton" })
+        }
+        else
+        {
+            <div id="agreeTheAgendaButton" hidden>
+                <button class="pull-right btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
+            </div>
+        }
+    </header>
+    <br/>
+    <br/>
+    <br/>
+
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Quick Reports</h3>
+        </div>
+        <div class="panel-body">
+            @Html.ActionLink("View Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
+
+            @Html.ActionLink("Download Agenda Document", "GetAgendaWordDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
+        </div>
+    </div>
+
+    <div class="col-sm-8" id="manageWindow">
+
+        @{
+            Html.RenderPartial("_SectionHeaders");
+            Html.RenderPartial("_AgendaItems");
+            Html.RenderPartial("_Reference");
+            Html.RenderPartial("_ActionItems");
+        }
+
+        <div id="agendaActionItemPanel" class="panel panel-success hide">
+            @* Populated via AJAX once an Agenda Item has been selected. *@
+        </div>
+    </div>
+
+
+    <div class="col-md-4 dont-break-out" id="previewWindow">
+
+    </div>
+</div>
+
+<script>
+    (function() {
+        var postData = {
+            id: '@Model.MeetingId'
+        };
+        $.getJSON('@Url.Action("CanAgendaBeAgreed", "AgreeAgenda")', postData, function(response) {
+            if (response.AgendaCanBeAgreed) {
+                $('#agreeTheAgendaButton').show();
+            } else {
+                $('#agreeTheAgendaButton').hide();
+            };
+        });
+    }());
+</script>
+
+
+<div class="col-sm-4" id="previewWindow">
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/AjaxPanel")
+
+    <script type="text/javascript">
+        /// <field name="agendaActionItemAjaxPanel" type="Object">AjaxPanel for the Agenda Action Items panel.</field>
+        var agendaActionItemAjaxPanel;
+
+        $(document).ready(function () {
+            // Initialise AjaxPanel for Agenda Action Items.
+            agendaActionItemAjaxPanel = new AjaxPanel($('#agendaActionItemPanel'), 'Previous Meeting Action Items');
+        });
+
+        function loadAgendaActionItemPanel() {
+            /// <summary>Populates the Agenda Action Items partial panel.</summary>
+
+            if ($('#dropDownAgenda').val() !== null) {
+                // Display the panel and show a processing indicator for the user.
+                agendaActionItemAjaxPanel.showPanel();
+                agendaActionItemAjaxPanel.setProcessingState();
+
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    agendaAgendaItemId: $('#dropDownAgenda').val()
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
+                getPreview();
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                agendaActionItemAjaxPanel.hidePanel();
+            }
+        }
+
+        function onLoadAgendaActionItemPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Agenda Action Item panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            agendaActionItemAjaxPanel.setPanelHtml(response);
+        }
+    </script>
+}

@@ -11,6 +11,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -179,16 +180,15 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
         {
-            var meetingActionItems = GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id);
+            var meetingActionItems = GetRepository<RecordActionItem>().Get()
+                .Where(recordActionItem => recordActionItem.Meeting.Id == id);
             var currentMeeting = GetRepository<Meeting>().Get(id);
-            var responses = new List<ActionItemResponse>();
+            var responses = new List<RecordActionItemResponse>();
 
             foreach (var meetingActionItem in meetingActionItems)
             {
-                responses.AddRange(
-                    GetRepository<ActionItemResponse>()
-                        .Get(response => response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
-                        .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting)));
+                responses.AddRange(GetRepository<RecordActionItemResponse>()
+                    .Get(response => response.RecordActionItem.Id == meetingActionItem.Id));
             }
 
             // Get document from SharePoint
@@ -309,8 +309,9 @@ namespace Nato.Cms.App.Web.Controllers
             if (document != null)
             {
                 document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
-                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.MeetingId == meetingId);
-                AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(
+                var meetingActionItem = GetRepository<AgendaActionItem>().Get()
+                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meetingId);
+                AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateStandardAgendaDocument(
                     document,
                     GetReleasability(meetingId),
                     meetingActionItem,
@@ -325,7 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (document.IsClosed)
                 {
                     var meeting = GetRepository<Meeting>().Get(meetingId);
-                    var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(
+                    var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(
                         meeting,
                         UnitOfWork,
                         true);
@@ -363,7 +364,7 @@ namespace Nato.Cms.App.Web.Controllers
         private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId, bool withLinks = false)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
-            var meetingActionItems = GetActionItemsForMeeting(meetingId);
+            var meetingActionItems = GetRecordActionItemsForMeeting(meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
 
             AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(
@@ -381,23 +382,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        private IEnumerable<MeetingActionItem> GetActionItemsForMeeting(int meetingId)
+        private IEnumerable<RecordActionItem> GetRecordActionItemsForMeeting(int meetingId)
         {
             var meetingHasRecord = GetRepository<Report>().Get(r => r.MeetingId == meetingId).Any();
             var meetingActionItems =
-                GetRepository<MeetingActionItem>()
-                    .Get(mai => mai.Meeting.Id == meetingId && ((mai.AgendaItemId == null) == meetingHasRecord));
+                GetRepository<RecordActionItem>()
+                    .Get(mai => mai.Meeting.Id == meetingId && ((mai.ReportAgendaItem.Id == null) == meetingHasRecord));
 
             return meetingActionItems;
         }
 
-        private XDocument GenerateXMLForActionList(IEnumerable<MeetingActionItem> meetingActionItems, Meeting meeting)
+        private XDocument GenerateXMLForActionList(IEnumerable<RecordActionItem> recordActionItems, Meeting meeting)
         {
             XDocument Document = new XDocument();
             XElement ActionList = new XElement("ActionList");
             ActionList.SetAttributeValue("MeetingID", meeting.Id);
             ActionList.SetAttributeValue("MeetingNumber", meeting.Number);
-            foreach (var actionItem in meetingActionItems)
+            foreach (var actionItem in recordActionItems)
             {
                 XElement AIXml = GenerateActionItemStatusDocumentXML(actionItem);
                 ActionList.Add(AIXml);
@@ -407,55 +408,42 @@ namespace Nato.Cms.App.Web.Controllers
             return Document;
         }
 
-        private XElement GenerateActionItemStatusDocumentXML(MeetingActionItem meetingActionItem)
+        private XElement GenerateActionItemStatusDocumentXML(RecordActionItem recordActionItem)
         {
             XElement ActionItem = new XElement(
                 "ActionItem",
-                new XElement("Id", meetingActionItem.Id),
-                new XElement(
-                    "Reference",
-                    string.Format(
-                        "{0:D2}/{1:D2}",
-                        meetingActionItem.IntroducedAtMeeting.Number,
-                        meetingActionItem.ActionItem.ActionItemNumber)),
-                new XElement("MeetingRaised", meetingActionItem.ActionItem.MeetingId),
-                new XElement("ActionItemSub", meetingActionItem.Id),
-                new XElement("Description", meetingActionItem.Description),
-                new XElement("Deadline", meetingActionItem.Deadline.ToString("dd-MMM-yyyy")),
-                new XElement("SilenceProcedure", meetingActionItem.SilenceProcedure),
-                new XElement("MeetingRaisedNumber", meetingActionItem.ActionItem.Meeting.Number),
-                new XElement("Status", meetingActionItem.OpenClosed ? "Open" : "Closed"));
+                new XElement("Id", recordActionItem.Id),
+                new XElement("Reference", recordActionItem.FormattedNumber),
+                new XElement("MeetingRaised", recordActionItem.GetMeetingRaisedAt().Id),
+                new XElement("ActionItemSub", recordActionItem.Id),
+                new XElement("Description", recordActionItem.Action),
+                new XElement("Deadline", recordActionItem.Deadline.ToString("dd-MMM-yyyy")),
+                new XElement("SilenceProcedure", recordActionItem.SilentProcedure),
+                new XElement("MeetingRaisedNumber", recordActionItem.GetMeetingRaisedAt().Number),
+                new XElement("Status", recordActionItem.Status.ToString()));
 
             XElement Actionees = new XElement("Actionees");
             XElement exemptElement = new XElement("Exemptions");
 
-            if (meetingActionItem.All == true)
+            if (recordActionItem.IncludeAllActionees)
             {
                 Actionees.Add(new XElement("Nation", "Nations and SCs"));
             }
             else
             {
-                var includedNations = GetRepository<ActionItemNations>()
-                    .Get(ain => ain.MeetingActionItemId == meetingActionItem.Id);
-
-                foreach (var nation in includedNations)
+                foreach (var actionee in recordActionItem.ExplicitlyIncludedActionees)
                 {
-                    if (nation.IsIncluded == true)
-                    {
-                        Actionees.Add(new XElement("Nation", nation.DocumentOwner.Abbreviation));
-                    }
-                    else
-                    {
-                        exemptElement.Add(new XElement("Nation", nation.DocumentOwner.Abbreviation));
-                    }
+                    Actionees.Add(new XElement("Nation", actionee.Abbreviation));
+                }
+
+                foreach (var actionee in recordActionItem.SelfExemptedActionees)
+                {
+                    exemptElement.Add(new XElement("Nation", actionee.Abbreviation));
                 }
             }
 
             XElement Responses = new XElement("RecievedResponses");
-            var responses = GetRepository<ActionItemResponse>()
-                .Get(response => response.MeetingActionItem.ActionItem.Id == meetingActionItem.ActionItem.Id)
-                .Where(mir => mir.ItemWasAddedAtSelectedOrPreviousMeeting(meetingActionItem.Meeting));
-            foreach (var response in responses)
+            foreach (var response in recordActionItem.ActionItemResponses)
             {
                 Responses.Add(GenerateResponseXml(response));
             }
@@ -466,17 +454,17 @@ namespace Nato.Cms.App.Web.Controllers
             return ActionItem;
         }
 
-        private XElement GenerateResponseXml(ActionItemResponse actionItemResponse)
+        private XElement GenerateResponseXml(RecordActionItemResponse recordActionItemResponse)
         {
             XElement Response = new XElement(
                 "Response",
-                new XElement("Ntion", actionItemResponse.User.GetParticipatingEntity().Abbreviation));
-            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.DocumentNumberForRevision));
-            Response.Add(new XElement("FileName", actionItemResponse.Revision.PublishedFile.Name));
-            Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
-            Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
-            Response.Add(new XElement("MeetingSubmitted", actionItemResponse.IntroducedAtMeeting.Id));
-            Response.Add(new XElement("Id", actionItemResponse.Id));
+                new XElement("Ntion", recordActionItemResponse.CreatedBy.GetParticipatingEntity().Abbreviation));
+            Response.Add(new XElement("DocumentName", recordActionItemResponse.Revision.DocumentNumberForRevision));
+            Response.Add(new XElement("FileName", recordActionItemResponse.Revision.PublishedFile.Name));
+            Response.Add(new XElement("Classification", recordActionItemResponse.Revision.Document.Classification.Name));
+            Response.Add(new XElement("Releasability", recordActionItemResponse.Revision.Document.Releasability.DisplayName));
+            Response.Add(new XElement("MeetingSubmitted", recordActionItemResponse.Meeting.Id));
+            Response.Add(new XElement("Id", recordActionItemResponse.Id));
             return Response;
         }
 

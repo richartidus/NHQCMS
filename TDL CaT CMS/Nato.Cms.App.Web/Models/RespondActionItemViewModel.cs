@@ -1,4 +1,5 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.ActionItemStatusList;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -7,7 +8,7 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class RespondActionItemViewModel
     {
-        public MeetingActionItemStatusListViewModel ActionItem { get; set; }
+        public RecordActionItemStatusViewModel ActionItem { get; set; }
 
         public SelectList DocumentTypes { get; set; }
 
