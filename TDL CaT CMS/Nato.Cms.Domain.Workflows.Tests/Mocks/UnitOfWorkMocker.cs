@@ -455,5 +455,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                     ReleasabilityModels.GetOriginatorsChoiceReleasability()
                 });
         }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{RevisionVotingPeriodLink}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<RevisionVotingPeriodLink>> MockRevisionVotingPeriodLinkSetup()
+        {
+            return RepositoryMockingHelpers.GetEmptyMockedRepository<
+                GenericRepository<RevisionVotingPeriodLink>, RevisionVotingPeriodLink>();
+        }
     }
 }

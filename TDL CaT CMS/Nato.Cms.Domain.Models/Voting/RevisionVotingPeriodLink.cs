@@ -1,5 +1,4 @@
 ﻿using System;
-using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Voting
 {
@@ -8,11 +7,6 @@ namespace Nato.Cms.Domain.Models.Voting
     /// </summary>
     public class RevisionVotingPeriodLink : DataStoreEntityBase
     {
-        /// <summary>
-        /// Member variable for <see cref="End"/>.
-        /// </summary>
-        private DateTimeOffset _end;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="RevisionVotingPeriodLink"/> class.
         /// </summary>
@@ -65,31 +59,7 @@ namespace Nato.Cms.Domain.Models.Voting
         /// <summary>
         /// Gets or sets the date that voting ends (or ended) on.
         /// </summary>
-        public DateTimeOffset End
-        {
-            get
-            {
-                return _end;
-            }
-
-            set
-            {
-                if (value < Start)
-                {
-                    throw new ModelInvalidException(nameof(End), $"{nameof(End)} cannot be before {nameof(Start)}");
-                }
-
-                if (value > VotingPeriod.PeriodEnd)
-                {
-                    throw new ModelInvalidException(
-                        nameof(End),
-                        $"{nameof(End)} cannot be after the associated {nameof(VotingPeriod)}'s " +
-                        $"{nameof(VotingPeriod.PeriodEnd)} date.");
-                }
-
-                _end = value;
-            }
-        }
+        public DateTimeOffset End { get; set; }
 
         /// <summary>
         /// Gets the <see cref="Revision"/> that is linked to <see cref="VotingPeriod"/>.
