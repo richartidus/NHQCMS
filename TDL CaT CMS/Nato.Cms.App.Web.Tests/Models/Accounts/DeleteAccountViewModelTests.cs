@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Accounts
         {
             try
             {
-                new DeleteAccountViewModel(null);
+                new DeleteAccountViewModel();
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Accounts
             var testAccount = AccountModels.GetValidAccount();
 
             // Act.
-            var viewModel = new DeleteAccountViewModel(testAccount);
+            var viewModel = new DeleteAccountViewModel();
 
             // Assert.
             Assert.AreEqual(testAccount.Id, viewModel.AccountId);

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -11,64 +12,42 @@ namespace Nato.Cms.App.Web.Models.Accounts
     public class DeleteAccountViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteAccountViewModel"/> class.
-        /// </summary>
-        /// <param name="account"><see cref="Account"/> being deleted.</param>
-        public DeleteAccountViewModel(Account account)
-        {
-            if (account == null)
-            {
-                throw new ArgumentNullException(nameof(account));
-            }
-
-            AccountId = account.Id;
-            UserId = account.User.Id;
-            UserDisplayName = account.User.DisplayName;
-            UserEmail = account.User.Email;
-            GroupName = account.Group.Name;
-            Role = account.Role;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteAccountViewModel"/> class.
-        /// </summary>
-        /// <remarks>Parameterless constructor for MVC model binding.</remarks>
-        public DeleteAccountViewModel()
-        {
-        }
-
-        /// <summary>
         /// Gets or sets the data store ID of the <see cref="Account"/> to be deleted.
         /// </summary>
         public int AccountId { get; set; }
 
         /// <summary>
-        /// Gets the data store ID of the <see cref="User"/> the <see cref="Account"/> belongs to.
+        /// Gets or sets the data store ID of the <see cref="User"/> the <see cref="Account"/> belongs to.
         /// </summary>
         /// <remarks>Used to calculate which page to redirect to on cancel or deletion.</remarks>
-        public int UserId { get; private set; }
+        public int UserId { get; set; }
 
         /// <summary>
-        /// Gets the full name of the <see cref="User"/> the <see cref="Account"/> belongs to.
+        /// Gets or sets the full name of the <see cref="User"/> the <see cref="Account"/> belongs to.
         /// </summary>
         [DisplayName("User's Name")]
-        public string UserDisplayName { get; private set; }
+        public string UserDisplayName { get; set; }
 
         /// <summary>
-        /// Gets the email address of the <see cref="User"/> the <see cref="Account"/> belongs to.
+        /// Gets or sets the email address of the <see cref="User"/> the <see cref="Account"/> belongs to.
         /// </summary>
         [DisplayName("User's Email")]
-        public string UserEmail { get; private set; }
+        public string UserEmail { get; set; }
 
         /// <summary>
-        /// Gets the name of the <see cref="Group"/> the <see cref="Account"/> is for.
+        /// Gets or sets the name of the <see cref="Group"/> the <see cref="Account"/> is for.
         /// </summary>
         [DisplayName("Group")]
-        public string GroupName { get; private set; }
+        public string GroupName { get; set; }
 
         /// <summary>
-        /// Gets the role of the <see cref="Account"/>.
+        /// Gets or sets the role of the <see cref="Account"/>.
         /// </summary>
-        public AccountRole Role { get; private set; }
+        public AccountRole Role { get; set; }
+
+        /// <summary>
+        /// Gets or sets the available users suitable for <see cref="AccountRole.HeadOfDelegation"/> selection.
+        /// </summary>
+        public SelectList AvailableHods { get; set; }
     }
 }
