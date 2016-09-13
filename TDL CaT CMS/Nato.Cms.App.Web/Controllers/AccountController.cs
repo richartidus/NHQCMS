@@ -21,6 +21,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AccountService _accountService;
 
         /// <summary>
+        /// Builder to use when creating <see cref="DeleteAccountViewModel"/> objects.
+        /// </summary>
+        private readonly DeleteAccountViewModelBuilder _deleteAccountViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AccountController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -30,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _accountService = new AccountService(unitOfWork, notificationService);
+            _deleteAccountViewModelBuilder = new DeleteAccountViewModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -41,7 +47,12 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCurrentOrSuperUserOrGroupManagePermission("id", ResolverIdSource.AccountId)]
         public ViewResult Delete(int id)
         {
-            var viewModel = new DeleteAccountViewModel(_accountService.Get(id));
+            var domainModel = _accountService.Get(id);
+            var viewModel = _deleteAccountViewModelBuilder
+                .WithAccount(domainModel)
+                .IsLastHod(_accountService.IsLastHodOfParticipatingEntity(domainModel))
+                .Build();
+
             return View(viewModel);
         }
 
