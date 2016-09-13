@@ -121,6 +121,10 @@
     <Compile Include="Migrations\201609071615101_RefactorActionItems.Designer.cs">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201609131517142_RefactorActionItemResponse.cs" />
+    <Compile Include="Migrations\201609131517142_RefactorActionItemResponse.Designer.cs">
+      <DependentUpon>201609131517142_RefactorActionItemResponse.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -247,6 +251,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201609071615101_RefactorActionItems.resx">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609131517142_RefactorActionItemResponse.resx">
+      <DependentUpon>201609131517142_RefactorActionItemResponse.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
