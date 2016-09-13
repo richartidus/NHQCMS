@@ -100,6 +100,7 @@ namespace Nato.Cms.App.Web.Models.Accounts
                 viewModel.UserEmail = _account.User.Email;
                 viewModel.UserId = _account.User.Id;
                 viewModel.AvailableHods = GetAvailableHods();
+                viewModel.IsLastHod = _isLastHod;
             }
 
             return viewModel;
