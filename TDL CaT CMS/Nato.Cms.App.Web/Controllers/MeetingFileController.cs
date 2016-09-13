@@ -488,11 +488,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(sh => sh.MeetingId == meetingId);
         }
 
-        private Report GetRecordOfMeeting(int meetingId)
-        {
-            return GetRepository<Report>().Get(r => r.MeetingId == meetingId).FirstOrDefault();
-        }
-
         /// <summary>
         /// Generate the name of the .zip based on the Meeting.
         /// </summary>
