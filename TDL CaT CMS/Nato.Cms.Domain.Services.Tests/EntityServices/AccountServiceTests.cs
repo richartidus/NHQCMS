@@ -142,6 +142,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             Assert.IsFalse(accountService.IsLastHodOfParticipatingEntity(account.Object));
         }
 
+        /// <summary>
+        /// Ensures that if the user is one of multiple <see cref="AccountRole.HeadOfDelegation"/> within a <see cref="Group"/>
+        /// </summary>
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenMultipleHods_ReturnsFalse()
         {
