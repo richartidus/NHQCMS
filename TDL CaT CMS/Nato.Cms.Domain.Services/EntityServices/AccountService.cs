@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -62,6 +64,23 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     throw;
                 }
             }
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether an account is the last active Head of Delegation
+        /// for a Participating Entity.
+        /// </summary>
+        /// <param name="account">
+        /// Account to determine whether is the last active Head of Delegation for the <see cref="Account"/>'s
+        /// Participating Entity.
+        /// </param>
+        /// <returns>
+        /// Boolean value as to whether the provdied <see cref="Account"/> is the last active Head of Delegation.
+        /// </returns>
+        public bool IsLastHodOfParticipatingEntity(Account account)
+        {
+            var activeHods = account.Group.GetActiveHeadOfDelegations(account.User.GetParticipatingEntity());
+            return activeHods.Count() == 1 && activeHods.SingleOrDefault(hodAccount => hodAccount.Id == account.Id) != null;
         }
 
         /// <summary>
