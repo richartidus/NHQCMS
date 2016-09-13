@@ -28,6 +28,14 @@
         public virtual AgendaItem AgendaItem { get; set; }
 
         /// <summary>
+        /// Gets a value indicating whether the action item can have responses added to it.
+        /// </summary>
+        public override bool AcceptingResponses
+        {
+            get { throw new System.NotImplementedException(); }
+        }
+
+        /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
         public override Meeting Meeting => AgendaItem.Section_Header.Meeting;

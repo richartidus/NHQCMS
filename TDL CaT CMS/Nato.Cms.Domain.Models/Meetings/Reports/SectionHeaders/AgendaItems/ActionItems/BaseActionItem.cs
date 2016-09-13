@@ -168,6 +168,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = new List<DocumentOwner>();
 
         /// <summary>
+        /// Gets or sets the responses received by this item.
+        /// </summary>
+        public virtual ICollection<ActionItemResponse> ActionItemResponses { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the action item can have responses added to it.
+        /// </summary>
+        public abstract bool AcceptingResponses { get; }
+
+        /// <summary>
         /// Gets the <see cref="Meeting"/> this instance of the item belongs to.
         /// </summary>
         /// <remarks>

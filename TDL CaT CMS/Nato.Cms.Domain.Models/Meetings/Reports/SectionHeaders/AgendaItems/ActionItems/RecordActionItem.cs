@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
@@ -44,11 +43,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = RecordActionItemState.Open;
 
         /// <summary>
-        /// Gets or sets the responses received by this item.
-        /// </summary>
-        public virtual ICollection<ActionItemResponse> ActionItemResponses { get; set; }
-
-        /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
         public override Meeting Meeting =>
@@ -60,12 +54,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <remarks>
         /// - This only checks if the item itself can accept responses. It does not check if the user performing the
         ///   action has permission to respond.
-        /// - An action item is accepting responses if:
+        /// - A record action item is accepting responses if:
         ///     1) <see cref="State"/> is open.
         ///     2) <see cref="BaseActionItem.Deadline"/> has not passed.
         ///     3) Associated <see cref="Meeting"/> is open.
         /// </remarks>
-        public bool AcceptingResponses =>
+        public override bool AcceptingResponses =>
             State == RecordActionItemState.Open
             && Deadline >= DateTimeOffset.UtcNow
             && Meeting.Status == MeetingStatus.Open;
