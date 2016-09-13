@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -91,6 +93,72 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 It.IsAny<string>(),
                 It.IsAny<string>(),
                 It.IsAny<int?>()));
+        }
+
+        /// <summary>
+        /// Ensures that if the user is the last <see cref="AccountRole.HeadOfDelegation"/> within a <see cref="Group"/>,
+        /// true is returned.
+        /// </summary>
+        [TestMethod]
+        public void IsLastHodOfParticipatingEntity_GivenLastHod_ReturnsTrue()
+        {
+            var mockNotificationService = new Mock<INotificationService>();
+            var accountService = GetAccountService();
+            var group = new Mock<Group>();
+            var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
+            var accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.User, 1),
+                account.Object
+            };
+
+            group.Setup(mockGroup => mockGroup.Accounts).Returns(accounts);
+            account.Setup(accountMock => accountMock.Group).Returns(group.Object);
+
+            Assert.IsTrue(accountService.IsLastHodOfParticipatingEntity(account.Object));
+        }
+
+        /// <summary>
+        /// Ensures that if the user is the last <see cref="AccountRole.HeadOfDelegation"/> within a <see cref="Group"/>,
+        /// but is inactive, false is returned.
+        /// </summary>
+        [TestMethod]
+        public void IsLastHodOfParticipatingEntity_GivenInactiveHod_ReturnsFalse()
+        {
+            var mockNotificationService = new Mock<INotificationService>();
+            var accountService = GetAccountService();
+            var group = new Mock<Group>();
+            var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
+            var accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.User, 1),
+                account.Object
+            };
+
+            group.Setup(mockGroup => mockGroup.Accounts).Returns(accounts);
+            account.Setup(accountMock => accountMock.Group).Returns(group.Object);
+            account.Object.Status = AccountStatus.AwaitingActivation;
+
+            Assert.IsFalse(accountService.IsLastHodOfParticipatingEntity(account.Object));
+        }
+
+        [TestMethod]
+        public void IsLastHodOfParticipatingEntity_GivenMultipleHods_ReturnsFalse()
+        {
+            var mockNotificationSevice = new Mock<INotificationService>();
+            var accountService = GetAccountService();
+            var group = new Mock<Group>();
+            var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
+            var accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1),
+                account.Object
+            };
+
+            group.Setup(mockGroup => mockGroup.Accounts).Returns(accounts);
+            account.Setup(accountMock => accountMock.Group).Returns(group.Object);
+
+            Assert.IsFalse(accountService.IsLastHodOfParticipatingEntity(account.Object));
         }
 
         /// <summary>
