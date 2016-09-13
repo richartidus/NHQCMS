@@ -384,7 +384,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private IEnumerable<RecordActionItem> GetRecordActionItemsForMeeting(int meetingId)
         {
-            var meetingHasRecord = GetRepository<Report>().Get(r => r.MeetingId == meetingId).Any();
+            var meetingHasRecord = GetRepository<Report>().Get(r => r.Meeting.Id == meetingId).Any();
             var meetingActionItems =
                 GetRepository<RecordActionItem>()
                     .Get(mai => mai.Meeting.Id == meetingId && ((mai.ReportAgendaItem.Id == null) == meetingHasRecord));
