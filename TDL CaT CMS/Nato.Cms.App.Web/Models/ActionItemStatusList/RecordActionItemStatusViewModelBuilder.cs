@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// The view model that will be populated.
         /// </summary>
-        private readonly RecordActionItemStatusViewModel _viewModel = new RecordActionItemStatusViewModel();
+        private RecordActionItemStatusViewModel _viewModel;
 
         /// <summary>
         /// The <see cref="RecordActionItem"/> to be represented by the view model.
@@ -78,6 +78,9 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         public RecordActionItemStatusViewModel Build()
         {
             Validate();
+
+            // Re-initialise the view model here. This fixes the same object being re-used if the builder is re-used.
+            _viewModel = new RecordActionItemStatusViewModel();
 
             PopulateStandardProperties();
             PopulateActionees();
