@@ -132,7 +132,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
-    <Compile Include="ModelMapping\RecordActionItemResponseMap.cs" />
+    <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />

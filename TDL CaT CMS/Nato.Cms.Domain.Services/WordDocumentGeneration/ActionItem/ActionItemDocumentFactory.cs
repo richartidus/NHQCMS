@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             string reportName = DetermineWordFileName(actionItemReportXml, group);
             WordprocessingDocumentFacade wordDocument = new WordprocessingDocumentFacade();
             IActionItemReferenceWriter refWriter = new StandardActionItemReferenceWriter();
-            IRecordActionItemResponseWriter resWriter = new StandardRecordActionItemResponseWriter(actionItemReportXml);
+            IActionItemResponseWriter resWriter = new StandardActionItemResponseWriter(actionItemReportXml);
             ActionItemDocumentBodyWriter bodyWriter = new ActionItemDocumentBodyWriter(
                 refWriter,
                 resWriter,

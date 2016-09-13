@@ -4,14 +4,14 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents a response to a <see cref="RecordActionItem"/>.
+    /// Represents a response to a <see cref="BaseActionItem"/>.
     /// </summary>
-    public class RecordActionItemResponse : DataStoreEntityBase
+    public class ActionItemResponse : DataStoreEntityBase
     {
         /// <summary>
-        /// Gets or sets the <see cref="RecordActionItem"/> response is for.
+        /// Gets or sets the <see cref="BaseActionItem"/> the response is for.
         /// </summary>
-        public virtual RecordActionItem RecordActionItem { get; set; }
+        public virtual BaseActionItem ActionItem { get; set; }
 
         /// <summary>
         /// Gets or sets the date / time the response was created at.
@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models
         public DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="CreatedBy"/> that created the response.
+        /// Gets or sets the <see cref="User"/> that created the response.
         /// </summary>
         public virtual User CreatedBy { get; set; }
 
@@ -31,6 +31,6 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the <see cref="Meeting"/> the response was added at.
         /// </summary>
-        public Meeting Meeting => RecordActionItem.Meeting;
+        public Meeting Meeting => ActionItem.Meeting;
     }
 }

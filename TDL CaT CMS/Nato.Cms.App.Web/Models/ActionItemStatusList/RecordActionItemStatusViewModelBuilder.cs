@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             // If there are no responses (null) set view model to an empty list to prevent null exceptions in loops.
             if (_recordActionItem.ActionItemResponses == null)
             {
-                _viewModel.ResponsesReceived = new List<RecordActionItemResponse>();
+                _viewModel.ResponsesReceived = new List<ActionItemResponse>();
             }
             else
             {

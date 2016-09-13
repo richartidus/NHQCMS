@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the responses received by this item.
         /// </summary>
-        public virtual ICollection<RecordActionItemResponse> ActionItemResponses { get; set; }
+        public virtual ICollection<ActionItemResponse> ActionItemResponses { get; set; }
 
         /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.

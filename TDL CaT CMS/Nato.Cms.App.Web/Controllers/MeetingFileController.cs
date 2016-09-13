@@ -183,12 +183,12 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingActionItems = GetRepository<RecordActionItem>().Get()
                 .Where(recordActionItem => recordActionItem.Meeting.Id == id);
             var currentMeeting = GetRepository<Meeting>().Get(id);
-            var responses = new List<RecordActionItemResponse>();
+            var responses = new List<ActionItemResponse>();
 
             foreach (var meetingActionItem in meetingActionItems)
             {
-                responses.AddRange(GetRepository<RecordActionItemResponse>()
-                    .Get(response => response.RecordActionItem.Id == meetingActionItem.Id));
+                responses.AddRange(GetRepository<ActionItemResponse>()
+                    .Get(response => response.ActionItem.Id == meetingActionItem.Id));
             }
 
             // Get document from SharePoint
@@ -454,17 +454,17 @@ namespace Nato.Cms.App.Web.Controllers
             return ActionItem;
         }
 
-        private XElement GenerateResponseXml(RecordActionItemResponse recordActionItemResponse)
+        private XElement GenerateResponseXml(ActionItemResponse actionItemResponse)
         {
             XElement Response = new XElement(
                 "Response",
-                new XElement("Ntion", recordActionItemResponse.CreatedBy.GetParticipatingEntity().Abbreviation));
-            Response.Add(new XElement("DocumentName", recordActionItemResponse.Revision.DocumentNumberForRevision));
-            Response.Add(new XElement("FileName", recordActionItemResponse.Revision.PublishedFile.Name));
-            Response.Add(new XElement("Classification", recordActionItemResponse.Revision.Document.Classification.Name));
-            Response.Add(new XElement("Releasability", recordActionItemResponse.Revision.Document.Releasability.DisplayName));
-            Response.Add(new XElement("MeetingSubmitted", recordActionItemResponse.Meeting.Id));
-            Response.Add(new XElement("Id", recordActionItemResponse.Id));
+                new XElement("Ntion", actionItemResponse.CreatedBy.GetParticipatingEntity().Abbreviation));
+            Response.Add(new XElement("DocumentName", actionItemResponse.Revision.DocumentNumberForRevision));
+            Response.Add(new XElement("FileName", actionItemResponse.Revision.PublishedFile.Name));
+            Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
+            Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
+            Response.Add(new XElement("MeetingSubmitted", actionItemResponse.Meeting.Id));
+            Response.Add(new XElement("Id", actionItemResponse.Id));
             return Response;
         }
 

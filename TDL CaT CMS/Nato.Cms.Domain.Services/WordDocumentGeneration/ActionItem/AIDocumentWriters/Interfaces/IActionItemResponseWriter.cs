@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces
 {
-    public interface IRecordActionItemResponseWriter
+    public interface IActionItemResponseWriter
     {
         Style ResponseStyle();
 
