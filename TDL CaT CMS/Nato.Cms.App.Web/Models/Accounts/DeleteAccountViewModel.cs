@@ -49,5 +49,16 @@ namespace Nato.Cms.App.Web.Models.Accounts
         /// Gets or sets the available users suitable for <see cref="AccountRole.HeadOfDelegation"/> selection.
         /// </summary>
         public SelectList AvailableHods { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        [DisplayName("New Head of Delegation")]
+        public int? SelectedHodId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user is the last <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        public bool IsLastHod { get; set; }
     }
 }
