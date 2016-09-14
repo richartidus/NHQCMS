@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Exceptions;
+﻿using System;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
@@ -11,6 +12,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Member variable for <see cref="Position"/>.
         /// </summary>
         private int _position;
+
+        /// <summary>
+        /// Member variable for <see cref="Description"/>.
+        /// </summary>
+        private string _description;
 
         /// <summary>
         /// Gets or sets the position of the Action within the <see cref="AgendaItem"/>.
@@ -32,6 +38,29 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                 }
 
                 _position = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the description of the action.
+        /// </summary>
+        public string Description
+        {
+            get
+            {
+                return _description;
+            }
+
+            set
+            {
+                // Ensure a non-blank value has been provided.
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException($"{nameof(Description)} cannot be empty.", nameof(Description));
+                }
+
+                // Trim any white-space and store the value.
+                _description = value.Trim();
             }
         }
     }

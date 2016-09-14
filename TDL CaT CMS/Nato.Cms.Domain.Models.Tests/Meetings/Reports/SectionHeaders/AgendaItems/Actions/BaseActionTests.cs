@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -62,6 +63,68 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             catch (ModelInvalidException exception)
             {
                 Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(BaseAction.Position)));
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseAction.Description"/> stores valid values.
+        /// </summary>
+        [TestMethod]
+        public void Description_Valid_Sets()
+        {
+            const string validAction = "Description of an action.";
+            var action = GetDerivedBaseAction();
+
+            action.Description = validAction;
+
+            Assert.AreEqual(validAction, action.Description);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseAction.Description"/> throws if a null value is provided.
+        /// </summary>
+        [TestMethod]
+        public void Description_Null_Throws()
+        {
+            var actionItem = GetDerivedBaseAction();
+
+            try
+            {
+                actionItem.Description = null;
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(BaseAction.Description), exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseAction.Description"/> throws if white-space is provided.
+        /// </summary>
+        [TestMethod]
+        public void Description_WhiteSpace_Throws()
+        {
+            var action = GetDerivedBaseAction();
+            var whiteSpaceValues = new[]
+            {
+                string.Empty,
+                " ",
+                "      ",
+                "          \n\r         "
+            };
+
+            foreach (var whiteSpaceValue in whiteSpaceValues)
+            {
+                try
+                {
+                    action.Description = whiteSpaceValue;
+                    Assert.Fail($"{nameof(ArgumentException)} not thrown for value '{whiteSpaceValue}'.");
+                }
+                catch (ArgumentException exception)
+                {
+                    Assert.AreEqual(nameof(BaseAction.Description), exception.ParamName);
+                }
             }
         }
 
