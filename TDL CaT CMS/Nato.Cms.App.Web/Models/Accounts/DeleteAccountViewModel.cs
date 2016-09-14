@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -60,5 +62,30 @@ namespace Nato.Cms.App.Web.Models.Accounts
         /// Gets or sets a value indicating whether the user is the last <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         public bool IsLastHod { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the <see cref="AvailableHods"/> select list has items.
+        /// </summary>
+        public bool HasAvailableHods => AvailableHods?.Count() != 0;
+
+        /// <summary>
+        /// Gets a value indicating whether the user can delete the account.
+        /// </summary>
+        public bool CanDelete => GetCanDelete();
+
+        /// <summary>
+        /// Retrieve a boolean value indicating whether the current <see cref="User"/>  can delete the <see cref="Account"/> .
+        /// </summary>
+        /// <returns>Boolean value indicating whether the current <see cref="User"/> can delete the <see cref="Account"/>.</returns>
+        private bool GetCanDelete()
+        {
+            var canDelete = true;
+            if (IsLastHod && HasAvailableHods == false)
+            {
+                canDelete = false;
+            }
+
+            return canDelete;
+        }
     }
 }
