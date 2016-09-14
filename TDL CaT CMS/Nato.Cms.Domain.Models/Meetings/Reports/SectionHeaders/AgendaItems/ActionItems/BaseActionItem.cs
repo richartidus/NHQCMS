@@ -178,6 +178,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the <see cref="Meeting"/> the item was originally raised at.
         /// </summary>
+        /// <returns><see cref="Meeting"/> originally raised at.</returns>
         public Meeting GetMeetingRaisedAt()
         {
             var meetingRaisedAt = Meeting;
