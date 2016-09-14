@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -41,7 +42,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
             reportAgendaItem.ReportActions.Add(new RecordAction());
             reportAgendaItem.RecordActionItems.Add(new RecordActionItem());
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = RecordActionItemStatus.Discussed });
+            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;
@@ -60,7 +61,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
             reportAgendaItem.ReportActions.Add(new RecordAction { Status = "Discussed" });
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = RecordActionItemStatus.Discussed });
+            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;
@@ -96,7 +97,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = RecordActionItemStatus.Discussed });
+            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;

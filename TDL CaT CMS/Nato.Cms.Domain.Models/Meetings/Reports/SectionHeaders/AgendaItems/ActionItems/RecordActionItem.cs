@@ -34,8 +34,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the status of the item.
         /// </summary>
-        public RecordActionItemStatus Status { get; set; }
-            = RecordActionItemStatus.NotDiscussed;
+        public DiscussionStatus Status { get; set; }
+            = DiscussionStatus.NotDiscussed;
 
         /// <summary>
         /// Gets or sets the <see cref="RecordActionItemState"/> of the item.
@@ -73,6 +73,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets a value indicating whether item has been discussed.
         /// </summary>
-        public bool Discussed => Status == RecordActionItemStatus.Discussed;
+        public bool Discussed => Status == DiscussionStatus.Discussed;
     }
 }

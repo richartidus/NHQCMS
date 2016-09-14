@@ -66,7 +66,7 @@
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemState.cs" />
     <Compile Include="Enums\DocumentCollaborationStatus.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemStatus.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\DiscussionStatus.cs" />
     <Compile Include="Enums\PermissionRole.cs" />
     <Compile Include="Enums\AccountStatus.cs" />
     <Compile Include="Enums\NatoOrganisations.cs" />

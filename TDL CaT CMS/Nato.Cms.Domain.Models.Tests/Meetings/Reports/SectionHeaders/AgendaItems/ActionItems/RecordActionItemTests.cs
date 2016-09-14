@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -69,7 +70,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItem.Status"/> defaults to <see cref="RecordActionItemStatus.NotDiscussed"/>
+        /// Ensures that <see cref="RecordActionItem.Status"/> defaults to <see cref="DiscussionStatus.NotDiscussed"/>
         /// for a new item.
         /// </summary>
         [TestMethod]
@@ -77,7 +78,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
-            Assert.AreEqual(RecordActionItemStatus.NotDiscussed, actionItem.Status);
+            Assert.AreEqual(DiscussionStatus.NotDiscussed, actionItem.Status);
         }
 
         /// <summary>
@@ -86,7 +87,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void Status_Valid_Stores()
         {
-            const RecordActionItemStatus expectedStatus = RecordActionItemStatus.Discussed;
+            const DiscussionStatus expectedStatus = DiscussionStatus.Discussed;
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             actionItem.Status = expectedStatus;
@@ -106,7 +107,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             // Ensure the action item is in a state where it can accept responses (not discussed, before deadline and
             // has open meeting).
-            actionItemMock.Status = RecordActionItemStatus.NotDiscussed;
+            actionItemMock.Status = DiscussionStatus.NotDiscussed;
             actionItemMock.Deadline = DateTimeOffset.UtcNow.AddDays(1);
 
             // Assert returns correct value.
@@ -144,7 +145,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="RecordActionItem.Discussed"/> returns true when <see cref="RecordActionItem.Status"/>
-        /// is set to <see cref="RecordActionItemStatus.Discussed"/>.
+        /// is set to <see cref="DiscussionStatus.Discussed"/>.
         /// </summary>
         [TestMethod]
         public void Discussed_Discussed_True()
@@ -153,7 +154,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Act.
-            recordActionItem.Status = RecordActionItemStatus.Discussed;
+            recordActionItem.Status = DiscussionStatus.Discussed;
             var actual = recordActionItem.Discussed;
 
             // Assert.
@@ -162,7 +163,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="RecordActionItem.Discussed"/> returns false when <see cref="RecordActionItem.Status"/>
-        /// is set to <see cref="RecordActionItemStatus.NotDiscussed"/>.
+        /// is set to <see cref="DiscussionStatus.NotDiscussed"/>.
         /// </summary>
         [TestMethod]
         public void Discussed_NotDiscussed_False()
@@ -171,7 +172,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Act.
-            recordActionItem.Status = RecordActionItemStatus.NotDiscussed;
+            recordActionItem.Status = DiscussionStatus.NotDiscussed;
             var actual = recordActionItem.Discussed;
 
             // Assert.
@@ -180,7 +181,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="RecordActionItem.Discussed"/> returns false when <see cref="RecordActionItem.Status"/>
-        /// is set to <see cref="RecordActionItemStatus.ToBeRevisited"/>.
+        /// is set to <see cref="DiscussionStatus.ToBeRevisited"/>.
         /// </summary>
         [TestMethod]
         public void Discussed_ToBeRevisited_False()
@@ -189,7 +190,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Act.
-            recordActionItem.Status = RecordActionItemStatus.ToBeRevisited;
+            recordActionItem.Status = DiscussionStatus.ToBeRevisited;
             var actual = recordActionItem.Discussed;
 
             // Assert.

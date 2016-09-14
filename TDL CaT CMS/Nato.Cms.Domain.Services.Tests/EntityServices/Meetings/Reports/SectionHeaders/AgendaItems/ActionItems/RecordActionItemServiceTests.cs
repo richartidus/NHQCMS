@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
@@ -29,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             // Act and Assert
             try
             {
-                service.UpdateStatus(null, RecordActionItemStatus.Discussed);
+                service.UpdateStatus(null, DiscussionStatus.Discussed);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -59,10 +60,10 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Act
-            service.UpdateStatus(recordActionItem, RecordActionItemStatus.ToBeRevisited);
+            service.UpdateStatus(recordActionItem, DiscussionStatus.ToBeRevisited);
 
             // Assert
-            Assert.AreEqual(RecordActionItemStatus.ToBeRevisited, updatedDomainObject.Status);
+            Assert.AreEqual(DiscussionStatus.ToBeRevisited, updatedDomainObject.Status);
         }
     }
 }
