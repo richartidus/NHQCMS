@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
                         var agendaAction = new AgendaAction
                         {
                             AgendaItem = agendaItem,
-                            Position = action.Order,
+                            Position = action.Position,
                             Description = action.Description,
                             CarriedOverFrom = action
                         };

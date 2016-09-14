@@ -16,9 +16,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var returnValue = new List<Paragraph>();
             if (reportAction.IsDeleted)
             {
-                if (
-                    reportAction.ItemWasAddedAtMeeting(
-                        reportAction.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
+                if (reportAction.IsInitialRaising)
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
@@ -35,9 +33,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             }
             else
             {
-                if (
-                    reportAction.ItemWasAddedAtMeeting(
-                        reportAction.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
+                if (reportAction.IsInitialRaising)
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(

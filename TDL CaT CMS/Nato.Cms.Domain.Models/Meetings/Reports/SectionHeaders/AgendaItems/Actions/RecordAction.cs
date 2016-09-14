@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Domain.Models.MeetingManagement;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
@@ -7,31 +6,24 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     /// Object representation of an Acton for the Report.
     /// A ReportAction belongs to an Agenda Item.
     /// </summary>
-    public class RecordAction : BoldItem
+    public class RecordAction : BaseAction
     {
         protected RecordAction()
         {
         }
 
-        public RecordAction(int Id = default(int))
-            : base(Id)
+        public RecordAction(int id = default(int))
+            : base(id)
         {
         }
 
-        /// <summary>
-        /// The order in which the action should appear relative to the other Action items.
-        /// </summary>
-        public int Order { get; set; }
-
-        /// <summary>
-        /// Long description of the action as shown on the view.
-        /// </summary>
-        public string Description { get; set; }
 
         /// <summary>
         /// Marks this Report object as able to be striked through.
         /// </summary>
         public bool IsDeleted { get; set; }
+
+        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>
         /// Free text is for storing notes for a given section.

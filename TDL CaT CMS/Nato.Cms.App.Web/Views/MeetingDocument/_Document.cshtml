@@ -145,7 +145,7 @@
                         <li>
                             @if (reportAction.IsDeleted)
                             {
-                                if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reportAction.IsInitialRaising)
                                 {
                                     <strong>
                                         <s>
@@ -162,7 +162,7 @@
                             }
                             else
                             {
-                                if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reportAction.IsInitialRaising)
                                 {
                                     <strong>
                                         @reportAction.Description

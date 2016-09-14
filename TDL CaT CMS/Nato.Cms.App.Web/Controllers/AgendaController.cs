@@ -996,7 +996,7 @@ namespace Nato.Cms.App.Web.Controllers
                     new RecordAction
                     {
                         Description = action.Description,
-                        Order = action.Position,
+                        Position = action.Position,
                         AddToNextAgenda = true,
                         Status = "NotDiscussed"
                     });

@@ -170,7 +170,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="recordActions">The <see cref="RecordAction"/>s to write.</param>
         private void WriteActions(IEnumerable<RecordAction> recordActions)
         {
-            foreach (var action in recordActions.OrderBy(r => r.Order))
+            foreach (var action in recordActions.OrderBy(r => r.Position))
             {
                 var paragraphs = _recordActionWriter.WriteParagraph(action);
                 foreach (var paragraph in paragraphs)

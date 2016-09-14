@@ -680,7 +680,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         Id = action.Id,
                         Description = action.Description,
-                        Order = action.Order,
+                        Order = action.Position,
                         IsDeleted = action.IsDeleted,
                         Status = action.Status,
                         NextAgenda = action.AddToNextAgenda
@@ -734,12 +734,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var reportActionDomainModel = new RecordAction(viewModel.Id)
             {
-                Order = viewModel.Order,
+                Position = viewModel.Order,
                 Description = viewModel.Description,
                 ReportAgendaItemId = viewModel.ReportAgendaItemId,
                 Status = "NotDiscussed",
-                AddToNextAgenda = true,
-                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
+                AddToNextAgenda = true
             };
             return reportActionDomainModel;
         }
@@ -796,13 +795,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var action = GetRepository<RecordAction>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
-                if (action.Order <= minimumOrderValue)
+                if (action.Position <= minimumOrderValue)
                 {
                     throw new ArgumentException();
                 }
 
-                var existingOrder = action.Order;
-                action.Order = action.Order - decrementValue;
+                var existingOrder = action.Position;
+                action.Position = action.Position - decrementValue;
                 GetRepository<RecordAction>()
                     .Save(action);
                 returnable.Success = true;
@@ -860,8 +859,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var reference = GetRepository<RecordAction>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
-                var existingOrder = reference.Order;
-                reference.Order = reference.Order + incrementValue;
+                var existingOrder = reference.Position;
+                reference.Position = reference.Position + incrementValue;
                 GetRepository<RecordAction>()
                     .Save(reference);
                 returnable.Success = true;
