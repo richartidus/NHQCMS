@@ -23,14 +23,14 @@
         }
 
         /// <summary>
-        /// Gets the <see cref="Meeting"/> the action was raised at.
-        /// </summary>
-        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
-
-        /// <summary>
         /// Gets or sets any comments raised against the action during a meeting.
         /// </summary>
         public string Comments { get; set; }
+
+        /// <summary>
+        /// Gets the <see cref="Meeting"/> the action was raised at.
+        /// </summary>
+        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>
         /// Gets or sets the status of the action.
