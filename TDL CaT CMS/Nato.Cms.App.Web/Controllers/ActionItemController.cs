@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
@@ -36,7 +37,20 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var meetingAction = GetRepository<RecordAction>().Get(mai => mai.Id == id).FirstOrDefault();
-                meetingAction.Status = status;
+
+                switch (status)
+                {
+                    case "Discussed":
+                        meetingAction.Status = DiscussionStatus.Discussed;
+                        break;
+                    case "NotDiscussed":
+                        meetingAction.Status = DiscussionStatus.NotDiscussed;
+                        break;
+                    case "Revisited":
+                        meetingAction.Status = DiscussionStatus.ToBeRevisited;
+                        break;
+                }
+
                 GetRepository<RecordAction>().Save(meetingAction);
                 response.Success = true;
             }

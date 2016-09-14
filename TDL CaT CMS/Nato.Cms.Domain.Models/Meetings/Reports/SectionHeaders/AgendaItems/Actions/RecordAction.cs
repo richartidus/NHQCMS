@@ -35,9 +35,10 @@
         public string FreeText { get; set; }
 
         /// <summary>
-        /// The Status for the Record of Meetings Action.
+        /// Gets or sets the status of the item.
         /// </summary>
-        public string Status { get; set; }
+        public DiscussionStatus Status { get; set; }
+            = DiscussionStatus.NotDiscussed;
 
         /// <summary>
         /// If this is checked, the item will be added to the next meeting agenda.
@@ -48,10 +49,5 @@
         /// Gets or sets the <see cref="ReportAgendaItem"/> the action was raised against.
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
-
-        /// <summary>
-        /// Gets a value indicating whether item has been discussed.
-        /// </summary>
-        public bool Discussed => Status == "Discussed";
     }
 }

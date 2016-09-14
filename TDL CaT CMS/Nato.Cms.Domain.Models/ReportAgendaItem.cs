@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
@@ -120,7 +121,7 @@ namespace Nato.Cms.Domain.Models
         /// been discussed.
         /// </summary>
         public bool AllDiscussed =>
-            (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
+            (ReportActions.Any(reportAction => reportAction.Status != DiscussionStatus.Discussed) ||
              RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
     }
 }

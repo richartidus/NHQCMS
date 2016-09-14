@@ -149,7 +149,6 @@
     <Compile Include="PasswordResetTests.cs" />
     <Compile Include="McmDocumentTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemTests.cs" />
-    <Compile Include="ReportActionsTests.cs" />
     <Compile Include="ReportTests.cs" />
     <Compile Include="UserTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

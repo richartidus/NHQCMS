@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.ReportActions.Add(new RecordAction { Status = "Discussed" });
+            reportAgendaItem.ReportActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
             reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
             // Act.
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.ReportActions.Add(new RecordAction { Status = "Discussed" });
+            reportAgendaItem.ReportActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;

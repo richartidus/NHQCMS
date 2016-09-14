@@ -14,6 +14,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
@@ -735,7 +736,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Position = viewModel.Order,
                 Description = viewModel.Description,
                 ReportAgendaItem = reportAgendaItem,
-                Status = "NotDiscussed",
+                Status = DiscussionStatus.NotDiscussed,
                 AddToNextAgenda = true
             };
             return reportActionDomainModel;

@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.App.Web.Models
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// This View-Model is used when transferring data from one model to another.
@@ -31,7 +33,7 @@
         /// <summary>
         /// The status of the Action for the Record of Meeting.
         /// </summary>
-        public string Status { get; set; }
+        public DiscussionStatus Status { get; set; }
 
         /// <summary>
         /// Long description of the action as shown on the view.
