@@ -181,7 +181,7 @@
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
     <Compile Include="Report.cs" />
-    <Compile Include="ReportActions.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\ReportAction.cs" />
     <Compile Include="ReportAgendaItem.cs" />
     <Compile Include="ReportReferences.cs" />
     <Compile Include="ReportSectionHeader.cs" />
