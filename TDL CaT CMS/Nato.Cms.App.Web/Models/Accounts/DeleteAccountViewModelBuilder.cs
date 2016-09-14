@@ -117,9 +117,10 @@ namespace Nato.Cms.App.Web.Models.Accounts
             {
                 availableHods = _unitOfWork.GetRepository<Account>()
                     .Get(account => account.Status == AccountStatus.Activated)
-                    .Where(account => account.User.GetParticipatingEntity().Id == _account.User.GetParticipatingEntity().Id
-                        && account.Role == AccountRole.User
-                        && account.Id != _account.Id)
+                    .Where(account => account.Role == AccountRole.User)
+                    .Where(account => account.Group.Id == _account.Group.Id)
+                    .Where(account => account.User.GetParticipatingEntity().Id == _account.User.GetParticipatingEntity().Id)
+                    .Where(account => account.Id != _account.Id)
                     .ToList();
             }
 
