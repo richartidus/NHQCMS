@@ -3,20 +3,26 @@
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
     /// <summary>
-    /// Object representation of an Acton for the Report.
-    /// A ReportAction belongs to an Agenda Item.
+    /// A <see cref="RecordAction"/> that has been raised within an <see cref="Report"/>.
     /// </summary>
     public class RecordAction : BaseAction
     {
-        protected RecordAction()
-        {
-        }
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RecordAction"/> class.
+        /// </summary>
+        /// <param name="id">Database ID for the action.</param>
         public RecordAction(int id = default(int))
             : base(id)
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RecordAction"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
+        protected RecordAction()
+        {
+        }
 
         /// <summary>
         /// Marks this Report object as able to be striked through.
