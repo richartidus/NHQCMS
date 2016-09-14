@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
+﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
     /// <summary>
     /// A <see cref="RecordAction"/> that has been raised within an <see cref="Report"/>.
@@ -47,13 +45,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public bool AddToNextAgenda { get; set; }
 
         /// <summary>
-        /// Foreign key - Action belongs to a Report Agenda Item.
-        /// </summary>
-        [ForeignKey("ReportAgendaItem")]
-        public int ReportAgendaItemId { get; set; }
-
-        /// <summary>
-        /// Object link for <see cref="ReportAgendaItemId"/>
+        /// Gets or sets the <see cref="ReportAgendaItem"/> the action was raised against.
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
 

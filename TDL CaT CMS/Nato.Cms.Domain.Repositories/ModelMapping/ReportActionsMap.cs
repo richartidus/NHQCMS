@@ -12,12 +12,11 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             ToTable("ReportAction");
             HasKey(action => action.Id);
 
+            HasRequired(action => action.ReportAgendaItem);
+
             Property(action => action.Description)
                 .IsRequired()
                 .HasMaxLength(MeetingManagementConstants.MaximumLength);
-
-            Property(action => action.ReportAgendaItemId)
-                .IsRequired();
         }
     }
 }

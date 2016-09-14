@@ -658,7 +658,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetReportActions(ReportAgendaItemViewModel viewModel)
         {
             var actionsDomainModel = GetRepository<RecordAction>()
-                .Get(r => r.ReportAgendaItemId == viewModel.Id);
+                .Get(r => r.ReportAgendaItem.Id == viewModel.Id);
             var actionsViewModel = ConvertActionsDomainModelToViewModel(actionsDomainModel);
             actionsViewModel = actionsViewModel.OrderBy(a => a.Order);
             return Json(actionsViewModel, JsonRequestBehavior.AllowGet);
@@ -722,10 +722,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private RecordAction convertActionToDomainModel(ReportActionsViewModel viewModel)
         {
-            var group =
-                GetRepository<ReportAgendaItem>()
-                    .Get(viewModel.ReportAgendaItemId)
-                    .Report_Section_Header.Report.Meeting.Group;
+            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(viewModel.ReportAgendaItemId);
+            var group = reportAgendaItem.Report_Section_Header.Report.Meeting.Group;
 
             if (!GetCurrentUser().GetActiveGroups().Contains(group))
             {
@@ -736,7 +734,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Position = viewModel.Order,
                 Description = viewModel.Description,
-                ReportAgendaItemId = viewModel.ReportAgendaItemId,
+                ReportAgendaItem = reportAgendaItem,
                 Status = "NotDiscussed",
                 AddToNextAgenda = true
             };
@@ -952,7 +950,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             action.IsDeleted = setting;
-            ShouldAgendaItemBeDeleted(action.ReportAgendaItemId);
+            ShouldAgendaItemBeDeleted(action.ReportAgendaItem.Id);
             return action;
         }
 
