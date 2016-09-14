@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
