@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     /// <summary>
     /// Represents shared properties between all Action Items.
     /// </summary>
-    public abstract class BaseActionItem : DataStoreEntityBase
+    public abstract class BaseActionItem : BaseAgendaItemElement<BaseActionItem>
     {
         /// <summary>
         /// Member variable for <see cref="Action"/>.
@@ -166,44 +166,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <remarks>Only used for model-mapping, use <see cref="ExplicitlyIncludedActionees"/> instead.</remarks>
         public virtual ICollection<DocumentOwner> ExplicitlyIncludedActioneesStorage { get; protected set; }
             = new List<DocumentOwner>();
-
-        /// <summary>
-        /// Gets the <see cref="Meeting"/> this instance of the item belongs to.
-        /// </summary>
-        /// <remarks>
-        /// Abstract since child classes navigate back to the <see cref="Meeting"/> in different ways.
-        /// </remarks>
-        public abstract Meeting Meeting { get; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Meeting"/> the item was originally raised at.
-        /// </summary>
-        /// <returns><see cref="Meeting"/> originally raised at.</returns>
-        public Meeting GetMeetingRaisedAt()
-        {
-            var meetingRaisedAt = Meeting;
-
-            if (CarriedOverFrom != null)
-            {
-                meetingRaisedAt = CarriedOverFrom.GetMeetingRaisedAt();
-            }
-
-            return meetingRaisedAt;
-        }
-
-        /// <summary>
-        /// Gets or sets the <see cref="BaseActionItem"/> that this item carried over.
-        /// </summary>
-        public virtual BaseActionItem CarriedOverFrom { get; set; }
-
-        /// <summary>
-        /// Gets a value indicating whether this instance of the item is the initial raising of the item.
-        /// </summary>
-        /// <remarks>
-        /// Used to determine if this is the initial raising of the item (i.e. this is a newly raised item) or if the
-        /// item is a copy of an item from an earlier item.
-        /// </remarks>
-        public bool IsInitialRaising => Meeting.Id == GetMeetingRaisedAt().Id;
 
         /// <summary>
         /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
