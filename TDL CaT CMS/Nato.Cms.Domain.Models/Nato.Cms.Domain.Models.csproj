@@ -78,6 +78,7 @@
     <Compile Include="Extensions\RevisionStatusExtensions.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseAction.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
