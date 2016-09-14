@@ -174,11 +174,11 @@
                                     @reportAction.Description
                                 }
                             }
-                            @if (!string.IsNullOrEmpty(reportAction.FreeText))
+                            @if (!string.IsNullOrEmpty(reportAction.Comments))
                             {
                                 <br/>
 
-                                foreach (var paragraph in reportAction.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
+                                foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
                                     if (!string.IsNullOrWhiteSpace(paragraph))
                                     {

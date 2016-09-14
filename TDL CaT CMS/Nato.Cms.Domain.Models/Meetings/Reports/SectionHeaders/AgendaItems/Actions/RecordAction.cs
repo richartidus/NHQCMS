@@ -28,9 +28,9 @@
         public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>
-        /// Free text is for storing notes for a given section.
+        /// Gets or sets any comments raised against the action during a meeting.
         /// </summary>
-        public string FreeText { get; set; }
+        public string Comments { get; set; }
 
         /// <summary>
         /// Gets or sets the status of the action.

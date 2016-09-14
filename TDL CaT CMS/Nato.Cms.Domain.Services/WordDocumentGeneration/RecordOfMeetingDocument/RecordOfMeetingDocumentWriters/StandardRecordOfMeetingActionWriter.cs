@@ -49,9 +49,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 }
             }
 
-            if (!string.IsNullOrEmpty(reportAction.FreeText))
+            if (!string.IsNullOrEmpty(reportAction.Comments))
             {
-                var freeTextParagraphs = reportAction.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
+                var freeTextParagraphs = reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
 
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreate(

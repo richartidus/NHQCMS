@@ -1028,7 +1028,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var freetext = GetRepository<RecordAction>()
                     .Get(reportAction => reportAction.Id == id)
-                    .Select(ra => ra.FreeText).FirstOrDefault();
+                    .Select(ra => ra.Comments).FirstOrDefault();
                 if (freetext == null)
                 {
                     freetext = string.Empty;
@@ -1080,7 +1080,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var item = GetRepository<RecordAction>()
                     .Get(reportAction => reportAction.Id == id).FirstOrDefault();
-                item.FreeText = content;
+                item.Comments = content;
                 GetRepository<RecordAction>().Save(item);
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
