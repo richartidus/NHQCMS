@@ -46,18 +46,18 @@
                 @if (Model.IsLastHod)
                 {
                     <tr>
-                        <td>@Html.DisplayNameFor(account => account.SelectedHodId)</td>
+                        <td>@Html.DisplayNameFor(account => account.SelectedHod)</td>
                         <td>
-                            @Html.DropDownListFor(account => account.SelectedHodId, Model.AvailableHods, string.Empty, new { @class = "col-sm-10 form-control" })
+                            @Html.DropDownListFor(account => account.SelectedHod, Model.AvailableHods, string.Empty, new { @class = "col-sm-10 form-control" })
                         </td>
                     </tr>
                 }
             </tbody>
         </table>
-
-        <div class="pull-right">
+        <div class="text-right">
             @Html.ActionLink("Cancel", "Details", "User", new { id = Model.UserId }, new { @class = "btn btn-default" })
             <button type="submit" class="btn btn-danger">Delete</button>
         </div>
     }
 </div>
+

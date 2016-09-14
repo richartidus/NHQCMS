@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Accounts
         /// Gets or sets the selected <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [DisplayName("New Head of Delegation")]
-        public int? SelectedHodId { get; set; }
+        public int? SelectedHod { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the user is the last <see cref="AccountRole.HeadOfDelegation"/>.
