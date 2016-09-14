@@ -16,13 +16,12 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Actions for interacting with the status of <see cref="RecordActionItem"/>.
+    /// Actions for interacting with the status of <see cref="BaseActionItem"/>.
     /// </summary>
     public class ActionItemStatusController : CmsController
     {
@@ -32,9 +31,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly List<Meeting> _meetingsWithOpenActionItems = new List<Meeting>();
 
         /// <summary>
-        /// Builder for <see cref="RecordActionItemStatusViewModel"/> entities.
+        /// Builder for <see cref="ActionItemStatusViewModel"/> entities.
         /// </summary>
-        private readonly RecordActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
+        private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
@@ -46,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _actionItemStatusViewModelBuilder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
+            _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
         }
 
         /// <summary>
@@ -139,7 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var response = new SaveResultViewModel();
 
-            var meetingActionItem = GetRepository<RecordActionItem>().Get(viewModel.ActionItemId);
+            var meetingActionItem = GetRepository<BaseActionItem>().Get(viewModel.ActionItemId);
 
             DetermineUser(meetingActionItem.Meeting.Id);
             IsAuthorized = IsEligibleForResponding(meetingActionItem);
@@ -180,10 +179,10 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
-            var actionItemExemptingFrom = GetRepository<RecordActionItem>().Get(id);
+            var actionItemExemptingFrom = GetRepository<BaseActionItem>().Get(id);
 
             actionItemExemptingFrom.SelfExemptActionee(GetCurrentUser().GetParticipatingEntity());
-            GetRepository<RecordActionItem>().Save(actionItemExemptingFrom);
+            GetRepository<BaseActionItem>().Save(actionItemExemptingFrom);
 
             response.Success = true;
             return Json(response, JsonRequestBehavior.AllowGet);
@@ -235,13 +234,13 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", ResolverIdSource.BaseActionItemId)]
         public ActionResult Respond(int id)
         {
-            var actionItemRespondingTo = GetRepository<RecordActionItem>().Get(id);
+            var actionItemRespondingTo = GetRepository<BaseActionItem>().Get(id);
 
             // Required to see if user is still valid to respond.
             DetermineUser(actionItemRespondingTo.Meeting.Id);
 
             _actionItemStatusViewModelBuilder.SetCurrentUser(GetCurrentUser());
-            _actionItemStatusViewModelBuilder.SetRecordActionItem(actionItemRespondingTo);
+            _actionItemStatusViewModelBuilder.SetActionItem(actionItemRespondingTo);
 
             var documentTypeViewModel = GenerateDocumentTypeViewModel();
             var groupsViewModel = GenerateGroupViewModel();
@@ -263,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meeting">The meeting being viewed.</param>
         /// <returns>Model to be passed though to the Index view.</returns>
         private ActionItemListViewModel CreateActionItemListViewModel(
-            IEnumerable<RecordActionItem> actionItemsForMeeting,
+            IEnumerable<BaseActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
             var meetingListHelper = new MeetingListHelper();
@@ -283,25 +282,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Generates Action Items for the Action Item List view model.
         /// </summary>
-        /// <param name="recordActionItemsForMeeting">Domain model for Action Items.</param>
+        /// <param name="actionItemsForMeeting">Domain model for Action Items.</param>
         /// <returns>View model list.</returns>
-        private IEnumerable<RecordActionItemStatusViewModel> CreateActionItemResponseViewModel(
-            IEnumerable<RecordActionItem> recordActionItemsForMeeting)
+        private IEnumerable<ActionItemStatusViewModel> CreateActionItemResponseViewModel(
+            IEnumerable<BaseActionItem> actionItemsForMeeting)
         {
-            var recordActionItemStatusListViewModels = new List<RecordActionItemStatusViewModel>();
-            foreach (var recordActionItem in recordActionItemsForMeeting)
+            var actionItemStatusListViewModels = new List<ActionItemStatusViewModel>();
+            foreach (var actionItem in actionItemsForMeeting)
             {
                var viewModel = _actionItemStatusViewModelBuilder
                     .SetCurrentUser(GetCurrentUser())
-                    .SetRecordActionItem(recordActionItem)
+                    .SetActionItem(actionItem)
                     .Build();
 
-                recordActionItemStatusListViewModels.Add(viewModel);
+                actionItemStatusListViewModels.Add(viewModel);
 
-                KeepTrackOfMeetingsWithOpenActionItems(recordActionItem.Meeting);
+                KeepTrackOfMeetingsWithOpenActionItems(actionItem.Meeting);
             }
 
-            return recordActionItemStatusListViewModels;
+            return actionItemStatusListViewModels;
         }
 
         /// <summary>
@@ -407,7 +406,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             DetermineUser(id);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
+            var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(currentMeeting);
 
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting);
 
@@ -441,11 +440,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Each meeting will have a list of Action Items. These can be returned for a given Meeting by passing in the Id of the Meeting.
         /// </summary>
-        /// <param name="id">The Id of a Meeting.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> to get the action items for.</param>
         /// <returns>All Action Items for a given Meeting.</returns>
-        private IEnumerable<RecordActionItem> GetAllActionItemsForGivenMeeting(int id)
+        /// <remarks>Returns the <see cref="AgendaActionItem"/>s if there is no record of meeting yet.</remarks>
+        private IEnumerable<BaseActionItem> GetAllActionItemsForGivenMeeting(Meeting meeting)
         {
-            var actionItemsForMeeting = GetRepository<RecordActionItem>().Get().Where(mai => mai.Meeting.Id == id);
+            var actionItemsForMeeting = default(IEnumerable<BaseActionItem>);
+
+            if (meeting.RecordOfMeeting == null)
+            {
+                actionItemsForMeeting = GetRepository<AgendaActionItem>()
+                    .Get()
+                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id);
+            }
+            else
+            {
+                actionItemsForMeeting = GetRepository<RecordActionItem>()
+                    .Get()
+                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id);
+            }
+
             return actionItemsForMeeting;
         }
 
@@ -464,7 +478,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .ToList();
 
             // Get the group from the Meeting Action Item.
-            var group = GetRepository<RecordActionItem>().Get(actionItemId).Meeting.Group;
+            var group = GetRepository<BaseActionItem>().Get(actionItemId).Meeting.Group;
 
             // Get the Group's current meeting, used to determine whether the item was added at this Meeting.
             var meeting = GetRepository<Meeting>().GetCurrentMeeting(group);
@@ -501,15 +515,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
         /// list then no Eligibility can be sort.
         /// </summary>
-        /// <param name="recordActionItem">The action item being checked.</param>
+        /// <param name="actionItem">The action item being checked.</param>
         /// <returns>True if user is eligible for responding.</returns>
-        private bool IsEligibleForResponding(RecordActionItem recordActionItem)
+        private bool IsEligibleForResponding(BaseActionItem actionItem)
         {
-            var targetGroup = recordActionItem.Meeting.Group;
+            var targetGroup = actionItem.Meeting.Group;
             var hasPermission = CurrentUserHasGroupPermission(targetGroup, Permission.MeetingsActionItemResponse);
-            return recordActionItem.AcceptingResponses
+            return actionItem.AcceptingResponses
                 && hasPermission
-                && UserNationCanView(recordActionItem);
+                && UserNationCanView(actionItem);
         }
 
         /// <summary>
@@ -540,7 +554,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void SaveResponse(AddResponseViewModel viewModel)
         {
-            var actionItem = GetRepository<RecordActionItem>().Get(viewModel.ActionItemId);
+            var actionItem = GetRepository<BaseActionItem>().Get(viewModel.ActionItemId);
             var revision = GetRepository<Revision>().Get(viewModel.RevisionId);
 
             var response = new ActionItemResponse
@@ -558,7 +572,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="item">Action Item that the nation is requesting access to</param>
         /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
-        private bool UserNationCanView(RecordActionItem item)
+        private bool UserNationCanView(BaseActionItem item)
         {
             return item.IncludeAllActionees
                 || item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetParticipatingEntity());

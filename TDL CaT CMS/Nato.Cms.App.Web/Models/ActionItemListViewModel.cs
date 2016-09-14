@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string ParticipatingEntity { get; set; }
 
-        public IEnumerable<RecordActionItemStatusViewModel> ActionItems { get; set; }
+        public IEnumerable<ActionItemStatusViewModel> ActionItems { get; set; }
 
         public Meeting MeetingBeingViewed { get; set; }
     }

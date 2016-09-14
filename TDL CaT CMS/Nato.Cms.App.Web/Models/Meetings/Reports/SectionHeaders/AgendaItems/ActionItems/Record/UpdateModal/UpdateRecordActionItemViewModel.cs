@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets the state of the <see cref="RecordActionItem"/>.
         /// </summary>
         [Required]
-        [EnumDataType(typeof(RecordActionItemState))]
-        public RecordActionItemState State { get; set; }
+        [EnumDataType(typeof(ActionItemState))]
+        public ActionItemState State { get; set; }
     }
 }

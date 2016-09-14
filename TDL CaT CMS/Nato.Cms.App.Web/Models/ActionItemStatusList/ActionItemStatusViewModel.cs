@@ -8,9 +8,9 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
     /// <summary>
-    /// View model for displaying the status of a single <see cref="RecordActionItem"/> in a list.
+    /// View model for displaying the status of a single <see cref="BaseActionItem"/> in a list.
     /// </summary>
-    public class RecordActionItemStatusViewModel
+    public class ActionItemStatusViewModel
     {
         /// <summary>
         /// Gets or sets the database ID of the item.
@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Gets or sets the state of the item.
         /// </summary>
-        public RecordActionItemState State { get; set; }
+        public ActionItemState State { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Meeting"/> the item was raised at.

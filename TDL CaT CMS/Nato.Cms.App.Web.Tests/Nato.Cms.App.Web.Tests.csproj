@@ -145,7 +145,7 @@
     <Compile Include="Models\Accounts\DeleteAccountViewModelTests.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemDomainModelBuilderTests.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModelBuilderTests.cs" />
-    <Compile Include="Models\ActionItemStatus\RecordActionItemStatusViewModelBuilderTests.cs" />
+    <Compile Include="Models\ActionItemStatus\ActionItemStatusViewModelBuilderTests.cs" />
     <Compile Include="Models\ActionItems\RecordActionItemPartialItemViewModelTests.cs" />
     <Compile Include="Models\ActionItems\RecordActionItemPartialViewModelTests.cs" />
     <Compile Include="Models\MilitaryServiceViewModelTests.cs" />

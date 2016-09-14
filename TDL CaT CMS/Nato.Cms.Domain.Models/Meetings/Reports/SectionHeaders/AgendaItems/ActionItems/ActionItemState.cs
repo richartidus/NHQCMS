@@ -3,7 +3,7 @@
     /// <summary>
     /// Represents the state of an <see cref="RecordActionItem"/> within the context of a <see cref="Report"/>.
     /// </summary>
-    public enum RecordActionItemState
+    public enum ActionItemState
     {
         /// <summary>
         /// Represents an open <see cref="RecordActionItem"/>.
