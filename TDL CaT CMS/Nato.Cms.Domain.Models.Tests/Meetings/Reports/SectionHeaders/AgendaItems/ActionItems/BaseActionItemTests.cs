@@ -57,6 +57,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = GetDerivedBaseActionItem();
             var whiteSpaceValues = new[]
             {
+                string.Empty,
                 " ",
                 "      ",
                 "          \n\r         "
