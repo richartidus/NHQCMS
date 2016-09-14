@@ -28,7 +28,7 @@
         public virtual AgendaItem AgendaItem { get; set; }
 
         /// <summary>
-        /// Gets the <see cref="Meeting"/> the item was raised at.
+        /// Gets the <see cref="Meeting"/> the action was raised at.
         /// </summary>
         public override Meeting Meeting => AgendaItem.Section_Header.Meeting;
     }
