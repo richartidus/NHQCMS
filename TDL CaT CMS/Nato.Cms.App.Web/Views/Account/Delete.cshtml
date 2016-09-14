@@ -8,7 +8,7 @@
 <div class="row-fluid">
     <p>Are you sure you want to delete this account?</p>
     @Html.ValidationSummary(false, "Unable to delete account.", new { @class = "alert alert-danger" }, "strong")
-    @if (Model.IsLastHod)
+    @if (Model.IsLastHod && Model.HasAvailableHods)
     {
             <div class="alert alert-warning fade in" role="alert">
                 <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
@@ -16,6 +16,16 @@
                 Please specify a new Head of Delegation.
             </div>
     }
+
+    @if (Model.IsLastHod && Model.HasAvailableHods == false)
+    {
+        <div class="alert alert-warning fade in" role="alert">
+            <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+            <span class="sr-only">Information:</span>
+            Unable to delete account - no suitable users found to select as a new Head of Delegation.
+        </div>
+    }
+
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
@@ -43,7 +53,7 @@
                     <td>@Html.DisplayNameFor(account => account.Role)</td>
                     <td>@Html.DisplayFor(account => account.Role)</td>
                 </tr>
-                @if (Model.IsLastHod)
+                @if (Model.IsLastHod && Model.HasAvailableHods)
                 {
                     <tr>
                         <td>@Html.DisplayNameFor(account => account.SelectedHod)</td>
@@ -56,7 +66,10 @@
         </table>
         <div class="text-right">
             @Html.ActionLink("Cancel", "Details", "User", new { id = Model.UserId }, new { @class = "btn btn-default" })
-            <button type="submit" class="btn btn-danger">Delete</button>
+            @if (Model.CanDelete)
+            {
+                <button type="submit" class="btn btn-danger">Delete</button>
+            }
         </div>
     }
 </div>
