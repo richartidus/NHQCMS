@@ -95,6 +95,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseActionTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElementTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
