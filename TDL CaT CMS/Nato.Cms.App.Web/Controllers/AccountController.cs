@@ -1,8 +1,11 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Accounts;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -65,16 +68,58 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         [RequireCurrentOrSuperUserOrGroupManagePermission(
             nameof(DeleteAccountViewModel.AccountId), ResolverIdSource.AccountId)]
-        public RedirectToRouteResult Delete(DeleteAccountViewModel viewModel)
+        public ActionResult Delete(DeleteAccountViewModel viewModel)
         {
+            ActionResult result = RedirectToAction("Details", "User", new { id = viewModel.AccountId });
+
             // Get the user the account is assigned to before we delete the account, so we can redirect to the users
             // details page after deleting.
             var accountBeingDeleted = _accountService.Get(viewModel.AccountId);
             var accountUser = accountBeingDeleted.User;
 
-            _accountService.Delete(accountBeingDeleted);
+            try
+            {
+                DeleteAccount(viewModel, accountBeingDeleted);
+            }
+            catch (ModelInvalidException modelInvalidException)
+            {
+                ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                result = View(_deleteAccountViewModelBuilder
+                    .WithViewModel(viewModel)
+                    .WithAccount(accountBeingDeleted)
+                    .IsLastHod(_accountService.IsLastHodOfParticipatingEntity(accountBeingDeleted))
+                    .Build());
+            }
 
-            return RedirectToAction("Details", "User", new { id = accountUser.Id });
+            return result;
+        }
+
+        /// <summary>
+        /// Delete the account, validating that a new <see cref="AccountRole.HeadOfDelegation"/> has been selected if necessary.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the delete operation.</param>
+        /// <param name="accountBeingDeleted">The account that is being deleted.</param>
+        /// <exception cref="ModelInvalidException">
+        /// Thrown if a <see cref="DeleteAccountViewModel.SelectedHod"/> has not been selected when required.
+        /// </exception>
+        private void DeleteAccount(DeleteAccountViewModel viewModel, Account accountBeingDeleted)
+        {
+            if (_accountService.IsLastHodOfParticipatingEntity(accountBeingDeleted))
+            {
+                if (viewModel.SelectedHod.HasValue)
+                {
+                    var newHod = UnitOfWork.GetRepository<Account>().Get(viewModel.SelectedHod.Value);
+                    _accountService.DeleteWithNewHod(accountBeingDeleted, newHod);
+                }
+                else
+                {
+                    throw new ModelInvalidException(nameof(viewModel.SelectedHod), "A new Head of Delegation is required.");
+                }
+            }
+            else
+            {
+                _accountService.Delete(accountBeingDeleted);
+            }
         }
     }
 }
