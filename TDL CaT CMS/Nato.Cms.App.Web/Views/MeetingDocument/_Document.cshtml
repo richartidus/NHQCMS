@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.Domain.Models.Report
+﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@model Nato.Cms.Domain.Models.Report
 
 <hr/>
 
@@ -143,7 +144,7 @@
                     @foreach (var reportAction in agendaItem.ReportActions)
                     {
                         <li>
-                            @if (reportAction.IsDeleted)
+                            @if (reportAction.Status == DiscussionStatus.Discussed)
                             {
                                 if (reportAction.IsInitialRaising)
                                 {

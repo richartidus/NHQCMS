@@ -22,11 +22,6 @@
         {
         }
 
-        /// <summary>
-        /// Marks this Report object as able to be striked through.
-        /// </summary>
-        public bool IsDeleted { get; set; }
-
         public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>

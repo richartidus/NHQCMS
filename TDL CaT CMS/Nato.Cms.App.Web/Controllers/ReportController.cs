@@ -682,7 +682,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Id = action.Id,
                         Description = action.Description,
                         Order = action.Position,
-                        IsDeleted = action.IsDeleted,
+                        IsDeleted = action.Status == DiscussionStatus.Discussed,
                         Status = action.Status,
                         NextAgenda = action.AddToNextAgenda
                     });
@@ -1137,7 +1137,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             foreach (var action in agendaItem.ReportActions)
             {
-                action.IsDeleted = true;
+                action.Status = DiscussionStatus.Discussed;
             }
 
             return agendaItem;
