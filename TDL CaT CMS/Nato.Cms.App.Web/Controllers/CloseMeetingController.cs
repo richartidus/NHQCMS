@@ -229,7 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // actions.
-                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.AddToNextAgenda == true))
+                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.State == AgendaItemElementState.Open))
                     {
                         var agendaAction = new AgendaAction
                         {

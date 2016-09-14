@@ -998,7 +998,6 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         Description = action.Description,
                         Position = action.Position,
-                        AddToNextAgenda = true,
                         Status = DiscussionStatus.NotDiscussed
                     });
             }

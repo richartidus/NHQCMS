@@ -684,7 +684,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Order = action.Position,
                         IsDeleted = action.Status == DiscussionStatus.Discussed,
                         Status = action.Status,
-                        NextAgenda = action.AddToNextAgenda
+                        NextAgenda = action.State == AgendaItemElementState.Open
                     });
             }
 
@@ -736,8 +736,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Position = viewModel.Order,
                 Description = viewModel.Description,
                 ReportAgendaItem = reportAgendaItem,
-                Status = DiscussionStatus.NotDiscussed,
-                AddToNextAgenda = true
+                Status = DiscussionStatus.NotDiscussed
             };
             return reportActionDomainModel;
         }
@@ -1262,7 +1261,16 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var reportAction = GetRepository<RecordAction>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                reportAction.AddToNextAgenda = set;
+
+                if (set)
+                {
+                    reportAction.State = AgendaItemElementState.Open;
+                }
+                else
+                {
+                    reportAction.State = AgendaItemElementState.Closed;
+                }
+
                 GetRepository<RecordAction>().Save(reportAction);
                 saveResult.Success = true;
             }
