@@ -6,6 +6,11 @@
     public class RecordAction : BaseAction
     {
         /// <summary>
+        /// Member variable for <see cref="Comments"/>.
+        /// </summary>
+        private string _comments;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RecordAction"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>
@@ -25,7 +30,30 @@
         /// <summary>
         /// Gets or sets any comments raised against the action during a meeting.
         /// </summary>
-        public string Comments { get; set; }
+        /// <remarks>Null if no comments have been provided.</remarks>
+        public string Comments
+        {
+            get
+            {
+                return _comments;
+            }
+
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    // Set value to null if white space (since no comment was specified).
+                    value = null;
+                }
+                else
+                {
+                    // A value was provided, trim any trailing white space.
+                    value = value.Trim();
+                }
+
+                _comments = value;
+            }
+        }
 
         /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
