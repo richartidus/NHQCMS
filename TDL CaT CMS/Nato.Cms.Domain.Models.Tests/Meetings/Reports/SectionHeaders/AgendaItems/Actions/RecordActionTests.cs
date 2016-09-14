@@ -23,5 +23,43 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             Assert.AreEqual(validStatus, recordAction.Status);
         }
+
+        /// <summary>
+        /// Ensures <see cref="RecordAction.Status"/> defaults to <see cref="DiscussionStatus.NotDiscussed"/> on newly
+        /// created objects.
+        /// </summary>
+        [TestMethod]
+        public void Status_New_NotDiscussed()
+        {
+            var recordAction = new RecordAction();
+
+            Assert.AreEqual(DiscussionStatus.NotDiscussed, recordAction.Status);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="RecordAction.State"/> correctly sets valid values.
+        /// </summary>
+        [TestMethod]
+        public void State_Valid_Sets()
+        {
+            const AgendaItemElementState validState = AgendaItemElementState.Closed;
+            var recordAction = new RecordAction();
+
+            recordAction.State = validState;
+
+            Assert.AreEqual(validState, recordAction.State);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="RecordAction.State"/> defaults to <see cref="AgendaItemElementState.Open"/> on newly
+        /// created objects.
+        /// </summary>
+        [TestMethod]
+        public void State_New_Open()
+        {
+            var recordAction = new RecordAction();
+
+            Assert.AreEqual(AgendaItemElementState.Open, recordAction.State);
+        }
     }
 }
