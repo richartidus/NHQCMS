@@ -89,7 +89,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItem.cs" />
     <Compile Include="RecordActionItemResponse.cs" />
     <Compile Include="Agenda.cs" />
-    <Compile Include="AgendaAction.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
