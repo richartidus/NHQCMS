@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.
     Interfaces
 {
-    public interface IROMActionWriter : INatoReportContentWriter<ReportAction>
+    public interface IROMActionWriter : INatoReportContentWriter<RecordAction>
     {
     }
 }

@@ -987,13 +987,13 @@ namespace Nato.Cms.App.Web.Controllers
             return reportAgendaReferences;
         }
 
-        private IEnumerable<ReportAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
+        private IEnumerable<RecordAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
         {
-            var reportAgendaActions = new List<ReportAction>();
+            var reportAgendaActions = new List<RecordAction>();
             foreach (var action in agendaActions)
             {
                 reportAgendaActions.Add(
-                    new ReportAction
+                    new RecordAction
                     {
                         Description = action.Description,
                         Order = action.Position,

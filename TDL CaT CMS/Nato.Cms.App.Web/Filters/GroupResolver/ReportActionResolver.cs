@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Filters.GroupResolver
 {
     /// <summary>
-    /// Gets the <see cref="Group"/> from a <see cref="ReportAction"/>.
+    /// Gets the <see cref="Group"/> from a <see cref="RecordAction"/>.
     /// </summary>
     internal class ReportActionResolver : BaseGroupResolver
     {
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var reportAction = UnitOfWork.GetRepository<ReportAction>().Get(sourceObjectId);
+            var reportAction = UnitOfWork.GetRepository<RecordAction>().Get(sourceObjectId);
             return reportAction.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group;
         }
     }

@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    public class ReportActionsMap : EntityTypeConfiguration<ReportAction>
+    public class ReportActionsMap : EntityTypeConfiguration<RecordAction>
     {
         public ReportActionsMap()
         {

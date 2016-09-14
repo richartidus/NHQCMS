@@ -35,9 +35,9 @@ namespace Nato.Cms.App.Web.Controllers
             var response = new SaveResultViewModel();
             try
             {
-                var meetingAction = GetRepository<ReportAction>().Get(mai => mai.Id == id).FirstOrDefault();
+                var meetingAction = GetRepository<RecordAction>().Get(mai => mai.Id == id).FirstOrDefault();
                 meetingAction.Status = status;
-                GetRepository<ReportAction>().Save(meetingAction);
+                GetRepository<RecordAction>().Save(meetingAction);
                 response.Success = true;
             }
             catch (DbUpdateException ex)

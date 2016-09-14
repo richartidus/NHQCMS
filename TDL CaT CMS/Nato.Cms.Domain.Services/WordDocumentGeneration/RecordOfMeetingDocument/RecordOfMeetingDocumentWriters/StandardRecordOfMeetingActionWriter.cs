@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 {
     internal class StandardRecordOfMeetingActionWriter : IROMActionWriter
     {
-        public List<Paragraph> WriteParagraph(ReportAction reportAction)
+        public List<Paragraph> WriteParagraph(RecordAction reportAction)
         {
             var returnValue = new List<Paragraph>();
             if (reportAction.IsDeleted)

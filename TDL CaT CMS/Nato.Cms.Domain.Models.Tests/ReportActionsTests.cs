@@ -4,20 +4,20 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
-    /// Tests for the <see cref="ReportAction"/> class.
+    /// Tests for the <see cref="RecordAction"/> class.
     /// </summary>
     [TestClass]
     public class ReportActionsTests
     {
         /// <summary>
-        /// Ensures <see cref="ReportAction.Discussed"/> returns true when <see cref="ReportAction.Status"/>
+        /// Ensures <see cref="RecordAction.Discussed"/> returns true when <see cref="RecordAction.Status"/>
         /// is set to "Discussed".
         /// </summary>
         [TestMethod]
         public void Discussed_Discussed_True()
         {
             // Arrange.
-            var reportAction = new ReportAction();
+            var reportAction = new RecordAction();
 
             // Act.
             reportAction.Status = "Discussed";
@@ -28,14 +28,14 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="ReportAction.Discussed"/> returns false when <see cref="ReportAction.Status"/>
+        /// Ensures <see cref="RecordAction.Discussed"/> returns false when <see cref="RecordAction.Status"/>
         /// is set to "NotDiscussed".
         /// </summary>
         [TestMethod]
         public void Discussed_NotDiscussed_False()
         {
             // Arrange.
-            var reportAction = new ReportAction();
+            var reportAction = new RecordAction();
 
             // Act.
             reportAction.Status = "NotDiscussed";
@@ -46,14 +46,14 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="ReportAction.Discussed"/> returns false when <see cref="ReportAction.Status"/>
+        /// Ensures <see cref="RecordAction.Discussed"/> returns false when <see cref="RecordAction.Status"/>
         /// is set to "Revisited".
         /// </summary>
         [TestMethod]
         public void Discussed_ToBeRevisited_False()
         {
             // Arrange.
-            var reportAction = new ReportAction();
+            var reportAction = new RecordAction();
 
             // Act.
             reportAction.Status = "Revisited";

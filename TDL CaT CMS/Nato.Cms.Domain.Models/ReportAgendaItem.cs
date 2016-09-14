@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// An Agenda Item can have many Report Actions.
         /// </summary>
-        public virtual ICollection<ReportAction> ReportActions { get; set; }
+        public virtual ICollection<RecordAction> ReportActions { get; set; }
 
         /// <summary>
         /// When converting from an Agenda to a Meeting, this is populated to keep track.
@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether all <see cref="ReportAction"/>s and <see cref="RecordActionItem"/>s have
+        /// Gets a value indicating whether all <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s have
         /// been discussed.
         /// </summary>
         public bool AllDiscussed =>

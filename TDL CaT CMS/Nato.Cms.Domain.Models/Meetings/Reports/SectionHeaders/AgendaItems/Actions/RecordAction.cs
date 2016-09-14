@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     /// Object representation of an Acton for the Report.
     /// A ReportAction belongs to an Agenda Item.
     /// </summary>
-    public class ReportAction : BoldItem
+    public class RecordAction : BoldItem
     {
-        protected ReportAction()
+        protected RecordAction()
         {
         }
 
-        public ReportAction(int Id = default(int))
+        public RecordAction(int Id = default(int))
             : base(Id)
         {
         }

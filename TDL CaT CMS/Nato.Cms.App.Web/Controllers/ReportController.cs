@@ -657,7 +657,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportAgendaItemId)]
         public JsonResult GetReportActions(ReportAgendaItemViewModel viewModel)
         {
-            var actionsDomainModel = GetRepository<ReportAction>()
+            var actionsDomainModel = GetRepository<RecordAction>()
                 .Get(r => r.ReportAgendaItemId == viewModel.Id);
             var actionsViewModel = ConvertActionsDomainModelToViewModel(actionsDomainModel);
             actionsViewModel = actionsViewModel.OrderBy(a => a.Order);
@@ -670,7 +670,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="actionsDomainModel"></param>
         /// <returns></returns>
         private IEnumerable<ReportActionsViewModel> ConvertActionsDomainModelToViewModel(
-            IEnumerable<ReportAction> actionsDomainModel)
+            IEnumerable<RecordAction> actionsDomainModel)
         {
             var returnable = new List<ReportActionsViewModel>();
             foreach (var action in actionsDomainModel)
@@ -704,7 +704,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionDomainModel = convertActionToDomainModel(viewModel);
             try
             {
-                GetRepository<ReportAction>().Save(actionDomainModel);
+                GetRepository<RecordAction>().Save(actionDomainModel);
                 returnable.Success = true;
             }
             catch (DbUpdateException ex)
@@ -720,7 +720,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
-        private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
+        private RecordAction convertActionToDomainModel(ReportActionsViewModel viewModel)
         {
             var group =
                 GetRepository<ReportAgendaItem>()
@@ -732,7 +732,7 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
             }
 
-            var reportActionDomainModel = new ReportAction(viewModel.Id)
+            var reportActionDomainModel = new RecordAction(viewModel.Id)
             {
                 Order = viewModel.Order,
                 Description = viewModel.Description,
@@ -793,7 +793,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                var action = GetRepository<ReportAction>()
+                var action = GetRepository<RecordAction>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
                 if (action.Order <= minimumOrderValue)
@@ -803,7 +803,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var existingOrder = action.Order;
                 action.Order = action.Order - decrementValue;
-                GetRepository<ReportAction>()
+                GetRepository<RecordAction>()
                     .Save(action);
                 returnable.Success = true;
             }
@@ -857,12 +857,12 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                var reference = GetRepository<ReportAction>()
+                var reference = GetRepository<RecordAction>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order + incrementValue;
-                GetRepository<ReportAction>()
+                GetRepository<RecordAction>()
                     .Save(reference);
                 returnable.Success = true;
             }
@@ -925,7 +925,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var action = MarkActionAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<ReportAction>().Save(action);
+                GetRepository<RecordAction>().Save(action);
                 returnable.Success = true;
             }
             catch (EntityNotFoundException ex)
@@ -947,9 +947,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="setting"></param>
         /// <returns></returns>
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportActionId)]
-        private ReportAction MarkActionAsStrikedThrough(int id, bool setting)
+        private RecordAction MarkActionAsStrikedThrough(int id, bool setting)
         {
-            var action = GetRepository<ReportAction>()
+            var action = GetRepository<RecordAction>()
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             action.IsDeleted = setting;
@@ -1029,7 +1029,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (reportSectionType == ReportSectionType.Report_Action)
             {
-                var freetext = GetRepository<ReportAction>()
+                var freetext = GetRepository<RecordAction>()
                     .Get(reportAction => reportAction.Id == id)
                     .Select(ra => ra.FreeText).FirstOrDefault();
                 if (freetext == null)
@@ -1081,10 +1081,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (reportSectionType == ReportSectionType.Report_Action)
             {
-                var item = GetRepository<ReportAction>()
+                var item = GetRepository<RecordAction>()
                     .Get(reportAction => reportAction.Id == id).FirstOrDefault();
                 item.FreeText = content;
-                GetRepository<ReportAction>().Save(item);
+                GetRepository<RecordAction>().Save(item);
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
@@ -1263,9 +1263,9 @@ namespace Nato.Cms.App.Web.Controllers
             var saveResult = new SaveResultViewModel();
             try
             {
-                var reportAction = GetRepository<ReportAction>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                var reportAction = GetRepository<RecordAction>().Get(rsh => rsh.Id == id).FirstOrDefault();
                 reportAction.AddToNextAgenda = set;
-                GetRepository<ReportAction>().Save(reportAction);
+                GetRepository<RecordAction>().Save(reportAction);
                 saveResult.Success = true;
             }
             catch (DbUpdateException ex)
