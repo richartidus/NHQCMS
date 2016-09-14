@@ -29,6 +29,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.VotingPeriod_Id);
             
             AddColumn("dbo.VotingHistory", "RevisionVotingPeriodLink_Id", c => c.Int(nullable: false));
+            AlterColumn("dbo.VotingPeriod", "PeriodStart", c => c.DateTimeOffset(nullable: false, precision: 7));
+            AlterColumn("dbo.VotingPeriod", "PeriodEnd", c => c.DateTimeOffset(nullable: false, precision: 7));
+            AlterColumn("dbo.VotingPeriod", "VotingAssociationDate", c => c.DateTimeOffset(nullable: false, precision: 7));
             CreateIndex("dbo.VotingHistory", "RevisionVotingPeriodLink_Id");
             AddForeignKey("dbo.VotingHistory", "RevisionVotingPeriodLink_Id", "dbo.RevisionVotingPeriodLinkMap", "Id", cascadeDelete: true);
             DropColumn("dbo.VotingHistory", "DocumentVotingId");
@@ -57,6 +60,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.VotingHistory", new[] { "RevisionVotingPeriodLink_Id" });
             DropIndex("dbo.RevisionVotingPeriodLinkMap", new[] { "VotingPeriod_Id" });
             DropIndex("dbo.RevisionVotingPeriodLinkMap", new[] { "Revision_Id" });
+            AlterColumn("dbo.VotingPeriod", "VotingAssociationDate", c => c.DateTime(nullable: false));
+            AlterColumn("dbo.VotingPeriod", "PeriodEnd", c => c.DateTime(nullable: false));
+            AlterColumn("dbo.VotingPeriod", "PeriodStart", c => c.DateTime(nullable: false));
             DropColumn("dbo.VotingHistory", "RevisionVotingPeriodLink_Id");
             DropTable("dbo.RevisionVotingPeriodLinkMap");
             CreateIndex("dbo.VotingHistory", "DocumentVotingId");

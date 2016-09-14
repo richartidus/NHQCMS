@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="votingPeriod">
         /// The voting period to search for
         /// </param>
-        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTime oldDate, DateTime newDate)
+        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTimeOffset oldDate, DateTimeOffset newDate)
         {
             var documentVotingLinksForVotingPeriod = GetRepository<RevisionVotingPeriodLink>()
                 .Get(dvl => dvl.VotingPeriod.Id == votingPeriod.Id);

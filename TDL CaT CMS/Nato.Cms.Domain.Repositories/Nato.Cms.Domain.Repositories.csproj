@@ -121,9 +121,9 @@
     <Compile Include="Migrations\201609071615101_RefactorActionItems.Designer.cs">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201609091320360_RefactorRevisionVotingPeriodLink.cs" />
-    <Compile Include="Migrations\201609091320360_RefactorRevisionVotingPeriodLink.Designer.cs">
-      <DependentUpon>201609091320360_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
+    <Compile Include="Migrations\201609141009549_RefactorRevisionVotingPeriodLink.cs" />
+    <Compile Include="Migrations\201609141009549_RefactorRevisionVotingPeriodLink.Designer.cs">
+      <DependentUpon>201609141009549_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -252,8 +252,8 @@
     <EmbeddedResource Include="Migrations\201609071615101_RefactorActionItems.resx">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201609091320360_RefactorRevisionVotingPeriodLink.resx">
-      <DependentUpon>201609091320360_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201609141009549_RefactorRevisionVotingPeriodLink.resx">
+      <DependentUpon>201609141009549_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
