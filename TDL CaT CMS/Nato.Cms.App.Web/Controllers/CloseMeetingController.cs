@@ -232,10 +232,10 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var agendaAction = new AgendaAction
                         {
-                            Agenda_Item_Id = agendaItem.Id,
+                            AgendaItem = agendaItem,
                             Position = action.Order,
                             Description = action.Description,
-                            IntroducedAtMeeting = action.IntroducedAtMeeting
+                            CarriedOverFrom = action
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
                     }

@@ -1,49 +1,35 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Domain.Models.Interfaces;
-using Nato.Cms.Domain.Models.MeetingManagement;
-
-namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
+﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
-    public class AgendaAction
-        : BoldItem,
-            IAgendaModel
+    /// <summary>
+    /// A <see cref="BaseAction"/> that has been raised within an <see cref="Agenda"/>.
+    /// </summary>
+    public class AgendaAction : BaseAction
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaAction"/> class.
+        /// </summary>
+        /// <param name="id">Database ID for the action.</param>
+        public AgendaAction(int id = default(int))
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaAction"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
         protected AgendaAction()
         {
         }
 
         /// <summary>
-        /// The Id is within the base class, though normally private, it can be set on construction.
+        /// Gets or sets the <see cref="AgendaItem"/> the action was raised against.
         /// </summary>
-        /// <param name="Id">The Id which should be set if we want to update an existing item within the database.</param>
-        public AgendaAction(int Id = default(int))
-            : base(Id)
-        {
-        }
+        public virtual AgendaItem AgendaItem { get; set; }
 
         /// <summary>
-        /// Long description of the action as shown on the view.
+        /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
-        public string Description { get; set; }
-
-        /// <summary>
-        /// The order in which the action should appear relative to the other Action items.
-        /// </summary>
-        public int Position { get; set; }
-
-        #region object links
-
-        /// <summary>
-        /// Foreign key - Action belongs to an Agenda Item.
-        /// </summary>
-        public virtual AgendaItem Agenda_Item { get; set; }
-
-        /// <summary>
-        /// Allows us to access the Section Headers Foreign Key.
-        /// </summary>
-        [ForeignKey("Agenda_Item")]
-        public int Agenda_Item_Id { get; set; }
-
-        #endregion
+        public override Meeting Meeting => AgendaItem.Section_Header.Meeting;
     }
 }

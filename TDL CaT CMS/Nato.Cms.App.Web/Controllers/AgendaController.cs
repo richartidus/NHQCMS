@@ -341,7 +341,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaItemId)]
         public JsonResult GetNextActionPosition(int id)
         {
-            var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
+            var model = GetRepository<AgendaAction>().Get(ai => ai.AgendaItem.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -590,7 +590,7 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<AgendaAction> query,
             int agendaItemId)
         {
-            return query.Where(a => a.Agenda_Item_Id == agendaItemId);
+            return query.Where(a => a.AgendaItem.Id == agendaItemId);
         }
 
         /// <summary>
@@ -608,7 +608,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
+                var targetAgendaItem = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id);
+                var group = targetAgendaItem.Section_Header.Meeting.Group;
 
                 if (!GetCurrentUser().GetActiveGroups().Contains(group))
                 {
@@ -617,10 +618,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                 agendaAction = new AgendaAction(postData.Id)
                 {
-                    Agenda_Item_Id = postData.Agenda_Item_Id,
+                    AgendaItem = targetAgendaItem,
                     Description = postData.Description,
-                    Position = postData.Order,
-                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
+                    Position = postData.Order
                 };
 
                 GetRepository<AgendaAction>().Save(agendaAction);
@@ -650,7 +650,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ViewModel.Add(
                     new AgendaActionViewModel
                     {
-                        Agenda_Item_Id = item.Agenda_Item_Id,
+                        Agenda_Item_Id = item.AgendaItem.Id,
                         Description = item.Description,
                         Id = item.Id,
                         Order = item.Position
@@ -909,7 +909,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(r => r.AgendaItemId == agendaItem.Id);
 
                 var agendaActions = GetRepository<AgendaAction>()
-                    .Get(a => a.Agenda_Item_Id == agendaItem.Id);
+                    .Get(a => a.AgendaItem.Id == agendaItem.Id);
 
                 var reportAgendaItem = new ReportAgendaItem
                 {
@@ -998,8 +998,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Description = action.Description,
                         Order = action.Position,
                         AddToNextAgenda = true,
-                        Status = "NotDiscussed",
-                        IntroducedAtMeeting = action.IntroducedAtMeeting
+                        Status = "NotDiscussed"
                     });
             }
 

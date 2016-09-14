@@ -65,7 +65,7 @@
             @foreach (var reportAction in agendaItem.MeetingActions)
             {
                 <li>
-                    @if (reportAction.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting.Id))
+                    @if (reportAction.IsInitialRaising)
                     {
                         <strong>
                             @reportAction.Description
