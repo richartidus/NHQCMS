@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 
@@ -47,14 +50,39 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 try
                 {
-                    // Get the user and group the account is assigned to before we delete the account, so we can notify
-                    // the user after deleting their account.
-                    var accountUser = account.User;
-                    var accountGroup = account.Group;
+                    DeleteAccount(account);
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
 
-                    // Delete the account and notify the user.
-                    UnitOfWork.GetRepository<Account>().Delete(account.Id);
-                    NotifyOwnerOfDelete(accountUser, accountGroup);
+        /// <summary>
+        /// Delete an account, specifying a new <see cref="AccountRole.HeadOfDelegation"/> for the participating entity.
+        /// </summary>
+        /// <param name="accountToDelete">Account that is being deleted.</param>
+        /// <param name="newHodAccount">The new account to convert into a <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        public void DeleteWithNewHod(Account accountToDelete, Account newHodAccount)
+        {
+            if (newHodAccount == null)
+            {
+                throw new ArgumentNullException(nameof(newHodAccount), $"The new Head of Delegation account cannot be null.");
+            }
+
+            ValidateNewHod(accountToDelete, newHodAccount);
+            using (var transaction = UnitOfWork.GetRepository<Account>().BeginTransaction())
+            {
+                try
+                {
+                    var user = accountToDelete.User;
+                    DeleteAccount(accountToDelete);
+                    newHodAccount.Role = AccountRole.HeadOfDelegation;
+                    UnitOfWork.GetRepository<Account>().Save(newHodAccount);
+                    NotifyUserOfAccountRoleChange(newHodAccount, user, AccountRole.HeadOfDelegation);
 
                     transaction.Commit();
                 }
@@ -84,6 +112,54 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Validate the provided new <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        /// <param name="accountToDelete">Account that is being deleted.</param>
+        /// <param name="newHodAccount">The new Account that is to be a <see cref="AccountRole.HeadOfDelegation"/></param>
+        /// <exception cref="ModelInvalidException">Thrown if the account is not in a state to be the new <see cref="AccountRole.HeadOfDelegation"/>.</exception>
+        private void ValidateNewHod(Account accountToDelete, Account newHodAccount)
+        {
+            if (!IsAccountSuitableForNewHod(newHodAccount, accountToDelete.User.GetParticipatingEntity(), accountToDelete.Group))
+            {
+                throw new ModelInvalidException("SelectedHod", "Selected Head of Delegation is not valid.");
+            }
+        }
+
+        /// <summary>
+        /// Delete an <see cref="Account"/>.
+        /// </summary>
+        /// <param name="account"><see cref="Account"/> to delete.</param>
+        private void DeleteAccount(Account account)
+        {
+            // Get the user and group the account is assigned to before we delete the account, so we can notify
+            // the user after deleting their account.
+            var accountUser = account.User;
+            var accountGroup = account.Group;
+
+            // Delete the account and notify the user.
+            UnitOfWork.GetRepository<Account>().Delete(account.Id);
+            NotifyOwnerOfDelete(accountUser, accountGroup);
+        }
+
+        /// <summary>
+        /// Returns a boolean value indicating whether a selected account is suitable for a new <see cref="AccountRole.HeadOfDelegation"/>
+        /// role for a <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="account">Account to determine is suitable.</param>
+        /// <param name="participatingEntity">Participating entity to determine whether the account is suitable for.</param>
+        /// <returns>
+        /// Boolean value as to whether the provided account is suitable for a new <see cref="AccountRole.HeadOfDelegation"/> role for
+        /// the provided <see cref="DocumentOwner"/>.
+        /// </returns>
+        private bool IsAccountSuitableForNewHod(Account account, DocumentOwner participatingEntity, Group group)
+        {
+            return account.Role == AccountRole.User
+                && account.Status == AccountStatus.Activated
+                && account.Group.Id == group.Id
+                && account.User.GetParticipatingEntity().Id == participatingEntity.Id;
+        }
+
+        /// <summary>
         /// Notifies a <see cref="User"/> that their <see cref="Account"/> has been deleted.
         /// </summary>
         /// <param name="owner">The <see cref="User"/> the account belonged to.</param>
@@ -97,6 +173,25 @@ namespace Nato.Cms.Domain.Services.EntityServices
             _notificationService.SendNotification(
                 owner,
                 group,
+                Notification.Categories.Information,
+                notificationMessage);
+        }
+
+        /// <summary>
+        /// Notifies a <see cref="User"/> that their <see cref="Account"/> has been deleted.
+        /// </summary>
+        /// <param name="account">The <see cref="User"/> the account belongs to.</param>
+        /// <param name="responsibleUser">The <see cref="User"/> that has enforced the role change.</param>
+        /// <param name="role">Role that the user has been changed to.</param>
+        private void NotifyUserOfAccountRoleChange(Account account, User responsibleUser, AccountRole role)
+        {
+            var notificationMessage =
+                $"Your account role has been changed to {EnumHelper.GetValueDisplayName<AccountRole>(role)}" +
+                $" by {responsibleUser.DisplayName} for group {account.Group.Name}.";
+
+            _notificationService.SendNotification(
+                account.User,
+                account.Group,
                 Notification.Categories.Information,
                 notificationMessage);
         }
