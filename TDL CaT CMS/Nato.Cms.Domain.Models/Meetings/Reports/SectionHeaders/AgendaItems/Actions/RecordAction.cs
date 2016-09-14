@@ -22,6 +22,9 @@
         {
         }
 
+        /// <summary>
+        /// Gets the <see cref="Meeting"/> the action was raised at.
+        /// </summary>
         public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>
