@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void State_Valid_Stores()
         {
-            const RecordActionItemState expectedState = RecordActionItemState.Closed;
+            const AgendaItemElementState expectedState = AgendaItemElementState.Closed;
             var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             recordActionItem.State = expectedState;
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItem.State"/> defaults to <see cref="RecordActionItemState.Open"/> for
+        /// Ensures that <see cref="RecordActionItem.State"/> defaults to <see cref="AgendaItemElementState.Open"/> for
         /// a new item.
         /// </summary>
         [TestMethod]
@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = new RecordActionItem();
 
-            Assert.AreEqual(RecordActionItemState.Open, actionItem.State);
+            Assert.AreEqual(AgendaItemElementState.Open, actionItem.State);
         }
 
         /// <summary>
@@ -115,14 +115,14 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="RecordActionItem.AcceptingResponses"/> returns false if
-        /// <see cref="RecordActionItem.State"/> is <see cref="RecordActionItemState.Closed"/>.
+        /// <see cref="RecordActionItem.State"/> is <see cref="AgendaItemElementState.Closed"/>.
         /// </summary>
         [TestMethod]
         public void AcceptingResponses_Closed_False()
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
-            actionItem.State = RecordActionItemState.Closed;
+            actionItem.State = AgendaItemElementState.Closed;
 
             Assert.IsFalse(actionItem.AcceptingResponses);
         }

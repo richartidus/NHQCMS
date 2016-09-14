@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.ActionItemStatusList
@@ -73,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Gets or sets the state of the item.
         /// </summary>
-        public RecordActionItemState State { get; set; }
+        public AgendaItemElementState State { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Meeting"/> the item was raised at.

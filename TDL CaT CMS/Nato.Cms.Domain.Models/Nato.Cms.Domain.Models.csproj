@@ -64,7 +64,7 @@
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemState.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemElementState.cs" />
     <Compile Include="Enums\DocumentCollaborationStatus.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\DiscussionStatus.cs" />
     <Compile Include="Enums\PermissionRole.cs" />

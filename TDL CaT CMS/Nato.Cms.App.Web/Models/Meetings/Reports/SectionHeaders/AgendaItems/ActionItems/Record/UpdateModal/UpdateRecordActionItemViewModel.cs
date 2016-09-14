@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal
@@ -18,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets the state of the <see cref="RecordActionItem"/>.
         /// </summary>
         [Required]
-        [EnumDataType(typeof(RecordActionItemState))]
-        public RecordActionItemState State { get; set; }
+        [EnumDataType(typeof(AgendaItemElementState))]
+        public AgendaItemElementState State { get; set; }
     }
 }

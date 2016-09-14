@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
@@ -242,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     // action items.
                     foreach (var recordActionItem in reportAgendaItem.RecordActionItems.Where(
-                        recordActionItem => recordActionItem.State == RecordActionItemState.Open))
+                        recordActionItem => recordActionItem.State == AgendaItemElementState.Open))
                     {
                         // Create the base item and set properties.
                         var agendaActionItem = new AgendaActionItem
