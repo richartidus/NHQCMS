@@ -129,6 +129,27 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
+        /// Ensures <see cref="BaseAction.Description"/> throws if the provided value exceeds
+        /// <see cref="BaseAction.DescriptionMaxLength"/>.
+        /// </summary>
+        [TestMethod]
+        public void Description_TooLong_Throws()
+        {
+            var action = GetDerivedBaseAction();
+            var tooLongDescription = new string('a', BaseAction.DescriptionMaxLength + 1);
+
+            try
+            {
+                action.Description = tooLongDescription;
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(BaseAction.Description), exception.ParamName);
+            }
+        }
+
+        /// <summary>
         /// Gets a <see cref="BaseAction"/> derived using Moq for testing the abstract class.
         /// </summary>
         /// <returns>Derived <see cref="BaseAction"/>.</returns>

@@ -9,6 +9,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     public abstract class BaseAction : BaseAgendaItemElement<BaseAction>
     {
         /// <summary>
+        /// Maximum length for the <see cref="Description"/> property.
+        /// </summary>
+        public const int DescriptionMaxLength = 256;
+
+        /// <summary>
         /// Member variable for <see cref="Position"/>.
         /// </summary>
         private int _position;
@@ -76,8 +81,18 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                     throw new ArgumentException($"{nameof(Description)} cannot be empty.", nameof(Description));
                 }
 
-                // Trim any white-space and store the value.
-                _description = value.Trim();
+                // Trim any white-space from the value.
+                value = value.Trim();
+
+                // Ensure value does not exceed the maximum length.
+                if (value.Length > DescriptionMaxLength)
+                {
+                    throw new ArgumentException(
+                        $"{nameof(Description)} cannot exceed {DescriptionMaxLength} characters.",
+                        nameof(Description));
+                }
+
+                _description = value;
             }
         }
     }
