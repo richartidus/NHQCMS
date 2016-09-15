@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.App.Web.Tests.Models.ActionItems
+namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal
 {
     /// <summary>
     /// Unit tests for <see cref="NewRecordActionItemDomainModelBuilder"/>.

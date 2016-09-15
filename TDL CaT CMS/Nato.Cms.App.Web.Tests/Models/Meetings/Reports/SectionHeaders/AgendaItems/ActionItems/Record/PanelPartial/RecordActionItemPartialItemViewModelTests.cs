@@ -4,7 +4,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.App.Web.Tests.Models.ActionItems
+namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial
 {
     /// <summary>
     /// Tests for <see cref="RecordActionItemPartialItemViewModel"/>.
