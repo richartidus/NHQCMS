@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Accounts
         {
             if (unitOfWork == null)
             {
-                throw new ArgumentNullException(nameof(UnitOfWork), $"Unit of Work cannot be null.");
+                throw new ArgumentNullException(nameof(unitOfWork), $"Unit of Work cannot be null.");
             }
 
             _unitOfWork = unitOfWork;
@@ -99,8 +99,9 @@ namespace Nato.Cms.App.Web.Models.Accounts
                 viewModel.UserEmail = _account.User.Email;
                 viewModel.UserId = _account.User.Id;
                 viewModel.AvailableHods = GetAvailableHods();
-                viewModel.IsLastHod = _isLastHod;
             }
+
+            viewModel.IsLastHod = _isLastHod;
 
             return viewModel;
         }
