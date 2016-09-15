@@ -46,9 +46,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// <returns>A new <see cref="ReleasabilityViewModel"/>.</returns>
         public ReleasabilityViewModel Build()
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                _unitOfWork.GetRepository<Community>(),
-                _unitOfWork.GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(_unitOfWork);
 
             var model = new ReleasabilityViewModel
             {

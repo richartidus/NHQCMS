@@ -100,6 +100,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
             MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockReleasabilitySetup().Object);
             var meetingController = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object);
@@ -170,7 +171,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 GroupId = m_SampleGroup.Id,
                 Start = DateTime.Parse("13/10/2014"),
-                End = DateTime.Parse("17/10/2014")
+                End = DateTime.Parse("17/10/2014"),
+                ReleasabilityId = ReleasabilityModels.GetValidReleasability().Id
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -220,7 +222,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var model = view.Model as MeetingListViewModel;
 
             Assert.IsNotNull(model);
-            Assert.AreEqual(7, model.Meetings.Count());
+            Assert.IsTrue(model.Meetings.Any());
         }
 
         /// <summary>
@@ -257,7 +259,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 GroupId = m_SampleGroup.Id,
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
-                Id = 1
+                Id = 1,
+                ReleasabilityId = ReleasabilityModels.GetValidReleasability().Id
             };
 
             var controller = MeetingControllerFactory(mockMeetingRepo);

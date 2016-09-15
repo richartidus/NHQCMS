@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         {
             return string.Equals(
                 revision.Releasability.DisplayName,
-                Releasability.NONE_RELEASABILITY_NAME,
+                Releasability.NoneReleasabilityName,
                 StringComparison.OrdinalIgnoreCase);
         }
 

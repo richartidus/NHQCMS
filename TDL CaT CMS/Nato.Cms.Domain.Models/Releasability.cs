@@ -1,60 +1,58 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents a Releasability within the domain model
+    /// Represents a Releasability within the domain model.
     /// </summary>
     public class Releasability : DataStoreEntityBase
     {
         /// <summary>
+        /// Maximum allowed length for <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 60;
+
+        /// <summary>
         /// The name of the None releasability.
-        /// Used in checks to see if releasability should be added to a document template.
         /// </summary>
-        public const string NONE_RELEASABILITY_NAME = "None";
+        /// <remarks>Used in checks to see if releasability should be added to a document template.</remarks>
+        public const string NoneReleasabilityName = "None";
 
         /// <summary>
-        /// Member variable for <see cref="Name"/> property
+        /// Member variable for <see cref="Name"/> property.
         /// </summary>
-        private string m_name = string.Empty;
+        private string _name = string.Empty;
 
         /// <summary>
-        /// Constructor used for loading from EF. Cannot be private else lazy loading breaks!
+        /// Initializes a new instance of the <see cref="Releasability"/> class.
         /// </summary>
-        protected Releasability()
-        {
-            OriginatorsChoice = false;
-        }
-
-        /// <summary>
-        /// Constructor for Releasability
-        /// </summary>
-        /// <param name="name">Name of the Releasability</param>
-        /// <param name="id">Database ID of the Releasability</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage(
-            "Microsoft.Usage",
-            "CA2214:DoNotCallOverridableMethodsInConstructors",
-            Justification = "Supressed as warning due to Entity framework")]
+        /// <param name="name">Name of the <see cref="Releasability"/>.</param>
+        /// <param name="id">Database ID of the <see cref="Releasability"/>.</param>
         public Releasability(string name, int id = default(int))
             : base(id)
         {
-            OriginatorsChoice = false;
             Name = name;
-
-            Communities = new List<Community>();
-            Nations = new List<Nation>();
         }
 
         /// <summary>
-        /// The name of this Releasability
+        /// Initializes a new instance of the <see cref="Releasability"/> class.
+        /// </summary>
+        /// <remarks>Constructor used for loading from EF. Cannot be private else lazy loading breaks.</remarks>
+        protected Releasability()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the name of this <see cref="Releasability"/>.
         /// </summary>
         public string Name
         {
             get
             {
-                return m_name;
+                return _name;
             }
 
             set
@@ -63,15 +61,21 @@ namespace Nato.Cms.Domain.Models
 
                 if (value == string.Empty)
                 {
-                    throw new ArgumentException("Name");
+                    throw new ArgumentException($"{nameof(Name)} cannot be empty.", nameof(Name));
                 }
 
-                m_name = value;
+                // Ensure value is not too long.
+                if (value.Length > NameMaxLength)
+                {
+                    throw new ModelInvalidException(nameof(Name), $"Cannot exceed {NameMaxLength} characters.");
+                }
+
+                _name = value;
             }
         }
 
         /// <summary>
-        /// Whether or not this releasability is an originators choice.
+        /// Gets or sets a value indicating whether or not this releasability is an originators choice.
         /// </summary>
         public bool OriginatorsChoice { get; set; }
 
@@ -94,14 +98,43 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Communities that belong to this Releasability
+        /// Gets or sets <see cref="Community"/> entities that belong to this <see cref="Releasability"/>.
         /// </summary>
         public virtual ICollection<Community> Communities { get; set; }
+            = new List<Community>();
 
         /// <summary>
-        /// Nations that belong to this Releasability (only nations not included by Communities are included here)
+        /// Gets or sets <see cref="Nation"/> entities that belong to this <see cref="Releasability"/>.
         /// </summary>
+        /// <remarks>
+        /// Only <see cref="Nation"/> entities not included via a <see cref="Community"/> are included here.
+        /// </remarks>
         public virtual ICollection<Nation> Nations { get; set; }
+            = new List<Nation>();
+
+        /// <summary>
+        /// Gets all nations assigned to the <see cref="Releasability"/>.
+        /// </summary>
+        /// <remarks>
+        /// This includes all nations from the <see cref="Nations"/> property as well as ones included via the
+        /// <see cref="Communities"/> property.
+        /// </remarks>
+        public IEnumerable<Nation> AllNations
+        {
+            get
+            {
+                var allNations = new List<Nation>();
+
+                allNations.AddRange(Nations);
+
+                foreach (var community in Communities)
+                {
+                    allNations.AddRange(community.Nations);
+                }
+
+                return allNations;
+            }
+        }
 
         /// <summary>
         /// Gets whether the <see cref="Nation"/> is contained by the <see cref="Releasability"/>.
@@ -111,6 +144,15 @@ namespace Nato.Cms.Domain.Models
         public bool ContainsNation(Nation nation)
         {
             return Nations.Contains(nation) || Communities.Any(community => community.Nations.Contains(nation));
+        }
+
+        /// <summary>
+        /// Returns the name of the revision.
+        /// </summary>
+        /// <returns>The name of the revision.</returns>
+        public override string ToString()
+        {
+            return Name;
         }
 
         /// <summary>
@@ -128,18 +170,9 @@ namespace Nato.Cms.Domain.Models
             allNames.AddRange(nationNames);
 
             // List string formatting based on http://stackoverflow.com/a/14123442
-            var listOfNames = string.Join(", ", allNames.Take(allNames.Count() - 1)) +
-                              (allNames.Count() > 1 ? " and " : string.Empty) + allNames.LastOrDefault();
-            return string.Format("{0}", listOfNames);
-        }
-
-        /// <summary>
-        /// Returns the name of the revision.
-        /// </summary>
-        /// <returns>The name of the revision.</returns>
-        public override string ToString()
-        {
-            return Name;
+            return string.Join(
+                ", ",
+                allNames.Take(allNames.Count - 1)) + (allNames.Count > 1 ? " and " : string.Empty) + allNames.LastOrDefault();
         }
     }
 }

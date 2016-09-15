@@ -3,13 +3,22 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -21,13 +30,27 @@ namespace Nato.Cms.App.Web.Controllers
     public class ReportController : CmsController
     {
         /// <summary>
-        /// Constructor used for changing the repository to that of a mocked repository.
+        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
+        private readonly ReportAgendaItemService _reportAgendaItemService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="RecordActionItem"/> entities.
+        /// </summary>
+        private readonly RecordActionItemService _recordActionItemService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReportController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public ReportController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordActionItemService = new RecordActionItemService(unitOfWork);
         }
 
         /// <summary>
@@ -66,30 +89,153 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the partial panel used to display <see cref="RecordActionItem"/> entities associated with a
+        /// <see cref="ReportAgendaItem"/>.
+        /// </summary>
+        /// <param name="reportAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="RecordActionItem"/> for the <see cref="ReportAgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult RecordActionItemPanel(int reportAgendaItemId)
+        {
+            var viewModel = new RecordActionItemPartialViewModel(
+                _reportAgendaItemService.Get(reportAgendaItemId));
+
+            return PartialView("_RecordActionItemPanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="reportAgendaItemId">
+        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordActionItem"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="RecordActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionItemModal(int reportAgendaItemId)
+        {
+            var viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
+                .SetReportAgendaItem(_reportAgendaItemService.Get(reportAgendaItemId))
+                .Build();
+
+            return PartialView("_NewRecordActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionItemModal(NewRecordActionItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newRecordActionItem = new NewRecordActionItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionItemService.Save(newRecordActionItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewRecordActionItemModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an existing <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordActionItem"/> to update.</param>
+        /// <returns>Modal contents with form to update an existing <see cref="RecordActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateRecordActionItemModal(int id)
+        {
+            var viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                .SetActionItem(_recordActionItemService.Get(id))
+                .Build();
+
+            return PartialView("_UpdateRecordActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateRecordActionItemModal(UpdateRecordActionItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingRecordActionItem = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionItemService.Save(updatingRecordActionItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordActionItemModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes a request to update the <see cref="RecordActionItem.Status"/> of an existing
+        /// <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item and status to update.</param>
+        /// <returns>Empty view with 200 status code on success.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
+        public EmptyResult UpdateRecordActionItemStatus(UpdateRecordActionItemStatusViewModel viewModel)
+        {
+            var recordActionItem = _recordActionItemService.Get(viewModel.Id);
+            _recordActionItemService.UpdateStatus(recordActionItem, viewModel.Status);
+
+            return new EmptyResult();
+        }
+
+        /// <summary>
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
         /// mark the Agenda Item as deleted.
         /// </summary>
-        /// <param name="id">
+        /// <param name="reportAgendaId">
         /// The Id of the Agenda Item
         /// </param>
-        private void ShouldAgendaItemBeDeleted(int id)
+        private void ShouldAgendaItemBeDeleted(int reportAgendaId)
         {
-            var actions =
-                GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
-            var meetingActionItems =
-                GetRepository<MeetingActionItem>()
-                    .Get(mai => mai.ReportAgendaItemId == id)
-                    .Where(mai => mai.Status != "Discussed");
-            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
-            if (actions.Count() == 0 && meetingActionItems.Count() == 0)
-            {
-                MarkAgenaItemAsStrikedThrough(id, true);
-            }
-            else
-            {
-                MarkAgenaItemAsStrikedThrough(id, false);
-            }
-
+            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(reportAgendaId);
+            MarkAgenaItemAsStrikedThrough(reportAgendaId, reportAgendaItem.AllDiscussed);
             ShouldSectionHeaderBeDeleted(reportAgendaItem.ReportSectionHeaderId);
         }
 
@@ -432,7 +578,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Order = reference.Order,
                         Group = reference.Revision.Meeting.Group.Name,
                         Type = reference.Revision.Document.Type.Name,
-                        RevisionName = reference.Revision.PublishedFile.Name,
+                        RevisionName = reference.Revision.DocumentNumberForRevision,
                         Id = reference.Id,
                         IsDeleted = reference.IsDeleted
                     });

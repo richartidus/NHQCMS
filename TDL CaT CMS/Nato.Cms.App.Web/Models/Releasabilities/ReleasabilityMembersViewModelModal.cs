@@ -9,5 +9,6 @@
         /// The member communities/nations for the releasability view model.
         /// </summary>
         public ReleasabilityMembersViewModel Members { get; set; }
+            = new ReleasabilityMembersViewModel();
     }
 }

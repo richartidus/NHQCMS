@@ -9,13 +9,13 @@ namespace Nato.Cms.App.Web.Filters
     {
         AccountId,
 
-        ActionItemId,
-
         AgendaItemId,
 
         AgendaActionId,
 
         AgendaReferenceId,
+
+        BaseActionItemId,
 
         ChangeProposalGroupId,
 
@@ -30,8 +30,6 @@ namespace Nato.Cms.App.Web.Filters
         GroupId,
 
         MeetingId,
-
-        MeetingActionItemId,
 
         MovementId,
 

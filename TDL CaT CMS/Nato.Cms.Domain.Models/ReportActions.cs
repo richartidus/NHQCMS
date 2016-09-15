@@ -58,5 +58,10 @@ namespace Nato.Cms.Domain.Models
         /// Object link for <see cref="ReportAgendaItemId"/>
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether item has been discussed.
+        /// </summary>
+        public bool Discussed => Status == "Discussed";
     }
 }

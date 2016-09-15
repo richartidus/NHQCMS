@@ -84,7 +84,6 @@
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
-    <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="CapabilityTeam_Tests.cs" />
@@ -93,8 +92,17 @@
     <Compile Include="ImsDocumentTests.cs" />
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\ImsHeaderLogoModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\SectionHeaderModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\ReportSectionHeaderModels.cs" />
     <Compile Include="MockModels\NatoAgencyModels.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\ClassificationModels.cs" />
@@ -112,6 +120,7 @@
     <Compile Include="MockModels\NotificationModels.cs" />
     <Compile Include="MockModels\OfficeSymbolModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\ReportModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />
     <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
@@ -136,29 +145,23 @@
     <Compile Include="SectionHeaderTests.cs" />
     <Compile Include="ReportSectionHeader_Tests.cs" />
     <Compile Include="DgwmDocumentCommentLineTests.cs" />
-    <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="PasswordResetTests.cs" />
     <Compile Include="McmDocumentTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemTests.cs" />
+    <Compile Include="ReportActionsTests.cs" />
+    <Compile Include="ReportTests.cs" />
     <Compile Include="UserTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DatabaseEntityBase_Tests.cs" />
     <Compile Include="Community_Tests.cs" />
     <Compile Include="Classification_Tests.cs" />
     <Compile Include="TestHelpers.cs" />
-    <Compile Include="Releasability_Tests.cs" />
+    <Compile Include="ReleasabilityTests.cs" />
     <Compile Include="ConfigurationItem_Tests.cs" />
     <Compile Include="NatoRankTitle_Tests.cs" />
     <Compile Include="VotingPeriodTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
-      <Project>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</Project>
-      <Name>Nato.Cms.Domain.Repositories</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
-      <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
-      <Name>Nato.Cms.Domain.Services</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>

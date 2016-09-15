@@ -1,0 +1,104 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial.RecordActionItemPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Action Items</h3>
+</div>
+
+@if (Model.RecordActionItems.Any() == false)
+{
+    <div class="panel-body">
+        <p>No action items exist for the selected agenda item.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().FormattedNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Action)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Deadline)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().SilentProcedure)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().State)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Status)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var recordActionItem in Model.RecordActionItems)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => recordActionItem.FormattedNumber)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.Action)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.Deadline)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.SilentProcedure)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.State)</td>
+                    <td>
+                        @Html.EnumDropDownListFor(
+                            model => recordActionItem.Status,
+                            new
+                            {
+                                @class = "form-control recordActionItemStatusDropdown",
+                                data_record_action_item_id = recordActionItem.Id
+                            })
+                    </td>
+                    <td class="text-right">
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Action Item",
+                            "UpdateRecordActionItemModal",
+                            "Report",
+                            new { id = recordActionItem.Id },
+                            new { @class = "btn btn-default" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Action Item",
+        "NewRecordActionItemModal",
+        "Report",
+        new { reportAgendaItemId = Model.ReportAgendaItemId },
+        new { @class = "btn btn-primary" })
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        /// <summary>
+        /// Adds event handlers once the DOM is ready.
+        /// </summary>
+
+        $(".recordActionItemStatusDropdown").change(onRecordActionItemStatusDropdownChange);
+    });
+
+    function onRecordActionItemStatusDropdownChange() {
+        /// <summary>
+        /// Posts the updated status to the server when the status dropdown for an action item is changed.
+        /// </summary>
+
+        // Disable all dropdowns while the request is in progress.
+        $('.recordActionItemStatusDropdown').attr('disabled', 'disabled');
+
+        // Create the data to send to the server (the ID of the item and the new status value).
+        var postData = {
+            Id: $(this).data('recordActionItemId'),
+            Status: $(this).val()
+        };
+
+        // Post the data to the server, and re-enable the dropdowns on success.
+        $.post('@Url.Action("UpdateRecordActionItemStatus")', postData).done(function () {
+            $('.recordActionItemStatusDropdown').removeAttr('disabled');
+            getPreview();
+        }).fail(function () {
+            // Something went wrong with the post, show an error so the user isn't left wondering.
+            alert('Update failed. The page may need to be refreshed.');
+        });
+    }
+</script>

@@ -9,7 +9,6 @@
 *.cd
 *.coverage
 [Ll]og[Ff]iles*/
-[Rr]eports/
 # TEMPORARY FILES
 *.bak
 *.err

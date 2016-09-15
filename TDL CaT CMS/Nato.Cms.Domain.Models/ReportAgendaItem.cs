@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -107,6 +109,17 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public AgendaItem AgendaItem { get; set; }
 
-        public List<MeetingActionItem> ActionItems { get; set; }
+        /// <summary>
+        /// Gets or sets the list of <see cref="RecordActionItem"/> that belong to this agenda item.
+        /// </summary>
+        public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether all <see cref="ReportAction"/>s and <see cref="RecordActionItem"/>s have
+        /// been discussed.
+        /// </summary>
+        public bool AllDiscussed =>
+            (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
+             RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
     }
 }

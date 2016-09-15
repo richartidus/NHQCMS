@@ -23,6 +23,7 @@ namespace Nato.Cms.Common.Exceptions
         public BuilderException(string message, string paramName)
             : base($"{message} | Parameter: {paramName}")
         {
+            ParamName = paramName;
         }
 
         /// <summary>
@@ -44,5 +45,10 @@ namespace Nato.Cms.Common.Exceptions
             : base(info, context)
         {
         }
+
+        /// <summary>
+        /// Gets the parameter that caused the exception.
+        /// </summary>
+        public string ParamName { get; private set; }
     }
 }

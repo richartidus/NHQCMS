@@ -1,0 +1,15 @@
+﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeListViewModel
+
+<div id="@Html.IdForModel()" class="actionee-editor">
+    <table class="table table-hover">
+        <tbody>
+            @Html.EditorFor(model => model.Items)
+        </tbody>
+    </table>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        ActioneeListEditor.initialise($("#@Html.IdForModel()"));
+    });
+</script>

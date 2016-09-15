@@ -1,68 +1,87 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
+    /// <summary>
+    /// Record of Meeting document writer.
+    /// </summary>
     public class RecordOfMeetingWordDocument : DocumentWriterBase
     {
-        private readonly RecordOfMeetingDocumentBodyWriter m_documentBodyWriter;
+        /// <summary>
+        /// The document writer to use.
+        /// </summary>
+        private readonly RecordOfMeetingDocumentBodyWriter _documentBodyWriter;
 
-        private readonly Meeting m_meeting;
+        /// <summary>
+        /// The document styler to use.
+        /// </summary>
+        private readonly IWordDocumentStyler _styler;
 
-        private readonly IWordDocumentStyler m_styler;
+        /// <summary>
+        /// The <see cref="UnitOfWork"/> to use.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
 
-        private readonly UnitOfWork m_unitOfWork;
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RecordOfMeetingWordDocument"/> class.
+        /// </summary>
+        /// <param name="documentName">The document name to use.</param>
+        /// <param name="wordDocument">The word document to populate.</param>
+        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> to use.</param>
+        /// <param name="styler">The document styler to use.</param>
+        /// <param name="documentBodyWriter">The document writer to use.</param>
         public RecordOfMeetingWordDocument(
-            UnitOfWork unitOfWork,
-            Meeting meeting,
             string documentName,
+            WordprocessingDocumentFacade wordDocument,
+            UnitOfWork unitOfWork,
             IWordDocumentStyler styler,
-            RecordOfMeetingDocumentBodyWriter documentBodyWriter,
-            WordprocessingDocumentFacade wordDocument)
+            RecordOfMeetingDocumentBodyWriter documentBodyWriter)
             : base(documentName, wordDocument)
         {
-            m_unitOfWork = unitOfWork;
-            m_meeting = meeting;
-            m_styler = styler;
-            m_documentBodyWriter = documentBodyWriter;
+            _unitOfWork = unitOfWork;
+            _styler = styler;
+            _documentBodyWriter = documentBodyWriter;
         }
 
         /// <summary>
-        /// Writes the Record of Meeting Word document for a group
+        /// Writes to the body of the Record of Meeting document.
         /// </summary>
-        internal void WriteRecordOfMeetingDocument(Group group)
+        /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
+        internal void WriteRecordOfMeetingDocument(Meeting meeting)
         {
-            // set header and footer
+            // Set header and footer.
             var footerCreator = new StandardNatoDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
             var headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_meeting.Releasability.DisplayName));
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(meeting.Releasability.DisplayName));
 
-            // append styles
-            m_styler.AppendStylesToWordDocument(WordDocumentFacade);
+            // Append styles.
+            _styler.AppendStylesToWordDocument(WordDocumentFacade);
 
-            // append numbering
+            // Append numbering.
             var numberStyler = new AgendaDocumentNumberingStyler();
             numberStyler.SetUpNumberingDefinitionsPart(WordDocumentFacade);
 
-            // write intro
-            WriteIntroductionText(group);
+            // Write introduction text.
+            WriteIntroductionText(meeting);
 
-            // write document body
-            m_documentBodyWriter.WriteDocumentBody(WordDocumentFacade);
+            // Write document body.
+            _documentBodyWriter.WriteDocumentBody(WordDocumentFacade, meeting);
         }
 
-        private void WriteIntroductionText(Group group)
+        /// <summary>
+        /// Write the introduction text for a Record of Meeting document.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
+        private void WriteIntroductionText(Meeting meeting)
         {
             /*      An example of the introduction text that was added to the hand craft documents
                         CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
@@ -73,7 +92,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                                 Draft Agenda Chg 2
                         NATO HQ, Brussels, 18 – 20 February 2013
             */
-            var headerlines = GetHeaderIntroductionTextForGroup(group);
+            var headerlines = GetHeaderIntroductionTextForGroup(meeting.Group);
             headerlines.Reverse();
             foreach (var line in headerlines)
             {
@@ -82,8 +101,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             WordDocumentFacade.AppendParagraph(new Paragraph());
 
-            string meetingLine = "{0} " + group.Name + " Meeting";
-            string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(m_meeting.Number);
+            string meetingLine = "{0} " + meeting.Group.Name + " Meeting";
+            string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(meeting.Number);
             WordDocumentFacade.AppendParagraph(
                 FormatIntroductionTextParagraph(string.Format(meetingLine, meetingNumberWithSuperScript)));
             WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph("Record of the Meeting"));
@@ -92,31 +111,36 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             string meetingDatesAndLocation = default(string);
 
-            if (m_meeting.Start.Month == m_meeting.End.Month)
+            if (meeting.Start.Month == meeting.End.Month)
             {
                 meetingDatesAndLocation = string.Format(
                     "({0:D2} - {1:D2} {2} {3}, {4})",
-                    m_meeting.Start.Day,
-                    m_meeting.End.Day,
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
-                    m_meeting.Start.Year,
-                    m_meeting.Location);
+                    meeting.Start.Day,
+                    meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(meeting.Start.Month),
+                    meeting.Start.Year,
+                    meeting.Location);
             }
             else
             {
                 meetingDatesAndLocation = string.Format(
                     "({0:D2} {1} - {2:D2} {3} {4}, {5})",
-                    m_meeting.Start.Day,
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.Start.Month),
-                    m_meeting.End.Day,
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m_meeting.End.Month),
-                    m_meeting.Start.Year,
-                    m_meeting.Location);
+                    meeting.Start.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(meeting.Start.Month),
+                    meeting.End.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(meeting.End.Month),
+                    meeting.Start.Year,
+                    meeting.Location);
             }
 
             WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
         }
 
+        /// <summary>
+        /// Foramts a small paragraph.
+        /// </summary>
+        /// <param name="agendaIntroductionLine">The text to use.</param>
+        /// <returns>The formatted small paragraph.</returns>
         private Paragraph FormatSmallIntroductionTextParagraph(string agendaIntroductionLine)
         {
             // Have to create whole paragraph here as the run properties needed to be created here
@@ -136,10 +160,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         }
 
         /// <summary>
-        /// Gets the header introduction text
+        /// Gets the header introduction text.
         /// </summary>
-        /// <param name="group"></param>
-        /// <returns></returns>
+        /// <param name="group">The <see cref="Group"/> of the <see cref="Meeting"/>.</param>
+        /// <param name="headerIntroductionLines">The header introduction lines already added.</param>
+        /// <returns>The header introduction text.</returns>
         private List<string> GetHeaderIntroductionTextForGroup(Group group, List<string> headerIntroductionLines = null)
         {
             if (headerIntroductionLines == null)
@@ -165,6 +190,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             return headerIntroductionLines;
         }
 
+        /// <summary>
+        /// Foramts the introduction text.
+        /// </summary>
+        /// <param name="agendaIntroductionLine">The text to use.</param>
+        /// <returns>The formatted introduction text.</returns>
         private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
         {
             // Have to create whole paragraph here as the run properties needed to be created here

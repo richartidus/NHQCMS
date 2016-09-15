@@ -8,6 +8,7 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 
@@ -17,7 +18,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
     {
         private readonly IActionItemReferenceWriter m_referenceWriter;
 
-        private readonly IActionItemResponseWriter m_responseWriter;
+        private readonly IRecordActionItemResponseWriter m_responseWriter;
 
         private XDocument m_aiXmlReport = default(XDocument);
 
@@ -31,7 +32,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
         public ActionItemDocumentBodyWriter(
             IActionItemReferenceWriter referenceWriter,
-            IActionItemResponseWriter responseWriter,
+            IRecordActionItemResponseWriter responseWriter,
             UnitOfWork unitOfWork,
             User currentUser,
             bool withLinks = false)
@@ -136,7 +137,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     // Gets a hyperlinked action item number paragraph
                     var actionItemNumber = CreateReferenceParagraph(
                         matchedAI.Element("Reference").Value,
-                        m_unitOfWork.GetRepository<MeetingActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
+                        m_unitOfWork.GetRepository<RecordActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
 
                     // cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Reference").Value)) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
                     cellsToAdd.Enqueue(
@@ -284,7 +285,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         /// <param name="text"></param>
         /// <param name="actionItem"></param>
         /// <returns></returns>
-        private Paragraph CreateReferenceParagraph(string text, MeetingActionItem actionItem)
+        private Paragraph CreateReferenceParagraph(string text, RecordActionItem actionItem)
         {
             var returnValue = default(Paragraph);
 
