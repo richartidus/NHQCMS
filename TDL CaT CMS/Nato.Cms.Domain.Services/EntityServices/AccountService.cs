@@ -65,24 +65,29 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Delete an account, specifying a new <see cref="AccountRole.HeadOfDelegation"/> for the participating entity.
         /// </summary>
         /// <param name="accountToDelete">Account that is being deleted.</param>
-        /// <param name="newHodAccount">The new account to convert into a <see cref="AccountRole.HeadOfDelegation"/>.</param>
-        public void DeleteWithNewHod(Account accountToDelete, Account newHodAccount)
+        /// <param name="userAccount">The new account to convert into a <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        public void DeleteWithNewHod(Account accountToDelete, Account userAccount)
         {
-            if (newHodAccount == null)
+            if (accountToDelete == null)
             {
-                throw new ArgumentNullException(nameof(newHodAccount), $"The new Head of Delegation account cannot be null.");
+                throw new ArgumentNullException(nameof(accountToDelete), $"");
             }
 
-            ValidateNewHod(accountToDelete, newHodAccount);
+            if (userAccount == null)
+            {
+                throw new ArgumentNullException(nameof(userAccount), $"The new Head of Delegation account cannot be null.");
+            }
+
+            ValidateNewHod(accountToDelete, userAccount);
             using (var transaction = UnitOfWork.GetRepository<Account>().BeginTransaction())
             {
                 try
                 {
                     var user = accountToDelete.User;
                     DeleteAccount(accountToDelete);
-                    newHodAccount.Role = AccountRole.HeadOfDelegation;
-                    UnitOfWork.GetRepository<Account>().Save(newHodAccount);
-                    NotifyUserOfAccountRoleChange(newHodAccount, user, AccountRole.HeadOfDelegation);
+                    userAccount.Role = AccountRole.HeadOfDelegation;
+                    UnitOfWork.GetRepository<Account>().Save(userAccount);
+                    NotifyUserOfAccountRoleChange(userAccount, user, AccountRole.HeadOfDelegation);
 
                     transaction.Commit();
                 }

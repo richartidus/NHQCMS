@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -17,6 +18,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
     [TestClass]
     public class AccountServiceTests
     {
+        /// <summary>
+        /// Mock account repository.
+        /// </summary>
+        private Mock<GenericRepository<Account>> _mockAccountRepository;
+
         /// <summary>
         /// Ensures the constructor of <see cref="AccountService"/> throws if a null <see cref="INotificationService"/>
         /// is provided.
@@ -96,13 +102,152 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
+        /// Ensures the <see cref="AccountService.DeleteWithNewHod(Account, Account)"/> throws an <see cref="ArgumentNullException"/>
+        /// if null is provided as the Head of Delegation account.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithNewHod_GivenNullHodAccount_ThrowsArgumentNullException()
+        {
+            var service = GetAccountService();
+            try
+            {
+                service.DeleteWithNewHod(AccountModels.GetValidAccount(), null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("userAccount", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the <see cref="AccountService.DeleteWithNewHod(Account, Account)"/> throws an <see cref="ArgumentNullException"/>
+        /// if null is provided as the new account.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithHod_GivenNullAccount_ThrowsArgumentNullException()
+        {
+            var service = GetAccountService();
+            try
+            {
+                service.DeleteWithNewHod(null, AccountModels.GetValidAccount());
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("accountToDelete", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures a <see cref="ModelInvalidException"/> is thrown when an invalid account is provided as a new <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithHod_GivenInvalidHodAccount_ThrowsModelInvalidException()
+        {
+            var service = GetAccountService();
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var userAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 2);
+            try
+            {
+                service.DeleteWithNewHod(accountToDelete, userAccount);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.ContainsKey("SelectedHod"));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing valid <see cref="Account"/> objects will call the <see cref="GenericRepository{TEntity}.Delete(int)"/>
+        /// method.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithHod_GivenAccounts_DeletesAccount()
+        {
+            var service = GetAccountService();
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
+
+            service.DeleteWithNewHod(accountToDelete, userAccount);
+
+            _mockAccountRepository.Verify(repo => repo.Delete(accountToDelete.Id), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that providing valid <see cref="Account"/> objects will call the <see cref="GenericRepository{TEntity}.Save(TEntity)"/>
+        /// method, with the <see cref="Account.Role"/> set to <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithHod_GivenAccounts_SetsNewHod()
+        {
+            var service = GetAccountService();
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
+
+            service.DeleteWithNewHod(accountToDelete, userAccount);
+
+            userAccount.Role = AccountRole.HeadOfDelegation;
+
+            _mockAccountRepository.Verify(repo => repo.Save(userAccount), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that providing valid <see cref="Account"/> objects will send the user that the account was deleted for
+        /// a notification.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithHod_GivenAccounts_NotifiesUserOfDelete()
+        {
+            var mockNotificationService = new Mock<INotificationService>();
+            var service = GetAccountService(null, mockNotificationService.Object);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
+
+            service.DeleteWithNewHod(accountToDelete, userAccount);
+
+            mockNotificationService.Verify(notificationService => notificationService.SendNotification(
+              accountToDelete.User,
+              accountToDelete.Group,
+              Notification.Categories.Information,
+              It.IsAny<string>(),
+              It.IsAny<string>(),
+              It.IsAny<string>(),
+              It.IsAny<int?>()));
+        }
+
+        /// <summary>
+        /// Ensures that providing valid <see cref="Account"/> objects will send the user that the account was modified for
+        /// a notification.
+        /// </summary>
+        [TestMethod]
+        public void DeleteWithHod_GivenAccounts_NotifiesUserOfAccountRoleChange()
+        {
+            var mockNotificationService = new Mock<INotificationService>();
+            var service = GetAccountService(null, mockNotificationService.Object);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
+
+            service.DeleteWithNewHod(accountToDelete, userAccount);
+
+            mockNotificationService.Verify(notificationService => notificationService.SendNotification(
+              userAccount.User,
+              userAccount.Group,
+              Notification.Categories.Information,
+              It.IsAny<string>(),
+              It.IsAny<string>(),
+              It.IsAny<string>(),
+              It.IsAny<int?>()));
+        }
+
+        /// <summary>
         /// Ensures that if the user is the last <see cref="AccountRole.HeadOfDelegation"/> within a <see cref="Group"/>,
         /// true is returned.
         /// </summary>
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenLastHod_ReturnsTrue()
         {
-            var mockNotificationService = new Mock<INotificationService>();
             var accountService = GetAccountService();
             var group = new Mock<Group>();
             var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
@@ -125,7 +270,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenInactiveHod_ReturnsFalse()
         {
-            var mockNotificationService = new Mock<INotificationService>();
             var accountService = GetAccountService();
             var group = new Mock<Group>();
             var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
@@ -148,7 +292,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenMultipleHods_ReturnsFalse()
         {
-            var mockNotificationSevice = new Mock<INotificationService>();
             var accountService = GetAccountService();
             var group = new Mock<Group>();
             var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
@@ -170,16 +313,16 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         /// <param name="unitOfWork">Unit of work to pass to the service. Null to use a populated mock.</param>
         /// <param name="notificationService">Notification service to pass to the service. Null to use a mock.</param>
         /// <returns>Created service.</returns>
-        private static AccountService GetAccountService(
+        private AccountService GetAccountService(
             UnitOfWork unitOfWork = null,
             INotificationService notificationService = null)
         {
             // If a unit of work has not been provided, use a populated mock one.
             if (unitOfWork == null)
             {
-                var mockAccountRepository = UnitOfWorkMocker.MockAccountSetup();
+                _mockAccountRepository = UnitOfWorkMocker.MockAccountSetup();
                 var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-                mockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
+                mockUnitOfWork.RegisterMockRepository(_mockAccountRepository.Object);
                 unitOfWork = mockUnitOfWork.Object;
             }
 
