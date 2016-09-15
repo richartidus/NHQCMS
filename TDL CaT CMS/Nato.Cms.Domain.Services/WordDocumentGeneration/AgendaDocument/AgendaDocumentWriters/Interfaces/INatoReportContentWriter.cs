@@ -10,10 +10,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
     public interface INatoReportContentWriter<T>
     {
         /// <summary>
-        /// Writes a paragraph for the agenda content
+        /// Writes a paragraph for the <see cref="T"/> item.
         /// </summary>
-        /// <param name="agendaContent"></param>
-        /// <returns></returns>
+        /// <param name="agendaContent">The <see cref="T"/> item to use.</param>
+        /// <returns>The populated paragraph.</returns>
         List<Paragraph> WriteParagraph(T agendaContent);
     }
 }

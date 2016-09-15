@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -63,7 +65,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// This can change from one meeting to another.
         /// </summary>
-        public IEnumerable<DocumentOwnerViewModel> Nations { get; set; }
+        public IEnumerable<ActioneeInclusionViewModel> Nations { get; set; }
 
         /// <summary>
         /// Silence Procedure.
@@ -89,5 +91,10 @@ namespace Nato.Cms.App.Web.Models
         /// The result of the CarryOver, if true this == "checked".
         /// </summary>
         public string Checked { get; set; }
+
+        /// <summary>
+        /// Gets or sets the formatted number for the <see cref="AgendaActionItem"/>.
+        /// </summary>
+        public string FormattedNumber { get; set; }
     }
 }

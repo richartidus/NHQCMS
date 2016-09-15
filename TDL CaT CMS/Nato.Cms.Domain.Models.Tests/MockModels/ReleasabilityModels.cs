@@ -1,6 +1,4 @@
-﻿using Nato.Cms.Domain.Repositories.Extensions;
-
-namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Sample releasabilities for use in tests.
@@ -29,7 +27,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             const int originatorsChoiceTestId = 99999;
 
             var originatorsChoiceReleasability = GetValidReleasability(originatorsChoiceTestId);
-            originatorsChoiceReleasability.Name = ReleasabilityRepository.ORIGINATORS_CHOICE;
+            originatorsChoiceReleasability.Name = "Originators Choice";
             originatorsChoiceReleasability.OriginatorsChoice = true;
 
             return originatorsChoiceReleasability;

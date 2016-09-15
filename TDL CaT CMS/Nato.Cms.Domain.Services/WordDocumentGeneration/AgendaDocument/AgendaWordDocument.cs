@@ -7,6 +7,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
@@ -17,18 +18,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     {
         private readonly string m_releasability;
 
+        /// <summary>
+        /// List of <see cref="AgendaActionItem"/> that belong to the agenda.
+        /// </summary>
+        private readonly IEnumerable<AgendaActionItem> _agendaActionItems;
+
         private Agenda m_Agenda = default(Agenda);
 
         private AgendaDocumentBodyWriter m_documentBodyWriter = default(AgendaDocumentBodyWriter);
 
         private IWordDocumentStyler m_documentStyler = default(IWordDocumentStyler);
 
-        private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
-
         internal AgendaWordDocument(
             Agenda agenda,
             string releasability,
-            IEnumerable<MeetingActionItem> meetingActionItem,
+            IEnumerable<AgendaActionItem> agendaActionItems,
             string documentName,
             IWordDocumentStyler documentStyler,
             AgendaDocumentBodyWriter documentBodyWriter,
@@ -38,7 +42,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             m_documentBodyWriter = documentBodyWriter;
             m_Agenda = agenda;
             m_documentStyler = documentStyler;
-            m_meetingActionItem = meetingActionItem;
+            _agendaActionItems = agendaActionItems;
             m_releasability = releasability;
         }
 
@@ -64,7 +68,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             WriteIntroductionText(group);
 
             // write document body
-            m_documentBodyWriter.WriteDocumentBody(m_Agenda, m_meetingActionItem, WordDocumentFacade);
+            m_documentBodyWriter.WriteDocumentBody(m_Agenda, _agendaActionItems, WordDocumentFacade);
         }
 
         /// <summary>

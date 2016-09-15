@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Models
 
                 if (value == string.Empty)
                 {
-                    throw new ArgumentException("Name");
+                    throw new ArgumentException($"{nameof(Name)} cannot be empty.", nameof(Name));
                 }
 
                 // Ensure value is not too long.
@@ -111,6 +111,30 @@ namespace Nato.Cms.Domain.Models
         /// </remarks>
         public virtual ICollection<Nation> Nations { get; set; }
             = new List<Nation>();
+
+        /// <summary>
+        /// Gets all nations assigned to the <see cref="Releasability"/>.
+        /// </summary>
+        /// <remarks>
+        /// This includes all nations from the <see cref="Nations"/> property as well as ones included via the
+        /// <see cref="Communities"/> property.
+        /// </remarks>
+        public IEnumerable<Nation> AllNations
+        {
+            get
+            {
+                var allNations = new List<Nation>();
+
+                allNations.AddRange(Nations);
+
+                foreach (var community in Communities)
+                {
+                    allNations.AddRange(community.Nations);
+                }
+
+                return allNations;
+            }
+        }
 
         /// <summary>
         /// Gets whether the <see cref="Nation"/> is contained by the <see cref="Releasability"/>.

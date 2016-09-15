@@ -112,14 +112,17 @@
     <Compile Include="Builders\LogEntryQueryBuilderTests.cs" />
     <Compile Include="EntityServices\ClassificationServiceTests.cs" />
     <Compile Include="DeleteImsHeaderLogoTests.cs" />
+    <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
     <Compile Include="DocumentService\CollaborationServiceTests.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel_Tests.cs" />
+    <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />
     <Compile Include="EntityServices\CommunityServiceTests.cs" />
     <Compile Include="EntityServices\GroupServiceTests.cs" />
     <Compile Include="EntityServices\LogServiceTests.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemServiceTests.cs" />
     <Compile Include="EntityServices\MilitaryServiceServiceTests.cs" />
     <Compile Include="EntityServices\NationServiceTests.cs" />
     <Compile Include="EntityServices\NatoRankTitleServiceTests.cs" />
@@ -182,9 +185,6 @@
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="SupportStaffServiceTests\" />
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

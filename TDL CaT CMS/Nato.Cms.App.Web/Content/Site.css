@@ -370,7 +370,7 @@ input[type="checkbox"].input-validation-error {
         .table-matrix td.checkbox-cell input[type="checkbox"] {
             cursor: pointer;
         }
-/* End matrix table styles*/
+/* End matrix table styles */
 
 .commentInput {
     width: 100%;
@@ -464,3 +464,42 @@ input[type=file] {
     padding-top: 5px;
     padding-bottom: 5px;
 }
+
+.no-margin-bottom {
+    margin-bottom: 0;
+}
+
+/* Actionee list styles */
+.actionee-editor {
+    max-height: 300px;
+    overflow: auto;
+}
+
+    .actionee-editor > table {
+        margin: 0;
+    }
+
+    .actionee-editor td {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+    .actionee-editor td,
+    .actionee-editor input[type=checkbox] {
+        cursor: pointer;
+    }
+
+        .actionee-editor td.disabled {
+            background-color: #f5f5f5;
+        }
+
+            .actionee-editor td.disabled,
+            .actionee-editor td.disabled label,
+            .actionee-editor td.disabled input[type=checkbox] {
+                cursor: not-allowed;
+            }
+/* End actionee list styles */
