@@ -101,6 +101,7 @@
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\SectionHeaderModels.cs" />
