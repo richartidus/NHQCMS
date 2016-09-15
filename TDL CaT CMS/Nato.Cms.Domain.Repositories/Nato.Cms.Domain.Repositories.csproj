@@ -121,6 +121,10 @@
     <Compile Include="Migrations\201609071615101_RefactorActionItems.Designer.cs">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201609151532512_RefactorActions.cs" />
+    <Compile Include="Migrations\201609151532512_RefactorActions.Designer.cs">
+      <DependentUpon>201609151532512_RefactorActions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -132,8 +136,9 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseActionMap.cs" />
     <Compile Include="ModelMapping\RecordActionItemResponseMap.cs" />
-    <Compile Include="ModelMapping\ActionMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
@@ -170,7 +175,7 @@
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
-    <Compile Include="ModelMapping\ReportActionsMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionMap.cs" />
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ReportMap.cs" />
@@ -247,6 +252,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201609071615101_RefactorActionItems.resx">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609151532512_RefactorActions.resx">
+      <DependentUpon>201609151532512_RefactorActions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
