@@ -946,6 +946,8 @@
     <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
     <Content Include="Views\Releasability\Archived.cshtml" />
     <Content Include="Views\Releasability\Reinstate.cshtml" />
+    <Content Include="Views\NatoBody\Archived.cshtml" />
+    <Content Include="Views\NatoBody\Reinstate.cshtml" />
     <Content Include="Views\SupportStaff\Archived.cshtml" />
     <Content Include="Views\SupportStaff\Archive.cshtml" />
     <Content Include="Views\SupportStaff\Reinstate.cshtml" />
@@ -1230,7 +1232,7 @@
     <Content Include="Views\NatoAgency\Index.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Update.cshtml" />
-    <Content Include="Views\NatoBody\Delete.cshtml" />
+    <Content Include="Views\NatoBody\Archive.cshtml" />
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
