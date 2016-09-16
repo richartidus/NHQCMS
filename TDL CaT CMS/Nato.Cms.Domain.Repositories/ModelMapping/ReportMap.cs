@@ -10,8 +10,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             ToTable("Report");
             HasKey(report => report.Id);
 
-            Property(report => report.MeetingId)
-                .IsRequired();
+            HasRequired(report => report.Meeting);
         }
     }
 }

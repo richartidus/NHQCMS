@@ -233,7 +233,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModel.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
-    <Compile Include="Models\ActionItemStatusList\RecordActionItemStatusViewModelBuilder.cs" />
+    <Compile Include="Models\ActionItemStatusList\ActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialItemViewModel.cs" />
@@ -742,7 +742,7 @@
     <Compile Include="Models\Documents\NewRevisionViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\FilterDocumentsViewModel.cs" />
-    <Compile Include="Models\ActionItemStatusList\RecordActionItemStatusViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusList\ActionItemStatusViewModel.cs" />
     <Compile Include="Models\AgendaItemResponseViewModel.cs" />
     <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Controllers\VotingController.cs" />

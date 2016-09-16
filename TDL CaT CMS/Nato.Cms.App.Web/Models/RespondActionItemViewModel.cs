@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class RespondActionItemViewModel
     {
-        public RecordActionItemStatusViewModel ActionItem { get; set; }
+        public ActionItemStatusViewModel ActionItem { get; set; }
 
         public SelectList DocumentTypes { get; set; }
 

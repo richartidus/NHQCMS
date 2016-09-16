@@ -168,13 +168,13 @@ else
                     </td>
 
 
-                    @if (actionItem.State == RecordActionItemState.Open)
+                    @if (actionItem.State == ActionItemState.Open)
                     {
                         <td class="col-md-1 text-center warning">
                             <strong class="alert-warning">Open</strong>
                         </td>
                     }
-                    else if(actionItem.State == RecordActionItemState.Closed)
+                    else if(actionItem.State == ActionItemState.Closed)
                     {
                         <td class="col-md-1 text-center success">
                             <strong class="alert-success">Closed</strong>

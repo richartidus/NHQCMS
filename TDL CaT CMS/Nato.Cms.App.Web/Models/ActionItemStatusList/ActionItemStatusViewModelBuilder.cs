@@ -11,9 +11,9 @@ using Nato.Cms.Domain.Services.PermissionService;
 namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
     /// <summary>
-    /// Builder to populate a <see cref="RecordActionItemStatusViewModel"/>.
+    /// Builder to populate a <see cref="ActionItemStatusViewModel"/>.
     /// </summary>
-    public class RecordActionItemStatusViewModelBuilder
+    public class ActionItemStatusViewModelBuilder
     {
         /// <summary>
         /// Service to use for checking permissions.
@@ -23,12 +23,12 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// The view model that will be populated.
         /// </summary>
-        private readonly RecordActionItemStatusViewModel _viewModel = new RecordActionItemStatusViewModel();
+        private ActionItemStatusViewModel _viewModel;
 
         /// <summary>
-        /// The <see cref="RecordActionItem"/> to be represented by the view model.
+        /// The <see cref="BaseActionItem"/> to be represented by the view model.
         /// </summary>
-        private RecordActionItem _recordActionItem;
+        private BaseActionItem _actionItem;
 
         /// <summary>
         /// The <see cref="User"/> that is viewing the model.
@@ -36,10 +36,10 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         private User _currentUser;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RecordActionItemStatusViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="ActionItemStatusViewModelBuilder"/> class.
         /// </summary>
         /// <param name="permissionChecker">Service to use for checking permissions.</param>
-        public RecordActionItemStatusViewModelBuilder(IPermissionChecker permissionChecker)
+        public ActionItemStatusViewModelBuilder(IPermissionChecker permissionChecker)
         {
             if (permissionChecker == null)
             {
@@ -50,13 +50,13 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         }
 
         /// <summary>
-        /// Sets the <see cref="RecordActionItem"/> to populate the view model from.
+        /// Sets the <see cref="BaseActionItem"/> to populate the view model from.
         /// </summary>
-        /// <param name="recordActionItem"><see cref="RecordActionItem"/> to populate from.</param>
+        /// <param name="actionItem"><see cref="BaseActionItem"/> to populate from.</param>
         /// <returns>This builder.</returns>
-        public RecordActionItemStatusViewModelBuilder SetRecordActionItem(RecordActionItem recordActionItem)
+        public ActionItemStatusViewModelBuilder SetActionItem(BaseActionItem actionItem)
         {
-            _recordActionItem = recordActionItem;
+            _actionItem = actionItem;
             return this;
         }
 
@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// </summary>
         /// <param name="currentUser"><see cref="User"/> that will view the built model.</param>
         /// <returns>This builder.</returns>
-        public RecordActionItemStatusViewModelBuilder SetCurrentUser(User currentUser)
+        public ActionItemStatusViewModelBuilder SetCurrentUser(User currentUser)
         {
             _currentUser = currentUser;
             return this;
@@ -74,12 +74,16 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Builds the view model.
         /// </summary>
-        /// <returns>Populated <see cref="RecordActionItemStatusViewModel"/>.</returns>
-        public RecordActionItemStatusViewModel Build()
+        /// <returns>Populated <see cref="ActionItemStatusViewModel"/>.</returns>
+        public ActionItemStatusViewModel Build()
         {
             Validate();
 
+            // Re-initialise the view model here. This fixes the same object being re-used if the builder is re-used.
+            _viewModel = new ActionItemStatusViewModel();
+
             PopulateStandardProperties();
+            PopulateState();
             PopulateActionees();
             PopulateResponsesReceived();
             PopulateCanRespond();
@@ -92,11 +96,11 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// </summary>
         private void Validate()
         {
-            if (_recordActionItem == null)
+            if (_actionItem == null)
             {
                 throw new BuilderException(
-                    $"{nameof(SetRecordActionItem)} not called or set to null.",
-                    nameof(SetRecordActionItem));
+                    $"{nameof(SetActionItem)} not called or set to null.",
+                    nameof(SetActionItem));
             }
 
             if (_currentUser == null)
@@ -112,13 +116,33 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// </summary>
         private void PopulateStandardProperties()
         {
-            _viewModel.Id = _recordActionItem.Id;
-            _viewModel.FormattedNumber = _recordActionItem.FormattedNumber;
-            _viewModel.Action = _recordActionItem.Action;
-            _viewModel.Deadline = _recordActionItem.Deadline;
-            _viewModel.SilentProcedure = _recordActionItem.SilentProcedure;
-            _viewModel.State = _recordActionItem.State;
-            _viewModel.MeetingId = _recordActionItem.Meeting.Id;
+            _viewModel.Id = _actionItem.Id;
+            _viewModel.FormattedNumber = _actionItem.FormattedNumber;
+            _viewModel.Action = _actionItem.Action;
+            _viewModel.Deadline = _actionItem.Deadline;
+            _viewModel.SilentProcedure = _actionItem.SilentProcedure;
+            _viewModel.MeetingId = _actionItem.Meeting.Id;
+        }
+
+        /// <summary>
+        /// Populates the <see cref="ActionItemStatusViewModel.State"/> property.
+        /// </summary>
+        private void PopulateState()
+        {
+            var recordActionItem = _actionItem as RecordActionItem;
+
+            if (recordActionItem == null)
+            {
+                // Not a record action item, so state is based on accepting responses.
+                _viewModel.State = _actionItem.AcceptingResponses
+                    ? ActionItemState.Open
+                    : ActionItemState.Closed;
+            }
+            else
+            {
+                // A record action item, so use the state itself.
+                _viewModel.State = recordActionItem.State;
+            }
         }
 
         /// <summary>
@@ -126,66 +150,66 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// </summary>
         private void PopulateActionees()
         {
-            _viewModel.IncludeAll = _recordActionItem.IncludeAllActionees;
+            _viewModel.IncludeAll = _actionItem.IncludeAllActionees;
 
-            if (_recordActionItem.IncludeAllActionees == false)
+            if (_actionItem.IncludeAllActionees == false)
             {
-                _viewModel.IncludedActionees = _recordActionItem
+                _viewModel.IncludedActionees = _actionItem
                     .ExplicitlyIncludedActionees
                     .Select(actionee => new ActioneeViewModel(actionee));
             }
 
-            _viewModel.ExemptActionees = _recordActionItem
+            _viewModel.ExemptActionees = _actionItem
                 .SelfExemptedActionees
                 .Select(actionee => new ActioneeViewModel(actionee));
         }
 
         /// <summary>
-        /// Populates the <see cref="RecordActionItemStatusViewModel.ResponsesReceived"/> property.
+        /// Populates the <see cref="ActionItemStatusViewModel.ResponsesReceived"/> property.
         /// </summary>
         private void PopulateResponsesReceived()
         {
             // If there are no responses (null) set view model to an empty list to prevent null exceptions in loops.
-            if (_recordActionItem.ActionItemResponses == null)
+            if (_actionItem.ActionItemResponses == null)
             {
-                _viewModel.ResponsesReceived = new List<RecordActionItemResponse>();
+                _viewModel.ResponsesReceived = new List<ActionItemResponse>();
             }
             else
             {
-                _viewModel.ResponsesReceived = _recordActionItem.ActionItemResponses;
+                _viewModel.ResponsesReceived = _actionItem.ActionItemResponses;
             }
         }
 
         /// <summary>
-        /// Populates the <see cref="RecordActionItemStatusViewModel.CanRespond"/> property.
+        /// Populates the <see cref="ActionItemStatusViewModel.CanRespond"/> property.
         /// </summary>
         private void PopulateCanRespond()
         {
             var canRespond = true;
 
             // Ensure the item is accepting responses.
-            if (_recordActionItem.AcceptingResponses == false)
+            if (_actionItem.AcceptingResponses == false)
             {
                 canRespond = false;
             }
 
             // Ensure the user has the correct permission to respond to the item.
             if (_permissionChecker.HasPermission(
-                _recordActionItem.Meeting.Group.GetAccount(_currentUser),
+                _actionItem.Meeting.Group.GetAccount(_currentUser),
                 Permission.MeetingsActionItemResponse) == false)
             {
                 canRespond = false;
             }
 
             // Ensure the user's participating entity has not self-exempted.
-            if (_recordActionItem.SelfExemptedActionees.Contains(_currentUser.GetParticipatingEntity()))
+            if (_actionItem.SelfExemptedActionees.Contains(_currentUser.GetParticipatingEntity()))
             {
                 canRespond = false;
             }
 
             // Ensure the user's participating entity is an included actionee.
-            if (_recordActionItem.IncludeAllActionees == false
-                && _recordActionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
+            if (_actionItem.IncludeAllActionees == false
+                && _actionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
             {
                 canRespond = false;
             }
