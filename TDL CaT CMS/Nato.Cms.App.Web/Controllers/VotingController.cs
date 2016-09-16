@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .Get(revisionVotingPeriodLink => revisionVotingPeriodLink.Revision.Id == viewModel.RevisionId)
                         .Single();
 
-                    linkToUpdate.End = viewModel.End.AddDays(1).AddSeconds(-1);
+                    linkToUpdate.End = viewModel.End.ToEndOfDay();
 
                     _revisionVotingPeriodLinkService.Save(linkToUpdate);
                     result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
