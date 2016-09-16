@@ -430,6 +430,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         }
 
         /// <summary>
+        /// Creates a mock <see cref="GenericRepository{AgendaItem}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<AgendaItem>> MockAgendaItemSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaItem>, AgendaItem>(
+                new List<AgendaItem> { AgendaItemModels.GetValidAgendaItem() });
+        }
+
+        /// <summary>
         /// Creates a mock <see cref="GenericRepository{Releasability}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
