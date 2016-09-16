@@ -98,6 +98,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<AgendaReferences> References { get; set; }
 
         public virtual ICollection<AgendaAction> MeetingActions { get; set; }
+            = new List<AgendaAction>();
 
         /// <summary>
         /// Gets or sets the list of <see cref="AgendaActionItem"/> that belong to this agenda item.
