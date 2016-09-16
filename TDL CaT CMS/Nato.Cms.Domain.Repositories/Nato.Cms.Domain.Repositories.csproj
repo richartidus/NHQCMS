@@ -121,9 +121,13 @@
     <Compile Include="Migrations\201609071615101_RefactorActionItems.Designer.cs">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201609151532512_RefactorActions.cs" />
-    <Compile Include="Migrations\201609151532512_RefactorActions.Designer.cs">
-      <DependentUpon>201609151532512_RefactorActions.cs</DependentUpon>
+    <Compile Include="Migrations\201609161621570_RemoveActions.cs" />
+    <Compile Include="Migrations\201609161621570_RemoveActions.Designer.cs">
+      <DependentUpon>201609161621570_RemoveActions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201609161626454_RefactorActions.cs" />
+    <Compile Include="Migrations\201609161626454_RefactorActions.Designer.cs">
+      <DependentUpon>201609161626454_RefactorActions.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -253,8 +257,11 @@
     <EmbeddedResource Include="Migrations\201609071615101_RefactorActionItems.resx">
       <DependentUpon>201609071615101_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201609151532512_RefactorActions.resx">
-      <DependentUpon>201609151532512_RefactorActions.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201609161621570_RemoveActions.resx">
+      <DependentUpon>201609161621570_RemoveActions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609161626454_RefactorActions.resx">
+      <DependentUpon>201609161626454_RefactorActions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
