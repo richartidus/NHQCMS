@@ -149,6 +149,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialItemViewModelTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialViewModelTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\NewModal\NewAgendaActionViewModelTests.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\NewModal\NewAgendaActionDomainModelBuilderTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialItemViewModelTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialViewModelTests.cs" />
     <Compile Include="Models\MilitaryServiceViewModelTests.cs" />
