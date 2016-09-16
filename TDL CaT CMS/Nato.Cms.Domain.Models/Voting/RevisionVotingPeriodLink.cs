@@ -30,16 +30,7 @@ namespace Nato.Cms.Domain.Models.Voting
 
             Revision = revision;
             VotingPeriod = votingPeriod;
-
-            if (startNow)
-            {
-                Start = DateTime.UtcNow;
-            }
-            else
-            {
-                Start = votingPeriod.PeriodStart;
-            }
-
+            Start = (startNow) ? DateTimeOffset.Now : votingPeriod.PeriodStart;
             End = votingPeriod.PeriodEnd;
         }
 
