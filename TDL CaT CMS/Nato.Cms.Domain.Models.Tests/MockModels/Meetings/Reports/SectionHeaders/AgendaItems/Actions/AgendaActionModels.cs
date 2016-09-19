@@ -17,6 +17,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             return new AgendaAction(id)
             {
                 Position = 1,
+                Description = "Test Action",
                 AgendaItem = AgendaItemModels.GetValidAgendaItem()
             };
         }

@@ -1,0 +1,46 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal
+{
+    /// <summary>
+    /// View model for updating an <see cref="AgendaAction"/>.
+    /// </summary>
+    public class UpdateAgendaActionViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UpdateAgendaActionViewModel"/> class.
+        /// </summary>
+        /// <param name="agendaAction">Action being updated.</param>
+        public UpdateAgendaActionViewModel(AgendaAction agendaAction)
+        {
+            if (agendaAction == null)
+            {
+                throw new ArgumentNullException(nameof(agendaAction));
+            }
+
+            Id = agendaAction.Id;
+            Description = agendaAction.Description;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UpdateAgendaActionViewModel"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for MVC model binding.</remarks>
+        public UpdateAgendaActionViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="AgendaAction"/> being edited.
+        /// </summary>
+        [Required]
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the description for the action.
+        /// </summary>
+        public string Description { get; set; }
+    }
+}
