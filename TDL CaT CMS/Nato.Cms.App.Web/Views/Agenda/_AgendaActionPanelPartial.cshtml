@@ -1,0 +1,61 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial.AgendaActionPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Actions</h3>
+</div>
+
+@if (Model.AgendaActions.Any() == false)
+{
+    <div class="panel-body">
+        <p>No actions exist for the selected agenda item.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.AgendaActions.First().Position)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaActions.First().Description)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var agendaAction in Model.AgendaActions)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => agendaAction.Position)</td>
+                    <td>@Html.DisplayFor(model => agendaAction.Description)</td>
+                    <td class="text-right">
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Action",
+                            "UpdateAgendaActionModal",
+                            "Agenda",
+                            new { id = agendaAction.Id },
+                            new { @class = "btn btn-default" })
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Action",
+                            "DeleteAgendaActionModal",
+                            "Agenda",
+                            new { id = agendaAction.Id },
+                            new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Action",
+        "NewAgendaActionModal",
+        "Agenda",
+        new { agendaItemId = Model.AgendaAgendaItemId },
+        new { @class = "btn btn-primary" })
+</div>

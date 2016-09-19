@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -19,6 +20,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -424,6 +426,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _agendaActionItemService.Delete(_agendaActionItemService.Get(viewModel.Id));
             return default(PartialViewResult);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="AgendaAction"/> entities associated with a
+        /// <see cref="AgendaItem"/>.
+        /// </summary>
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="AgendaAction"/> for the <see cref="AgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult AgendaActionPanel(int agendaAgendaItemId)
+        {
+            var viewModel = new AgendaActionPartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            return PartialView("_AgendaActionPanelPartial", viewModel);
         }
 
         /// <summary>
