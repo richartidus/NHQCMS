@@ -34,14 +34,14 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
             {
                 case ResolverIdSource.AccountId:
                     return new AccountResolver(_unitOfWork);
-                case ResolverIdSource.BaseActionItemId:
-                    return new BaseActionItemResolver(_unitOfWork);
                 case ResolverIdSource.AgendaItemId:
                     return new AgendaItemResolver(_unitOfWork);
                 case ResolverIdSource.AgendaReferenceId:
                     return new AgendaReferenceResolver(_unitOfWork);
                 case ResolverIdSource.BaseActionId:
                     return new BaseActionResolver(_unitOfWork);
+                case ResolverIdSource.BaseActionItemId:
+                    return new BaseActionItemResolver(_unitOfWork);
                 case ResolverIdSource.ChangeProposalGroupId:
                     return new ChangeProposalGroupResolver(_unitOfWork);
                 case ResolverIdSource.ChangeProposalId:
