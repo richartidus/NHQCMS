@@ -233,7 +233,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModel.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
-    <Compile Include="Models\ActionItemStatusList\RecordActionItemStatusViewModelBuilder.cs" />
+    <Compile Include="Models\ActionItemStatusList\ActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialItemViewModel.cs" />
@@ -748,7 +748,7 @@
     <Compile Include="Models\Documents\NewRevisionViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\FilterDocumentsViewModel.cs" />
-    <Compile Include="Models\ActionItemStatusList\RecordActionItemStatusViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusList\ActionItemStatusViewModel.cs" />
     <Compile Include="Models\AgendaItemResponseViewModel.cs" />
     <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Controllers\VotingController.cs" />
@@ -952,6 +952,8 @@
     <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
     <Content Include="Views\Releasability\Archived.cshtml" />
     <Content Include="Views\Releasability\Reinstate.cshtml" />
+    <Content Include="Views\NatoBody\Archived.cshtml" />
+    <Content Include="Views\NatoBody\Reinstate.cshtml" />
     <Content Include="Views\SupportStaff\Archived.cshtml" />
     <Content Include="Views\SupportStaff\Archive.cshtml" />
     <Content Include="Views\SupportStaff\Reinstate.cshtml" />
@@ -1237,7 +1239,7 @@
     <Content Include="Views\NatoAgency\Index.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Update.cshtml" />
-    <Content Include="Views\NatoBody\Delete.cshtml" />
+    <Content Include="Views\NatoBody\Archive.cshtml" />
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />

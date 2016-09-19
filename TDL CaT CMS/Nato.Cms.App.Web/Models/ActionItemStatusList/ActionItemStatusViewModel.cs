@@ -9,9 +9,9 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
     /// <summary>
-    /// View model for displaying the status of a single <see cref="RecordActionItem"/> in a list.
+    /// View model for displaying the status of a single <see cref="BaseActionItem"/> in a list.
     /// </summary>
-    public class RecordActionItemStatusViewModel
+    public class ActionItemStatusViewModel
     {
         /// <summary>
         /// Gets or sets the database ID of the item.
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// Gets or sets a list of received responses to the item.
         /// </summary>
         [DisplayName("Responses Received")]
-        public IEnumerable<RecordActionItemResponse> ResponsesReceived { get; set; }
+        public IEnumerable<ActionItemResponse> ResponsesReceived { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the user viewing the model can respond to the item.

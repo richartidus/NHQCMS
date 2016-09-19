@@ -5,6 +5,7 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -31,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 new Report(1)
                 {
-                    MeetingId = 8
+                    Meeting = MeetingModels.GetValidMeeting(8)
                 }
             };
             var listOfReportSectionHeaders = new List<ReportSectionHeader>

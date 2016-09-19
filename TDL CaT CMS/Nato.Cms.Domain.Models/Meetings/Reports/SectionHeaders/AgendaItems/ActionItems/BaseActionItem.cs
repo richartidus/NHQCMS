@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the number of this item within the <see cref="Report"/> of the <see cref="MeetingRaisedAt"/>.
+        /// Gets or sets the number of this item within the <see cref="Report"/> of <see cref="GetMeetingRaisedAt"/>.
         /// </summary>
         public int Number { get; set; }
 
@@ -168,6 +168,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = new List<DocumentOwner>();
 
         /// <summary>
+        /// Gets or sets the responses received by this item.
+        /// </summary>
+        public virtual ICollection<ActionItemResponse> ActionItemResponses { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the action item can have responses added to it.
+        /// </summary>
+        public abstract bool AcceptingResponses { get; }
+
+        /// <summary>
         /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
         /// <param name="actionee">Actionee that is self-exempting.</param>
@@ -199,7 +209,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// </summary>
         /// <param name="actionee">Actionee to include.</param>
         /// <remarks>
-        /// If actionee is currently in <see cref="BaseActionItem.SelfExemptedActionees"/> they will be removed.
+        /// If actionee is currently in <see cref="SelfExemptedActionees"/> they will be removed.
         /// </remarks>
         public void ExplictlyIncludeActionee(DocumentOwner actionee)
         {
@@ -216,7 +226,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Removes an actionee from <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// Removes an actionee from <see cref="ExplicitlyIncludedActionees"/>.
         /// </summary>
         /// <param name="actionee">The actionee to remove.</param>
         public void RemoveExplicitlyIncludedActionee(DocumentOwner actionee)
@@ -225,7 +235,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Removes all actionees in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// Removes all actionees in <see cref="ExplicitlyIncludedActionees"/>.
         /// </summary>
         private void RemoveAllExplicitlyIncludedActionees()
         {

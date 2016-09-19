@@ -30,12 +30,6 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The FK relating to a Meeting.
-        /// </summary>
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; set; }
-
-        /// <summary>
         /// A Meeting has one Report, a Report belongs to one Meeting.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
