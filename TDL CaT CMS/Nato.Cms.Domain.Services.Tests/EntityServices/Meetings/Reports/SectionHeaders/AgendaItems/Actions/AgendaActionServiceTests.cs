@@ -1,6 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -57,6 +61,125 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             {
                 Assert.AreEqual("agendaAction", exception.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AgendaActionService.Delete"/> updates the position of remaining
+        /// <see cref="AgendaAction"/> entities that belong to the same <see cref="AgendaItem"/>.
+        /// </summary>
+        [TestMethod]
+        public void Delete_RemainingActions_UpdatePositions()
+        {
+            // Create an agenda item that the actions will belong to.
+            var parentAgendaItem = AgendaItemModels.GetValidAgendaItem();
+
+            // Create the action that will be deleted with a lower position than an action that will not be deleted.
+            var agendaActionToDelete = AgendaActionModels.GetValidAgendaAction(1);
+            agendaActionToDelete.AgendaItem = parentAgendaItem;
+            agendaActionToDelete.Position = 1;
+
+            // Create the action that will have its position changed, since it is higher than the action being deleted.
+            var agendaActionToUpdate = AgendaActionModels.GetValidAgendaAction(2);
+            agendaActionToUpdate.AgendaItem = parentAgendaItem;
+            agendaActionToUpdate.Position = 2;
+
+            // Assign the actions to the agenda item so the navigation properties knows of them.
+            parentAgendaItem.MeetingActions = new List<AgendaAction>
+            {
+                agendaActionToDelete,
+                agendaActionToUpdate
+            };
+
+            // Create a mock repository using the items above.
+            var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<AgendaAction>, AgendaAction>(parentAgendaItem.MeetingActions);
+
+            // Create a unit of work using the repository, and create the service with it.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+            var agendaActionService = new AgendaActionService(mockUnitOfWork.Object);
+
+            // Delete the item to be deleted.
+            agendaActionService.Delete(agendaActionToDelete);
+
+            // Assert that the item left over has it's position updated and is saved to the data store.
+            Assert.AreEqual(agendaActionToDelete.Position, agendaActionToUpdate.Position);
+            agendaActionRepository.Verify(repository => repository.Save(agendaActionToUpdate));
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.Delete"/> rolls back the transaction if an exception occurs.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Exception_RollsBack()
+        {
+            // Create an agenda item that the actions will belong to.
+            var parentAgendaItem = AgendaItemModels.GetValidAgendaItem();
+
+            // Create the action that will be deleted with a lower position than an action that will not be deleted.
+            var agendaActionToDelete = AgendaActionModels.GetValidAgendaAction(1);
+            agendaActionToDelete.AgendaItem = parentAgendaItem;
+            agendaActionToDelete.Position = 1;
+
+            // Create the action that will have its position changed, since it is higher than the action being deleted.
+            var agendaActionToUpdate = AgendaActionModels.GetValidAgendaAction(2);
+            agendaActionToUpdate.AgendaItem = parentAgendaItem;
+            agendaActionToUpdate.Position = 2;
+
+            // Assign the actions to the agenda item so the navigation properties knows of them.
+            parentAgendaItem.MeetingActions = new List<AgendaAction>
+            {
+                agendaActionToDelete,
+                agendaActionToUpdate
+            };
+
+            // Create a mock repository using the items above.
+            var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<AgendaAction>, AgendaAction>(parentAgendaItem.MeetingActions);
+
+            // Create a mock transaction and add it to the repository so we can verify Rollback was called.
+            var mockTransaction = new Mock<ITransaction>();
+            agendaActionRepository.Setup(repositroy => repositroy.BeginTransaction()).Returns(mockTransaction.Object);
+
+            // Configure the repository to throw an exception so we can make rollback be called.
+            agendaActionRepository.Setup(repository => repository.Save(It.IsAny<AgendaAction>())).Throws<Exception>();
+
+            // Create a unit of work using the repository, and create the service with it.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+            var agendaActionService = new AgendaActionService(mockUnitOfWork.Object);
+
+            try
+            {
+                agendaActionService.Delete(agendaActionToDelete);
+            }
+            catch (Exception)
+            {
+                // Catch all exceptions since error handling code throws after the rollback.
+                // Verify rollback was performed.
+                mockTransaction.Verify(transaction => transaction.Rollback());
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.Delete"/> commits changes to the data store on success.
+        /// </summary>
+        [TestMethod]
+        public void Delete_Valid_Commits()
+        {
+            // Create a mock transaction and add it to a repository, so we can verify it was used.
+            var mockTransaction = new Mock<ITransaction>();
+            var agendaActionRepository = UnitOfWorkMocker.MockAgendaActionSetup();
+            agendaActionRepository.Setup(repository => repository.BeginTransaction()).Returns(mockTransaction.Object);
+
+            // Add the repository to the a unit of work and create a service with it.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+            var agendaActionService = new AgendaActionService(mockUnitOfWork.Object);
+
+            // Delete the agenda action and ensure commit was called.
+            agendaActionService.Delete(AgendaActionModels.GetValidAgendaAction());
+            mockTransaction.Verify(transaction => transaction.Commit());
         }
     }
 }

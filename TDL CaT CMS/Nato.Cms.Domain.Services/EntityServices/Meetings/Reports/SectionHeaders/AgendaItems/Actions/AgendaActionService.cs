@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 
@@ -29,9 +30,40 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                 throw new ArgumentNullException(nameof(agendaAction));
             }
 
-            UnitOfWork.GetRepository<AgendaAction>().Delete(agendaAction.Id);
+            using (var transaction = UnitOfWork.GetRepository<AgendaAction>().BeginTransaction())
+            {
+                try
+                {
+                    // Update positions that will remain to have the correct position values, then delete the action.
+                    ReduceHigherPositions(agendaAction);
+                    UnitOfWork.GetRepository<AgendaAction>().Delete(agendaAction.Id);
 
-            // TODO: Update positions of remaining items.
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Updates the position of remaining <see cref="AgendaAction"/> entities after one is deleted.
+        /// </summary>
+        /// <param name="actionBeingRemoved">The action being deleted.</param>
+        private void ReduceHigherPositions(AgendaAction actionBeingRemoved)
+        {
+            // Get all agenda actions in the same agenda item which have a higher position than the one passed in.
+            var higherActions = actionBeingRemoved.AgendaItem.MeetingActions.Where(agendaAction =>
+                agendaAction.Position > actionBeingRemoved.Position);
+
+            // Reduce the position of each higher action by one and save.
+            foreach (var higherAction in higherActions)
+            {
+                higherAction.Position--;
+                Save(higherAction);
+            }
         }
     }
 }
