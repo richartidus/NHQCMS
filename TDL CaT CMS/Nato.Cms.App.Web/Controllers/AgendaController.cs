@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -492,6 +493,50 @@ namespace Nato.Cms.App.Web.Controllers
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
                 result = PartialView("_NewAgendaActionModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaAction"/> to update.</param>
+        /// <returns>Modal contents with form to update an <see cref="AgendaAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateAgendaActionModal(int id)
+        {
+            var viewModel = new UpdateAgendaActionViewModel(_agendaActionService.Get(id));
+            return PartialView("_UpdateAgendaActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateAgendaActionModal(UpdateAgendaActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingAgendaAction = new UpdateAgendaActionDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaActionService.Save(updatingAgendaAction);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateAgendaActionModal", viewModel);
             }
 
             return result;

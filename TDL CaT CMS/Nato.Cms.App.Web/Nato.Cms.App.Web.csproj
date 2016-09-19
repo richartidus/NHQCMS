@@ -244,6 +244,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\NewModal\NewAgendaActionViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
@@ -960,6 +961,7 @@
     <Content Include="Views\Shared\_AjaxModalPartial.cshtml" />
     <Content Include="Views\Agenda\_AgendaActionPanelPartial.cshtml" />
     <Content Include="Views\Agenda\_NewAgendaActionModal.cshtml" />
+    <Content Include="Views\Agenda\_UpdateAgendaActionModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

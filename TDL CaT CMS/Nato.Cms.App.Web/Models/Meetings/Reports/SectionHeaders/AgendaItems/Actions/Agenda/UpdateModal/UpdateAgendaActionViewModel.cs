@@ -41,6 +41,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets or sets the description for the action.
         /// </summary>
+        [Required]
+        [MaxLength(BaseAction.DescriptionMaxLength, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
         public string Description { get; set; }
     }
 }
