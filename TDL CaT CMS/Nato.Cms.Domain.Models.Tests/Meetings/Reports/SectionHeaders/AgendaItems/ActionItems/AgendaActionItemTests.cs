@@ -1,6 +1,8 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
@@ -39,6 +41,67 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             actionItem.AgendaItem = expectedAgendaItem;
 
             Assert.AreEqual(expectedAgendaItem, actionItem.AgendaItem);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AgendaActionItem.AcceptingResponses"/> returns false if
+        /// <see cref="BaseActionItem.Deadline"/> is in the past.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_DeadlinePassed_False()
+        {
+            var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
+
+            // Set the deadline to be 1 day in the past.
+            actionItem.Deadline = DateTimeOffset.UtcNow.AddDays(-1);
+
+            Assert.IsFalse(actionItem.AcceptingResponses);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AgendaActionItem.AcceptingResponses"/> returns false if
+        /// <see cref="AgendaActionItem.Meeting"/> is closed.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_MeetingClosed_False()
+        {
+            var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
+
+            actionItem.Meeting.Status = MeetingStatus.Closed;
+
+            Assert.IsFalse(actionItem.AcceptingResponses);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AgendaActionItem.AcceptingResponses"/> returns false if
+        /// <see cref="AgendaActionItem.Meeting"/> has a <see cref="Report"/>.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_MeetingHasRecordOfMeeting_False()
+        {
+            var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
+
+            // Assign the meeting a report so it is in an invalid state.
+            actionItem.Meeting.RecordOfMeeting = ReportModels.GetValidReport();
+
+            Assert.IsFalse(actionItem.AcceptingResponses);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AgendaActionItem.AcceptingResponses"/> returns true if in a valid state to accept
+        /// responses.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_Accepting_True()
+        {
+            var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
+
+            // Configure the item so that it is accepting responses.
+            actionItem.Deadline = DateTimeOffset.UtcNow.AddDays(1);
+            actionItem.Meeting.Status = MeetingStatus.Open;
+            actionItem.Meeting.RecordOfMeeting = null;
+
+            Assert.IsTrue(actionItem.AcceptingResponses);
         }
     }
 }

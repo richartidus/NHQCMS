@@ -202,6 +202,7 @@
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
     <Compile Include="EntityServices\NationService.cs" />
+    <Compile Include="EntityServices\NatoBodyService.cs" />
     <Compile Include="EntityServices\NatoRankTitleService.cs" />
     <Compile Include="EntityServices\OfficeSymbolService.cs" />
     <Compile Include="EntityServices\ReleasabilityService.cs" />
@@ -258,9 +259,9 @@
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IRecordActionItemResponseWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemResponseWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardRecordActionItemResponseWriter.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemResponseWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AiStatusListWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />

@@ -16,13 +16,13 @@ using Nato.Cms.Domain.Services.PermissionService;
 namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 {
     /// <summary>
-    /// Unit tests for <see cref="RecordActionItemStatusViewModelBuilder"/>.
+    /// Unit tests for <see cref="ActionItemStatusViewModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class RecordActionItemStatusViewModelBuilderTests
+    public class ActionItemStatusViewModelBuilderTests
     {
         /// <summary>
-        /// Ensures that the constructor of <see cref="RecordActionItemStatusViewModelBuilder"/> throws if a null
+        /// Ensures that the constructor of <see cref="ActionItemStatusViewModelBuilder"/> throws if a null
         /// <see cref="PermissionChecker"/> is provided.
         /// </summary>
         [TestMethod]
@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         {
             try
             {
-                new RecordActionItemStatusViewModelBuilder(null);
+                new ActionItemStatusViewModelBuilder(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -40,14 +40,14 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> throws if
-        /// <see cref="RecordActionItemStatusViewModelBuilder.SetRecordActionItem"/> has been set to null.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> throws if
+        /// <see cref="ActionItemStatusViewModelBuilder.SetActionItem"/> has been set to null.
         /// </summary>
         [TestMethod]
-        public void Build_RecordActionItemNull_Throws()
+        public void Build_ActionItemNull_Throws()
         {
             var builder = NewValidBuilder();
-            builder.SetRecordActionItem(null);
+            builder.SetActionItem(null);
 
             try
             {
@@ -57,14 +57,14 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             catch (BuilderException exception)
             {
                 Assert.AreEqual(
-                    nameof(RecordActionItemStatusViewModelBuilder.SetRecordActionItem),
+                    nameof(ActionItemStatusViewModelBuilder.SetActionItem),
                     exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> throws if
-        /// <see cref="RecordActionItemStatusViewModelBuilder.SetCurrentUser"/> has been set to null.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> throws if
+        /// <see cref="ActionItemStatusViewModelBuilder.SetCurrentUser"/> has been set to null.
         /// </summary>
         [TestMethod]
         public void Build_CurrentUserNull_Throws()
@@ -80,14 +80,14 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             catch (BuilderException exception)
             {
                 Assert.AreEqual(
-                    nameof(RecordActionItemStatusViewModelBuilder.SetCurrentUser),
+                    nameof(ActionItemStatusViewModelBuilder.SetCurrentUser),
                     exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly populates fields that
-        /// are from the item provided to <see cref="RecordActionItemStatusViewModelBuilder.SetRecordActionItem"/>.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly populates fields that
+        /// are from the item provided to <see cref="ActionItemStatusViewModelBuilder.SetActionItem"/>.
         /// </summary>
         [TestMethod]
         public void Build_Valid_SetsActionItemProperties()
@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             var domainModel = RecordActionItemModels.GetValidRecordActionItem();
             var builder = NewValidBuilder();
 
-            builder.SetRecordActionItem(domainModel);
+            builder.SetActionItem(domainModel);
             var viewModel = builder.Build();
 
             Assert.AreEqual(domainModel.Id, viewModel.Id);
@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly converts included
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly converts included
         /// actionees to a list of <see cref="ActioneeViewModel"/> in the view model.
         /// </summary>
         [TestMethod]
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             var builder = NewValidBuilder();
 
             // Build the view model.
-            builder.SetRecordActionItem(domainModel);
+            builder.SetActionItem(domainModel);
             var viewModel = builder.Build();
 
             // Assert view model contains all the domain models.
@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly converts exempt
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly converts exempt
         /// actionees to a list of <see cref="ActioneeViewModel"/> in the view model.
         /// </summary>
         [TestMethod]
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             var builder = NewValidBuilder();
 
             // Build the view model.
-            builder.SetRecordActionItem(domainModel);
+            builder.SetActionItem(domainModel);
             var viewModel = builder.Build();
 
             // Assert view model contains all the domain models.
@@ -185,29 +185,29 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="RecordActionItemStatusViewModel.CanRespond"/> if the user can respond.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="ActionItemStatusViewModel.CanRespond"/> if the user can respond.
         /// </summary>
         [TestMethod]
         public void Build_CanRespond_SetsCanRespondTrue()
         {
             var builder = NewValidBuilder();
 
-            // Gets the record action item and sets include all actionees to true, making it so the user can respond.
-            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            recordActionItem.IncludeAllActionees = true;
+            // Gets the action item and sets include all actionees to true, making it so the user can respond.
+            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
+            actionItem.IncludeAllActionees = true;
 
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())
-                .SetRecordActionItem(recordActionItem)
+                .SetActionItem(actionItem)
                 .Build();
 
             Assert.IsTrue(viewModel.CanRespond);
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="RecordActionItemStatusViewModel.CanRespond"/> if the user can not respond.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="ActionItemStatusViewModel.CanRespond"/> if the user can not respond.
         /// </summary>
         [TestMethod]
         public void Build_UserWithoutPermission_SetsCanRespondFalse()
@@ -221,11 +221,11 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
                 .Returns(false);
 
             // Create builder using above permission checker.
-            var builder = new RecordActionItemStatusViewModelBuilder(mockPermissionChecker.Object);
+            var builder = new ActionItemStatusViewModelBuilder(mockPermissionChecker.Object);
 
             // Build the view model.
             var viewModel = builder
-                .SetRecordActionItem(RecordActionItemModels.GetValidRecordActionItem())
+                .SetActionItem(RecordActionItemModels.GetValidRecordActionItem())
                 .SetCurrentUser(UserModels.GetValidUser())
                 .Build();
 
@@ -234,8 +234,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="RecordActionItemStatusViewModel.CanRespond"/> to false if the user's participating entity is not
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="ActionItemStatusViewModel.CanRespond"/> to false if the user's participating entity is not
         /// an included actionee.
         /// </summary>
         [TestMethod]
@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Build the view model.
             var viewModel = builder
                 .SetCurrentUser(exemptUser)
-                .SetRecordActionItem(actionItem)
+                .SetActionItem(actionItem)
                 .Build();
 
             // Assert CanRespond is false.
@@ -260,8 +260,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="RecordActionItemStatusViewModel.CanRespond"/> if the item is not accepting responses.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="ActionItemStatusViewModel.CanRespond"/> if the item is not accepting responses.
         /// </summary>
         [TestMethod]
         public void Build_ItemNotAcceptingResponses_SetsCanRespondFalse()
@@ -270,19 +270,19 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Create an action item and set it to closed (this marks it as not accepting responses).
             var closedActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            closedActionItem.State = RecordActionItemState.Closed;
+            closedActionItem.State = ActionItemState.Closed;
 
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())
-                .SetRecordActionItem(closedActionItem)
+                .SetActionItem(closedActionItem)
                 .Build();
 
             Assert.IsFalse(viewModel.CanRespond);
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="RecordActionItemStatusViewModel.ResponsesReceived"/> to an empty list if there are no responses.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="ActionItemStatusViewModel.ResponsesReceived"/> to an empty list if there are no responses.
         /// </summary>
         [TestMethod]
         public void Build_ItemHasNoResponses_NotNull()
@@ -296,7 +296,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Build the view model using the item created above.
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())
-                .SetRecordActionItem(actionItem)
+                .SetActionItem(actionItem)
                 .Build();
 
             // Assert the response is in the view model.
@@ -304,8 +304,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="RecordActionItemStatusViewModel.ResponsesReceived"/> if the item has existing responses.
+        /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="ActionItemStatusViewModel.ResponsesReceived"/> if the item has existing responses.
         /// </summary>
         [TestMethod]
         public void Build_ItemHasResponses_SetsResponses()
@@ -314,21 +314,21 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Get a valid item and clear its responses so only added test responses are tested.
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-            actionItem.ActionItemResponses = new List<RecordActionItemResponse>();
+            actionItem.ActionItemResponses = new List<ActionItemResponse>();
 
             // Create and add the response we expect to be in the model.
-            var expectedResponse = new RecordActionItemResponse
+            var expectedResponse = new ActionItemResponse
             {
                 CreatedBy = UserModels.GetValidUser(),
                 Revision = RevisionModels.GetValidRevision(),
-                RecordActionItem = actionItem
+                ActionItem = actionItem
             };
             actionItem.ActionItemResponses.Add(expectedResponse);
 
             // Build the view model using the item created above.
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())
-                .SetRecordActionItem(actionItem)
+                .SetActionItem(actionItem)
                 .Build();
 
             // Assert the response is in the view model.
@@ -336,10 +336,10 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
-        /// Gets a builder in a valid state to call <see cref="RecordActionItemStatusViewModelBuilder.Build"/>.
+        /// Gets a builder in a valid state to call <see cref="ActionItemStatusViewModelBuilder.Build"/>.
         /// </summary>
         /// <returns>Valid builder that has been set up.</returns>
-        private static RecordActionItemStatusViewModelBuilder NewValidBuilder()
+        private static ActionItemStatusViewModelBuilder NewValidBuilder()
         {
             // Create permission checker service that will be used by the builder. Set all users to have permission for
             // testing.
@@ -351,10 +351,10 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
                 .Returns(true);
 
             // Create builder using above permission checker service.
-            var validBuilder = new RecordActionItemStatusViewModelBuilder(mockPermissionChecker.Object);
+            var validBuilder = new ActionItemStatusViewModelBuilder(mockPermissionChecker.Object);
 
             // Set the builder up.
-            validBuilder.SetRecordActionItem(RecordActionItemModels.GetValidRecordActionItem());
+            validBuilder.SetActionItem(RecordActionItemModels.GetValidRecordActionItem());
             validBuilder.SetCurrentUser(UserModels.GetValidUser());
 
             return validBuilder;

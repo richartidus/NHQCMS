@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = default(int);
             returnable = GetRepository<Report>()
-                .Get(rr => rr.MeetingId == meetingId)
+                .Get(rr => rr.Meeting.Id == meetingId)
                 .Select(rr => rr.Id)
                 .FirstOrDefault();
             return returnable;
@@ -868,7 +868,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateReport(Report report)
         {
             var agendaSectionHeaders = GetRepository<SectionHeader>()
-                .Get(sh => sh.MeetingId == report.MeetingId);
+                .Get(sh => sh.MeetingId == report.Meeting.Id);
             var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
             report.ReportSectionHeaders = sectionHeaders.ToList();
             GetRepository<Report>().Save(report);
@@ -1035,7 +1035,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<Agenda>().Save(agenda);
 
                     var report = new Report();
-                    report.MeetingId = id;
+                    report.Meeting = meeting;
                     GetRepository<Report>().Save(report);
                     PopulateReport(report);
                     reportId = report.Id;

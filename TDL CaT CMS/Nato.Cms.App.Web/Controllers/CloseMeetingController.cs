@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     // action items.
                     foreach (var recordActionItem in reportAgendaItem.RecordActionItems.Where(
-                        recordActionItem => recordActionItem.State == RecordActionItemState.Open))
+                        recordActionItem => recordActionItem.State == ActionItemState.Open))
                     {
                         // Create the base item and set properties.
                         var agendaActionItem = new AgendaActionItem

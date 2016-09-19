@@ -1,4 +1,7 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -18,7 +21,7 @@ namespace Nato.Cms.Domain.Models
         public const string AbbreviationCharactersRegex = "^[A-Z]+$";
 
         /// <summary>
-        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
         /// </summary>
         public const string NameCharactersRegex = "^[a-zA-Z0-9 ]+$";
 
@@ -48,7 +51,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Gets or sets the associated <see cref="NatoAgency"/> entities.
+        /// </summary>
+        public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
 
@@ -74,6 +82,15 @@ namespace Nato.Cms.Domain.Models
         public override string ToString()
         {
             return Name;
+        }
+
+        /// <summary>
+        /// Ensures that the NATO Body can be archived.
+        /// </summary>
+        /// <returns>Boolean value indicating whether the NATO Body can be archived.</returns>
+        public bool CanArchive()
+        {
+            return NatoAgencies.All(agency => agency.Archived);
         }
     }
 }

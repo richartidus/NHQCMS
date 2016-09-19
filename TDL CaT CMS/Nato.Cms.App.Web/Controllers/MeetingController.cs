@@ -697,7 +697,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnable = default(int);
             returnable = GetRepository<Report>()
-                .Get(rr => rr.MeetingId == meetingId)
+                .Get(rr => rr.Meeting.Id == meetingId)
                 .Select(rr => rr.Id)
                 .FirstOrDefault();
             return returnable;

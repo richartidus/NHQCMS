@@ -9,12 +9,36 @@ namespace Nato.Cms.App.Web.Models
     public class NatoBodyViewModel
     {
         /// <summary>
-        /// Database Id of the Nato Body
+        /// Initializes a new instance of the <see cref="NatoBodyViewModel"/> class.
+        /// </summary>
+        /// <param name="natoBody">The Nato Body to construct the view model from.</param>
+        public NatoBodyViewModel(NatoBody natoBody)
+        {
+            Id = natoBody.Id;
+            Name = natoBody.Name;
+            Abbreviation = natoBody.Abbreviation;
+            CanArchive = natoBody.CanArchive();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoBodyViewModel"/> class.
+        /// </summary>
+        public NatoBodyViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether a <see cref="NatoBody"/> can be archived.
+        /// </summary>
+        public bool CanArchive { get; set; }
+
+        /// <summary>
+        /// Gets or sets the database Id of the Nato Body
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Name of the Nato Body
+        /// Gets or sets the name of the Nato Body
         /// </summary>
         [Required]
         [RegularExpression(
@@ -23,7 +47,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Abbreviation of the NATO body
+        /// Gets or sets the abbreviation of the NATO body
         /// </summary>
         [Required]
         [StringLength(NatoBody.AbbreviationLength)]
@@ -31,5 +55,17 @@ namespace Nato.Cms.App.Web.Models
             NatoBody.AbbreviationCharactersRegex,
             ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Return the view model as a <see cref="NatoBody"/> domain model.
+        /// </summary>
+        /// <returns><see cref="NatoBody"/> domain model, constrcuted from the view model.</returns>
+        public NatoBody ToDomainModel()
+        {
+            return new NatoBody(Name, Id)
+            {
+                Abbreviation = Abbreviation
+            };
+        }
     }
 }

@@ -68,6 +68,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the current state of the item.
         /// </summary>
-        public RecordActionItemState State { get; private set; }
+        public ActionItemState State { get; private set; }
     }
 }
