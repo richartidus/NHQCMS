@@ -1131,9 +1131,6 @@
     <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
     <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
     <Content Include="Views\Agenda\Manage.cshtml" />
-    <Content Include="Views\Agenda\_ActionItems.cshtml" />
-    <Content Include="Views\Agenda\_Actions.cshtml" />
-    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
     <Content Include="Views\Agenda\_AgendaItems.cshtml" />
     <Content Include="Views\Agenda\_EditAction.cshtml" />
     <Content Include="Views\Agenda\_Reference.cshtml" />

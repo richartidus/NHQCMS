@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
@@ -17,7 +16,6 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -336,27 +334,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the next position for the Agenda Action.
-        /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaItemId)]
-        public JsonResult GetNextActionPosition(int id)
-        {
-            var model = GetRepository<AgendaAction>().Get(ai => ai.AgendaItem.Id == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
-            }
-
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Gets the partial panel used to display <see cref="AgendaActionItem"/> entities associated with a
         /// <see cref="AgendaItem"/>.
         /// </summary>
@@ -539,151 +516,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Responsible for the Actions section.
-        /// </summary>
-        /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
-        /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
-        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
-        {
-            var returnable = default(ActionResult);
-            var viewModel = new List<AgendaActionViewModel>();
-            var allItems = GetRepository<AgendaAction>().Get();
-            var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
-
-            foreach (var item in query)
-            {
-                viewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = (int)AgendaItemId,
-                        Description = item.Description,
-                        Id = item.Id,
-                        Order = item.Position
-                    });
-            }
-
-            if (viewModel.Count > 0)
-            {
-                viewModel = viewModel.OrderBy(m => m.Order).ToList();
-                returnable = PartialView("_Actions", viewModel);
-            }
-            else
-            {
-                returnable = PartialView("_ActionsBlank");
-            }
-
-            ViewBag.MaximumLength = MeetingManagementConstants.MaximumLength;
-
-            return returnable;
-        }
-
-        /// <summary>
-        /// Returns a list of Agenda Actions based on the Agenda Item Relationship.
-        /// Given <paramref name="AgendaItemId"/>, select from query items that match.
-        /// </summary>
-        /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
-        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(
-            IEnumerable<AgendaAction> query,
-            int agendaItemId)
-        {
-            return query.Where(a => a.AgendaItem.Id == agendaItemId);
-        }
-
-        /// <summary>
-        /// Adds a new Action pertaining to an Agenda to the database.
-        /// </summary>
-        /// <param name="postData">All required parameters of the AgendaActionViewModel object.</param>
-        /// <returns>JSON which contains whether or not the update was successful (and any exception message).</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Agenda_Item_Id", ResolverIdSource.AgendaItemId)]
-        public JsonResult SaveAction(AgendaActionViewModel postData)
-        {
-            var success = default(bool);
-            var exception = default(string);
-            var agendaAction = default(AgendaAction);
-
-            try
-            {
-                var targetAgendaItem = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id);
-                var group = targetAgendaItem.Section_Header.Meeting.Group;
-
-                if (!GetCurrentUser().GetActiveGroups().Contains(group))
-                {
-                    throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-                }
-
-                agendaAction = new AgendaAction(postData.Id)
-                {
-                    AgendaItem = targetAgendaItem,
-                    Description = postData.Description,
-                    Position = postData.Order
-                };
-
-                GetRepository<AgendaAction>().Save(agendaAction);
-                success = true;
-            }
-            catch (Exception ex)
-            {
-                success = false;
-                exception = ex.Message;
-            }
-
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Call to load up a view for editing an existing Action.
-        /// </summary>
-        /// <param name="id">The unique identifier of the object to be updated.</param>
-        /// <returns>Partial view with the model existing populated with the existing properties.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaActionId)]
-        public PartialViewResult EditAction(int id)
-        {
-            var ActionToBeEdited = GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
-            var ViewModel = new List<AgendaActionViewModel>();
-            foreach (var item in ActionToBeEdited)
-            {
-                ViewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = item.AgendaItem.Id,
-                        Description = item.Description,
-                        Id = item.Id,
-                        Order = item.Position
-                    });
-            }
-
-            return PartialView("_EditAction", ViewModel);
-        }
-
-        /// <summary>
-        /// Used for deleting an Action from the Database.
-        /// </summary>
-        /// <param name="id">The Id of the Action that we want to delete.</param>
-        /// <returns>JSON object with two properties; Error is only populated when success = false.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaActionId)]
-        public JsonResult DeleteAction(int id)
-        {
-            var success = default(bool);
-            var error = default(string);
-            try
-            {
-                GetRepository<AgendaAction>().Delete(id);
-                success = true;
-            }
-            catch (Exception ex)
-            {
-                success = false;
-                error = ex.Message;
-            }
-
-            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
