@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -11,9 +12,12 @@ namespace Nato.Cms.App.Web.Filters
 
         AgendaItemId,
 
-        AgendaActionId,
-
         AgendaReferenceId,
+
+        /// <summary>
+        /// Resolves from a <see cref="BaseAction"/> ID.
+        /// </summary>
+        BaseActionId,
 
         BaseActionItemId,
 
@@ -34,8 +38,6 @@ namespace Nato.Cms.App.Web.Filters
         MovementId,
 
         ReportId,
-
-        ReportActionId,
 
         ReportAgendaItemId,
 

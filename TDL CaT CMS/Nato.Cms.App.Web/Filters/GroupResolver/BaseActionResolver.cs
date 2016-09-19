@@ -5,15 +5,15 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Filters.GroupResolver
 {
     /// <summary>
-    /// Gets the <see cref="Group"/> from an <see cref="AgendaAction"/>.
+    /// Gets the <see cref="Group"/> from a <see cref="BaseAction"/>.
     /// </summary>
-    internal class AgendaActionResolver : BaseGroupResolver
+    internal class BaseActionResolver : BaseGroupResolver
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AgendaActionResolver"/> class.
+        /// Initializes a new instance of the <see cref="BaseActionResolver"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use when resolving <see cref="Group"/> from database.</param>
-        public AgendaActionResolver(UnitOfWork unitOfWork)
+        public BaseActionResolver(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }
@@ -25,8 +25,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var agendaAction = UnitOfWork.GetRepository<AgendaAction>().Get(sourceObjectId);
-            return agendaAction.AgendaItem.Section_Header.Meeting.Group;
+            var agendaAction = UnitOfWork.GetRepository<BaseAction>().Get(sourceObjectId);
+            return agendaAction.Meeting.Group;
         }
     }
 }

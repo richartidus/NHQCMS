@@ -644,13 +644,12 @@
     <Compile Include="Filters\GroupResolver\BaseActionItemResolver.cs" />
     <Compile Include="Filters\GroupResolver\MovementResolver.cs" />
     <Compile Include="Filters\GroupResolver\ReportSectionHeaderResolver.cs" />
-    <Compile Include="Filters\GroupResolver\ReportActionResolver.cs" />
     <Compile Include="Filters\GroupResolver\AccountResolver.cs" />
     <Compile Include="Filters\GroupResolver\ReportReferenceResolver.cs" />
     <Compile Include="Filters\GroupResolver\ReportAgendaItemResolver.cs" />
     <Compile Include="Filters\GroupResolver\RevisionResolver.cs" />
     <Compile Include="Filters\GroupResolver\AgendaReferenceResolver.cs" />
-    <Compile Include="Filters\GroupResolver\AgendaActionResolver.cs" />
+    <Compile Include="Filters\GroupResolver\BaseActionResolver.cs" />
     <Compile Include="Filters\GroupResolver\AgendaItemResolver.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalGroupResolver.cs" />
     <Compile Include="Filters\GroupResolver\GroupResolverFactory.cs" />

@@ -782,7 +782,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
         public JsonResult DecreaseActionPosition(ReportActionsViewModel viewModel)
         {
             var minimumOrderValue = 1;
@@ -847,7 +847,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
         public JsonResult IncreaseActionPosition(ReportActionsViewModel viewModel)
         {
             var incrementValue = 1;
@@ -915,7 +915,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
         public JsonResult StrikeAction(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -943,7 +943,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <param name="setting"></param>
         /// <returns></returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
         private RecordAction MarkActionAsStrikedThrough(int id, bool setting)
         {
             var action = GetRepository<RecordAction>()
@@ -1254,7 +1254,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
         public JsonResult AddMeetingActionToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();
