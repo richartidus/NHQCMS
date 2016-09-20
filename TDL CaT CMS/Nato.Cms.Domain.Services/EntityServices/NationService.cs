@@ -27,19 +27,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(Nation nation, Dictionary<string, string> modelErrors)
         {
+            base.Validate(nation, modelErrors);
             if (IsCommunitySelected(nation) == false)
             {
                 modelErrors.Add(nameof(nation.Communities), "A nation must have at least one Community associated.");
-            }
-
-            if (NameExists(nation))
-            {
-                modelErrors.Add(nameof(nation.Name), $"The {nameof(nation.Name)} '{nation.Name}' already exists.");
-            }
-
-            if (AbbreviationExists(nation))
-            {
-                modelErrors.Add(nameof(nation.Abbreviation), $"The {nameof(nation.Abbreviation)} '{nation.Abbreviation}' already exists.");
             }
 
             if (ShortAbbreviationExists(nation))
@@ -56,30 +47,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private bool IsCommunitySelected(Nation nation)
         {
             return nation.Communities.Any();
-        }
-
-        /// <summary>
-        /// Checks if the <see cref="DocumentOwner.Name"/> is unique within the data store.
-        /// </summary>
-        /// <param name="nation"><see cref="Nation"/> to check for.</param>
-        /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Name"/> value, false otherwise.</returns>
-        private bool NameExists(Nation nation)
-        {
-            return UnitOfWork.GetRepository<DocumentOwner>()
-                  .Get(repoNation => repoNation.Id != nation.Id, true)
-                  .Any(repoNation => string.Equals(repoNation.Name, nation.Name, StringComparison.CurrentCultureIgnoreCase));
-        }
-
-        /// <summary>
-        /// Checks if the <see cref="DocumentOwner.Abbreviation"/> is unique within the data store.
-        /// </summary>
-        /// <param name="nation"><see cref="Nation"/> to check for.</param>
-        /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Abbreviation"/> value, false otherwise.</returns>
-        private bool AbbreviationExists(Nation nation)
-        {
-            return UnitOfWork.GetRepository<DocumentOwner>()
-                .Get(repoNation => repoNation.Id != nation.Id, true)
-                .Any(repoNation => string.Equals(repoNation.Abbreviation, nation.Abbreviation, StringComparison.CurrentCultureIgnoreCase));
         }
 
         /// <summary>

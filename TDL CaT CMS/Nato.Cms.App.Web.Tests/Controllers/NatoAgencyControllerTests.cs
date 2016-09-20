@@ -10,6 +10,8 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
@@ -98,7 +100,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             repo.Setup(r => r.Get(false)).Throws(exception);
             var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
-            var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
+            var controller = new NatoAgencyController(MockObject.Get<ILogger>(), MockObject.Get<UnitOfWork>());
             RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
             Assert.AreEqual(
                 exception.Message,
@@ -131,7 +133,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Get(It.IsAny<int>())).Throws(exception);
             var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
 
-            var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
+            var controller = new NatoAgencyController(MockObject.Get<ILogger>(), MockObject.Get<UnitOfWork>());
 
             RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(0));
             Assert.AreEqual(
@@ -158,7 +160,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                         new NatoBody("Allied Command Transformations", 2)
                     });
 
-            var controller = new NatoAgencyController(agencyRepo.Object, documentOwnerRepo.Object);
+            var controller = new NatoAgencyController(MockObject.Get<ILogger>(), MockObject.Get<UnitOfWork>());
 
             return controller;
         }
