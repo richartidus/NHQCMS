@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -51,53 +50,30 @@ namespace Nato.Cms.App.Web.Controllers
         private GenericRepository<DocumentOwner> DocumentOwnerRepository => UnitOfWork.GetRepository<DocumentOwner>();
 
         /// <summary>
-        /// Returns view with all the agencies currently stored
+        /// Returns view with all the <see cref="NatoAgency"/> entities currently stored.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View containing <see cref="NatoAgency"/> entities.</returns>
         [HttpGet]
         public ActionResult Index()
         {
-            IEnumerable<NatoAgencyViewModel> agencies = new List<NatoAgencyViewModel>();
-            try
-            {
-                agencies = AgencyRepository.Get()
-                    .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-            }
+            var agencies = AgencyRepository.Get()
+                .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
 
             return View(agencies);
         }
 
         /// <summary>
-        /// Gets the details of the Nato Agency
+        /// Gets the view for updating a <see cref="NatoAgency"/> entity.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Id of the <see cref="NatoAgency"/> entity to update.</param>
+        /// <returns>View for updating a <see cref="NatoAgency"/> entity.</returns>
         [HttpGet]
         public ActionResult Update(int id)
         {
-            ActionResult view;
+            var domainModel = _natoAgencyService.Get(id);
+            var updateViewModel = _viewModelBuilder.WithDomainModel(domainModel).Build();
 
-            try
-            {
-                var domainModel = _natoAgencyService.Get(id);
-                view = View(_viewModelBuilder.WithDomainModel(domainModel).Build());
-            }
-            catch (EntityNotFoundException)
-            {
-                ModelState.AddModelError(string.Empty, "NATO Agency not found");
-                view = View();
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-                view = View();
-            }
-
-            return view;
+            return View(updateViewModel);
         }
 
         /// <summary>
@@ -135,9 +111,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns view to create new Agency
+        /// Returns view to create a new <see cref="NatoAgency"/>.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View for creating a new <see cref="NatoAgency"/> entity.</returns>
         [HttpGet]
         public ActionResult New()
         {
@@ -179,62 +155,32 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return view for archiving an Agency
+        /// Return view for archiving a <see cref="NatoAgency"/>.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Id of the <see cref="NatoAgency"/> to archive.</param>
+        /// <returns>View for archiving a <see cref="NatoAgency"/>.</returns>
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            ActionResult view;
+            var unarchivedNatoAgency = _natoAgencyService.Get(id);
+            _natoAgencyService.Archive(unarchivedNatoAgency);
 
-            try
-            {
-                var agency = AgencyRepository.Get(id);
-                view = View(_viewModelBuilder.WithDomainModel(agency).Build());
-            }
-            catch (EntityNotFoundException)
-            {
-                ModelState.AddModelError(string.Empty, "NATO agency not found");
-                view = View();
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-                view = View();
-            }
-
-            return view;
+            return RedirectToAction("Index");
         }
 
         /// <summary>
-        ///
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">Details of the symbol to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Archive(NatoAgencyViewModel model)
         {
-            ActionResult view;
+            var agency = AgencyRepository.Get(model.Id);
+            _natoAgencyService.Archive(agency);
 
-            try
-            {
-                var agency = AgencyRepository.Get(model.Id);
-                _natoAgencyService.Archive(agency);
-                view = RedirectToActionPermanent("Index");
-            }
-            catch (EntityNotFoundException)
-            {
-                ModelState.AddModelError(string.Empty, "NATO Agency not found");
-                view = View(model);
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-                view = View(model);
-            }
-
-            return view;
+            return RedirectToAction("Index");
         }
 
         /// <summary>
