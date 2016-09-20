@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NatoAgencies;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -21,7 +21,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with <see cref="NatoAgency"/> entities.
         /// </summary>
-        private NatoAgencyService _natoAgencyService;
+        private readonly NatoAgencyService _natoAgencyService;
+
+        /// <summary>
+        /// Builder for <see cref="NatoAgencyViewModel"/> entities.
+        /// </summary>
+        private readonly NatoAgencyViewModelBuilder _viewModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoAgencyController"/> class.
@@ -32,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _natoAgencyService = new NatoAgencyService(unitOfWork);
+            _viewModelBuilder = new NatoAgencyViewModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -55,7 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 agencies = AgencyRepository.Get()
-                    .Select(ConvertToViewModel);
+                    .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
             }
             catch (Exception exception)
             {
@@ -63,17 +69,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return View(agencies);
-        }
-
-        private NatoAgencyViewModel ConvertToViewModel(NatoAgency agency)
-        {
-            return new NatoAgencyViewModel()
-            {
-                Id = agency.Id,
-                Name = agency.Name,
-                SeniorBodyId = agency.SeniorNatoBody.Id,
-                SeniorBodyName = agency.SeniorNatoBody.Name,
-            };
         }
 
         /// <summary>
@@ -88,10 +83,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var agency = AgencyRepository.Get(id);
-                var model = ConvertToViewModel(agency);
-                PopulateViewModelSelectList(model);
-                view = View(model);
+                var domainModel = _natoAgencyService.Get(id);
+                view = View(_viewModelBuilder.WithDomainModel(domainModel).Build());
             }
             catch (EntityNotFoundException)
             {
@@ -131,13 +124,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     view = View(model);
                     ModelState.AddModelError(string.Empty, exception.Message);
-                    PopulateViewModelSelectList(model);
                 }
             }
             else
             {
                 view = View(model);
-                PopulateViewModelSelectList(model);
             }
 
             return view;
@@ -150,9 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var model = new NatoAgencyViewModel();
-            PopulateViewModelSelectList(model);
-            return View(model);
+            return View(_viewModelBuilder.Build());
         }
 
         /// <summary>
@@ -178,36 +167,15 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception exception)
                 {
                     view = View(model);
-                    PopulateViewModelSelectList(model);
                     ModelState.AddModelError(string.Empty, exception.Message);
                 }
             }
             else
             {
                 view = View(model);
-                PopulateViewModelSelectList(model);
             }
 
             return view;
-        }
-
-        /// <summary>
-        /// Populates the view model with the appropriate select list data
-        /// </summary>
-        /// <param name="model"></param>
-        private void PopulateViewModelSelectList(NatoAgencyViewModel model)
-        {
-            var natoBodies = DocumentOwnerRepository.Get<NatoBody>();
-
-            if (natoBodies.Any())
-            {
-                model.NatoBodies = new SelectList(natoBodies, "Id", "Name");
-            }
-            else
-            {
-                throw new ApplicationException(
-                    "No active NATO Bodies found. Required to make modifications to NATO Agency List");
-            }
         }
 
         /// <summary>
@@ -223,12 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var agency = AgencyRepository.Get(id);
-                var model = new NatoAgencyViewModel()
-                {
-                    Id = agency.Id,
-                    Name = agency.Name,
-                };
-                view = View(model);
+                view = View(_viewModelBuilder.WithDomainModel(agency).Build());
             }
             catch (EntityNotFoundException)
             {
@@ -257,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var agency = AgencyRepository.Get(model.Id);
-                AgencyRepository.Archive(agency.Id);
+                _natoAgencyService.Archive(agency);
                 view = RedirectToActionPermanent("Index");
             }
             catch (EntityNotFoundException)
@@ -283,7 +246,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var archivedViewModels = _natoAgencyService
                 .GetArchivedEntities()
-                .Select(agency => new NatoAgencyViewModel() { Name = agency.Name, Id = agency.Id, SeniorBodyName = agency.SeniorNatoBody.Name });
+                .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
 
             return View(archivedViewModels);
         }
