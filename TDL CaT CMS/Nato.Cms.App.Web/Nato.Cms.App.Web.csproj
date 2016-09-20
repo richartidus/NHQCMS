@@ -956,6 +956,7 @@
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
     <Content Include="Views\Shared\_AjaxModalPartial.cshtml" />
+    <Content Include="Views\NatoAgency\Archived.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
