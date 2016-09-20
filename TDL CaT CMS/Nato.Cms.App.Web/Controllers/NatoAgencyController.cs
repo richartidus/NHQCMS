@@ -7,6 +7,8 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -14,28 +16,33 @@ namespace Nato.Cms.App.Web.Controllers
     /// Handles requests from views for the NATO Agency object
     /// </summary>
     [RequireSuperUser]
-    public class NatoAgencyController : Controller
+    public class NatoAgencyController : CmsController
     {
         /// <summary>
-        /// Agency repository
+        /// Service for interaction with <see cref="NatoAgency"/> entities.
         /// </summary>
-        private readonly GenericRepository<NatoAgency> m_AgencyRepository;
+        private NatoAgencyService _natoService;
 
         /// <summary>
-        /// Document owner repository
+        /// Initializes a new instance of the <see cref="NatoAgencyController"/> class.
         /// </summary>
-        private readonly GenericRepository<DocumentOwner> m_documentOwnerRepository;
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public NatoAgencyController(
-            GenericRepository<NatoAgency> agencyRepository,
-            GenericRepository<DocumentOwner> documentOwner)
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public NatoAgencyController(ILogger logger, UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
-            m_AgencyRepository = agencyRepository;
-            m_documentOwnerRepository = documentOwner;
+            _natoService = new NatoAgencyService(unitOfWork);
         }
+
+        /// <summary>
+        /// Gets the repository for interaction with <see cref="NatoAgency"/> entities.
+        /// </summary>
+        private GenericRepository<NatoAgency> AgencyRepository => UnitOfWork.GetRepository<NatoAgency>();
+
+        /// <summary>
+        /// Gets the repository for interaction with <see cref="DocumentOwner"/> entities.
+        /// </summary>
+        private GenericRepository<DocumentOwner> DocumentOwnerRepository => UnitOfWork.GetRepository<DocumentOwner>();
 
         /// <summary>
         /// Returns view with all the agencies currently stored
@@ -47,7 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<NatoAgencyViewModel> agencies = new List<NatoAgencyViewModel>();
             try
             {
-                agencies = m_AgencyRepository.Get()
+                agencies = AgencyRepository.Get()
                     .Select(ConvertToViewModel);
             }
             catch (Exception exception)
@@ -81,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var agency = m_AgencyRepository.Get(id);
+                var agency = AgencyRepository.Get(id);
                 var model = ConvertToViewModel(agency);
                 PopulateViewModelSelectList(model);
                 view = View(model);
@@ -115,9 +122,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var body = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
+                    var body = DocumentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
                     var domainModel = new NatoAgency(model.Name, body, model.Id);
-                    m_AgencyRepository.Save(domainModel);
+                    AgencyRepository.Save(domainModel);
                     view = RedirectToActionPermanent("Index");
                 }
                 catch (Exception exception)
@@ -163,9 +170,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var natoBody = m_documentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
+                    var natoBody = DocumentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
                     var agency = new NatoAgency(model.Name, natoBody);
-                    m_AgencyRepository.Save(agency);
+                    AgencyRepository.Save(agency);
                     view = RedirectToActionPermanent("Index");
                 }
                 catch (Exception exception)
@@ -190,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"></param>
         private void PopulateViewModelSelectList(NatoAgencyViewModel model)
         {
-            var natoBodies = m_documentOwnerRepository.Get<NatoBody>();
+            var natoBodies = DocumentOwnerRepository.Get<NatoBody>();
 
             if (natoBodies.Any())
             {
@@ -215,7 +222,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var agency = m_AgencyRepository.Get(id);
+                var agency = AgencyRepository.Get(id);
                 var model = new NatoAgencyViewModel()
                 {
                     Id = agency.Id,
@@ -249,8 +256,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var agency = m_AgencyRepository.Get(model.Id);
-                m_AgencyRepository.Archive(agency.Id);
+                var agency = AgencyRepository.Get(model.Id);
+                AgencyRepository.Archive(agency.Id);
                 view = RedirectToActionPermanent("Index");
             }
             catch (EntityNotFoundException)
@@ -265,6 +272,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            return null;
         }
     }
 }
