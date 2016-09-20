@@ -287,5 +287,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(archivedViewModels);
         }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="NatoAgency"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="NatoAgency"/> to reinstate.</param>
+        /// <returns>Redirect to archived view on success.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var natoAgencyToReinstate = _natoAgencyService.Get(id, true);
+            var viewModel = _viewModelBuilder.WithDomainModel(natoAgencyToReinstate).Build();
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to resintate a <see cref="NatoAgency"/>.
+        /// </summary>
+        /// <param name="natoAgencyViewModel">View model containing details to reinstate a <see cref="NatoAgency"/>.</param>
+        /// <returns>Redirect to archived on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(NatoAgencyViewModel natoAgencyViewModel)
+        {
+            var natoAgencyToReinstate = _natoAgencyService.Get(natoAgencyViewModel.Id, true);
+            _natoAgencyService.Archive(natoAgencyToReinstate, false);
+
+            return RedirectToAction("Archived");
+        }
     }
 }
