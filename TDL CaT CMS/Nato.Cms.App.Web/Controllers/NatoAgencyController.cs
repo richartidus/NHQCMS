@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with <see cref="NatoAgency"/> entities.
         /// </summary>
-        private NatoAgencyService _natoService;
+        private NatoAgencyService _natoAgencyService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoAgencyController"/> class.
@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         public NatoAgencyController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _natoService = new NatoAgencyService(unitOfWork);
+            _natoAgencyService = new NatoAgencyService(unitOfWork);
         }
 
         /// <summary>
@@ -274,10 +274,18 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
+        /// <summary>
+        /// Retrieve the view for viewing archived <see cref="NatoAgency"/> entities.
+        /// </summary>
+        /// <returns>View for viewing archived <see cref="NatoAgency"/> entities.</returns>
         [HttpGet]
         public ActionResult Archived()
         {
-            return null;
+            var archivedViewModels = _natoAgencyService
+                .GetArchivedEntities()
+                .Select(agency => new NatoAgencyViewModel() { Name = agency.Name, Id = agency.Id, SeniorBodyName = agency.SeniorNatoBody.Name });
+
+            return View(archivedViewModels);
         }
     }
 }
