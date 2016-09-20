@@ -1,11 +1,11 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.NatoAgencies;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
@@ -28,6 +28,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly NatoAgencyViewModelBuilder _viewModelBuilder;
 
         /// <summary>
+        /// Builder for <see cref="NatoAgency"/> entities.
+        /// </summary>
+        private readonly NatoAgencyDomainModelBuilder _domainModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NatoAgencyController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -37,6 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _natoAgencyService = new NatoAgencyService(unitOfWork);
             _viewModelBuilder = new NatoAgencyViewModelBuilder(unitOfWork);
+            _domainModelBuilder = new NatoAgencyDomainModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -77,37 +83,36 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Updates NATO agency
+        /// Processes a request to update a <see cref="NatoAgency"/>.
         /// </summary>
-        /// <param name="model">Agency to update</param>
-        /// <returns></returns>
+        /// <param name="viewModel"><see cref="NatoAgency"/> to update.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NatoAgencyViewModel model)
+        public ActionResult Update(NatoAgencyViewModel viewModel)
         {
-            ActionResult view;
+            ActionResult result = View(_viewModelBuilder.WithViewModel(viewModel).Build());
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var body = DocumentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
-                    var domainModel = new NatoAgency(model.Name, body, model.Id);
-                    AgencyRepository.Save(domainModel);
-                    view = RedirectToActionPermanent("Index");
+                    var domainModelToUpdate = _natoAgencyService.Get(viewModel.Id);
+                    var updatedDomainModel = _domainModelBuilder
+                        .WithDomainModel(domainModelToUpdate)
+                        .WithViewModel(viewModel)
+                        .Build();
+
+                    _natoAgencyService.Save(updatedDomainModel);
+                    result = RedirectToAction("Index");
                 }
-                catch (Exception exception)
+                catch (ModelInvalidException exception)
                 {
-                    view = View(model);
-                    ModelState.AddModelError(string.Empty, exception.Message);
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
-            }
-            else
-            {
-                view = View(model);
             }
 
-            return view;
+            return result;
         }
 
         /// <summary>
@@ -121,37 +126,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates the new agency in the sytem
+        /// Processes a request to create a new <see cref="NatoAgency"/>.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="viewModel">Details to create the new <see cref="NatoAgency"/> from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(NatoAgencyViewModel model)
+        public ActionResult New(NatoAgencyViewModel viewModel)
         {
-            ActionResult view;
+            ActionResult result = View(_viewModelBuilder.WithViewModel(viewModel).Build());
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var natoBody = DocumentOwnerRepository.Get<NatoBody>(model.SeniorBodyId);
-                    var agency = new NatoAgency(model.Name, natoBody);
-                    AgencyRepository.Save(agency);
-                    view = RedirectToActionPermanent("Index");
+                    var domainModel = _domainModelBuilder.WithViewModel(viewModel).Build();
+                    _natoAgencyService.Save(domainModel);
+                    result = RedirectToAction("Index");
                 }
-                catch (Exception exception)
+                catch (ModelInvalidException exception)
                 {
-                    view = View(model);
-                    ModelState.AddModelError(string.Empty, exception.Message);
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
-            }
-            else
-            {
-                view = View(model);
             }
 
-            return view;
+            return result;
         }
 
         /// <summary>
