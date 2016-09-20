@@ -22,7 +22,7 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.Description)
-            @Html.TextAreaFor(model => model.Description, new { @class = "form-control" })
+            @Html.TextBoxFor(model => model.Description, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Description)
         </div>
     </div>
