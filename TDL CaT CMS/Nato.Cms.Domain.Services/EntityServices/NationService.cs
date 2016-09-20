@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <summary>
     /// Service for interacting with <see cref="Nation"/> entities.
     /// </summary>
-    public class NationService : BaseDbEntityService<Nation>
+    public class NationService : DocumentOwnerService<Nation>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NationService"/> class.
