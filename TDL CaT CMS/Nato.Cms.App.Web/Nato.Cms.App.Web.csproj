@@ -797,7 +797,7 @@
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
-    <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
