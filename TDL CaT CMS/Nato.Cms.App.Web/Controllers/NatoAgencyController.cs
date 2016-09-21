@@ -46,23 +46,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the repository for interaction with <see cref="NatoAgency"/> entities.
-        /// </summary>
-        private GenericRepository<NatoAgency> AgencyRepository => UnitOfWork.GetRepository<NatoAgency>();
-
-        /// <summary>
-        /// Gets the repository for interaction with <see cref="DocumentOwner"/> entities.
-        /// </summary>
-        private GenericRepository<DocumentOwner> DocumentOwnerRepository => UnitOfWork.GetRepository<DocumentOwner>();
-
-        /// <summary>
         /// Returns view with all the <see cref="NatoAgency"/> entities currently stored.
         /// </summary>
         /// <returns>View containing <see cref="NatoAgency"/> entities.</returns>
         [HttpGet]
         public ActionResult Index()
         {
-            var agencies = AgencyRepository.Get()
+            var agencies = _natoAgencyService.Get()
                 .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
 
             return View(agencies);
@@ -176,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(NatoAgencyViewModel model)
         {
-            var agency = AgencyRepository.Get(model.Id);
+            var agency = _natoAgencyService.Get(model.Id);
             _natoAgencyService.Archive(agency);
 
             return RedirectToAction("Index");

@@ -41,6 +41,16 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Returns all entities of type from the database.
+        /// </summary>
+        /// <param name="includeArchived">Whether results should include archived entities.</param>
+        /// <returns>IEnumerable of entities.</returns>
+        public virtual IEnumerable<T> Get(bool includeArchived = false)
+        {
+            return UnitOfWork.GetRepository<T>().Get(includeArchived);
+        }
+
+        /// <summary>
         /// Get all entities that are set to archived.
         /// </summary>
         /// <returns>All archived entities.</returns>

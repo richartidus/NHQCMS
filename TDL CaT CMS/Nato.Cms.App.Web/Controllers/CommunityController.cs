@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var communities = UnitOfWork.GetRepository<Community>().Get()
+            var communities = _communityService.Get()
                 .Select(community => new CommunityViewModel(community))
                 .OrderBy(community => community.Name);
 
