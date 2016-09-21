@@ -152,9 +152,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(int id)
         {
             var unarchivedNatoAgency = _natoAgencyService.Get(id);
-            _natoAgencyService.Archive(unarchivedNatoAgency);
+            var model = _viewModelBuilder.WithDomainModel(unarchivedNatoAgency).Build();
 
-            return RedirectToAction("Index");
+            return View(model);
         }
 
         /// <summary>
