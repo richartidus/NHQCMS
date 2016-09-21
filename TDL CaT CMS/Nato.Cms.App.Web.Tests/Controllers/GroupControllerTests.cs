@@ -115,7 +115,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = AccountRole.User
+                UserType = AccountRole.User,
+                Reason = "I need access."
             };
 
             var result = controller.Join(viewModel) as ViewResult;
