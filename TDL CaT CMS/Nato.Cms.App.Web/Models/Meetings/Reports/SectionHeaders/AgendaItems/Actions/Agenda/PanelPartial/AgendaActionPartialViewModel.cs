@@ -27,7 +27,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             if (agendaAgendaItem.MeetingActions != null)
             {
                 AgendaActions = agendaAgendaItem.MeetingActions
-                    .Select(agendaAction => new AgendaActionPartialItemViewModel(agendaAction));
+                    .Select(agendaAction => new AgendaActionPartialItemViewModel(agendaAction))
+                    .OrderBy(agendaAction => agendaAction.Position);
             }
         }
 
