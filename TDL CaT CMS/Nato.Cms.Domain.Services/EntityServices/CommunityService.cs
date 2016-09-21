@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="Community.Name"/> value, false otherwise.</returns>
         private bool NameExists(Community community)
         {
-            return UnitOfWork.GetRepository<Community>()
+            return Repository
                 .Get(repoCommunity => repoCommunity.Id != community.Id, true)
                 .Any(repoCommunity => string.Equals(repoCommunity.Name, community.Name, StringComparison.CurrentCultureIgnoreCase));
         }
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="Community.Abbreviation"/> value, false otherwise.</returns>
         private bool AbbreviationExists(Community community)
         {
-            return UnitOfWork.GetRepository<Community>()
+            return Repository
                 .Get(repoCommunity => repoCommunity.Id != community.Id, true)
                 .Any(repoCommunity => string.Equals(repoCommunity.Abbreviation, community.Abbreviation, StringComparison.CurrentCultureIgnoreCase));
         }

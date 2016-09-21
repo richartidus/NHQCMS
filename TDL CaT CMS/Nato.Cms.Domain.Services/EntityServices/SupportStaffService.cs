@@ -24,11 +24,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Gets the repository for <see cref="SupportStaff"/> entities.
-        /// </summary>
-        private GenericRepository<SupportStaff> SupportStaffRepository => UnitOfWork.GetRepository<SupportStaff>();
-
-        /// <summary>
         /// Get all the Support Staff that do not have an association to a Group.
         /// </summary>
         /// <returns>List of Support Staff that do not have an association to a Group.</returns>
@@ -36,7 +31,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             var supportStaffWithGroups = GetSupportStaffWithGroups();
 
-            var supportStaffWithoutGroups = SupportStaffRepository
+            var supportStaffWithoutGroups = Repository
                 .Get()
                 .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
                 .ToList();
@@ -78,7 +73,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         public void Save(SupportStaff supportStaff, ISharePointWebService sharePointWebService)
         {
-            using (var transaction = SupportStaffRepository.BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {

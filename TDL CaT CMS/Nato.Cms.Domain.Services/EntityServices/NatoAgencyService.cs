@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Boolean value as to whether the name is unique.</returns>
         private bool NameExists(NatoAgency natoAgency)
         {
-            var nameIsUnique = UnitOfWork.GetRepository<NatoAgency>()
+            var nameIsUnique = Repository
                .Get(agency => agency.Id != natoAgency.Id, true)
                .Any(agency => agency.Name.Equals(natoAgency.Name, StringComparison.OrdinalIgnoreCase));
 

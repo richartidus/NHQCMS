@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="Nation.ShortAbbreviation"/> value, false otherwise.</returns>
         private bool ShortAbbreviationExists(Nation nation)
         {
-            return UnitOfWork.GetRepository<Nation>()
+            return Repository
                 .Get(repoNation => repoNation.Id != nation.Id, true)
                 .Any(repoNation => string.Equals(repoNation.ShortAbbreviation, nation.ShortAbbreviation, StringComparison.CurrentCultureIgnoreCase));
         }

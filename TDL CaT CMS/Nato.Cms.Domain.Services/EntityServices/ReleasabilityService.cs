@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             var entity = base.Get(id, includeArchived);
 
-            var originatorsChoice = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
+            var originatorsChoice = Repository.GetOriginatorsChoice();
             if (entity.Id == originatorsChoice.Id)
             {
                 throw new EntityNotFoundException($"Unable to find an unarchived {nameof(Releasability)} with the ID {id}.");
@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="Releasability.Name"/> value, false otherwise.</returns>
         private bool NameExists(Releasability releasability)
         {
-            return UnitOfWork.GetRepository<Releasability>()
+            return Repository
                 .Get(repoReleasability => repoReleasability.Id != releasability.Id, true)
                 .Any(repoReleasability => string.Equals(repoReleasability.Name, releasability.Name, System.StringComparison.CurrentCultureIgnoreCase));
         }
