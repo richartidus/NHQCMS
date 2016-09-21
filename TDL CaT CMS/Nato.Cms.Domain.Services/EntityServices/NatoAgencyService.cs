@@ -1,4 +1,7 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -15,6 +18,33 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public NatoAgencyService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
+        }
+
+        /// <summary>
+        /// Validate a <see cref="NatoAgency"/> entity.
+        /// </summary>
+        /// <param name="natoAgency">The <see cref="NatoAgency"/> to validate.</param>
+        /// <param name="modelErrors">The existing model errors for the <see cref="NatoAgency"/>.</param>
+        protected override void Validate(NatoAgency natoAgency, Dictionary<string, string> modelErrors)
+        {
+            if (NameExists(natoAgency))
+            {
+                modelErrors.Add(nameof(natoAgency.Name), $"The {nameof(natoAgency.Name)} '{natoAgency.Name}' already exists.");
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if the passed name is unique in the database.
+        /// </summary>
+        /// <param name="natoAgency">The <see cref="NatoAgency"/> to validate.</param>
+        /// <returns>Boolean value as to whether the name is unique.</returns>
+        private bool NameExists(NatoAgency natoAgency)
+        {
+            var nameIsUnique = UnitOfWork.GetRepository<NatoAgency>()
+               .Get(agency => agency.Id != natoAgency.Id, true)
+               .Any(agency => agency.Name.Equals(natoAgency.Name, StringComparison.OrdinalIgnoreCase));
+
+            return nameIsUnique;
         }
     }
 }
