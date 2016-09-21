@@ -101,6 +101,7 @@
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionService.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\DifferentAgendaItemException.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemService.cs" />

@@ -271,5 +271,39 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             agendaActionRepository.Verify(repository => repository.Save(actionA), Times.Once);
             agendaActionRepository.Verify(repository => repository.Save(actionB), Times.Once);
         }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.SwapPositions"/> throws if the provided actions have a different
+        /// parents <see cref="AgendaItem"/>.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_DifferentAgendaItem_Throws()
+        {
+            var actionA = AgendaActionModels.GetValidAgendaAction(1);
+            actionA.Position = 1;
+            actionA.AgendaItem = AgendaItemModels.GetValidAgendaItem(1);
+
+            var actionB = AgendaActionModels.GetValidAgendaAction(2);
+            actionB.Position = 2;
+            actionB.AgendaItem = AgendaItemModels.GetValidAgendaItem(2);
+
+            var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<AgendaAction>, AgendaAction>(new[] { actionA, actionB });
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+
+            var service = new AgendaActionService(mockUnitOfWork.Object);
+
+            try
+            {
+                service.SwapPositions(actionA, actionB);
+                Assert.Fail($"{nameof(DifferentAgendaItemException)} not thrown.");
+            }
+            catch (DifferentAgendaItemException exception)
+            {
+                Assert.AreSame(actionA, exception.ActionA);
+                Assert.AreSame(actionB, exception.ActionB);
+            }
+        }
     }
 }
