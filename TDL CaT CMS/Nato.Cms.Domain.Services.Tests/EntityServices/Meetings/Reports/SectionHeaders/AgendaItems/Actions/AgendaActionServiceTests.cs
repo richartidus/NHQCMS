@@ -181,5 +181,95 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             agendaActionService.Delete(AgendaActionModels.GetValidAgendaAction());
             mockTransaction.Verify(transaction => transaction.Commit());
         }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.SwapPositions"/> correctly swaps
+        /// the <see cref="BaseAction.Position"/> properties of two <see cref="AgendaAction"/> entities.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_Valid_Swaps()
+        {
+            const int initialPositionActionA = 1;
+            const int initialPositionActionB = 2;
+
+            var actionA = AgendaActionModels.GetValidAgendaAction(1);
+            actionA.Position = initialPositionActionA;
+
+            var actionB = AgendaActionModels.GetValidAgendaAction(2);
+            actionB.Position = initialPositionActionB;
+
+            var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<AgendaAction>, AgendaAction>(new[] { actionA, actionB });
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+
+            var service = new AgendaActionService(mockUnitOfWork.Object);
+            service.SwapPositions(actionA, actionB);
+
+            Assert.AreEqual(initialPositionActionA, actionB.Position);
+            Assert.AreEqual(initialPositionActionB, actionA.Position);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.SwapPositions"/> throws if null is passed as the first parameter.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_NullActionA_Throws()
+        {
+            var service = new AgendaActionService(UnitOfWorkMocker.MockUnitOfWork().Object);
+
+            try
+            {
+                service.SwapPositions(null, AgendaActionModels.GetValidAgendaAction());
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("actionA", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.SwapPositions"/> throws if null is passed as the second parameter.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_NullActionB_Throws()
+        {
+            var service = new AgendaActionService(UnitOfWorkMocker.MockUnitOfWork().Object);
+
+            try
+            {
+                service.SwapPositions(AgendaActionModels.GetValidAgendaAction(), null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("actionB", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaActionService.SwapPositions"/> commits changes to the data store.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_Valid_Saves()
+        {
+            var actionA = AgendaActionModels.GetValidAgendaAction(1);
+            actionA.Position = 1;
+
+            var actionB = AgendaActionModels.GetValidAgendaAction(2);
+            actionB.Position = 2;
+
+            var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<AgendaAction>, AgendaAction>(new[] { actionA, actionB });
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+
+            var service = new AgendaActionService(mockUnitOfWork.Object);
+            service.SwapPositions(actionA, actionB);
+
+            agendaActionRepository.Verify(repository => repository.Save(actionA), Times.Once);
+            agendaActionRepository.Verify(repository => repository.Save(actionB), Times.Once);
+        }
     }
 }

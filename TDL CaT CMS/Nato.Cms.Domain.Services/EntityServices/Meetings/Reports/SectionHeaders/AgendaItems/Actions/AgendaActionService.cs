@@ -49,6 +49,35 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         }
 
         /// <summary>
+        /// Swaps the <see cref="BaseAction.Position"/> values of two <see cref="AgendaAction"/> entities.
+        /// </summary>
+        /// <param name="actionA">First <see cref="AgendaAction"/> to swap.</param>
+        /// <param name="actionB">Second <see cref="AgendaAction"/> to swap.</param>
+        public void SwapPositions(AgendaAction actionA, AgendaAction actionB)
+        {
+            if (actionA == null)
+            {
+                throw new ArgumentNullException(nameof(actionA));
+            }
+
+            if (actionB == null)
+            {
+                throw new ArgumentNullException(nameof(actionB));
+            }
+
+            // Store the action A position since it will be overwritten with the position of action B.
+            var initialPositionActionA = actionA.Position;
+
+            // Swap the positions.
+            actionA.Position = actionB.Position;
+            actionB.Position = initialPositionActionA;
+
+            // Save the changes to the data store.
+            Save(actionA);
+            Save(actionB);
+        }
+
+        /// <summary>
         /// Updates the position of remaining <see cref="AgendaAction"/> entities after one is deleted.
         /// </summary>
         /// <param name="actionBeingRemoved">The action being deleted.</param>
