@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Validate a <see cref="NatoRankTitle"/> entitiy.
         /// </summary>
-        /// <param name="entity">The entity to validate.sa</param>
+        /// <param name="entity">The entity to validate.</param>
         /// <param name="modelErrors">The existing model errors for the entity.</param>
         protected override void Validate(NatoRankTitle entity, Dictionary<string, string> modelErrors)
         {
