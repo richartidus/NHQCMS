@@ -22,13 +22,40 @@ else
         </tr>
         </thead>
 
-        <tbody>
+        <tbody id="agendaActionTableContent">
             @foreach (var agendaAction in Model.AgendaActions)
             {
-                <tr>
-                    <td>@Html.DisplayFor(model => agendaAction.Position)</td>
+                <tr data-action-id="@agendaAction.Id">
+                    <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAction.Description)</td>
-                    <td class="text-right">
+                    <td class="text-right" style="width: 275px;">
+                        <div class="btn-group reorder-group">
+                            @if (agendaAction.Id == Model.AgendaActions.First().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (agendaAction.Id == Model.AgendaActions.Last().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
                         @Ajax.ModalLink(
                             "Update",
                             "Update Action",
@@ -59,3 +86,52 @@ else
         new { agendaItemId = Model.AgendaAgendaItemId },
         new { @class = "btn btn-primary" })
 </div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $(".reorder-btn").click(onReorderButtonClick);
+    });
+
+    function disablePanelButtons() {
+        /// <summary>Disables all buttons / links within the agenda action panel.</summary>
+
+        $("#agendaActionPanel").find('a, :button').attr('disabled', 'disabled');
+    }
+
+    function onReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disablePanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingActionRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingActionRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row the action is being swapped with, based on the arrow that was clicked.
+        var swappingActionRow;
+        if (direction === 'up') {
+            swappingActionRow = movingActionRow.prev();
+        } else {
+            swappingActionRow = movingActionRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            actionAId: movingActionRow.data('actionId'),
+            actionBId: swappingActionRow.data('actionId')
+        };
+
+        // Begin the request to swap the actions. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapAgendaActionPositions")", postData, function(response) {
+            $("#agendaActionPanel").html(response);
+        });
+    }
+</script>
