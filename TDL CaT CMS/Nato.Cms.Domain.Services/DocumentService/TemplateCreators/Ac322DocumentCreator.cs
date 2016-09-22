@@ -3,7 +3,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
 
         /// <summary>
         /// Creates a new creator for AC/322 documents.
@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             string contentTypeId,
             NewAc322Details documentModel,
             Revision unpublishedRevision,
-            IImsHeaderLogoService imsHeaderLogoService)
+            IImsHeaderLogoFileService imsHeaderLogoService)
             : base(sharePointContext, contentTypeId, unpublishedRevision)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;

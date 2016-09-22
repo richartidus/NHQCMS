@@ -1,6 +1,6 @@
 ﻿using System.IO;
 
-namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
+namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
 {
     /// <summary>
     /// File System that uses the System.IO

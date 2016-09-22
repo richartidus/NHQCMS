@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
+namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
 {
     /// <summary>
     /// Exception thrown when the image provided to the ImsHeaderLogoService is invalid.

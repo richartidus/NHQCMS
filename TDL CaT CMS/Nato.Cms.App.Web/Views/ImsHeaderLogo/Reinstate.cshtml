@@ -1,0 +1,45 @@
+﻿@model Nato.Cms.App.Web.Models.ImsHeaderLogos.ImsHeaderLogoViewModel
+@{
+    ViewBag.Title = "Reinstate IMS Header Logo";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    <p>Are you sure you want to reinstate this IMS Header Logo?</p>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2" />
+                <col class="col-xs-6" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.DisplayName)</td>
+                    <td>@Html.DisplayFor(item => item.DisplayName)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.ImsDocumentTypeName)</td>
+                    <td>@Html.DisplayFor(item => item.ImsDocumentTypeName)</td>
+                </tr>
+                <tr>
+                    <td>Preview</td>
+                    <td>
+                        <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + Model.ImageFileName)"
+                             alt="The @Model.DisplayName header logo." class="imsHeaderLogo-img-preview" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pull-right">
+            @Html.ActionLink("Cancel", "Archived", null, new { @class = "btn btn-default" })
+            <button type="submit" class="btn btn-primary">Reinstate</button>
+        </div>
+    }
+</div>

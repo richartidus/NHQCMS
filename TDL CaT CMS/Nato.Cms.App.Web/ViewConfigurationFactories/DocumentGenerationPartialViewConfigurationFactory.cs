@@ -3,11 +3,12 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly ImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
         /// Unit of work to be used by the factory.
@@ -46,12 +47,12 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
             User currentUser,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             Group group)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
-            _imsHeaderLogoService = imsHeaderLogoService;
+            _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
             _group = group;
         }
 

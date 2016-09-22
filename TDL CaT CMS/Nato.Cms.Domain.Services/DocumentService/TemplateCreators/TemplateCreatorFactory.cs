@@ -3,7 +3,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
 
         /// <summary>
         /// Context the template creator will use to access SharePoint.
@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             string contentTypeId,
             DocumentModel documentModel,
             Revision unpublishedRevision,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
         {
             m_sharePointContext = sharePointContext;
