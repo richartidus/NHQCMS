@@ -62,7 +62,7 @@
             Actions:
         </h4>
         <ol type="a">
-            @foreach (var reportAction in agendaItem.MeetingActions)
+            @foreach (var reportAction in agendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
             {
                 <li>
                     @if (reportAction.IsInitialRaising)
