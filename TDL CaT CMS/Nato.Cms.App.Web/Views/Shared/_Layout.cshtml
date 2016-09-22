@@ -56,6 +56,18 @@
     @* Render modal that will be used for AJAX modal requests. *@
     @{ Html.RenderPartial("_AjaxModalPartial"); }
 
+    <script type="text/javascript">
+        $('body').on('click', 'a', function() {
+            // Event handler applied to all anchor elements (present or future) that will cancel the action if the
+            // anchor contains a disabled attribute.
+
+            if ($(this).attr('disabled')) {
+                return false;
+            }
+
+            return true;
+        });
+    </script>
     @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/es5-shim")
     @Scripts.Render("~/bundles/jqueryajax")
@@ -71,7 +83,6 @@
             var notificationsManager = new NotificationManager('@Url.Action("Notifications", "Navigation")')
             setInterval(notificationsManager.getNotifications, @WebConfigurationManager.AppSettings["NotificationsRequestInterval"]);
         }
-
     </script>
     @RenderSection("scripts", false)
 </body>
