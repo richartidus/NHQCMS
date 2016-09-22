@@ -155,6 +155,8 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialViewModelTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionDomainModelBuilderTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionViewModelTests.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\PanelPartial\RecordActionPartialViewModelTests.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\PanelPartial\RecordActionPartialItemViewModelTests.cs" />
     <Compile Include="Models\MilitaryServiceViewModelTests.cs" />
     <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilderTests.cs" />
