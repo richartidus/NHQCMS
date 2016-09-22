@@ -8,7 +8,7 @@
     @using (Html.BeginForm("Update", "OfficeSymbol", FormMethod.Post, new { @class = "form-horizontal" }))
     {
         @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true, "Unable to create NATO Office Symbol.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(true, "Unable to update NATO Office Symbol.", new { @class = "alert alert-danger" }, "strong")
         @Html.HiddenFor(model => model.Id)
 
         <div class="form-group">

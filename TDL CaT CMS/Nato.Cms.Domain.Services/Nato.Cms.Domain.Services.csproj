@@ -201,6 +201,7 @@
     <Compile Include="DocumentService\TemplateCreators\ITemplateCreator.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
+    <Compile Include="EntityServices\ImsHeaderLogoService.cs" />
     <Compile Include="EntityServices\NationService.cs" />
     <Compile Include="EntityServices\NatoAgencyService.cs" />
     <Compile Include="EntityServices\NatoBodyService.cs" />
@@ -213,7 +214,7 @@
     <Compile Include="ICollaborationMailSender.cs" />
     <Compile Include="ImsHeaderLogoService\FileSystem.cs" />
     <Compile Include="ImsHeaderLogoService\IFileSystem.cs" />
-    <Compile Include="ImsHeaderLogoService\IImsHeaderLogoService.cs" />
+    <Compile Include="ImsHeaderLogoService\IImsHeaderLogoFileService.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
     <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />

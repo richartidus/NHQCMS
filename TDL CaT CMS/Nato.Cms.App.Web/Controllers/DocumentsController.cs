@@ -23,7 +23,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
         /// Document revision service.
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler,
             IUrlService urlService,
             INotificationService notificationService,
-            IImsHeaderLogoService imsHeaderLogoService,
+            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
