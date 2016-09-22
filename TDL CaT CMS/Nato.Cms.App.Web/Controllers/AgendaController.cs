@@ -454,6 +454,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Swaps the positions of two <see cref="AgendaAction"/> entities.
+        /// </summary>
+        /// <param name="actionAId">Id of the first <see cref="AgendaAction"/> to swap.</param>
+        /// <param name="actionBId">Id of the second <see cref="AgendaAction"/> to swap.</param>
+        /// <returns><see cref="AgendaActionPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "actionAId", ResolverIdSource.BaseActionId)]
+        public PartialViewResult SwapAgendaActionPositions(int actionAId, int actionBId)
+        {
+            var actionA = _agendaActionService.Get(actionAId);
+            var actionB = _agendaActionService.Get(actionBId);
+
+            _agendaActionService.SwapPositions(actionA, actionB);
+
+            return AgendaActionPanel(actionA.AgendaItem.Id);
+        }
+
+        /// <summary>
         /// Gets the modal contents for creating a new <see cref="AgendaAction"/>.
         /// </summary>
         /// <param name="agendaItemId">
