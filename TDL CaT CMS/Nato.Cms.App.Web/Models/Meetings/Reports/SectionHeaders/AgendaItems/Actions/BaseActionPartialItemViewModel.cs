@@ -1,0 +1,42 @@
+﻿using System;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
+{
+    /// <summary>
+    /// View model for an individual <see cref="BaseAction"/> within a panel partial.
+    /// </summary>
+    public class BaseActionPartialItemViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseActionPartialItemViewModel"/> class.
+        /// </summary>
+        /// <param name="action">Action the view model will represent.</param>
+        public BaseActionPartialItemViewModel(BaseAction action)
+        {
+            if (action == null)
+            {
+                throw new ArgumentNullException(nameof(action));
+            }
+
+            Id = action.Id;
+            Position = action.Position;
+            Description = action.Description;
+        }
+
+        /// <summary>
+        /// Gets the database ID of the action.
+        /// </summary>
+        public int Id { get; private set; }
+
+        /// <summary>
+        /// Gets the position for the action with the parent agenda item.
+        /// </summary>
+        public int Position { get; private set; }
+
+        /// <summary>
+        /// Gets a description of the action.
+        /// </summary>
+        public string Description { get; private set; }
+    }
+}

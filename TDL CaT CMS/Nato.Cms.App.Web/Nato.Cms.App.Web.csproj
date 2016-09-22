@@ -244,7 +244,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\DeleteModal\DeleteAgendaActionViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\NewModal\NewAgendaActionDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\NewModal\NewAgendaActionViewModel.cs" />
-    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseActionPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionViewModel.cs" />

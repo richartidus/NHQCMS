@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             if (agendaAgendaItem.MeetingActions != null)
             {
                 AgendaActions = agendaAgendaItem.MeetingActions
-                    .Select(agendaAction => new AgendaActionPartialItemViewModel(agendaAction))
+                    .Select(agendaAction => new BaseActionPartialItemViewModel(agendaAction))
                     .OrderBy(agendaAction => agendaAction.Position);
             }
         }
@@ -41,6 +41,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets the list of view models that represent the list of <see cref="AgendaAction"/> that belong to the
         /// <see cref="AgendaItem"/>.
         /// </summary>
-        public IEnumerable<AgendaActionPartialItemViewModel> AgendaActions { get; private set; }
+        public IEnumerable<BaseActionPartialItemViewModel> AgendaActions { get; private set; }
     }
 }
