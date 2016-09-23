@@ -83,7 +83,7 @@
     <Compile Include="Extensions\NatoRankTitleRepository.cs" />
     <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
-    <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Extensions\RevisionVotingPeriodLinkRepository.cs" />
     <Compile Include="Extensions\DocumentRepository.cs" />
     <Compile Include="Extensions\FileTypeRepository.cs" />
     <Compile Include="Extensions\MeetingRepository.cs" />
@@ -124,6 +124,10 @@
     <Compile Include="Migrations\201609131517142_RefactorActionItemResponse.cs" />
     <Compile Include="Migrations\201609131517142_RefactorActionItemResponse.Designer.cs">
       <DependentUpon>201609131517142_RefactorActionItemResponse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201609141009549_RefactorRevisionVotingPeriodLink.cs" />
+    <Compile Include="Migrations\201609141009549_RefactorRevisionVotingPeriodLink.Designer.cs">
+      <DependentUpon>201609141009549_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -168,7 +172,7 @@
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentMap.cs" />
-    <Compile Include="ModelMapping\DocumentVotingLinkMap.cs" />
+    <Compile Include="ModelMapping\Voting\RevisionVotingPeriodLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingModelMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
@@ -254,6 +258,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201609131517142_RefactorActionItemResponse.resx">
       <DependentUpon>201609131517142_RefactorActionItemResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609141009549_RefactorRevisionVotingPeriodLink.resx">
+      <DependentUpon>201609141009549_RefactorRevisionVotingPeriodLink.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

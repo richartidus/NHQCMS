@@ -85,7 +85,6 @@
     <Compile Include="DgwmWorkflowTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
-    <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="CapabilityTeam_Tests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="Group_Tests.cs" />
@@ -123,6 +122,7 @@
     <Compile Include="MockModels\Meetings\Reports\ReportModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />
     <Compile Include="MockModels\UserModels.cs" />
+    <Compile Include="MockModels\VotingPeriodModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
     <Compile Include="NatoAgencySpecification.cs" />
     <Compile Include="NTDLIP\CategoryTests.cs" />
@@ -160,6 +160,7 @@
     <Compile Include="ConfigurationItem_Tests.cs" />
     <Compile Include="NatoRankTitle_Tests.cs" />
     <Compile Include="VotingPeriodTests.cs" />
+    <Compile Include="Voting\RevisionVotingPeriodLinkTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">

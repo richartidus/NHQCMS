@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="end">The end date of the Voting Period.</param>
         /// <param name="votingAssociationDate">The Voting Association End date of the Voting Period.</param>
         /// <param name="meetingId">The unique identifier for the Meeting that the Voting Period is being raised for.</param>
-        public VotingPeriod(DateTime start, DateTime end, DateTime votingAssociationDate, int meetingId)
+        public VotingPeriod(DateTimeOffset start, DateTimeOffset end, DateTimeOffset votingAssociationDate, int meetingId)
         {
             PeriodStart = start;
             PeriodEnd = end;
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="end">The end date of the Voting Period.</param>
         /// <param name="meetingId">The unique identifier for the Meeting that the Voting Period is being raised for.</param>
         /// <param name="id">The unique identifier for the existing Voting Period.</param>
-        public VotingPeriod(DateTime start, DateTime end, int meetingId, int id)
+        public VotingPeriod(DateTimeOffset start, DateTimeOffset end, int meetingId, int id)
             : base(id)
         {
             PeriodStart = start;
@@ -56,18 +56,18 @@ namespace Nato.Cms.Domain.Models
         /// Gets the start date of the Voting Period.
         /// </summary>
         [DisplayName("Period Start")]
-        public DateTime PeriodStart { get; private set; }
+        public DateTimeOffset PeriodStart { get; private set; }
 
         /// <summary>
         /// Gets the end date of the Voting Period.
         /// </summary>
         [DisplayName("Period End")]
-        public DateTime PeriodEnd { get; private set; }
+        public DateTimeOffset PeriodEnd { get; private set; }
 
         /// <summary>
         /// Gets the cut-off date for a document being allowed into a Meeting's Voting Period.
         /// </summary>
-        public virtual DateTime VotingAssociationDate { get; private set; }
+        public virtual DateTimeOffset VotingAssociationDate { get; private set; }
 
         /// <summary>
         /// Gets a value indicating whether the Voting Period is active.
@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Models
         /// Change the <see cref="PeriodStart"/> value.
         /// </summary>
         /// <param name="newDate">The new value to change the <see cref="PeriodStart"/> property to.</param>
-        public void ChangePeriodStart(DateTime newDate)
+        public void ChangePeriodStart(DateTimeOffset newDate)
         {
             PeriodStart = newDate;
         }
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Models
         /// Change the <see cref="PeriodEnd"/> value.
         /// </summary>
         /// <param name="newDate">The new value to change the <see cref="PeriodEnd"/> property to.</param>
-        public void ChangePeriodEnd(DateTime newDate)
+        public void ChangePeriodEnd(DateTimeOffset newDate)
         {
             PeriodEnd = newDate;
         }
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Models
         /// Changes the time to be at the end of the day.
         /// </summary>
         /// <param name="newVotingAssociationDate">The new date.</param>
-        public void ChangeVotingAssociationEnd(DateTime newVotingAssociationDate)
+        public void ChangeVotingAssociationEnd(DateTimeOffset newVotingAssociationDate)
         {
             VotingAssociationDate = newVotingAssociationDate;
         }

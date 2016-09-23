@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
@@ -447,15 +448,9 @@ namespace Nato.Cms.App.Web.Controllers
         private void AddDocumentsToVotingPeriod(VotingPeriod votingPeriod)
         {
             var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
-            var documentVotingLinks =
-                voteableChangeProposal.Select(
-                    cp =>
-                        new DocumentVotingLink(
-                            cp.GetLatestPublishedRevision().Id,
-                            votingPeriod.Id,
-                            votingPeriod.PeriodStart,
-                            votingPeriod.PeriodEnd));
-            GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
+            var documentVotingLinks = voteableChangeProposal.Select(cp =>
+                new RevisionVotingPeriodLink(cp.GetLatestPublishedRevision(), votingPeriod));
+            GetRepository<RevisionVotingPeriodLink>().Save(documentVotingLinks);
         }
 
         private IEnumerable<ChangeProposal> GetVoteableChangeProposals(VotingPeriod votingPeriod)

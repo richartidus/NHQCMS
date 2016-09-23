@@ -13,6 +13,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
@@ -612,13 +613,13 @@ namespace Nato.Cms.App.Web.Controllers
         private void ResetVotableDocumentsEndDates(MeetingViewModel model, MeetingDatesViewModel meetingDates)
         {
             var votingPeriod = GetVotingPeriodForMeeting(model);
-            var votingDocumentLink = GetRepository<DocumentVotingLink>()
+            var votingDocumentLink = GetRepository<RevisionVotingPeriodLink>()
                 .Get(dvl => dvl.Revision.Meeting.Id == model.Id)
-                .Where(dvl => dvl.VotingEnded.Date == votingPeriod.PeriodEnd.Date);
+                .Where(dvl => dvl.End.Date == votingPeriod.PeriodEnd.Date);
             foreach (var documentLink in votingDocumentLink)
             {
-                documentLink.ChangeVotingEnd(meetingDates.VotingPeriodEndDate);
-                GetRepository<DocumentVotingLink>().Save(documentLink);
+                documentLink.End = meetingDates.VotingPeriodEndDate;
+                GetRepository<RevisionVotingPeriodLink>().Save(documentLink);
             }
         }
 

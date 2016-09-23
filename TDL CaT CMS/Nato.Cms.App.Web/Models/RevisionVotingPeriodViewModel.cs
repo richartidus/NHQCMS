@@ -16,9 +16,9 @@ namespace Nato.Cms.App.Web.Models
         public int RevisionNumber { get; set; }
 
         [DisplayName("Voting Started")]
-        public DateTime VotingStarted { get; set; }
+        public DateTimeOffset VotingStarted { get; set; }
 
         [DisplayName("Voting Ended")]
-        public DateTime VotingEnded { get; set; }
+        public DateTimeOffset VotingEnded { get; set; }
     }
 }

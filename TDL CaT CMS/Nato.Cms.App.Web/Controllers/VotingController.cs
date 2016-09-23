@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Voting;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -18,21 +24,24 @@ namespace Nato.Cms.App.Web.Controllers
     {
         private DocumentOwner m_EnitityUserRepresents;
 
+        private readonly RevisionVotingPeriodLinkService _revisionVotingPeriodLinkService;
+
         public VotingController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _revisionVotingPeriodLinkService = new RevisionVotingPeriodLinkService(unitOfWork);
         }
 
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
         {
             var documentVotingLink =
-                GetRepository<DocumentVotingLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
+                GetRepository<RevisionVotingPeriodLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
             var viewModel = new EditVotingRevisionViewModel
             {
-                DateTime = documentVotingLink.VotingEnded,
+                End = documentVotingLink.End,
                 RevisionId = GetRepository<Revision>().Get(revisionId).Id,
                 GroupId = groupId,
                 DocumentName = documentVotingLink.Revision.DocumentNumberForRevision
@@ -44,16 +53,29 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "GroupId")]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
         {
+            var result = default(ActionResult);
+
             if (ModelState.IsValid)
             {
-                var documentToSave = GetRepository<DocumentVotingLink>()
-                    .Get(r => r.RevisionId == viewModel.RevisionId)
-                    .FirstOrDefault();
-                documentToSave.ChangeVotingEnd(viewModel.DateTime.AddDays(1).AddSeconds(-1));
-                GetRepository<DocumentVotingLink>().Save(documentToSave);
+                try
+                {
+                    var linkToUpdate = GetRepository<RevisionVotingPeriodLink>()
+                        .Get(revisionVotingPeriodLink => revisionVotingPeriodLink.Revision.Id == viewModel.RevisionId)
+                        .Single();
+
+                    linkToUpdate.End = viewModel.End.ToEndOfDay();
+
+                    _revisionVotingPeriodLinkService.Save(linkToUpdate);
+                    result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                    result = View("EditDocumentVotingEndDate", viewModel);
+                }
             }
 
-            return RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
+            return result;
         }
 
         /// <summary>
@@ -62,16 +84,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="votingPeriod">
         /// The voting period to search for
         /// </param>
-        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTime oldDate, DateTime newDate)
+        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTimeOffset oldDate, DateTimeOffset newDate)
         {
-            var documentVotingLinksForVotingPeriod = GetRepository<DocumentVotingLink>()
-                .Get(dvl => dvl.VotingPeriodId == votingPeriod.Id);
+            var documentVotingLinksForVotingPeriod = GetRepository<RevisionVotingPeriodLink>()
+                .Get(dvl => dvl.VotingPeriod.Id == votingPeriod.Id);
             foreach (var link in documentVotingLinksForVotingPeriod)
             {
-                if (link.VotingEnded.Date == oldDate.Date)
+                if (link.End.Date == oldDate.Date)
                 {
-                    link.ChangeVotingEnd(newDate);
-                    GetRepository<DocumentVotingLink>().Save(link);
+                    link.End = newDate;
+                    GetRepository<RevisionVotingPeriodLink>().Save(link);
                 }
             }
         }
@@ -221,11 +243,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="votingPeriod">Parent voting period of the document voting period</param>
         /// <returns>Document voting periods awaiting a vote from the nation</returns>
-        private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
+        private IEnumerable<RevisionVotingPeriodLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
         {
             var allDocumentVotingPeriods =
-                GetRepository<DocumentVotingLink>()
-                    .Get(dv => dv.VotingPeriodId == votingPeriod.Id && dv.VotingEnded > DateTime.UtcNow);
+                GetRepository<RevisionVotingPeriodLink>()
+                    .Get(dv => dv.VotingPeriod.Id == votingPeriod.Id && dv.End > DateTime.UtcNow);
 
             return allDocumentVotingPeriods;
         }
@@ -277,10 +299,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 VotingPeriod vote = activeVotes.First();
                 List<int> docList =
-                    GetRepository<DocumentVotingLink>()
+                    GetRepository<RevisionVotingPeriodLink>()
                         .Get()
-                        .Where(dv => dv.VotingPeriodId.Equals(vote.Id))
-                        .Select(dv => dv.RevisionId)
+                        .Where(dv => dv.VotingPeriod.Id == vote.Id)
+                        .Select(dv => dv.Revision.Id)
                         .ToList();
                 int changePropDocTypeId =
                     GetRepository<DocumentType>().Get().First(dt => dt.Name.Equals("Change Proposal")).Id;
@@ -317,15 +339,35 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
+
             if (ModelState.IsValid)
             {
-                model.VotingPeriodEndDate = model.VotingPeriodEndDate.AddDays(1).AddSeconds(-1);
-                VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
-                UpdateDocumentDates(period, period.PeriodEnd, model.VotingPeriodEndDate);
-                period.ChangePeriodEnd(model.VotingPeriodEndDate);
-                period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
-                GetRepository<VotingPeriod>().Save(period);
-                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
+                try
+                {
+                    var meeting = GetRepository<Meeting>().Get(model.MeetingId);
+
+                    // Check that the user provided dates are valid.
+                    var datesHelper = new MeetingDatesHelper(meeting);
+                    datesHelper.Check(model);
+
+                    model.VotingPeriodEndDate = model.VotingPeriodEndDate.ToEndOfDay();
+
+                    VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
+
+                    UpdateDocumentDates(period, period.PeriodEnd, model.VotingPeriodEndDate);
+                    period.ChangePeriodEnd(model.VotingPeriodEndDate);
+                    period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
+
+                    GetRepository<VotingPeriod>().Save(period);
+                    view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                    model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
+
+                    view = View("EditPeriod", model);
+                }
             }
 
             return view;
@@ -460,11 +502,10 @@ namespace Nato.Cms.App.Web.Controllers
             Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).Nationality;
             foreach (int dlcp in confirmedDLCPs)
             {
-                int docVoteLink =
-                    GetRepository<DocumentVotingLink>()
+                var docVoteLink =
+                    GetRepository<RevisionVotingPeriodLink>()
                         .Get()
-                        .Last(x => x.Revision.Id.Equals(model.Documents[dlcp].RevisionId))
-                        .Id;
+                        .Last(x => x.Revision.Id.Equals(model.Documents[dlcp].RevisionId));
                 VotingHistory record = new VotingHistory(docVoteLink, nation.Id, model.VotedMovementIds[dlcp]);
 
                 GetRepository<VotingHistory>().Save(record);
@@ -502,8 +543,8 @@ namespace Nato.Cms.App.Web.Controllers
             List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
             foreach (VotingPeriod period in votingPeriods)
             {
-                List<DocumentVotingLink> documentVotingLinks =
-                    GetRepository<DocumentVotingLink>().Get().Where(d => d.VotingPeriodId.Equals(period.Id)).ToList();
+                List<RevisionVotingPeriodLink> documentVotingLinks =
+                    GetRepository<RevisionVotingPeriodLink>().Get().Where(d => d.VotingPeriod.Id == period.Id).ToList();
                 var documents = documentVotingLinks.Select(ConvertToRevisionVotingPeriodViewModel).ToList();
                 periodDocuments.Add(
                     new VotingPeriodDocumentsViewModel
@@ -516,7 +557,7 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
         }
 
-        private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(DocumentVotingLink dvl)
+        private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(RevisionVotingPeriodLink dvl)
         {
             var document = dvl.Revision.Document as ChangeProposal;
             var proposalNumber = dvl.Revision.DocumentNumberForRevision;
@@ -526,8 +567,8 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentId = dvl.Revision.Document.Id,
                 ChangeProposalNumber = proposalNumber,
                 RevisionNumber = dvl.Revision.RevisionNumber,
-                VotingStarted = dvl.VotingStarted,
-                VotingEnded = dvl.VotingEnded,
+                VotingStarted = dvl.Start,
+                VotingEnded = dvl.End,
             };
         }
 
@@ -535,25 +576,37 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
         [ValidateAntiForgeryToken]
         [GroupSideBar("groupId")]
-        public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model, int groupId)
+        public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> viewModel, int groupId)
         {
-            ActionResult view = View("SuggestedVotingItems", model);
+            ActionResult view = View("SuggestedVotingItems", viewModel);
             if (ModelState.IsValid)
             {
-                List<int> addToVotePeriod = model.Where(m => m.AddToVotes).Select(m => m.DocId).ToList();
-                VotingPeriod activePeriod =
-                    GetRepository<VotingPeriod>().Get().First(v => v.Active && v.Meeting.GroupId.Equals(groupId));
-                List<DocumentVotingLink> docLinks = addToVotePeriod
-                    .Select(
-                        revisionId =>
-                            new DocumentVotingLink(revisionId, activePeriod.Id, activePeriod.PeriodEnd)
-                            {
-                                Revision = GetRepository<Revision>().Get(revisionId)
-                            })
-                    .ToList();
+                // Get checked revisions and select their IDs.
+                var selectedRevisionIds = viewModel
+                    .Where(model => model.AddToVotes)
+                    .Select(model => model.DocId);
 
-                GetRepository<DocumentVotingLink>().Save(docLinks);
-                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activePeriod.Meeting.Group.Id });
+                // Get the revisions from the database using the selected IDs.
+                var revisionsToAdd = GetRepository<Revision>()
+                    .Get()
+                    .Where(revision => selectedRevisionIds.Contains(revision.Id));
+
+                // Get the active voting period for the group.
+                var activeVotingPeriod = GetRepository<VotingPeriod>().Get().Single(votingPeriod =>
+                    votingPeriod.Active
+                    && votingPeriod.Meeting.Group.Id == groupId);
+
+                // For each revision to add, create a voting link for it and save to data store.
+                foreach (var revisionToAdd in revisionsToAdd)
+                {
+                    var newVotingLink = new RevisionVotingPeriodLink(
+                        revisionToAdd,
+                        activeVotingPeriod,
+                        true);
+                    GetRepository<RevisionVotingPeriodLink>().Save(newVotingLink);
+                }
+
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activeVotingPeriod.Meeting.Group.Id });
             }
 
             return view;
@@ -565,8 +618,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
             List<int> documentVotingLinkIds =
-                GetRepository<DocumentVotingLink>()
-                    .Get(dv => dv.VotingPeriodId == periodId)
+                GetRepository<RevisionVotingPeriodLink>()
+                    .Get(dv => dv.VotingPeriod.Id == periodId)
                     .Select(dv => dv.Id)
                     .ToList();
             Dictionary<int, string> nations =
@@ -609,6 +662,8 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupId = votePeriod.Meeting.Group.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
+                MeetingStartDate = votePeriod.Meeting.Start,
+                MeetingEndDate = votePeriod.Meeting.End,
                 VotingPeriodStartDate = votePeriod.PeriodStart,
                 VotingAssociationEndDate = votePeriod.VotingAssociationDate,
                 VotingPeriodEndDate = votePeriod.PeriodEnd
@@ -620,16 +675,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert to the data model required for voting against a document
         /// </summary>
-        private VotingDocumentData ConvertToDocumentData(DocumentVotingLink documentVotingLink)
+        private VotingDocumentData ConvertToDocumentData(RevisionVotingPeriodLink revisionVotingPeriodLink)
         {
             var latestVoteByUsersEntityOnDocument =
                 GetRepository<VotingHistory>()
                     .Get(
-                        vh => vh.NationId == m_EnitityUserRepresents.Id && vh.DocumentVoting.Id == documentVotingLink.Id)
+                        vh => vh.NationId == m_EnitityUserRepresents.Id && vh.RevisionVotingPeriodLink.Id == revisionVotingPeriodLink.Id)
                     .OrderByDescending(vh => vh.Section.MovementOrder)
                     .FirstOrDefault();
 
-            var revisionBeingVotedOn = documentVotingLink.Revision;
+            var revisionBeingVotedOn = revisionVotingPeriodLink.Revision;
             var changeProposal = revisionBeingVotedOn.Document as ChangeProposal;
 
             var sectionUserCanVoteFrom = default(Section);
@@ -656,7 +711,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MoveOrder = sectionUserCanVoteFrom.MovementOrder,
                 SectionVotedTo = sectionVotedTo,
                 DocumentTitle = revisionBeingVotedOn.Document.Title,
-                TimeRemaining = documentVotingLink.VotingEnded.Subtract(DateTime.UtcNow),
+                TimeRemaining = revisionVotingPeriodLink.End.Subtract(DateTime.UtcNow),
                 HasVotedOnBefore = latestVoteByUsersEntityOnDocument != null,
             };
 
@@ -690,7 +745,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             VoteResultsViewModel result = new VoteResultsViewModel();
             var documentVotingLink =
-                GetRepository<DocumentVotingLink>().Get(dv => dv.Id == documentVotingLinkId).First();
+                GetRepository<RevisionVotingPeriodLink>().Get(dv => dv.Id == documentVotingLinkId).First();
 
             result.DlcpNumber = documentVotingLink.Revision.DocumentNumberForRevision;
             result.DocId = documentVotingLink.Revision.Document.Id;
@@ -698,7 +753,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var nationsFinalVoteAgainstCP =
                 GetRepository<VotingHistory>().Get()
-                    .Where(vote => vote.DocumentVoting.Id == documentVotingLink.Id)
+                    .Where(vote => vote.RevisionVotingPeriodLink.Id == documentVotingLink.Id)
                     .GroupBy(vote => vote.NationId)
                     .OrderBy(pair => pair.Key)
                     .Select(

@@ -3,6 +3,7 @@ using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
 {
@@ -55,7 +56,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new AccountMap());
             modelBuilder.Configurations.Add(new NotificationMap());
             modelBuilder.Configurations.Add(new VotingPeriodMap());
-            modelBuilder.Configurations.Add(new DocumentVotingLinkMap());
+            modelBuilder.Configurations.Add(new RevisionVotingPeriodLinkMap());
             modelBuilder.Configurations.Add(new VotingHistoyMap());
             modelBuilder.Configurations.Add(new DocumentOwnerMap());
             modelBuilder.Configurations.Add(new LogEntryMap());

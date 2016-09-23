@@ -31,15 +31,15 @@ namespace Nato.Cms.App.Web.Models
         public VotingPeriod VotingPeriod { get; set; }
 
         [Display(Name = "Voting Period Start Date")]
-        public DateTime VotingPeriodStartDate { get; set; }
+        public DateTimeOffset VotingPeriodStartDate { get; set; }
 
         [Required]
         [Display(Name = "Voting Period End Date")]
-        public DateTime VotingPeriodEndDate { get; set; }
+        public DateTimeOffset VotingPeriodEndDate { get; set; }
 
         [Required]
         [Display(Name = "Document Voting Association End Date")]
-        public DateTime VotingAssociationEndDate { get; set; }
+        public DateTimeOffset VotingAssociationEndDate { get; set; }
 
         /// <summary>
         /// Contains a list of all the change proposals without a Movement Record for

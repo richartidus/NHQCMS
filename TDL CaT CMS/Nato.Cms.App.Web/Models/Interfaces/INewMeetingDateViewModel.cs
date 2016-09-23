@@ -10,16 +10,16 @@ namespace Nato.Cms.App.Web.Models.Interfaces
         /// <summary>
         /// Gets or sets the Voting Period Start Date for the meeting.
         /// </summary>
-        DateTime VotingPeriodStartDate { get; set; }
+        DateTimeOffset VotingPeriodStartDate { get; set; }
 
         /// <summary>
         /// Gets or sets the Voting Period End Date for the meeting.
         /// </summary>
-        DateTime VotingPeriodEndDate { get; set; }
+        DateTimeOffset VotingPeriodEndDate { get; set; }
 
         /// <summary>
         /// Gets or sets the Document Voting Association End Date for the meeting.
         /// </summary>
-        DateTime VotingAssociationEndDate { get; set; }
+        DateTimeOffset VotingAssociationEndDate { get; set; }
     }
 }
