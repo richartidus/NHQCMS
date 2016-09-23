@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var symbols = GetRepository<OfficeSymbol>().Get().Select(symbol => new OfficeSymbolViewModel(symbol));
+            var symbols = _officeSymbolService.Get().Select(symbol => new OfficeSymbolViewModel(symbol));
             return View(symbols);
         }
 

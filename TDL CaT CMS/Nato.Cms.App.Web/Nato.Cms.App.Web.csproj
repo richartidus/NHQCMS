@@ -240,6 +240,8 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\UpdateBaseActionItemViewModelBuilder.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyDomainModelBuilder.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoDomainModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
@@ -801,7 +803,7 @@
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\StrikeThroughViewModel.cs" />
-    <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
@@ -961,6 +963,8 @@
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
     <Content Include="Views\Shared\_AjaxModalPartial.cshtml" />
+    <Content Include="Views\NatoAgency\Archived.cshtml" />
+    <Content Include="Views\NatoAgency\Reinstate.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Archived.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Archive.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Reinstate.cshtml" />

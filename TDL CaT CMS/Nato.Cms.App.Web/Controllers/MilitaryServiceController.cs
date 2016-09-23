@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var militaryServices = GetRepository<MilitaryService>().Get()
+            var militaryServices = _militaryService_Service.Get()
                 .Select(militaryService => new MilitaryServiceViewModel(militaryService));
 
             return View(militaryServices);

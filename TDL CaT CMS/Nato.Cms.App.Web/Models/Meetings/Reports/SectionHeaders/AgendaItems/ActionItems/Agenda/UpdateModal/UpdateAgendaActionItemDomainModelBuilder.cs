@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Service to use when working with <see cref="DocumentOwner"/> entities.
         /// </summary>
-        private readonly DocumentOwnerService _documentOwnerService;
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
         /// View model to populate the domain model from.
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
-            _documentOwnerService = new DocumentOwnerService(unitOfWork);
+            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork);
         }
 
         /// <summary>

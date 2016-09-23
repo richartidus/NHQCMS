@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var nations = GetRepository<Nation>().Get()
+            var nations = _nationService.Get()
                 .Select(nation => _nationViewModelBuilder.WithDomainModel(nation).Build())
                 .OrderBy(nation => nation.Name);
 

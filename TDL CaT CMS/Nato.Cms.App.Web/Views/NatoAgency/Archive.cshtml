@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.NatoAgencyViewModel
+﻿@model Nato.Cms.App.Web.Models.NatoAgencies.NatoAgencyViewModel
 @{
     ViewBag.Title = "Archive NATO Agency";
 }
@@ -14,7 +14,7 @@
 
         if (Model != null)
         {
-            <p>Are you sure you want to archive this? Archiving an object prevents its use in the system. However, other objects referencing this item will continue to reference it for historical purposes </p>
+            <p>Are you sure you want to archive this?</p>
             <table class="table table-bordered table-striped">
                 <colgroup>
                     <col class="col-xs-1"/>
@@ -22,15 +22,19 @@
                 </colgroup>
                 <tbody>
                 <tr>
-                    <td>@Html.DisplayNameFor(item => item.Name)</td>
-                    <td>@Html.DisplayTextFor(item => item.Name) @Html.HiddenFor(item => item.Name)</td>
+                    <td>@Html.DisplayNameFor(agency => agency.Name)</td>
+                    <td>@Html.DisplayTextFor(agency => agency.Name)
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(agency => agency.SeniorBodyName)</td>
+                    <td>@Html.DisplayNameFor(agency => agency.SeniorBodyName)</td>
                 </tr>
                 </tbody>
             </table>
 
             <div class="pull-right">
                 @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
-                <button type="submit" class="btn btn-danger">Archive</button>
+                <button type="submit" class="btn btn-warning">Archive</button>
             </div>
         }
     }

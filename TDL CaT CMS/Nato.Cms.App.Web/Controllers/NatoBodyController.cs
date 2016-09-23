@@ -49,8 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var natoBodies =
-                UnitOfWork.GetRepository<NatoBody>().Get()
+            var natoBodies = _natoBodyService.Get()
                     .Select(natoBody => new NatoBodyViewModel(natoBody));
 
             return View(natoBodies);

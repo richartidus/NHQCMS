@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Validate a <see cref="NatoRankTitle"/> entitiy.
         /// </summary>
-        /// <param name="entity">The entity to validate.sa</param>
+        /// <param name="entity">The entity to validate.</param>
         /// <param name="modelErrors">The existing model errors for the entity.</param>
         protected override void Validate(NatoRankTitle entity, Dictionary<string, string> modelErrors)
         {
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if the name is unique, false otherwise.</returns>
         private bool NameExists(NatoRankTitle natoRankTitle)
         {
-            var nameIsUnique = UnitOfWork.GetRepository<NatoRankTitle>()
+            var nameIsUnique = Repository
                 .Get(rankTitle => rankTitle.Id != natoRankTitle.Id, true)
                 .Any(rankTitle => rankTitle.Name.Equals(natoRankTitle.Name, StringComparison.OrdinalIgnoreCase));
 
