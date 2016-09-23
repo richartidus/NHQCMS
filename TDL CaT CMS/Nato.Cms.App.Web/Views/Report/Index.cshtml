@@ -471,6 +471,10 @@
             </div>
         </div>
 
+        <div id="recordActionPanel" class="panel panel-success hide">
+            @* Populated via AJAX once an Agenda Item has been selected. *@
+        </div>
+
         <div id="recordActionItemPanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
         </div>
@@ -857,6 +861,7 @@
         $('select[id="dropDownAgenda"]').change(function () {
             var id = $(this).val();
             $("#updateAgendaItem").data("report-agenda-item-id", id);
+            loadRecordActionPanel();
             loadRecordActionItemPanel();
             UpdateEditAgendaItemData();
             GetAgendaReferences();
@@ -955,6 +960,7 @@
                         DisplayReferences();
                         GetReportActions();
                         EnableActionItems();
+                        loadRecordActionPanel();
                         loadRecordActionItemPanel();
                     } else {
                         var message = "No Agenda Items Found!";
@@ -1785,13 +1791,45 @@
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
+        /// <field name="recordActionAjaxPanel" type="Object">AjaxPanel for the Record Actions panel.</field>
+        var recordActionAjaxPanel;
+
         /// <field name="recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
         var recordActionItemAjaxPanel;
 
         $(document).ready(function () {
-            // Initialise AjaxPanel for Record Action Items.
+            // Initialise AjaxPanels.
+            recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
             recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
         });
+
+        function loadRecordActionPanel() {
+            /// <summary>Populates the Record Actions partial panel.</summary>
+
+            // Display the panel and show a processing indicator for the user.
+            recordActionAjaxPanel.showPanel();
+            recordActionAjaxPanel.setProcessingState();
+
+            var requestData = {
+                // Get the currently selected Agenda Item ID from the dropdown.
+                recordAgendaItemId: $('#dropDownAgenda').val()
+            }
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("RecordActionPanel")', requestData, onLoadRecordActionPanelAjaxSuccess);
+        }
+
+        function onLoadRecordActionPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Record Action panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            recordActionAjaxPanel.setPanelHtml(response);
+
+            // Update the preview once the actions partial has been reloaded.
+            getPreview();
+        }
 
         function loadRecordActionItemPanel() {
             /// <summary>Populates the Record Action Items partial panel.</summary>

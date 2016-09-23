@@ -969,6 +969,7 @@
     <Content Include="Views\Agenda\_NewAgendaActionModal.cshtml" />
     <Content Include="Views\Agenda\_UpdateAgendaActionModal.cshtml" />
     <Content Include="Views\Agenda\_DeleteAgendaActionModal.cshtml" />
+    <Content Include="Views\Report\_RecordActionPanelPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
