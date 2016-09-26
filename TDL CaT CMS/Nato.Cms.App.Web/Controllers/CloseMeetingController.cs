@@ -287,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var agenda = new Agenda
             {
-                MeetingId = nextMeeting.Id
+                Meeting = nextMeeting
             };
             GetRepository<Agenda>().Save(agenda);
         }

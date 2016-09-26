@@ -305,7 +305,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
         {
-            var document = GetAgenda(meetingId);
+            var document = GetRepository<Meeting>().Get(meetingId).Agenda;
             if (document != null)
             {
                 document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
@@ -476,7 +476,7 @@ namespace Nato.Cms.App.Web.Controllers
         private Agenda GetAgenda(int id)
         {
             return GetRepository<Agenda>()
-                .Get(a => a.MeetingId == id).FirstOrDefault();
+                .Get(a => a.Meeting.Id == id).FirstOrDefault();
         }
 
         /// <summary>

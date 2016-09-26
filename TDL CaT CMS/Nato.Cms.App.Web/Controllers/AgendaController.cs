@@ -58,7 +58,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             CreateAgendaReport(id);
 
-            var isAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
             var viewModel = new AgendaViewModel
             {
                 Section_Header_Meeting_Number = meetingForGroup.Number,
@@ -66,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Group_Id = meetingForGroup.GroupId,
                 Group_Name = meetingForGroup.Group.Name,
                 MeetingId = id,
-                IsAgendaClosedAndAgreed = isAgendaClosedAndAgreed,
+                IsAgendaClosedAndAgreed = meetingForGroup.Agenda.IsClosed,
                 ReportId = GetReportIdFromMeetingId(id)
             };
             return View(viewModel);
@@ -77,29 +76,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void CreateAgendaReport(int id)
         {
-            var agenda = GetRepository<Agenda>().Get(r => r.MeetingId == id);
-            if (agenda.Count() == uint.MinValue)
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (meeting.Agenda == null)
             {
                 var newAgenda = new Agenda
                 {
-                    MeetingId = id,
+                    Meeting = GetRepository<Meeting>().Get(id)
                 };
                 GetRepository<Agenda>().Save(newAgenda);
             }
-        }
-
-        /// <summary>
-        /// Given the Meeting Id that the Agenda Meeting belongs to, return
-        /// whether the Agenda has already been agreed.
-        /// </summary>
-        /// <param name="meetingId">The Id of the Meeting that you want to find closure status for.</param>
-        /// <returns>True if the Agenda has been closed.</returns>
-        private bool HasAgendaBeenAgreed(int meetingId)
-        {
-            return GetRepository<Agenda>()
-                .Get(a => a.MeetingId == meetingId)
-                .Select(a => a.IsClosed)
-                .FirstOrDefault();
         }
 
         /// <summary>
@@ -1024,13 +1009,13 @@ namespace Nato.Cms.App.Web.Controllers
             if (DateTime.UtcNow.Date >= meeting.Start.Date)
             {
                 var reportId = default(int);
-                if (HasAgendaBeenAgreed(id))
+                if (meeting.Agenda.IsClosed)
                 {
                     reportId = GetReportIdFromMeetingId(id);
                 }
                 else
                 {
-                    var agenda = GetRepository<Agenda>().Get(ar => ar.MeetingId == id).FirstOrDefault();
+                    var agenda = meeting.Agenda;
                     agenda.IsClosed = true;
                     GetRepository<Agenda>().Save(agenda);
 
