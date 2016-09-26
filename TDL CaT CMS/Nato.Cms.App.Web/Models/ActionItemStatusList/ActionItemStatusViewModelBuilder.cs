@@ -165,19 +165,41 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         }
 
         /// <summary>
-        /// Populates the <see cref="ActionItemStatusViewModel.ResponsesReceived"/> property.
+        /// Populates the <see cref="ActionItemStatusViewModel.MeetingsWithResponses"/> property.
         /// </summary>
         private void PopulateResponsesReceived()
         {
             // If there are no responses (null) set view model to an empty list to prevent null exceptions in loops.
             if (_actionItem.ActionItemResponses == null)
             {
-                _viewModel.ResponsesReceived = new List<ActionItemResponse>();
+                _viewModel.MeetingsWithResponses = new List<ActionItemMeetingResponsesViewModel>();
             }
             else
             {
-                _viewModel.ResponsesReceived = _actionItem.ActionItemResponses;
+                _viewModel.MeetingsWithResponses = GetActionItemPreviousResponses(_actionItem);
             }
+        }
+
+        /// <summary>
+        /// Retrieve all of the <see cref="ActionItemResponse"/> items, included those raised at previous meetings,
+        /// for an <see cref="BaseActionItem"/>.
+        /// </summary>
+        /// <param name="actionItem">Action Item to retrieve previous <see cref="ActionItemResponse"/> entities for.</param>
+        /// <returns>Action Item Responses for the provided <see cref="BaseActionItem"/>.</returns>
+        private IEnumerable<ActionItemMeetingResponsesViewModel> GetActionItemPreviousResponses(BaseActionItem actionItem)
+        {
+            var actionItemResponsesSummary = new List<ActionItemMeetingResponsesViewModel>();
+            if (actionItem.CarriedOverFrom != null)
+            {
+                // If the action item was carried over, go get the previous responses.
+                actionItemResponsesSummary.AddRange(GetActionItemPreviousResponses(actionItem.CarriedOverFrom));
+            }
+
+            var actionItemResponses = new ActionItemMeetingResponsesViewModel(actionItem.Meeting, actionItem.ActionItemResponses);
+
+            actionItemResponsesSummary.Add(actionItemResponses);
+
+            return actionItemResponsesSummary;
         }
 
         /// <summary>
