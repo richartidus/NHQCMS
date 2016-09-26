@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
         /// <summary>
         /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="ActionItemStatusViewModel.ResponsesReceived"/> to an empty list if there are no responses.
+        /// <see cref="ActionItemStatusViewModel.MeetingsWithResponses"/> to an empty list if there are no responses.
         /// </summary>
         [TestMethod]
         public void Build_ItemHasNoResponses_NotNull()
@@ -300,12 +300,12 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
                 .Build();
 
             // Assert the response is in the view model.
-            Assert.IsNotNull(viewModel.ResponsesReceived);
+            Assert.IsNotNull(viewModel.MeetingsWithResponses);
         }
 
         /// <summary>
         /// Ensures that <see cref="ActionItemStatusViewModelBuilder.Build"/> correctly sets
-        /// <see cref="ActionItemStatusViewModel.ResponsesReceived"/> if the item has existing responses.
+        /// <see cref="ActionItemStatusViewModel.MeetingsWithResponses"/> if the item has existing responses.
         /// </summary>
         [TestMethod]
         public void Build_ItemHasResponses_SetsResponses()
@@ -332,7 +332,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
                 .Build();
 
             // Assert the response is in the view model.
-            CollectionAssert.Contains(viewModel.ResponsesReceived.ToList(), expectedResponse);
+            CollectionAssert.Contains(viewModel.MeetingsWithResponses.ToList(), expectedResponse);
         }
 
         /// <summary>
