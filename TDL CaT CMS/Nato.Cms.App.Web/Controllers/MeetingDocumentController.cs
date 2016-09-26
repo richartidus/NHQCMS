@@ -187,8 +187,9 @@ namespace Nato.Cms.App.Web.Controllers
                 document = new Agenda { Meeting = meeting };
             }
 
-            var meetingActionItems =
-                GetRepository<AgendaActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItem != null);
+            var meetingActionItems = GetRepository<AgendaActionItem>()
+                .Get()
+                .Where(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItem != null);
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
