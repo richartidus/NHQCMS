@@ -550,6 +550,8 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriodStartDate = votingPeriod.PeriodStart,
                 MeetingId = viewModel.Id,
                 MeetingNumber = votingPeriod.Meeting.Number,
+                MeetingStartDate = votingPeriod.Meeting.Start,
+                MeetingEndDate = votingPeriod.Meeting.End,
                 GroupId = viewModel.GroupId
             };
 
@@ -586,6 +588,8 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 viewModel.MeetingNumber = meeting.Number;
+                viewModel.MeetingStartDate = meeting.Start;
+                viewModel.MeetingEndDate = meeting.End;
                 view = View("ChangeVotingDates", viewModel);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
