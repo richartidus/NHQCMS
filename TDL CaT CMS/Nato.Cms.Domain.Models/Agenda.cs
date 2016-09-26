@@ -27,12 +27,6 @@ namespace Nato.Cms.Domain.Models
         public bool IsClosed { get; set; }
 
         /// <summary>
-        /// Foreign key for the Meeting that the Agenda Meeting belongs to.
-        /// </summary>
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; set; }
-
-        /// <summary>
         /// Link property for the Foreign Key.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
