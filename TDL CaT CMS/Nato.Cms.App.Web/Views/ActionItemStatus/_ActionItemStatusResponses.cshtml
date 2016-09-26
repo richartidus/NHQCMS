@@ -1,0 +1,39 @@
+﻿@using Nato.Cms.Domain.Models
+@model Nato.Cms.App.Web.Models.ActionItemStatusList.ActionItemStatusViewModel
+
+@helper DisplayResponse(ActionItemResponse response)
+{
+    @Html.ActionLink(response.Revision.DocumentNumberForRevision, "ViewRevision", "Documents",
+                    new
+                    {
+                        id = response.Revision.Id,
+                        original = false
+                    },
+                    null)
+}
+
+@foreach (var responsesGroup in Model.MeetingsWithResponses.OrderByDescending(response => response.Meeting.Start))
+{
+    <h4>Meeting @responsesGroup.Meeting.Number</h4>
+    <ul>
+        @foreach (var response in responsesGroup.Responses)
+        {
+            <li>
+                @if (Model.MeetingId == response.Meeting.Id)
+                {
+                    <strong>
+                        @DisplayResponse(response)
+                    </strong>
+                }
+                else
+                {
+                    @DisplayResponse(response)
+                }
+
+            </li>
+        }
+    </ul>
+}
+
+
+

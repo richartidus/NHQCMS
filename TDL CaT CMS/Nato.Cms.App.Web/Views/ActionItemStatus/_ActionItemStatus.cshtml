@@ -123,41 +123,7 @@ else
                         </strong>
                     </td>
                     <td class="col-md-3">
-                        <ul>
-                            @foreach (var document in actionItem.ResponsesReceived)
-                            {
-                                <li>
-                                    @if (document.Meeting.Id == Model.MeetingBeingViewed.Id)
-                                    {
-                                        <strong>
-                                            @Html.ActionLink(
-                                                document.Revision.DocumentNumberForRevision,
-                                                "ViewRevision",
-                                                "Documents",
-                                                new
-                                                {
-                                                    id = document.Revision.Id,
-                                                    original = false
-                                                },
-                                                null)
-                                        </strong>
-                                    }
-                                    else
-                                    {
-                                        @Html.ActionLink(
-                                            document.Revision.DocumentNumberForRevision,
-                                            "ViewRevision",
-                                            "Documents",
-                                            new
-                                            {
-                                                id = document.Revision.Id,
-                                                original = false
-                                            },
-                                            null)
-                                    }
-                                </li>
-                            }
-                        </ul>
+                         @{Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatusResponses.cshtml", actionItem);}
                     </td>
 
                     <td class="col-md-1 text-center">
