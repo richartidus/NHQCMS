@@ -37,8 +37,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             var responseForMeeting = new Mock<ActionItemResponse>();
             var responseNotForMeeting = new Mock<ActionItemResponse>();
 
-            responseForMeeting.Setup(response => response.ActionItem.Meeting.Id).Returns(meeting.Id);
-            responseNotForMeeting.Setup(response => response.ActionItem.Meeting.Id).Returns(2);
+            responseForMeeting.Setup(response => response.ActionItem.Meeting).Returns(meeting);
+            responseNotForMeeting.Setup(response => response.ActionItem.Meeting).Returns(MeetingModels.GetValidMeeting(2));
 
             var responses = new List<ActionItemResponse>()
             {

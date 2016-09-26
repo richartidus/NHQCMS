@@ -332,7 +332,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
                 .Build();
 
             // Assert the response is in the view model.
-            CollectionAssert.Contains(viewModel.MeetingsWithResponses.ToList(), expectedResponse);
+            CollectionAssert.Contains(viewModel.MeetingsWithResponses.First().Responses.ToList(), expectedResponse);
         }
 
         /// <summary>
