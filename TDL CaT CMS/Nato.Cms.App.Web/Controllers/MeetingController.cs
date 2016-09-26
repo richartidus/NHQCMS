@@ -585,6 +585,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
+                viewModel.MeetingNumber = meeting.Number;
                 view = View("ChangeVotingDates", viewModel);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
