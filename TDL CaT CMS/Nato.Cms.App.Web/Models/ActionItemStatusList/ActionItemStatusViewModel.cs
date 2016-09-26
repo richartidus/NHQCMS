@@ -60,10 +60,10 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         public bool SilentProcedure { get; set; }
 
         /// <summary>
-        /// Gets or sets a list of received responses to the item.
+        /// Gets or sets a list of <see cref="Meeting"/> entities that have received responses to the <see cref="BaseActionItem"/>.
         /// </summary>
         [DisplayName("Responses Received")]
-        public IEnumerable<ActionItemResponse> ResponsesReceived { get; set; }
+        public IEnumerable<ActionItemMeetingResponsesViewModel> MeetingsWithResponses { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the user viewing the model can respond to the item.
