@@ -76,6 +76,7 @@ namespace Nato.Cms.App.Web.Helpers
             // Check for errors.
             var modelErrors = new Dictionary<string, string>();
 
+            // VotingAssociationEndDate
             // Ensure the voting association end date is after the voting period start date.
             if (model.VotingAssociationEndDate <= model.VotingPeriodStartDate)
             {
@@ -83,11 +84,12 @@ namespace Nato.Cms.App.Web.Helpers
             }
 
             // Ensure the voting association end date is before the voting period end date.
-            if (model.VotingAssociationEndDate >= model.VotingPeriodEndDate)
+            else if (model.VotingAssociationEndDate >= model.VotingPeriodEndDate)
             {
                 modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be before the Voting Period End Date.");
             }
 
+            // VotingPeriodEndDate
             // Ensure the voting period end date is after the voting period start date.
             if (model.VotingPeriodEndDate <= model.VotingPeriodStartDate)
             {
@@ -95,7 +97,7 @@ namespace Nato.Cms.App.Web.Helpers
             }
 
             // Ensure the voting period end date is before the meeting start date.
-            if (model.VotingPeriodEndDate >= _meeting.End)
+            else if (model.VotingPeriodEndDate >= _meeting.End)
             {
                 modelErrors.Add(nameof(model.VotingPeriodEndDate), $"Voting Period End Date must be before the Meeting End Date ({_meeting.End.ToShortDateString()}).");
             }
