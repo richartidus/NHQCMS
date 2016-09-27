@@ -4,7 +4,13 @@
 
 @{ int freeTextCounter = 0; }
 
-@if (Model != null)
+@if (Model == null)
+{
+    <div class="alert alert-danger" role="alert">
+        <strong>There is no Record of Meeting for the selected meeting.</strong>
+    </div>
+}
+else
 {
     <h1 class="text-center">
         <strong>
