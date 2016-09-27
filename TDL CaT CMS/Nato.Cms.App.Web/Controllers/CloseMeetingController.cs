@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = new SectionHeader
                 {
-                    MeetingId = nextMeeting.Id,
+                    Agenda = nextMeeting.Agenda,
                     Name = reportSectionHeader.Name,
                     Position = reportSectionHeader.Position
                 };

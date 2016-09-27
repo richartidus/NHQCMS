@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Group_Id = meetingForGroup.GroupId,
                 Group_Name = meetingForGroup.Group.Name,
                 MeetingId = id,
-                IsAgendaClosedAndAgreed = meetingForGroup.Agenda.IsClosed,
+                IsAgendaClosedAndAgreed = meetingForGroup.Agenda != null && meetingForGroup.Agenda.IsClosed,
                 ReportId = GetReportIdFromMeetingId(id)
             };
             return View(viewModel);
@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetSectionHeaders(int meetingId)
         {
             var sectionHeaders = GetRepository<SectionHeader>().Get()
-                .Where(headers => headers.MeetingId == meetingId);
+                .Where(headers => headers.Agenda.Meeting.Id == meetingId);
             var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
 
             foreach (var item in sectionHeaders)
@@ -149,6 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
             var success = default(bool);
             var exception = default(string);
             var newSectionHeader = default(SectionHeader);
+            var meeting = GetRepository<Meeting>().Get(saveSectionHeader.Section_Header_Meeting_Id);
 
             try
             {
@@ -156,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                    Agenda = meeting.Agenda
                 };
 
                 GetRepository<SectionHeader>().Save(newSectionHeader);
@@ -181,6 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
             var success = default(bool);
             var exception = default(string);
             var newSectionHeader = default(SectionHeader);
+            var meeting = GetRepository<Meeting>().Get(saveSectionHeader.Section_Header_Meeting_Id);
 
             try
             {
@@ -188,7 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
-                    MeetingId = saveSectionHeader.Section_Header_Meeting_Id,
+                    Agenda = meeting.Agenda
                 };
 
                 GetRepository<SectionHeader>().Save(newSectionHeader);
@@ -283,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
+            var model = GetRepository<SectionHeader>().Get(s => s.Agenda.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -592,7 +594,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
+                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Agenda.Meeting.Group;
 
                 if (!GetCurrentUser().GetActiveGroups().Contains(group))
                 {
@@ -739,7 +741,7 @@ namespace Nato.Cms.App.Web.Controllers
             var elementAlreadyExists =
                 GetRepository<AgendaReferences>()
                     .Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Meeting.Group;
+            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Agenda.Meeting.Group;
 
             if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
@@ -853,7 +855,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateReport(Report report)
         {
             var agendaSectionHeaders = GetRepository<SectionHeader>()
-                .Get(sh => sh.MeetingId == report.Meeting.Id);
+                .Get(sh => sh.Agenda.Meeting.Id == report.Meeting.Id);
             var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
             report.ReportSectionHeaders = sectionHeaders.ToList();
             GetRepository<Report>().Save(report);

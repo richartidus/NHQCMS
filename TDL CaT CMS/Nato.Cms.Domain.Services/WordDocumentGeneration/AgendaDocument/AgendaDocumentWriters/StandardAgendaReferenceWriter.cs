@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
         {
             List<Paragraph> referenceParagraphs = new List<Paragraph>();
             Paragraph referenceParagraph = default(Paragraph);
-            if (reference.ItemWasAddedAtMeeting(reference.AgendaItem.Section_Header.Meeting.Id))
+            if (reference.ItemWasAddedAtMeeting(reference.AgendaItem.Section_Header.Agenda.Id))
             {
                 referenceParagraph =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(
