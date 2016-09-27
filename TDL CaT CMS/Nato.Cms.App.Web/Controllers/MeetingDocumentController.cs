@@ -102,12 +102,22 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RecordOfMeetingByGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
-            if (group.Meetings.Any())
+
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
             {
-                var defaultMeeting = group.Meetings
-                    .OrderByDescending(m => m.Start)
-                    .Where(m => m.Status == MeetingStatus.Closed || m.Status == MeetingStatus.Open)
-                    .FirstOrDefault();
+                // Default to showing hte current meeting.
+                var defaultMeeting = group.CurrentMeeting;
+
+                // Does the current meeting not have a record, but we do have previous meetings instead?
+                if (defaultMeeting.RecordOfMeeting == null && group.Meetings.Count > 1)
+                {
+                    // Attempt to default to the previous meeting instead, as this should have a record.
+                    defaultMeeting = group.GetAllOpenAndClosedMeetings()
+                        .Where(meeting => meeting.Id != defaultMeeting.Id)
+                        .FirstOrDefault();
+                }
+
                 return RedirectToAction("RecordOfMeeting", "MeetingDocument", new { id = defaultMeeting.Id });
             }
             else
