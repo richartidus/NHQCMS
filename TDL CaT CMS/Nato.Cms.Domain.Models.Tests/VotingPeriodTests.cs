@@ -62,7 +62,8 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that creating a new <see cref="VotingPeriod"/>
+        /// Ensures that creating a new <see cref="VotingPeriod"/> sets the <see cref="VotingPeriod.Active"/>
+        /// property to true.
         /// </summary>
         [TestMethod]
         public void NewVotingPeriod_GivenNewPeriod_SetsToActive()
