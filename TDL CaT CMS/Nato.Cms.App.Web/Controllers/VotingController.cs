@@ -290,35 +290,24 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
-            List<VotingPeriod> activeVotes =
-                GetRepository<VotingPeriod>().Get().Where(v => v.Meeting.GroupId.Equals(groupId) && v.Active).ToList();
+            var currentVotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.GroupId.Equals(groupId) && v.Active);
             List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
 
-            if (activeVotes.Any())
+            if (currentVotingPeriod != null)
             {
-                VotingPeriod vote = activeVotes.First();
-                List<int> docList =
-                    GetRepository<RevisionVotingPeriodLink>()
-                        .Get()
-                        .Where(dv => dv.VotingPeriod.Id == vote.Id)
-                        .Select(dv => dv.Revision.Id)
-                        .ToList();
-                int changePropDocTypeId =
-                    GetRepository<DocumentType>().Get().First(dt => dt.Name.Equals("Change Proposal")).Id;
-                List<int> latestRevisions = GetRepository<Revision>().Get().OrderByDescending(fr => fr.RevisionNumber)
-                    .DistinctBy(fr => fr.Document.Id).Select(fr => fr.Id).ToList();
-                List<int> nonVotableDocs = (from mh in GetRepository<Movement>().Get()
-                                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposal.Id equals fr.Document.Id
-                                            where latestRevisions.Contains(fr.Id)
-                                            where !mh.Section.VoteFrom
-                                            select mh.ChangeProposal.Id).Distinct().ToList();
-                var votableDocs =
-                    GetRepository<Revision>().Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
-                        .Where(
-                            fr =>
-                                !nonVotableDocs.Contains(fr.Document.Id) && fr.Status.Equals(RevisionStatus.Approved) &&
-                                fr.Document.Type.Id.Equals(changePropDocTypeId)).ToList();
-                model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
+                var revisionsInVotingPeriod = currentVotingPeriod.GetRevisionsInPeriod();
+
+                var votableRevisions = GetRepository<ChangeProposal>()
+                    .Get()
+                    .Where(changeProposal => changeProposal.SubmittedTo().Id == groupId &&
+                            changeProposal.CurrentSection() != null &&
+                            changeProposal.CurrentSection().VoteFrom)
+                    .Select(changeProposal => changeProposal.GetLatestPublishedRevision())
+                    .Where(revision =>
+                        revision != null &&
+                        revisionsInVotingPeriod.Contains(revision) == false);
+
+               model = votableRevisions.Select(ConvertToSuggestedViewModel).ToList();
             }
             else
             {
