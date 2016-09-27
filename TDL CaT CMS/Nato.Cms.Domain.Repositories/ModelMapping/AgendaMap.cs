@@ -9,7 +9,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         {
             ToTable("Agenda");
             HasKey(fr => fr.Id);
-            Ignore(a => a.SectionHeaders);
+
+            HasRequired(agenda => agenda.Meeting);
         }
     }
 }

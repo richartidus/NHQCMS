@@ -14,7 +14,7 @@
         {
             return new SectionHeader(id)
             {
-                Meeting = MeetingModels.GetValidMeeting()
+                Agenda = AgendaModels.GetValidAgenda()
             };
         }
     }

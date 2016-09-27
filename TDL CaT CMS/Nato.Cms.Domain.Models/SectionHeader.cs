@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models
@@ -31,9 +30,6 @@ namespace Nato.Cms.Domain.Models
             : base(Id)
         {
         }
-
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; set; }
 
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
@@ -70,10 +66,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// A Meeting can have many section headers.
-        /// A Section Header belongs to one Meeting.
+        /// Gets or sets the <see cref="Agenda"/> the header is a part of.
         /// </summary>
-        public virtual Meeting Meeting { get; set; }
+        public virtual Agenda Agenda { get; set; }
 
         public virtual ICollection<AgendaItem> AgendaItems { get; set; }
 
