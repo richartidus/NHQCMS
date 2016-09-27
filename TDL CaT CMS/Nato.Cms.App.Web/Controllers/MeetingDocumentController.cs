@@ -90,7 +90,24 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RecordOfMeeting(int id)
         {
             ViewBag.MeetingId = id;
-            return GetCurrentReport(id);
+
+            var returnResult = default(ActionResult);
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (meeting != null)
+            {
+                returnResult = View("RecordOfMeeting");
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                returnResult = errorView.ErrorViewResult;
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -248,40 +265,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return sectionHeader;
-        }
-
-        /// <summary>
-        /// Returns the current report for the meeting provided.
-        /// </summary>
-        /// <param name="id">Id of the meeting to retrieve the report for.</param>
-        /// <returns>Current report for the meeting.</returns>
-        private ActionResult GetCurrentReport(int id)
-        {
-            var returnResult = default(ActionResult);
-            var meeting = GetRepository<Meeting>().Get(id);
-            if (meeting != null)
-            {
-                var report = GetRepository<Report>().Get(rep => rep.Meeting.Id == id).FirstOrDefault();
-                if (report == null)
-                {
-                    returnResult = RedirectToAction("Action", new { id = id });
-                }
-                else
-                {
-                    returnResult = View("RecordOfMeeting");
-                }
-            }
-            else
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Meeting Not Found.",
-                    Message = "No Meeting could be found."
-                };
-                returnResult = errorView.ErrorViewResult;
-            }
-
-            return returnResult;
         }
     }
 }
