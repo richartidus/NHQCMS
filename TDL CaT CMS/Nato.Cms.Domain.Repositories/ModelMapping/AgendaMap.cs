@@ -11,8 +11,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasKey(fr => fr.Id);
 
             HasRequired(agenda => agenda.Meeting);
-
-            Ignore(a => a.SectionHeaders);
         }
     }
 }
