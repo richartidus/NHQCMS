@@ -31,8 +31,6 @@ namespace Nato.Cms.Domain.Models
         {
         }
 
-
-
         /// <summary>
         /// The name of the Section Header(s) as visible in the drop down menu on the view.
         /// Throws:
