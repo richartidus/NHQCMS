@@ -285,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get(s => s.Agenda.Id == id);
+            var model = GetRepository<SectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {

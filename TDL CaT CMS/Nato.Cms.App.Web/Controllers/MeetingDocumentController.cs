@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult ActionPartial(int id)
         {
-            var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Agenda.Id == id);
+            var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
             return PartialView("_AgendaDocument", sectionHeaders);
         }
 

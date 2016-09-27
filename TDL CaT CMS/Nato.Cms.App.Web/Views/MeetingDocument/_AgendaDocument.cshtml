@@ -44,7 +44,7 @@
             @foreach (var reference in agendaItem.References)
             {
                 <li>
-                    @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Id))
+                    @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
                     {
                         <strong>
                             @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
@@ -65,7 +65,7 @@
             @foreach (var reportAction in agendaItem.MeetingActions)
             {
                 <li>
-                    @if (reportAction.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Id))
+                    @if (reportAction.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
                     {
                         <strong>
                             @reportAction.Description
