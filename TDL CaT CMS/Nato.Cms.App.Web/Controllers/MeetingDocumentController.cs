@@ -39,26 +39,17 @@ namespace Nato.Cms.App.Web.Controllers
             var view = default(ActionResult);
             var group = GetRepository<Group>().Get(id);
 
-            try
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
             {
-                var latestMeeting = group.Meetings
-                    .OrderByDescending(meeting => meeting.Start).FirstOrDefault();
-
-                if (latestMeeting == null)
-                {
-                    throw new EntityNotFoundException(
-                        string.Format("Group {0} has no meetings.", group.Name));
-                }
-
-                view = RedirectToAction("Action", "MeetingDocument", new { id = latestMeeting.Id });
+                // Default to showing hte current meeting.
+                view = RedirectToAction("Action", "MeetingDocument", new { id = group.CurrentMeeting.Id });
             }
-            catch (EntityNotFoundException)
+            else
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = string.Format("No meetings for {0}", group.Name),
-                    Message = "There are no meetings associated with this group."
-                };
+                var errorView = new ErrorAlertView();
+                errorView.Message = "There are no open meetings associated with this group.";
+                errorView.Title = string.Concat("No Open Meetings for ", group.Name);
                 view = errorView.ErrorViewResult;
             }
 
@@ -140,8 +131,8 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var errorView = new ErrorAlertView();
-                errorView.Message = "There are no meetings associated with this group.";
-                errorView.Title = string.Concat("No Meetings for ", group.Name);
+                errorView.Message = "There are no open meetings associated with this group.";
+                errorView.Title = string.Concat("No Open Meetings for ", group.Name);
                 return errorView.ErrorViewResult;
             }
         }
