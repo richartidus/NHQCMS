@@ -247,6 +247,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\PanelPartial\AgendaActionPartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\CommentModal\CommentRecordActionViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\PanelPartial\RecordActionPartialViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyDomainModelBuilder.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
@@ -982,6 +983,7 @@
     <Content Include="Views\ImsHeaderLogo\Archive.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Reinstate.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Update.cshtml" />
+    <Content Include="Views\Report\_CommentRecordActionModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

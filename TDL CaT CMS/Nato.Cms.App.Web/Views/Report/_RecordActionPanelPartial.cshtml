@@ -28,7 +28,7 @@ else
                 <tr data-action-id="@agendaAction.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAction.Description)</td>
-                    <td class="text-right" style="width: 275px;">
+                    <td class="text-right" style="width: 345px;">
                         <div class="btn-group reorder-group">
                             @if (agendaAction.Id == Model.RecordActions.First().Id)
                             {
@@ -56,6 +56,13 @@ else
                                 </button>
                             }
                         </div>
+                        @Ajax.ModalLink(
+                            "Comment",
+                            "Update Meeting Comments",
+                            "CommentRecordActionModal",
+                            "Report",
+                            new { id = agendaAction.Id },
+                            new { @class = "btn btn-default" })
                         @Ajax.ModalLink(
                             "Update",
                             "Update Action",

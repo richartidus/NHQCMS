@@ -19,6 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             {
                 Position = 1,
                 Description = "Test Action",
+                Comments = "This is a test action with a meeting comment.",
                 ReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
                 Status = DiscussionStatus.NotDiscussed
             };

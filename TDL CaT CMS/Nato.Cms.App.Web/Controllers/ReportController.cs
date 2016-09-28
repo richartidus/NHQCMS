@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.CommentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -22,6 +23,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -36,6 +38,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
         private readonly ReportAgendaItemService _reportAgendaItemService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="RecordAction"/> entities.
+        /// </summary>
+        private readonly RecordActionService _recordActionService;
 
         /// <summary>
         /// Service to use when working with <see cref="RecordActionItem"/> entities.
@@ -53,6 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordActionService = new RecordActionService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
         }
 
@@ -242,6 +250,50 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new RecordActionPartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
             return PartialView("_RecordActionPanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for commenting on a <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordAction"/> to comment on.</param>
+        /// <returns>Modal contents with form to comment on a <see cref="RecordAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult CommentRecordActionModal(int id)
+        {
+            var viewModel = new CommentRecordActionViewModel(_recordActionService.Get(id));
+            return PartialView("_CommentRecordActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the action and comment.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult CommentRecordActionModal(CommentRecordActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+            var actionToComment = _recordActionService.Get(viewModel.Id);
+
+            try
+            {
+                actionToComment.Comments = viewModel.Comments;
+                _recordActionService.Save(actionToComment);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new CommentRecordActionViewModel(actionToComment);
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_CommentRecordActionModal", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
