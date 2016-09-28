@@ -18,6 +18,7 @@ else
         <tr>
             <th>@Html.DisplayNameFor(model => model.RecordActions.First().Position)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActions.First().Description)</th>
+            <th style="width: 110px;">@Html.DisplayNameFor(model => model.RecordActions.First().Status)</th>
             <th></th>
         </tr>
         </thead>
@@ -28,6 +29,15 @@ else
                 <tr data-action-id="@agendaAction.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAction.Description)</td>
+                    <td>
+                        @Html.EnumDropDownListFor(
+                            model => agendaAction.Status,
+                            new
+                            {
+                                @class = "form-control recordActionStatusDropdown",
+                                data_record_action_id = agendaAction.Id
+                            })
+                    </td>
                     <td class="text-right" style="width: 345px;">
                         <div class="btn-group reorder-group">
                             @if (agendaAction.Id == Model.RecordActions.First().Id)
@@ -98,6 +108,7 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
+        $(".recordActionStatusDropdown").change(onRecordActionStatusDropdownChange);
         $('.reorder-btn').click(onReorderButtonClick);
     });
 
@@ -105,6 +116,30 @@ else
         /// <summary>Disables all buttons / links within the agenda action panel.</summary>
 
         $('#agendaActionPanel').find('a, :button').attr('disabled', 'disabled');
+    }
+
+    function onRecordActionStatusDropdownChange() {
+        /// <summary>
+        /// Posts the updated status to the server when the status dropdown for an action is changed.
+        /// </summary>
+
+        // Disable all dropdowns while the request is in progress.
+        $('.recordActionStatusDropdown').attr('disabled', 'disabled');
+
+        // Create the data to send to the server (the ID of the action and the new status value).
+        var postData = {
+            Id: $(this).data('recordActionId'),
+            Status: $(this).val()
+        };
+
+        // Post the data to the server, and re-enable the dropdowns on success.
+        $.post('@Url.Action("UpdateRecordActionStatus")', postData).done(function () {
+            $('.recordActionStatusDropdown').removeAttr('disabled');
+            getPreview();
+        }).fail(function () {
+            // Something went wrong with the post, show an error so the user isn't left wondering.
+            alert('Update failed. The page may need to be refreshed.');
+        });
     }
 
     function onReorderButtonClick() {

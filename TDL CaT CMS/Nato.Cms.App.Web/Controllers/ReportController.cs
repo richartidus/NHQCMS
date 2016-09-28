@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.CommentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
@@ -250,6 +251,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new RecordActionPartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
             return PartialView("_RecordActionPanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update the <see cref="RecordAction.Status"/> of an existing
+        /// <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the action and status to update.</param>
+        /// <returns>Empty view with 200 status code on success.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public EmptyResult UpdateRecordActionStatus(UpdateRecordActionStatusViewModel viewModel)
+        {
+            var recordAction = _recordActionService.Get(viewModel.Id);
+            _recordActionService.UpdateStatus(recordAction, viewModel.Status);
+
+            return new EmptyResult();
         }
 
         /// <summary>

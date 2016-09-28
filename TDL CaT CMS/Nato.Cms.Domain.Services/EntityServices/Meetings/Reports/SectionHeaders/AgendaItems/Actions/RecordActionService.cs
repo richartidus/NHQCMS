@@ -1,4 +1,6 @@
-﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+﻿using System;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions
@@ -15,6 +17,22 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         public RecordActionService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
+        }
+
+        /// <summary>
+        /// Updates the <see cref="RecordAction.Status"/> property of an action.
+        /// </summary>
+        /// <param name="recordAction">The action to update.</param>
+        /// <param name="newStatus">The new status for the item.</param>
+        public void UpdateStatus(RecordAction recordAction, DiscussionStatus newStatus)
+        {
+            if (recordAction == null)
+            {
+                throw new ArgumentNullException(nameof(recordAction));
+            }
+
+            recordAction.Status = newStatus;
+            Save(recordAction);
         }
     }
 }

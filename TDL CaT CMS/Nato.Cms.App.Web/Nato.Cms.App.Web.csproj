@@ -249,6 +249,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\CommentModal\CommentRecordActionViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\PanelPartial\RecordActionPartialViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\UpdateRecordActionStatusViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyDomainModelBuilder.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
