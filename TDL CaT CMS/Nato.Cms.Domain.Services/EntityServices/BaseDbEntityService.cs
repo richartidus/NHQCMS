@@ -30,6 +30,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         protected UnitOfWork UnitOfWork { get; private set; }
 
         /// <summary>
+        /// Gets the repository for the provided type.
+        /// </summary>
+        protected GenericRepository<T> Repository => UnitOfWork.GetRepository<T>();
+
+        /// <summary>
         /// Retrieve an entity, dependent on whether it is archived or not.
         /// </summary>
         /// <param name="id">Id of the entity to retrieve.</param>
@@ -37,7 +42,16 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Entity retrieved from the database.</returns>
         public virtual T Get(int id, bool includeArchived = false)
         {
-            return UnitOfWork.GetRepository<T>().Get(id, includeArchived);
+            return Repository.Get(id, includeArchived);
+        }
+
+        /// <summary>
+        /// Returns all entities of type from the database.
+        /// </summary>
+        /// <returns>IEnumerable of entities.</returns>
+        public virtual IEnumerable<T> Get()
+        {
+            return Repository.Get();
         }
 
         /// <summary>
@@ -46,7 +60,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>All archived entities.</returns>
         public IEnumerable<T> GetArchivedEntities()
         {
-            return UnitOfWork.GetRepository<T>().Get(entity => entity.Archived, true);
+            return Repository.Get(entity => entity.Archived, true);
         }
 
         /// <summary>
@@ -56,7 +70,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public void Save(T entityToSave)
         {
             Validate(entityToSave);
-            UnitOfWork.GetRepository<T>().Save(entityToSave);
+            Repository.Save(entityToSave);
         }
 
         /// <summary>
@@ -66,7 +80,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="archive">True to archive, false to unarchive.</param>
         public void Archive(T entityToArchive, bool archive = true)
         {
-            UnitOfWork.GetRepository<T>().Archive(entityToArchive, archive);
+            Repository.Archive(entityToArchive, archive);
         }
 
         /// <summary>

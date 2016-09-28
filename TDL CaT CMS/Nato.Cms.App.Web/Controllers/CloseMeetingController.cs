@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
@@ -198,7 +199,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = new SectionHeader
                 {
-                    MeetingId = nextMeeting.Id,
+                    Agenda = nextMeeting.Agenda,
                     Name = reportSectionHeader.Name,
                     Position = reportSectionHeader.Position
                 };
@@ -288,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var agenda = new Agenda
             {
-                MeetingId = nextMeeting.Id
+                Meeting = nextMeeting
             };
             GetRepository<Agenda>().Save(agenda);
         }
@@ -449,15 +450,9 @@ namespace Nato.Cms.App.Web.Controllers
         private void AddDocumentsToVotingPeriod(VotingPeriod votingPeriod)
         {
             var voteableChangeProposal = GetVoteableChangeProposals(votingPeriod).ToList();
-            var documentVotingLinks =
-                voteableChangeProposal.Select(
-                    cp =>
-                        new DocumentVotingLink(
-                            cp.GetLatestPublishedRevision().Id,
-                            votingPeriod.Id,
-                            votingPeriod.PeriodStart,
-                            votingPeriod.PeriodEnd));
-            GetRepository<DocumentVotingLink>().Save(documentVotingLinks);
+            var documentVotingLinks = voteableChangeProposal.Select(cp =>
+                new RevisionVotingPeriodLink(cp.GetLatestPublishedRevision(), votingPeriod));
+            GetRepository<RevisionVotingPeriodLink>().Save(documentVotingLinks);
         }
 
         private IEnumerable<ChangeProposal> GetVoteableChangeProposals(VotingPeriod votingPeriod)

@@ -6,7 +6,7 @@
     @if (Model.Any())
     {
         <h1 class="text-center">
-            @Model.FirstOrDefault().Meeting.Group.Name Meeting @Model.FirstOrDefault().Meeting.Number Agenda
+            @Model.FirstOrDefault().Agenda.Meeting.Group.Name Meeting @Model.FirstOrDefault().Agenda.Meeting.Number Agenda
         </h1>
     }
 </strong>
@@ -44,7 +44,7 @@
             @foreach (var reference in agendaItem.References)
             {
                 <li>
-                    @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting.Id))
+                    @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
                     {
                         <strong>
                             @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
@@ -86,14 +86,14 @@
                     {
                         <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
                             <strong>
-                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                New @Model.FirstOrDefault().Agenda.Meeting.Group.Name Action Item @actionItem.FormattedNumber
                             </strong>
                         </li>
                     }
                     else
                     {
                         <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                            @Model.FirstOrDefault().Agenda.Meeting.Group.Name Action Item @actionItem.FormattedNumber
                         </li>
                     }
                 }

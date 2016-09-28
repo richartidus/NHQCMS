@@ -7,9 +7,12 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NatoAgencies;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
@@ -87,25 +90,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Ensure the index action doesn't return exceptions to the user
-        /// </summary>
-        [TestMethod]
-        public void NatoAgencyIndexAction_ServerExceptionReturnedAsModelErrors()
-        {
-            var repo = new Mock<GenericRepository<NatoAgency>>();
-
-            var exception = new Exception("Error reading database");
-
-            repo.Setup(r => r.Get(false)).Throws(exception);
-            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
-            var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
-            RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
-            Assert.AreEqual(
-                exception.Message,
-                controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
-        }
-
-        /// <summary>
         /// Ensure that the returned model details are correct
         /// </summary>
         [TestMethod]
@@ -119,46 +103,27 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Ensure the update action doesn't return exceptions to the user
-        /// </summary>
-        [TestMethod]
-        public void NatoAgencyUpdateGetAction_ServerExceptionReturnedAsModelerrors()
-        {
-            var repo = new Mock<GenericRepository<NatoAgency>>();
-
-            var exception = new Exception("Error reading database");
-
-            repo.Setup(r => r.Get(It.IsAny<int>())).Throws(exception);
-            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
-
-            var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
-
-            RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(0));
-            Assert.AreEqual(
-                exception.Message,
-                controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
-        }
-
-        /// <summary>
         /// Builds controller for tests
         /// </summary>
         private NatoAgencyController BuildController(IEnumerable<NatoAgency> sampleAgencies)
         {
-            var agencyRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(
+            var unitOfWork = new Mock<UnitOfWork>();
+            var natoBodies = new List<NatoBody>()
+            {
+                new NatoBody("Allied Command Operations", 1),
+                new NatoBody("Allied Command Transformations", 2)
+            };
+
+            var agencyRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(
                     sampleAgencies);
 
-            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
+            var documentOwnerRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(natoBodies);
 
-            documentOwnerRepo.Setup(r => r.Get(false))
-                .Returns(
-                    new List<NatoBody>()
-                    {
-                        new NatoBody("Allied Command Operations", 1),
-                        new NatoBody("Allied Command Transformations", 2)
-                    });
+            unitOfWork.RegisterMockRepository(agencyRepo.Object);
+            unitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
-            var controller = new NatoAgencyController(agencyRepo.Object, documentOwnerRepo.Object);
+            var controller = new NatoAgencyController(MockObject.Get<ILogger>(), unitOfWork.Object);
 
             return controller;
         }

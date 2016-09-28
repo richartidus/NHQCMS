@@ -42,14 +42,14 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Meeting Start Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
-        public DateTime MeetingStartDate { get; set; }
+        public DateTimeOffset MeetingStartDate { get; set; }
 
         /// <summary>
         /// Gets or sets the meeting end date.
         /// </summary>
         [DisplayName("Meeting End Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
-        public DateTime MeetingEndDate { get; set; }
+        public DateTimeOffset MeetingEndDate { get; set; }
 
         /// <summary>
         /// Gets or sets the voting period start date.
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Voting Period Start Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]
-        public DateTime VotingPeriodStartDate { get; set; }
+        public DateTimeOffset VotingPeriodStartDate { get; set; }
 
         /// <summary>
         /// Gets or sets the voting period document association end date.
@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Document Voting Association End Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]
-        public DateTime VotingAssociationEndDate { get; set; }
+        public DateTimeOffset VotingAssociationEndDate { get; set; }
 
         /// <summary>
         /// Gets or sets the voting period end date.
@@ -73,6 +73,6 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Voting Period End Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]
-        public DateTime VotingPeriodEndDate { get; set; }
+        public DateTimeOffset VotingPeriodEndDate { get; set; }
     }
 }

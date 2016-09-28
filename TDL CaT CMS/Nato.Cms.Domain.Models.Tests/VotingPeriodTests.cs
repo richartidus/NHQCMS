@@ -54,13 +54,5 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.IsTrue(votePeriod.Active);
         }
-
-        [TestMethod]
-        public void NewVotingHistoryTest()
-        {
-            VotingHistory voteHistory = new VotingHistory(1, 1, 1, 1);
-
-            Assert.IsTrue(voteHistory.NationId.Equals(1));
-        }
     }
 }

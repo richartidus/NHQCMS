@@ -1,11 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Linq;
 using System.Web.Mvc;
+using System.Web.UI;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.ImsHeaderLogos;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -13,16 +16,32 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for managing IMS header logos.
     /// </summary>
+    [OutputCache(Location = OutputCacheLocation.None)]
     [RequireSuperUser]
     public class ImsHeaderLogoController : CmsController
     {
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly ImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Creates a new IMS header logo controller.
+        /// Service to use when working with IMS header logo files.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
+
+        /// <summary>
+        /// Builder for <see cref="ImsHeaderLogoViewModelBase"/> objects.
+        /// </summary>
+        private readonly ImsHeaderLogoViewModelBuilder _imsHeaderLogoViewModelBuilder;
+
+        /// <summary>
+        /// Builder for <see cref="ImsHeaderLogo"/> objects.
+        /// </summary>
+        private readonly ImsHeaderLogoDomainModelBuilder _imsHeaderLogoDomainBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImsHeaderLogoController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
@@ -30,10 +49,13 @@ namespace Nato.Cms.App.Web.Controllers
         public ImsHeaderLogoController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IImsHeaderLogoService imsHeaderLogoService)
+            IImsHeaderLogoFileService imsHeaderLogoService)
             : base(logger, unitOfWork)
         {
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
+            _imsHeaderLogoFileService = imsHeaderLogoService;
+            _imsHeaderLogoViewModelBuilder = new ImsHeaderLogoViewModelBuilder(unitOfWork);
+            _imsHeaderLogoDomainBuilder = new ImsHeaderLogoDomainModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -43,32 +65,75 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            return View("Index", GetViewModel());
+            var viewModels = GetRepository<ImsHeaderLogo>()
+                .Get()
+                .Select(logo => _imsHeaderLogoViewModelBuilder
+                    .WithDomainModel(logo)
+                    .Build<ImsHeaderLogoViewModel>());
+
+            return View("Index", viewModels);
         }
 
         /// <summary>
-        /// Get the "confirm" modal for deleting IMS Header Logo Headers
+        /// Returns the view for archiving a <see cref="ImsHeaderLogo"/> entity.
         /// </summary>
-        /// <param name="id">ID of the IMS Logo Header</param>
-        /// <returns>Partial view containing the modal</returns>
+        /// <param name="id">Id for the <see cref="ImsHeaderLogo"/> to archive.</param>
+        /// <returns>View for archiving a <see cref="ImsHeaderLogo"/> </returns>
         [HttpGet]
-        public ActionResult DeleteModal(int id)
+        public ActionResult Archive(int id)
         {
-            return PartialView(
-                "_DeleteHeaderLogoModal",
-                new DeleteHeaderLogoViewModel(GetRepository<ImsHeaderLogo>().Get(id)));
+            var imsHeaderLogo = _imsHeaderLogoService.Get(id);
+            var viewModel = _imsHeaderLogoViewModelBuilder
+                .WithDomainModel(imsHeaderLogo)
+                .Build<ImsHeaderLogoViewModel>();
+
+            return View(viewModel);
         }
 
         /// <summary>
-        /// Removes a logo from the database by Id.
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
         /// </summary>
-        /// <param name="id">Id for the <see cref="ImsHeaderLogo"/> to remove</param>
-        /// <returns>Back to the same page that the user was on</returns>
-        public ActionResult Delete(int id)
+        /// <param name="viewModel">View model containing details of the logo to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ImsHeaderLogoViewModel viewModel)
         {
-            m_imsHeaderLogoService.DeleteImsHeaderLogo(GetRepository<ImsHeaderLogo>().Get(id), new FileSystem());
+            var imsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id);
+            _imsHeaderLogoService.Archive(imsHeaderLogo);
 
-            return RedirectToAction("Index", GetViewModel());
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Reinstate an existing <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the header logo to reinstate.</param>
+        /// <returns>Confirmation view to reinstate a <see cref="ImsHeaderLogo"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedImsHeaderLogo = _imsHeaderLogoService.Get(id, true);
+            var viewModel = _imsHeaderLogoViewModelBuilder
+                .WithDomainModel(archivedImsHeaderLogo)
+                .Build<ImsHeaderLogoViewModel>();
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the <see cref="ImsHeaderLogo"/> to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ImsHeaderLogoViewModel viewModel)
+        {
+            var archivedImsHeaderLogo = _imsHeaderLogoService.Get(viewModel.Id, true);
+            _imsHeaderLogoService.Archive(archivedImsHeaderLogo, false);
+
+            return RedirectToAction("Archived");
         }
 
         /// <summary>
@@ -78,9 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var viewModel = new ImsHeaderLogoViewModel();
-            ImsHeaderLogoViewModel.PopulateCommonFields(viewModel, UnitOfWork);
-
+            var viewModel = _imsHeaderLogoViewModelBuilder.Build<ImsHeaderLogoViewModel>();
             return View("New", viewModel);
         }
 
@@ -94,26 +157,95 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
         {
-            var result = default(ActionResult);
+            var viewModel = _imsHeaderLogoViewModelBuilder
+                .WithViewModel(submittedModel)
+                .Build<ImsHeaderLogoViewModel>();
+            ActionResult result = View("New", viewModel);
 
-            try
+            if (ModelState.IsValid)
             {
-                if (!ModelState.IsValid)
+                try
                 {
-                    throw new ModelStateException();
+                    var domainModel = _imsHeaderLogoDomainBuilder.WithViewModel(submittedModel).Build();
+                    _imsHeaderLogoService.Create(domainModel, submittedModel.HeaderLogoFile.InputStream);
+                    result = RedirectToAction("Index");
                 }
-
-                m_imsHeaderLogoService.CreateImsHeaderLogo(
-                    submittedModel.ConvertToDomainModel(UnitOfWork),
-                    submittedModel.HeaderLogoFile.InputStream);
-                result = RedirectToAction("Index");
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+                catch (ImsHeaderLogoImageException exception)
+                {
+                    HandleImsHeaderLogoException(exception);
+                }
             }
-            catch (Exception exception)
-            {
-                HandleImsHeaderLogoActionException(exception);
 
-                ImsHeaderLogoViewModel.PopulateCommonFields(submittedModel, UnitOfWork);
-                result = View("New", submittedModel);
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of all archived <see cref="ImsHeaderLogo"/> entities.
+        /// </summary>
+        /// <returns>View containging archived <see cref="ImsHeaderLogo"/>.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedHeaderLogos = _imsHeaderLogoService
+                .GetArchivedEntities()
+                .Select(headerLogo => _imsHeaderLogoViewModelBuilder.WithDomainModel(headerLogo).Build<ImsHeaderLogoViewModel>());
+
+            return View(archivedHeaderLogos);
+        }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="id">Database ID of the <see cref="ImsHeaderLogo"/> to update.</param>
+        /// <returns>View to update an <see cref="ImsHeaderLogo"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var imsHeader = _imsHeaderLogoService.Get(id);
+            var updateViewModel = _imsHeaderLogoViewModelBuilder
+                .WithDomainModel(imsHeader)
+                .Build<UpdateImsHeaderLogoViewModel>();
+
+            return View(updateViewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        /// <param name="viewModel">View model to update the <see cref="ImsHeaderLogo"/> with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(UpdateImsHeaderLogoViewModel viewModel)
+        {
+            ActionResult result = View(_imsHeaderLogoViewModelBuilder
+                .WithViewModel(viewModel)
+                .Build<UpdateImsHeaderLogoViewModel>());
+
+            if (ModelState.IsValid)
+            {
+                var domainModelToUpdate = _imsHeaderLogoService.Get(viewModel.Id);
+                var domainModel = _imsHeaderLogoDomainBuilder
+                    .WithViewModel(viewModel)
+                    .WithDomainModel(domainModelToUpdate)
+                    .Build();
+                try
+                {
+                    _imsHeaderLogoService.Update(domainModel, viewModel.HeaderLogoFile?.InputStream);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+                catch (ImsHeaderLogoImageException exception)
+                {
+                    HandleImsHeaderLogoException(exception);
+                }
             }
 
             return result;
@@ -124,37 +256,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Adds appropriate error message to ModelState.
         /// </summary>
         /// <param name="exceptionThrown">The exception that was thrown.</param>
-        private void HandleImsHeaderLogoActionException(Exception exceptionThrown)
+        private void HandleImsHeaderLogoException(ImsHeaderLogoImageException exceptionThrown)
         {
-            if (exceptionThrown is ImsHeaderLogoImageException)
-            {
                 AddErrorToModelState<ImsHeaderLogoViewModel>(
                     viewModel => viewModel.HeaderLogoFile,
                     exceptionThrown.Message);
-            }
-            else if (exceptionThrown is NotUniqueException)
-            {
-                AddErrorToModelState<ImsHeaderLogoViewModel>(
-                    viewModel => viewModel.DisplayName,
-                    "The display name is not unique.");
-            }
-
-            // Don't handle ModelStateException. Errors are already added for ModelState by MVC.
-            else if (!(exceptionThrown is ModelStateException))
-            {
-                // Unknown exception, log it and show generic error message.
-                LogExceptionAndAddToModelStateError(exceptionThrown);
-            }
-        }
-
-        /// <summary>
-        /// Builds a View Model for the Index page
-        /// </summary>
-        private IEnumerable<ImsHeaderLogoViewModel> GetViewModel()
-        {
-            var viewModels = ImsHeaderLogoViewModel.ConvertToViewModels(GetRepository<ImsHeaderLogo>().Get());
-
-            return viewModels;
         }
     }
 }

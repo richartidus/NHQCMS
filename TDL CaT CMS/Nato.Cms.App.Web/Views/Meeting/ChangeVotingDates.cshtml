@@ -22,31 +22,46 @@
 @using (Html.BeginForm("EditVotingPeriod", "Meeting", FormMethod.Post, new { @class = "form-horizontal" }))
 {
     @Html.AntiForgeryToken()
+
     @Html.HiddenFor(model => model.MeetingId)
-    @Html.HiddenFor(model => model.VotingPeriodStartDate)
     @Html.HiddenFor(model => model.GroupId)
+    @Html.HiddenFor(model => model.VotingPeriodStartDate)
 
     <div class="form-group">
-        @Html.LabelFor(model => model.VotingPeriodStartDate, new { @class = "col-sm-2 control-label" })
-        <div class="col-md-3">
-            @Html.DisplayFor(model => model.VotingPeriodStartDate, new { @class = "form-control" })
+        @Html.LabelFor(model => model.MeetingStartDate, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Html.DisplayFor(model => model.MeetingStartDate)</p>
         </div>
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.VotingAssociationEndDate, new { @class = "col-sm-2 control-label" })
+        @Html.LabelFor(model => model.MeetingEndDate, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Html.DisplayFor(model => model.MeetingEndDate)</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.VotingPeriodStartDate, new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            <p class="form-control-static">@Html.DisplayFor(model => model.VotingPeriodStartDate)</p>
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.VotingAssociationEndDate, new { @class = "control-label col-md-2" })
         <div class="col-md-3">
             @Html.EditorFor(model => model.VotingAssociationEndDate)
+            @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
         </div>
-        @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.VotingPeriodEndDate, new { @class = "col-sm-2 control-label" })
+        @Html.LabelFor(model => model.VotingPeriodEndDate, new { @class = "control-label col-md-2" })
         <div class="col-md-3">
             @Html.EditorFor(model => model.VotingPeriodEndDate)
-        </div>
             @Html.ValidationMessageFor(modle => Model.VotingPeriodEndDate)
+        </div>
     </div>
 
     <button class="btn btn-primary col-md-offset-2">Save</button>

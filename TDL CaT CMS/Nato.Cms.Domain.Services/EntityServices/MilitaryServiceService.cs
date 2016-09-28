@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="MilitaryService.Name"/> value, false otherwise.</returns>
         private bool NameExists(MilitaryService militaryService)
         {
-            return UnitOfWork.GetRepository<MilitaryService>()
+            return Repository
                   .Get(repoMilitaryService => repoMilitaryService.Id != militaryService.Id, true)
                   .Any(repoMilitaryService => string.Equals(repoMilitaryService.Name, militaryService.Name, StringComparison.CurrentCultureIgnoreCase));
         }
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="MilitaryService.Abbreviation"/> value, false otherwise.</returns>
         private bool AbbreviationExists(MilitaryService militaryService)
         {
-            return UnitOfWork.GetRepository<MilitaryService>()
+            return Repository
                 .Get(repoMilitaryService => repoMilitaryService.Id != militaryService.Id, true)
                 .Any(repoMilitaryService => string.Equals(repoMilitaryService.Abbreviation, militaryService.Abbreviation, StringComparison.CurrentCultureIgnoreCase));
         }

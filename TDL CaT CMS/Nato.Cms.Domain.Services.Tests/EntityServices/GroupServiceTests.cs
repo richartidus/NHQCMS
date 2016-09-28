@@ -176,11 +176,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 groupService.GetActiveGroup(inactiveGroup.Id);
                 Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
             }
-            catch (EntityNotFoundException entityNotFoundException)
+            catch (EntityNotFoundException)
             {
-                Assert.AreEqual(
-                    $"Unable to find an unarchived {nameof(Group)} with the ID {inactiveGroup.Id}.",
-                    entityNotFoundException.Message);
+                // Expected, passed.
             }
         }
 

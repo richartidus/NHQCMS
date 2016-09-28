@@ -129,7 +129,7 @@
     <Compile Include="Extensions\GroupExtensions.cs" />
     <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="Classification.cs" />
-    <Compile Include="DocumentVotingLink.cs" />
+    <Compile Include="Voting\RevisionVotingPeriodLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
     <Compile Include="Exceptions\NoCurrentMeetingException.cs" />
     <Compile Include="GlobalPermission.cs" />

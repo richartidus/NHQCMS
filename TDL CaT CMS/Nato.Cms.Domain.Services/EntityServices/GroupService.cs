@@ -67,9 +67,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>All archived groups.</returns>
         public IEnumerable<Group> GetInactiveGroups()
         {
-            return UnitOfWork
-                .GetRepository<Group>()
-                .Get(group => group.Archived, true);
+            return Repository.Get(group => group.Archived, true);
         }
     }
 }

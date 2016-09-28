@@ -388,8 +388,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<VotingHistory>()
                         .Get(
                             h =>
-                                h.DocumentVoting.Revision.Id == changeProposalLatestRevisionId &&
-                                h.DocumentVoting.VotingPeriodId == votingPeriod.Id);
+                                h.RevisionVotingPeriodLink.Revision.Id == changeProposalLatestRevisionId &&
+                                h.RevisionVotingPeriodLink.VotingPeriod.Id == votingPeriod.Id);
                 result = GetResultFromVotes(castVotes, proposal.Originator);
             }
 

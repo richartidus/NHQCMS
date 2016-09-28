@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 throw new ArgumentNullException(nameof(account));
             }
 
-            using (var transaction = UnitOfWork.GetRepository<Account>().BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {

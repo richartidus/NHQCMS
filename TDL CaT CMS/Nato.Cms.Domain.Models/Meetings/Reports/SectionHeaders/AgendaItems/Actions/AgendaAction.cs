@@ -30,6 +30,6 @@
         /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
         /// </summary>
-        public override Meeting Meeting => AgendaItem.Section_Header.Meeting;
+        public override Meeting Meeting => AgendaItem.Section_Header.Agenda.Meeting;
     }
 }

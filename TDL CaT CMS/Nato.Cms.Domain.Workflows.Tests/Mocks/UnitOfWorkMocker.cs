@@ -11,21 +11,21 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
+    /// <summary>
+    /// Creates and populates mock <see cref="UnitOfWork"/> objects for use in tests.
+    /// </summary>
     public class UnitOfWorkMocker
     {
         /// <summary>
-        /// Guid of the user created in unit tests
-        /// </summary>
-        private static readonly Guid USER_GUID = Guid.Parse("12341234-1234-1234-1234-123412341234");
-
-        /// <summary>
         /// Mock unit of work facade
         /// </summary>
+        /// <returns>Mock <see cref="UnitOfWork"/> object with un-configured repositories.</returns>
         public static Mock<UnitOfWork> MockUnitOfWork()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Account>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Notification>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingPeriod>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentVotingLink>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RevisionVotingPeriodLink>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingHistory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<File>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SectionHeader>>().Object);
@@ -156,6 +156,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
         {
+            // Guid of the user created in unit tests.
+            var userGuid = Guid.Parse("12341234-1234-1234-1234-123412341234");
+
             var user = UserModels.GetValidUser();
             user.Country = MockNationSetup().Object.Get(1);
             user.Nationality = MockNationSetup().Object.Get(1);
@@ -163,7 +166,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             user.Status = Statuses.Industry;
             user.SubStatus = null;
             user.SuperUser = true;
-            user.AspNetMembershipId = USER_GUID;
+            user.AspNetMembershipId = userGuid;
 
             if (associatedAccount != null)
             {
@@ -462,6 +465,25 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaAction>, AgendaAction>(
                 new List<AgendaAction> { AgendaActionModels.GetValidAgendaAction() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{RevisionVotingPeriodLink}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<RevisionVotingPeriodLink>> MockRevisionVotingPeriodLinkSetup()
+        {
+            return RepositoryMockingHelpers.GetEmptyMockedRepository<
+                GenericRepository<RevisionVotingPeriodLink>, RevisionVotingPeriodLink>();
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{Agenda}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<Agenda>> MockAgendaSetup()
+        {
+            return RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Agenda>, Agenda>();
         }
     }
 }

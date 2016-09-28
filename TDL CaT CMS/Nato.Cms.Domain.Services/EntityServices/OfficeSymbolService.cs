@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="OfficeSymbol.Name"/> value, false otherwise.</returns>
         private bool NameExists(OfficeSymbol officeSymbol)
         {
-            return UnitOfWork.GetRepository<OfficeSymbol>()
+            return Repository
                 .Get(repoOfficeSymbol => repoOfficeSymbol.Id != officeSymbol.Id, true)
                 .Any(repoOfficeSymbol => string.Equals(repoOfficeSymbol.Name, officeSymbol.Name, StringComparison.CurrentCultureIgnoreCase));
         }

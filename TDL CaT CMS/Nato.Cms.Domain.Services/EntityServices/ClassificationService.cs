@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="Classification.Name"/> value, false otherwise.</returns>
         private bool NameExists(Classification classification)
         {
-            return UnitOfWork.GetRepository<Classification>()
+            return Repository
                 .Get(repoClassification => repoClassification.Id != classification.Id, true)
                 .Any(repoClassification => string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase));
         }

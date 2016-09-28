@@ -1,29 +1,35 @@
 ﻿@model Nato.Cms.App.Web.Models.EditVotingRevisionViewModel
-
-<h2>Change @Model.DocumentName Document Voting End Date</h2>
-<hr/>
-@using (Html.BeginForm("SaveDocumentVotingEndDate", "Voting", FormMethod.Post, new { @class = "form-horizontal" }))
-{
-    <div class="form-group">
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.RevisionId)
-        @Html.HiddenFor(model => model.GroupId)
-        @Html.LabelFor(model => model.DateTime, new { @class = "col-md-1 control-label"  })
-        <div class="col-md-3">
-            @Html.EditorFor(model => model.DateTime, new { htmlAttributes = new { @class = "form-control" } })
-        </div>
-        <div class="col-md-3">
-            <button class="btn btn-primary">Save</button>
-        </div>
-        @Html.ValidationMessageFor(model => model.DateTime)
-
-    </div>
+@{
+    ViewBag.Title = $"Edit Document Voting End Date For {Model.DocumentName}";
 }
 
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm("SaveDocumentVotingEndDate", "Voting", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Unable to edit document voting end date.", new { @class = "alert alert-danger" }, "strong")
+
+        @Html.HiddenFor(model => model.RevisionId)
+        @Html.HiddenFor(model => model.GroupId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.EditorFor(model => model.End)
+                @Html.ValidationMessageFor(model => model.End)
+            </div>
+        </div>
+
+        <button class="btn btn-primary col-md-offset-2">Update</button>
+    }
+
+    <div>@Html.ActionLink("Back to List", "VotingPeriodDocumentsIndex", new { groupId = Model.GroupId })</div>
+</div>
+
 <script>
-    $(function() {
-        $("#DateTime").datepicker({
-            dateFormat: "dd/mm/yy"
-        });
+    (function () {
+        $('#@Html.IdFor(model => model.End)').datepicker({ dateFormat: "dd/mm/yy" });
+        $('#@Html.IdFor(model => model.End)').addClass("form-control");
     }());
 </script>

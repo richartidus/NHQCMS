@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -78,13 +79,15 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Getting_Section_Headers_Returned_In_Asscending_Order()
         {
             var json = new JavaScriptSerializer();
+            var agendaForMeeting = AgendaModels.GetValidAgenda();
+            agendaForMeeting.Meeting = MeetingModels.GetValidMeeting(8);
 
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
             var testInputData = new List<SectionHeader>
             {
-                new SectionHeader { Position = 1, MeetingId = 8 },
-                new SectionHeader { Position = 3, MeetingId = 8 },
-                new SectionHeader { Position = 2, MeetingId = 8 }
+                new SectionHeader { Position = 1, Agenda = agendaForMeeting },
+                new SectionHeader { Position = 3, Agenda = agendaForMeeting },
+                new SectionHeader { Position = 2, Agenda = agendaForMeeting }
             };
 
             var testOutputData = new List<GetSectionHeadersViewModel>
@@ -174,12 +177,18 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var expected = "{\"Success\":true,\"Exception\":null,\"Id\":0}";
-            var newSectionHeader = new AgendaViewModel { Section_Header_Name = "Example Name" };
+            var newSectionHeader = new AgendaViewModel
+            {
+                Section_Header_Name = "Example Name",
+                Section_Header_Meeting_Id = MeetingModels.GetValidMeeting().Id
+            };
 
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
+            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
+            mockFacade.RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object);
+
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade.Object);
             var result = controller.SaveSectionHeader(newSectionHeader).Data;
             var actual = json.Serialize(result);
 
@@ -600,7 +609,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 Section_Header = new SectionHeader(0)
                 {
-                    Meeting = new Meeting(It.IsAny<int>(), new DateTime(2015, 1, 2), new DateTime(2015, 2, 3), group)
+                    Agenda = AgendaModels.GetValidAgenda()
                 },
             };
 

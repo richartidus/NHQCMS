@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         /// <param name="agendaActionItem">Item to delete.</param>
         public void Delete(AgendaActionItem agendaActionItem)
         {
-            UnitOfWork.GetRepository<AgendaActionItem>().Delete(agendaActionItem.Id);
+            Repository.Delete(agendaActionItem.Id);
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
+namespace Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService
 {
     /// <summary>
     /// Thrown if an object contains a property that is not unique when compared to other objects.

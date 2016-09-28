@@ -465,6 +465,11 @@ input[type=file] {
     padding-bottom: 5px;
 }
 
+.imsHeaderLogo-img-preview {
+    max-width: 800px;
+    max-height: 400px;
+}
+
 .no-margin-bottom {
     margin-bottom: 0;
 }
