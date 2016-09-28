@@ -185,7 +185,6 @@
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\AccountController.cs" />
-    <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\AgreeAgendaController.cs" />
