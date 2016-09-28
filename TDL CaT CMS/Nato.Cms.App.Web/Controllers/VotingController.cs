@@ -15,17 +15,37 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Voting;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for the interaction with Voting.
+    /// </summary>
     public class VotingController : CmsController
     {
-        private DocumentOwner m_EnitityUserRepresents;
+        /// <summary>
+        /// Service for interaction with <see cref="VotingPeriod"/> entities.
+        /// </summary>
+        private readonly VotingPeriodService _votingPeriodService;
 
+        /// <summary>
+        /// Service for interaction with <see cref="RevisionVotingPeriodLink"/> entities.
+        /// </summary>
         private readonly RevisionVotingPeriodLinkService _revisionVotingPeriodLinkService;
 
+        /// <summary>
+        /// The participating entity of the <see cref="User"/>.
+        /// </summary>
+        private DocumentOwner _userParticipatingEntity;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VotingController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public VotingController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -34,7 +54,14 @@ namespace Nato.Cms.App.Web.Controllers
             _revisionVotingPeriodLinkService = new RevisionVotingPeriodLinkService(unitOfWork);
         }
 
+        /// <summary>
+        /// Returns a view for editing a revision's voting end date.
+        /// </summary>
+        /// <param name="revisionId">Id of the revision that is being edited.</param>
+        /// <param name="groupId">Id of the group that is being accessed.</param>
+        /// <returns>View for editing a revision's voting end date.</returns>
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
+        [HttpGet]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
         {
             var documentVotingLink =
@@ -49,8 +76,14 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Processes a request to save a <see cref="Document"/>'s voting period.
+        /// </summary>
+        /// <param name="viewModel">View model containing the new <see cref="Document"/> voting period dates.</param>
+        /// <returns>Index view or view with errors, depending on success of operation.</returns>
         [ValidateAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "GroupId")]
+        [HttpPost]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
         {
             var result = default(ActionResult);
@@ -97,9 +130,10 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Return a list of voting results for a specific group.
-        /// If the group does not exist, a HttpNotFound is delivered
+        /// If the group does not exist, a HttpNotFound is delivered.
         /// </summary>
-        /// <param name="groupId">Group to show voting results for</param>
+        /// <param name="groupId">Group to show voting results for.</param>
+        /// <returns>View with a list of voting results.</returns>
         [RequireInGroupWithPermission(Permission.VotingViewResults, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult VotingResults(int groupId)
@@ -117,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupName = group.Name,
                     GroupId = group.Id,
-                    Periods = periods.Select(ConvertToVotingPeriodViewModel).ToList()
+                    Periods = periods.Select(period => new VotingPeriodViewModel(period)).ToList()
                 };
                 model.Results = new List<VoteResultsViewModel>
                 {
@@ -141,18 +175,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// create the View for Editing a Voting Period
+        /// Returns the view for editing a <see cref="VotingPeriod"/>.
         /// </summary>
+        /// <param name="id">Id of the <see cref="VotingPeriod"/> to edit.</param>
+        /// <returns>View for editing a <see cref="VotingPeriod"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.VotingManagePeriods, "id", ResolverIdSource.VotingPeriodId)]
         [GroupSideBar("id", ResolverIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(int id)
         {
-            VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(id));
+            var votingPeriod = GetRepository<VotingPeriod>().Get(id);
+            var model = new VotingPeriodViewModel(votingPeriod);
 
             return View("EditPeriod", model);
         }
 
+        /// <summary>
+        /// Retrieve a view for an active <see cref="VotingPeriod"/>.
+        /// </summary>
+        /// <param name="viewModel">ViewModel containing </param>
+        /// <returns>View for viewing an active <see cref="VotingPeriod"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
         [GroupSideBar("groupId")]
@@ -164,108 +206,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Builds an <see cref="ActiveVotingPeriodViewModel"/> model.
+        /// Return a view for confirming votes.
         /// </summary>
-        public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
-        {
-            m_EnitityUserRepresents =
-                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).GetParticipatingEntity();
-            Group group = GetRepository<CapabilityTeam>().Get(groupId);
-            ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
-            {
-                GroupId = groupId,
-                GroupName = group.Name,
-                NationName = m_EnitityUserRepresents.Name
-            };
-            if (UsersEntityCanVote())
-            {
-                var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
-                if (activePeriod != null && activePeriod.Active)
-                {
-                    model.Movements = GetVoteableSections();
-
-                    var documentVotingPeriodsRequiringvotes =
-                        GetDocumentVotingPeriodsRequiringvotes(activePeriod);
-
-                    model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
-                        k => k.Revision.Id,
-                        ConvertToDocumentData);
-                    model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
-                }
-            }
-
-            return model;
-        }
-
-        /// <summary>
-        /// Returns the documents for a given voting period.
-        /// </summary>
-        /// <param name="votingPeriod">
-        /// The voting period to search for
-        /// </param>
-        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTimeOffset oldDate, DateTimeOffset newDate)
-        {
-            var documentVotingLinksForVotingPeriod = GetRepository<RevisionVotingPeriodLink>()
-                .Get(dvl => dvl.VotingPeriod.Id == votingPeriod.Id);
-            foreach (var link in documentVotingLinksForVotingPeriod)
-            {
-                if (link.End.Date == oldDate.Date)
-                {
-                    link.End = newDate;
-                    GetRepository<RevisionVotingPeriodLink>().Save(link);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Determines if the entity the user represents can vote on Change Proposals
-        /// </summary>
-        /// <returns></returns>
-        private bool UsersEntityCanVote()
-        {
-            bool canVote = false;
-            if (m_EnitityUserRepresents is Nation)
-            {
-                var entityAsNation = m_EnitityUserRepresents as Nation;
-                canVote = entityAsNation.Communities.Any(community => community.CanVote());
-            }
-            else if (m_EnitityUserRepresents is NatoBody)
-            {
-                canVote = true;
-            }
-
-            return canVote;
-        }
-
-        /// <summary>
-        /// Gets the document voting period still waiting on votes for the specified nation and voting period
-        /// </summary>
-        /// <param name="votingPeriod">Parent voting period of the document voting period</param>
-        /// <returns>Document voting periods awaiting a vote from the nation</returns>
-        private IEnumerable<RevisionVotingPeriodLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
-        {
-            var allDocumentVotingPeriods =
-                GetRepository<RevisionVotingPeriodLink>()
-                    .Get(dv => dv.VotingPeriod.Id == votingPeriod.Id && dv.End > DateTime.UtcNow);
-
-            return allDocumentVotingPeriods;
-        }
-
-        /// <summary>
-        /// Gets a list of section CPs can be voted to.
-        /// </summary>
-        /// <returns>List of view models containing voteable sections</returns>
-        private List<MovementData> GetVoteableSections()
-        {
-            return
-                GetRepository<Section>()
-                    .Get()
-                    .Where(m => m.AllowVote)
-                    .Select(ConvertToMovementData)
-                    .OrderBy(m => m.MoveOrder)
-                    .ToList();
-        }
-
+        /// <param name="groupId">Id of the <see cref="Group"/> that the votes are for.</param>
+        /// <returns>View for confirming votes.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "groupId")]
         [GroupSideBar("groupId")]
@@ -285,41 +229,40 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Display all documents that can be voted on that arent in the current active voting period
         /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/> that the suggested documents are for.</param>
+        /// <returns>
+        /// View for displaying all <see cref="Document"/>s that can be voted on, that are not in the active <see cref="VotingPeriod"/>.
+        /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
-            var currentVotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.GroupId.Equals(groupId) && v.Active);
-            List<SuggestedVotingItemsViewModel> model = new List<SuggestedVotingItemsViewModel>();
+            ActionResult result = new ErrorAlertView()
+            {
+                Title = "Voting Period Not Active",
+                Description = "The requested voting period is not active."
+            }.ErrorViewResult;
+
+            var group = GetRepository<Group>().Get(groupId);
+            var currentVotingPeriod = _votingPeriodService.GetActiveVotingPeriodForGroup(group);
+            var model = new List<SuggestedVotingItemsViewModel>();
 
             if (currentVotingPeriod != null)
             {
-                var revisionsInVotingPeriod = currentVotingPeriod.GetRevisionsInPeriod();
-
-                var votableRevisions = GetRepository<ChangeProposal>()
-                    .Get()
-                    .Where(changeProposal => changeProposal.SubmittedTo().Id == groupId &&
-                            changeProposal.CurrentSection() != null &&
-                            changeProposal.CurrentSection().VoteFrom)
-                    .Select(changeProposal => changeProposal.GetLatestPublishedRevision())
-                    .Where(revision =>
-                        revision != null &&
-                        revisionsInVotingPeriod.Contains(revision) == false);
-
-               model = votableRevisions.Select(ConvertToSuggestedViewModel).ToList();
-            }
-            else
-            {
-                model.Add(new SuggestedVotingItemsViewModel { Name = "No Suggestions Available" });
+                var votableRevisions = _votingPeriodService.GetVotableRevisions(currentVotingPeriod);
+                model = votableRevisions.Select(revision => new SuggestedVotingItemsViewModel(revision)).ToList();
+                result = View("SuggestedVotingItems", model);
             }
 
-            return View("SuggestedVotingItems", model);
+            return result;
         }
 
         /// <summary>
-        /// Update the Voting Period with the data from the View
+        /// Update the Voting Period with the data from the View.
         /// </summary>
+        /// <param name="model">Model containing data from the view.</param>
+        /// <returns>View showing the success of the operation.</returns>
         [HttpPost]
         [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "Id", ResolverIdSource.VotingPeriodId)]
         [ValidateAntiForgeryToken]
@@ -352,7 +295,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
-                    model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
+                    model = new VotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
 
                     view = View("EditPeriod", model);
                 }
@@ -398,6 +341,289 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnValue;
+        }
+
+        /// <summary>
+        /// Processes a request for confirming votes.
+        /// </summary>
+        /// <param name="model">Model containing data for confirming votes.</param>
+        /// <returns>The index view for the current active <see cref="VotingPeriod"/>.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
+        public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
+        {
+            List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
+            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).Nationality;
+            foreach (int dlcp in confirmedDLCPs)
+            {
+                var docVoteLink =
+                    GetRepository<RevisionVotingPeriodLink>()
+                        .Get()
+                        .Last(x => x.Revision.Id.Equals(model.Documents[dlcp].RevisionId));
+                VotingHistory record = new VotingHistory(docVoteLink, nation.Id, model.VotedMovementIds[dlcp]);
+
+                GetRepository<VotingHistory>().Save(record);
+            }
+
+            return RedirectToAction("ActiveVotingPeriodIndex", new { groupId = model.GroupId, success = true });
+        }
+
+        /// <summary>
+        /// Partial View for <see cref="VotingPeriod"/> entities, filtered by <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meetingId">The Id of the <see cref="Meeting"/> that the entities will be filtered by.</param>
+        /// <returns>
+        /// Partial view result for the <see cref="VotingPeriod"/> entities, filtered by the provided <see cref="Meeting"/>.
+        /// </returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", ResolverIdSource.MeetingId)]
+        public PartialViewResult VotingPeriodByMeeting(int meetingId)
+        {
+            List<VotingPeriodViewModel> votingPeriods =
+                GetRepository<VotingPeriod>()
+                    .Get()
+                    .Where(votingPeriod => votingPeriod.MeetingId.Equals(meetingId))
+                    .Select(votingPeriod => new VotingPeriodViewModel(votingPeriod))
+                    .ToList();
+
+            return PartialView("DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
+        }
+
+        /// <summary>
+        /// Partial View for <see cref="VotingPeriod"/>s and <see cref="Document"/>s within
+        /// those periods, filtered by <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meetingId">The Id of the <see cref="Meeting"/> that the results are filtered by.</param>
+        /// <returns>Partial view result for the requested data set.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", ResolverIdSource.MeetingId)]
+        public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
+        {
+            List<VotingPeriod> votingPeriods =
+                GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(meetingId)).ToList();
+            List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
+            foreach (VotingPeriod period in votingPeriods)
+            {
+                List<RevisionVotingPeriodLink> documentVotingLinks =
+                    GetRepository<RevisionVotingPeriodLink>().Get().Where(d => d.VotingPeriod.Id == period.Id).ToList();
+                var documents = documentVotingLinks.Select(link => new RevisionVotingPeriodViewModel(link)).ToList();
+                periodDocuments.Add(
+                    new VotingPeriodDocumentsViewModel
+                    {
+                        Documents = documents,
+                        VotingPeriod = new VotingPeriodViewModel(period)
+                    });
+            }
+
+            return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
+        }
+
+        /// <summary>
+        /// Processes a request to add suggessted voting items to a <see cref="VotingPeriod"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing selected voting items to add to the <see cref="VotingPeriod"/>.</param>
+        /// <param name="groupId">The Id of the <see cref="Group"/> that the <see cref="VotingPeriod"/> is associated to.</param>
+        /// <returns>Redirect to Index on success, show model errors on error.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
+        [ValidateAntiForgeryToken]
+        [GroupSideBar("groupId")]
+        public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> viewModel, int groupId)
+        {
+            ActionResult view = View("SuggestedVotingItems", viewModel);
+            if (ModelState.IsValid)
+            {
+                // Get checked revisions and select their IDs.
+                var selectedRevisionIds = viewModel
+                    .Where(model => model.AddToVotes)
+                    .Select(model => model.DocId);
+
+                // Get the revisions from the database using the selected IDs.
+                var revisionsToAdd = GetRepository<Revision>()
+                    .Get()
+                    .Where(revision => selectedRevisionIds.Contains(revision.Id));
+
+                // Get the active voting period for the group.
+                var activeVotingPeriod = GetRepository<VotingPeriod>().Get().Single(votingPeriod =>
+                    votingPeriod.Active
+                    && votingPeriod.Meeting.Group.Id == groupId);
+
+                // For each revision to add, create a voting link for it and save to data store.
+                foreach (var revisionToAdd in revisionsToAdd)
+                {
+                    var newVotingLink = new RevisionVotingPeriodLink(
+                        revisionToAdd,
+                        activeVotingPeriod,
+                        true);
+                    GetRepository<RevisionVotingPeriodLink>().Save(newVotingLink);
+                }
+
+                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activeVotingPeriod.Meeting.Group.Id });
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Retrieves a partial view displaying voting results.
+        /// </summary>
+        /// <param name="periodId">The Id of the <see cref="VotingPeriod"/> to retrieve results for.</param>
+        /// <returns>Partial view displaying voting results.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.VotingViewResults, "periodId", ResolverIdSource.VotingPeriodId)]
+        public PartialViewResult VotingResultsCollector(int periodId)
+        {
+            List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
+            List<int> documentVotingLinkIds =
+                GetRepository<RevisionVotingPeriodLink>()
+                    .Get(dv => dv.VotingPeriod.Id == periodId)
+                    .Select(dv => dv.Id)
+                    .ToList();
+            Dictionary<int, string> nations =
+                GetRepository<Nation>()
+                    .Get()
+                    .Where(n => n.Communities.Any(community => community.CanVote()))
+                    .ToDictionary(k => k.Id, v => v.Abbreviation);
+            documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
+
+            model = OrderResults(model);
+
+            return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
+        }
+
+        /// <summary>
+        /// Given an <see cref="ActiveVotingPeriodViewModel"/>, if any votes were casted then true is returned.
+        /// If no votes were casted, then false is returned.
+        /// </summary>
+        /// <param name="model">The data from the page <see cref="ActiveVotingPeriodIndex"/>.</param>
+        /// <returns>True if votes were casted.</returns>
+        private bool CheckIfAnyVotesWereCasted(ActiveVotingPeriodViewModel model)
+        {
+            var votesWereCasted = false;
+            foreach (var vote in model.VotedMovementIds)
+            {
+                if (VoteIsGreaterThanZero(vote.Value))
+                {
+                    votesWereCasted = true;
+                }
+            }
+
+            return votesWereCasted;
+        }
+
+        /// <summary>
+        /// If a number is greater than zero, return true. Else return false.
+        /// </summary>
+        /// <param name="vote">The Value of the vote. (0 </param>
+        /// <returns>True if <see cref="vote"/> is greater than 0.</returns>
+        private bool VoteIsGreaterThanZero(int vote)
+        {
+            return vote > 0;
+        }
+
+        /// <summary>
+        /// Builds an <see cref="ActiveVotingPeriodViewModel"/> model.
+        /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/> to build the view model for.</param>
+        /// <returns>View model, constructed from the <see cref="Group"/> provided.</returns>
+        private ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
+        {
+            _userParticipatingEntity =
+                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).GetParticipatingEntity();
+            Group group = GetRepository<CapabilityTeam>().Get(groupId);
+            ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
+            {
+                GroupId = groupId,
+                GroupName = group.Name,
+                NationName = _userParticipatingEntity.Name
+            };
+            if (UsersEntityCanVote())
+            {
+                var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
+                if (activePeriod != null && activePeriod.Active)
+                {
+                    model.Movements = GetVoteableSections();
+
+                    var documentVotingPeriodsRequiringvotes =
+                        GetDocumentVotingPeriodsRequiringvotes(activePeriod);
+
+                    model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
+                        k => k.Revision.Id,
+                        ConvertToDocumentData);
+                    model.VotedMovementIds = model.Documents.Keys.ToDictionary(k => k, v => 0);
+                }
+            }
+
+            return model;
+        }
+
+        /// <summary>
+        /// Returns the documents for a given voting period.
+        /// </summary>
+        /// <param name="votingPeriod">
+        /// The voting period to search for
+        /// </param>
+        private void UpdateDocumentDates(VotingPeriod votingPeriod, DateTimeOffset oldDate, DateTimeOffset newDate)
+        {
+            var documentVotingLinksForVotingPeriod = GetRepository<RevisionVotingPeriodLink>()
+                .Get(dvl => dvl.VotingPeriod.Id == votingPeriod.Id);
+            foreach (var link in documentVotingLinksForVotingPeriod)
+            {
+                if (link.End.Date == oldDate.Date)
+                {
+                    link.End = newDate;
+                    GetRepository<RevisionVotingPeriodLink>().Save(link);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Determines if the entity the user represents can vote on Change Proposals
+        /// </summary>
+        /// <returns>Boolean value as to whether the <see cref="User"/>'s entity can vote on Change Proposals.</returns>
+        private bool UsersEntityCanVote()
+        {
+            bool canVote = false;
+            if (_userParticipatingEntity is Nation)
+            {
+                var entityAsNation = _userParticipatingEntity as Nation;
+                canVote = entityAsNation.Communities.Any(community => community.CanVote());
+            }
+            else if (_userParticipatingEntity is NatoBody)
+            {
+                canVote = true;
+            }
+
+            return canVote;
+        }
+
+        /// <summary>
+        /// Gets the document voting period still waiting on votes for the specified nation and voting period
+        /// </summary>
+        /// <param name="votingPeriod">Parent voting period of the document voting period</param>
+        /// <returns>Document voting periods awaiting a vote from the nation</returns>
+        private IEnumerable<RevisionVotingPeriodLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
+        {
+            var allDocumentVotingPeriods =
+                GetRepository<RevisionVotingPeriodLink>()
+                    .Get(dv => dv.VotingPeriod.Id == votingPeriod.Id && dv.End > DateTime.UtcNow);
+
+            return allDocumentVotingPeriods;
+        }
+
+        /// <summary>
+        /// Gets a list of section CPs can be voted to.
+        /// </summary>
+        /// <returns>List of view models containing voteable sections</returns>
+        private List<MovementData> GetVoteableSections()
+        {
+            return
+                GetRepository<Section>()
+                    .Get()
+                    .Where(m => m.AllowVote)
+                    .Select(ConvertToMovementData)
+                    .OrderBy(m => m.MoveOrder)
+                    .ToList();
         }
 
         /// <summary>
@@ -453,184 +679,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given an <see cref="ActiveVotingPeriodViewModel"/>, if any votes were casted then true is returned.
-        /// If no votes were casted, then false is returned.
-        /// </summary>
-        /// <param name="model">The data from the page <see cref="ActiveVotingPeriodIndex"/>.</param>
-        /// <returns>True if votes were casted.</returns>
-        private static bool CheckIfAnyVotesWereCasted(ActiveVotingPeriodViewModel model)
-        {
-            var votesWereCasted = false;
-            foreach (var vote in model.VotedMovementIds)
-            {
-                if (VoteIsGreaterThanZero(vote.Value))
-                {
-                    votesWereCasted = true;
-                }
-            }
-
-            return votesWereCasted;
-        }
-
-        /// <summary>
-        /// If a number is greater than zero, return true. Else return false.
-        /// </summary>
-        /// <param name="vote">The Value of the vote. (0 </param>
-        /// <returns>True if <see cref="vote"/> is greater than 0.</returns>
-        private static bool VoteIsGreaterThanZero(int vote)
-        {
-            return vote > 0;
-        }
-
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
-        public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
-        {
-            List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).Nationality;
-            foreach (int dlcp in confirmedDLCPs)
-            {
-                var docVoteLink =
-                    GetRepository<RevisionVotingPeriodLink>()
-                        .Get()
-                        .Last(x => x.Revision.Id.Equals(model.Documents[dlcp].RevisionId));
-                VotingHistory record = new VotingHistory(docVoteLink, nation.Id, model.VotedMovementIds[dlcp]);
-
-                GetRepository<VotingHistory>().Save(record);
-            }
-
-            return RedirectToAction("ActiveVotingPeriodIndex", new { groupId = model.GroupId, success = true });
-        }
-
-        /// <summary>
-        /// Partial View for Voting Periods filtered by Meeting
-        /// </summary>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", ResolverIdSource.MeetingId)]
-        public PartialViewResult VotingPeriodByMeeting(int meetingId)
-        {
-            List<VotingPeriodViewModel> votingPeriods =
-                GetRepository<VotingPeriod>()
-                    .Get()
-                    .Where(v => v.MeetingId.Equals(meetingId))
-                    .Select(ConvertToVotingPeriodViewModel)
-                    .ToList();
-
-            return PartialView("DisplayTemplates/_VotingPeriodDetailsPartialView", votingPeriods);
-        }
-
-        /// <summary>
-        /// Partial View for Voting Periods and Documents within those periods filtered by Meeting
-        /// </summary>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", ResolverIdSource.MeetingId)]
-        public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
-        {
-            List<VotingPeriod> votingPeriods =
-                GetRepository<VotingPeriod>().Get().Where(v => v.MeetingId.Equals(meetingId)).ToList();
-            List<VotingPeriodDocumentsViewModel> periodDocuments = new List<VotingPeriodDocumentsViewModel>();
-            foreach (VotingPeriod period in votingPeriods)
-            {
-                List<RevisionVotingPeriodLink> documentVotingLinks =
-                    GetRepository<RevisionVotingPeriodLink>().Get().Where(d => d.VotingPeriod.Id == period.Id).ToList();
-                var documents = documentVotingLinks.Select(ConvertToRevisionVotingPeriodViewModel).ToList();
-                periodDocuments.Add(
-                    new VotingPeriodDocumentsViewModel
-                    {
-                        Documents = documents,
-                        VotingPeriod = ConvertToVotingPeriodViewModel(period)
-                    });
-            }
-
-            return PartialView("DisplayTemplates/_VotingPeriodDocumentsPartialView", periodDocuments);
-        }
-
-        private static RevisionVotingPeriodViewModel ConvertToRevisionVotingPeriodViewModel(RevisionVotingPeriodLink dvl)
-        {
-            var document = dvl.Revision.Document as ChangeProposal;
-            var proposalNumber = dvl.Revision.DocumentNumberForRevision;
-            return new RevisionVotingPeriodViewModel()
-            {
-                Id = dvl.Revision.Id,
-                DocumentId = dvl.Revision.Document.Id,
-                ChangeProposalNumber = proposalNumber,
-                RevisionNumber = dvl.Revision.RevisionNumber,
-                VotingStarted = dvl.Start,
-                VotingEnded = dvl.End,
-            };
-        }
-
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
-        [ValidateAntiForgeryToken]
-        [GroupSideBar("groupId")]
-        public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> viewModel, int groupId)
-        {
-            ActionResult view = View("SuggestedVotingItems", viewModel);
-            if (ModelState.IsValid)
-            {
-                // Get checked revisions and select their IDs.
-                var selectedRevisionIds = viewModel
-                    .Where(model => model.AddToVotes)
-                    .Select(model => model.DocId);
-
-                // Get the revisions from the database using the selected IDs.
-                var revisionsToAdd = GetRepository<Revision>()
-                    .Get()
-                    .Where(revision => selectedRevisionIds.Contains(revision.Id));
-
-                // Get the active voting period for the group.
-                var activeVotingPeriod = GetRepository<VotingPeriod>().Get().Single(votingPeriod =>
-                    votingPeriod.Active
-                    && votingPeriod.Meeting.Group.Id == groupId);
-
-                // For each revision to add, create a voting link for it and save to data store.
-                foreach (var revisionToAdd in revisionsToAdd)
-                {
-                    var newVotingLink = new RevisionVotingPeriodLink(
-                        revisionToAdd,
-                        activeVotingPeriod,
-                        true);
-                    GetRepository<RevisionVotingPeriodLink>().Save(newVotingLink);
-                }
-
-                view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = activeVotingPeriod.Meeting.Group.Id });
-            }
-
-            return view;
-        }
-
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingViewResults, "periodId", ResolverIdSource.VotingPeriodId)]
-        public PartialViewResult VotingResultsCollector(int periodId)
-        {
-            List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();
-            List<int> documentVotingLinkIds =
-                GetRepository<RevisionVotingPeriodLink>()
-                    .Get(dv => dv.VotingPeriod.Id == periodId)
-                    .Select(dv => dv.Id)
-                    .ToList();
-            Dictionary<int, string> nations =
-                GetRepository<Nation>()
-                    .Get()
-                    .Where(n => n.Communities.Any(community => community.CanVote()))
-                    .ToDictionary(k => k.Id, v => v.Abbreviation);
-            documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
-
-            model = OrderResults(model);
-
-            return PartialView("DisplayTemplates/_VotingResultsTablePartial", model);
-        }
-
-        /// <summary>
         /// Orders the list in following way:
         /// Single links first then multi documents
         /// Within the single links it should be be agenda order of the configuration item and then the sequence number
         /// Within the multi documents it is by multi document number
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">The view model to order.</param>
         /// <returns>Sorted list</returns>
-        private static List<VoteResultsViewModel> OrderResults(List<VoteResultsViewModel> model)
+        private List<VoteResultsViewModel> OrderResults(List<VoteResultsViewModel> model)
         {
             model = model.OrderBy(result => result.MultiDocumentNumber ?? 0)
                 .ThenBy(result => result.ConfigurationItemAgendaOrder)
@@ -639,36 +695,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Convert  VotingPeriod Entity to its ViewModel
+        /// Convert to the data model required for voting against a <see cref="Document"/>.
         /// </summary>
-        private VotingPeriodViewModel ConvertToVotingPeriodViewModel(VotingPeriod votePeriod)
-        {
-            VotingPeriodViewModel model = new VotingPeriodViewModel
-            {
-                Id = votePeriod.Id,
-                Status = votePeriod.Status,
-                GroupId = votePeriod.Meeting.Group.Id,
-                MeetingId = votePeriod.MeetingId,
-                MeetingNumber = votePeriod.Meeting.Number,
-                MeetingStartDate = votePeriod.Meeting.Start,
-                MeetingEndDate = votePeriod.Meeting.End,
-                VotingPeriodStartDate = votePeriod.PeriodStart,
-                VotingAssociationEndDate = votePeriod.VotingAssociationDate,
-                VotingPeriodEndDate = votePeriod.PeriodEnd
-            };
-
-            return model;
-        }
-
-        /// <summary>
-        /// Convert to the data model required for voting against a document
-        /// </summary>
+        /// <param name="revisionVotingPeriodLink">The link between a <see cref="Revision"/> and a <see cref="VotingPeriod"/>.</param>
+        /// <returns>Data model required for voting against a <see cref="Document"/>.</returns>
         private VotingDocumentData ConvertToDocumentData(RevisionVotingPeriodLink revisionVotingPeriodLink)
         {
             var latestVoteByUsersEntityOnDocument =
                 GetRepository<VotingHistory>()
                     .Get(
-                        vh => vh.NationId == m_EnitityUserRepresents.Id && vh.RevisionVotingPeriodLink.Id == revisionVotingPeriodLink.Id)
+                        vh => vh.NationId == _userParticipatingEntity.Id && vh.RevisionVotingPeriodLink.Id == revisionVotingPeriodLink.Id)
                     .OrderByDescending(vh => vh.Section.MovementOrder)
                     .FirstOrDefault();
 
@@ -706,7 +742,12 @@ namespace Nato.Cms.App.Web.Controllers
             return data;
         }
 
-        private static MovementData ConvertToMovementData(Section move)
+        /// <summary>
+        /// Convert a <see cref="Section"/> to a <see cref="MovementData"/>.
+        /// </summary>
+        /// <param name="move">The <see cref="Section"/> to convert to a <see cref="MovementData"/>.</param>
+        /// <returns>Newly constructed <see cref="MovementData"/> object.</returns>
+        private MovementData ConvertToMovementData(Section move)
         {
             return new MovementData
             {
@@ -717,16 +758,14 @@ namespace Nato.Cms.App.Web.Controllers
             };
         }
 
-        private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(Revision doc)
-        {
-            return new SuggestedVotingItemsViewModel
-            {
-                Name = doc.DocumentNumberForRevision,
-                DocId = doc.Id,
-                AddToVotes = false
-            };
-        }
-
+        /// <summary>
+        /// Convert the provided data structure to a <see cref="VoteResultsViewModel"/>.
+        /// </summary>
+        /// <param name="documentVotingLinkId">
+        /// The Id of the <see cref="RevisionVotingPeriodLink"/> to populate the view model with.
+        /// </param>
+        /// <param name="nations">The <see cref="Nation"/> entities to populate the view model with. </param>
+        /// <returns>Newly constructed view model.</returns>
         private VoteResultsViewModel ConvertToVoteResultsViewModel(
             int documentVotingLinkId,
             Dictionary<int, string> nations)
