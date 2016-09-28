@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201609161626454_RefactorActions"; }
+            get { return "201609281043434_RefactorActions"; }
         }
         
         string IMigrationMetadata.Source
