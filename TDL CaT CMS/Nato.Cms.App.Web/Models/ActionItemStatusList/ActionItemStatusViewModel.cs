@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// Gets or sets a list of <see cref="Meeting"/> entities that have received responses to the <see cref="BaseActionItem"/>.
         /// </summary>
         [DisplayName("Responses Received")]
-        public IEnumerable<ActionItemMeetingResponsesViewModel> MeetingsWithResponses { get; set; }
+        public Dictionary<Meeting, List<ActionItemResponse>> MeetingsWithResponses { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the user viewing the model can respond to the item.
