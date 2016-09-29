@@ -25,24 +25,24 @@ else
         </thead>
 
         <tbody id="agendaActionTableContent">
-            @foreach (var agendaAction in Model.RecordActions)
+            @foreach (var recordAction in Model.RecordActions)
             {
-                <tr data-action-id="@agendaAction.Id">
-                    <td>@Html.DisplayFor(model => agendaAction.Position)</td>
-                    <td>@Html.DisplayFor(model => agendaAction.Description)</td>
-                    <td>@Html.DisplayFor(model => agendaAction.State)</td>
+                <tr data-action-id="@recordAction.Id">
+                    <td>@Html.DisplayFor(model => recordAction.Position)</td>
+                    <td>@Html.DisplayFor(model => recordAction.Description)</td>
+                    <td>@Html.DisplayFor(model => recordAction.State)</td>
                     <td>
                         @Html.EnumDropDownListFor(
-                            model => agendaAction.Status,
+                            model => recordAction.Status,
                             new
                             {
                                 @class = "form-control recordActionStatusDropdown",
-                                data_record_action_id = agendaAction.Id
+                                data_record_action_id = recordAction.Id
                             })
                     </td>
                     <td class="text-right">
                         <div class="btn-group reorder-group">
-                            @if (agendaAction.Id == Model.RecordActions.First().Id)
+                            @if (recordAction.Id == Model.RecordActions.First().Id)
                             {
                                 <button class="btn btn-default" disabled="disabled">
                                     <span class="glyphicon glyphicon-arrow-up"></span>
@@ -55,7 +55,7 @@ else
                                 </button>
                             }
 
-                            @if (agendaAction.Id == Model.RecordActions.Last().Id)
+                            @if (recordAction.Id == Model.RecordActions.Last().Id)
                             {
                                 <button class="btn btn-default" disabled="disabled">
                                     <span class="glyphicon glyphicon-arrow-down"></span>
@@ -73,21 +73,21 @@ else
                             "Update Meeting Comments",
                             "CommentRecordActionModal",
                             "Report",
-                            new { id = agendaAction.Id },
+                            new { id = recordAction.Id },
                             new { @class = "btn btn-default" })
                         @Ajax.ModalLink(
                             "Update",
                             "Update Action",
                             "UpdateAgendaActionModal",
                             "Agenda",
-                            new { id = agendaAction.Id },
+                            new { id = recordAction.Id },
                             new { @class = "btn btn-default" })
                         @Ajax.ModalLink(
                             "Delete",
                             "Delete Action",
                             "DeleteAgendaActionModal",
                             "Agenda",
-                            new { id = agendaAction.Id },
+                            new { id = recordAction.Id },
                             new { @class = "btn btn-danger" })
                     </td>
                 </tr>
