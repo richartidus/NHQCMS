@@ -86,7 +86,6 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            CopyOverChangeProposalsToNewMeeting(viewModel.Meeting.Id, viewModel.EndDate);
                             CreateNewMeetingAgenda(viewModel.Meeting.Id);
                             var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
 
@@ -316,33 +315,6 @@ namespace Nato.Cms.App.Web.Controllers
                     });
 
             return returnValue;
-        }
-
-        /// <summary>
-        /// Copy over the change proposals that have not reached F to the new meeting.
-        /// </summary>
-        private void CopyOverChangeProposalsToNewMeeting(int meetingId, string movedTime)
-        {
-            var validSectionIds = GetRepository<Section>()
-                .Get(s => s.Name == "B" || s.Name == "C" || s.Name == "D" || s.Name == "E" || s.Name == "H")
-                .Select(s => s.Id);
-
-            var activeChangeProposals = GetRepository<Movement>()
-                .Get(movement => movement.Meeting.Id == meetingId)
-                .GroupBy(movement => movement.ChangeProposal.Id)
-                .Select(
-                    eh => eh.OrderByDescending(wuh => wuh.MovedTime)
-                        .FirstOrDefault())
-                .Where(movement => validSectionIds.Contains(movement.Section.Id))
-                .Select(movement => movement.ChangeProposal);
-
-            var meeting = GetRepository<Meeting>().Get(meetingId);
-
-            foreach (var changeProposal in activeChangeProposals)
-            {
-                var movement = new Movement(changeProposal, changeProposal.CurrentSection(), meeting);
-                GetRepository<Movement>().Save(movement);
-            }
         }
 
         /// <summary>
