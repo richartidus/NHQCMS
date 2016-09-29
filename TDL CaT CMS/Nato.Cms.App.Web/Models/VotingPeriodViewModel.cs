@@ -43,6 +43,14 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriodViewModel"/> class.
+        /// </summary>
+        /// <remarks>Constructor for MVC.</remarks>
+        public VotingPeriodViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the voting period identifier.
         /// </summary>
         public int Id { get; set; }
