@@ -700,7 +700,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool HasAgendaBeenAgreed(int meetingId)
         {
             return GetRepository<Agenda>()
-                .Get(a => a.MeetingId == meetingId)
+                .Get(a => a.Meeting.Id == meetingId)
                 .Select(a => a.IsClosed)
                 .FirstOrDefault();
         }

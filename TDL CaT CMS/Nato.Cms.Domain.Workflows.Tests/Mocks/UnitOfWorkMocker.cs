@@ -454,5 +454,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return RepositoryMockingHelpers.GetEmptyMockedRepository<
                 GenericRepository<RevisionVotingPeriodLink>, RevisionVotingPeriodLink>();
         }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{Agenda}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<Agenda>> MockAgendaSetup()
+        {
+            return RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Agenda>, Agenda>();
+        }
     }
 }

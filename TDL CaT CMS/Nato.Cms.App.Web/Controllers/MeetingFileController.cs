@@ -268,7 +268,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="zipFile">The zip file that is returned to the user.</param>
         private void PopulateAgendaReferences(int id, DotNetZipWrapper zipFile)
         {
-            var references = GetRepository<AgendaReferences>().Get(ar => ar.AgendaItem.Section_Header.MeetingId == id);
+            var references = GetRepository<AgendaReferences>().Get(ar => ar.AgendaItem.Section_Header.Agenda.Meeting.Id == id);
             foreach (var reference in references)
             {
                 try
@@ -305,7 +305,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
         {
-            var document = GetAgenda(meetingId);
+            var document = GetRepository<Meeting>().Get(meetingId).Agenda;
             if (document != null)
             {
                 document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
@@ -476,7 +476,7 @@ namespace Nato.Cms.App.Web.Controllers
         private Agenda GetAgenda(int id)
         {
             return GetRepository<Agenda>()
-                .Get(a => a.MeetingId == id).FirstOrDefault();
+                .Get(a => a.Meeting.Id == id).FirstOrDefault();
         }
 
         /// <summary>
@@ -485,7 +485,7 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<SectionHeader> GetAgendaSectionHeaders(int meetingId)
         {
             return GetRepository<SectionHeader>()
-                .Get(sh => sh.MeetingId == meetingId);
+                .Get(sh => sh.Agenda.Meeting.Id == meetingId);
         }
 
         /// <summary>
