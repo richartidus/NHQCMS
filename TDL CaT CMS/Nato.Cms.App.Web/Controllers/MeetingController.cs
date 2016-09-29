@@ -549,32 +549,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// If there is an issue with the dates, then this is the view that is returned with the error.
-        /// </summary>
-        /// <param name="viewMode"></param>
-        /// <returns></returns>
-        [GroupSideBar("GroupId")]
-        public ActionResult ErrorWithVotingDates(VotingPeriodViewModel viewMode)
-        {
-            var meeting = GetRepository<Meeting>().Get(viewMode.MeetingId);
-
-            ViewBag.Error = "Meeting Dates Invalid!";
-            ViewBag.VotingError = string.Format(
-                "The Voting Period cannot end after the Meeting start date: {0}",
-                meeting.Start.ToShortDateString());
-            ViewBag.PeriodError = "Document Association must end before the Voting Period end date";
-
-            return View("ChangeVotingDates", viewMode);
-        }
-
-        /// <summary>
         /// If a Meeting exists, then this is the action that is used to edit the voting dates.
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
-        public RedirectToRouteResult EditVotingPeriod(VotingPeriodViewModel viewModel)
+        [HttpPost]
+        [GroupSideBar("GroupId")]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", ResolverIdSource.MeetingId)]
+        public ActionResult EditVotingPeriod(VotingPeriodViewModel viewModel)
         {
-            var view = default(RedirectToRouteResult);
+            ActionResult view = default(RedirectToRouteResult);
 
             var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
 
@@ -590,9 +575,13 @@ namespace Nato.Cms.App.Web.Controllers
 
                 view = RedirectToAction("Index", new { id = viewModel.GroupId });
             }
-            catch (ModelInvalidException)
+            catch (ModelInvalidException exception)
             {
-                view = RedirectToAction("ErrorWithVotingDates", viewModel);
+                viewModel.MeetingNumber = meeting.Number;
+                viewModel.MeetingStartDate = meeting.Start;
+                viewModel.MeetingEndDate = meeting.End;
+                view = View("ChangeVotingDates", viewModel);
+                ModelState.AddModelErrors(exception.ModelErrors);
             }
 
             return view;
@@ -701,7 +690,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool HasAgendaBeenAgreed(int meetingId)
         {
             return GetRepository<Agenda>()
-                .Get(a => a.MeetingId == meetingId)
+                .Get(a => a.Meeting.Id == meetingId)
                 .Select(a => a.IsClosed)
                 .FirstOrDefault();
         }

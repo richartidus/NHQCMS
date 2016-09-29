@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sectionHeader = new SectionHeader
                 {
-                    MeetingId = nextMeeting.Id,
+                    Agenda = nextMeeting.Agenda,
                     Name = reportSectionHeader.Name,
                     Position = reportSectionHeader.Position
                 };
@@ -283,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var agenda = new Agenda
             {
-                MeetingId = nextMeeting.Id
+                Meeting = nextMeeting
             };
             GetRepository<Agenda>().Save(agenda);
         }

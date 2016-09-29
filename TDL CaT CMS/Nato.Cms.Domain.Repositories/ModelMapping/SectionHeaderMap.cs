@@ -17,6 +17,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(agenda => agenda.Position)
                 .IsRequired();
+
+            HasRequired(sectionHeader => sectionHeader.Agenda);
         }
     }
 }

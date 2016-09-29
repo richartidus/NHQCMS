@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult ActionPartial(int id)
         {
-            var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
+            var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
             return PartialView("_AgendaDocument", sectionHeaders);
         }
 
@@ -187,8 +187,9 @@ namespace Nato.Cms.App.Web.Controllers
                 document = new Agenda { Meeting = meeting };
             }
 
-            var meetingActionItems =
-                GetRepository<AgendaActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItem != null);
+            var meetingActionItems = GetRepository<AgendaActionItem>()
+                .Get()
+                .Where(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItem != null);
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
@@ -230,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<SectionHeader> GetAgendaMeeting(int meetingId)
         {
             var sectionHeader = GetRepository<SectionHeader>()
-                .Get(sh => sh.MeetingId == meetingId);
+                .Get(sh => sh.Agenda.Meeting.Id == meetingId);
             if (sectionHeader == null)
             {
                 sectionHeader = new List<SectionHeader>();
