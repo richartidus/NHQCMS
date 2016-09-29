@@ -16,10 +16,10 @@ else
     <table class="table table-condensed table-hover table-middle">
         <thead>
         <tr>
-            <th>@Html.DisplayNameFor(model => model.RecordActions.First().Position)</th>
+            <th style="width: 80px;">@Html.DisplayNameFor(model => model.RecordActions.First().Position)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActions.First().Description)</th>
             <th style="width: 110px;">@Html.DisplayNameFor(model => model.RecordActions.First().Status)</th>
-            <th></th>
+            <th style="width: 330px;"></th>
         </tr>
         </thead>
 
@@ -27,7 +27,7 @@ else
             @foreach (var agendaAction in Model.RecordActions)
             {
                 <tr data-action-id="@agendaAction.Id">
-                    <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
+                    <td>@Html.DisplayFor(model => agendaAction.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAction.Description)</td>
                     <td>
                         @Html.EnumDropDownListFor(
@@ -38,7 +38,7 @@ else
                                 data_record_action_id = agendaAction.Id
                             })
                     </td>
-                    <td class="text-right" style="width: 345px;">
+                    <td class="text-right">
                         <div class="btn-group reorder-group">
                             @if (agendaAction.Id == Model.RecordActions.First().Id)
                             {
