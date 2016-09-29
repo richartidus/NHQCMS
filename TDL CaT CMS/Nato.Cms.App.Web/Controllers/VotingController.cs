@@ -52,6 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _revisionVotingPeriodLinkService = new RevisionVotingPeriodLinkService(unitOfWork);
+            _votingPeriodService = new VotingPeriodService(unitOfWork);
         }
 
         /// <summary>
