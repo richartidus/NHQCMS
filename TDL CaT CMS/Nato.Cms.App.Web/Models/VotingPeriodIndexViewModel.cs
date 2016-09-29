@@ -10,6 +10,13 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="VotingPeriodIndexViewModel"/> class.
         /// </summary>
+        public VotingPeriodIndexViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriodIndexViewModel"/> class.
+        /// </summary>
         /// <param name="group">Group to construct the view model with.</param>
         public VotingPeriodIndexViewModel(Group group)
         {

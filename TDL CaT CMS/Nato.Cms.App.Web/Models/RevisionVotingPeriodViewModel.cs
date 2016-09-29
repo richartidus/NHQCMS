@@ -13,6 +13,13 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="RevisionVotingPeriodViewModel"/> class.
         /// </summary>
+        public RevisionVotingPeriodViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RevisionVotingPeriodViewModel"/> class.
+        /// </summary>
         /// <param name="revisionVotingPeriodLink">Revision Voting Period Link to convert to a view model.</param>
         public RevisionVotingPeriodViewModel(RevisionVotingPeriodLink revisionVotingPeriodLink)
         {

@@ -10,6 +10,13 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="SuggestedVotingItemsViewModel"/> class.
         /// </summary>
+        public SuggestedVotingItemsViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuggestedVotingItemsViewModel"/> class.
+        /// </summary>
         /// <param name="revision">Revision to construct view model with.</param>
         public SuggestedVotingItemsViewModel(Revision revision)
         {
