@@ -11,12 +11,11 @@
                     },
                     null)
 }
-
-@foreach (var responsesGroup in Model.MeetingsWithResponses.OrderByDescending(response => response.Meeting.Start))
+@foreach (var meeting in Model.MeetingsWithResponses.Keys.OrderByDescending(key => key.Start))
 {
-    <h4>Meeting @responsesGroup.Meeting.Number</h4>
+    <h4>Meeting @meeting.Number</h4>
     <ul>
-        @foreach (var response in responsesGroup.Responses)
+        @foreach (var response in Model.MeetingsWithResponses[meeting])
         {
             <li>
                 @if (Model.MeetingId == response.Meeting.Id)
