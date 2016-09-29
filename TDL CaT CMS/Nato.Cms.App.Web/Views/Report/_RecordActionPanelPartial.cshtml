@@ -18,6 +18,7 @@ else
         <tr>
             <th style="width: 80px;">@Html.DisplayNameFor(model => model.RecordActions.First().Position)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActions.First().Description)</th>
+            <th style="width: 60px;">@Html.DisplayNameFor(model => model.RecordActions.First().State)</th>
             <th style="width: 110px;">@Html.DisplayNameFor(model => model.RecordActions.First().Status)</th>
             <th style="width: 330px;"></th>
         </tr>
@@ -29,6 +30,7 @@ else
                 <tr data-action-id="@agendaAction.Id">
                     <td>@Html.DisplayFor(model => agendaAction.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAction.Description)</td>
+                    <td>@Html.DisplayFor(model => agendaAction.State)</td>
                     <td>
                         @Html.EnumDropDownListFor(
                             model => agendaAction.Status,

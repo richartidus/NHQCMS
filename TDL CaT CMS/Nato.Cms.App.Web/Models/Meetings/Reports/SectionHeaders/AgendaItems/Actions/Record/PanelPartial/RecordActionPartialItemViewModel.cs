@@ -15,8 +15,14 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public RecordActionPartialItemViewModel(RecordAction recordAction)
             : base(recordAction)
         {
+            State = recordAction.State;
             Status = recordAction.Status;
         }
+
+        /// <summary>
+        /// Gets the current state of the item.
+        /// </summary>
+        public AgendaItemElementState State { get; private set; }
 
         /// <summary>
         /// Gets the current status of the item.

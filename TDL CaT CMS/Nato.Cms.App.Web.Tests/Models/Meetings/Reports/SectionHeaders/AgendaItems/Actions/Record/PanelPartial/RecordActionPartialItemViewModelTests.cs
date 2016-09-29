@@ -13,6 +13,22 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
     {
         /// <summary>
         /// Ensures the constructor of <see cref="RecordActionPartialItemViewModel"/> sets the
+        /// <see cref="RecordActionPartialItemViewModel.State"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_Valid_SetsState()
+        {
+            const AgendaItemElementState expectedState = AgendaItemElementState.Closed;
+            var recordAction = RecordActionModels.GetValidRecordAction();
+            recordAction.State = expectedState;
+
+            var viewModel = new RecordActionPartialItemViewModel(recordAction);
+
+            Assert.AreEqual(expectedState, viewModel.State);
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="RecordActionPartialItemViewModel"/> sets the
         /// <see cref="RecordActionPartialItemViewModel.Status"/> property.
         /// </summary>
         [TestMethod]
