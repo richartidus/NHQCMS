@@ -20,6 +20,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
         }
 
+        /// <summary>
+        /// Retrieve the votable <see cref="Revision"/> entities for a <see cref="VotingPeriod"/>.
+        /// </summary>
+        /// <param name="votingPeriod"><see cref="VotingPeriod"/> to retrieve votable <see cref="Revision"/> entities for.</param>
+        /// <returns>The votable <see cref="Revision"/> entities for a <see cref="VotingPeriod"/>.</returns>
         public IEnumerable<Revision> GetVotableRevisions(VotingPeriod votingPeriod)
         {
             if (votingPeriod == null)
@@ -58,6 +63,5 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 .Get()
                 .FirstOrDefault(votingPeriod => votingPeriod.Meeting.Group.Equals(group) && votingPeriod.Active);
         }
-
     }
 }
