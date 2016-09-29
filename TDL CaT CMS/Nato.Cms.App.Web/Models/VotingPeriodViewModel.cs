@@ -30,6 +30,19 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriodViewModel"/> class.
+        /// </summary>
+        /// <param name="meeting">Meeting to construct the view model with.</param>
+        public VotingPeriodViewModel(Meeting meeting)
+        {
+            MeetingId = meeting.Id;
+            MeetingNumber = meeting.Number;
+            MeetingStartDate = meeting.Start;
+            MeetingEndDate = meeting.End;
+            VotingPeriodStartDate = DateTime.UtcNow.Date;
+        }
+
+        /// <summary>
         /// Gets or sets the voting period identifier.
         /// </summary>
         public int Id { get; set; }

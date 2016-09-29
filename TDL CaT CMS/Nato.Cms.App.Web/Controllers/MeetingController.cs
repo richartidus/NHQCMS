@@ -334,7 +334,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var meetingDates = votingDateHelper.GetDefaultDates();
 
                     // Populate the view model for the voting period.
-                    var votingPeriodViewModel = BuildVotingPeriodViewModelFromMeeting(meeting);
+                    var votingPeriodViewModel = new VotingPeriodViewModel(meeting);
                     votingPeriodViewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
                     votingPeriodViewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
 
@@ -410,7 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (Exception)
             {
-                var votingPeriodViewModel = BuildVotingPeriodViewModelFromMeeting(meeting);
+                var votingPeriodViewModel = new VotingPeriodViewModel(meeting);
                 votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
                 votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
 
@@ -543,15 +543,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == viewModel.Id).FirstOrDefault();
 
-            var model = new VotingPeriodViewModel
-            {
-                VotingAssociationEndDate = votingPeriod.VotingAssociationDate,
-                VotingPeriodEndDate = votingPeriod.PeriodEnd,
-                VotingPeriodStartDate = votingPeriod.PeriodStart,
-                MeetingId = viewModel.Id,
-                MeetingNumber = votingPeriod.Meeting.Number,
-                GroupId = viewModel.GroupId
-            };
+            var model = new VotingPeriodViewModel(votingPeriod);
 
             return View("ChangeVotingDates", model);
         }
@@ -742,23 +734,6 @@ namespace Nato.Cms.App.Web.Controllers
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(MeetingViewModel model)
         {
             throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Builds a <see cref="VotingPeriodViewModel"/> from a <see cref="Meeting"/>.
-        /// </summary>
-        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
-        /// <returns>The populated <see cref="VotingPeriodViewModel"/>.</returns>
-        private VotingPeriodViewModel BuildVotingPeriodViewModelFromMeeting(Meeting meeting)
-        {
-            return new VotingPeriodViewModel
-            {
-                MeetingId = meeting.Id,
-                MeetingNumber = meeting.Number,
-                MeetingStartDate = meeting.Start,
-                MeetingEndDate = meeting.End,
-                VotingPeriodStartDate = DateTime.UtcNow.Date
-            };
         }
     }
 }
