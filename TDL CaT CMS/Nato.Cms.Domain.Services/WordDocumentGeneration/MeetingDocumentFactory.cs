@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             IEnumerable<AgendaActionItem> agendaActionItems,
             bool withLinks = false)
         {
-            var documentName = DetermineWordFileName(agenda.Meeting);
+            var documentName = $"{NumberOrdinal.Ordinal(agenda.Meeting.Number)} {agenda.Meeting.Group.Name} Meeting Agenda";
             var wordDocument = new WordprocessingDocumentFacade();
             var styler = new StandardAgendaWordDocumentStyler();
 
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <returns>Record of Meeting Word Document.</returns>
         public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, UnitOfWork unitOfWork, bool withLinks = false)
         {
-            var documentName = DetermineWordFileName(meeting);
+            var documentName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Record of Meeting";
             var wordDocument = new WordprocessingDocumentFacade();
             var styler = new StandardAgendaWordDocumentStyler();
 
@@ -75,16 +75,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             standardDocument.WriteRecordOfMeetingDocument(meeting);
 
             return standardDocument;
-        }
-
-        /// <summary>
-        /// Determines the word document file name from the <see cref="Meeting"/> details.
-        /// </summary>
-        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
-        /// <returns>The word documen file name to use.</returns>
-        public static string DetermineWordFileName(Meeting meeting)
-        {
-            return $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Agenda";
         }
     }
 }
