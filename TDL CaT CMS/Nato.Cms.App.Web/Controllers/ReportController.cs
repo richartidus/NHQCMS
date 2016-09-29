@@ -273,6 +273,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Swaps the positions of two <see cref="RecordAction"/> entities.
+        /// </summary>
+        /// <param name="actionAId">Id of the first <see cref="RecordAction"/> to swap.</param>
+        /// <param name="actionBId">Id of the second <see cref="RecordAction"/> to swap.</param>
+        /// <returns><see cref="RecordActionPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "actionAId", ResolverIdSource.BaseActionId)]
+        public PartialViewResult SwapRecordActionPositions(int actionAId, int actionBId)
+        {
+            var actionA = _recordActionService.Get(actionAId);
+            var actionB = _recordActionService.Get(actionBId);
+
+            _recordActionService.SwapPositions(actionA, actionB);
+
+            return RecordActionPanel(actionA.ReportAgendaItem.Id);
+        }
+
+        /// <summary>
         /// Gets the modal contents for commenting on a <see cref="RecordAction"/>.
         /// </summary>
         /// <param name="id">ID of the <see cref="RecordAction"/> to comment on.</param>
