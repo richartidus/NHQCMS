@@ -9,15 +9,15 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-            <div class="form-horizontal">
-                <table class="table sortable-table">
-                    <thead>
+        <div class="form-horizontal">
+            <table class="table sortable-table">
+                <thead>
                     <tr>
                         <th>Name</th>
                         <th class="dt-no-sort">Add To Votes</th>
                     </tr>
-                    </thead>
-                    <tbody>
+                </thead>
+                <tbody>
                     @if (Model.Any())
                     {
                         @Html.DisplayFor(m => Model)
@@ -28,15 +28,15 @@
                             <td colspan="2">No Documents are available to submit for voting.</td>
                         </tr>
                     }
-                    </tbody>
-                </table>
-            </div>
-            if (Model.Any())
-            {
+                </tbody>
+            </table>
+        </div>
+        if (Model.Any())
+        {
             <div class="form-group">
-                <input type="submit" value="Submit Documents for Voting" class="btn btn-primary"/>
+                <input type="submit" value="Submit Documents for Voting" class="btn btn-primary" />
             </div>
-            }
+        }
     }
 </div>
 
