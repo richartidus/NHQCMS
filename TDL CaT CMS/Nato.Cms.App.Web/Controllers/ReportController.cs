@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.CommentModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
 using Nato.Cms.Domain.Models;
@@ -354,6 +355,52 @@ namespace Nato.Cms.App.Web.Controllers
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
                 result = PartialView("_UpdateRecordActionModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="recordAgendaItemId">
+        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordAction"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="RecordAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionModal(int recordAgendaItemId)
+        {
+            var viewModel = new NewRecordActionViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
+            return PartialView("_NewRecordActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionModal(NewRecordActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newRecordAction = new NewRecordActionDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionService.Save(newRecordAction);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewRecordActionModal", viewModel);
             }
 
             return result;

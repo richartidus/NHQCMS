@@ -14,6 +14,12 @@ namespace Nato.Cms.Domain.Models
     public class ReportAgendaItem : DataStoreEntityBase
     {
         /// <summary>
+        /// <see cref="BaseAction.Position"/> to use for the first <see cref="RecordAction"/> added to
+        /// <see cref="ReportActions"/>.
+        /// </summary>
+        private const int StartingActionPosition = 1;
+
+        /// <summary>
         /// Member variable for <see cref="Name"/>
         /// </summary>
         private string m_Name = string.Empty;
@@ -123,5 +129,22 @@ namespace Nato.Cms.Domain.Models
         public bool AllDiscussed =>
             (ReportActions.Any(reportAction => reportAction.Status != DiscussionStatus.Discussed) ||
              RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
+
+        /// <summary>
+        /// Gets the next <see cref="BaseAction.Position"/> for a new action being added to
+        /// <see cref="ReportActions"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="RecordAction"/> within this item.</returns>
+        public int GetNextActionPosition()
+        {
+            var nextActionPosition = StartingActionPosition;
+
+            if (ReportActions.Any())
+            {
+                nextActionPosition = ReportActions.Max(agendaAction => agendaAction.Position) + 1;
+            }
+
+            return nextActionPosition;
+        }
     }
 }
