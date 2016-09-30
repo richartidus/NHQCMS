@@ -206,9 +206,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
         [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", ResolverIdSource.BaseActionItemId)]
-        public JsonResult GetDocumentsForActionItemForRespond(int id)
+        public PartialViewResult GetResponsesForActionItem(int id)
         {
-            return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
+            var actionItem = GetRepository<BaseActionItem>().Get(id);
+            var viewModel = _actionItemStatusViewModelBuilder
+                 .SetCurrentUser(GetCurrentUser())
+                 .SetActionItem(actionItem)
+                 .Build();
+
+            return PartialView("~/Views/ActionItemStatus/_ActionItemStatusResponses.cshtml", viewModel);
         }
 
         /// <summary>

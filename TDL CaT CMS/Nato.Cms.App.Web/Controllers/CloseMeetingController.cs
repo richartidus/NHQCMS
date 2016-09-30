@@ -330,11 +330,6 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
 
-            var nextMeeting = GetNextMeeting(meeting.Group);
-
-            var votingDateHelper = new MeetingDatesHelper(nextMeeting);
-            var meetingDates = votingDateHelper.GetDefaultDates();
-
             viewModel.Meeting = meeting;
             viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
@@ -348,6 +343,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
+                var nextMeeting = GetNextMeeting(meeting.Group);
+
+                var votingDateHelper = new MeetingDatesHelper(nextMeeting);
+                var meetingDates = votingDateHelper.GetDefaultDates();
                 viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
                 viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
             }
