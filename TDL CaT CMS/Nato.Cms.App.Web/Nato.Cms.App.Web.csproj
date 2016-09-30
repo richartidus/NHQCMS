@@ -990,6 +990,7 @@
     <Content Include="Views\Report\_CommentRecordActionModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordActionModal.cshtml" />
     <Content Include="Views\Report\_NewRecordActionModal.cshtml" />
+    <Content Include="Views\ActionItemStatus\_ActionItemStatusResponses.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

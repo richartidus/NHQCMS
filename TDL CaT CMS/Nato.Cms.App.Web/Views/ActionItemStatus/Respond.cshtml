@@ -83,7 +83,6 @@ else
     </td>
     <td>
         <div id="responsesReceived">
-            <ul></ul>
         </div>
     </td>
     </tbody>
@@ -110,7 +109,7 @@ else
                     };
                     exemptSelfSure = true;
                 });
-                GetExistingDocumentResponseDisplayed();
+                GetDocumentResponses();
                 $('#documentGroups').val('@Model.CurrentGroup');
                 $('#documentGroups').change(function() {
                     PopulateDocumentDropdown();
@@ -165,34 +164,20 @@ else
                     RevisionId: $('#documents :selected').val(),
                 };
                 $.post('@Url.Action("AddResponse", "ActionItemStatus")', data, function(response) {
-                    console.log(response);
                     if (response.Success) {
-                        AddResponseToResponsesReceived();
+                        GetDocumentResponses();
                     } else {
                         $('#addDocumentPanel #saveMessage').text(response.ExceptionMessage + ".");
                     };
                 });
             };
 
-            function AddResponseToResponsesReceived(responseData) {
-                var document = $('<li/>').text($('#documentConformation').text());
-                $('#responsesReceived ul').append(document);
-            };
-
-            function GetExistingDocumentResponseDisplayed() {
+            function GetDocumentResponses() {
                 var data = {
                     id: '@Model.ActionItem.Id'
                 };
-                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function(response) {
-
-                    var uri = '@Url.Action("ViewRevision", "Documents")';
-                    $.each(response, function(key, value) {
-                        var document = '<li><a href="' + uri + "/" + value.Id + '?original=False">' + value.FileName + '</a></li>';
-                        if (value.AddedAtThisMeeting) {
-                            document = '<strong>' + document + '</strong>';
-                        }
-                        $('#responsesReceived ul').append(document);
-                    });
+                $.get('@Url.Action("GetResponsesForActionItem", "ActionItemStatus")', data, function(response) {
+                    $('#responsesReceived').html(response);
                 });
             };
         }());
@@ -246,15 +231,8 @@ else
 @section scripts {
     <script>
         (function() {
-            $(document).ready(function() {
-                var data = {
-                    id: '@Model.ActionItem.Id'
-                };
-                $.getJSON('@Url.Action("GetDocumentsForActionItemForRespond", "ActionItemStatus")', data, function(response) {
-                    $.each(response, function(key, value) {
-                        $('#responsesReceived ul').append($(value));
-                    });
-                });
+            $(document).ready(function () {
+                GetDocumentResponses();
             });
         }());
     </script>

@@ -1,6 +1,10 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using Nato.Cms.Domain.Models.Voting;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -86,6 +90,11 @@ namespace Nato.Cms.Domain.Models
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
+        /// Gets or sets the links between a <see cref="Revision"/> and the current <see cref="VotingPeriod"/>.
+        /// </summary>
+        public virtual ICollection<RevisionVotingPeriodLink> RevisionVotingPeriodLinks { get; set; }
+
+        /// <summary>
         /// Change the <see cref="PeriodStart"/> value.
         /// </summary>
         /// <param name="newDate">The new value to change the <see cref="PeriodStart"/> property to.</param>
@@ -111,6 +120,20 @@ namespace Nato.Cms.Domain.Models
         public void ChangeVotingAssociationEnd(DateTimeOffset newVotingAssociationDate)
         {
             VotingAssociationDate = newVotingAssociationDate;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Revision"/> entities within the current <see cref="VotingPeriod"/>.
+        /// </summary>
+        /// <returns>Revisions that are within the current <see cref="VotingPeriod"/>.</returns>
+        public IEnumerable<Revision> GetRevisionsInPeriod()
+        {
+            var revisions = RevisionVotingPeriodLinks
+                .Where(link => link.Revision.Status == RevisionStatus.Approved
+                    && link.Revision.Document.PaperType == Enums.PaperType.ChangeProposal)
+                .Select(link => link.Revision);
+
+            return revisions;
         }
 
         /// <summary>

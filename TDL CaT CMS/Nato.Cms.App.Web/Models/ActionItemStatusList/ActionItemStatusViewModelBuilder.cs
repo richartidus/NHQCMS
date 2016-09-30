@@ -166,19 +166,11 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         }
 
         /// <summary>
-        /// Populates the <see cref="ActionItemStatusViewModel.ResponsesReceived"/> property.
+        /// Populates the <see cref="ActionItemStatusViewModel.MeetingsWithResponses"/> property.
         /// </summary>
         private void PopulateResponsesReceived()
         {
-            // If there are no responses (null) set view model to an empty list to prevent null exceptions in loops.
-            if (_actionItem.ActionItemResponses == null)
-            {
-                _viewModel.ResponsesReceived = new List<ActionItemResponse>();
-            }
-            else
-            {
-                _viewModel.ResponsesReceived = _actionItem.ActionItemResponses;
-            }
+            _viewModel.MeetingsWithResponses = _actionItem.GetAllResponses();
         }
 
         /// <summary>

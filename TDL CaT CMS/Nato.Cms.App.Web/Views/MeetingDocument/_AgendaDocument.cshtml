@@ -1,62 +1,64 @@
 ﻿@model IEnumerable<Nato.Cms.Domain.Models.SectionHeader>
 
-<hr/>
-
-<strong>
-    @if (Model.Any())
-    {
-        <h1 class="text-center">
-            @Model.FirstOrDefault().Agenda.Meeting.Group.Name Meeting @Model.FirstOrDefault().Agenda.Meeting.Number Agenda
-        </h1>
-    }
-</strong>
-
-<hr/>
-
-@{
-    var headingCount = 0;
-}
-
-@foreach (var sectionHeader in Model.OrderBy(s => s.Position))
+<hr />
+@if (Model.Any() == false)
 {
-    var subHeadingCount = 0;
-    headingCount++;
+    <div class="alert alert-danger" role="alert">
+        <strong>There is no Agenda for the selected meeting.</strong>
+    </div>
+}
+else
+{
 
-    <h2 class="text-uppercase">
-        <span>
-            @headingCount. @sectionHeader.Name
-        </span>
-    </h2>
+    <h1 class="text-center">
+        @Model.FirstOrDefault().Agenda.Meeting.Group.Name Meeting @Model.FirstOrDefault().Agenda.Meeting.Number Agenda
+    </h1>
 
-    foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+    <hr />
+
     {
-        subHeadingCount++;
-        <h3 class="text-capitalize">
-            <span>
-                @subHeadingCount. @agendaItem.Name
-            </span>
-        </h3>
+        var headingCount = 0;
 
-        <h4>
-            References:
-        </h4>
-        <ol type="a">
-            @foreach (var reference in agendaItem.References)
+        foreach (var sectionHeader in Model.OrderBy(s => s.Position))
+        {
+            var subHeadingCount = 0;
+            headingCount++;
+
+            <h2 class="text-uppercase">
+                <span>
+                    @headingCount. @sectionHeader.Name
+                </span>
+            </h2>
+
+            foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
             {
-                <li>
-                    @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
+                subHeadingCount++;
+                <h3 class="text-capitalize">
+                    <span>
+                        @subHeadingCount. @agendaItem.Name
+                    </span>
+                </h3>
+
+                <h4>
+                    References:
+                </h4>
+                <ol type="a">
+                    @foreach (var reference in agendaItem.References)
                     {
-                        <strong>
-                            @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
-                        </strong>
+                        <li>
+                            @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
+                            {
+                                <strong>
+                                    @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
+                                </strong>
+                            }
+                            else
+                            {
+                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
+                            }
+                        </li>
                     }
-                    else
-                    {
-                        @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
-                    }
-                </li>
-            }
-        </ol>
+                </ol>
 
         <h4>
             Actions:
@@ -78,26 +80,28 @@
                 </li>
             }
 
-            @if (agendaItem.AgendaActionItems.Any())
-            {
-                foreach (var actionItem in agendaItem.AgendaActionItems)
-                {
-                    if (actionItem.IsInitialRaising)
+                    @if (agendaItem.AgendaActionItems.Any())
                     {
-                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                            <strong>
-                                New @Model.FirstOrDefault().Agenda.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                            </strong>
-                        </li>
+                        foreach (var actionItem in agendaItem.AgendaActionItems)
+                        {
+                            if (actionItem.IsInitialRaising)
+                            {
+                                <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                    <strong>
+                                        New @Model.FirstOrDefault().Agenda.Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                    </strong>
+                                </li>
+                            }
+                            else
+                            {
+                                <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                    @Model.FirstOrDefault().Agenda.Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                </li>
+                            }
+                        }
                     }
-                    else
-                    {
-                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                            @Model.FirstOrDefault().Agenda.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                        </li>
-                    }
-                }
+                </ol>
             }
-        </ol>
+        }
     }
 }

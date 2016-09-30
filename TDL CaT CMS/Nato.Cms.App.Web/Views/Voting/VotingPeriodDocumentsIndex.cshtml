@@ -8,33 +8,43 @@
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 
-<h2>@ViewBag.Title Meeting @Model.Meeting.Number</h2>
+@if (Model.HasMeeting == false)
+{
+    <h2>@ViewBag.Title</h2>
+    <div class="alert alert-warning" role="alert">
+        <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+        <span class="sr-only">Warning:</span>
+        No open meeting is open for the current group. Open a meeting to access Voting Management.
+    </div>
+}
+else
+{
+    <h2>@ViewBag.Title Meeting @Model.Meeting.Number</h2>
 
-<div class="row-fluid" id="VotingPeriodsList">
+    <div class="row-fluid" id="VotingPeriodsList">
 
-</div>
+    </div>
 
+    <script type="text/javascript">
 
-<script type="text/javascript">
-
-    $(document).ready(function() {
-        GetMeetingVotingInformation();
-    });
-
-    function GetMeetingVotingInformation() {
-        var postData = {
-            meetingId: '@Model.Meeting.Id'
-        };
-        $.ajax({
-            url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
-            type: 'POST',
-            datatype: 'json',
-            data: postData,
-            success: function(returnData) {
-                $('#VotingPeriodsList').html(returnData);
-                $("#VotingPeriodsList").show();
-            }
+        $(document).ready(function() {
+            GetMeetingVotingInformation();
         });
-    };
-</script>
 
+        function GetMeetingVotingInformation() {
+            var postData = {
+                meetingId: '@Model.Meeting.Id'
+            };
+            $.ajax({
+                url: '@Url.Action("DocumentsByVotingPeriodByMeeting")',
+                type: 'POST',
+                datatype: 'json',
+                data: postData,
+                success: function(returnData) {
+                    $('#VotingPeriodsList').html(returnData);
+                    $("#VotingPeriodsList").show();
+                }
+            });
+        };
+    </script>
+}

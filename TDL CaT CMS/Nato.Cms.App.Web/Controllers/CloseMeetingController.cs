@@ -97,16 +97,12 @@ namespace Nato.Cms.App.Web.Controllers
                             newMeeting.Status = MeetingStatus.Open;
                             GetRepository<Meeting>().Save(newMeeting);
 
-                            var votingPeriodViewModel = new VotingPeriodViewModel();
+                            var votingPeriodViewModel = new VotingPeriodViewModel(newMeeting);
                             if (viewModel.Meeting.Group is CapabilityTeam)
                             {
-                                votingPeriodViewModel = new VotingPeriodViewModel
-                                {
-                                    MeetingId = newMeeting.Id,
-                                    VotingPeriodEndDate = viewModel.VotingPeriodEndDate,
-                                    VotingPeriodStartDate = viewModel.VotingPeriodStartDate,
-                                    VotingAssociationEndDate = viewModel.VotingAssociationEndDate
-                                };
+                                votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
+                                votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
+                                votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
                                 viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
                             }
 
@@ -332,11 +328,6 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
 
-            var nextMeeting = GetNextMeeting(meeting.Group);
-
-            var votingDateHelper = new MeetingDatesHelper(nextMeeting);
-            var meetingDates = votingDateHelper.GetDefaultDates();
-
             viewModel.Meeting = meeting;
             viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
@@ -350,6 +341,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
+                var nextMeeting = GetNextMeeting(meeting.Group);
+
+                var votingDateHelper = new MeetingDatesHelper(nextMeeting);
+                var meetingDates = votingDateHelper.GetDefaultDates();
                 viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
                 viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
             }

@@ -178,6 +178,42 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public abstract bool AcceptingResponses { get; }
 
         /// <summary>
+        /// Retrieve all of the <see cref="ActionItemResponse"/> items, included those raised at previous meetings,
+        /// for an <see cref="BaseActionItem"/>.
+        /// </summary>
+        /// <returns>Action Item Responses for the provided <see cref="BaseActionItem"/>.</returns>
+        public Dictionary<Meeting, List<ActionItemResponse>> GetAllResponses()
+        {
+            var actionItemResponsesSummary = default(Dictionary<Meeting, List<ActionItemResponse>>);
+
+            // If the action item was carried over, go get the previous responses.
+            if (CarriedOverFrom != null)
+            {
+                actionItemResponsesSummary = CarriedOverFrom.GetAllResponses();
+            }
+            else
+            {
+                // We've reached the bottom, create the dictionary.
+                actionItemResponsesSummary = new Dictionary<Meeting, List<ActionItemResponse>>();
+            }
+
+            // Do we have any response for this meeting?
+            if (ActionItemResponses != null && ActionItemResponses.Any())
+            {
+                if (actionItemResponsesSummary.Keys.Contains(Meeting))
+                {
+                    actionItemResponsesSummary[Meeting].AddRange(ActionItemResponses);
+                }
+                else
+                {
+                    actionItemResponsesSummary.Add(Meeting, ActionItemResponses.ToList());
+                }
+            }
+
+            return actionItemResponsesSummary;
+        }
+
+        /// <summary>
         /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
         /// <param name="actionee">Actionee that is self-exempting.</param>
