@@ -39,26 +39,17 @@ namespace Nato.Cms.App.Web.Controllers
             var view = default(ActionResult);
             var group = GetRepository<Group>().Get(id);
 
-            try
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
             {
-                var latestMeeting = group.Meetings
-                    .OrderByDescending(meeting => meeting.Start).FirstOrDefault();
-
-                if (latestMeeting == null)
-                {
-                    throw new EntityNotFoundException(
-                        string.Format("Group {0} has no meetings.", group.Name));
-                }
-
-                view = RedirectToAction("Action", "MeetingDocument", new { id = latestMeeting.Id });
+                // Default to showing hte current meeting.
+                view = RedirectToAction("Action", "MeetingDocument", new { id = group.CurrentMeeting.Id });
             }
-            catch (EntityNotFoundException)
+            else
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = string.Format("No meetings for {0}", group.Name),
-                    Message = "There are no meetings associated with this group."
-                };
+                var errorView = new ErrorAlertView();
+                errorView.Message = "There are no open meetings associated with this group.";
+                errorView.Title = string.Concat("No Open Meetings for ", group.Name);
                 view = errorView.ErrorViewResult;
             }
 
@@ -90,7 +81,24 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RecordOfMeeting(int id)
         {
             ViewBag.MeetingId = id;
-            return GetCurrentReport(id);
+
+            var returnResult = default(ActionResult);
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (meeting != null)
+            {
+                returnResult = View("RecordOfMeeting");
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                returnResult = errorView.ErrorViewResult;
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -102,19 +110,29 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RecordOfMeetingByGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
-            if (group.Meetings.Any())
+
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
             {
-                var defaultMeeting = group.Meetings
-                    .OrderByDescending(m => m.Start)
-                    .Where(m => m.Status == MeetingStatus.Closed || m.Status == MeetingStatus.Open)
-                    .FirstOrDefault();
+                // Default to showing hte current meeting.
+                var defaultMeeting = group.CurrentMeeting;
+
+                // Does the current meeting not have a record, but we do have previous meetings instead?
+                if (defaultMeeting.RecordOfMeeting == null && group.Meetings.Count > 1)
+                {
+                    // Attempt to default to the previous meeting instead, as this should have a record.
+                    defaultMeeting = group.GetAllOpenAndClosedMeetings()
+                        .Where(meeting => meeting.Id != defaultMeeting.Id)
+                        .FirstOrDefault();
+                }
+
                 return RedirectToAction("RecordOfMeeting", "MeetingDocument", new { id = defaultMeeting.Id });
             }
             else
             {
                 var errorView = new ErrorAlertView();
-                errorView.Message = "There are no meetings associated with this group.";
-                errorView.Title = string.Concat("No Meetings for ", group.Name);
+                errorView.Message = "There are no open meetings associated with this group.";
+                errorView.Title = string.Concat("No Open Meetings for ", group.Name);
                 return errorView.ErrorViewResult;
             }
         }
@@ -238,40 +256,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return sectionHeader;
-        }
-
-        /// <summary>
-        /// Returns the current report for the meeting provided.
-        /// </summary>
-        /// <param name="id">Id of the meeting to retrieve the report for.</param>
-        /// <returns>Current report for the meeting.</returns>
-        private ActionResult GetCurrentReport(int id)
-        {
-            var returnResult = default(ActionResult);
-            var meeting = GetRepository<Meeting>().Get(id);
-            if (meeting != null)
-            {
-                var report = GetRepository<Report>().Get(rep => rep.Meeting.Id == id).FirstOrDefault();
-                if (report == null)
-                {
-                    returnResult = RedirectToAction("Action", new { id = id });
-                }
-                else
-                {
-                    returnResult = View("RecordOfMeeting");
-                }
-            }
-            else
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Meeting Not Found.",
-                    Message = "No Meeting could be found."
-                };
-                returnResult = errorView.ErrorViewResult;
-            }
-
-            return returnResult;
         }
     }
 }
