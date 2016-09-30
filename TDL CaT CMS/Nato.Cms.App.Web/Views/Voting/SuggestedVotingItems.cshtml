@@ -9,31 +9,33 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-
-        if (Model.Count() > 1)
-        {
-            <div class="form-horizontal">
-                <table class="table sortable-table">
-                    <thead>
+        <div class="form-horizontal">
+            <table class="table sortable-table">
+                <thead>
                     <tr>
-                        <th>@Html.DisplayNameFor(m => m.First().Name)</th>
+                        <th>Name</th>
                         <th class="dt-no-sort">Add To Votes</th>
                     </tr>
-                    </thead>
-                    <tbody>
-                    @Html.DisplayFor(m => Model)
-                    </tbody>
-                </table>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Submit Documents for Voting" class="btn btn-primary"/>
-            </div>
-        }
-        else
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @Html.DisplayFor(m => Model)
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="2">No Documents are available to submit for voting.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        if (Model.Any())
         {
-            <p>
-                <strong>@Model.First().Name</strong>
-            </p>
+            <div class="form-group">
+                <input type="submit" value="Submit Documents for Voting" class="btn btn-primary" />
+            </div>
         }
     }
 </div>

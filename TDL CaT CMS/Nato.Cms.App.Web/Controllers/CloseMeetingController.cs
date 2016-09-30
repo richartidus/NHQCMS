@@ -95,16 +95,12 @@ namespace Nato.Cms.App.Web.Controllers
                             newMeeting.Status = MeetingStatus.Open;
                             GetRepository<Meeting>().Save(newMeeting);
 
-                            var votingPeriodViewModel = new VotingPeriodViewModel();
+                            var votingPeriodViewModel = new VotingPeriodViewModel(newMeeting);
                             if (viewModel.Meeting.Group is CapabilityTeam)
                             {
-                                votingPeriodViewModel = new VotingPeriodViewModel
-                                {
-                                    MeetingId = newMeeting.Id,
-                                    VotingPeriodEndDate = viewModel.VotingPeriodEndDate,
-                                    VotingPeriodStartDate = viewModel.VotingPeriodStartDate,
-                                    VotingAssociationEndDate = viewModel.VotingAssociationEndDate
-                                };
+                                votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
+                                votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
+                                votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
                                 viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
                             }
 

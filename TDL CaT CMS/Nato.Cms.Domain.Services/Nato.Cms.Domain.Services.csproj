@@ -208,6 +208,7 @@
     <Compile Include="EntityServices\NatoRankTitleService.cs" />
     <Compile Include="EntityServices\OfficeSymbolService.cs" />
     <Compile Include="EntityServices\ReleasabilityService.cs" />
+    <Compile Include="EntityServices\VotingPeriodService.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkService.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
