@@ -80,7 +80,7 @@ Once the Web Application has been created, perform the following steps:
 
 3. Select the drop-down on the General Settings button and select Resource Throttling.
 
-4. Change the List View Threshold to 15000.
+4. Change the List View Threshold to 30000000.
 
 5. Click OK.
 
