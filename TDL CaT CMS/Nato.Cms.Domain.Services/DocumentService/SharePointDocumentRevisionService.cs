@@ -649,8 +649,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             else
             {
-                // We've timed out!
-                throw new PdfConversionTimeoutException($"PDF conversion timed out for revision ID: {revision.Id}.");
+                // We've timed out! Log this but continue without PDF as a published file.
+                _logger.Error($"PDF conversion timed out for revision ID: {revision.Id}.");
             }
         }
     }
