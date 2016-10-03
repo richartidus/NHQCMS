@@ -147,7 +147,7 @@ else
                     Actions:
                 </h4>
                 <ol type="a">
-                    @foreach (var reportAction in agendaItem.ReportActions)
+                    @foreach (var reportAction in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
                     {
                         <li>
                             @if (reportAction.Status == DiscussionStatus.Discussed)
