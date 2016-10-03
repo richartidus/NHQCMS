@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -259,12 +258,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateNationExceptionThrown_Test()
         {
-            var mockNationRepo = new Mock<GenericRepository<Nation>>();
+            var mockNationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(new[] { NationModels.GetValidNation() });
 
             mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
                 .Throws<Exception>();
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
-            var viewModel = new NationViewModel() {
+            var viewModel = new NationViewModel()
+            {
+                Id = 1,
                 Name = "Test",
                 Abbreviation = "TES",
                 ShortAbbreviation = "TE",
