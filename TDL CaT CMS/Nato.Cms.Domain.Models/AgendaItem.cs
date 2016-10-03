@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models
         /// <see cref="BaseAction.Position"/> to use for the first <see cref="AgendaAction"/> added to
         /// <see cref="MeetingActions"/>.
         /// </summary>
-        private const int StartingActionPosition = 1;
+        public const int StartingActionPosition = 1;
 
         /// <summary>
         /// Member variable for <see cref="Name"/>

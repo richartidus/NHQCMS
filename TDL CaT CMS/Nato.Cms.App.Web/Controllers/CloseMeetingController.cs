@@ -225,12 +225,15 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // actions.
-                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.State == AgendaItemElementState.Open))
+                    var nextPosition = AgendaItem.StartingActionPosition;
+                    foreach (var action in reportAgendaItem.ReportActions
+                        .Where(r => r.State == AgendaItemElementState.Open)
+                        .OrderBy(action => action.Position))
                     {
                         var agendaAction = new AgendaAction
                         {
                             AgendaItem = agendaItem,
-                            Position = action.Position,
+                            Position = nextPosition++,
                             Description = action.Description,
                             CarriedOverFrom = action
                         };
