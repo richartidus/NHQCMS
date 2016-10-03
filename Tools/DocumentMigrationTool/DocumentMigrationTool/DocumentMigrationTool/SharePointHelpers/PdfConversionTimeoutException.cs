@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
+namespace DocumentMigrationTool.SharePointHelpers
 {
     /// <summary>
     /// Exception thrown when a PDF conversion times out on the SharePoint server.

@@ -110,6 +110,7 @@
     <Compile Include="Migration\SharePointSites.cs" />
     <Compile Include="Migration\UserCreator.cs" />
     <Compile Include="Common\Repositories.cs" />
+    <Compile Include="SharePointHelpers\PdfConversionTimeoutException.cs" />
     <Compile Include="SharePointHelpers\SharePointDraftCreator.cs" />
     <Compile Include="SuperUserCreation\SuperUserCreationMode.cs" />
     <Compile Include="Verification\HtmlBuilder.cs" />
