@@ -124,7 +124,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateSupportStaffField()
         {
-            var supportStaffService = new SupportStaffService(UnitOfWork);
+            var supportStaffService = new SupportStaffService(UnitOfWork, null);
             if (_accessRequest.AssociatedBodyId == null)
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.AssociatedBodyId), ErrorSupportStaffRequired);

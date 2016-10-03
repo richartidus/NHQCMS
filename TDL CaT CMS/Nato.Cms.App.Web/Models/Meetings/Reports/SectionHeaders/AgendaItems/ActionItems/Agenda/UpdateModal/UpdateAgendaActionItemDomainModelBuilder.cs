@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
-            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork);
+            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, null);
         }
 
         /// <summary>

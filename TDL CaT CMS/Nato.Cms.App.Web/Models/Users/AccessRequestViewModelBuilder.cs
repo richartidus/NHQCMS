@@ -198,7 +198,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
         private SelectList GetSupportStaffSelectList()
         {
-            var supportStaffService = new SupportStaffService(_unitOfWork);
+            var supportStaffService = new SupportStaffService(_unitOfWork, null);
             return new SelectList(
                 supportStaffService.GetSupportStaffWithGroups().OrderBy(supportStaff => supportStaff.Name),
                 "Id",

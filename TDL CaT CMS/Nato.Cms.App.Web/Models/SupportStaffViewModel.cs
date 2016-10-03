@@ -62,5 +62,18 @@ namespace Nato.Cms.App.Web.Models
         {
             return new SupportStaff(Name, Abbreviation, Id);
         }
+
+        /// <summary>
+        /// Return the view model as a <see cref="SupportStaff"/> domain model, using an existing <see cref="SupportStaff"/>.
+        /// </summary>
+        /// <param name="existingSupportStaff">The existing <see cref="SupportStaff"/> to use.</param>
+        /// <returns><see cref="SupportStaff"/> domain model, constrcuted from the view model and the existing <see cref="SupportStaff"/>.</returns>
+        public SupportStaff ToUpdatedDomainModel(SupportStaff existingSupportStaff)
+        {
+            existingSupportStaff.Name = Name;
+            existingSupportStaff.Abbreviation = Abbreviation;
+
+            return existingSupportStaff;
+        }
     }
 }
