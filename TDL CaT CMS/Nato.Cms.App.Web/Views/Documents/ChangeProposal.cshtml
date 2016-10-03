@@ -95,15 +95,18 @@
                     </div>
                 </div>
             }
-            else if (Model.Draft == null && Model.CanConvertToMultiDocument)
-            {
-                <div class="form-group">
-                    <div class="col-sm-10 col-md-offset-2">
-                        <button id="convertToMultiLink" class="btn btn-success" data-toggle="modal" data-target="#convertToMultiLinkModal">Convert To Multi Document</button>
-                    </div>
-                </div>
-            }
         </div>
+    </div>
+    <div class="panel-footer">
+        @if (Model.CanEditMetaData)
+        {
+            <button class="btn btn-default">Edit Metadata</button>
+        }
+
+        @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
+        {
+            <button id="convertToMultiLink" class="btn btn-default" data-toggle="modal" data-target="#convertToMultiLinkModal">Convert To Multi Document</button>
+        }
     </div>
 </div>
 
