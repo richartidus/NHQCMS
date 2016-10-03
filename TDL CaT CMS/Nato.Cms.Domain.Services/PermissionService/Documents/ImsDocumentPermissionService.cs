@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -18,15 +19,18 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Checks permissions for IMS documents.
+        /// Initializes a new instance of the <see cref="ImsDocumentPermissionService"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="permissionChecker">Permission checker service to use.</param>
+        /// <param name="revisionService">Service for </param>
         /// <param name="user">The user interacting with the document.</param>
         public ImsDocumentPermissionService(
             UnitOfWork unitOfWork,
             IPermissionChecker permissionChecker,
+            IDocumentRevisionService revisionService,
             User user)
-            : base(permissionChecker, user)
+            : base(permissionChecker, revisionService, user)
         {
             m_unitOfWork = unitOfWork;
         }

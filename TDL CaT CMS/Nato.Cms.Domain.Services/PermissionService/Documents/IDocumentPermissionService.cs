@@ -67,5 +67,19 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="documentWithDraft">The document containing the draft.</param>
         /// <returns>True if the user has permission to edit draft documents, false otherwise.</returns>
         bool CanEditDraft(Document documentWithDraft);
+
+        /// <summary>
+        /// Validates whether the current user can edit metadata for a document.
+        /// </summary>
+        /// <param name="document">Document to validate whether the current user has permission to edit metadata for.</param>
+        /// <returns>Boolean value as to whether the current user can edit metadata.</returns>
+        /// <remarks>
+        /// Rules are:
+        /// 1) User must have the permission assigned to him to Create/Edit Draft documents.
+        /// 2) User must be of the same Originator Participating entity.
+        /// 3) Document must have a revision that is in draft.
+        /// 4) Revision must be checked in.
+        /// </remarks>
+        bool CanEditMetadata(Document document);
     }
 }

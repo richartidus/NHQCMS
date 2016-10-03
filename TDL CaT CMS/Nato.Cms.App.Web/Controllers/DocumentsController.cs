@@ -106,7 +106,8 @@ namespace Nato.Cms.App.Web.Controllers
                 documentRevisionService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
-                PermissionChecker);
+                PermissionChecker,
+                documentRevisionService);
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;

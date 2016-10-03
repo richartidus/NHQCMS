@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -16,6 +17,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
+        /// Service for interaction with <see cref="Revision"/> entities.
+        /// </summary>
+        private readonly IDocumentRevisionService _revisionService;
+
+        /// <summary>
         /// Repository for database interaction
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
@@ -25,12 +31,15 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
+        /// <param name="revisionService">Service for interaction with <see cref="Revision"/> entities.</param>
         public DocumentPermissionServiceFactory(
             UnitOfWork unitOfWork,
-            IPermissionChecker permissionChecker)
+            IPermissionChecker permissionChecker,
+            IDocumentRevisionService revisionService)
         {
             _permissionChecker = permissionChecker;
             _unitOfWork = unitOfWork;
+            _revisionService = revisionService;
         }
 
         /// <summary>
@@ -47,6 +56,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 documentPermissionService = new CapabilityTeamDocumentPermissionService(
                     _permissionChecker,
+                    _revisionService,
                     user);
             }
             else if (document is ImsDocument)
@@ -54,6 +64,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 documentPermissionService = new ImsDocumentPermissionService(
                     _unitOfWork,
                     _permissionChecker,
+                    _revisionService,
                     user);
             }
             else

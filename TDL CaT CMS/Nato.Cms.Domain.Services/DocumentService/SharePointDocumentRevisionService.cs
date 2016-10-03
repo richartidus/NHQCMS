@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _sharePointFileHandler = new SharePointFileHandler(sharePointContext);
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
-            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker);
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, this);
         }
 
         /// <summary>

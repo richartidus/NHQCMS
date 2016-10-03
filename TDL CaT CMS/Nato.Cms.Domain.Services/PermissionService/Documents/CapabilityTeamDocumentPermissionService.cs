@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -9,10 +10,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
     public class CapabilityTeamDocumentPermissionService : BaseDocumentPermissionService
     {
         /// <summary>
-        /// Creates a new service to check the permissions between a user and capability team document.
+        /// Initializes a new instance of the <see cref="CapabilityTeamDocumentPermissionService"/> class.
         /// </summary>
-        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, User user)
-            : base(permissionChecker, user)
+        /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
+        /// <param name="revisionService">Revision service for interaction with <see cref="Revision"/> entities.</param>
+        /// <param name="user">The user the document permission service is for.</param>
+        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, IDocumentRevisionService revisionService, User user)
+            : base(permissionChecker, revisionService, user)
         {
         }
 
