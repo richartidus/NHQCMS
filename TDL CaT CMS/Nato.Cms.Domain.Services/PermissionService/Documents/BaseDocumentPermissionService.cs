@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -22,13 +22,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
+        /// Service for interaction with <see cref="Revision"/> entities.
+        /// </summary>
+        private readonly IDocumentRevisionService _revisionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="BaseDocumentPermissionService"/> class.
         /// </summary>
         /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
+        /// <param name="revisionService">Revision service for interaction with <see cref="Revision"/> entities.</param>
         /// <param name="user">The user the document permission service is for.</param>
-        protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, User user)
+        protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, IDocumentRevisionService revisionService, User user)
         {
             _permissionChecker = permissionChecker;
+            _revisionService = revisionService;
             User = user;
         }
 
