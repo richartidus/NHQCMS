@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Models
         /// been discussed.
         /// </summary>
         public bool AllDiscussed =>
-            (ReportActions.Any(reportAction => reportAction.Status != DiscussionStatus.Discussed) ||
+            (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
              RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
 
         /// <summary>

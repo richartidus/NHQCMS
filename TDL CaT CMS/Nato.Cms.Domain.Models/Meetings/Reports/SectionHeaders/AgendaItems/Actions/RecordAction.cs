@@ -76,5 +76,10 @@
         /// Gets or sets the <see cref="ReportAgendaItem"/> the action was raised against.
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether item has been discussed.
+        /// </summary>
+        public bool Discussed => Status == DiscussionStatus.Discussed;
     }
 }
