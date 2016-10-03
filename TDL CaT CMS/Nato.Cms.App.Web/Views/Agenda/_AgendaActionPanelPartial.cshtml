@@ -132,6 +132,7 @@ else
         // Begin the request to swap the actions. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapAgendaActionPositions")", postData, function(response) {
             $("#agendaActionPanel").html(response);
+            getPreview();
         });
     }
 </script>
