@@ -19,21 +19,21 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// Permission Checker to use for account permission checks.
         /// </summary>
-        private readonly IPermissionChecker m_permissionChecker;
+        private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
-        /// Creates a new base document permission service for the passed user.
+        /// Initializes a new instance of the <see cref="BaseDocumentPermissionService"/> class.
         /// </summary>
         /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
         /// <param name="user">The user the document permission service is for.</param>
         protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, User user)
         {
-            m_permissionChecker = permissionChecker;
+            _permissionChecker = permissionChecker;
             User = user;
         }
 
         /// <summary>
-        /// The user the permission checks are for.
+        /// Gets the user the permission checks are for.
         /// </summary>
         protected User User { get; private set; }
 
@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>True if the user has the permission, false otherwise.</returns>
         public bool HasDocumentPermission(Document document, Permission requiredPermission)
         {
-            return m_permissionChecker.HasPermission(
+            return _permissionChecker.HasPermission(
                 GetUserGroupAccountForDocument(document),
                 requiredPermission);
         }
@@ -190,6 +190,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         protected abstract Account GetUserGroupAccountForDocument(Document document);
 
         /// <summary>
+        /// Child classes are expected to implement the check on whether a user can edit a document
+        /// </summary>
+        /// <param name="documentWithDraft">Document permission check is required on</param>
+        /// <returns>Result of query</returns>
+        protected abstract bool CanViewDraftOfDocument(Document documentWithDraft);
+
+        /// <summary>
+        /// Hands responsability of checking if document can be edited to the child
+        /// </summary>
+        /// <param name="documentWithDraft">Document to check</param>
+        /// <returns>Result of query</returns>
+        protected abstract bool CanEditDraftOfDocument(Document documentWithDraft);
+
+        /// <summary>
         /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.
         /// </summary>
         /// <param name="documentBeingViewed">The document that is attempting to be viewed by the user.</param>
@@ -210,13 +224,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             return canViewDocumentData;
         }
-
-        /// <summary>
-        /// Child classes are expected to implement the check on whether a user can edit a document
-        /// </summary>
-        /// <param name="documentWithDraft">Document permission check is required on</param>
-        /// <returns>Result of query</returns>
-        protected abstract bool CanViewDraftOfDocument(Document documentWithDraft);
 
         /// <summary>
         /// Checks if the user the service is for has collaboration rights on a draft document.
@@ -247,12 +254,5 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
 
             return activeCollaborators;
         }
-
-        /// <summary>
-        /// Hands responsability of checking if document can be edited to the child
-        /// </summary>
-        /// <param name="documentWithDraft">Document to check</param>
-        /// <returns>Result of query</returns>
-        protected abstract bool CanEditDraftOfDocument(Document documentWithDraft);
     }
 }
