@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.MeetingManagement;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
 {
     /// <summary>
     /// Model for the References in the Meeting Management Module.

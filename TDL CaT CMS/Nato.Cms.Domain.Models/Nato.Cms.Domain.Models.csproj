@@ -92,7 +92,7 @@
     <Compile Include="Agenda.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
-    <Compile Include="AgendaReferences.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
     <Compile Include="CapabilityTeam.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
@@ -184,7 +184,7 @@
     <Compile Include="Report.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
     <Compile Include="ReportAgendaItem.cs" />
-    <Compile Include="ReportReferences.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\ReportReferences.cs" />
     <Compile Include="ReportSectionHeader.cs" />
     <Compile Include="SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Domain.Models.MeetingManagement;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
 {
     /// <summary>
     /// Object representation of a Reference.
