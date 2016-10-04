@@ -57,6 +57,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = GetDerivedBaseActionItem();
             var whiteSpaceValues = new[]
             {
+                string.Empty,
                 " ",
                 "      ",
                 "          \n\r         "
@@ -398,58 +399,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             {
                 Assert.IsInstanceOfType(exception, typeof(IncludesAllActioneesException));
             }
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="BaseActionItem.GetMeetingRaisedAt"/> returns the current meeting if the item is not
-        /// carried over.
-        /// </summary>
-        [TestMethod]
-        public void GetMeetingRaisedAt_NotCarriedOver_ReturnsCurrentMeeting()
-        {
-            var actionItem = GetDerivedBaseActionItem();
-            var expectedMeeting = actionItem.Meeting;
-
-            Assert.AreEqual(expectedMeeting, actionItem.GetMeetingRaisedAt());
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IsInitialRaising"/> returns true if the item is the initial raising.
-        /// </summary>
-        [TestMethod]
-        public void IsInitialRaising_Initial_True()
-        {
-            // Gets the action item to run the test on.
-            var actionItem = GetDerivedBaseActionItem();
-
-            // Removes any previous item that the test item was carried over from, causing this to be the initial
-            // raising.
-            actionItem.CarriedOverFrom = null;
-
-            // Make sure this is the initial meeting.
-            Assert.IsTrue(actionItem.IsInitialRaising);
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IsInitialRaising"/> returns false if the item is not the initial
-        /// raising.
-        /// </summary>
-        [TestMethod]
-        public void IsInitialRaising_NotInitial_False()
-        {
-            var previousActionItemMock = new Mock<BaseActionItem>();
-            previousActionItemMock
-                .Setup(previousActionItem => previousActionItem.Meeting)
-                .Returns(MeetingModels.GetValidMeeting(999999));
-
-            // Gets the action item to run the test on.
-            var actionItem = GetDerivedBaseActionItem();
-
-            // Set the meeting raised at to be a different meeting to the meeting the item belongs to.
-            actionItem.CarriedOverFrom = previousActionItemMock.Object;
-
-            // Make sure this is the initial meeting.
-            Assert.IsFalse(actionItem.IsInitialRaising);
         }
 
         /// <summary>

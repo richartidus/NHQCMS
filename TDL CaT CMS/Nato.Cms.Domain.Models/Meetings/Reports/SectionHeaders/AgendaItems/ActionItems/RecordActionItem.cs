@@ -33,20 +33,19 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the status of the item.
         /// </summary>
-        public RecordActionItemStatus Status { get; set; }
-            = RecordActionItemStatus.NotDiscussed;
+        public DiscussionStatus Status { get; set; }
+            = DiscussionStatus.NotDiscussed;
 
         /// <summary>
-        /// Gets or sets the <see cref="ActionItemState"/> of the item.
+        /// Gets or sets the <see cref="AgendaItemElementState"/> of the item.
         /// </summary>
-        public ActionItemState State { get; set; }
-            = ActionItemState.Open;
+        public AgendaItemElementState State { get; set; }
+            = AgendaItemElementState.Open;
 
         /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
-        public override Meeting Meeting =>
-            ReportAgendaItem.Report_Section_Header.Report.Meeting;
+        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
 
         /// <summary>
         /// Gets a value indicating whether the action item can have responses added to it.
@@ -60,13 +59,13 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         ///     3) Associated <see cref="Meeting"/> is open.
         /// </remarks>
         public override bool AcceptingResponses =>
-            State == ActionItemState.Open
+            State == AgendaItemElementState.Open
             && Deadline >= DateTimeOffset.UtcNow
             && Meeting.Status == MeetingStatus.Open;
 
         /// <summary>
         /// Gets a value indicating whether item has been discussed.
         /// </summary>
-        public bool Discussed => Status == RecordActionItemStatus.Discussed;
+        public bool Discussed => Status == DiscussionStatus.Discussed;
     }
 }

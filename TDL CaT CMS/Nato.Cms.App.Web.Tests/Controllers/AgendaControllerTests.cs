@@ -588,24 +588,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
 
-        /// <summary>
-        /// Tests that the method returns the expected type.
-        /// This test should pass if the type returned is of type ActionResult.
-        /// </summary>
-        [TestMethod]
-        public void Display_Agenda_Action_Items_Returns_Expected_Type()
-        {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-
-            var result = controller.DisplayAgendaActionItems(9);
-
-            Assert.IsInstanceOfType(result, typeof(ActionResult));
-        }
-
         [TestMethod]
         public void Get_List_Of_Document_Based_On_View_Model()
         {
@@ -683,107 +665,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 Assert.Fail(ex.Message);
             }
-        }
-
-        /// <summary>
-        /// Tests that the method returns the expected type.
-        /// The test should pass if the type is of JsonResult, and that the string
-        /// returned matched that of the expected result.
-        /// </summary>
-        [TestMethod]
-        public void Save_Action_Resullt_Is_Expected_Type()
-        {
-            var javaScriptSerializer = new JavaScriptSerializer();
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-            var dummyData = new AgendaActionViewModel
-            {
-                Agenda_Item_Id = 3,
-                Description = "Test Desctiption",
-                Order = 102
-            };
-            var result = controller.SaveAction(dummyData);
-            Assert.IsInstanceOfType(result, typeof(JsonResult));
-        }
-
-        /// <summary>
-        /// Tests that method catches Exception when bad input given.
-        /// The test should pass if bad data is given and the preceding exception is caught resulting
-        /// in the method returning a failed response within the json return.
-        /// </summary>
-        [TestMethod]
-        public void Save_Aciton_Result_Throws_Exception_On_Bad_Input()
-        {
-            var mockContext = new Mock<GenericRepository<AgendaItem>>();
-
-            var dummyBadData = new AgendaItem();
-            var dummyBadDataViewModel = new AgendaActionViewModel();
-
-            mockContext.Setup(context => context.Save(dummyBadData))
-                .Throws(new Exception());
-
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-
-            var result = default(JsonResult);
-
-            try
-            {
-                result = controller.SaveAction(dummyBadDataViewModel);
-                Assert.Fail();
-            }
-            catch (Exception)
-            {
-                // Nothing to do here, expected behavior observed.
-            }
-            finally
-            {
-                Assert.IsInstanceOfType(result, typeof(JsonResult));
-            }
-        }
-
-        /// <summary>
-        /// Tests that the method returns the expected type.
-        /// The test should pass if the type is of PartialViewResult, and that the string
-        /// returned matched that of the expected result.
-        /// </summary>
-        [TestMethod]
-        public void Edit_Action_Returns_Correct_Type()
-        {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-
-            var result = controller.EditAction(1);
-
-            Assert.AreEqual(result.GetType(), typeof(PartialViewResult));
-        }
-
-        /// <summary>
-        /// Tests that the method returns the expected type.
-        /// The test should pass if the type is of JsonResult, and that the string
-        /// returned matched that of the expected result.
-        /// </summary>
-        [TestMethod]
-        public void Delete_Action_Returns_Correct_Type()
-        {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-
-            var result = controller.DeleteAction(1);
-
-            Assert.AreEqual(result.GetType(), typeof(JsonResult));
         }
 
         /// <summary>

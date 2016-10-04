@@ -60,25 +60,25 @@ else
                     }
                 </ol>
 
-                <h4>
-                    Actions:
-                </h4>
-                <ol type="a">
-                    @foreach (var reportAction in agendaItem.MeetingActions)
+        <h4>
+            Actions:
+        </h4>
+        <ol type="a">
+            @foreach (var reportAction in agendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
+            {
+                <li>
+                    @if (reportAction.IsInitialRaising)
                     {
-                        <li>
-                            @if (reportAction.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
-                            {
-                                <strong>
-                                    @reportAction.Description
-                                </strong>
-                            }
-                            else
-                            {
-                                @reportAction.Description
-                            }
-                        </li>
+                        <strong>
+                            @reportAction.Description
+                        </strong>
                     }
+                    else
+                    {
+                        @reportAction.Description
+                    }
+                </li>
+            }
 
                     @if (agendaItem.AgendaActionItems.Any())
                     {

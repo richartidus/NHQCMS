@@ -130,7 +130,7 @@
             UpdateEditAgendaItemButton(); // Creates (and removes the old) button with the Id of the selected header.
             ShowEditAgendaDropdownWindow();
             // Renders a partial view based on the Agenda items.
-            RenderAction($('select[name="Agenda_Items"]').val());
+            loadAgendaActionPanel();
             loadAgendaActionItemPanel();
         });
 
@@ -185,7 +185,6 @@
                     })
                     $("#AgendaItems .panel").removeClass("panel-warning");
                     $("#AgendaItems .panel").addClass("panel-success");
-                    $('#ActionView').show();
                     $('#ReferenceView').show();
                     $('#reportActions').show();
                     if (theChosenOne != null) {
@@ -203,11 +202,10 @@
                     $("#EditAgendaArea .btn").attr("disabled", "disabled");
                     $("#AgendaItems .panel").removeClass("panel-success");
                     $("#AgendaItems .panel").addClass("panel-warning");
-                    $('#ActionView').hide();
                     $('#ReferenceView').hide();
                     $('#reportActions').hide();
                 }
-                RenderAction($('select[name="Agenda_Items"]').val());
+                loadAgendaActionPanel();
                 loadAgendaActionItemPanel();
 
             }

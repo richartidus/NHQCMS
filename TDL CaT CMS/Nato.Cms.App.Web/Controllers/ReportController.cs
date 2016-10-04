@@ -11,14 +11,22 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.CommentModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -41,6 +49,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ReportAgendaItemService _reportAgendaItemService;
 
         /// <summary>
+        /// Service to use when working with <see cref="RecordAction"/> entities.
+        /// </summary>
+        private readonly RecordActionService _recordActionService;
+
+        /// <summary>
         /// Service to use when working with <see cref="RecordActionItem"/> entities.
         /// </summary>
         private readonly RecordActionItemService _recordActionItemService;
@@ -56,6 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _sharePointWebService = sharePointWebService;
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordActionService = new RecordActionService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
         }
 
@@ -232,44 +246,189 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given an Agenda Item, check if all the child elements have been deleted, and if so
-        /// mark the Agenda Item as deleted.
+        /// Gets the partial panel used to display <see cref="RecordAction"/> entities associated with a
+        /// <see cref="ReportAgendaItem"/>.
         /// </summary>
-        /// <param name="reportAgendaId">
-        /// The Id of the Agenda Item
-        /// </param>
-        private void ShouldAgendaItemBeDeleted(int reportAgendaId)
+        /// <param name="recordAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="RecordAction"/> for the <see cref="ReportAgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult RecordActionPanel(int recordAgendaItemId)
         {
-            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(reportAgendaId);
-            MarkAgenaItemAsStrikedThrough(reportAgendaId, reportAgendaItem.AllDiscussed);
-            ShouldSectionHeaderBeDeleted(reportAgendaItem.ReportSectionHeaderId);
+            var viewModel = new RecordActionPartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
+            return PartialView("_RecordActionPanelPartial", viewModel);
         }
 
         /// <summary>
-        /// Given a Section Header, if all of the Section Header children are closed off/deleted then close off the Section Header.
+        /// Processes a request to update the <see cref="RecordAction.Status"/> of an existing
+        /// <see cref="RecordAction"/>.
         /// </summary>
-        /// <param name="id">
-        /// The Id of the Section Header.
-        /// </param>
-        private void ShouldSectionHeaderBeDeleted(int id)
+        /// <param name="viewModel">Details of the action and status to update.</param>
+        /// <returns>Empty view with 200 status code on success.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public EmptyResult UpdateRecordActionStatus(UpdateRecordActionStatusViewModel viewModel)
         {
-            var agendaItems =
-                GetRepository<ReportAgendaItem>()
-                    .Get(rai => rai.ReportSectionHeaderId == id)
-                    .Where(rai => rai.IsDeleted == false);
+            var recordAction = _recordActionService.Get(viewModel.Id);
+            _recordActionService.UpdateStatus(recordAction, viewModel.Status);
 
-            if (agendaItems.Count() == 0)
+            return new EmptyResult();
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="RecordAction"/> entities.
+        /// </summary>
+        /// <param name="actionAId">Id of the first <see cref="RecordAction"/> to swap.</param>
+        /// <param name="actionBId">Id of the second <see cref="RecordAction"/> to swap.</param>
+        /// <returns><see cref="RecordActionPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "actionAId", ResolverIdSource.BaseActionId)]
+        public PartialViewResult SwapRecordActionPositions(int actionAId, int actionBId)
+        {
+            var actionA = _recordActionService.Get(actionAId);
+            var actionB = _recordActionService.Get(actionBId);
+
+            _recordActionService.SwapPositions(actionA, actionB);
+
+            return RecordActionPanel(actionA.ReportAgendaItem.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for commenting on a <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordAction"/> to comment on.</param>
+        /// <returns>Modal contents with form to comment on a <see cref="RecordAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult CommentRecordActionModal(int id)
+        {
+            var viewModel = new CommentRecordActionViewModel(_recordActionService.Get(id));
+            return PartialView("_CommentRecordActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the action and comment.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult CommentRecordActionModal(CommentRecordActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+            var actionToComment = _recordActionService.Get(viewModel.Id);
+
+            try
             {
-                var reportSectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                reportSectionHeader.IsDeleted = true;
-                GetRepository<ReportSectionHeader>().Save(reportSectionHeader);
+                actionToComment.Comments = viewModel.Comments;
+                _recordActionService.Save(actionToComment);
             }
-            else
+            catch (ModelInvalidException exception)
             {
-                var reportSectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                reportSectionHeader.IsDeleted = false;
-                GetRepository<ReportSectionHeader>().Save(reportSectionHeader);
+                viewModel = new CommentRecordActionViewModel(actionToComment);
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_CommentRecordActionModal", viewModel);
             }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating a <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordAction"/> to update.</param>
+        /// <returns>Modal contents with form to update a <see cref="RecordAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateRecordActionModal(int id)
+        {
+            var viewModel = new UpdateRecordActionViewModel(_recordActionService.Get(id));
+            return PartialView("_UpdateRecordActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateRecordActionModal(UpdateRecordActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingAgendaAction = new UpdateRecordActionDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionService.Save(updatingAgendaAction);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordActionModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="recordAgendaItemId">
+        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordAction"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="RecordAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionModal(int recordAgendaItemId)
+        {
+            var viewModel = new NewRecordActionViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
+            return PartialView("_NewRecordActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionModal(NewRecordActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newRecordAction = new NewRecordActionDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionService.Save(newRecordAction);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewRecordActionModal", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -655,101 +814,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns all the Actions for a given Agenda Item.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns>JSON representation of the list of Actions.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportAgendaItemId)]
-        public JsonResult GetReportActions(ReportAgendaItemViewModel viewModel)
-        {
-            var actionsDomainModel = GetRepository<ReportAction>()
-                .Get(r => r.ReportAgendaItemId == viewModel.Id);
-            var actionsViewModel = ConvertActionsDomainModelToViewModel(actionsDomainModel);
-            actionsViewModel = actionsViewModel.OrderBy(a => a.Order);
-            return Json(actionsViewModel, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Changes a Domain model for the Actions to a View Model.
-        /// </summary>
-        /// <param name="actionsDomainModel"></param>
-        /// <returns></returns>
-        private IEnumerable<ReportActionsViewModel> ConvertActionsDomainModelToViewModel(
-            IEnumerable<ReportAction> actionsDomainModel)
-        {
-            var returnable = new List<ReportActionsViewModel>();
-            foreach (var action in actionsDomainModel)
-            {
-                returnable.Add(
-                    new ReportActionsViewModel
-                    {
-                        Id = action.Id,
-                        Description = action.Description,
-                        Order = action.Order,
-                        IsDeleted = action.IsDeleted,
-                        Status = action.Status,
-                        NextAgenda = action.AddToNextAgenda
-                    });
-            }
-
-            return returnable;
-        }
-
-        /// <summary>
-        /// Takes an Action View Model and converts this to the domain model, ready to be saved
-        /// into the Database.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns>Contains the successfulness of the action.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
-        public JsonResult SaveReportAction(ReportActionsViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            var actionDomainModel = convertActionToDomainModel(viewModel);
-            try
-            {
-                GetRepository<ReportAction>().Save(actionDomainModel);
-                returnable.Success = true;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Converts a Report Action View Model to a Report Action Domain Model.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        private ReportAction convertActionToDomainModel(ReportActionsViewModel viewModel)
-        {
-            var group =
-                GetRepository<ReportAgendaItem>()
-                    .Get(viewModel.ReportAgendaItemId)
-                    .Report_Section_Header.Report.Meeting.Group;
-
-            if (!GetCurrentUser().GetActiveGroups().Contains(group))
-            {
-                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-            }
-
-            var reportActionDomainModel = new ReportAction(viewModel.Id)
-            {
-                Order = viewModel.Order,
-                Description = viewModel.Description,
-                ReportAgendaItemId = viewModel.ReportAgendaItemId,
-                Status = "NotDiscussed",
-                AddToNextAgenda = true,
-                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-            };
-            return reportActionDomainModel;
-        }
-
-        /// <summary>
         /// Moves a given Report Reference up by 1 until it reaches 1.
         /// </summary>
         /// <param name="viewModel"></param>
@@ -789,41 +853,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportActionId)]
-        public JsonResult DecreaseActionPosition(ReportActionsViewModel viewModel)
-        {
-            var minimumOrderValue = 1;
-            var decrementValue = 1;
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var action = GetRepository<ReportAction>()
-                    .Get(r => r.Id == viewModel.Id)
-                    .FirstOrDefault();
-                if (action.Order <= minimumOrderValue)
-                {
-                    throw new ArgumentException();
-                }
-
-                var existingOrder = action.Order;
-                action.Order = action.Order - decrementValue;
-                GetRepository<ReportAction>()
-                    .Save(action);
-                returnable.Success = true;
-            }
-            catch (ArgumentException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
         /// <summary>
         /// Moves a given Report Reference down the list by 1.
         /// </summary>
@@ -843,31 +872,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order + incrementValue;
                 GetRepository<ReportReference>()
-                    .Save(reference);
-                returnable.Success = true;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportActionId)]
-        public JsonResult IncreaseActionPosition(ReportActionsViewModel viewModel)
-        {
-            var incrementValue = 1;
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var reference = GetRepository<ReportAction>()
-                    .Get(r => r.Id == viewModel.Id)
-                    .FirstOrDefault();
-                var existingOrder = reference.Order;
-                reference.Order = reference.Order + incrementValue;
-                GetRepository<ReportAction>()
                     .Save(reference);
                 returnable.Success = true;
             }
@@ -915,51 +919,6 @@ namespace Nato.Cms.App.Web.Controllers
             reference.IsDeleted = setting;
 
             return reference;
-        }
-
-        /// <summary>
-        /// Saves an updated Action that has had the <see cref="IsDeleted"/> changed.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportActionId)]
-        public JsonResult StrikeAction(StrikeThroughViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var action = MarkActionAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<ReportAction>().Save(action);
-                returnable.Success = true;
-            }
-            catch (EntityNotFoundException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Fetches the action <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="setting"></param>
-        /// <returns></returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportActionId)]
-        private ReportAction MarkActionAsStrikedThrough(int id, bool setting)
-        {
-            var action = GetRepository<ReportAction>()
-                .Get(r => r.Id == id)
-                .FirstOrDefault();
-            action.IsDeleted = setting;
-            ShouldAgendaItemBeDeleted(action.ReportAgendaItemId);
-            return action;
         }
 
         /// <summary>
@@ -1034,9 +993,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (reportSectionType == ReportSectionType.Report_Action)
             {
-                var freetext = GetRepository<ReportAction>()
+                var freetext = GetRepository<RecordAction>()
                     .Get(reportAction => reportAction.Id == id)
-                    .Select(ra => ra.FreeText).FirstOrDefault();
+                    .Select(ra => ra.Comments).FirstOrDefault();
                 if (freetext == null)
                 {
                     freetext = string.Empty;
@@ -1086,10 +1045,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (reportSectionType == ReportSectionType.Report_Action)
             {
-                var item = GetRepository<ReportAction>()
+                var item = GetRepository<RecordAction>()
                     .Get(reportAction => reportAction.Id == id).FirstOrDefault();
-                item.FreeText = content;
-                GetRepository<ReportAction>().Save(item);
+                item.Comments = content;
+                GetRepository<RecordAction>().Save(item);
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
@@ -1144,7 +1103,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             foreach (var action in agendaItem.ReportActions)
             {
-                action.IsDeleted = true;
+                action.Status = DiscussionStatus.Discussed;
             }
 
             return agendaItem;
@@ -1247,30 +1206,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var agendaItem = GetRepository<ReportAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
                 agendaItem.AddToNextAgenda = set;
                 GetRepository<ReportAgendaItem>().Save(agendaItem);
-                saveResult.Success = true;
-            }
-            catch (DbUpdateException ex)
-            {
-                saveResult.ExceptionMessage = ex.Message;
-            }
-
-            return Json(saveResult, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Given the Id of a Meeting Action Item/Report Action, set the bit to
-        /// ensure that this item is moved over to the next Agenda.
-        /// </summary>
-        /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportActionId)]
-        public JsonResult AddMeetingActionToNextAgenda(int id, bool set)
-        {
-            var saveResult = new SaveResultViewModel();
-            try
-            {
-                var reportAction = GetRepository<ReportAction>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                reportAction.AddToNextAgenda = set;
-                GetRepository<ReportAction>().Save(reportAction);
                 saveResult.Success = true;
             }
             catch (DbUpdateException ex)

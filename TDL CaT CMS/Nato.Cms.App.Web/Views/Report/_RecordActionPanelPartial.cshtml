@@ -1,0 +1,174 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial.RecordActionPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Actions</h3>
+</div>
+
+@if (Model.RecordActions.Any() == false)
+{
+    <div class="panel-body">
+        <p>No actions exist for the selected agenda item.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th style="width: 80px;">@Html.DisplayNameFor(model => model.RecordActions.First().Position)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActions.First().Description)</th>
+            <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordActions.First().State)</th>
+            <th style="width: 150px;">@Html.DisplayNameFor(model => model.RecordActions.First().Status)</th>
+            <th style="width: 265px;"></th>
+        </tr>
+        </thead>
+
+        <tbody id="recordActionTableContent">
+            @foreach (var recordAction in Model.RecordActions)
+            {
+                <tr data-action-id="@recordAction.Id">
+                    <td>@Html.DisplayFor(model => recordAction.Position)</td>
+                    <td>@Html.DisplayFor(model => recordAction.Description)</td>
+                    <td>@Html.DisplayFor(model => recordAction.State)</td>
+                    <td>
+                        @Html.EnumDropDownListFor(
+                            model => recordAction.Status,
+                            new
+                            {
+                                @class = "form-control recordActionStatusDropdown",
+                                data_record_action_id = recordAction.Id
+                            })
+                    </td>
+                    <td class="text-right">
+                        <div class="btn-group reorder-group">
+                            @if (recordAction.Id == Model.RecordActions.First().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (recordAction.Id == Model.RecordActions.Last().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
+                        @Ajax.ModalLink(
+                            "Comment",
+                            "Update Meeting Comments",
+                            "CommentRecordActionModal",
+                            "Report",
+                            new { id = recordAction.Id },
+                            new { @class = "btn btn-default" })
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Action",
+                            "UpdateRecordActionModal",
+                            "Report",
+                            new { id = recordAction.Id },
+                            new { @class = "btn btn-default" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Action",
+        "NewRecordActionModal",
+        "Report",
+        new { recordAgendaItemId = Model.RecordAgendaItemId },
+        new { @class = "btn btn-primary" })
+</div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $(".recordActionStatusDropdown").change(onRecordActionStatusDropdownChange);
+        $('.reorder-btn').click(onReorderButtonClick);
+    });
+
+    function disablePanelButtons() {
+        /// <summary>Disables all buttons / links within the record action panel.</summary>
+
+        $('#recordActionPanel').find('a, :button, :input').attr('disabled', 'disabled');
+    }
+
+    function onRecordActionStatusDropdownChange() {
+        /// <summary>
+        /// Posts the updated status to the server when the status dropdown for an action is changed.
+        /// </summary>
+
+        // Disable all dropdowns while the request is in progress.
+        $('.recordActionStatusDropdown').attr('disabled', 'disabled');
+
+        // Create the data to send to the server (the ID of the action and the new status value).
+        var postData = {
+            Id: $(this).data('recordActionId'),
+            Status: $(this).val()
+        };
+
+        // Post the data to the server, and re-enable the dropdowns on success.
+        $.post('@Url.Action("UpdateRecordActionStatus")', postData).done(function () {
+            $('.recordActionStatusDropdown').removeAttr('disabled');
+            getPreview();
+        }).fail(function () {
+            // Something went wrong with the post, show an error so the user isn't left wondering.
+            alert('Update failed. The page may need to be refreshed.');
+        });
+    }
+
+    function onReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disablePanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingActionRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingActionRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row the action is being swapped with, based on the arrow that was clicked.
+        var swappingActionRow;
+        if (direction === 'up') {
+            swappingActionRow = movingActionRow.prev();
+        } else {
+            swappingActionRow = movingActionRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            actionAId: movingActionRow.data('actionId'),
+            actionBId: swappingActionRow.data('actionId')
+        };
+
+        // Begin the request to swap the actions. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapRecordActionPositions")", postData, function(response) {
+            $('#recordActionPanel').html(response);
+        });
+    }
+</script>

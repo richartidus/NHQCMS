@@ -1,0 +1,142 @@
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+
+namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal
+{
+    /// <summary>
+    /// Unit tests for <see cref="NewRecordActionItemDomainModelBuilder"/>.
+    /// </summary>
+    [TestClass]
+    public class NewAgendaActionDomainModelBuilderTests
+    {
+        /// <summary>
+        /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="UnitOfWork"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullUnitOfWork_Throws()
+        {
+            try
+            {
+                new NewAgendaActionDomainModelBuilder(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("unitOfWork", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="NewAgendaActionDomainModelBuilder.Build"/> throws if
+        /// <see cref="NewAgendaActionDomainModelBuilder.SetViewModel"/> has not been set.
+        /// </summary>
+        [TestMethod]
+        public void Build_SetViewModelNotCalled_Throws()
+        {
+            var builder = GetBuilderWithMocks();
+
+            try
+            {
+                builder.Build();
+                Assert.Fail($"{nameof(BuilderException)} not thrown.");
+            }
+            catch (BuilderException exception)
+            {
+                Assert.AreEqual(nameof(NewAgendaActionDomainModelBuilder.SetViewModel), exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="NewAgendaActionDomainModelBuilder.Build"/> sets <see cref="BaseAction.Description"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_Valid_SetsDescription()
+        {
+            var viewModel = GetValidViewModel();
+            var builder = GetBuilderWithMocks();
+
+            var agendaAction = builder
+                .SetViewModel(viewModel)
+                .Build();
+
+            Assert.AreEqual(viewModel.Description, agendaAction.Description);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="NewAgendaActionDomainModelBuilder.Build"/> sets <see cref="BaseAction.Position"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_Valid_SetsPosition()
+        {
+            // Create a agenda item and get the next expected position from it.
+            var agendaItem = AgendaItemModels.GetValidAgendaItem();
+            var expectedPosition = agendaItem.GetNextActionPosition();
+
+            // Create the view model and ensure the agenda item created above is used.
+            var viewModel = GetValidViewModel();
+            viewModel.AgendaItemId = agendaItem.Id;
+
+            // Build the domain model.
+            var builder = GetBuilderWithMocks();
+            var agendaAction = builder
+                .SetViewModel(viewModel)
+                .Build();
+
+            // Ensure the Position property was set.
+            Assert.AreEqual(expectedPosition, agendaAction.Position);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="NewAgendaActionDomainModelBuilder.Build"/> sets <see cref="AgendaAction.AgendaItem"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_Valid_SetsAgendaItem()
+        {
+            var expectedAgendaItem = AgendaItemModels.GetValidAgendaItem();
+
+            var viewModel = GetValidViewModel();
+            viewModel.AgendaItemId = expectedAgendaItem.Id;
+
+            var builder = GetBuilderWithMocks();
+
+            var agendaAction = builder
+                .SetViewModel(viewModel)
+                .Build();
+
+            Assert.AreEqual(expectedAgendaItem.Id, agendaAction.AgendaItem.Id);
+        }
+
+        /// <summary>
+        /// Gets a <see cref="NewAgendaActionViewModel"/> with properties set to valid values.
+        /// </summary>
+        /// <returns>Valid view model.</returns>
+        private static NewAgendaActionViewModel GetValidViewModel()
+        {
+            return new NewAgendaActionViewModel
+            {
+                AgendaItemId = AgendaItemModels.GetValidAgendaItem().Id,
+                Description = "Test Action"
+            };
+        }
+
+        /// <summary>
+        /// Gets a <see cref="NewAgendaActionDomainModelBuilder"/> created using mocked repositories.
+        /// </summary>
+        /// <returns>Builder with mocks.</returns>
+        private static NewAgendaActionDomainModelBuilder GetBuilderWithMocks()
+        {
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAgendaItemSetup().Object);
+
+            return new NewAgendaActionDomainModelBuilder(mockUnitOfWork.Object);
+        }
+    }
+}

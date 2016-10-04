@@ -64,9 +64,9 @@
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\ActionItemState.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemElementState.cs" />
     <Compile Include="Enums\DocumentCollaborationStatus.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemStatus.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\DiscussionStatus.cs" />
     <Compile Include="Enums\PermissionRole.cs" />
     <Compile Include="Enums\AccountStatus.cs" />
     <Compile Include="Enums\NatoOrganisations.cs" />
@@ -78,6 +78,8 @@
     <Compile Include="Extensions\RevisionStatusExtensions.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseAction.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElement.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -88,7 +90,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItem.cs" />
     <Compile Include="ActionItemResponse.cs" />
     <Compile Include="Agenda.cs" />
-    <Compile Include="AgendaAction.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="AgendaReferences.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
@@ -180,7 +182,7 @@
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
     <Compile Include="Report.cs" />
-    <Compile Include="ReportActions.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
     <Compile Include="ReportAgendaItem.cs" />
     <Compile Include="ReportReferences.cs" />
     <Compile Include="ReportSectionHeader.cs" />
