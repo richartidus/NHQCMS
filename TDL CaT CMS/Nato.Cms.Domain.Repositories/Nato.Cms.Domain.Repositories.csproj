@@ -145,6 +145,10 @@
     <Compile Include="Migrations\201610040850405_RemoveReferences.Designer.cs">
       <DependentUpon>201610040850405_RemoveReferences.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201610041208511_RefactorReferences.cs" />
+    <Compile Include="Migrations\201610041208511_RefactorReferences.Designer.cs">
+      <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -160,7 +164,6 @@
     <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
-    <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
@@ -174,6 +177,9 @@
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
     <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
@@ -199,7 +205,6 @@
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ReportMap.cs" />
-    <Compile Include="ModelMapping\ReportReferencesMap.cs" />
     <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
@@ -290,6 +295,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610040850405_RemoveReferences.resx">
       <DependentUpon>201610040850405_RemoveReferences.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201610041208511_RefactorReferences.resx">
+      <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
