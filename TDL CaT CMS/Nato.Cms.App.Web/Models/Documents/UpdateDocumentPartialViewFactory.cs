@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
             var viewModel = builder.WithChangeProposal(revision).Build();
 
-            return new ViewDto("UpdateChangeProposalMetadata", viewModel);
+            return new ViewDto("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
         }
     }
 }
