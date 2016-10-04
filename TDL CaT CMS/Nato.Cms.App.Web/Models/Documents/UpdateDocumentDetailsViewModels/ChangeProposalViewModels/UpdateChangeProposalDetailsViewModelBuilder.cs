@@ -135,7 +135,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         private SelectList GetConfigurationItemsSelectList()
         {
             var configurationItems = _unitOfwork.GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == _changeProposal.SubmittedTo().Id);
+                .Get()
+                .Where(configurationItem => configurationItem.Group.Id == _changeProposal.SubmittedTo().Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),
