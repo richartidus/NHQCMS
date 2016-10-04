@@ -737,7 +737,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
         {
             var elementAlreadyExists =
-                GetRepository<AgendaReferences>()
+                GetRepository<AgendaReference>()
                     .Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
             var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Agenda.Meeting.Group;
 
@@ -750,7 +750,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = newReference.Order,
                     IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
                 };
-                GetRepository<AgendaReferences>().Save(reference);
+                GetRepository<AgendaReference>().Save((AgendaReference)reference);
             }
 
             return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
@@ -777,9 +777,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="AgendaId">Only show References belonging to a certain Agenda Item.</param>
         /// <returns>List of models from the database.</returns>
-        private IEnumerable<AgendaReferences> ReferencesBasedOnAgendaId(int AgendaId)
+        private IEnumerable<AgendaReference> ReferencesBasedOnAgendaId(int AgendaId)
         {
-            return GetRepository<AgendaReferences>()
+            return GetRepository<AgendaReference>()
                 .Get(reference => reference.AgendaItemId == AgendaId);
         }
 
@@ -789,7 +789,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="references">Model from the database.</param>
         /// <returns>The Order, the Document Id and the Document Name.</returns>
         private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(
-            IEnumerable<AgendaReferences> references)
+            IEnumerable<AgendaReference> references)
         {
             var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
             foreach (var reference in references)
@@ -827,7 +827,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
+                    GetRepository<AgendaReference>().Delete(ReferenceIdToDelete);
                     deleteWasSuccessful = true;
                 }
                 catch (Exception)
@@ -889,7 +889,7 @@ namespace Nato.Cms.App.Web.Controllers
             var reportAgendaItems = new List<ReportAgendaItem>();
             foreach (var agendaItem in agendaItems)
             {
-                var agendaReferences = GetRepository<AgendaReferences>()
+                var agendaReferences = GetRepository<AgendaReference>()
                     .Get(r => r.AgendaItemId == agendaItem.Id);
 
                 var agendaActions = GetRepository<AgendaAction>()
@@ -954,7 +954,7 @@ namespace Nato.Cms.App.Web.Controllers
             return convertedRecordActionItems;
         }
 
-        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReferences> agendaReferences)
+        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReference> agendaReferences)
         {
             var reportAgendaReferences = new List<ReportReference>();
             foreach (var reference in agendaReferences)

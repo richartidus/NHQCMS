@@ -80,6 +80,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseAction.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElement.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReference.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -92,7 +93,7 @@
     <Compile Include="Agenda.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferences.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReference.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
     <Compile Include="CapabilityTeam.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
@@ -184,7 +185,7 @@
     <Compile Include="Report.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
     <Compile Include="ReportAgendaItem.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\ReportReferences.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\ReportReference.cs" />
     <Compile Include="ReportSectionHeader.cs" />
     <Compile Include="SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

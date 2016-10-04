@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Models
         // ActionItems.
         public virtual SectionHeader Section_Header { get; set; }
 
-        public virtual ICollection<AgendaReferences> References { get; set; }
+        public virtual ICollection<AgendaReference> References { get; set; }
 
         public virtual ICollection<AgendaAction> MeetingActions { get; set; }
             = new List<AgendaAction>();

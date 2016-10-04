@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private readonly IAgendaItemWriter _agendaAgendaItemWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="AgendaReferences"/>s.
+        /// Writer to use when writing <see cref="AgendaReference"/>s.
         /// </summary>
         private readonly IAgendaReferenceWriter _agendaReferenceWriter;
 

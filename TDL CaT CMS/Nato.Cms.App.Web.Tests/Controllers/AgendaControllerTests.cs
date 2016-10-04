@@ -653,7 +653,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             int expected = 8;
             var result = default(int);
-            var mockRepository = new Mock<GenericRepository<AgendaReferences>>();
+            var mockRepository = new Mock<GenericRepository<AgendaReference>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockRepository.Setup(s => s.Delete(expected))
                 .Callback(() => result = expected);
@@ -674,7 +674,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Delete_Reference_Returns_JSON()
         {
-            var mockContext = new Mock<GenericRepository<AgendaReferences>>();
+            var mockContext = new Mock<GenericRepository<AgendaReference>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new AgendaController(
@@ -693,7 +693,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Delete_Reference_Returns_Correct_Data_On_Success()
         {
             var javaScriptSerializer = new JavaScriptSerializer();
-            var mockContext = new Mock<GenericRepository<AgendaReferences>>();
+            var mockContext = new Mock<GenericRepository<AgendaReference>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new AgendaController(
@@ -713,7 +713,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Delete_Reference_Returns_Correct_Data_On_Fail()
         {
             var javaScriptSerializer = new JavaScriptSerializer();
-            var mockRepository = new Mock<GenericRepository<AgendaReferences>>();
+            var mockRepository = new Mock<GenericRepository<AgendaReference>>();
             mockRepository.Setup(s => s.Delete(8))
                 .Throws(new Exception());
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();

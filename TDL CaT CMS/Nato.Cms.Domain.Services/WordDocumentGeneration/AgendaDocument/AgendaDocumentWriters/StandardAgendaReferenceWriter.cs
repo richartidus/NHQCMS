@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
 {
     internal class StandardAgendaReferenceWriter : IAgendaReferenceWriter
     {
-        public List<Paragraph> WriteParagraph(AgendaReferences reference)
+        public List<Paragraph> WriteParagraph(AgendaReference reference)
         {
             List<Paragraph> referenceParagraphs = new List<Paragraph>();
             Paragraph referenceParagraph = default(Paragraph);

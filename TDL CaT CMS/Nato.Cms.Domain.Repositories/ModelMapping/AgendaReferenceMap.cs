@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class AgendaReferenceMap : EntityTypeConfiguration<AgendaReferences>
+    internal class AgendaReferenceMap : EntityTypeConfiguration<AgendaReference>
     {
         public AgendaReferenceMap()
         {

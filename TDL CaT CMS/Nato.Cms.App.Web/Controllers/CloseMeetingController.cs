@@ -222,7 +222,7 @@ namespace Nato.Cms.App.Web.Controllers
                             RevisionId = reference.RevisionId,
                             IntroducedAtMeeting = reference.IntroducedAtMeeting
                         };
-                        GetRepository<AgendaReferences>().Save(agendaReference);
+                        GetRepository<AgendaReference>().Save((AgendaReference)agendaReference);
                     }
 
                     // actions.
