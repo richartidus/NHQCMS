@@ -234,6 +234,15 @@ namespace Nato.Cms.App.Web.Controllers
                     "Uploaded file is in an invalid format.");
                 result = View("CheckIn", model);
             }
+            catch (UnauthorizedAccessException exception)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Checked In",
+                    Message = exception.Message
+                };
+                result = errorView.ErrorViewResult;
+            }
             catch (ModelStateException)
             {
                 result = View("CheckIn", model);
