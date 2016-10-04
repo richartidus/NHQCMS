@@ -974,6 +974,7 @@
     <Content Include="Views\ImsHeaderLogo\Reinstate.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Update.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatusResponses.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadata.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
