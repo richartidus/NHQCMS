@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly IROMAgendaItemWriter _recordAgendaItemWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="ReportReference"/>s.
+        /// Writer to use when writing <see cref="RecordReference"/>s.
         /// </summary>
         private readonly IROMReferenceWriter _recordReferenceWriter;
 
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         }
 
         /// <summary>
-        /// Writes the <see cref="ReportAgendaItem"/> to the document along with <see cref="ReportReference"/>s,
+        /// Writes the <see cref="ReportAgendaItem"/> to the document along with <see cref="RecordReference"/>s,
         /// <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s.
         /// </summary>
         /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to write.</param>
@@ -150,10 +150,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         }
 
         /// <summary>
-        /// Writes the <see cref="ReportReference"/>s to the document.
+        /// Writes the <see cref="RecordReference"/>s to the document.
         /// </summary>
-        /// <param name="recordReferences">The <see cref="ReportReference"/>s to write.</param>
-        private void WriteReferences(IEnumerable<ReportReference> recordReferences)
+        /// <param name="recordReferences">The <see cref="RecordReference"/>s to write.</param>
+        private void WriteReferences(IEnumerable<RecordReference> recordReferences)
         {
             foreach (var reference in recordReferences.OrderBy(r => r.Order))
             {

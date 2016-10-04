@@ -4,22 +4,22 @@
     /// Object representation of a Reference.
     /// A Reference belongs to an Agenda Item.
     /// </summary>
-    public class ReportReference : BaseReference
+    public class RecordReference : BaseReference
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportReference"/> class.
+        /// Initializes a new instance of the <see cref="RecordReference"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>
-        public ReportReference(int id = default(int))
+        public RecordReference(int id = default(int))
             : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportReference"/> class.
+        /// Initializes a new instance of the <see cref="RecordReference"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected ReportReference()
+        protected RecordReference()
         {
         }
 

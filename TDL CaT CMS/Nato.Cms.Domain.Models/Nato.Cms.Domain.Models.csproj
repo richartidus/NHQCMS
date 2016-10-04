@@ -185,7 +185,7 @@
     <Compile Include="Report.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
     <Compile Include="ReportAgendaItem.cs" />
-    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\ReportReference.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReference.cs" />
     <Compile Include="ReportSectionHeader.cs" />
     <Compile Include="SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

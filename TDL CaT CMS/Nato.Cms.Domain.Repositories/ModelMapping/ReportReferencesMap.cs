@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    public class ReportReferencesMap : EntityTypeConfiguration<ReportReference>
+    public class ReportReferencesMap : EntityTypeConfiguration<RecordReference>
     {
         public ReportReferencesMap()
         {

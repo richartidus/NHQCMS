@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.
     Interfaces
 {
-    public interface IROMReferenceWriter : INatoReportContentWriter<ReportReference>
+    public interface IROMReferenceWriter : INatoReportContentWriter<RecordReference>
     {
     }
 }

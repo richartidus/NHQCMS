@@ -711,7 +711,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
         {
             var viewModelRefernces = new List<ReportReferencesViewModel>();
-            var references = GetRepository<ReportReference>()
+            var references = GetRepository<RecordReference>()
                 .Get(r => r.ReportAgendaItemId == viewModel.AgendaId);
             if (references.Count() > uint.MinValue)
             {
@@ -726,7 +726,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="references"></param>
         /// <returns></returns>
-        private List<ReportReferencesViewModel> ConvertReferencesToViewModel(IEnumerable<ReportReference> references)
+        private List<ReportReferencesViewModel> ConvertReferencesToViewModel(IEnumerable<RecordReference> references)
         {
             var returnable = new List<ReportReferencesViewModel>();
             foreach (var reference in references)
@@ -759,7 +759,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult SaveAgendaReference(ReportReferencesViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
-            var referenceAlreadyExists = GetRepository<ReportReference>()
+            var referenceAlreadyExists = GetRepository<RecordReference>()
                 .Get().Where(
                     r => r.RevisionId == viewModel.RevisionId
                          && r.ReportAgendaItemId == viewModel.AgendaId);
@@ -768,7 +768,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (referenceAlreadyExists.Count() == 0)
                 {
                     var domainModel = ConvertReferenceToDomainModel(viewModel);
-                    GetRepository<ReportReference>().Save(domainModel);
+                    GetRepository<RecordReference>().Save(domainModel);
                     returnable.Success = true;
                 }
                 else
@@ -789,7 +789,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel"></param>
         /// <returns></returns>
-        private ReportReference ConvertReferenceToDomainModel(ReportReferencesViewModel viewModel)
+        private RecordReference ConvertReferenceToDomainModel(ReportReferencesViewModel viewModel)
         {
             var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
 
@@ -822,7 +822,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                var reference = GetRepository<ReportReference>()
+                var reference = GetRepository<RecordReference>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
                 if (reference.Order <= minimumOrderValue)
@@ -832,7 +832,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order - decrementValue;
-                GetRepository<ReportReference>()
+                GetRepository<RecordReference>()
                     .Save(reference);
                 returnable.Success = true;
             }
@@ -861,12 +861,12 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                var reference = GetRepository<ReportReference>()
+                var reference = GetRepository<RecordReference>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
                 var existingOrder = reference.Order;
                 reference.Order = reference.Order + incrementValue;
-                GetRepository<ReportReference>()
+                GetRepository<RecordReference>()
                     .Save(reference);
                 returnable.Success = true;
             }
@@ -891,7 +891,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var reference = MarkReferenceAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<ReportReference>().Save(reference);
+                GetRepository<RecordReference>().Save(reference);
                 returnable.Success = true;
             }
             catch (EntityNotFoundException ex)
@@ -906,9 +906,9 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        private ReportReference MarkReferenceAsStrikedThrough(int id, bool setting)
+        private RecordReference MarkReferenceAsStrikedThrough(int id, bool setting)
         {
-            var reference = GetRepository<ReportReference>()
+            var reference = GetRepository<RecordReference>()
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             reference.IsDeleted = setting;
@@ -1012,7 +1012,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
             {
-                var freetext = GetRepository<ReportReference>()
+                var freetext = GetRepository<RecordReference>()
                     .Get(reportReference => reportReference.Id == id)
                     .Select(rr => rr.FreeText).FirstOrDefault();
                 if (freetext == null)
@@ -1054,10 +1054,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
             {
-                var item = GetRepository<ReportReference>()
+                var item = GetRepository<RecordReference>()
                     .Get(reportReference => reportReference.Id == id).FirstOrDefault();
                 item.FreeText = content;
-                GetRepository<ReportReference>().Save(item);
+                GetRepository<RecordReference>().Save(item);
             }
             else
             {

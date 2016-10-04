@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 {
     internal class StandardRecordOfMeetingReferenceWriter : IROMReferenceWriter
     {
-        private ReportReference m_reportReference = default(ReportReference);
+        private RecordReference m_reportReference = default(RecordReference);
 
         private bool m_WithLinks = false;
 
@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// </summary>
         /// <param name="reportReference"></param>
         /// <returns></returns>
-        public List<Paragraph> WriteParagraph(ReportReference reportReference)
+        public List<Paragraph> WriteParagraph(RecordReference reportReference)
         {
             m_reportReference = reportReference;
 

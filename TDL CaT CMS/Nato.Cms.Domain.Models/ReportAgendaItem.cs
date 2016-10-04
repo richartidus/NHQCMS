@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// An Agenda Item can have many Report References.
         /// </summary>
-        public virtual ICollection<ReportReference> ReportReferences { get; set; }
+        public virtual ICollection<RecordReference> ReportReferences { get; set; }
 
         /// <summary>
         /// An Agenda Item can have many Report Actions.

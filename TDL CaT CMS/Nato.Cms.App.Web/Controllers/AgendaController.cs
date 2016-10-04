@@ -954,9 +954,9 @@ namespace Nato.Cms.App.Web.Controllers
             return convertedRecordActionItems;
         }
 
-        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReference> agendaReferences)
+        private IEnumerable<RecordReference> PopulateReferences(IEnumerable<AgendaReference> agendaReferences)
         {
-            var reportAgendaReferences = new List<ReportReference>();
+            var reportAgendaReferences = new List<RecordReference>();
             foreach (var reference in agendaReferences)
             {
                 reportAgendaReferences.Add(
