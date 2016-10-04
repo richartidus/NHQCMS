@@ -597,54 +597,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Stores a new Reference pertaining to an Agenda Item Id.
-        /// </summary>
-        [TestMethod]
-        public void Save_New_Reference_To_An_Agneda()
-        {
-            var mockAgenda = new Mock<GenericRepository<AgendaItem>>();
-
-            var group = new CapabilityTeam("Test Group");
-
-            var agenda = new AgendaItem
-            {
-                Section_Header = new SectionHeader(0)
-                {
-                    Agenda = AgendaModels.GetValidAgenda()
-                },
-            };
-
-            mockAgenda.Setup(s => s.Get(It.IsAny<int>()))
-                .Returns(agenda);
-
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-
-            mockFacade.RegisterMockRepository(mockAgenda.Object);
-            mockFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(AccountModels.GetValidAccount()).Object);
-
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object);
-
-            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
-
-            var newReference = new AgendaReferenceViewModel
-            {
-                RevisionName = "Name of the document",
-                RevisionId = 1132,
-                Order = 2
-            };
-            try
-            {
-                controller.SaveAgendaReference(newReference);
-            }
-            catch (Exception ex)
-            {
-                Assert.Fail(ex.Message);
-            }
-        }
-
-        /// <summary>
         /// Test that the Delete method is being called and that the Id for deletion is
         /// being passed in to it.
         /// </summary>

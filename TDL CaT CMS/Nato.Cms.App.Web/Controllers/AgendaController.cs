@@ -729,34 +729,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Save a Reference to an Agenda Item.
-        ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
-        /// </summary>
-        /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
-        [HttpPost]
-        public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
-        {
-            var elementAlreadyExists =
-                GetRepository<AgendaReference>()
-                    .Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Agenda.Meeting.Group;
-
-            if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
-            {
-                var reference = new AgendaReferences
-                {
-                    AgendaItemId = newReference.AgendaId,
-                    RevisionId = newReference.RevisionId,
-                    Position = newReference.Order,
-                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-                };
-                GetRepository<AgendaReference>().Save((AgendaReference)reference);
-            }
-
-            return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         ///
         /// </summary>
         /// <param name="viewModel"></param>

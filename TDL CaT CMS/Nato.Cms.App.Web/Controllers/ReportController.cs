@@ -750,65 +750,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Takes a reference from the view and stores it in the Database.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns>JSON success/fail and if the reference already exists.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaId", ResolverIdSource.ReportAgendaItemId)]
-        public JsonResult SaveAgendaReference(ReportReferencesViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            var referenceAlreadyExists = GetRepository<RecordReference>()
-                .Get().Where(
-                    r => r.RevisionId == viewModel.RevisionId
-                         && r.ReportAgendaItemId == viewModel.AgendaId);
-            try
-            {
-                if (referenceAlreadyExists.Count() == 0)
-                {
-                    var domainModel = ConvertReferenceToDomainModel(viewModel);
-                    GetRepository<RecordReference>().Save(domainModel);
-                    returnable.Success = true;
-                }
-                else
-                {
-                    returnable.ExceptionMessage = "Reference already exists";
-                }
-            }
-            catch (DbUpdateException)
-            {
-                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Takes a view model of a given Reference and changes this into a Domain Model.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        private RecordReference ConvertReferenceToDomainModel(ReportReferencesViewModel viewModel)
-        {
-            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
-
-            if (!GetCurrentUser().GetActiveGroups().Contains(group))
-            {
-                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-            }
-
-            var reportReference = new ReportReference
-            {
-                ReportAgendaItemId = viewModel.AgendaId,
-                Order = viewModel.Order,
-                RevisionId = viewModel.RevisionId,
-                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-            };
-            return reportReference;
-        }
-
-        /// <summary>
         /// Moves a given Report Reference up by 1 until it reaches 1.
         /// </summary>
         /// <param name="viewModel"></param>
@@ -876,44 +817,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Saves an updated Reference that has had the <see cref="IsDeleted"/> changed.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
-        public JsonResult StrikeReference(StrikeThroughViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var reference = MarkReferenceAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<RecordReference>().Save(reference);
-                returnable.Success = true;
-            }
-            catch (EntityNotFoundException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        private RecordReference MarkReferenceAsStrikedThrough(int id, bool setting)
-        {
-            var reference = GetRepository<RecordReference>()
-                .Get(r => r.Id == id)
-                .FirstOrDefault();
-            reference.IsDeleted = setting;
-
-            return reference;
         }
 
         /// <summary>
