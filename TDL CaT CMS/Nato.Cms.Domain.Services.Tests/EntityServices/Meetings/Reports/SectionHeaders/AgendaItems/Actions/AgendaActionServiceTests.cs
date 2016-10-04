@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
@@ -297,12 +298,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             try
             {
                 service.SwapPositions(actionA, actionB);
-                Assert.Fail($"{nameof(DifferentAgendaItemException)} not thrown.");
+                Assert.Fail($"{nameof(DifferentAgendaItemException<BaseAction>)} not thrown.");
             }
-            catch (DifferentAgendaItemException exception)
+            catch (DifferentAgendaItemException<BaseAction> exception)
             {
-                Assert.AreSame(actionA, exception.ActionA);
-                Assert.AreSame(actionB, exception.ActionB);
+                Assert.AreSame(actionA, exception.ElementA);
+                Assert.AreSame(actionB, exception.ElementB);
             }
         }
     }

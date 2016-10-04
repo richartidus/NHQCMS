@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
             // Ensure actions are part of the same agenda item.
             if (actionA.AgendaItem.Id != actionB.AgendaItem.Id)
             {
-                throw new DifferentAgendaItemException(actionA, actionB);
+                throw new DifferentAgendaItemException<BaseAction>(actionA, actionB);
             }
 
             // Store the action A position since it will be overwritten with the position of action B.
