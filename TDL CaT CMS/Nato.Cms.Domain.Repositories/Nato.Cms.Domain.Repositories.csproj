@@ -133,6 +133,14 @@
     <Compile Include="Migrations\201609270912371_RefactorAgendaLinks.Designer.cs">
       <DependentUpon>201609270912371_RefactorAgendaLinks.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201609281038012_RemoveActions.cs" />
+    <Compile Include="Migrations\201609281038012_RemoveActions.Designer.cs">
+      <DependentUpon>201609281038012_RemoveActions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201609281043434_RefactorActions.cs" />
+    <Compile Include="Migrations\201609281043434_RefactorActions.Designer.cs">
+      <DependentUpon>201609281043434_RefactorActions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -144,8 +152,9 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseActionMap.cs" />
     <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
-    <Compile Include="ModelMapping\ActionMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
@@ -182,7 +191,7 @@
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
-    <Compile Include="ModelMapping\ReportActionsMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionMap.cs" />
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ReportMap.cs" />
@@ -268,6 +277,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201609270912371_RefactorAgendaLinks.resx">
       <DependentUpon>201609270912371_RefactorAgendaLinks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609281038012_RemoveActions.resx">
+      <DependentUpon>201609281038012_RemoveActions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201609281043434_RefactorActions.resx">
+      <DependentUpon>201609281043434_RefactorActions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

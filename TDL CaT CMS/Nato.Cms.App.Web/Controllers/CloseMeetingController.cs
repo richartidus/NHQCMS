@@ -10,7 +10,9 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -223,21 +225,24 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // actions.
-                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.AddToNextAgenda == true))
+                    var nextPosition = AgendaItem.StartingActionPosition;
+                    foreach (var action in reportAgendaItem.ReportActions
+                        .Where(r => r.State == AgendaItemElementState.Open)
+                        .OrderBy(action => action.Position))
                     {
                         var agendaAction = new AgendaAction
                         {
-                            Agenda_Item_Id = agendaItem.Id,
-                            Position = action.Order,
+                            AgendaItem = agendaItem,
+                            Position = nextPosition++,
                             Description = action.Description,
-                            IntroducedAtMeeting = action.IntroducedAtMeeting
+                            CarriedOverFrom = action
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
                     }
 
                     // action items.
                     foreach (var recordActionItem in reportAgendaItem.RecordActionItems.Where(
-                        recordActionItem => recordActionItem.State == ActionItemState.Open))
+                        recordActionItem => recordActionItem.State == AgendaItemElementState.Open))
                     {
                         // Create the base item and set properties.
                         var agendaActionItem = new AgendaActionItem

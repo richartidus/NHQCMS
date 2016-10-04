@@ -3,6 +3,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
@@ -14,7 +15,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
 
             Paragraph meetingActionParagraph = default(Paragraph);
 
-            if (meetingAction.ItemWasAddedAtMeeting(meetingAction.Agenda_Item.Section_Header.Agenda.Meeting.Id))
+            if (meetingAction.IsInitialRaising)
             {
                 meetingActionParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
                     meetingAction.Description,

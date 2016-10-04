@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems
 {
@@ -18,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             return new ReportAgendaItem(id)
             {
                 Report_Section_Header = ReportSectionHeaderModels.GetValidReportSectionHeader(),
-                ReportActions = new List<ReportAction>(),
+                ReportActions = new List<RecordAction>(),
                 RecordActionItems = new List<RecordActionItem>()
             };
         }

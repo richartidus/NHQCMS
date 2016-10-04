@@ -5,6 +5,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
@@ -33,7 +34,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly IROMReferenceWriter _recordReferenceWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="ReportAction"/>s.
+        /// Writer to use when writing <see cref="RecordAction"/>s.
         /// </summary>
         private readonly IROMActionWriter _recordActionWriter;
 
@@ -111,7 +112,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
         /// <summary>
         /// Writes the <see cref="ReportAgendaItem"/> to the document along with <see cref="ReportReference"/>s,
-        /// <see cref="ReportAction"/>s and <see cref="RecordActionItem"/>s.
+        /// <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s.
         /// </summary>
         /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to write.</param>
         private void WriteAgendaItemWithSubContent(ReportAgendaItem recordAgendaItem)
@@ -164,12 +165,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         }
 
         /// <summary>
-        /// Writes the <see cref="ReportAction"/>s to the document.
+        /// Writes the <see cref="RecordAction"/>s to the document.
         /// </summary>
-        /// <param name="recordActions">The <see cref="ReportAction"/>s to write.</param>
-        private void WriteActions(IEnumerable<ReportAction> recordActions)
+        /// <param name="recordActions">The <see cref="RecordAction"/>s to write.</param>
+        private void WriteActions(IEnumerable<RecordAction> recordActions)
         {
-            foreach (var action in recordActions.OrderBy(r => r.Order))
+            foreach (var action in recordActions.OrderBy(r => r.Position))
             {
                 var paragraphs = _recordActionWriter.WriteParagraph(action);
                 foreach (var paragraph in paragraphs)

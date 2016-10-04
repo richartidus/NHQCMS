@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.Domain.Models.Report
+﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@model Nato.Cms.Domain.Models.Report
 
 <hr/>
 
@@ -146,12 +147,12 @@ else
                     Actions:
                 </h4>
                 <ol type="a">
-                    @foreach (var reportAction in agendaItem.ReportActions)
+                    @foreach (var reportAction in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
                     {
                         <li>
-                            @if (reportAction.IsDeleted)
+                            @if (reportAction.Status == DiscussionStatus.Discussed)
                             {
-                                if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reportAction.IsInitialRaising)
                                 {
                                     <strong>
                                         <s>
@@ -168,7 +169,7 @@ else
                             }
                             else
                             {
-                                if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reportAction.IsInitialRaising)
                                 {
                                     <strong>
                                         @reportAction.Description
@@ -179,11 +180,11 @@ else
                                     @reportAction.Description
                                 }
                             }
-                            @if (!string.IsNullOrEmpty(reportAction.FreeText))
+                            @if (!string.IsNullOrEmpty(reportAction.Comments))
                             {
                                 <br/>
 
-                                foreach (var paragraph in reportAction.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
+                                foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
                                     if (!string.IsNullOrWhiteSpace(paragraph))
                                     {

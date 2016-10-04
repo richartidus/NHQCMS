@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -11,6 +13,12 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public class ReportAgendaItem : DataStoreEntityBase
     {
+        /// <summary>
+        /// <see cref="BaseAction.Position"/> to use for the first <see cref="RecordAction"/> added to
+        /// <see cref="ReportActions"/>.
+        /// </summary>
+        private const int StartingActionPosition = 1;
+
         /// <summary>
         /// Member variable for <see cref="Name"/>
         /// </summary>
@@ -102,7 +110,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// An Agenda Item can have many Report Actions.
         /// </summary>
-        public virtual ICollection<ReportAction> ReportActions { get; set; }
+        public virtual ICollection<RecordAction> ReportActions { get; set; }
 
         /// <summary>
         /// When converting from an Agenda to a Meeting, this is populated to keep track.
@@ -115,11 +123,28 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether all <see cref="ReportAction"/>s and <see cref="RecordActionItem"/>s have
+        /// Gets a value indicating whether all <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s have
         /// been discussed.
         /// </summary>
         public bool AllDiscussed =>
             (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
              RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
+
+        /// <summary>
+        /// Gets the next <see cref="BaseAction.Position"/> for a new action being added to
+        /// <see cref="ReportActions"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="RecordAction"/> within this item.</returns>
+        public int GetNextActionPosition()
+        {
+            var nextActionPosition = StartingActionPosition;
+
+            if (ReportActions.Any())
+            {
+                nextActionPosition = ReportActions.Max(agendaAction => agendaAction.Position) + 1;
+            }
+
+            return nextActionPosition;
+        }
     }
 }

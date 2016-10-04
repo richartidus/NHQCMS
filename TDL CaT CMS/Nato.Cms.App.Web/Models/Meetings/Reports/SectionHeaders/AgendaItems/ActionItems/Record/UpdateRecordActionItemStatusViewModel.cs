@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record
@@ -18,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets the new status for the <see cref="RecordActionItem"/>.
         /// </summary>
         [Required]
-        [EnumDataType(typeof(RecordActionItemStatus))]
-        public RecordActionItemStatus Status { get; set; }
+        [EnumDataType(typeof(DiscussionStatus))]
+        public DiscussionStatus Status { get; set; }
     }
 }
