@@ -464,8 +464,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
-            var revision = UnitOfWork.GetRepository<Revision>().Get(id);
-            var viewDto = _updateDocumentPartialViewFactory.GetViewForDocument(revision);
+            var changeProposal = UnitOfWork.GetRepository<ChangeProposal>().Get(id);
+            var viewDto = _updateDocumentPartialViewFactory.GetViewForDocument(changeProposal);
 
             return PartialView(viewDto.ViewName, viewDto.Model);
         }

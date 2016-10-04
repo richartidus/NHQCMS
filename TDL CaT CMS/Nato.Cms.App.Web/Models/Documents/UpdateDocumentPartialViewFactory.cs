@@ -44,24 +44,24 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Retrieve the <see cref="PartialViewResult"/> for a <see cref="Revision"/>, based on its
+        /// Retrieve the <see cref="PartialViewResult"/> for a <see cref="ChangeProposal"/>, based on its
         /// <see cref="Document.PaperType"/>.
         /// </summary>
-        /// <param name="revision">Revision to retrieve partial view for.</param>
-        /// <returns>Partial view result containing the details of the provided <see cref="Revision"/>.</returns>
-        public ViewDto GetViewForDocument(Revision revision)
+        /// <param name="changeProposal">Change Proposal to retrieve partial view for.</param>
+        /// <returns>Partial view result containing the details of the provided <see cref="ChangeProposal"/>.</returns>
+        public ViewDto GetViewForDocument(ChangeProposal changeProposal)
         {
-            if (revision == null)
+            if (changeProposal == null)
             {
-                throw new ArgumentNullException(nameof(revision), "Revision cannot be null.");
+                throw new ArgumentNullException(nameof(changeProposal), "Change Proposal cannot be null.");
             }
 
             var partialViewToReturn = default(ViewDto);
 
-            switch (revision.Document.PaperType)
+            switch (changeProposal.PaperType)
             {
                 case PaperType.ChangeProposal:
-                    partialViewToReturn = GetChangeProposalPartialView(revision);
+                    partialViewToReturn = GetChangeProposalPartialView(changeProposal);
                 break;
             }
 
@@ -73,10 +73,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="revision">Revision to retrieve partial view for.</param>
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
-        private ViewDto GetChangeProposalPartialView(Revision revision)
+        private ViewDto GetChangeProposalPartialView(ChangeProposal revision)
         {
             var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
-            var viewModel = builder.WithRevision(revision).Build();
+            var viewModel = builder.WithChangeProposal(revision).Build();
 
             return new ViewDto("UpdateChangeProposalMetadata", viewModel);
         }

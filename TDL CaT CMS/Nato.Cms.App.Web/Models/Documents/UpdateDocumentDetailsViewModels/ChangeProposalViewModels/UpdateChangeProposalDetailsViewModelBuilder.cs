@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Revision to construct the view model with.
         /// </summary>
-        private Revision _revision;
+        private ChangeProposal _changeProposal;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateChangeProposalDetailsViewModelBuilder"/> class.
@@ -51,18 +51,13 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         }
 
         /// <summary>
-        /// Gets the change proposal to construct the view model with.
-        /// </summary>
-        private ChangeProposal ChangeProposal => _revision.Document as ChangeProposal;
-
-        /// <summary>
         /// Set the <see cref="ChangeProposal"/> to construct the view model from.
         /// </summary>
-        /// <param name="revision">Revision to construct the view model from.</param>
+        /// <param name="changeProposal">Change Proposal to construct the view model from.</param>
         /// <returns>Builder with the <see cref="ChangeProposal"/> set to construct from.</returns>
-        public UpdateChangeProposalDetailsViewModelBuilder WithRevision(Revision revision)
+        public UpdateChangeProposalDetailsViewModelBuilder WithChangeProposal(ChangeProposal changeProposal)
         {
-            _revision = revision;
+            _changeProposal = changeProposal;
             return this;
         }
 
@@ -85,15 +80,15 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         {
             return new UpdateChangeProposalDetailsViewModel()
             {
-                ChangeProposalId = ChangeProposal.Id,
-                Title = ChangeProposal.Title,
-                CIR = ChangeProposal.CoordinatedImplementationRequired,
-                NED = ChangeProposal.NatoEffectiveDate,
-                IsFirstRevision = _revision.IsInitialRevision,
-                ReleasabilityId = ChangeProposal.Releasability.Id,
-                ClassificationId = ChangeProposal.Classification.Id,
-                ConfigurationItemId = ChangeProposal.ConfigurationItem.Id,
-                ConfigurationItemEditionId = ChangeProposal.TargetEdition?.Id,
+                ChangeProposalId = _changeProposal.Id,
+                Title = _changeProposal.Title,
+                CIR = _changeProposal.CoordinatedImplementationRequired,
+                NED = _changeProposal.NatoEffectiveDate,
+                IsFirstRevision = _changeProposal.Revisions.Count == 1,
+                ReleasabilityId = _changeProposal.Releasability.Id,
+                ClassificationId = _changeProposal.Classification.Id,
+                ConfigurationItemId = _changeProposal.ConfigurationItem.Id,
+                ConfigurationItemEditionId = _changeProposal.TargetEdition?.Id,
                 Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList(),
                 Classifications = GetClassificationsSelectList(),
                 ConfigurationItems = GetConfigurationItemsSelectList()
@@ -106,15 +101,15 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <exception cref="BuilderException">Thrown if the builder is not in a correct state.</exception>
         private void Validate()
         {
-            if (_revision == null)
+            if (_changeProposal == null)
             {
-                throw new BuilderException($"{nameof(WithRevision)} not called. Change Proposal is null.", nameof(WithRevision));
+                throw new BuilderException($"{nameof(WithChangeProposal)} not called. Change Proposal is null.", nameof(WithChangeProposal));
             }
 
-            if (_revision.Document.PaperType != PaperType.ChangeProposal)
+            if (_changeProposal.PaperType != PaperType.ChangeProposal)
             {
                 throw new BuilderException(
-                    $"The provided revision's parent document is of type {_revision.Document.PaperType}. " +
+                    $"The document is of type {_changeProposal.PaperType}. " +
                     $"Only document types of type {nameof(PaperType.ChangeProposal)} are accepted.", nameof(Document.PaperType));
             }
         }
@@ -140,7 +135,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         private SelectList GetConfigurationItemsSelectList()
         {
             var configurationItems = _unitOfwork.GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == ChangeProposal.SubmittedTo().Id);
+                .Get(configurationItem => configurationItem.Group.Id == _changeProposal.SubmittedTo().Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),
