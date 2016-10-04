@@ -157,6 +157,7 @@
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilderTests.cs" />
     <Compile Include="Controllers\NatoAgencyControllerTests.cs" />
     <Compile Include="Controllers\MainViewControllerTests.cs" />
+    <Compile Include="Models\UpdateDocumentPartiaViewFactoryTests.cs" />
     <Compile Include="PlatformDetailsViewTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Controllers\NationControllerTests.cs" />
