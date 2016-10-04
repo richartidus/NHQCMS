@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal
 {
@@ -34,7 +35,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="UpdateAgendaActionItemDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public UpdateAgendaActionItemDomainModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public UpdateAgendaActionItemDomainModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
             if (unitOfWork == null)
             {
@@ -42,7 +44,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
-            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, null);
+            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, sharePointWebService);
         }
 
         /// <summary>

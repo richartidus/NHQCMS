@@ -1,8 +1,10 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -11,6 +13,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// </summary>
     public class AccessRequestValidator : UserDetailsValidator
     {
+        /// <summary>
+        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
         /// The request to be validated.
@@ -22,9 +28,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
         /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
-        public AccessRequestValidator(IAccessRequestViewModel viewModel, UnitOfWork unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public AccessRequestValidator(IAccessRequestViewModel viewModel, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(viewModel, unitOfWork)
         {
+            if (sharePointWebService == null)
+            {
+                throw new ArgumentNullException(nameof(sharePointWebService));
+            }
+
+            _sharePointWebService = sharePointWebService;
             _accessRequest = viewModel;
         }
 
@@ -124,7 +137,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateSupportStaffField()
         {
-            var supportStaffService = new SupportStaffService(UnitOfWork, null);
+            var supportStaffService = new SupportStaffService(UnitOfWork, _sharePointWebService);
             if (_accessRequest.AssociatedBodyId == null)
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.AssociatedBodyId), ErrorSupportStaffRequired);

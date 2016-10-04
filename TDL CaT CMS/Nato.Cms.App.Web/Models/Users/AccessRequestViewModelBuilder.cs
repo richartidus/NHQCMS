@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -26,6 +27,11 @@ namespace Nato.Cms.App.Web.Models.Users
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// View model being populated.
         /// </summary>
         private AccessRequestViewModel _viewModel;
@@ -34,14 +40,21 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Initializes a new instance of the <see cref="AccessRequestViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        public AccessRequestViewModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public AccessRequestViewModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
             if (unitOfWork == null)
             {
                 throw new ArgumentNullException(nameof(unitOfWork));
             }
 
+            if (sharePointWebService == null)
+            {
+                throw new ArgumentNullException(nameof(sharePointWebService));
+            }
+
             _unitOfWork = unitOfWork;
+            _sharePointWebService = sharePointWebService;
         }
 
         /// <summary>
@@ -198,7 +211,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
         private SelectList GetSupportStaffSelectList()
         {
-            var supportStaffService = new SupportStaffService(_unitOfWork, null);
+            var supportStaffService = new SupportStaffService(_unitOfWork, _sharePointWebService);
             return new SelectList(
                 supportStaffService.GetSupportStaffWithGroups().OrderBy(supportStaff => supportStaff.Name),
                 "Id",

@@ -19,6 +19,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -29,6 +30,11 @@ namespace Nato.Cms.App.Web.Controllers
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class ReportController : CmsController
     {
+        /// <summary>
+        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
         /// <summary>
         /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
@@ -44,11 +50,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        public ReportController(
-            ILogger logger,
-            UnitOfWork unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _sharePointWebService = sharePointWebService;
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
         }
@@ -138,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var newRecordActionItem = new NewRecordActionItemDomainModelBuilder(UnitOfWork)
+                var newRecordActionItem = new NewRecordActionItemDomainModelBuilder(UnitOfWork, _sharePointWebService)
                     .SetViewModel(viewModel)
                     .Build();
                 _recordActionItemService.Save(newRecordActionItem);
@@ -188,7 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var updatingRecordActionItem = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork)
+                var updatingRecordActionItem = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork, _sharePointWebService)
                     .SetViewModel(viewModel)
                     .Build();
                 _recordActionItemService.Save(updatingRecordActionItem);

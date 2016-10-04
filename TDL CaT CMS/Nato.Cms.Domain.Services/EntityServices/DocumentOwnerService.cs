@@ -28,6 +28,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public DocumentOwnerService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(unitOfWork)
         {
+            if (sharePointWebService == null)
+            {
+                throw new ArgumentNullException(nameof(sharePointWebService));
+            }
+
             _sharePointWebService = sharePointWebService;
         }
 
