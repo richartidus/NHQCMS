@@ -130,6 +130,7 @@
             UpdateEditAgendaItemButton(); // Creates (and removes the old) button with the Id of the selected header.
             ShowEditAgendaDropdownWindow();
             // Renders a partial view based on the Agenda items.
+            loadAgendaReferencePanel();
             loadAgendaActionPanel();
             loadAgendaActionItemPanel();
         });
@@ -205,6 +206,7 @@
                     $('#ReferenceView').hide();
                     $('#reportActions').hide();
                 }
+                loadAgendaReferencePanel();
                 loadAgendaActionPanel();
                 loadAgendaActionItemPanel();
 

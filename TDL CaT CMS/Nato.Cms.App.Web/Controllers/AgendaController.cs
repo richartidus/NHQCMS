@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -25,6 +26,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -36,6 +38,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with <see cref="AgendaItem"/> entities.
         /// </summary>
         private readonly AgendaAgendaItemService _agendaAgendaItemService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaReference"/> entities.
+        /// </summary>
+        private readonly AgendaReferenceService _agendaReferenceService;
 
         /// <summary>
         /// Service to use when working with <see cref="AgendaAction"/> entities.
@@ -53,6 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
+            _agendaReferenceService = new AgendaReferenceService(unitOfWork);
             _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
         }
@@ -330,6 +338,41 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="AgendaReference"/> entities associated with a
+        /// <see cref="AgendaItem"/>.
+        /// </summary>
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="AgendaReference"/> for the <see cref="AgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult AgendaReferencePanel(int agendaAgendaItemId)
+        {
+            var viewModel = new AgendaReferencePartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            return PartialView("_AgendaReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="AgendaReference"/> entities.
+        /// </summary>
+        /// <param name="referenceAId">Id of the first <see cref="AgendaAction"/> to swap.</param>
+        /// <param name="referenceBId">Id of the second <see cref="AgendaAction"/> to swap.</param>
+        /// <returns><see cref="AgendaActionPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult SwapAgendaReferencePositions(int referenceAId, int referenceBId)
+        {
+            var referenceA = _agendaReferenceService.Get(referenceAId);
+            var referenceB = _agendaReferenceService.Get(referenceBId);
+
+            _agendaReferenceService.SwapPositions(referenceA, referenceB);
+
+            return AgendaReferencePanel(referenceA.AgendaAgendaItem.Id);
         }
 
         /// <summary>
