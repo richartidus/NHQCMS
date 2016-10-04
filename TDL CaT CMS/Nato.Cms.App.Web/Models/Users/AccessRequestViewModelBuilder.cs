@@ -27,9 +27,9 @@ namespace Nato.Cms.App.Web.Models.Users
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// Service to use when working with <see cref="SupportStaffService"/> entities.
         /// </summary>
-        private readonly ISharePointWebService _sharePointWebService;
+        private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
         /// View model being populated.
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Users
             }
 
             _unitOfWork = unitOfWork;
-            _sharePointWebService = sharePointWebService;
+            _supportStaffService = new SupportStaffService(_unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -211,9 +211,8 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
         private SelectList GetSupportStaffSelectList()
         {
-            var supportStaffService = new SupportStaffService(_unitOfWork, _sharePointWebService);
             return new SelectList(
-                supportStaffService.GetSupportStaffWithGroups().OrderBy(supportStaff => supportStaff.Name),
+                _supportStaffService.GetSupportStaffWithGroups().OrderBy(supportStaff => supportStaff.Name),
                 "Id",
                 "Name");
         }

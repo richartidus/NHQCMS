@@ -1,5 +1,4 @@
-﻿using System;
-using Nato.Cms.Common.Exceptions;
+﻿using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
@@ -14,6 +13,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
     /// </summary>
     public class UpdateAgendaActionItemDomainModelBuilder
     {
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaActionItem"/> entities.
+        /// </summary>
         private readonly AgendaActionItemService _agendaActionItemService;
 
         /// <summary>
@@ -38,11 +40,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         public UpdateAgendaActionItemDomainModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork));
-            }
-
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
             _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, sharePointWebService);
         }
