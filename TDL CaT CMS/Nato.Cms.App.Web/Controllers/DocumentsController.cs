@@ -452,6 +452,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieve the modal for updating a <see cref="Revision"/>'s details.
+        /// </summary>
+        /// <param name="id">Id of the revision to update details for.</param>
+        /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update. </returns>
+        [HttpGet]
+        public PartialViewResult UpdateDocumentDetailsModal(int id)
+        {
+            var revision = UnitOfWork.GetRepository<Revision>().Get(id);
+            return UpdateDocumentPartialViewFactory.GetPartialViewForDocument(revision);
+        }
+
+        /// <summary>
         /// Gets a form to create a new comment sheet.
         /// </summary>
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
