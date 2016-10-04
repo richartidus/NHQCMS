@@ -141,6 +141,10 @@
     <Compile Include="Migrations\201609281043434_RefactorActions.Designer.cs">
       <DependentUpon>201609281043434_RefactorActions.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201610040850405_RemoveReferences.cs" />
+    <Compile Include="Migrations\201610040850405_RemoveReferences.Designer.cs">
+      <DependentUpon>201610040850405_RemoveReferences.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -283,6 +287,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201609281043434_RefactorActions.resx">
       <DependentUpon>201609281043434_RefactorActions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201610040850405_RemoveReferences.resx">
+      <DependentUpon>201610040850405_RemoveReferences.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
