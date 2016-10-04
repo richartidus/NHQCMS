@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
                     paragraph.ParagraphProperties = new ParagraphProperties();
 
-                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    if (reference.IsInitialRaising)
                     {
                         paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
                         {
@@ -262,7 +262,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         new Run(new Text(reference.Revision.DocumentNumberForRevision)));
 
                     paragraph.ParagraphProperties = new ParagraphProperties();
-                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    if (reference.IsInitialRaising)
                     {
                         paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
                         {

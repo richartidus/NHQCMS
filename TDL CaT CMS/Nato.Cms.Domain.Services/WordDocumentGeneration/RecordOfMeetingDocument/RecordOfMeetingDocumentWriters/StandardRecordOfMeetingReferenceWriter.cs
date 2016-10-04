@@ -7,6 +7,7 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
@@ -44,19 +45,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             returnValue.Add(
                 CreateParagraph(
-                    reportReference.IsDeleted,
-                    reportReference.ItemWasAddedAtMeeting(
-                        reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
+                    reportReference.State == AgendaItemElementState.Closed,
+                    reportReference.IsInitialRaising));
 
-            if (!string.IsNullOrEmpty(reportReference.FreeText))
+            if (!string.IsNullOrEmpty(reportReference.Comments))
             {
-                var freeTextParagraphs = reportReference.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
+                var freeTextParagraphs = reportReference.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
 
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreate(
                         string.Format(
                             "The {0}:",
-                            reportReference.ReportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
+                            reportReference.RecordAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
 
                 foreach (var paragraph in freeTextParagraphs)
                 {

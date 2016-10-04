@@ -780,7 +780,7 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<AgendaReference> ReferencesBasedOnAgendaId(int AgendaId)
         {
             return GetRepository<AgendaReference>()
-                .Get(reference => reference.AgendaItemId == AgendaId);
+                .Get(reference => reference.AgendaAgendaItem.Id == AgendaId);
         }
 
         /// <summary>
@@ -799,7 +799,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         Id = reference.Id,
                         Order = reference.Position,
-                        RevisionId = reference.RevisionId,
+                        RevisionId = reference.Revision.Id,
                         RevisionName = reference.Revision.DocumentNumberForRevision,
                         Group = reference.Revision.Meeting.Group.Name,
                         Type = reference.Revision.Document.Type.Name,
@@ -890,7 +890,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var agendaItem in agendaItems)
             {
                 var agendaReferences = GetRepository<AgendaReference>()
-                    .Get(r => r.AgendaItemId == agendaItem.Id);
+                    .Get(r => r.AgendaAgendaItem.Id == agendaItem.Id);
 
                 var agendaActions = GetRepository<AgendaAction>()
                     .Get(a => a.AgendaItem.Id == agendaItem.Id);
@@ -960,11 +960,10 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var reference in agendaReferences)
             {
                 reportAgendaReferences.Add(
-                    new ReportReference
+                    new RecordReference
                     {
-                        RevisionId = reference.RevisionId,
-                        Order = reference.Position,
-                        IntroducedAtMeeting = reference.IntroducedAtMeeting
+                        Revision = reference.Revision,
+                        Position = reference.Position
                     });
             }
 

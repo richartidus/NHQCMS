@@ -155,7 +155,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="recordReferences">The <see cref="RecordReference"/>s to write.</param>
         private void WriteReferences(IEnumerable<RecordReference> recordReferences)
         {
-            foreach (var reference in recordReferences.OrderBy(r => r.Order))
+            foreach (var reference in recordReferences.OrderBy(r => r.Position))
             {
                 var paragraphs = _recordReferenceWriter.WriteParagraph(reference);
                 foreach (var paragraph in paragraphs)

@@ -213,20 +213,23 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<AgendaItem>().Save(agendaItem);
 
                     // references.
-                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r => r.IsDeleted == false))
+                    var nextPosition = AgendaItem.StartingActionPosition;
+                    foreach (var reference in reportAgendaItem.ReportReferences
+                        .Where(r => r.State == AgendaItemElementState.Open)
+                        .OrderBy(reference => reference.Position))
                     {
-                        var agendaReference = new AgendaReferences
+                        var agendaReference = new AgendaReference
                         {
-                            AgendaItemId = agendaItem.Id,
-                            Position = reference.Order,
-                            RevisionId = reference.RevisionId,
-                            IntroducedAtMeeting = reference.IntroducedAtMeeting
+                            AgendaAgendaItem = agendaItem,
+                            Position = nextPosition++,
+                            Revision = reference.Revision,
+                            CarriedOverFrom = reference
                         };
-                        GetRepository<AgendaReference>().Save((AgendaReference)agendaReference);
+                        GetRepository<AgendaReference>().Save(agendaReference);
                     }
 
                     // actions.
-                    var nextPosition = AgendaItem.StartingActionPosition;
+                    nextPosition = AgendaItem.StartingActionPosition;
                     foreach (var action in reportAgendaItem.ReportActions
                         .Where(r => r.State == AgendaItemElementState.Open)
                         .OrderBy(action => action.Position))

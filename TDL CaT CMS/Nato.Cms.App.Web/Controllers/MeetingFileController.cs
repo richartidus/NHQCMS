@@ -269,7 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="zipFile">The zip file that is returned to the user.</param>
         private void PopulateAgendaReferences(int id, DotNetZipWrapper zipFile)
         {
-            var references = GetRepository<AgendaReference>().Get(ar => ar.AgendaItem.Section_Header.Agenda.Meeting.Id == id);
+            var references = GetRepository<AgendaReference>().Get(ar => ar.AgendaAgendaItem.Section_Header.Agenda.Meeting.Id == id);
             foreach (var reference in references)
             {
                 try

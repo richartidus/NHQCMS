@@ -712,7 +712,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModelRefernces = new List<ReportReferencesViewModel>();
             var references = GetRepository<RecordReference>()
-                .Get(r => r.ReportAgendaItemId == viewModel.AgendaId);
+                .Get(r => r.RecordAgendaItem.Id == viewModel.AgendaId);
             if (references.Count() > uint.MinValue)
             {
                 viewModelRefernces = ConvertReferencesToViewModel(references);
@@ -734,13 +734,13 @@ namespace Nato.Cms.App.Web.Controllers
                 returnable.Add(
                     new ReportReferencesViewModel
                     {
-                        RevisionId = reference.RevisionId,
-                        Order = reference.Order,
+                        RevisionId = reference.Revision.Id,
+                        Order = reference.Position,
                         Group = reference.Revision.Meeting.Group.Name,
                         Type = reference.Revision.Document.Type.Name,
                         RevisionName = reference.Revision.DocumentNumberForRevision,
                         Id = reference.Id,
-                        IsDeleted = reference.IsDeleted
+                        IsDeleted = reference.State == AgendaItemElementState.Closed
                     });
             }
 
@@ -825,13 +825,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var reference = GetRepository<RecordReference>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
-                if (reference.Order <= minimumOrderValue)
+                if (reference.Position <= minimumOrderValue)
                 {
                     throw new ArgumentException();
                 }
 
-                var existingOrder = reference.Order;
-                reference.Order = reference.Order - decrementValue;
+                var existingOrder = reference.Position;
+                reference.Position = reference.Position - decrementValue;
                 GetRepository<RecordReference>()
                     .Save(reference);
                 returnable.Success = true;
@@ -864,8 +864,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var reference = GetRepository<RecordReference>()
                     .Get(r => r.Id == viewModel.Id)
                     .FirstOrDefault();
-                var existingOrder = reference.Order;
-                reference.Order = reference.Order + incrementValue;
+                var existingOrder = reference.Position;
+                reference.Position = reference.Position + incrementValue;
                 GetRepository<RecordReference>()
                     .Save(reference);
                 returnable.Success = true;
@@ -1014,7 +1014,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var freetext = GetRepository<RecordReference>()
                     .Get(reportReference => reportReference.Id == id)
-                    .Select(rr => rr.FreeText).FirstOrDefault();
+                    .Select(rr => rr.Comments).FirstOrDefault();
                 if (freetext == null)
                 {
                     freetext = string.Empty;
@@ -1056,7 +1056,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var item = GetRepository<RecordReference>()
                     .Get(reportReference => reportReference.Id == id).FirstOrDefault();
-                item.FreeText = content;
+                item.Comments = content;
                 GetRepository<RecordReference>().Save(item);
             }
             else

@@ -46,7 +46,7 @@ else
                     @foreach (var reference in agendaItem.References)
                     {
                         <li>
-                            @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
+                            @if (reference.IsInitialRaising)
                             {
                                 <strong>
                                     @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
