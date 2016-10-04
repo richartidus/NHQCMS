@@ -45,6 +45,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly CollaborationMailSender _collaborationMailBuilder;
 
         /// <summary>
+        /// Factory for generating partial views for updating document metadata.
+        /// </summary>
+        private readonly UpdateDocumentPartialViewFactory _updateDocumentPartialViewFactory;
+
+        /// <summary>
         /// Service to check the permissions between the current user and a document.
         /// </summary>
         private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
@@ -460,7 +465,9 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
             var revision = UnitOfWork.GetRepository<Revision>().Get(id);
-            return UpdateDocumentPartialViewFactory.GetPartialViewForDocument(revision);
+            var viewDto = _updateDocumentPartialViewFactory.GetViewForDocument(revision);
+
+            return PartialView(viewDto.ViewName, viewDto.Model);
         }
 
         /// <summary>
