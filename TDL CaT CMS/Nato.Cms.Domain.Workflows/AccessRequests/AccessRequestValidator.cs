@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -14,14 +13,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AccessRequestValidator : UserDetailsValidator
     {
         /// <summary>
-        /// Service to use when working with SharePoint <see cref="Web"/>s.
-        /// </summary>
-        private readonly ISharePointWebService _sharePointWebService;
-
-        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequestViewModel _accessRequest;
+
+        /// <summary>
+        /// Service to use when working with <see cref="SupportStaffService"/> entities.
+        /// </summary>
+        private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestValidator"/> class.
@@ -32,13 +31,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public AccessRequestValidator(IAccessRequestViewModel viewModel, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(viewModel, unitOfWork)
         {
-            if (sharePointWebService == null)
-            {
-                throw new ArgumentNullException(nameof(sharePointWebService));
-            }
-
-            _sharePointWebService = sharePointWebService;
             _accessRequest = viewModel;
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -137,14 +131,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateSupportStaffField()
         {
-            var supportStaffService = new SupportStaffService(UnitOfWork, _sharePointWebService);
             if (_accessRequest.AssociatedBodyId == null)
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.AssociatedBodyId), ErrorSupportStaffRequired);
             }
             else
             {
-                var supportStaffsWithGroup = supportStaffService.GetSupportStaffWithGroups();
+                var supportStaffsWithGroup = _supportStaffService.GetSupportStaffWithGroups();
                 if (!supportStaffsWithGroup.Any(supportStaff => supportStaff.Id == _accessRequest.AssociatedBodyId.Value))
                 {
                     Result.AddFieldError(nameof(IAccessRequestViewModel.AssociatedBodyId), ErrorInvalidSupportStaff);
