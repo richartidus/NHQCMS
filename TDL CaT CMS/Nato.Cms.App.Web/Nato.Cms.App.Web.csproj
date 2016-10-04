@@ -1169,7 +1169,6 @@
     <Content Include="Views\Agenda\Manage.cshtml" />
     <Content Include="Views\Agenda\_AgendaItems.cshtml" />
     <Content Include="Views\Agenda\_EditAction.cshtml" />
-    <Content Include="Views\Agenda\_Reference.cshtml" />
     <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
     <Content Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
     <Content Include="Views\Classification\Index.cshtml" />
