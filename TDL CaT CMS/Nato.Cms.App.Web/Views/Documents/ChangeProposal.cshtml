@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.ChangeProposalViewModel
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.ChangeProposalViewModel
 
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
 {
@@ -100,7 +101,13 @@
     <div class="panel-footer">
         @if (Model.CanEditMetaData)
         {
-            <button class="btn btn-default">Edit Metadata</button>
+            @Ajax.ModalLink(
+                            "Update Metadata",
+                            "Update Metadata",
+                            "UpdateDocumentDetailsModal",
+                            "Documents",
+                            new { id = Model.Id },
+                            new { @class = "btn btn-default" })
         }
 
         @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
