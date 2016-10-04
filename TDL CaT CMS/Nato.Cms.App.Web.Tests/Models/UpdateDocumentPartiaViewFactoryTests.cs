@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                UpdateDocumentPartialViewFactory.GetViewForDocument(null);
+                var factory = new UpdateDocumentPartialViewFactory(null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
