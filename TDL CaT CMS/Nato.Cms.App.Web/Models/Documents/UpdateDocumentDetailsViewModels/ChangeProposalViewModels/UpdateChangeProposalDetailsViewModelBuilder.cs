@@ -82,8 +82,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             {
                 ChangeProposalId = _changeProposal.Id,
                 Title = _changeProposal.Title,
-                CIR = _changeProposal.CoordinatedImplementationRequired,
-                NED = _changeProposal.NatoEffectiveDate,
+                Cir = _changeProposal.CoordinatedImplementationRequired,
+                Ned = _changeProposal.NatoEffectiveDate,
                 IsFirstRevision = _changeProposal.Revisions.Count == 1,
                 ReleasabilityId = _changeProposal.Releasability.Id,
                 ClassificationId = _changeProposal.Classification.Id,

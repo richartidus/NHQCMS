@@ -1,4 +1,6 @@
 ﻿using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
@@ -17,17 +19,21 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets or sets the title of the <see cref="ChangeProposal"/> that the view model represents
         /// </summary>
+        [Required]
         public string Title { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the document is CIR.
         /// </summary>
-        public bool CIR { get; set; }
+        [DisplayName("CIR")]
+        public bool Cir { get; set; }
 
         /// <summary>
         /// Gets or sets a value for the NED value.
         /// </summary>
-        public DateTime? NED { get; set; }
+        [DisplayName("NED")]
+        [DataType(DataType.Date)]
+        public DateTime? Ned { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the <see cref="Revision"/> is the first revision.
@@ -42,6 +48,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets or sets the selected <see cref="Releasability"/>.
         /// </summary>
+        [Required]
+        [DisplayName("Releasability")]
         public int ReleasabilityId { get; set; }
 
         /// <summary>
@@ -52,6 +60,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets or sets the Id of the selected.
         /// </summary>
+        [Required]
+        [DisplayName("Classification")]
         public int ClassificationId { get; set; }
 
         /// <summary>
@@ -62,11 +72,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets or sets the Id of the <see cref="ConfigurationItem"/> that has been selected.
         /// </summary>
+        [DisplayName("Configuration Item")]
+        [Required]
         public int ConfigurationItemId { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="ConfigurationItemEdition"/> that has been selected.
         /// </summary>
+        [DisplayName("Target Configuration Item Edition")]
         public int? ConfigurationItemEditionId { get; set; }
     }
 }
