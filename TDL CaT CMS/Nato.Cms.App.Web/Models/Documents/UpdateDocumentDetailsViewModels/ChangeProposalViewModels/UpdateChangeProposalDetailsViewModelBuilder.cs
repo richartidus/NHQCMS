@@ -91,7 +91,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 ConfigurationItemEditionId = _changeProposal.TargetEdition?.Id,
                 Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList(),
                 Classifications = GetClassificationsSelectList(),
-                ConfigurationItems = GetConfigurationItemsSelectList()
+                ConfigurationItems = GetConfigurationItemsSelectList(),
+                ConfigurationItemEditions = GetConfigurationItemEditionsSelectList()
             };
         }
 
@@ -143,6 +144,19 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 "Id",
                 "Name");
             return configurationItemsList;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="SelectList"/> for <see cref="ConfigurationItemEdition"/> items.
+        /// </summary>
+        /// <returns>Select list containing <see cref="ConfigurationItemEdition"/> entities.</returns>
+        private SelectList GetConfigurationItemEditionsSelectList()
+        {
+            var configurationItemEditions = _unitOfwork.GetRepository<ConfigurationItemEdition>()
+                .Get()
+                .Where(edition => edition.ConfigurationItem.Id == _changeProposal.ConfigurationItem.Id);
+
+            return new SelectList(configurationItemEditions.OrderBy(edition => edition.Name), "Id", "Name");
         }
     }
 }

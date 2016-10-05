@@ -81,5 +81,10 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// </summary>
         [DisplayName("Target Configuration Item Edition")]
         public int? ConfigurationItemEditionId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ConfigurationItemEdition"/> entities available for the current configuration item.
+        /// </summary>
+        public SelectList ConfigurationItemEditions { get; set; }
     }
 }
