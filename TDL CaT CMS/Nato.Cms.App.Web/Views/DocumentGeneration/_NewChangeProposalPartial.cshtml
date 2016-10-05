@@ -132,6 +132,9 @@
 @(Html.GetEnums<ChangeProposalExistingMultiLink>())
 
 <script type="text/javascript">
+    /// <field name="configurationItemEditionUrl" type="String">URL to retrieve Configuration Item Editions from.
+    var configurationItemEditionUrl = "@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")";
+
     /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
     var typeInput;
 
@@ -176,6 +179,9 @@
 
     /// <field name="initialConfigurationItems" type="Array">Array of initial Configuration Item values. Used to restore the input after changes.</field>
     var initialConfigurationItems = [];
+
+    /// <field name="changeProposalDetailsHelper" type="Object">Object for interacting with the user interface.</field>
+    var changeProposalDetailsHelper;
 
     function assignInputsToGlobals() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
@@ -262,15 +268,7 @@
     function onConfigurationItemChange() {
         /// <summary>Event handler for when the Configuration Item value is changed.</summary>
 
-        if (configurationItemInput.val() === "") {
-            clearDropdown(configurationItemEditionInput);
-
-            inputHelpers.changeInputRequired(configurationItemEditionInput, false);
-            setDisabledAttribute(configurationItemEditionInput, true);
-        } else {
-            loadConfigurationItemEditions();
-        }
-
+        changeProposalDetailsHelper.onConfigurationItemChange();
         updateDocumentNumber();
     }
 
@@ -314,112 +312,6 @@
             });
 
         updateDocumentNumber();
-    }
-
-    function onCirChange() {
-        /// <summary>Updates required fields depending on CIR state.</summary>
-
-        var cirSelected = inputHelpers.getCheckboxAsBool(cirInput);
-
-        if (cirSelected) {
-            inputHelpers.showAndRequireInput(nedInput);
-        } else {
-            inputHelpers.hideInput(nedInput);
-        }
-    }
-
-    function loadConfigurationItemEditions() {
-        /// <summary>Runs an AJAX request to get configuration item editions for the selected configuration item.</summary>
-
-        setDropdownLoading(configurationItemEditionInput);
-
-        $.ajax("@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")",
-            {
-                data: JSON.stringify({ configurationItemId: $(configurationItemInput).val() }),
-                contentType: "application/json",
-                method: "POST"
-            })
-            .done(function(response) {
-                if (response.Success === true) {
-                    updateConfigurationItemEditions(response.Values);
-                } else {
-                    alert(response.ErrorMessage);
-                }
-            });
-    }
-
-    function updateConfigurationItemEditions(values) {
-        /// <summary>Iterates the passed values and adds them to the Configuration Item Editions drop-down.</summary>
-        /// <param name="values" type="object">The values to add to the drop-down.</param>
-
-        setDisabledAttribute(configurationItemEditionInput, false);
-        clearDropdown(configurationItemEditionInput);
-
-        if (values.length === 0) {
-            setDisabledAttribute(configurationItemEditionInput, true);
-        } else {
-            $.each(values, function(index, value) {
-                $(configurationItemEditionInput).append(createOption(value.Id, value.Name));
-            });
-        }
-    }
-
-    function createOption(value, text) {
-        /// <summary>Creates a option element for use in select elements.</summary>
-        /// <param name="value" type="string">The form value to give the option.</param>
-        /// <param name="text" type="string">The displayed text for the option.</param>
-        /// <returns type="Object">jQuery object containing the new option element.</returns>
-
-        var newOption = $("<option/>");
-        newOption.val(value);
-        newOption.text(text);
-
-        return newOption;
-    }
-
-    function setDisabledAttribute(input, disable) {
-        /// <summary>Sets the disabled attribute on the passed input.</summary>
-        /// <param name="input" type="Object">jQuery object of the input field to change the disabled status of.</param>
-        /// <param name="disable" type="Boolean">True to disable the input, false to enable.</param>
-
-        if (disable) {
-            $(input).attr("disabled", "disabled");
-        } else {
-            $(input).removeAttr("disabled", "disabled");
-        }
-    }
-
-    function setDropdownLoading(selectInput) {
-        /// <summary>Clears the passed drop-down input, adds a loading message and disables it.</summary>
-        /// <param name="selectInput" type="Object">The select element to change.</param>
-
-        $(selectInput)
-            .empty()
-            .append(getLoadingOption)
-            .attr("disabled", "disabled");
-    }
-
-    function clearDropdown(selectInput) {
-        /// <summary>Clears the passed drop-down input and adds a blank option to it.</summary>
-        /// <param name="selectInput" type="Object">The select element to change.</param>
-
-        $(selectInput)
-            .empty()
-            .append(getEmptyOption);
-    }
-
-    function getEmptyOption() {
-        /// <summary>Creates an empty option element.</summary>
-        /// <returns type="Object">jQuery object containing the new empty option element.</returns>
-
-        return $("<option/>");
-    }
-
-    function getLoadingOption() {
-        /// <summary>Creates an option element which displays 'Loading...'.</summary>
-        /// <returns type="Object">jQuery object containing the option element.</returns>
-
-        return getEmptyOption().text("Loading...");
     }
 
     function initDatepicker() {
@@ -513,10 +405,17 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         assignInputsToGlobals();
+        changeProposalDetailsHelper = changeProposalDetails(
+    {
+        cirInput: cirInput,
+        nedInput : nedInput,
+        configurationItemInput : configurationItemInput,
+        configurationItemEditionInput: configurationItemEditionInput,
+        configurationItemEditionUrl : configurationItemEditionUrl
+    });
         storeConfigurationItemList();
         assignEventHandlers();
         initDatepicker();
-        changeProposalDetails({cirInput: cirInput, nedInput : nedInput});
     });
 
     function disableButton() {
