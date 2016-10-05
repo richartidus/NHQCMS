@@ -1,1 +1,89 @@
-﻿<h2>Content goes here.</h2>
+﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels.UpdateChangeProposalDetailsViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event binding.
+    const string formId = "updateChangeProposalDetailsModalForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onbeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("UpdateDocumentDetailsModal", null, ajaxOptions, new { id = formId, @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.ChangeProposalId)
+
+    <div class="modal-body">
+        @if (Model.IsFirstRevision)
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Title)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ConfigurationItemId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => Model.ConfigurationItemId, Model.ConfigurationItems, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ConfigurationItemId)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Cir, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.CheckBoxFor(model => model.Cir)
+                    @Html.ValidationMessageFor(model => model.Cir)
+                </div>
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.Ned, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.TextBoxFor(model => model.Ned, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })
+                    @Html.ValidationMessageFor(model => model.Ned)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => Model.ClassificationId, Model.ConfigurationItems, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ClassificationId)
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => Model.ReleasabilityId, Model.Releasabilities, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ReleasabilityId)
+                </div>
+            </div>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(function () {
+            changeProposalDetails({
+                cirInput: $("#@Html.IdFor(model => model.Cir)"),
+                nedInput: $("#@Html.IdFor(model => model.Ned)")
+            });
+
+            $(".datepicker").datetimepicker({
+                format: 'DD/MM/YYYY',
+                allowInputToggle: true
+            });
+        });
+    </script>
+}
