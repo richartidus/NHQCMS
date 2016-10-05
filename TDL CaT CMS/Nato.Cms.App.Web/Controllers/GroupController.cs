@@ -784,7 +784,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing updated values</param>
         private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
         {
-            group.GroupType = model.GroupType.HasValue ? model.GroupType.Value : GroupType.None;
+            group.GroupType = model.GroupType.Value;
             group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
             group.Name = model.Name;
             if (model.ParentId != null)
@@ -810,7 +810,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
+            if (model.GroupType != GroupType.NHQC3S && string.IsNullOrEmpty(model.DocumentPrefix))
             {
                 AddErrorToModelState<GroupViewModel>(
                     m => m.DocumentPrefix,
@@ -914,7 +914,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new CapabilityTeam(viewModel.Name, viewModel.Id)
                 {
-                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
+                    GroupType = viewModel.GroupType.Value,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
@@ -922,7 +922,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new NhqGroup(viewModel.Name, viewModel.Id)
                 {
-                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
+                    GroupType = viewModel.GroupType.Value,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
