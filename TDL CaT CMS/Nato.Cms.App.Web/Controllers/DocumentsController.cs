@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -464,6 +465,18 @@ namespace Nato.Cms.App.Web.Controllers
             var viewDto = viewDtoFactory.GetViewForDocument(changeProposal);
 
             return PartialView(viewDto.ViewName, viewDto.Model);
+        }
+
+        /// <summary>
+        /// Processes a request to update a document's details.
+        /// </summary>
+        /// <param name="viewModel">View model containing post data for the request.</param>
+        /// <returns>View containing the success of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateDocumentDetailsModal(UpdateChangeProposalDetailsViewModel viewModel)
+        {
+            return default(PartialViewResult);
         }
 
         /// <summary>
