@@ -304,22 +304,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A log on view.</returns>
         [AllowAnonymous]
-        [RequireNotAuthenticated]
         public ActionResult LogIn()
         {
-            var model = new LogInViewModel();
+            var result = default(ActionResult);
 
-            if (Convert.ToBoolean(TempData["requestAccessSuccess"]))
+            if (HttpContext.User.Identity.IsAuthenticated)
             {
-                ViewBag.RequestAccessSuccess = true;
+                // User is already logged in, redirect them instead of showing login page.
+                result = GetRedirectAuthenticatedUserResult();
+            }
+            else
+            {
+                if (Convert.ToBoolean(TempData["requestAccessSuccess"]))
+                {
+                    ViewBag.RequestAccessSuccess = true;
+                }
+
+                if (Convert.ToBoolean(TempData["CreateAccountSuccess"]))
+                {
+                    ViewBag.CreateAccountSuccess = true;
+                }
+
+                result = View(new LogInViewModel());
             }
 
-            if (Convert.ToBoolean(TempData["CreateAccountSuccess"]))
-            {
-                ViewBag.CreateAccountSuccess = true;
-            }
-
-            return View(model);
+            return result;
         }
 
         /// <summary>
@@ -361,14 +370,7 @@ namespace Nato.Cms.App.Web.Controllers
                     FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
                     Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
 
-                    if (Url.IsLocalUrl(returnUrl))
-                    {
-                        result = Redirect(returnUrl);
-                    }
-                    else
-                    {
-                        result = RedirectToAction("Index", "Home");
-                    }
+                    result = GetRedirectAuthenticatedUserResult();
                 }
                 catch (ServerException)
                 {
@@ -1000,6 +1002,27 @@ namespace Nato.Cms.App.Web.Controllers
         {
             const int ONE_USER = 1;
             return GetRepository<User>().Get(user => user.Email.ToLower() == email.ToLower()).Count() == ONE_USER;
+        }
+
+        /// <summary>
+        /// Gets the correct result to redirect an authenticated user, based on the existence of a return URL.
+        /// </summary>
+        /// <returns>Redirect result to use for an authenticated user.</returns>
+        private ActionResult GetRedirectAuthenticatedUserResult()
+        {
+            var result = default(ActionResult);
+            var returnUrl = Request.QueryString["returnUrl"];
+
+            if (Url.IsLocalUrl(returnUrl))
+            {
+                result = Redirect(returnUrl);
+            }
+            else
+            {
+                result = RedirectToAction("Index", "Home");
+            }
+
+            return result;
         }
     }
 }
