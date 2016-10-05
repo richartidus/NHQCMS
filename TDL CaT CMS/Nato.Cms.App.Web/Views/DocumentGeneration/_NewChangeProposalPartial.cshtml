@@ -215,10 +215,6 @@
             onConfigurationItemChange();
         });
 
-        $(cirInput).change(function() {
-            onCirChange();
-        });
-
         $(newCpForm).submit(function() {
             onFormSubmit();
         });
@@ -520,11 +516,11 @@
         storeConfigurationItemList();
         assignEventHandlers();
         initDatepicker();
+        changeProposalDetails({cirInput: cirInput, nedInput : nedInput});
     });
 
     function disableButton() {
         $("#createDocumentButton").attr("disabled", "disabled").button("creating");
     }
-
 </script>
 </div>
