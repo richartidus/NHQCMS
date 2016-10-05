@@ -18,7 +18,7 @@ var inputHelpers = {
         inputHelpers.changeInputRequired(input, required);
     },
 
-    hideInput: function(input) {
+    hideInput: function (input) {
         /// <summary>Resets input field.</summary>
         /// <param name="input" type="Object">jQuery object containing input to reset and hide.</param>
 
@@ -98,7 +98,7 @@ var inputHelpers = {
         return parseInt(field.val());
     },
 
-    getCheckboxAsBool: function(field) {
+    getCheckboxAsBool: function (field) {
         /// <summary>Gets the value of the passed check box as a boolean.</summary>
         /// <param name="field" type="Object">jQuery object of the check box field.</param>
         /// <returns type="Number">Value of the field as a boolean.</returns>
@@ -106,7 +106,7 @@ var inputHelpers = {
         return field.prop("checked");
     },
 
-    setButtonProcessingState: function(button, isProcessing) {
+    setButtonProcessingState: function (button, isProcessing) {
         /// <summary>Changes a button element to show a processing message and spinner.</summary>
         /// <param name="button" type="object">jQuery object of the button to change.</param>
         /// <param name="isProcessing" type="boolean">Indicates whether the button is processing.</param>
@@ -119,7 +119,7 @@ var inputHelpers = {
         }
     },
 
-    formIsValid: function(form) {
+    formIsValid: function (form) {
         /// <summary>Checks with jQuery validate to see if the passed form is valid.</summary>
         /// <param name="form" type="object">jQuery object of the form to validate.</param>
 
@@ -135,7 +135,7 @@ var inputHelpers = {
         form.find("select").attr("disabled", "disabled");
     },
 
-    enableForm: function(form) {
+    enableForm: function (form) {
         /// <summary>Sets all input elements in a form to remove read-only.</summary>
         /// <param name="form" type="object">jQuery object of the form to disable.</param>
 
@@ -144,7 +144,7 @@ var inputHelpers = {
         form.find("select").removeAttr("readonly");
     },
 
-    intValueIsInArray: function(element, array) {
+    intValueIsInArray: function (element, array) {
         /// <summary>Checks to see if the integer value of an input element is present in an array of integers.</summary>
         /// <param name="element" type="object">jQuery object of the element to get the integer value from.</param>
         /// <param name="array" type="Array">Array of integer values to look for.</param>
@@ -184,5 +184,63 @@ var inputHelpers = {
         inputHelpers.removeReadonlyElement(dropDownListElement);
         dropDownListElement.find(':not(:selected)').attr('disabled', false);
         dropDownListElement.find(':not(:selected)').removeAttr('readonly');
+    },
+
+    clearDropdown: function (selectInput) {
+        /// <summary>Clears the passed drop-down input and adds a blank option to it.</summary>
+        /// <param name="selectInput" type="Object">The select element to change.</param>
+
+        $(selectInput)
+            .empty()
+            .append(inputHelpers.getEmptyOption())
+    },
+
+    getEmptyOption: function () {
+        /// <summary>Creates an empty option element.</summary>
+        /// <returns type="Object">jQuery object containing the new empty option element.</returns>
+
+        return $("<option/>");
+    },
+
+    getLoadingOption: function () {
+        /// <summary>Creates an option element which displays 'Loading...'.</summary>
+        /// <returns type="Object">jQuery object containing the option element.</returns>
+
+        return inputHelpers.getEmptyOption().text("Loading...");
+    },
+
+    setDropDownLoading: function (selectInput) {
+        /// <summary>Clears the passed drop-down input, adds a loading message and disables it.</summary>
+        /// <param name="selectInput" type="Object">The select element to change.</param>
+
+        $(selectInput)
+            .empty()
+            .append(inputHelpers.getLoadingOption)
+            .attr("disabled", "disabled");
+    },
+
+    createOption: function (value, text) {
+        /// <summary>Creates a option element for use in select elements.</summary>
+        /// <param name="value" type="string">The form value to give the option.</param>
+        /// <param name="text" type="string">The displayed text for the option.</param>
+        /// <returns type="Object">jQuery object containing the new option element.</returns>
+
+        var newOption = $("<option/>");
+        newOption.val(value);
+        newOption.text(text);
+
+        return newOption;
+    },
+
+    setDisabledAttribute: function (input, disable) {
+        /// <summary>Sets the disabled attribute on the passed input.</summary>
+        /// <param name="input" type="Object">jQuery object of the input field to change the disabled status of.</param>
+        /// <param name="disable" type="Boolean">True to disable the input, false to enable.</param>
+
+        if (disable) {
+            $(input).attr("disabled", "disabled");
+        } else {
+            $(input).removeAttr("disabled", "disabled");
+        }
     }
 };
