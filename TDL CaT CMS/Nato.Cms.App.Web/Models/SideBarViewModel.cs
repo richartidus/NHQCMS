@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -8,32 +9,62 @@ namespace Nato.Cms.App.Web.Models
     public class SideBarViewModel
     {
         /// <summary>
-        /// The id of the group the user is currently viewing
+        /// Gets or sets the id of the group the user is currently viewing.
         /// </summary>
         public int? GroupId { get; set; }
 
         /// <summary>
-        /// Name of the group being viewed
+        /// Gets or sets name of the group being viewed.
         /// </summary>
         public string GroupName { get; set; }
 
         /// <summary>
-        /// Logo of the group
+        /// Gets or sets logo of the group.
         /// </summary>
         public string GroupLogo { get; set; }
 
         /// <summary>
-        /// Role of the user within the group
+        /// Gets or sets role of the user within the group.
         /// </summary>
         public AccountRole? GroupUserRole { get; set; }
 
         /// <summary>
-        /// Whether the user can cast votes
+        /// Gets or sets a value indicating whether the user can cast votes.
         /// </summary>
         public bool CanCastVotes { get; set; }
 
         /// <summary>
-        /// If the NTDLIP link should be displayed
+        /// Gets or sets a value indicating whether the user can manage <see cref="Account"/> requests.
+        /// </summary>
+        public bool CanManagePendingAccess { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can manage <see cref="ConfigurationItem"/>s.
+        /// </summary>
+        public bool CanManageConfigurationItems { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can manage <see cref="Meeting"/>s.
+        /// </summary>
+        public bool CanManageMeetings { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can manage <see cref="VotingPeriod"/>s.
+        /// </summary>
+        public bool CanManageVotingPeriods { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can manage <see cref="Group"/>s.
+        /// </summary>
+        public bool CanManageManageGroups { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the user can manage something.
+        /// </summary>
+        public bool CanManage => CanCastVotes || CanManagePendingAccess || CanManageConfigurationItems || CanManageMeetings || CanManageVotingPeriods || CanManageManageGroups;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether NTDLIP link should be displayed.
         /// </summary>
         public bool NtdlipActive { get; set; }
     }

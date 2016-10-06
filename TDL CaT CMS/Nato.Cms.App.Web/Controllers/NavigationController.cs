@@ -171,30 +171,36 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupName = group.Name,
                 GroupLogo = group.GroupLogoLocation,
                 GroupUserRole = currentUserRoleInGroup,
-                NtdlipActive = group.Id == 3 && currentUserRoleInGroup != null,
-                CanCastVotes = CanCurrentUserCanVote(group),
+                CanCastVotes = CurrentUserHasPermission(group, Permission.VotingVoteOnChangeProposals),
+                CanManagePendingAccess = currentUserRoleInGroup != AccountRole.User,
+                CanManageConfigurationItems = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems),
+                CanManageMeetings = CurrentUserHasPermission(group, Permission.MeetingsManage),
+                CanManageVotingPeriods = CurrentUserHasPermission(group, Permission.VotingManagePeriods),
+                CanManageManageGroups = CurrentUserHasPermission(group, Permission.GroupsManage),
+                NtdlipActive = group.Id == 3 && currentUserRoleInGroup != null
             };
         }
 
         /// <summary>
-        /// Determines if the currently logged in user can vote.
+        /// Determines if the currently logged in user has a specific permission.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
         /// <returns>Result of query</returns>
-        private bool CanCurrentUserCanVote(Group group)
+        private bool CurrentUserHasPermission(Group group, Permission permission)
         {
-            var userCanVote = false;
+            var hasPermission = false;
 
             try
             {
-                userCanVote = UserHasGroupPermission(GetCurrentUser(), group, Permission.VotingVoteOnChangeProposals);
+                hasPermission = UserHasGroupPermission(GetCurrentUser(), group, permission);
             }
             catch (GroupAccountNotFoundException)
             {
-                // User is not in the group (i.e. they are a collaborator). Leave can vote false.
+                // User is not in the group (i.e. they are a collaborator).
             }
 
-            return userCanVote;
+            return hasPermission;
         }
     }
 }
