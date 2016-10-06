@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -19,11 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class SupportStaffController : CmsController
     {
         /// <summary>
-        /// Service for working with SharePoint <see cref="Web"/>s.
-        /// </summary>
-        private readonly ISharePointWebService _sharePointWebService;
-
-        /// <summary>
         /// Service to work with <see cref="SupportStaff"/>.
         /// </summary>
         private readonly SupportStaffService _supportStaffService;
@@ -40,8 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
             ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _sharePointWebService = sharePointWebService;
-            _supportStaffService = new SupportStaffService(unitOfWork);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -82,12 +77,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _supportStaffService.Save(viewModel.ToDomainModel(), _sharePointWebService);
+                    _supportStaffService.Create(viewModel.ToDomainModel());
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
                 }
             }
 
@@ -162,8 +161,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = viewModel.ToDomainModel();
-                    _supportStaffService.Save(entity);
+                    var supportStaffToUpdate = _supportStaffService.Get(viewModel.Id);
+                    var currentName = supportStaffToUpdate.Name;
+
+                    var updatedSupportStaff = viewModel.ToUpdatedDomainModel(supportStaffToUpdate);
+
+                    _supportStaffService.Update(updatedSupportStaff, currentName);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)

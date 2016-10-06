@@ -20,11 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class NatoBodyController : CmsController
     {
         /// <summary>
-        /// Service to use when working with SharePoint <see cref="Web"/>s.
-        /// </summary>
-        private readonly ISharePointWebService _sharePointWebService;
-
-        /// <summary>
         /// Service for interacting with <see cref="NatoBody"/> entities.
         /// </summary>
         private readonly NatoBodyService _natoBodyService;
@@ -38,8 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         public NatoBodyController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _sharePointWebService = sharePointWebService;
-            _natoBodyService = new NatoBodyService(unitOfWork);
+            _natoBodyService = new NatoBodyService(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -68,36 +62,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a new NATO body based on the view model supplied
         /// </summary>
-        /// <param name="model">NATO body to create</param>
+        /// <param name="viewModel">NATO body to create</param>
         /// <returns>View depending on action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] NatoBodyViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] NatoBodyViewModel viewModel)
         {
-            ActionResult result = View(model);
+            ActionResult result = View(viewModel);
 
             if (ModelState.IsValid)
             {
-                using (var transaction = UnitOfWork.GetRepository<NatoBody>().BeginTransaction())
+                try
                 {
-                    try
-                    {
-                        var natoBody = model.ToDomainModel();
-                        _natoBodyService.Save(natoBody);
-                        _sharePointWebService.CreateDocumentOwnerWeb(natoBody);
-
-                        result = RedirectToAction("Index");
-                        transaction.Commit();
-                    }
-                    catch (ModelInvalidException exception)
-                    {
-                        ModelState.AddModelErrors(exception.ModelErrors);
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
+                    _natoBodyService.Create(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
                 }
             }
 
@@ -119,20 +105,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Carries out an update action with the supplied model
         /// </summary>
-        /// <param name="model">Model to update</param>
+        /// <param name="viewModel">Model to update</param>
         /// <returns>Depending on success a different action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NatoBodyViewModel model)
+        public ActionResult Update(NatoBodyViewModel viewModel)
         {
-            ActionResult returnResult = View(model);
+            ActionResult returnResult = View(viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var natoBody = model.ToDomainModel();
-                    _natoBodyService.Save(natoBody);
+                    var natoBodyToUpdate = _natoBodyService.Get(viewModel.Id);
+                    var currentName = natoBodyToUpdate.Name;
+
+                    var updatedNatoBody = viewModel.ToUpdatedDomainModel(natoBodyToUpdate);
+
+                    _natoBodyService.Update(updatedNatoBody, currentName);
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)

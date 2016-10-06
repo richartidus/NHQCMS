@@ -67,5 +67,18 @@ namespace Nato.Cms.App.Web.Models
                 Abbreviation = Abbreviation
             };
         }
+
+        /// <summary>
+        /// Return the view model as a <see cref="NatoBody"/> domain model, using an existing <see cref="NatoBody"/>.
+        /// </summary>
+        /// <param name="existingNatoBody">The existing <see cref="NatoBody"/> to use.</param>
+        /// <returns><see cref="NatoBody"/> domain model, constrcuted from the view model and the existing <see cref="NatoBody"/>.</returns>
+        public NatoBody ToUpdatedDomainModel(NatoBody existingNatoBody)
+        {
+            existingNatoBody.Name = Name;
+            existingNatoBody.Abbreviation = Abbreviation;
+
+            return existingNatoBody;
+        }
     }
 }

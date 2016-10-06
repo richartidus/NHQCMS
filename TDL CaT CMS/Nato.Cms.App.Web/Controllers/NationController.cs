@@ -20,11 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : CmsController
     {
         /// <summary>
-        /// Service for working with SharePoint <see cref="Web"/>.
-        /// </summary>
-        private readonly ISharePointWebService _sharePointWebService;
-
-        /// <summary>
         /// Builder for building <see cref="NationViewModel"/> objects.
         /// </summary>
         private readonly NationViewModelBuilder _nationViewModelBuilder;
@@ -44,17 +39,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to log information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="sharePointWebService">SharePoint service for interaction with SharePoint.</param>
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         public NationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _sharePointWebService = sharePointWebService;
             _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
             _nationDomainModelBuilder = new NationDomainModelBuilder(unitOfWork);
-            _nationService = new NationService(unitOfWork);
+            _nationService = new NationService(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -112,36 +106,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Action for creating a new object of type <see cref="TEntity"/> in the data store
         /// </summary>
-        /// <param name="model">Model containing details of new entity</param>
+        /// <param name="viewModel">Model containing details of new entity</param>
         /// <returns>Action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] NationViewModel viewModel)
         {
-            ActionResult view = View(model);
+            ActionResult view = View(viewModel);
 
             if (ModelState.IsValid)
             {
-                using (var transaction = UnitOfWork.GetRepository<Nation>().BeginTransaction())
+                try
                 {
-                    try
-                    {
-                        var entity = _nationDomainModelBuilder.WithViewModel(model).Build();
-                        _nationService.Save(entity);
-                        _sharePointWebService.CreateDocumentOwnerWeb(entity);
-
-                        transaction.Commit();
-                        view = RedirectToAction("Index");
-                    }
-                    catch (ModelInvalidException exception)
-                    {
-                        ModelState.AddModelErrors(exception.ModelErrors);
-                    }
-                    catch (Exception ex)
-                    {
-                        transaction.Rollback();
-                        ModelState.AddModelError(string.Empty, ex.Message);
-                    }
+                    _nationService.Create(_nationDomainModelBuilder.WithViewModel(viewModel).Build());
+                    view = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
                 }
             }
 
@@ -165,25 +151,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
         /// </summary>
-        /// <param name="model">Model with updated values</param>
+        /// <param name="viewModel">Model with updated values</param>
         /// <returns>Action result appropriate to the result of the action</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NationViewModel model)
+        public ActionResult Update(NationViewModel viewModel)
         {
-            ActionResult returnView = View(model);
+            ActionResult returnView = View(viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var nationToUpdate = _nationService.Get(model.Id);
+                    var nationToUpdate = _nationService.Get(viewModel.Id);
+                    var currentName = nationToUpdate.Name;
+
                     var updatedNation = _nationDomainModelBuilder
-                        .WithViewModel(model)
+                        .WithViewModel(viewModel)
                         .WithDomainModel(nationToUpdate)
                         .Build();
 
-                    _nationService.Save(updatedNation);
+                    _nationService.Update(updatedNation, currentName);
                     returnView = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)

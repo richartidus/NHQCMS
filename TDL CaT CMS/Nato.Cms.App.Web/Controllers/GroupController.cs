@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
@@ -52,14 +53,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Repositories to use for data access.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
-            IMailHandler mailHandler)
+            IMailHandler mailHandler,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _supportStaffService = new SupportStaffService(unitOfWork);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
             _groupService = new GroupService(unitOfWork);
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }

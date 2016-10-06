@@ -24,6 +24,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -46,14 +47,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly AgendaActionItemService _agendaActionItemService;
 
-        public AgendaController(
-            ILogger logger,
-            UnitOfWork unitOfWork)
+        /// <summary>
+        /// Builder for exisiting <see cref="AgendaActionItem"/>s.
+        /// </summary>
+        private readonly UpdateAgendaActionItemDomainModelBuilder _updateAgendaActionItemDomainModelBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Pipeline to the database.</param>
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public AgendaController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
             _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
+            _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -377,7 +388,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var updatingAgendaActionItem = new UpdateAgendaActionItemDomainModelBuilder(UnitOfWork)
+                var updatingAgendaActionItem = _updateAgendaActionItemDomainModelBuilder
                     .SetViewModel(viewModel)
                     .Build();
                 _agendaActionItemService.Save(updatingAgendaActionItem);

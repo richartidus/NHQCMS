@@ -50,6 +50,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         Web CreateDocumentOwnerWeb(DocumentOwner documentOwner);
 
         /// <summary>
+        /// Renames the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="updatedDocumentOwner">The updated <see cref="DocumentOwner"/>.</param>
+        /// <param name="currentName">The title of the existing SharePoint site to rename.</param>
+        void RenameDocumentOwnerWeb(DocumentOwner updatedDocumentOwner, string currentName);
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> to get the web for.</param>
