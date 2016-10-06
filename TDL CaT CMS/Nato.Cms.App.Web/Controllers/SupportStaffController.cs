@@ -84,10 +84,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
                 }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
             }
 
             return result;
