@@ -18,6 +18,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
@@ -236,6 +237,33 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordReference"/> to delete.</param>
+        /// <returns>Modal contents with form to delete a <see cref="RecordReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult DeleteRecordReferenceModal(int id)
+        {
+            var viewModel = new DeleteRecordReferenceViewModel(_recordReferenceService.Get(id));
+            return PartialView("_DeleteRecordReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult DeleteRecordReferenceModal(DeleteRecordReferenceViewModel viewModel)
+        {
+            _recordReferenceService.Delete(_recordReferenceService.Get(viewModel.Id));
+            return default(PartialViewResult);
         }
 
         /// <summary>
