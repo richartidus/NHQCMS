@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                     {
                         var mockMeeting = new Mock<Meeting>();
                         mockMeeting.Object.Number = expectedMeetingNumber;
-                        mockMeeting.SetupGet(x => x.Group).Returns(new CapabilityTeam("blah"));
+                        mockMeeting.SetupGet(x => x.Group).Returns(new Group("blah"));
                         return mockMeeting.Object;
                     });
 
@@ -603,7 +603,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var mockAgenda = new Mock<GenericRepository<AgendaItem>>();
 
-            var group = new CapabilityTeam("Test Group");
+            var group = new Group("Test Group");
 
             var agenda = new AgendaItem
             {

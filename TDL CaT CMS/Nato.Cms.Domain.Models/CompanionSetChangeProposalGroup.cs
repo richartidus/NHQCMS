@@ -17,7 +17,7 @@
         /// Constructor
         /// </summary>
         /// <param name="number"></param>
-        public CompanionSetChangeProposalGroup(CapabilityTeam group, int number)
+        public CompanionSetChangeProposalGroup(Group group, int number)
             : base(group, number)
         {
         }

@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// Sample group tests can use
         /// </summary>
-        private CapabilityTeam m_SampleGroup { get; set; }
+        private Group m_SampleGroup { get; set; }
 
         /// <summary>
         /// Sample host nation for use in tests and by the sample repositories
@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var mockGroup = new Mock<GenericRepository<Group>>();
             mockGroup.Setup(s => s.Get(It.IsAny<int>()))
-                .Returns(new CapabilityTeam("some cap team group"));
+                .Returns(new Group("some cap team group"));
 
             MockRepositoryFacade.RegisterMockRepository(mockGroup.Object);
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
@@ -113,12 +113,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestInitialize]
         public void InitaliseTests()
         {
-            m_SampleGroup = new CapabilityTeam("TDL CaT", 1);
+            m_SampleGroup = new Group("TDL CaT", 1);
             m_sampleHostNation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
             MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
             PrepareMeetingRepository();
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockCapabilityTeamSetup().Object);
+            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
         }
 
         /// <summary>
@@ -211,7 +211,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void IndexAction_Test()
         {
             var groupRepo = new Mock<GenericRepository<Group>>();
-            groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new NhqGroup("Test", 1));
+            groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new Group("Test", 1));
             MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),

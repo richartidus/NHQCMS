@@ -8,19 +8,17 @@ namespace Nato.Cms.Domain.Models
     public class ConfigurationItemEdition : DataStoreEntityBase
     {
         /// <summary>
-        /// Member variable for property <see cref="Name"/>
+        /// Storage for property <see cref="Name"/>.
         /// </summary>
-        private string m_Name = string.Empty;
+        private string _name;
 
         /// <summary>
-        /// Constructor for EF
+        /// Storage for property <see cref="ConfigurationItem"/>.
         /// </summary>
-        protected ConfigurationItemEdition()
-        {
-        }
+        private ConfigurationItem _configurationItem;
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ConfigurationItemEdition"/> class.
         /// </summary>
         /// <param name="name">Name of the edition</param>
         public ConfigurationItemEdition(string name)
@@ -29,7 +27,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ConfigurationItemEdition"/> class.
         /// </summary>
         /// <param name="id">Database id of the ci edition</param>
         /// <param name="name">Name of the edition</param>
@@ -40,13 +38,21 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Name of the edition
+        /// Initializes a new instance of the <see cref="ConfigurationItemEdition"/> class.
+        /// </summary>
+        /// <remarks>Used by Entity Framework.</remarks>
+        protected ConfigurationItemEdition()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets name of the edition.
         /// </summary>
         public string Name
         {
             get
             {
-                return m_Name;
+                return _name;
             }
 
             set
@@ -63,40 +69,44 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentException("Name");
                 }
 
-                m_Name = value;
+                _name = value;
             }
         }
 
         /// <summary>
-        /// Database id for the configuration item
+        /// Gets or sets the <see cref="ConfigurationItem"/> this is an edition for.
         /// </summary>
-        public int ConfigurationItemId { get; set; }
+        public virtual ConfigurationItem ConfigurationItem
+        {
+            get
+            {
+                return _configurationItem;
+            }
+
+            set
+            {
+                if (value == null)
+                {
+                    throw new ArgumentNullException("item");
+                }
+
+                _configurationItem = value;
+            }
+        }
 
         /// <summary>
-        /// Configuration item this is an edition for
+        /// Gets or sets a value indicating whether the edition is active.
         /// </summary>
-        public virtual ConfigurationItem ConfigurationItem { get; private set; }
-
         public bool Active { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the edition is the current baseline.
+        /// </summary>
         public bool CurrentBaseline { get; set; }
 
-        public int StatusOrder { get; set; }
-
         /// <summary>
-        /// Sets the configuration item of the parent
+        /// Gets or sets edition ordering.
         /// </summary>
-        /// <param name="item">Item to change</param>
-        public void SetConfigurationItem(ConfigurationItem item)
-        {
-            if (item == null)
-            {
-                throw new ArgumentNullException("item");
-            }
-
-            ConfigurationItem = item;
-
-            item.AddEdition(this);
-        }
+        public int StatusOrder { get; set; }
     }
 }

@@ -789,11 +789,11 @@ namespace Nato.Cms.App.Web.Controllers
             group.Name = model.Name;
             if (model.ParentId != null)
             {
-                group.ChangeParent(GetRepository<Group>().Get(model.ParentId.Value));
+                group.Parent = GetRepository<Group>().Get(model.ParentId.Value);
             }
             else
             {
-                group.ChangeParent(null);
+                group.Parent = null;
             }
 
             group.FullName = model.FullName != string.Empty ? model.FullName : null;
@@ -890,7 +890,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
+                group.Parent = GetRepository<Group>().Get(viewModel.ParentId.Value);
             }
 
             var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
@@ -908,26 +908,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Constructed group</returns>
         private Group ConstructGroupObject(GroupViewModel viewModel)
         {
-            var group = default(Group);
-
-            if (viewModel.GroupType == GroupType.CATLevel)
+            return new Group(viewModel.Name, viewModel.Id)
             {
-                group = new CapabilityTeam(viewModel.Name, viewModel.Id)
-                {
-                    GroupType = viewModel.GroupType.Value,
-                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                };
-            }
-            else
-            {
-                group = new NhqGroup(viewModel.Name, viewModel.Id)
-                {
-                    GroupType = viewModel.GroupType.Value,
-                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                };
-            }
-
-            return group;
+                GroupType = viewModel.GroupType.Value,
+                DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+            };
         }
 
         /// <summary>

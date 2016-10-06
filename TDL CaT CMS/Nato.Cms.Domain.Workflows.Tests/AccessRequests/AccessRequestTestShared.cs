@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             // Unit of Work mock - Group repo mock.
             var groupAccounts = new List<Account>();
-            var groupMock = GroupModels.GetValidCapabilityTeamMock(10);
+            var groupMock = GroupModels.GetValidGroupMock(10);
             groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
             mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object }).Object);
 
@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
             // Change sample group to have no accounts in it so we can add them when required.
-            var groupModel = GroupModels.GetValidCapabilityTeam();
+            var groupModel = GroupModels.GetValidGroup();
             groupModel.Accounts = new List<Account>();
             var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                 new[] { groupModel }).Object;

@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockMail = new Mock<IMailHandler>();
             var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
 
-            var sampleGroup = GroupModels.GetValidCapabilityTeam();
+            var sampleGroup = GroupModels.GetValidGroup();
             var sampleAccount = new Mock<Account>();
             sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
             sampleAccount.Object.Role = AccountRole.HeadOfDelegation;

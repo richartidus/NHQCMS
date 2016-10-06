@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 It.IsAny<int>(),
                 DateTime.UtcNow,
                 DateTime.UtcNow.AddDays(1),
-                new CapabilityTeam("test"));
+                new Group("test"));
 
             var revision = newDocument.NewRevision(
                 new Classification("Test Classification"),

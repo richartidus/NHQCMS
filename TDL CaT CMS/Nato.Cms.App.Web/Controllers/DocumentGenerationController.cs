@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var currentUser = GetCurrentUser();
-                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 var workingPaperModel = new DocumentModel
@@ -232,7 +232,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var currentUser = GetCurrentUser();
-                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 var informationPaperModel = new DocumentModel
@@ -825,7 +825,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var currentUser = GetCurrentUser();
-                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 var presentationModel = new PresentationModel

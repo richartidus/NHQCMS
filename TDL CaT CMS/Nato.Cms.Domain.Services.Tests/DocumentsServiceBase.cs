@@ -126,7 +126,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 .Returns(
                     new List<Account>
                     {
-                        new Account() { Group = new CapabilityTeam("Test CT"), User = new User(8) { SuperUser = true } }
+                        new Account() { Group = new Group("Test CT"), User = new User(8) { SuperUser = true } }
                     });
 
             MockNotificationService = new Mock<INotificationService>();
@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var classification = new Classification("Test Classification");
             var releasability = new Releasability("Test Releasability");
-            var group = new CapabilityTeam("Test Group");
+            var group = new Group("Test Group");
             var document = new ChangeProposal(
                 It.IsAny<string>(),
                 It.IsAny<DocumentOwner>(),

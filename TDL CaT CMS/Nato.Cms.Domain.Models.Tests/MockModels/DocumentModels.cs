@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 1,
                 Ac322DocumentSubType.Document,
                 CommunityModels.GetValidCommunity(),
-                GroupModels.GetValidCapabilityTeam(),
+                GroupModels.GetValidGroup(),
                 UserModels.GetValidUser(),
                 "Bl2342342342",
                 DocumentOwnerModels.GetValidNatoBody(1),
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         public static ImsmDocument GetValidImsmDocument()
         {
             var document = new ImsmDocument(
-                GroupModels.GetValidCapabilityTeam(),
+                GroupModels.GetValidGroup(),
                 UserModels.GetValidUser(),
                 "Bl2342342342",
                 DocumentOwnerModels.GetValidNatoBody(1),

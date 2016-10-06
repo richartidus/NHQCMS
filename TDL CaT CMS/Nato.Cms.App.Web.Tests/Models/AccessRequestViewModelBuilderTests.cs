@@ -66,10 +66,10 @@ namespace Nato.Cms.App.Web.Tests.Models
 
             CollectionAssert.Contains(
                 viewModel.Groups.Select(item => item.Value).ToList(),
-                GroupModels.GetValidCapabilityTeam().Id.ToString());
+                GroupModels.GetValidGroup().Id.ToString());
             CollectionAssert.Contains(
                 viewModel.Groups.Select(selectListItem => selectListItem.Text).ToList(),
-                GroupModels.GetValidCapabilityTeam().Name);
+                GroupModels.GetValidGroup().Name);
         }
 
         /// <summary>

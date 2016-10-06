@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -11,6 +13,233 @@ namespace Nato.Cms.Domain.Models.Tests
     [TestClass]
     public class GroupTests
     {
+        /// <summary>
+        /// Ensures constructor for group works
+        /// </summary>
+        [TestMethod]
+        public void Constructor_Test()
+        {
+            string groupName = "CaP One";
+
+            var group = new Group(groupName);
+            Assert.AreEqual(groupName, group.Name);
+        }
+
+        /// <summary>
+        /// Esnure name of group cannot be empty
+        /// </summary>
+        [TestMethod]
+        public void EnsureNameCannotBeSetEmpty_Test()
+        {
+            var group = new Group("CaT 1");
+
+            try
+            {
+                group.Name = string.Empty;
+                Assert.Fail();
+            }
+            catch (ArgumentException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Ensure the name cannot be set to null
+        /// </summary>
+        [TestMethod]
+        public void EnsureNameCannotBeSetToNull_Test()
+        {
+            var group = new Group("CaT 1");
+
+            try
+            {
+                group.Name = null;
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Ensure the parent of a group can be changed
+        /// </summary>
+        [TestMethod]
+        public void ChangeParentOfGroup_Test()
+        {
+            var parent = new Group("CaT 1");
+            var child = new Group("TDL CaT");
+
+            child.Parent = parent;
+
+            Assert.AreEqual(parent, child.Parent);
+        }
+
+        /// <summary>
+        /// Ensure that the parent of group can be set to itself
+        /// </summary>
+        [TestMethod]
+        public void EnsureParentCannotBeSelf_Test()
+        {
+            var group = new Group("TDL CaT");
+
+            try
+            {
+                group.Parent = group;
+                Assert.Fail();
+            }
+            catch (ArgumentException)
+            {
+                // ensure no action has occured
+                Assert.AreNotEqual(group, group.Parent);
+            }
+        }
+
+        /// <summary>
+        /// Ensure that attempts to create a recursive heirarchy fails when setting a parent of an ancestor to be that of a decendant
+        /// </summary>
+        [TestMethod]
+        public void EnsureRecursiveHeirarchyFailsOnParentSet_Test()
+        {
+            var levelOne = new Group("CaT 1");
+            var levelTwo = new Group("TDL CaT");
+            var levelThree = new Group("Xml Workshop");
+
+            levelTwo.Parent = levelOne;
+            levelThree.Parent = levelTwo;
+
+            try
+            {
+                levelOne.Parent = levelThree;
+                Assert.Fail();
+            }
+            catch (CyclicHeirarchyException)
+            {
+                // Ensure heirarchy hasn't been modified
+                Assert.AreNotEqual(levelThree, levelOne.Parent);
+            }
+        }
+
+        /// <summary>
+        /// Ensure a child can be removed from a group
+        /// </summary>
+        [TestMethod]
+        public void RemoveChild_Test()
+        {
+            var capOne = new Group("CaT 1");
+            var tdlCat = new Group("TDL CaT");
+
+            tdlCat.Parent = capOne;
+            tdlCat.Parent = null;
+
+            Assert.AreEqual(null, tdlCat.Parent);
+        }
+
+        /// <summary>
+        /// Ensure that when moving one container to another that the heirarchy is correct
+        /// </summary>
+        [TestMethod]
+        public void EnsureHeirarchyValidAfterGroupMove_Test()
+        {
+            var capOne = new Group("CaT 1");
+            var tdlCat = new Group("TDL CaT");
+            var fftCat = new Group("FFT CaT");
+            var xmlWorkshop = new Group("Xml Workshop");
+
+            tdlCat.Parent = capOne;
+            fftCat.Parent = capOne;
+            xmlWorkshop.Parent = fftCat;
+            xmlWorkshop.Parent = tdlCat;
+
+            Assert.AreEqual(tdlCat, xmlWorkshop.Parent);
+        }
+
+        /// <summary>
+        /// Ensure that setting the parent of a child to its existing parent doesn't cause the parent to be set to null
+        /// </summary>
+        [TestMethod]
+        public void ParentOfChildNotNullAfterChangingToSameParent_Test()
+        {
+            var capOne = new Group("CaT 1");
+            var tdlCat = new Group("TDL CaT");
+
+            tdlCat.Parent = capOne;
+            tdlCat.Parent = capOne;
+            
+            Assert.AreEqual(capOne, tdlCat.Parent);
+        }
+
+        /// <summary>
+        /// Ensure that when setting changing the parent of a container from one to another the heirarchies update
+        /// </summary>
+        [TestMethod]
+        public void EnsureParentChildRelationshipUpdatesOnChangeParent_Test()
+        {
+            var capOne = new Group("CaT 1");
+            var tdlCat = new Group("TDL CaT");
+            var capTwo = new Group("CaP 2");
+
+            tdlCat.Parent = capOne;
+            tdlCat.Parent = capTwo;
+
+            Assert.AreEqual(capTwo, tdlCat.Parent);
+        }
+
+        /// <summary>
+        /// Ensures that CurrentMeeting returns the current meeting for the group.
+        /// </summary>
+        [TestMethod]
+        public void GetCurrentMeetingReturns_Test()
+        {
+            var group = new Group("TDL CaT");
+            var testCurrentMeeting = new Meeting(
+                3,
+                DateTime.Now.Subtract(TimeSpan.FromDays(7)),
+                DateTime.Now.AddDays(7),
+                group)
+            {
+                Status = MeetingStatus.Open
+            };
+
+            var testMeetings = new List<Meeting>
+            {
+                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), // Old meeting
+                testCurrentMeeting,
+                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) // Old meeting
+            };
+            group.Meetings = testMeetings;
+
+            Assert.AreSame(testCurrentMeeting, group.CurrentMeeting);
+        }
+
+        /// <summary>
+        /// Ensures that GetCurrentMeeting throws if there is no current meeting.
+        /// </summary>
+        [TestMethod]
+        public void GetCurrentMeetingThrows_Test()
+        {
+            var group = new Group("TDL CaT");
+            var testMeetings = new List<Meeting>
+            {
+                new Meeting(1, new DateTime(2000, 1, 1), new DateTime(2000, 1, 8), group), // Old meeting
+                new Meeting(2, new DateTime(2002, 6, 12), new DateTime(2002, 6, 26), group) // Old meeting
+            };
+            group.Meetings = testMeetings;
+
+            var returnedMeeting = default(Meeting);
+            try
+            {
+                returnedMeeting = group.CurrentMeeting;
+                Assert.Fail("NoCurrentMeetingException was not thrown.");
+            }
+            catch (NoCurrentMeetingException)
+            {
+            }
+
+            // Expected.
+            Assert.IsNull(returnedMeeting);
+        }
+
         /// <summary>
         /// Ensure that the Group has a way to return all of its open and closed Meetings.
         /// </summary>
@@ -52,7 +281,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>A group with an open, closed and planned meeting</returns>
         private Group GetGroup()
         {
-            var group = new CapabilityTeam("Test Capability Team");
+            var group = new Group("Test Capability Team");
             var closedMeeting = new Meeting(1, new DateTime(1999, 5, 1), new DateTime(1999, 5, 4), group)
             {
                 Status = MeetingStatus.Closed

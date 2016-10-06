@@ -470,7 +470,7 @@ namespace Nato.Cms.App.Web.Controllers
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
 
-                if (!changeProposal.SubmittedTo().AcceptingNewSubmissions())
+                if (changeProposal.SubmittedTo().HasCurrentMeeting == false)
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -580,7 +580,7 @@ namespace Nato.Cms.App.Web.Controllers
                     changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
 
-                if (!changeProposalGroup.ChangeProposals.First().SubmittedTo().AcceptingNewSubmissions())
+                if (changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting == false)
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -692,7 +692,7 @@ namespace Nato.Cms.App.Web.Controllers
                     documentBeingRevised,
                     document => document.NewRevisionPermission);
 
-                var group = documentBeingRevised.SubmittedTo() as CapabilityTeam;
+                var group = documentBeingRevised.SubmittedTo();
 
                 documentBeingRevised.CheckIsRevisable(group.CurrentMeeting);
 

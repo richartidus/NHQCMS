@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>A Meeting with a given start date.</returns>
         private Meeting GetMeeting(DateTime startDate)
         {
-            return new Meeting(It.IsAny<int>(), startDate, new DateTime(2015, 9, 30), new CapabilityTeam("Test Group"));
+            return new Meeting(It.IsAny<int>(), startDate, new DateTime(2015, 9, 30), new Group("Test Group"));
         }
 
         /// <summary>

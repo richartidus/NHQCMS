@@ -54,9 +54,8 @@ namespace Nato.Cms.Domain.Models.Tests
             var ciEd = new ConfigurationItemEdition("Ed 2 Original");
             var ci = new ConfigurationItem("STANAG 5511", "5511", custodian);
 
-            ciEd.SetConfigurationItem(ci);
+            ciEd.ConfigurationItem = ci;
 
-            Assert.IsTrue(ci.Editions.Contains(ciEd));
             Assert.AreEqual(ci, ciEd.ConfigurationItem);
         }
     }

@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasUsers_ReturnsError()
         {
-            var sampleGroup = GroupModels.GetValidCapabilityTeam();
+            var sampleGroup = GroupModels.GetValidGroup();
             var sampleNation = NationModels.GetValidNation();
             var sampleUser = UserModels.GetValidUser();
             sampleUser.Nationality = sampleNation;

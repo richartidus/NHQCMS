@@ -410,7 +410,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             string contentTypeId)
         {
-            var group = changeProposal.SubmittedTo() as CapabilityTeam;
+            var group = changeProposal.SubmittedTo();
 
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(),

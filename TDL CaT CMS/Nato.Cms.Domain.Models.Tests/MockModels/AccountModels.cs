@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockAccount.SetupAllProperties();
             mockAccount.Object.Role = role;
             mockAccount.Object.Status = AccountStatus.Activated;
-            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidCapabilityTeam);
+            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidGroup);
             mockAccount.SetupGet(account => account.User).Returns(UserModels.GetValidUser);
             mockAccount.Object.RecieveEmailNotifications = true;
 
