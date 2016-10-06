@@ -16,6 +16,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -101,6 +102,22 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = meetingId
             };
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="RecordReference"/> entities associated with a
+        /// <see cref="ReportAgendaItem"/>.
+        /// </summary>
+        /// <param name="recordAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="RecordReference"/> for the <see cref="ReportAgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult RecordReferencePanel(int recordAgendaItemId)
+        {
+            var viewModel = new RecordReferencePartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
+            return PartialView("_RecordReferencePanelPartial", viewModel);
         }
 
         /// <summary>

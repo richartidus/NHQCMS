@@ -253,6 +253,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\UpdateModal\UpdateRecordActionDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\UpdateModal\UpdateRecordActionViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\UpdateRecordActionStatusViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\PanelPartial\RecordReferencePartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\DeleteModal\DeleteAgendaReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\ReferenceableRevisionQueryModel.cs" />
@@ -1002,6 +1003,7 @@
     <Content Include="Views\Agenda\_AgendaReferencePanelPartial.cshtml" />
     <Content Include="Views\Agenda\_NewAgendaReferenceModal.cshtml" />
     <Content Include="Views\Agenda\_DeleteAgendaReferenceModal.cshtml" />
+    <Content Include="Views\Report\_RecordReferencePanelPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
