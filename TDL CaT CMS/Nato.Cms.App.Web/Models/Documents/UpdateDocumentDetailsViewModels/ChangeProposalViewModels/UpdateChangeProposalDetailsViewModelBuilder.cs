@@ -99,16 +99,16 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 Cir = _changeProposal.CoordinatedImplementationRequired,
                 Ned = _changeProposal.NatoEffectiveDate,
                 IsFirstRevision = _changeProposal.Revisions.Count == 1,
-                ReleasabilityId = _changeProposal.Releasability.Id,
+                Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList(),
+                OriginatorsChoice = GetOriginatorsChoiceModal(),
+                ReleasabilityId = GetReleasabilityId(),
                 ClassificationId = _changeProposal.Classification.Id,
                 ConfigurationItemId = _changeProposal.ConfigurationItem.Id,
                 ConfigurationItemEditionId = _changeProposal.TargetEdition?.Id,
-                Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList(),
                 Classifications = GetClassificationsSelectList(),
                 ConfigurationItems = GetConfigurationItemsSelectList(),
                 ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(),
-                OriginatorsChoiceReleasability = _unitOfwork.GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = GetOriginatorsChoiceModal()
+                OriginatorsChoiceReleasability = _unitOfwork.GetRepository<Releasability>().GetOriginatorsChoice()
             };
         }
 
@@ -129,6 +129,26 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                     $"The document is of type {_changeProposal.PaperType}. " +
                     $"Only document types of type {nameof(PaperType.ChangeProposal)} are accepted.", nameof(Document.PaperType));
             }
+        }
+
+        /// <summary>
+        /// Retrieve the Id of the <see cref="Releasability"/> for the <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <returns>Id of the <see cref="Releasability"/> for the <see cref="ChangeProposal"/>.</returns>
+        /// <remarks>
+        /// If the previously selected <see cref="Releasability"/> was an Originators Choice, the ID returned is
+        /// set to the original Originators Choice selection.
+        /// </remarks>
+        private int GetReleasabilityId()
+        {
+            var releasabiiltyId = _changeProposal.Releasability.Id;
+
+            if (_changeProposal.Releasability.OriginatorsChoice)
+            {
+                releasabiiltyId = _unitOfwork.GetRepository<Releasability>().GetOriginatorsChoice().Id;
+            }
+
+            return releasabiiltyId;
         }
 
         /// <summary>
