@@ -25,10 +25,10 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -43,6 +43,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
         private readonly ReportAgendaItemService _reportAgendaItemService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="RecordReference"/> entities.
+        /// </summary>
+        private readonly RecordReferenceService _recordReferenceService;
 
         /// <summary>
         /// Service to use when working with <see cref="RecordAction"/> entities.
@@ -65,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordReferenceService = new RecordReferenceService(unitOfWork);
             _recordActionService = new RecordActionService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
         }
@@ -118,6 +124,25 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new RecordReferencePartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
             return PartialView("_RecordReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="RecordReference"/> entities.
+        /// </summary>
+        /// <param name="referenceAId">Id of the first <see cref="RecordReference"/> to swap.</param>
+        /// <param name="referenceBId">Id of the second <see cref="RecordReference"/> to swap.</param>
+        /// <returns><see cref="RecordReferencePanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult SwapRecordReferencePositions(int referenceAId, int referenceBId)
+        {
+            var referenceA = _recordReferenceService.Get(referenceAId);
+            var referenceB = _recordReferenceService.Get(referenceBId);
+
+            _recordReferenceService.SwapPositions(referenceA, referenceB);
+
+            return RecordReferencePanel(referenceA.RecordAgendaItem.Id);
         }
 
         /// <summary>

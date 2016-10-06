@@ -104,6 +104,7 @@
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\DifferentAgendaItemException.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemService.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemService.cs" />
