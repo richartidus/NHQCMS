@@ -209,11 +209,14 @@ namespace Nato.Cms.App.Web.Controllers
                         .Get(user => user.CreationToken == model.CreationToken)
                         .SingleOrDefault();
 
-                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, userVerifying);
-                    membershipUserHelper.CreateUser(model.NewPassword);
+                    if (userVerifying != null)
+                    {
+                        var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, userVerifying);
+                        membershipUserHelper.CreateUser(model.NewPassword);
 
-                    // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(userVerifying.Email);
+                        // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
+                        SharePointAdmin.AddUserToSiteAsOwner(userVerifying.Email);
+                    }
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
