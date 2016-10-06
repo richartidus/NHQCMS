@@ -2,10 +2,12 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels
 {
@@ -25,6 +27,16 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         private readonly ReleasabilityHelper _releasabilityHelper;
 
         /// <summary>
+        /// Helper for constructing a <see cref="ReleasabilityMembersViewModel"/> model.
+        /// </summary>
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
+        /// The current user.
+        /// </summary>
+        private readonly User _currentUser;
+
+        /// <summary>
         /// Revision to construct the view model with.
         /// </summary>
         private ChangeProposal _changeProposal;
@@ -38,16 +50,18 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         {
             if (unitOfWork == null)
             {
-                throw new ArgumentNullException(nameof(unitOfWork), $"Unit of Work cannot be null.");
+                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
             }
 
             if (currentUser == null)
             {
-                throw new ArgumentNullException(nameof(currentUser), $"Current user cannot be null.");
+                throw new ArgumentNullException(nameof(currentUser), "Current user cannot be null.");
             }
 
             _unitOfwork = unitOfWork;
+            _currentUser = currentUser;
             _releasabilityHelper = new ReleasabilityHelper(currentUser, unitOfWork.GetRepository<Releasability>());
+            _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
         /// <summary>
@@ -92,7 +106,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList(),
                 Classifications = GetClassificationsSelectList(),
                 ConfigurationItems = GetConfigurationItemsSelectList(),
-                ConfigurationItemEditions = GetConfigurationItemEditionsSelectList()
+                ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(),
+                OriginatorsChoiceReleasability = _unitOfwork.GetRepository<Releasability>().GetOriginatorsChoice(),
+                OriginatorsChoice = GetOriginatorsChoiceModal()
             };
         }
 
@@ -113,6 +129,21 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                     $"The document is of type {_changeProposal.PaperType}. " +
                     $"Only document types of type {nameof(PaperType.ChangeProposal)} are accepted.", nameof(Document.PaperType));
             }
+        }
+
+        /// <summary>
+        /// Retrieve the modal for the Originators Choice.
+        /// </summary>
+        /// <returns>Modal for the Originators Choice.</returns>
+        private ReleasabilityMembersViewModelModal GetOriginatorsChoiceModal()
+        {
+            return new ReleasabilityMembersViewModelModal()
+            {
+                Members = _releasabilityMembersHelper.PopulateCommunityNations(
+                    new ReleasabilityMembersViewModel(),
+                    _unitOfwork.GetRepository<Community>().GetNatoCommunity(),
+                    _currentUser.Nationality)
+            };
         }
 
         /// <summary>
