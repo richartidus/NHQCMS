@@ -91,7 +91,7 @@ else
                     References:
                 </h4>
                 <ol type="a">
-                    @foreach (var reference in agendaItem.ReportReferences)
+                    @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
                     {
                         <li>
                             @if (reference.State == AgendaItemElementState.Closed)
