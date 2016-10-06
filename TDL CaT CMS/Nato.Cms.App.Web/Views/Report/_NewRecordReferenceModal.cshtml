@@ -1,0 +1,142 @@
+﻿@using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
+@using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal
+@using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal
+@model NewRecordReferenceViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "newRecordReferenceModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("NewRecordReferenceModal", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.RecordAgendaItemId)
+        @Html.ValidationSummary(true, "Unable to create Reference.", new { @class = "alert alert-danger" }, "strong")
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.GroupId)
+            @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.GroupId)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentTypeId)
+            @Html.DropDownListFor(model => model.DocumentTypeId, Model.DocumentTypes, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.DocumentTypeId)
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.RevisionId)
+            @Html.DropDownListFor(model => model.RevisionId, new SelectList(new List<SelectListItem>()), new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.RevisionId)
+        </div>
+
+        <div id="no-documents-alert" class="alert alert-info hide" role="alert">
+            <span class="glyphicon glyphicon-info-sign"></span> There are no revisions matching the selected filters.
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </div>
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            /// <summary>Initialises JS once the DOM is ready.</summary>
+
+            // Add event handlers for when the revision query is changed.
+            $('#@Html.IdFor(model => model.GroupId)').change(onQueryChange);
+            $('#@Html.IdFor(model => model.DocumentTypeId)').change(onQueryChange);
+        });
+
+        function onQueryChange() {
+            /// <summary>Event handler for when a query input is changed.</summary>
+
+            // Get the selected filter IDs from the inputs.
+            var selectedGroupId = inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.GroupId)'));
+            var selectedDocumentTypeId = inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.DocumentTypeId)'));
+
+            if (isNaN(selectedGroupId) || isNaN(selectedDocumentTypeId)) {
+                // If all filters have not been selected, hide the revision list and message.
+                inputHelpers.hideInput($('#@Html.IdFor(model => model.RevisionId)'));
+                $('#no-documents-alert').addClass('hide');
+            } else {
+                // All filters have been selected, prepare to query the server.
+                inputHelpers.disableForm($('#@formId'));
+
+                // Empty revision input and show processing message.
+                $("#@Html.IdFor(model => model.RevisionId)").html('<option>Processing...</option>');
+                $('#no-documents-alert').addClass('hide');
+                inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.RevisionId)"));
+
+                // Query the server.
+                $.post("@Url.Action("GetReferenceableRevisions")", createQueryRequestObject())
+                    .success(onQuerySuccess)
+                    .fail(function() { alert('An error has occurred. Please refresh the page and try again.'); });
+            }
+        }
+
+        function createQueryRequestObject() {
+            /// <summary>Creates a JSON object containing query data to send to the server.</summary>
+            /// <returns type="Object">JSON object containing query data.</returns>
+
+            return {
+                @nameof(ReferenceableRevisionQueryModel.AgendaItemId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.RecordAgendaItemId)')),
+                @nameof(ReferenceableRevisionQueryModel.GroupId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.GroupId)')),
+                @nameof(ReferenceableRevisionQueryModel.DocumentTypeId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.DocumentTypeId)'))
+            };
+        }
+
+        function onQuerySuccess(response) {
+            /// <summary>Event handler for when a query to the server is successful.</summary>
+
+            if (response.length === 0) {
+                inputHelpers.hideInput($("#@Html.IdFor(model => model.RevisionId)"));
+                $('#no-documents-alert').removeClass('hide');
+            } else {
+                $("#@Html.IdFor(model => model.RevisionId)").html('<option></option>');
+                $.each(response, function (index, item) {
+                    var revisionOption = $('<option/>')
+                        .val(item.Id)
+                        .text(item.DocumentNumberForRevision);
+                    $("#@Html.IdFor(model => model.RevisionId)").append(revisionOption);
+                });
+            }
+
+            inputHelpers.enableForm($('#@formId'));
+        }
+
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+
+            $('#ajaxModal').modal('hide');
+            loadRecordReferencePanel();
+        }
+    </script>
+}
