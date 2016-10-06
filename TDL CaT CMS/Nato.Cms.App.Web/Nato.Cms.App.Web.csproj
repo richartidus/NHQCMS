@@ -198,6 +198,8 @@
     <Compile Include="Controllers\OfficeSymbolController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
+    <Compile Include="Extensions\AjaxModalSize.cs" />
+    <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
     <Compile Include="Extensions\HtmlHelperExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
