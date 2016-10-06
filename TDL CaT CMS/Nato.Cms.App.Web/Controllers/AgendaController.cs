@@ -394,6 +394,40 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to create a new <see cref="AgendaReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAgendaReferenceModal(NewAgendaReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newAgendaReference = new NewAgendaReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaReferenceService.Save(newAgendaReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewAgendaReferenceViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAgendaReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Gets a list of <see cref="Revision"/> that can be added as a reference.
         /// </summary>
         /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>

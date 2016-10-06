@@ -213,7 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<AgendaItem>().Save(agendaItem);
 
                     // references.
-                    var nextPosition = AgendaItem.StartingActionPosition;
+                    var nextPosition = AgendaItem.StartingActionReferencePosition;
                     foreach (var reference in reportAgendaItem.ReportReferences
                         .Where(r => r.State == AgendaItemElementState.Open)
                         .OrderBy(reference => reference.Position))
@@ -229,7 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // actions.
-                    nextPosition = AgendaItem.StartingActionPosition;
+                    nextPosition = AgendaItem.StartingActionReferencePosition;
                     foreach (var action in reportAgendaItem.ReportActions
                         .Where(r => r.State == AgendaItemElementState.Open)
                         .OrderBy(action => action.Position))
