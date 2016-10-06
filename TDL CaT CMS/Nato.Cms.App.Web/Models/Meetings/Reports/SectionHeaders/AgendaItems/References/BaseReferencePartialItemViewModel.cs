@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
@@ -50,6 +51,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// <summary>
         /// Gets the document number of the references <see cref="Revision"/>.
         /// </summary>
+        [DisplayName("Document Number")]
         public string DocumentNumber { get; private set; }
     }
 }
