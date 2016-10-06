@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -22,6 +23,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -372,6 +374,62 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaReferenceService.SwapPositions(referenceA, referenceB);
 
             return AgendaReferencePanel(referenceA.AgendaAgendaItem.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="AgendaReference"/>.
+        /// </summary>
+        /// <param name="agendaAgendaItemId">
+        /// ID of the <see cref="AgendaItem"/> to raise the <see cref="AgendaReference"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="AgendaReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAgendaReferenceModal(int agendaAgendaItemId)
+        {
+            var viewModel = new NewAgendaReferenceViewModelBuilder(UnitOfWork)
+                .SetAgendaAgendaItem(_agendaAgendaItemService.Get(agendaAgendaItemId))
+                .Build();
+            return PartialView("_NewAgendaReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_agendaReferenceService.GetReferenceableRevisions(group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
         }
 
         /// <summary>

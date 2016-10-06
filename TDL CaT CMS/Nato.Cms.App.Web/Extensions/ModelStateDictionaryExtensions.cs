@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Extensions
@@ -19,6 +20,22 @@ namespace Nato.Cms.App.Web.Extensions
             {
                 modelStateDictionary.AddModelError(modelError.Key, modelError.Value);
             }
+        }
+
+        /// <summary>
+        /// Gets only errors from the <see cref="ModelStateDictionary"/>.
+        /// </summary>
+        /// <param name="modelStateDictionary">Dictionary to get errors from.</param>
+        /// <returns>Dictionary of errors.</returns>
+        /// <remarks>Based on http://stackoverflow.com/a/2846481 answer.</remarks>
+        public static IEnumerable<KeyValuePair<string, string[]>> GetErrors(
+            this ModelStateDictionary modelStateDictionary)
+        {
+            return modelStateDictionary.ToDictionary(
+                modelStateDictionaryItem => modelStateDictionaryItem.Key,
+                modelStateDictionaryItem => modelStateDictionaryItem.Value.Errors
+                    .Select(e => e.ErrorMessage).ToArray())
+                    .Where(m => m.Value.Any());
         }
     }
 }

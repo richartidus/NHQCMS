@@ -1,5 +1,6 @@
-﻿using System;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
@@ -11,39 +12,38 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
     public class NewAgendaReferenceViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NewAgendaReferenceViewModel"/> class.
-        /// </summary>
-        /// <param name="agendaItemRaisingAgainst">
-        /// <see cref="AgendaItem"/> the new reference will be raised against.
-        /// </param>
-        public NewAgendaReferenceViewModel(AgendaItem agendaItemRaisingAgainst)
-        {
-            if (agendaItemRaisingAgainst == null)
-            {
-                throw new ArgumentNullException(nameof(agendaItemRaisingAgainst));
-            }
-
-            AgendaItemId = agendaItemRaisingAgainst.Id;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="NewAgendaReferenceViewModel"/> class.
-        /// </summary>
-        /// <remarks>Parameterless constructor for MVC model binding.</remarks>
-        public NewAgendaReferenceViewModel()
-        {
-        }
-
-        /// <summary>
         /// Gets or sets the ID of the <see cref="AgendaItem"/> that the reference will be raised against.
         /// </summary>
         [Required]
-        public int AgendaItemId { get; set; }
+        public int AgendaAgendaItemId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="Group"/> to filter by.
+        /// </summary>
+        [DisplayName("Group")]
+        public int? GroupId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list of <see cref="Group"/>s that a user can filter <see cref="Document"/>s by.
+        /// </summary>
+        public SelectList Groups { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentType"/> that will be filtered by.
+        /// </summary>
+        [DisplayName("Document Type")]
+        public int? DocumentTypeId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list of <see cref="DocumentType"/>s that a user can filter <see cref="Document"/>s by.
+        /// </summary>
+        public SelectList DocumentTypes { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Revision"/> that will be referenced.
         /// </summary>
         [Required]
+        [DisplayName("Revision")]
         public int? RevisionId { get; set; }
     }
 }
