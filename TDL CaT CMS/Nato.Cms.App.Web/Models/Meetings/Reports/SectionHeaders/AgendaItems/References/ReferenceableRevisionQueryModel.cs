@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
-namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
 {
     /// <summary>
     /// View model for querying a list of <see cref="Revision"/>s that can be used within
@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// Gets or sets the ID of the <see cref="AgendaItem"/> that the reference will be raised against.
         /// </summary>
         [Required]
-        public int? AgendaAgendaItemId { get; set; }
+        public int? AgendaItemId { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Group"/> to filter <see cref="Revision"/>s by.
