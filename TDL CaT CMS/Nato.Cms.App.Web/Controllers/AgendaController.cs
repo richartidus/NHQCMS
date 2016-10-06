@@ -362,7 +362,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="referenceAId">Id of the first <see cref="AgendaAction"/> to swap.</param>
         /// <param name="referenceBId">Id of the second <see cref="AgendaAction"/> to swap.</param>
-        /// <returns><see cref="AgendaActionPanel"/> with updated positions.</returns>
+        /// <returns><see cref="AgendaReferencePanel"/> with updated positions.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.AgendaReferenceId)]
