@@ -160,7 +160,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             return new ReleasabilityMembersViewModelModal()
             {
                 Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
+                    _changeProposal.Releasability,
                     _unitOfwork.GetRepository<Community>().GetNatoCommunity(),
                     _currentUser.Nationality)
             };
