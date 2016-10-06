@@ -107,7 +107,8 @@
                             "UpdateDocumentDetailsModal",
                             "Documents",
                             new { id = Model.Id },
-                            new { @class = "btn btn-default" })
+                            new { @class = "btn btn-default" },
+                            AjaxModalSize.Large)
         }
 
         @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
