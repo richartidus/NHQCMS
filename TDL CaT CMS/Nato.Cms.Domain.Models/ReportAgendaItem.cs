@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Models
         /// <see cref="BaseAction.Position"/> to use for the first <see cref="RecordAction"/> added to
         /// <see cref="ReportActions"/>.
         /// </summary>
-        private const int StartingActionPosition = 1;
+        private const int StartingActionReferencePosition = 1;
 
         /// <summary>
         /// Member variable for <see cref="Name"/>
@@ -138,7 +138,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Number to use for a new <see cref="RecordAction"/> within this item.</returns>
         public int GetNextActionPosition()
         {
-            var nextActionPosition = StartingActionPosition;
+            var nextActionPosition = StartingActionReferencePosition;
 
             if (ReportActions.Any())
             {
@@ -146,6 +146,23 @@ namespace Nato.Cms.Domain.Models
             }
 
             return nextActionPosition;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="BaseReference.Position"/> for a new reference being added to
+        /// <see cref="ReportReferences"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="RecordReference"/> within this item.</returns>
+        public int GetNextReferencePosition()
+        {
+            var nextReferencePosition = StartingActionReferencePosition;
+
+            if (ReportReferences.Any())
+            {
+                nextReferencePosition = ReportReferences.Max(agendaReference => agendaReference.Position) + 1;
+            }
+
+            return nextReferencePosition;
         }
     }
 }
