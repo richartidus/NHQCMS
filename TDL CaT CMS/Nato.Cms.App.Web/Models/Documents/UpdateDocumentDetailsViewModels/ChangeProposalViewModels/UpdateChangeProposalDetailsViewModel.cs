@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels
@@ -86,5 +87,18 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// Gets or sets the <see cref="ConfigurationItemEdition"/> entities available for the current configuration item.
         /// </summary>
         public SelectList ConfigurationItemEditions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected communities/nations for Originators Choice (if selected as a releasability).
+        /// </summary>
+        [DisplayName("Originators Choice")]
+        public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
+            = new ReleasabilityMembersViewModelModal();
+
+        /// <summary>
+        /// Gets or sets the Originators choice releasability.
+        /// </summary>
+        /// <remarks>Used in JS to work out when Originators Choice has been selected.</remarks>
+        public Releasability OriginatorsChoiceReleasability { get; set; }
     }
 }
