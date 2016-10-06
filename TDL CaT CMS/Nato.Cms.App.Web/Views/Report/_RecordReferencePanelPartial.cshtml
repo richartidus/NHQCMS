@@ -61,6 +61,13 @@ else
                             }
                         </div>
                         @Ajax.ModalLink(
+                            "Comment",
+                            "Update Meeting Comments",
+                            "CommentRecordReferenceModal",
+                            "Report",
+                            new { id = recordReference.Id },
+                            new { @class = "btn btn-default" })
+                        @Ajax.ModalLink(
                             "Delete",
                             "Delete Reference",
                             "DeleteRecordReferenceModal",
