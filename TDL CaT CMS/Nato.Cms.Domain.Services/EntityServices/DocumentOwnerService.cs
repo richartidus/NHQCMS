@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -14,12 +16,71 @@ namespace Nato.Cms.Domain.Services.EntityServices
         where T : DocumentOwner
     {
         /// <summary>
+        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentOwnerService{T}"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work, for interaction with the database.</param>
-        public DocumentOwnerService(UnitOfWork unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public DocumentOwnerService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(unitOfWork)
         {
+            if (sharePointWebService == null)
+            {
+                throw new ArgumentNullException(nameof(sharePointWebService));
+            }
+
+            _sharePointWebService = sharePointWebService;
+        }
+
+        /// <summary>
+        /// Create a new <see cref="DocumentOwner"/>, with associated SharePoint site.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to save.</param>
+        public void Create(T documentOwner)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    Save(documentOwner);
+                    _sharePointWebService.CreateDocumentOwnerWeb(documentOwner);
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Updates a <see cref="DocumentOwner"/>, with associated SharePoint site.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to update.</param>
+        /// <param name="currentName">The current name of <see cref="DocumentOwner"/>.</param>
+        public void Update(T documentOwner, string currentName)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    Save(documentOwner);
+                    _sharePointWebService.RenameDocumentOwnerWeb(documentOwner, currentName);
+
+                    transaction.Commit();
+                }
+                catch (Exception e)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         /// <summary>

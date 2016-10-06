@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
@@ -18,8 +17,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Initializes a new instance of the <see cref="SupportStaffService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        public SupportStaffService(UnitOfWork unitOfWork)
-            : base(unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public SupportStaffService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+            : base(unitOfWork, sharePointWebService)
         {
         }
 
@@ -64,30 +64,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public bool SupportStaffIsAssignedToGroup(Group group, SupportStaff supportStaff)
         {
             return group != null && group.SupportStaff.Id == supportStaff.Id;
-        }
-
-        /// <summary>
-        /// Saves changes to a new or modified <see cref="SupportStaff"/> to the repository.
-        /// </summary>
-        /// <param name="supportStaff">The new or modified entity.</param>
-        /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
-        public void Save(SupportStaff supportStaff, ISharePointWebService sharePointWebService)
-        {
-            using (var transaction = Repository.BeginTransaction())
-            {
-                try
-                {
-                    Save(supportStaff);
-                    sharePointWebService.CreateDocumentOwnerWeb(supportStaff);
-
-                    transaction.Commit();
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
         }
     }
 }

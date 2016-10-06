@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.RequestAccessService;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
@@ -46,23 +47,31 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AccessRequestWorkflowFactory _accessRequestFactory;
 
         /// <summary>
+        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RequestAccessController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
         /// <param name="unitOfWork">Repositories to use for data access.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
+        /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         public RequestAccessController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
-            IMailHandler mailHandler)
+            IMailHandler mailHandler,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _accessRequestFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
             _requestAccessService = new RequestAccessService(unitOfWork);
             _urlService = urlService;
             _mailHandler = mailHandler;
+            _sharePointWebService = sharePointWebService;
         }
 
         /// <summary>
@@ -86,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
-            var validationResult = new AccessRequestValidator(model, UnitOfWork).Validate();
+            var validationResult = new AccessRequestValidator(model, UnitOfWork, _sharePointWebService).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
             {
@@ -248,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            var viewModelBuilder = new AccessRequestViewModelBuilder(UnitOfWork);
+            var viewModelBuilder = new AccessRequestViewModelBuilder(UnitOfWork, _sharePointWebService);
             viewModelBuilder.SetViewModel(model);
 
             return viewModelBuilder.Build();

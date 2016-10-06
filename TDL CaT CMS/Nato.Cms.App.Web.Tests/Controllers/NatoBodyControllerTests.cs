@@ -219,7 +219,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void UpdateActionSucessRedirects_Test()
         {
             var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
-            var natoBodyRepo = new Mock<GenericRepository<NatoBody>>();
+            var natoBodyRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(new[] { AlliedCommandTransformationDomainModel });
             natoBodyRepo.Setup(r => r.Save(It.IsAny<NatoBody>()));
 
             _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
@@ -256,7 +256,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             DocumentOwner savedDomainModel = null;
 
             var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
-            var natoBodyRepo = new Mock<GenericRepository<NatoBody>>();
+            var natoBodyRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(new[] { AlliedCommandTransformationDomainModel });
             natoBodyRepo.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Callback<DocumentOwner>(nb => savedDomainModel = nb);
             _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);

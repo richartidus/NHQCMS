@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateMovementRecord(MovementRecordViewModel viewModel, Meeting meeting)
         {
-            var previousMeeting = GetPreviousMeeting(meeting);
+            var previousMeeting = meeting.PreviousMeeting;
 
             var changeProposals = GetChangeProposalsForMovementRecord(meeting)
                 .OrderBy(cp => cp.DocumentNumber);
@@ -344,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Change proposals for movement record</returns>
         internal IEnumerable<ChangeProposal> GetChangeProposalsForMovementRecord(Meeting meeting)
         {
-            var previousMeeting = GetPreviousMeeting(meeting);
+            var previousMeeting = meeting.PreviousMeeting;
 
             var changeProposalsOfInterest = GetRepository<ChangeProposal>()
                 .Get(
@@ -435,44 +435,27 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Determines what the last section a cp was in at a meeting
+        /// Determines the last section <see cref="Movement"/> for a <see cref="ChangeProposal"/> at a particular <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="changeProposal"></param>
-        /// <param name="meeting"></param>
-        /// <returns></returns>
-        private Movement GetLastSectionMovementAtMeetingForChangeProposal(
-            ChangeProposal changeProposal,
-            Meeting meeting)
+        /// <param name="changeProposal">The <see cref="ChangeProposal"/> to lookup.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> to lookup.</param>
+        /// <returns>The last section <see cref="Movement"/> for a <see cref="ChangeProposal"/> at a particular <see cref="Meeting"/>.</returns>
+        private Movement GetLastSectionMovementAtMeetingForChangeProposal(ChangeProposal changeProposal, Meeting meeting)
         {
-            var movements = changeProposal.Movements.Where(m => m.Meeting.End <= meeting.End);
+            var lastMovement = default(Movement);
 
-            return GetLastSectionMovementFromMovements(movements);
-        }
+            // Ensure we have a valid meeting.
+            if (meeting != null)
+            {
+                // Fetch the movements that have occurred before the meeting end date, order by moved time/section ordering then return the first.
+                lastMovement = changeProposal.Movements
+                    .Where(movement => movement.Meeting.End <= meeting.End)
+                    .OrderByDescending(m => m.MovedTime)
+                    .ThenByDescending(m => m.Section.MovementOrder)
+                    .FirstOrDefault();
+            }
 
-        /// <summary>
-        /// Determines the last section movement in a list of section movements
-        /// </summary>
-        /// <param name="movements">Movements to select from</param>
-        /// <returns></returns>
-        private Movement GetLastSectionMovementFromMovements(IEnumerable<Movement> movements)
-        {
-            return movements.OrderByDescending(m => m.MovedTime)
-                .ThenByDescending(m => m.Section.MovementOrder)
-                .FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Given a meeting, return the previous meeting.
-        /// </summary>
-        /// <param name="meeting">The meeting to find the previous meeting from.</param>
-        /// <returns>The previous meeting to the given meeting.</returns>
-        private Meeting GetPreviousMeeting(Meeting meeting)
-        {
-            var previousMeeting = GetRepository<Meeting>()
-                .Get(m => m.Start < meeting.Start)
-                .OrderByDescending(x => x.Start)
-                .First();
-            return previousMeeting;
+            return lastMovement;
         }
     }
 }

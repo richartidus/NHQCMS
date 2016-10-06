@@ -135,6 +135,41 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Renames the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="updatedDocumentOwner">The updated <see cref="DocumentOwner"/>.</param>
+        /// <param name="currentName">The title of the existing SharePoint site to rename.</param>
+        public void RenameDocumentOwnerWeb(DocumentOwner updatedDocumentOwner, string currentName)
+        {
+            // Has the name been updated?
+            if (currentName != updatedDocumentOwner.Name)
+            {
+                // Get container where the Web is located.
+                var containerWeb = GetContainerWeb(updatedDocumentOwner.GetType());
+               _sharePointContext.Load(containerWeb, web => web.Webs);
+                _sharePointContext.ExecuteQuery();
+
+                // Fetch the current Web to update.
+                var documentOwnerWeb = containerWeb.Webs.First(web => web.Title == currentName);
+
+                // Make sure renamed Web doesn't already exist.
+                if (containerWeb.Webs.Any(web => web.Title == updatedDocumentOwner.Name))
+                {
+                    throw new DocumentOwnerWebExistsException(updatedDocumentOwner.Name);
+                }
+
+                // Update the details.
+                documentOwnerWeb.Title = updatedDocumentOwner.Name;
+                documentOwnerWeb.ServerRelativeUrl = SharePointHelper.GetUrlOfString(updatedDocumentOwner.Name);
+                documentOwnerWeb.Description = $"Site for {updatedDocumentOwner.Name} draft documents within the NATO CMS application.";
+
+                // Apply the update.
+                documentOwnerWeb.Update();
+                _sharePointContext.ExecuteQuery();
+            }
+        }
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> to get the web for.</param>

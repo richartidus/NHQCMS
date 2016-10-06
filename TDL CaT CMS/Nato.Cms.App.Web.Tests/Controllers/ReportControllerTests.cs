@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -60,7 +61,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
             var expected =
@@ -83,7 +85,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var reportViewModel = new ReportViewModel { Id = 123456789 };
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
 
@@ -107,7 +110,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -131,7 +135,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -155,7 +160,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -186,7 +192,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -217,7 +224,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -267,7 +275,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockReportAgendaItems.Object);
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.GetAgendaItems(reportSectionHeaderViewModel).Data);
             var expected =
