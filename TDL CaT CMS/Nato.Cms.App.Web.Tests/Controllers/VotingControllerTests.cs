@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
-            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCapabilityTeamSetup().Object)
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockAccountSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object)
@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
-            var groupRepo = new Mock<GenericRepository<CapabilityTeam>>();
+            var groupRepo = new Mock<GenericRepository<Group>>();
             groupRepo.Setup(repo => repo.Get(It.IsAny<int>()))
                 .Throws(new EntityNotFoundException("Could not find group"));
 

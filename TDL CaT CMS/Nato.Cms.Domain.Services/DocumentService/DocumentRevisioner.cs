@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <exception cref="CannotReviseDocumentException">Thrown if the group does not exist.</exception>
         private Meeting GetCurrentMeeting(CapabilityTeamDocument document)
         {
-            var documentGroup = document.SubmittedTo() as CapabilityTeam;
+            var documentGroup = document.SubmittedTo();
 
             try
             {

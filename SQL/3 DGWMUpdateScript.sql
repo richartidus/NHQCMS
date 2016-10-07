@@ -1,14 +1,6 @@
 /* ***********************************************************************************************************************************
 This SQL script updates the CMS database to be usable with the DGWM extensions work
 *********************************************************************************************************************************** */
--- Update GroupTypes from  CaT--------------------------------------------------------------------------------------------------------
-BEGIN
-    UPDATE [cms].[dbo].[Group]
-        SET Discriminator = 'NhqGroup'
-    WHERE GroupType != 3;
-END
----------------------------------------------------------------------------------------------------------------------------------------
-
 -- Updates the full name---------------------------------------------------------------------------------------------------------------
 BEGIN
 	--The C3Board
@@ -75,8 +67,8 @@ BEGIN
     --Create the NHQ group  
     SET IDENTITY_INSERT [cms].[dbo].[Group] ON
     
-        INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived","Discriminator", "SupportStaff_Id") VALUES
-            (49, 'NHQC3S', NULL, NULL, 4,0,'NhqGroup',344);
+        INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "Parent_Id", "DocumentPrefix", "GroupType", "Archived", "SupportStaff_Id") VALUES
+            (49, 'NHQC3S', NULL, NULL, 4, 0, 344);
 
     SET IDENTITY_INSERT [cms].[dbo].[Group] OFF
 END

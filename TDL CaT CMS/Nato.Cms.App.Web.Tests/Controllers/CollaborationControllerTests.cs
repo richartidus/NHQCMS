@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 1234,
                 new DateTime(2015, 1, 2),
                 new DateTime(2015, 2, 3),
-                GroupModels.GetValidCapabilityTeam());
+                GroupModels.GetValidGroup());
 
             var classification = new Classification("Test Classification");
 
@@ -231,7 +231,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var account = new Account(1)
             {
                 Status = AccountStatus.Activated,
-                Group = new CapabilityTeam("Test Capability Team")
+                Group = new Group("Test Capability Team")
             };
 
             var nation = NationModels.GetValidNation();

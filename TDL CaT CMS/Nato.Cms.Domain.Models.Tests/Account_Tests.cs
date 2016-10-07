@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void SetGroup_Test()
         {
-            var testGroup = new CapabilityTeam("TestGroup");
+            var testGroup = new Group("TestGroup");
 
             var account = new Account();
 

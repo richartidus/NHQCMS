@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
-            var group = GetRepository<CapabilityTeam>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             if (group != null)
             {
                 try

@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var expectedRoles = new List<AccountRole> { AccountRole.GroupManager };
             var mockWorkflow = GetWorkflowWithMocks();
             var accessRequest = GetSampleAccessRequestNhqc3s();
-            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidCapabilityTeam(), AccountRole.GroupManager, 1);
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup(), AccountRole.GroupManager, 1);
 
             // Act.
             var actualRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var expectedRoles = new List<AccountRole> { AccountRole.GroupManager };
             var mockWorkflow = GetWorkflowWithMocks();
             var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 1);
-            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidCapabilityTeam(), AccountRole.GroupManager, 1);
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup(), AccountRole.GroupManager, 1);
 
             // Act.
             var actualRoles = mockWorkflow.Workflow.GetAvailableRoles(accountUser).ToList();
@@ -245,7 +245,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
-            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidCapabilityTeam(), AccountRole.GroupManager, 1);
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup(), AccountRole.GroupManager, 1);
             var accessRequest = GetSampleAccessRequestNhqc3s();
 
             // Act.
@@ -527,7 +527,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
 
-            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidCapabilityTeam(), AccountRole.GroupManager, 1);
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup(), AccountRole.GroupManager, 1);
 
             var accessRequest = GetSampleAccessRequestNhqc3s();
 
@@ -870,7 +870,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
 
-            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidCapabilityTeam(), AccountRole.GroupManager, 1);
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup(), AccountRole.GroupManager, 1);
 
             var accessRequest = GetSampleAccessRequestNhqc3s();
 

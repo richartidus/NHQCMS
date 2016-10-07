@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
         public void GetBySupportStaff_MatchingGroup_Returns()
         {
             var sampleSupportStaff = DocumentOwnerModels.GetValidSupportStaff();
-            var expectedGroup = GroupModels.GetValidCapabilityTeam();
+            var expectedGroup = GroupModels.GetValidGroup();
             expectedGroup.SupportStaff = sampleSupportStaff;
             var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                 new List<Group> { expectedGroup });
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
         [TestMethod]
         public void GetJoinable_NonJoinable_Ignored()
         {
-            var nonJoinableGroup = GroupModels.GetValidCapabilityTeam();
+            var nonJoinableGroup = GroupModels.GetValidGroup();
 
             // Make group un-joinable by removing all accounts.
             nonJoinableGroup.Accounts = new List<Account>();
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
         [TestMethod]
         public void GetJoinable_Joinable_Returns()
         {
-            var joinableGroup = GroupModels.GetValidCapabilityTeam();
+            var joinableGroup = GroupModels.GetValidGroup();
 
             // Add a manager account to the group to make it joinable.
             var managerAccount = AccountModels.GetValidAccount();

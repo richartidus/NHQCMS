@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object, MockObject.Get<ISharePointWebService>());
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
-            var group = new CapabilityTeam("Test Group", 1)
+            var group = new Group("Test Group", 1)
             {
                 SupportStaff = supportStaff
             };
@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object, MockObject.Get<ISharePointWebService>());
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
-            var group = new CapabilityTeam("Test Group", 1)
+            var group = new Group("Test Group", 1)
             {
                 SupportStaff = new SupportStaff("Different Support Staff", "DSS", 2)
             };
@@ -118,7 +118,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var groupsWithSupportStaff = new List<Group>
             {
-                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
+                new Group("Test Group", 1) { SupportStaff = supportStaff }
             };
 
             return groupsWithSupportStaff;

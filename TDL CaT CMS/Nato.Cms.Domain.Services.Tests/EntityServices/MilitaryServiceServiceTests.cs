@@ -2,7 +2,6 @@
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -53,11 +52,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void SaveMilitaryService_GivenAbbreviationThatExists_ThrowsModelStateException()
         {
-            var militaryServiceToSave = new MilitaryServiceViewModel { Id = 1, Name = "Test Service", Abbreviation = "PO" };
+            var militaryServiceToSave = new MilitaryService("Test Service", "PO", 1);
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             try
             {
-                service.Save(militaryServiceToSave.ToDomainModel());
+                service.Save(militaryServiceToSave);
                 Assert.Fail("Invalid Model Exception not thrown.");
             }
             catch (ModelInvalidException ex)
@@ -73,11 +72,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void SaveMilitaryService_GivenNameThatExists_ThrowsModelStateException()
         {
-            var militaryServiceToSave = new MilitaryServiceViewModel { Id = 1, Abbreviation = "BL", Name = "Test Service B" };
+            var militaryServiceToSave = new MilitaryService("Test Service B", "BL", 1);
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             try
             {
-                service.Save(militaryServiceToSave.ToDomainModel());
+                service.Save(militaryServiceToSave);
                 Assert.Fail("Invalid Model Exception not thrown.");
             }
             catch (ModelInvalidException ex)
@@ -93,13 +92,13 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void SaveMilitaryService_GivenService_ServiceContainsProperty()
         {
             var savedMilitaryService = default(MilitaryService);
-            var militaryServiceToSave = new MilitaryServiceViewModel { Id = 5, Name = "Test Service", Abbreviation = "TE" };
+            var militaryServiceToSave = new MilitaryService("Test Service", "TE", 5);
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             _mockUnitOfWork
                 .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>()))
                 .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
-            service.Save(militaryServiceToSave.ToDomainModel());
+            service.Save(militaryServiceToSave);
 
             Assert.AreEqual(savedMilitaryService.Id, militaryServiceToSave.Id);
             Assert.AreEqual(savedMilitaryService.Name, militaryServiceToSave.Name);
@@ -113,10 +112,10 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Archive_GivenMilitaryService_SaveAsArchived()
         {
-            var militaryServiceToSave = new MilitaryServiceViewModel { Id = 5, Name = "Test Service", Abbreviation = "TE" };
+            var militaryServiceToSave = new MilitaryService("Test Service", "TE", 5);
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
 
-            service.Archive(militaryServiceToSave.ToDomainModel());
+            service.Archive(militaryServiceToSave);
 
             _mockMilitaryServiceRepo.Verify(
                 repo => repo
@@ -130,10 +129,10 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void UnArchive_GivenMilitaryService_SaveAsArchived()
         {
-            var militaryServiceToSave = new MilitaryServiceViewModel { Id = 5, Name = "Test Service", Abbreviation = "TE" };
+            var militaryServiceToSave = new MilitaryService("Test Service", "TE", 5);
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
 
-            service.Archive(militaryServiceToSave.ToDomainModel(), false);
+            service.Archive(militaryServiceToSave, false);
 
             _mockMilitaryServiceRepo.Verify(
                 repo => repo

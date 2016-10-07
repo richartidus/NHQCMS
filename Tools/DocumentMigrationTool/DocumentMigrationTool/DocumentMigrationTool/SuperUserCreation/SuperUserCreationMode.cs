@@ -59,7 +59,7 @@ namespace DocumentMigrationTool.SuperUserCreation
                 {
                     Approved = true,
                     User = userBeingCreated,
-                    Group = Repositories.GetRepository<CapabilityTeam>().Get(group => group.Name == "TDL CaT").First(),
+                    Group = Repositories.GetRepository<Group>().Get(group => group.Name == "TDL CaT").First(),
                     Role = AccountRole.GroupManager,
                     Status = AccountStatus.Activated,
                     RecieveEmailNotifications = true

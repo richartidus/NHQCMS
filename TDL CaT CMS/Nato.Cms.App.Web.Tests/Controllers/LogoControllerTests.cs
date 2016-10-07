@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
         private Mock<GenericRepository<Account>> GetMockedAccount()
         {
-            return MockAccount(new CapabilityTeam("Test Group", 1));
+            return MockAccount(new Group("Test Group", 1));
         }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// </summary>
         /// <param name="group">Group of the account</param>
         /// <returns>Mocked Account object</returns>
-        private static Mock<GenericRepository<Account>> MockAccount(CapabilityTeam group)
+        private static Mock<GenericRepository<Account>> MockAccount(Group group)
         {
             var mockAccount = new Mock<GenericRepository<Account>>();
             mockAccount.Setup(setup => setup.Get(false))
@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidCapabilityTeam);
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidGroup);
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 

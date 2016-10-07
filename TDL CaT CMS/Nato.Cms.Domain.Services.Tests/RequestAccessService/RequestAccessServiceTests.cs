@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(new NhqGroup("Test Group", 0), null);
+            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(new Group("Test Group", 0), null);
 
             Assert.IsFalse(groupHasUsers);
         }
@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         public void GroupHasUsers_GivenNationAndGroupWithCorrectSample_ReturnsTrue()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            var group = new NhqGroup("New Test Group", 5);
+            var group = new Group("New Test Group", 5);
             var nation = new Nation("Test Nation");
 
             var user = new User(1)
@@ -80,7 +80,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         public void GroupHasUsers_GivenNationAndGroupWithIncorrectSample_ReturnsFalse()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            var group = new NhqGroup("New Test Group", 3);
+            var group = new Group("New Test Group", 3);
             var nation = new Nation("Test Nation");
 
             var user = new User(1)
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-               GetTestAccount(new NhqGroup("Another Test Group", 6), user, AccountStatus.Activated)
+               GetTestAccount(new Group("Another Test Group", 6), user, AccountStatus.Activated)
             };
 
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         public void GroupHasUsers_GivenNationAndGroupWithCorrectSampleHoD_ReturnsFalse()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            var group = new NhqGroup("New Test Group", 3);
+            var group = new Group("New Test Group", 3);
             var nation = new Nation("Test Nation");
 
             var user = new User(1)

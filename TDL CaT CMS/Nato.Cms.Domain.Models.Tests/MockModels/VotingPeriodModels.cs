@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 new DateTime(2010, 6, 1),
                 new DateTime(2010, 6, 15),
                 new DateTime(2010, 6, 8),
-                GroupModels.GetValidCapabilityTeam().Id);
+                GroupModels.GetValidGroup().Id);
         }
     }
 }

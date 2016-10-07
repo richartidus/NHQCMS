@@ -1,8 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models.Converters;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -45,11 +45,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 Abbreviation = "5511"
             };
-            var group = new CapabilityTeam("TDL CaT");
-            ci.SetGroup(group);
-            ci.AddEdition(CreateConfigurationItemEdition(1, "Edition 3"));
-            ci.AddEdition(CreateConfigurationItemEdition(2, "Edition 2"));
-            ci.AddEdition(CreateConfigurationItemEdition(3, "Edition 1"));
+            var group = new Group("TDL CaT");
+            ci.Group = group;
 
             return ci;
         }

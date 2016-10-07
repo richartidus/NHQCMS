@@ -73,8 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             var errorMessage =
                 "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
 
-            if (viewModel.Meeting.Group is CapabilityTeam &&
-                GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
+            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
             {
                 result = View("CloseMeeting", viewModel);
             }
@@ -98,13 +97,10 @@ namespace Nato.Cms.App.Web.Controllers
                             GetRepository<Meeting>().Save(newMeeting);
 
                             var votingPeriodViewModel = new VotingPeriodViewModel(newMeeting);
-                            if (viewModel.Meeting.Group is CapabilityTeam)
-                            {
-                                votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
-                                votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
-                                votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
-                                viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
-                            }
+                            votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
+                            votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
+                            votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
+                            viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
 
                             result = View("Success", viewModel);
                             transaction.Commit();
@@ -336,11 +332,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
-
-            if (meeting.Group is CapabilityTeam)
-            {
-                viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
-            }
+            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
@@ -368,25 +360,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var changeProposalsWithNoMovementsThisMeeting = new List<ChangeProposal>();
 
-            if (meeting.Group is CapabilityTeam)
+            // Get the voting period for the meeting
+            var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == meeting.Id)
+                .FirstOrDefault();
+
+            // Get all vote-able change proposals for a meeting
+            var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
+
+            // Check all change proposals for a movement record.
+            foreach (var changeProposal in votableChangeProposalsForAMeeting)
             {
-                // get the voting period for the meeting
-                var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
-                    .Get(vp => vp.Meeting.Id == meeting.Id)
-                    .FirstOrDefault();
-
-                // get all vote-able change proposals for a meeting
-                var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
-
-                // check all change proposals for a movement record.
-                foreach (var changeProposal in votableChangeProposalsForAMeeting)
+                var movementsThisMeeting = changeProposal.Movements
+                    .Where(m => m.Meeting.Id == meeting.Id);
+                if (movementsThisMeeting.Count() == 0)
                 {
-                    var movementsThisMeeting = changeProposal.Movements
-                        .Where(m => m.Meeting.Id == meeting.Id);
-                    if (movementsThisMeeting.Count() == 0)
-                    {
-                        changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
-                    }
+                    changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
                 }
             }
 

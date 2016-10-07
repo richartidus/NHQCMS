@@ -2,7 +2,6 @@
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -59,7 +58,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             try
             {
                 officeSymbolService.Save(officeSymbol);
-                Assert.Fail($"{nameof(ModelStateException)} was not thrown.");
+                Assert.Fail($"{nameof(ModelInvalidException)} was not thrown.");
             }
             catch (ModelInvalidException modelInvalidException)
             {
@@ -111,7 +110,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             try
             {
                 officeSymbolService.Save(officeSymbol);
-                Assert.Fail($"{nameof(ModelStateException)} was not thrown.");
+                Assert.Fail($"{nameof(ModelInvalidException)} was not thrown.");
             }
             catch (ModelInvalidException modelInvalidException)
             {

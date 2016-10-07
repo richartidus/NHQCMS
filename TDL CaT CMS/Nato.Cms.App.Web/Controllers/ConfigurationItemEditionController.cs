@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ConfigurationItemEdition ConvertToDomainModel(ConfigurationItemEditionViewModel item)
         {
             var edition = new ConfigurationItemEdition(item.Id, item.Name);
-            edition.SetConfigurationItem(GetRepository<ConfigurationItem>().Get(item.ConfigurationItemId));
+            edition.ConfigurationItem = GetRepository<ConfigurationItem>().Get(item.ConfigurationItemId);
             return edition;
         }
 

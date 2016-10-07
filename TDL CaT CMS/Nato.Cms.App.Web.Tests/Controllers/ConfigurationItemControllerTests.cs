@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// Sample group for use in unit tests
         /// </summary>
-        private CapabilityTeam m_SampleGroup { get; set; }
+        private Group m_SampleGroup { get; set; }
 
         /// <summary>
         /// Sample nation for use in tests
@@ -44,12 +44,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestInitialize]
         public void InitialiseTests()
         {
-            m_SampleGroup = UnitOfWorkMocker.MockCapabilityTeamSetup().Object.Get(1);
+            m_SampleGroup = UnitOfWorkMocker.MockGroupSetup().Object.Get(1);
             m_SampleCustodian = UnitOfWorkMocker.MockNationSetup().Object.Get(1);
             unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
             PrepareSampleConfigurationItemRepository();
             PrepareSampleNationRepository();
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockCapabilityTeamSetup().Object);
+            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
         }
 
         /// <summary>
