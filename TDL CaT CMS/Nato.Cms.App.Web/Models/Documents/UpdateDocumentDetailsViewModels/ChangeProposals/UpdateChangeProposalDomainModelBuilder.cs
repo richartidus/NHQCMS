@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             else
             {
                 // Create a new Change Proposal with a new document number.
-                constructedChangeProposal = GetNewChangeProposal(existingChangeProposal, revision);
+                constructedChangeProposal = GetNewChangeProposal(existingChangeProposal);
             }
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
@@ -112,33 +112,22 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// Create a new Change Proposal object, with a new Document Number,
         /// </summary>
         /// <param name="existingChangeProposal">The existing change proposal to construct the change proposal from.</param>
-        /// <param name="existingRevision">The existing revision for the <see cref="ChangeProposal"/>.</param>
         /// <returns>A new Change Proposal object, with a new Document Number.</returns>
-        private ChangeProposal GetNewChangeProposal(ChangeProposal existingChangeProposal, Revision existingRevision)
+        private ChangeProposal GetNewChangeProposal(ChangeProposal existingChangeProposal)
         {
             var documentNumberGenerator = new ChangeProposalNumberGenerator(_unitOfWork);
-            var changeProposalType = _unitOfWork.GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
             var proposalType = existingChangeProposal.IsMultiDocumentChangeProposal ? ChangeProposalType.MultiLink : ChangeProposalType.SingleLink;
             var configurationItem = _unitOfWork.GetRepository<ConfigurationItem>().Get(_changeProposalViewModel.ConfigurationItemId);
             var changeProposalLongNumber = documentNumberGenerator.SetChangeProposalType(proposalType)
-                .SetConfigurationItem(_unitOfWork.GetRepository<ConfigurationItem>().Get(_changeProposalViewModel.ConfigurationItemId))
+                .SetConfigurationItem(configurationItem)
                 .SetMultiDocumentGroup(existingChangeProposal.ChangeProposalGroup as MultiDocumentGroup)
                 .SetMeeting(existingChangeProposal.GetLatestCreatedRevision().Meeting)
                 .SetOriginator(existingChangeProposal.Originator)
                 .GetNumber();
 
-            var changeProposalNumber = documentNumberGenerator.GetNextChangeProposalNumber();
-            var changeProposal = new ChangeProposal(
-                changeProposalLongNumber,
-                existingChangeProposal.Originator,
-                configurationItem,
-                changeProposalNumber,
-                changeProposalType,
-                existingChangeProposal.Id);
+            existingChangeProposal.ChangeDocumentNumber(changeProposalLongNumber);
 
-            changeProposal.Revisions.Add(existingRevision);
-
-            return changeProposal;
+            return existingChangeProposal;
         }
     }
 }
