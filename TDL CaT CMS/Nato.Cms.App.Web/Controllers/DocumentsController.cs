@@ -494,7 +494,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    changeProposalUpdateService.UpdateMetadata(newChangeProposal);
+                    changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
                 }
             }
             catch (ModelInvalidException exception)
