@@ -554,23 +554,5 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-                mockUnitOfWork.Object,
-                MockObject.Get<ISharePointWebService>());
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-                mockUnitOfWork.Object,
-                MockObject.Get<ISharePointWebService>());
     }
 }
