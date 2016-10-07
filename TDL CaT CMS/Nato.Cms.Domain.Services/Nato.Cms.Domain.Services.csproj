@@ -94,6 +94,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="DocumentService\DocumentMetadataUpdateService\ChangeProposalMetadataUpdateService.cs" />
     <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
