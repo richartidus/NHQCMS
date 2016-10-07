@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -208,20 +209,23 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<AgendaItem>().Save(agendaItem);
 
                     // references.
-                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r => r.IsDeleted == false))
+                    var nextPosition = AgendaItem.StartingActionReferencePosition;
+                    foreach (var reference in reportAgendaItem.ReportReferences
+                        .Where(r => r.State == AgendaItemElementState.Open)
+                        .OrderBy(reference => reference.Position))
                     {
-                        var agendaReference = new AgendaReferences
+                        var agendaReference = new AgendaReference
                         {
-                            AgendaItemId = agendaItem.Id,
-                            Position = reference.Order,
-                            RevisionId = reference.RevisionId,
-                            IntroducedAtMeeting = reference.IntroducedAtMeeting
+                            AgendaAgendaItem = agendaItem,
+                            Position = nextPosition++,
+                            Revision = reference.Revision,
+                            CarriedOverFrom = reference
                         };
-                        GetRepository<AgendaReferences>().Save(agendaReference);
+                        GetRepository<AgendaReference>().Save(agendaReference);
                     }
 
                     // actions.
-                    var nextPosition = AgendaItem.StartingActionPosition;
+                    nextPosition = AgendaItem.StartingActionReferencePosition;
                     foreach (var action in reportAgendaItem.ReportActions
                         .Where(r => r.State == AgendaItemElementState.Open)
                         .OrderBy(action => action.Position))

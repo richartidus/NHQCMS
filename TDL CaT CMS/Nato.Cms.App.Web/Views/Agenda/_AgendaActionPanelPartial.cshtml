@@ -91,20 +91,20 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
-        $(".reorder-btn").click(onReorderButtonClick);
+        $("#agendaActionPanel .reorder-btn").click(onAgendaActionReorderButtonClick);
     });
 
-    function disablePanelButtons() {
+    function disableAgendaActionPanelButtons() {
         /// <summary>Disables all buttons / links within the agenda action panel.</summary>
 
         $("#agendaActionPanel").find('a, :button').attr('disabled', 'disabled');
     }
 
-    function onReorderButtonClick() {
+    function onAgendaActionReorderButtonClick() {
         /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
 
         // Disable buttons to prevent further user input.
-        disablePanelButtons();
+        disableAgendaActionPanelButtons();
 
         // Store data related to the clicked button before it is removed from the DOM by a processing message.
         var direction = $(this).data('direction');

@@ -4,6 +4,7 @@ using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
@@ -69,7 +70,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new SupportStaffMap());
             modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
             modelBuilder.Configurations.Add(new ReportAgendaItemMap());
-            modelBuilder.Configurations.Add(new ReportReferencesMap());
             modelBuilder.Configurations.Add(new ReportMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
@@ -78,7 +78,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new ServiceMap());
             modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
-            modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
@@ -108,6 +107,11 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
 
             // Meeting entity configurations
+            // References
+            modelBuilder.Configurations.Add(new BaseReferenceMap());
+            modelBuilder.Configurations.Add(new AgendaReferenceMap());
+            modelBuilder.Configurations.Add(new RecordReferenceMap());
+
             // Actions
             modelBuilder.Configurations.Add(new BaseActionMap());
             modelBuilder.Configurations.Add(new AgendaActionMap());

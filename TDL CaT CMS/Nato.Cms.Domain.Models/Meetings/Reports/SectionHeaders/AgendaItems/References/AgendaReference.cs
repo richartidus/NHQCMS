@@ -1,0 +1,35 @@
+﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
+{
+    /// <summary>
+    /// Model for the References in the Meeting Management Module.
+    /// </summary>
+    public class AgendaReference : BaseReference
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaReference"/> class.
+        /// </summary>
+        /// <param name="id">Database ID for the reference.</param>
+        public AgendaReference(int id = default(int))
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaReference"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
+        protected AgendaReference()
+        {
+        }
+
+        /// <summary>
+        /// Gets the <see cref="Meeting"/> the reference was added to.
+        /// </summary>
+        public override Meeting Meeting => AgendaAgendaItem.Section_Header.Agenda.Meeting;
+
+        /// <summary>
+        /// Gets or sets the <see cref="AgendaItem"/> the reference was added to.
+        /// </summary>
+        public virtual AgendaItem AgendaAgendaItem { get; set; }
+    }
+}

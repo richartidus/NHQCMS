@@ -1,0 +1,135 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.PanelPartial.AgendaReferencePartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">References</h3>
+</div>
+
+@if (Model.AgendaReferences.Any() == false)
+{
+    <div class="panel-body">
+        <p>No references exist for the selected agenda item.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.AgendaReferences.First().Position)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaReferences.First().Group)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaReferences.First().Type)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaReferences.First().DocumentNumber)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody id="agendaReferenceTableContent">
+            @foreach (var agendaReference in Model.AgendaReferences)
+            {
+                <tr data-reference-id="@agendaReference.Id">
+                    <td style="width: 80px;">@Html.DisplayFor(model => agendaReference.Position)</td>
+                    <td>@Html.DisplayFor(model => agendaReference.Group)</td>
+                    <td>@Html.DisplayFor(model => agendaReference.Type)</td>
+                    <td>@Html.DisplayFor(model => agendaReference.DocumentNumber)</td>
+                    <td class="text-right" style="width: 275px;">
+                        <div class="btn-group reorder-group">
+                            @if (agendaReference.Id == Model.AgendaReferences.First().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (agendaReference.Id == Model.AgendaReferences.Last().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Reference",
+                            "DeleteAgendaReferenceModal",
+                            "Agenda",
+                            new { id = agendaReference.Id },
+                            new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Reference",
+        "NewAgendaReferenceModal",
+        "Agenda",
+        new { agendaAgendaItemId = Model.AgendaAgendaItemId },
+        new { @class = "btn btn-primary" })
+</div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $("#agendaReferencePanel .reorder-btn").click(onAgendaReferenceReorderButtonClick);
+    });
+
+    function disableAgendaReferencePanelButtons() {
+        /// <summary>Disables all buttons / links within the panel.</summary>
+
+        $("#agendaReferencePanel").find('a, :button').attr('disabled', 'disabled');
+    }
+
+    function onAgendaReferenceReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disableAgendaReferencePanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row being swapped with, based on the arrow that was clicked.
+        var swappingRow;
+        if (direction === 'up') {
+            swappingRow = movingRow.prev();
+        } else {
+            swappingRow = movingRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            referenceAId: movingRow.data('referenceId'),
+            referenceBId: swappingRow.data('referenceId')
+        };
+
+        // Begin the request to swap the actions. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapAgendaReferencePositions")", postData, function(response) {
+            $("#agendaReferencePanel").html(response);
+            getPreview();
+        });
+    }
+</script>

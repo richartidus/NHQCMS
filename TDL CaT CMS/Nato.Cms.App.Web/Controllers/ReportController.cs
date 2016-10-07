@@ -16,17 +16,23 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.CommentModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.UpdateModal;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -42,6 +48,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
         private readonly ReportAgendaItemService _reportAgendaItemService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="RecordReference"/> entities.
+        /// </summary>
+        private readonly RecordReferenceService _recordReferenceService;
 
         /// <summary>
         /// Service to use when working with <see cref="RecordAction"/> entities.
@@ -73,6 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordReferenceService = new RecordReferenceService(unitOfWork);
             _recordActionService = new RecordActionService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
             _newRecordActionItemDomainModelBuilder = new NewRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
@@ -112,6 +124,219 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = meetingId
             };
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="RecordReference"/> entities associated with a
+        /// <see cref="ReportAgendaItem"/>.
+        /// </summary>
+        /// <param name="recordAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="RecordReference"/> for the <see cref="ReportAgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult RecordReferencePanel(int recordAgendaItemId)
+        {
+            var viewModel = new RecordReferencePartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
+            return PartialView("_RecordReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="RecordReference"/> entities.
+        /// </summary>
+        /// <param name="referenceAId">Id of the first <see cref="RecordReference"/> to swap.</param>
+        /// <param name="referenceBId">Id of the second <see cref="RecordReference"/> to swap.</param>
+        /// <returns><see cref="RecordReferencePanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult SwapRecordReferencePositions(int referenceAId, int referenceBId)
+        {
+            var referenceA = _recordReferenceService.Get(referenceAId);
+            var referenceB = _recordReferenceService.Get(referenceBId);
+
+            _recordReferenceService.SwapPositions(referenceA, referenceB);
+
+            return RecordReferencePanel(referenceA.RecordAgendaItem.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="recordAgendaItemId">
+        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordReference"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="RecordReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordReferenceModal(int recordAgendaItemId)
+        {
+            var viewModel = new NewRecordReferenceViewModelBuilder(UnitOfWork)
+                .SetRecordAgendaItem(_reportAgendaItemService.Get(recordAgendaItemId))
+                .Build();
+            return PartialView("_NewRecordReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordReferenceModal(NewRecordReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newRecordReference = new NewRecordReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordReferenceService.Save(newRecordReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewRecordReferenceViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewRecordReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_recordReferenceService.GetReferenceableRevisions(group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for commenting on a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordReference"/> to comment on.</param>
+        /// <returns>Modal contents with form to comment on a <see cref="RecordReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult CommentRecordReferenceModal(int id)
+        {
+            var viewModel = new CommentRecordReferenceViewModel(_recordReferenceService.Get(id));
+            return PartialView("_CommentRecordReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the reference and comment.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult CommentRecordReferenceModal(CommentRecordReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+            var referenceToComment = _recordReferenceService.Get(viewModel.Id);
+
+            try
+            {
+                referenceToComment.Comments = viewModel.Comments;
+                _recordReferenceService.Save(referenceToComment);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new CommentRecordReferenceViewModel(referenceToComment);
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_CommentRecordReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordReference"/> to update.</param>
+        /// <returns>Modal contents with form to update a <see cref="RecordReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult UpdateRecordReferenceModal(int id)
+        {
+            var viewModel = new UpdateRecordReferenceViewModel(_recordReferenceService.Get(id));
+            return PartialView("_UpdateRecordReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult UpdateRecordReferenceModal(UpdateRecordReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingRecordReference = new UpdateRecordReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordReferenceService.Save(updatingRecordReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordReferenceModal", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -713,221 +938,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns References based on the Agenda that is currently selected.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaId", ResolverIdSource.ReportAgendaItemId)]
-        public JsonResult GetExistingReferences(ReportReferencesViewModel viewModel)
-        {
-            var viewModelRefernces = new List<ReportReferencesViewModel>();
-            var references = GetRepository<ReportReference>()
-                .Get(r => r.ReportAgendaItemId == viewModel.AgendaId);
-            if (references.Count() > uint.MinValue)
-            {
-                viewModelRefernces = ConvertReferencesToViewModel(references);
-            }
-
-            return Json(viewModelRefernces, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Converts a Reference Domain model into a Reference view model.
-        /// </summary>
-        /// <param name="references"></param>
-        /// <returns></returns>
-        private List<ReportReferencesViewModel> ConvertReferencesToViewModel(IEnumerable<ReportReference> references)
-        {
-            var returnable = new List<ReportReferencesViewModel>();
-            foreach (var reference in references)
-            {
-                returnable.Add(
-                    new ReportReferencesViewModel
-                    {
-                        RevisionId = reference.RevisionId,
-                        Order = reference.Order,
-                        Group = reference.Revision.Meeting.Group.Name,
-                        Type = reference.Revision.Document.Type.Name,
-                        RevisionName = reference.Revision.DocumentNumberForRevision,
-                        Id = reference.Id,
-                        IsDeleted = reference.IsDeleted
-                    });
-            }
-
-            returnable = returnable.OrderBy(r => r.Order)
-                .ToList();
-            return returnable;
-        }
-
-        /// <summary>
-        /// Takes a reference from the view and stores it in the Database.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns>JSON success/fail and if the reference already exists.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaId", ResolverIdSource.ReportAgendaItemId)]
-        public JsonResult SaveAgendaReference(ReportReferencesViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            var referenceAlreadyExists = GetRepository<ReportReference>()
-                .Get().Where(
-                    r => r.RevisionId == viewModel.RevisionId
-                         && r.ReportAgendaItemId == viewModel.AgendaId);
-            try
-            {
-                if (referenceAlreadyExists.Count() == 0)
-                {
-                    var domainModel = ConvertReferenceToDomainModel(viewModel);
-                    GetRepository<ReportReference>().Save(domainModel);
-                    returnable.Success = true;
-                }
-                else
-                {
-                    returnable.ExceptionMessage = "Reference already exists";
-                }
-            }
-            catch (DbUpdateException)
-            {
-                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Takes a view model of a given Reference and changes this into a Domain Model.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        private ReportReference ConvertReferenceToDomainModel(ReportReferencesViewModel viewModel)
-        {
-            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
-
-            if (!GetCurrentUser().GetActiveGroups().Contains(group))
-            {
-                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-            }
-
-            var reportReference = new ReportReference
-            {
-                ReportAgendaItemId = viewModel.AgendaId,
-                Order = viewModel.Order,
-                RevisionId = viewModel.RevisionId,
-                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-            };
-            return reportReference;
-        }
-
-        /// <summary>
-        /// Moves a given Report Reference up by 1 until it reaches 1.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
-        public JsonResult DecreaseReferencePosition(ReportReferencesViewModel viewModel)
-        {
-            var minimumOrderValue = 1;
-            var decrementValue = 1;
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var reference = GetRepository<ReportReference>()
-                    .Get(r => r.Id == viewModel.Id)
-                    .FirstOrDefault();
-                if (reference.Order <= minimumOrderValue)
-                {
-                    throw new ArgumentException();
-                }
-
-                var existingOrder = reference.Order;
-                reference.Order = reference.Order - decrementValue;
-                GetRepository<ReportReference>()
-                    .Save(reference);
-                returnable.Success = true;
-            }
-            catch (ArgumentException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Moves a given Report Reference down the list by 1.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
-        public JsonResult IncreaseReferencePosition(ReportReferencesViewModel viewModel)
-        {
-            var incrementValue = 1;
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var reference = GetRepository<ReportReference>()
-                    .Get(r => r.Id == viewModel.Id)
-                    .FirstOrDefault();
-                var existingOrder = reference.Order;
-                reference.Order = reference.Order + incrementValue;
-                GetRepository<ReportReference>()
-                    .Save(reference);
-                returnable.Success = true;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Saves an updated Reference that has had the <see cref="IsDeleted"/> changed.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
-        public JsonResult StrikeReference(StrikeThroughViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var reference = MarkReferenceAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<ReportReference>().Save(reference);
-                returnable.Success = true;
-            }
-            catch (EntityNotFoundException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        private ReportReference MarkReferenceAsStrikedThrough(int id, bool setting)
-        {
-            var reference = GetRepository<ReportReference>()
-                .Get(r => r.Id == id)
-                .FirstOrDefault();
-            reference.IsDeleted = setting;
-
-            return reference;
-        }
-
-        /// <summary>
         /// Saves an updated Agenda Item that has had the <see cref="IsDeleted"/> changed.
         /// </summary>
         /// <param name="viewModel"></param>
@@ -1023,9 +1033,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
             {
-                var freetext = GetRepository<ReportReference>()
+                var freetext = GetRepository<RecordReference>()
                     .Get(reportReference => reportReference.Id == id)
-                    .Select(rr => rr.FreeText).FirstOrDefault();
+                    .Select(rr => rr.Comments).FirstOrDefault();
                 if (freetext == null)
                 {
                     freetext = string.Empty;
@@ -1065,10 +1075,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
             {
-                var item = GetRepository<ReportReference>()
+                var item = GetRepository<RecordReference>()
                     .Get(reportReference => reportReference.Id == id).FirstOrDefault();
-                item.FreeText = content;
-                GetRepository<ReportReference>().Save(item);
+                item.Comments = content;
+                GetRepository<RecordReference>().Save(item);
             }
             else
             {

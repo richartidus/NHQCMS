@@ -43,10 +43,10 @@ else
                     References:
                 </h4>
                 <ol type="a">
-                    @foreach (var reference in agendaItem.References)
+                    @foreach (var reference in agendaItem.References.OrderBy(agendaReference => agendaReference.Position))
                     {
                         <li>
-                            @if (reference.ItemWasAddedAtMeeting(Model.FirstOrDefault().Agenda.Meeting.Id))
+                            @if (reference.IsInitialRaising)
                             {
                                 <strong>
                                     @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = @reference.Revision.Id, original = false }, null)
@@ -60,25 +60,25 @@ else
                     }
                 </ol>
 
-        <h4>
-            Actions:
-        </h4>
-        <ol type="a">
-            @foreach (var reportAction in agendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
-            {
-                <li>
-                    @if (reportAction.IsInitialRaising)
+                <h4>
+                    Actions:
+                </h4>
+                <ol type="a">
+                    @foreach (var reportAction in agendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
                     {
-                        <strong>
-                            @reportAction.Description
-                        </strong>
+                        <li>
+                            @if (reportAction.IsInitialRaising)
+                            {
+                                <strong>
+                                    @reportAction.Description
+                                </strong>
+                            }
+                            else
+                            {
+                                @reportAction.Description
+                            }
+                        </li>
                     }
-                    else
-                    {
-                        @reportAction.Description
-                    }
-                </li>
-            }
 
                     @if (agendaItem.AgendaActionItems.Any())
                     {
