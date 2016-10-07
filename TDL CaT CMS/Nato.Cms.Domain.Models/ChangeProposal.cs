@@ -287,6 +287,28 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Change the Document's <see cref="Document.DocumentNumber"/>.
+        /// </summary>
+        /// <param name="documentNumber">Document number to change.</param>
+        /// <remarks>Can only change the <see cref="Document.DocumentNumber"/>If it contains a single draft <see cref="Revision"/>.</remarks>
+        public void ChangeDocumentNumber(string documentNumber)
+        {
+            if (string.IsNullOrWhiteSpace(documentNumber))
+            {
+                throw new ArgumentException("Document number cannot be empty or null.");
+            }
+
+            if (Revisions.Count == 1 && Revisions.First().Status == RevisionStatus.Draft)
+            {
+                DocumentNumberBase = documentNumber;
+            }
+            else
+            {
+                throw new CannotChangeDocumentNumberException("Change Proposal must contain a single draft Revision.");
+            }
+        }
+
+        /// <summary>
         /// Generates the document number for a new comment sheet (not a comment sheet revision).
         /// </summary>
         /// <param name="originator">The owner raising the comment sheet.</param>
