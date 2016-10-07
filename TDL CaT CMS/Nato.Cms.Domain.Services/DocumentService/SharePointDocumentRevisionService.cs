@@ -621,7 +621,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             // Compute the PDF file we are trying to file.
             var pdfFileType = _unitOfWork.GetRepository<FileType>().GetPdf();
-            var pdfFileName = $"{revision.PublishedFile.Name}.{pdfFileType.Extension}";
+            var pdfFileName = SharePointFilenameValidator.GetValidSharePointFilename($"{revision.PublishedFile.Name}.{pdfFileType.Extension}");
 
             // Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int pdfConversionTimeout = 300;
