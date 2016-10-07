@@ -5,7 +5,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels
+namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals
 {
     /// <summary>
     /// View model representing the updating of a <see cref="ChangeProposal"/> document.
@@ -16,6 +16,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// Gets or sets the Id of the <see cref="ChangeProposal"/> that the view model represents.
         /// </summary>
         public int ChangeProposalId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Revision"/> that is currently in draft.
+        /// </summary>
+        public int RevisionId { get; set; }
 
         /// <summary>
         /// Gets or sets the title of the <see cref="ChangeProposal"/> that the view model represents

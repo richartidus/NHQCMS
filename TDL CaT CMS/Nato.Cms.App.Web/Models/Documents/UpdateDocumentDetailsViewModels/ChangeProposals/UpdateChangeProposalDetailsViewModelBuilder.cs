@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 
-namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels
+namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals
 {
     /// <summary>
     /// Builder for constructing a <see cref="UpdateChangeProposalDetailsViewModel"/>.
@@ -95,6 +95,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             return new UpdateChangeProposalDetailsViewModel()
             {
                 ChangeProposalId = _changeProposal.Id,
+                RevisionId = _changeProposal.GetLatestCreatedRevision().Id,
                 Title = _changeProposal.Title,
                 Cir = _changeProposal.CoordinatedImplementationRequired,
                 Ned = _changeProposal.NatoEffectiveDate,
