@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
@@ -97,6 +100,116 @@ namespace Nato.Cms.Domain.Models.Tests
             changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, "TDL-MD-1428-P516-GBR-M13");
 
             Assert.AreEqual(multiLinkGroup, changeProposal.ChangeProposalGroup);
+        }
+
+        /// <summary>
+        /// Ensures that if an empty string is provided, a <see cref="ArgumentException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDocumentNumber_GivenEmpty_ThrowsArgumentException()
+        {
+            const string documentNumber = "";
+            var changeProposal = new Mock<ChangeProposal>();
+            try
+            {
+                changeProposal.Object.ChangeDocumentNumber(documentNumber);
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(exception.ParamName, "documentNumber");
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentException"/> is thrown if null is provided.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDocumentNumber_GivenNull_ThrowsArgumentException()
+        {
+            var changeProposal = new Mock<ChangeProposal>();
+            try
+            {
+                changeProposal.Object.ChangeDocumentNumber(null);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual("documentNumber", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="CannotChangeDocumentNumberException"/>
+        /// </summary>
+        [TestMethod]
+        public void ChangeDocumentNumber_GivenMultipleRevisions_ThrowsException()
+        {
+            const string documentNumber = "TDL-EXA-32";
+            var changeProposal = new Mock<ChangeProposal>();
+            var revisions = new List<Revision>()
+            {
+                RevisionModels.GetValidRevision(),
+                RevisionModels.GetValidRevision(),
+                RevisionModels.GetValidRevision()
+            };
+
+            changeProposal.Setup(doc => doc.Revisions).Returns(revisions);
+
+            try
+            {
+                changeProposal.Object.ChangeDocumentNumber(documentNumber);
+                Assert.Fail($"{nameof(CannotChangeDocumentNumberException)} not thrown.");
+            }
+            catch (CannotChangeDocumentNumberException)
+            {
+                // Expected - pass!
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="CannotChangeDocumentNumberException"/> is thrown if the only revision present
+        /// is not set to <see cref="RevisionStatus.Draft"/>.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDocumentNumber_GivenRevisionNotInDraft_ThrowsException()
+        {
+            const string documentNumber = "TDL-EXA-32";
+            var changeProposal = new Mock<ChangeProposal>();
+            var revision = RevisionModels.GetValidRevision();
+            revision.SetToApproved(DateTime.UtcNow);
+
+            var revisions = new List<Revision>() { revision };
+            changeProposal.Setup(doc => doc.Revisions).Returns(revisions);
+
+            try
+            {
+                changeProposal.Object.ChangeDocumentNumber(documentNumber);
+                Assert.Fail($"{nameof(CannotChangeDocumentNumberException)} not thrown.");
+            }
+            catch (CannotChangeDocumentNumberException)
+            {
+                // Expected - pass!
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if a single draft <see cref="Revision"/> exists, the <see cref="Document.DocumentNumberBase"/>
+        /// can be set.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDocumentNumber_GivenDraftRevision_ChangesDocumentNumber()
+        {
+            const string documentNumber = "TDL-EXA-32";
+            var changeProposal = new Mock<ChangeProposal>();
+            var revision = RevisionModels.GetValidRevision();
+            revision.SetToDraft();
+
+            var revisions = new List<Revision>() { revision };
+            changeProposal.Setup(doc => doc.Revisions).Returns(revisions);
+
+            changeProposal.Object.ChangeDocumentNumber(documentNumber);
+
+            Assert.AreEqual(documentNumber, changeProposal.Object.DocumentNumberBase);
         }
     }
 }
