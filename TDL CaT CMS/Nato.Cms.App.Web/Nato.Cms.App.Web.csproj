@@ -257,9 +257,12 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\NewModal\NewRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\NewModal\NewRecordReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\NewModal\NewRecordReferenceViewModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\PanelPartial\RecordReferencePartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\PanelPartial\RecordReferencePartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\DeleteModal\DeleteAgendaReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionQueryModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModel.cs" />
@@ -1010,6 +1013,7 @@
     <Content Include="Views\Report\_RecordReferencePanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_CommentRecordReferenceModal.cshtml" />
+    <Content Include="Views\Report\_UpdateRecordReferenceModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

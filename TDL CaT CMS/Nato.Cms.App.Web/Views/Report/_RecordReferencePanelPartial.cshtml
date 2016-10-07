@@ -16,11 +16,12 @@ else
     <table class="table table-condensed table-hover table-middle">
         <thead>
         <tr>
-            <th>@Html.DisplayNameFor(model => model.RecordReferences.First().Position)</th>
+            <th style="width: 80px;">@Html.DisplayNameFor(model => model.RecordReferences.First().Position)</th>
             <th>@Html.DisplayNameFor(model => model.RecordReferences.First().Group)</th>
             <th>@Html.DisplayNameFor(model => model.RecordReferences.First().Type)</th>
             <th>@Html.DisplayNameFor(model => model.RecordReferences.First().DocumentNumber)</th>
-            <th></th>
+            <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordReferences.First().State)</th>
+            <th style="width: 285px;"></th>
         </tr>
         </thead>
 
@@ -32,6 +33,7 @@ else
                     <td>@Html.DisplayFor(model => recordReference.Group)</td>
                     <td>@Html.DisplayFor(model => recordReference.Type)</td>
                     <td>@Html.DisplayFor(model => recordReference.DocumentNumber)</td>
+                    <td>@Html.DisplayFor(model => recordReference.State)</td>
                     <td class="text-right" style="width: 275px;">
                         <div class="btn-group reorder-group">
                             @if (recordReference.Id == Model.RecordReferences.First().Id)
@@ -64,6 +66,13 @@ else
                             "Comment",
                             "Update Meeting Comments",
                             "CommentRecordReferenceModal",
+                            "Report",
+                            new { id = recordReference.Id },
+                            new { @class = "btn btn-default" })
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Reference",
+                            "UpdateRecordReferenceModal",
                             "Report",
                             new { id = recordReference.Id },
                             new { @class = "btn btn-default" })

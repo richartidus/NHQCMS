@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             if (recordAgendaItem.ReportReferences != null)
             {
                 RecordReferences = recordAgendaItem.ReportReferences
-                    .Select(recordReference => new BaseReferencePartialItemViewModel(recordReference))
+                    .Select(recordReference => new RecordReferencePartialItemViewModel(recordReference))
                     .OrderBy(recordReference => recordReference.Position);
             }
         }
@@ -41,6 +41,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// Gets the list of view models that represent the list of <see cref="RecordReferences"/> that belong to the
         /// <see cref="ReportAgendaItem"/>.
         /// </summary>
-        public IEnumerable<BaseReferencePartialItemViewModel> RecordReferences { get; private set; }
+        public IEnumerable<RecordReferencePartialItemViewModel> RecordReferences { get; private set; }
     }
 }

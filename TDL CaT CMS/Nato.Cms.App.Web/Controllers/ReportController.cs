@@ -20,6 +20,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Refere
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.CommentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.UpdateModal;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -289,6 +290,50 @@ namespace Nato.Cms.App.Web.Controllers
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
                 result = PartialView("_CommentRecordReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordReference"/> to update.</param>
+        /// <returns>Modal contents with form to update a <see cref="RecordReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult UpdateRecordReferenceModal(int id)
+        {
+            var viewModel = new UpdateRecordReferenceViewModel(_recordReferenceService.Get(id));
+            return PartialView("_UpdateRecordReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="RecordReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
+        public PartialViewResult UpdateRecordReferenceModal(UpdateRecordReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingRecordReference = new UpdateRecordReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordReferenceService.Save(updatingRecordReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordReferenceModal", viewModel);
             }
 
             return result;
