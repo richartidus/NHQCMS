@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 
 namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
 {
@@ -16,17 +17,29 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Service for interacting with SharePoint Revision files.
+        /// </summary>
+        private readonly SharePointDocumentRevisionService _sharePointRevisionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalMetadataUpdateService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork)
+        /// <param name="sharePointRevisionService">Service for interacting with SharePoint Revision files</param>
+        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, SharePointDocumentRevisionService sharePointRevisionService)
         {
             if (unitOfWork == null)
             {
                 throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
             }
 
+            if (sharePointRevisionService == null)
+            {
+                throw new ArgumentNullException(nameof(sharePointRevisionService), "Share Point Revision Service cannot be null.");
+            }
+
             _unitOfWork = unitOfWork;
+            _sharePointRevisionService = sharePointRevisionService;
         }
 
         /// <summary>
@@ -34,10 +47,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// </summary>
         /// <param name="existingChangeProposal">Change Proposal to update.</param>
         /// <param name="newChangeProposal">Change Proposal entity.</param>
+        /// <param name="currentUser">The current user updating the metadata.</param>
         /// <exception cref="ModelInvalidException">Thrown if the provided model for the new details is invalid.</exception>
-        public void UpdateMetadata(ChangeProposal existingChangeProposal, ChangeProposal newChangeProposal)
+        public void UpdateMetadata(ChangeProposal newChangeProposal, User currentUser)
         {
-            throw new NotImplementedException();
+            var revisionToUpdate = newChangeProposal.GetLatestCreatedRevision();
+            if (revisionToUpdate.Status == RevisionStatus.Draft)
+            {
+                _sharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
+                var fileStream = _sharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
+                _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
+
+                // TODO : Implement file rename if title has changed.
+            }
         }
     }
 }
