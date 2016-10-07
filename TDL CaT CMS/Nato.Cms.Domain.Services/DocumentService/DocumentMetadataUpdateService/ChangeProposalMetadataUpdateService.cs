@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 
 namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
@@ -19,14 +20,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <summary>
         /// Service for interacting with SharePoint Revision files.
         /// </summary>
-        private readonly SharePointDocumentRevisionService _sharePointRevisionService;
+        private readonly IDocumentRevisionService _sharePointRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalMetadataUpdateService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="sharePointRevisionService">Service for interacting with SharePoint Revision files</param>
-        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, SharePointDocumentRevisionService sharePointRevisionService)
+        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService sharePointRevisionService)
         {
             if (unitOfWork == null)
             {
@@ -56,7 +57,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
             {
                 _sharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
                 var fileStream = _sharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
-                _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
+
+                // TODO: Add boolean to take all CMS properties.
+                _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata");
 
                 // TODO : Implement file rename if title has changed.
             }
