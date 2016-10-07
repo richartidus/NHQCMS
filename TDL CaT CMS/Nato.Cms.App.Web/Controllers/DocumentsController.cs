@@ -12,7 +12,6 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
-using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -56,6 +55,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with documents.
         /// </summary>
         private readonly DocumentsService _documentsService;
+
+        /// <summary>
+        /// Helper for handling the selecting of a <see cref="Releasability"/>.
+        /// </summary>
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
         /// Service for handling mail messages.
@@ -114,6 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
+            _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
         /// <summary>
@@ -1096,11 +1101,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =
-                    releasabilityMembersHelper.PopulateCommunityNations(
+                    _releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
                         GetCurrentUser().Nationality)
@@ -1303,8 +1307,7 @@ namespace Nato.Cms.App.Web.Controllers
         private Releasability SaveNewReleasabilityFromOriginatorChoiceData(
             EditorForReleasabilityViewModel releasabilityInformation)
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
-            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+            var generatedOriginatorsChoiceReleasability = _releasabilityMembersHelper
                 .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
                     releasabilityInformation.OriginatorsChoice.Members);
             GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
