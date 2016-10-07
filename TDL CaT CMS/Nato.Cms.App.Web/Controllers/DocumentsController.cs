@@ -5,11 +5,13 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposalViewModels;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
@@ -474,9 +476,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateDocumentDetailsModal(UpdateChangeProposalDetailsViewModel viewModel)
+        public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
-            return default(PartialViewResult);
+            var result = default(PartialViewResult);
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                Response.StatusCode = 400;
+                result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
