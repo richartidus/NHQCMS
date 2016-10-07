@@ -20,7 +20,7 @@ else
             <th>@Html.DisplayNameFor(model => model.RecordActions.First().Description)</th>
             <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordActions.First().State)</th>
             <th style="width: 150px;">@Html.DisplayNameFor(model => model.RecordActions.First().Status)</th>
-            <th style="width: 265px;"></th>
+            <th style="width: 285px;"></th>
         </tr>
         </thead>
 
@@ -104,10 +104,10 @@ else
         /// <summary>Bind event handlers for the panel.</summary>
 
         $(".recordActionStatusDropdown").change(onRecordActionStatusDropdownChange);
-        $('#recordReferencePanel .reorder-btn').click(onReorderButtonClick);
+        $('#recordActionPanel .reorder-btn').click(onRecordActionReorderButtonClick);
     });
 
-    function disablePanelButtons() {
+    function disableRecordActionPanelButtons() {
         /// <summary>Disables all buttons / links within the record action panel.</summary>
 
         $('#recordActionPanel').find('a, :button, :input').attr('disabled', 'disabled');
@@ -137,11 +137,11 @@ else
         });
     }
 
-    function onReorderButtonClick() {
+    function onRecordActionReorderButtonClick() {
         /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
 
         // Disable buttons to prevent further user input.
-        disablePanelButtons();
+        disableRecordActionPanelButtons();
 
         // Store data related to the clicked button before it is removed from the DOM by a processing message.
         var direction = $(this).data('direction');

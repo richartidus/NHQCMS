@@ -95,20 +95,20 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
-        $("#recordReferencePanel .reorder-btn").click(onReorderButtonClick);
+        $("#recordReferencePanel .reorder-btn").click(onRecordReferenceReorderButtonClick);
     });
 
-    function disablePanelButtons() {
+    function disableRecordReferencePanelButtons() {
         /// <summary>Disables all buttons / links within the panel.</summary>
 
         $("#recordReferencePanel").find('a, :button').attr('disabled', 'disabled');
     }
 
-    function onReorderButtonClick() {
+    function onRecordReferenceReorderButtonClick() {
         /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
 
         // Disable buttons to prevent further user input.
-        disablePanelButtons();
+        disableRecordReferencePanelButtons();
 
         // Store data related to the clicked button before it is removed from the DOM by a processing message.
         var direction = $(this).data('direction');
