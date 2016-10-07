@@ -1,7 +1,7 @@
 ﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 @model Nato.Cms.Domain.Models.Report
 
-<hr/>
+<hr />
 
 @{ int freeTextCounter = 0; }
 
@@ -19,7 +19,7 @@ else
         </strong>
     </h1>
 
-    <hr/>
+    <hr />
     {
         var headingCount = 0;
 
@@ -126,7 +126,7 @@ else
                             }
                             @if (!string.IsNullOrEmpty(reference.Comments))
                             {
-                                <br/>
+                                <br />
 
                                 foreach (var paragraph in reference.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
@@ -182,7 +182,7 @@ else
                             }
                             @if (!string.IsNullOrEmpty(reportAction.Comments))
                             {
-                                <br/>
+                                <br />
 
                                 foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
