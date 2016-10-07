@@ -48,7 +48,7 @@
 
     <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-        <button type="submit" class="btn btn-primary">Create</button>
+        <button type="submit" class="btn btn-primary" disabled="disabled">Create</button>
     </div>
 
     @Scripts.Render("~/bundles/jqueryval")
@@ -60,6 +60,9 @@
             // Add event handlers for when the revision query is changed.
             $('#@Html.IdFor(model => model.GroupId)').change(onQueryChange);
             $('#@Html.IdFor(model => model.DocumentTypeId)').change(onQueryChange);
+
+            // Add event handler for when revision is selected or changed.
+            $('#@Html.IdFor(model => model.RevisionId)').change(onRevisionChange);
         });
 
         function onQueryChange() {
@@ -117,6 +120,16 @@
             }
 
             inputHelpers.enableForm($('#@formId'));
+        }
+
+        function onRevisionChange() {
+            /// <summary>Changes the submit button disabled state when the selected revision is changed.</summary>
+
+            if ($(this).val() === '') {
+                $('#@formId :submit').attr('disabled', 'disabled');
+            } else {
+                $('#@formId :submit').removeAttr('disabled');
+            }
         }
 
         function onBeginFormAjax() {
