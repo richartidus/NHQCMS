@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -47,7 +48,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
             var view = controller.Manage(3) as ViewResult; // Store our view.
             var returnedModel = (AgendaViewModel)view.Model; // Must cast as view model type.
 
@@ -64,7 +66,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
             var result = controller.GetSectionHeaders(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
@@ -109,7 +112,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
             var result = json.Serialize(controller.GetSectionHeaders(8).Data);
 
             Assert.AreEqual(expected, result);
@@ -145,7 +149,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
             var result = json.Serialize(controller.GetAgendaItems(8).Data);
 
             Assert.AreEqual(expected, result);
@@ -161,7 +166,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
             var result = controller.GetAgendaItems(8);
 
             Assert.IsInstanceOfType(result, typeof(JsonResult));
@@ -187,7 +193,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
             var result = controller.SaveSectionHeader(newSectionHeader).Data;
             var actual = json.Serialize(result);
 
@@ -212,7 +219,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -241,7 +249,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
             try
             {
                 result = controller.SaveSectionHeader(viewModel);
@@ -267,7 +276,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
             try
             {
                 result = controller.SaveSectionHeader(viewModel);
@@ -292,7 +302,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
             var newAgendaItem = new AgendaItemSaveViewModel { Name = "George" };
 
             var result = controller.SaveAgendaItem(newAgendaItem).Data; // Grab the json data result.
@@ -319,7 +330,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -352,7 +364,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -382,7 +395,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
             var result = controller.DeleteSectionHeader(8).Data; // Grab the json data result.
             var actual = json.Serialize(result);
 
@@ -405,7 +419,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -435,7 +450,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -465,7 +481,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockFacade);
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
             var result = controller.DeleteAgendaItem(8).Data; // Grab the json data result.
             var actual = json.Serialize(result);
 
@@ -488,7 +505,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -518,7 +536,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockContext.Object);
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
 
             try
             {
@@ -535,5 +554,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Assert.IsInstanceOfType(actual, typeof(JsonResult));
             }
         }
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
+                mockFacade,
+                MockObject.Get<ISharePointWebService>());
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
+                mockFacade.Object,
+                MockObject.Get<ISharePointWebService>());
+                mockUnitOfWork.Object,
+                MockObject.Get<ISharePointWebService>());
     }
 }
