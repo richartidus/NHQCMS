@@ -485,8 +485,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var result = default(PartialViewResult);
-            var existingChangeProposal = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
-            var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork);
+            var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService);
             var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
                 .WithViewModel(viewModel)
                 .Build();
@@ -495,7 +494,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    changeProposalUpdateService.UpdateMetadata(existingChangeProposal, newChangeProposal);
+                    changeProposalUpdateService.UpdateMetadata(newChangeProposal);
                 }
             }
             catch (ModelInvalidException exception)
