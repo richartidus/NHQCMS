@@ -46,7 +46,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <summary>
         /// Update the metadata for a <see cref="ChangeProposal"/> document.
         /// </summary>
-        /// <param name="existingChangeProposal">Change Proposal to update.</param>
         /// <param name="newChangeProposal">Change Proposal entity.</param>
         /// <param name="currentUser">The current user updating the metadata.</param>
         /// <exception cref="ModelInvalidException">Thrown if the provided model for the new details is invalid.</exception>
