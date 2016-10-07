@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -79,8 +80,24 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             }
 
             _viewModel.RecordAgendaItemId = _recordAgendaItem.Id;
-            _viewModel.Groups = new SelectList(_unitOfWork.GetRepository<Group>().Get(), "Id", "Name");
-            _viewModel.DocumentTypes = new SelectList(_unitOfWork.GetRepository<DocumentType>().Get(), "Id", "Name");
+
+            _viewModel.Groups = _unitOfWork.GetRepository<Group>().Get()
+                .OrderBy(group => group.Name)
+                .Select(group => new SelectListItem
+                {
+                    Value = group.Id.ToString(),
+                    Text = group.Name,
+                    Selected = group.Id == _recordAgendaItem.Report_Section_Header.Report.Meeting.Group.Id
+                });
+
+            _viewModel.DocumentTypes = _unitOfWork.GetRepository<DocumentType>().Get()
+                .OrderBy(documentType => documentType.GroupTypeSubmissibleTo)
+                .ThenBy(documentType => documentType.Name)
+                .Select(documentType => new SelectListItem
+                {
+                    Value = documentType.Id.ToString(),
+                    Text = documentType.Name
+                });
 
             return _viewModel;
         }

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// <summary>
         /// Gets or sets a list of <see cref="Group"/>s that a user can filter <see cref="Document"/>s by.
         /// </summary>
-        public SelectList Groups { get; set; }
+        public IEnumerable<SelectListItem> Groups { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentType"/> that will be filtered by.
@@ -37,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// <summary>
         /// Gets or sets a list of <see cref="DocumentType"/>s that a user can filter <see cref="Document"/>s by.
         /// </summary>
-        public SelectList DocumentTypes { get; set; }
+        public IEnumerable<SelectListItem> DocumentTypes { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Revision"/> that will be referenced.
