@@ -22,6 +22,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
@@ -484,11 +485,17 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var result = default(PartialViewResult);
+            var existingChangeProposal = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
+            var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork);
+            var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+                .WithViewModel(viewModel)
+                .Build();
 
             try
             {
                 if (ModelState.IsValid)
                 {
+                    changeProposalUpdateService.UpdateMetadata(existingChangeProposal, newChangeProposal);
                 }
             }
             catch (ModelInvalidException exception)
