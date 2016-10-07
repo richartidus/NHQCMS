@@ -295,7 +295,7 @@ namespace Nato.Cms.Domain.Models
         {
             if (string.IsNullOrWhiteSpace(documentNumber))
             {
-                throw new ArgumentException("Document number cannot be empty or null.");
+                throw new ArgumentException("Document number cannot be empty or null.", nameof(documentNumber));
             }
 
             if (Revisions.Count == 1 && Revisions.First().Status == RevisionStatus.Draft)
