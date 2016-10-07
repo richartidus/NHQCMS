@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GroupHasActiveHod_ContainsHod_ReturnsTrue()
         {
             var nation = NationModels.GetValidNation();
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             var sampleHodAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             sampleHodAccount.User.Nationality = nation;
             group.Accounts = new[] { sampleHodAccount };
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GrouphasActiveHod_DoesNotContainHod_ReturnsFalse()
         {
             var nation = NationModels.GetValidNation();
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             var sampleGroupManagerAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
             sampleGroupManagerAccount.User.Nationality = nation;
             group.Accounts = new[] { sampleGroupManagerAccount };
@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GrouphasActiveHod_ContainsHodOfDifferentNation_ReturnsFalse()
         {
             var nation = NationModels.GetValidNation();
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             var sampleHodAccount = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation);
             sampleHodAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
             group.Accounts = new[] { sampleHodAccount.Object };
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         [TestMethod]
         public void HasActiveManager_HasManager_ReturnsTrue()
         {
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             group.Accounts = new List<Account>
             {
                 AccountModels.GetValidAccount(AccountRole.GroupManager)
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         [TestMethod]
         public void HasActiveManager_HasManagerNotActivated_ReturnsFalse()
         {
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             var account = AccountModels.GetValidAccount(AccountRole.GroupManager);
             account.Status = AccountStatus.AwaitingActivation;
             group.Accounts = new List<Account> { account };

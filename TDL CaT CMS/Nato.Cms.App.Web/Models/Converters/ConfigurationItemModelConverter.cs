@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             };
 
             var configurationItemEditions =
-                m_configurationItemEditionRepository.Get().Where(cie => cie.ConfigurationItemId == domainModel.Id);
+                m_configurationItemEditionRepository.Get().Where(cie => cie.ConfigurationItem.Id == domainModel.Id);
 
             foreach (var edition in configurationItemEditions)
             {

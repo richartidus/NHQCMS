@@ -135,13 +135,13 @@ namespace Nato.Cms.App.Web.Filters
         private int GetGroupId_ViaConfigurationItemId(int configurationItemId)
         {
             var configurationItemRepo = m_kernel.Get<GenericRepository<ConfigurationItem>>();
-            return configurationItemRepo.Get(configurationItemId).GroupId;
+            return configurationItemRepo.Get(configurationItemId).Group.Id;
         }
 
         private int GetGroupId_ViaConfigurationItemEditionId(int configurationItemEditionId)
         {
             var configurationItemEditionRepo = m_kernel.Get<GenericRepository<ConfigurationItemEdition>>();
-            return configurationItemEditionRepo.Get(configurationItemEditionId).ConfigurationItem.GroupId;
+            return configurationItemEditionRepo.Get(configurationItemEditionId).ConfigurationItem.Group.Id;
         }
 
         private int GetGroupId_ViaDocumentFileId(int documentId)

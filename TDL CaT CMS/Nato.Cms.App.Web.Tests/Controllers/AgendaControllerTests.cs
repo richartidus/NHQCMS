@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                     {
                         var mockMeeting = new Mock<Meeting>();
                         mockMeeting.Object.Number = expectedMeetingNumber;
-                        mockMeeting.SetupGet(x => x.Group).Returns(new CapabilityTeam("blah"));
+                        mockMeeting.SetupGet(x => x.Group).Returns(new Group("blah"));
                         return mockMeeting.Object;
                     });
 

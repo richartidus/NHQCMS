@@ -326,29 +326,17 @@ namespace Nato.Cms.App.Web.Controllers
             // Check whether the meeting can be opened.
             if (ShouldMeetingBeOpened(meeting.Id))
             {
-                // Is it a capability team, as their meetings require a voting period.
-                if (meeting.Group is CapabilityTeam)
-                {
-                    // Generate the default voting period dates for the meeting.
-                    var votingDateHelper = new MeetingDatesHelper(meeting);
-                    var meetingDates = votingDateHelper.GetDefaultDates();
+                // Generate the default voting period dates for the meeting.
+                var votingDateHelper = new MeetingDatesHelper(meeting);
+                var meetingDates = votingDateHelper.GetDefaultDates();
 
-                    // Populate the view model for the voting period.
-                    var votingPeriodViewModel = new VotingPeriodViewModel(meeting);
-                    votingPeriodViewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
-                    votingPeriodViewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
+                // Populate the view model for the voting period.
+                var votingPeriodViewModel = new VotingPeriodViewModel(meeting);
+                votingPeriodViewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
+                votingPeriodViewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
 
-                    // Provide the user the option to customise the voting period dates.
-                    returnValue = View("CreateVotingPeriodForMeeting", votingPeriodViewModel);
-                }
-                else
-                {
-                    // Open the meeting.
-                    OpenMeeting(meeting.Id);
-
-                    // Move onto the meeting agenda management screen.
-                    returnValue = RedirectToAction("Manage", "Agenda", new { id = meeting.Id });
-                }
+                // Provide the user the option to customise the voting period dates.
+                returnValue = View("CreateVotingPeriodForMeeting", votingPeriodViewModel);
             }
             else
             {
@@ -497,7 +485,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (model.Start.Date != meetingToUpdate.Start.Date)
                     {
                         ResetVotableDocumentsEndDates(model, meetingDates);
-                        if (meetingToUpdate.Group is CapabilityTeam && meetingToUpdate.Status == MeetingStatus.Open)
+                        if (meetingToUpdate.Status == MeetingStatus.Open)
                         {
                             ResetVotingPeriod(model, meetingDates);
                         }
@@ -513,7 +501,7 @@ namespace Nato.Cms.App.Web.Controllers
                         model.ReleasabilityId, model.OriginatorsChoice.Members);
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
-                    if (meetingToUpdate.Status == MeetingStatus.Planned || !(meetingToUpdate.Group is CapabilityTeam))
+                    if (meetingToUpdate.Status == MeetingStatus.Planned)
                     {
                         view = PrepareUpdateActionSuccessRedirect(model);
                     }

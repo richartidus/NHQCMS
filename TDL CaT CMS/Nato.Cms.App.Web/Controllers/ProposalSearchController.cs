@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var editions =
                 GetRepository<ConfigurationItemEdition>()
-                    .Get(ed => ed.ConfigurationItemId == id)
+                    .Get(ed => ed.ConfigurationItem.Id == id)
                     .OrderBy(ed => ed.StatusOrder);
 
             var dropDownData = editions.Select(ed => new { ed.Id, ed.Name });

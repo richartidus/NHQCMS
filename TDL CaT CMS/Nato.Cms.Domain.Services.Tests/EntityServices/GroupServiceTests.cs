@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 .Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>((account) => { savedAccount = account; });
 
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             var user = UserModels.GetValidUser();
 
             var groupService = new GroupService(mockUnitOfWork.Object);
@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Archive_GivenTrueArchive_Archives()
         {
-            var unarchivedGroup = GroupModels.GetValidCapabilityTeam();
+            var unarchivedGroup = GroupModels.GetValidGroup();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                 new[] { unarchivedGroup });
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Archive_GivenFalseArchive_Unarchives()
         {
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetValidGroup();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                 new[] { group });
@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void GetActiveGroup_ActiveId_Returns()
         {
-            var expectedGroup = GroupModels.GetValidCapabilityTeam();
+            var expectedGroup = GroupModels.GetValidGroup();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                 new[] { expectedGroup });
@@ -163,7 +163,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void GetActiveGroup_InactiveId_Throws()
         {
-            var inactiveGroup = GroupModels.GetValidCapabilityTeam();
+            var inactiveGroup = GroupModels.GetValidGroup();
             inactiveGroup.Archived = true;
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
@@ -213,11 +213,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void GetInactiveGroups_ReturnsArchivedOnly()
         {
-            var expectedGroup = GroupModels.GetValidCapabilityTeamMock(2).Object;
+            var expectedGroup = GroupModels.GetValidGroupMock(2).Object;
             expectedGroup.Archived = true;
             var sampleGroups = new[]
             {
-                GroupModels.GetValidCapabilityTeam(),
+                GroupModels.GetValidGroup(),
                 expectedGroup
             };
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();

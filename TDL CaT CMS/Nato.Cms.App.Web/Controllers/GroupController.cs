@@ -787,16 +787,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing updated values</param>
         private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
         {
-            group.GroupType = model.GroupType.HasValue ? model.GroupType.Value : GroupType.None;
+            group.GroupType = model.GroupType.Value;
             group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
             group.Name = model.Name;
             if (model.ParentId != null)
             {
-                group.ChangeParent(GetRepository<Group>().Get(model.ParentId.Value));
+                group.Parent = GetRepository<Group>().Get(model.ParentId.Value);
             }
             else
             {
-                group.ChangeParent(null);
+                group.Parent = null;
             }
 
             group.FullName = model.FullName != string.Empty ? model.FullName : null;
@@ -813,7 +813,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
+            if (model.GroupType != GroupType.NHQC3S && string.IsNullOrEmpty(model.DocumentPrefix))
             {
                 AddErrorToModelState<GroupViewModel>(
                     m => m.DocumentPrefix,
@@ -893,7 +893,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ParentId != null)
             {
-                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
+                group.Parent = GetRepository<Group>().Get(viewModel.ParentId.Value);
             }
 
             var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
@@ -911,26 +911,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Constructed group</returns>
         private Group ConstructGroupObject(GroupViewModel viewModel)
         {
-            var group = default(Group);
-
-            if (viewModel.GroupType == GroupType.CATLevel)
+            return new Group(viewModel.Name, viewModel.Id)
             {
-                group = new CapabilityTeam(viewModel.Name, viewModel.Id)
-                {
-                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
-                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                };
-            }
-            else
-            {
-                group = new NhqGroup(viewModel.Name, viewModel.Id)
-                {
-                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
-                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                };
-            }
-
-            return group;
+                GroupType = viewModel.GroupType.Value,
+                DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+            };
         }
 
         /// <summary>

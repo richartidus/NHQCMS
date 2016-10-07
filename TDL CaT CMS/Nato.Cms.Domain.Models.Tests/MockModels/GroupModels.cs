@@ -21,9 +21,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <remarks>
         /// Parameterless overload so sample capability teams can be lazy loaded and not cause errors.
         /// </remarks>
-        public static CapabilityTeam GetValidCapabilityTeam()
+        public static Group GetValidGroup()
         {
-            return new CapabilityTeam("Valid Group", ValidGroupId)
+            return new Group("Valid Group", ValidGroupId)
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
@@ -39,9 +39,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <param name="id">ID for the sample group.</param>
         /// <returns>Valid group model.</returns>
-        public static Mock<CapabilityTeam> GetValidCapabilityTeamMock(int id)
+        public static Mock<Group> GetValidGroupMock(int id)
         {
-            var mockGroup = new Mock<CapabilityTeam>("Valid Group", id);
+            var mockGroup = new Mock<Group>("Valid Group", id);
 
             mockGroup.SetupAllProperties();
             mockGroup.Object.FullName = "Valid Group Full Name";
@@ -58,9 +58,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// Gets a group that is considered to be invalid for use in tests.
         /// </summary>
         /// <returns>Invalid group model.</returns>
-        public static CapabilityTeam GetInvalidGroup()
+        public static Group GetInvalidGroup()
         {
-            return new CapabilityTeam("Invalid Group", 2)
+            return new Group("Invalid Group", 2)
             {
                 Accounts = new List<Account>()
             };

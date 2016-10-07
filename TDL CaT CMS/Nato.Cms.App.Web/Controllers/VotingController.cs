@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -123,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult result = default(ActionResult);
 
-            Group group = GetRepository<CapabilityTeam>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             result = View("VotingPeriodDocumentsIndex", new VotingPeriodIndexViewModel(group));
 
             return result;
@@ -142,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult result;
             try
             {
-                CapabilityTeam group = GetRepository<CapabilityTeam>().Get(groupId);
+                var group = GetRepository<Group>().Get(groupId);
                 var periods =
                     GetRepository<VotingPeriod>()
                         .GetByGroup(group)
@@ -531,8 +530,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _userParticipatingEntity =
                 GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).GetParticipatingEntity();
-            Group group = GetRepository<CapabilityTeam>().Get(groupId);
-            ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
+            var group = GetRepository<Group>().Get(groupId);
+            var model = new ActiveVotingPeriodViewModel
             {
                 GroupId = groupId,
                 GroupName = group.Name,

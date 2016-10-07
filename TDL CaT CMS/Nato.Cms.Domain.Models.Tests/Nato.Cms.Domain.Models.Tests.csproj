@@ -85,7 +85,6 @@
     <Compile Include="DgwmWorkflowTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
-    <Compile Include="CapabilityTeam_Tests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="Group_Tests.cs" />
     <Compile Include="ImsDocumentTests.cs" />

@@ -30,8 +30,6 @@ namespace Nato.Cms.App.Web.Models
         [ForeignKey("id")]
         public virtual ICollection<HomeGroupLinkViewModel> QuickLinks { get; set; }
 
-        public bool IsCapabilityTeam { get; set; }
-
         /// <summary>
         /// Create a domain model and return it
         /// </summary>

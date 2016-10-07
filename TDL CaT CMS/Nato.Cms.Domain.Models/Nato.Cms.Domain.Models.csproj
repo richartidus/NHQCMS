@@ -95,7 +95,6 @@
     <Compile Include="AgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReference.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
-    <Compile Include="CapabilityTeam.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
     <Compile Include="ChangeProposal.cs" />
     <Compile Include="CmsGlobalRole.cs" />
@@ -147,7 +146,6 @@
     <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="MilitaryService.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
-    <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />
     <Compile Include="NatoAgency.cs" />

@@ -145,6 +145,10 @@
     <Compile Include="Migrations\201610040850405_RemoveReferences.Designer.cs">
       <DependentUpon>201610040850405_RemoveReferences.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201610061021297_RefactoredGroupConfigurationItems.cs" />
+    <Compile Include="Migrations\201610061021297_RefactoredGroupConfigurationItems.Designer.cs">
+      <DependentUpon>201610061021297_RefactoredGroupConfigurationItems.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201610041208511_RefactorReferences.cs" />
     <Compile Include="Migrations\201610041208511_RefactorReferences.Designer.cs">
       <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
@@ -295,6 +299,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610040850405_RemoveReferences.resx">
       <DependentUpon>201610040850405_RemoveReferences.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201610061021297_RefactoredGroupConfigurationItems.resx">
+      <DependentUpon>201610061021297_RefactoredGroupConfigurationItems.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610041208511_RefactorReferences.resx">
       <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>

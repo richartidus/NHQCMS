@@ -1296,7 +1296,6 @@
     <Content Include="Views\Navigation\_CapabilityTeamSideBar.cshtml" />
     <Content Include="Views\Navigation\_NavBar.cshtml" />
     <Content Include="Views\Navigation\_NavBarBlank.cshtml" />
-    <Content Include="Views\Navigation\_NHQC3SSideBar.cshtml" />
     <Content Include="Views\Notification\Index.cshtml" />
     <Content Include="Views\OfficeSymbol\Archive.cshtml" />
     <Content Include="Views\OfficeSymbol\Archived.cshtml" />

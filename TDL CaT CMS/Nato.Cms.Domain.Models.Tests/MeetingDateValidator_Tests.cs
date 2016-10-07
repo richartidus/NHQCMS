@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <summary>
         /// Group used by tests
         /// </summary>
-        private CapabilityTeam TdlCaT { get; set; }
+        private Group TdlCaT { get; set; }
 
         /// <summary>
         /// Sets up data for each test
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestInitialize]
         public void Initialize()
         {
-            TdlCaT = new CapabilityTeam("TDL CaT");
+            TdlCaT = new Group("TDL CaT");
             var meetings = new List<Meeting>()
             {
                 new Meeting(
@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
         private static void AssertMeetingCreateFails_TestHelper(
-            CapabilityTeam group,
+            Group group,
             List<Meeting> existingMeetings,
             DateTime newMeetingStart,
             DateTime newMeetingFinish)
@@ -443,7 +443,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <param name="newMeetingStart">New meeting start</param>
         /// <param name="newMeetingFinish">New meeting end</param>
         private static void AssertMeetingCreateFails_TestHelper(
-            CapabilityTeam group,
+            Group group,
             List<Meeting> existingMeetings,
             string newMeetingStart,
             string newMeetingFinish)

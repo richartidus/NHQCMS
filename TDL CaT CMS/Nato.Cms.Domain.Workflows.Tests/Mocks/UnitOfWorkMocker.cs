@@ -37,7 +37,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLink>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentOwner>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<PlatformRole>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<CapabilityTeam>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Meeting>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Document>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
@@ -86,17 +85,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         public static Mock<GenericRepository<Group>> MockGroupSetup()
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                new List<Group> { GroupModels.GetValidCapabilityTeam() });
-        }
-
-        /// <summary>
-        /// Creates a mock <see cref="GenericRepository{CapabilityTeam}"/> repository with samples.
-        /// </summary>
-        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<CapabilityTeam>> MockCapabilityTeamSetup()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CapabilityTeam>, CapabilityTeam>(
-                new List<CapabilityTeam> { GroupModels.GetValidCapabilityTeam() });
+                new List<Group> { GroupModels.GetValidGroup() });
         }
 
         /// <summary>

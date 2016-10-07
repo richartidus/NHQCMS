@@ -1,12 +1,12 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocConversionService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using System;
-using System.Collections.Generic;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.DocConversionService;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
 {
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
-            configurationItem.SetGroup(GroupModels.GetValidCapabilityTeam());
+            configurationItem.Group = GroupModels.GetValidGroup();
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.Setup(proposal => proposal.ConfigurationItem).Returns(configurationItem);
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
-            configurationItem.SetGroup(GroupModels.GetValidCapabilityTeam());
+            configurationItem.Group = GroupModels.GetValidGroup();
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.SetupProperty(proposal => proposal.ChangeProposalGroup);
@@ -165,12 +165,12 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             // Declare test variables.
             var changeProposal = new Mock<ChangeProposal>();
             var revisions = GetTestRevisions();
-            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidCapabilityTeam(), 123);
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 123);
 
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
-            configurationItem.SetGroup(GroupModels.GetValidCapabilityTeam());
+            configurationItem.Group = GroupModels.GetValidGroup();
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.SetupProperty(proposal => proposal.ChangeProposalGroup);
@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         private List<Revision> GetTestRevisions()
         {
             var revision = RevisionModels.GetValidRevision();
-            RevisionModels.SetMockRevisionGroup(revision, new CapabilityTeam("Test Capability Team."));
+            RevisionModels.SetMockRevisionGroup(revision, new Group("Test Capability Team."));
 
             var revisions = new List<Revision>()
             {
@@ -208,7 +208,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         /// <returns>A list of multi document groups.</returns>
         private List<MultiDocumentGroup> GetTestMultiDocumentGroups()
         {
-            var group = new CapabilityTeam("Test Team");
+            var group = new Group("Test Team");
             return new List<MultiDocumentGroup>()
             {
                 new MultiDocumentGroup(group, 30),

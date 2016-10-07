@@ -10,12 +10,6 @@ namespace Nato.Cms.Domain.Models
     public enum GroupType : byte
     {
         /// <summary>
-        /// For groups that have a type that does not match any other criteria
-        /// </summary>
-        [Display(Name = "None")]
-        None = 0,
-
-        /// <summary>
         /// For board level group
         /// </summary>
         [Display(Name = "C3 Board")]

@@ -108,10 +108,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <param name="publishedRevision">The revision to add to an active voting period.</param>
         private void AddToActiveVotingPeriod(Revision publishedRevision)
         {
-            var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>().Get(
-                period =>
-                    period.Meeting.Id == publishedRevision.Meeting.Id
-                    && period.Active)
+            var activeVotingPeriod = UnitOfWork.GetRepository<VotingPeriod>()
+                .Get(period => period.Meeting.Id == publishedRevision.Meeting.Id)
+                .Where(period => period.Active)
                 .FirstOrDefault();
             if (activeVotingPeriod != null)
             {

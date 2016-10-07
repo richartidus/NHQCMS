@@ -52,7 +52,6 @@ namespace Nato.Cms.App.Web.Helpers
                 GroupName = (homeModel.Group == null) ? string.Empty : homeModel.Group.Name,
                 WelcomeMessage = homeModel.WelcomeMessage,
                 WelcomeMessageHeader = homeModel.WelcomeMessageHeader,
-                IsCapabilityTeam = homeModel.Group is CapabilityTeam
             };
 
             foreach (var link in homeModel.QuickLinks)
