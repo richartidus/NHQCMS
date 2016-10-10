@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -51,6 +53,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <exception cref="ModelInvalidException">Thrown if the provided model for the new details is invalid.</exception>
         public void UpdateMetadata(ChangeProposal newChangeProposal, User currentUser)
         {
+            ValidateChangeProposal(newChangeProposal);
+
             var revisionToUpdate = newChangeProposal.GetLatestCreatedRevision();
             if (revisionToUpdate.Status == RevisionStatus.Draft)
             {
@@ -61,6 +65,56 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
                 _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata");
 
                 // TODO : Implement file rename if title has changed.
+            }
+        }
+
+        /// <summary>
+        /// Validate that the provided change proposal is in a valid state.
+        /// </summary>
+        /// <param name="changeProposal">Change Proposal to validate.</param>
+        /// <exception cref="ModelInvalidException">Exception thrown when provided model is invalid.</exception>
+        private void ValidateChangeProposal(ChangeProposal changeProposal)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            ValidateSelectedConfigurationItem(changeProposal, modelErrors);
+            ValidateConfigurationItemEdition(changeProposal, modelErrors);
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Validates that the selected <see cref="ConfigurationItem"/> is valid for the provided <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="changeProposal"><see cref="ChangeProposal"/> to validate.</param>
+        /// <param name="modelErrors">Model errors to add to if the model is invalid.</param>
+        private void ValidateSelectedConfigurationItem(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
+        {
+            var selectableConfigurationItems = _unitOfWork.GetRepository<ConfigurationItem>()
+                .Get()
+                .Where(configurationItem => configurationItem.Group.Id == changeProposal.SubmittedTo().Id);
+
+            if (selectableConfigurationItems.Contains(changeProposal.ConfigurationItem) == false)
+            {
+                modelErrors.Add(nameof(changeProposal.ConfigurationItem), "Invalid Configuration Item selected.");
+            }
+        }
+
+        /// <summary>
+        /// Validates that the <see cref="ConfigurationItemEdition"/>, if applicable, is valid for the provided <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="changeProposal"><see cref="ChangeProposal"/> to validate.</param>
+        /// <param name="modelErrors">Model errors to add to.</param>
+        private void ValidateConfigurationItemEdition(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
+        {
+            if (changeProposal.EditionIncorporatedIn != null)
+            {
+                if (changeProposal.ConfigurationItem.Editions.Contains(changeProposal.EditionIncorporatedIn) == false)
+                {
+                    modelErrors.Add(nameof(changeProposal.EditionIncorporatedIn), "Invalid Configuration Item Edition selected.");
+                }
             }
         }
     }
