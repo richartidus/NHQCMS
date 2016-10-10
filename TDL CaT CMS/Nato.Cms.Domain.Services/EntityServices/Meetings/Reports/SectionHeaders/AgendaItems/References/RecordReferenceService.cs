@@ -90,6 +90,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
             {
                 filteredRevisions.AddRange(UnitOfWork.GetRepository<Revision>().Get(revision =>
                     revision.Meeting.Id == meetingToFilterBy.Id
+                    && revision.Status == RevisionStatus.Approved
                     && revision.Document.Type.Id == documentType.Id));
             }
 
