@@ -106,7 +106,7 @@
 
     @Html.ValidationSummary(true)
 
-    if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
+    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
     {
         <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
     }
