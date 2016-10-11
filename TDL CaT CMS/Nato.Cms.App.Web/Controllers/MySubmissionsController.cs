@@ -88,19 +88,10 @@ namespace Nato.Cms.App.Web.Controllers
             var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
 
             var changeProposals = GetRepository<ChangeProposal>()
-                .Get(
-                    cp => cp.Originator.Id == participatingEntity &&
-                          (cp.Revisions.Where(
-                              r =>
-                                  r.Meeting.Group.Id == Meeting.Group.Id &&
-                                  (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
-                              .Any()
-                           ||
-                           (cp.Revisions.FirstOrDefault().Meeting.Group.Id == Meeting.Group.Id &&
-                            cp.Movements.OrderByDescending(m => m.MovedTime)
-                                .ThenByDescending(m => m.Section.MovementOrder)
-                                .FirstOrDefault()
-                                .Section.VoteFrom)))
+                .Get(changeProposal => changeProposal.Originator.Id == participatingEntity)
+                .Where(changeProposal =>
+                    changeProposal.SubmittedTo().Id == Meeting.Group.Id &&
+                    (changeProposal.Revisions.Any(revision => revision.Status.IsDraft()) || changeProposal.CurrentSection().VoteFrom))
                 .Select(changeProposal =>
                 {
                     var revision = changeProposal.GetLatestCreatedRevision();
