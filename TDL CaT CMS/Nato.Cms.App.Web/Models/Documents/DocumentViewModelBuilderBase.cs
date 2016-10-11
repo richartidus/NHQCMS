@@ -470,23 +470,25 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
                 var collaboration = draftRevision.ActiveCollaboration;
-
-                draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
-
-                foreach (var collaborator in collaboration.Collaborators)
+                if (collaboration != null)
                 {
-                    var collaborationUser = collaborator.User;
-                    draftViewModel.Collaborators.Add(
-                        new CollaboratorViewModel()
-                        {
-                            UserId = collaborationUser.Id,
-                            DisplayName = collaborationUser.DisplayName,
-                            CollaborationRight = collaborator.CollaborationRight
-                        });
-                }
+                    draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
 
-                // Remove the currently open collaboration, as it is not part of the history.
-                previousCollaborations.Remove(draftRevision.ActiveCollaboration);
+                    foreach (var collaborator in collaboration.Collaborators)
+                    {
+                        var collaborationUser = collaborator.User;
+                        draftViewModel.Collaborators.Add(
+                            new CollaboratorViewModel()
+                            {
+                                UserId = collaborationUser.Id,
+                                DisplayName = collaborationUser.DisplayName,
+                                CollaborationRight = collaborator.CollaborationRight
+                            });
+                    }
+
+                    // Remove the currently open collaboration, as it is not part of the history.
+                    previousCollaborations.Remove(draftRevision.ActiveCollaboration);
+                }
             }
 
             draftViewModel.CollaborationHistory = new CollaborationHistoryViewModel(previousCollaborations);
