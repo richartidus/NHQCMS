@@ -62,10 +62,10 @@ namespace Nato.Cms.App.Web.Controllers
                 GetPapers();
                 return View(_viewModel);
             }
-            catch (NullReferenceException)
+            catch (NoCurrentMeetingException exeception)
             {
                 var errorView = new ErrorAlertView();
-                errorView.Message = "There is no current Meeting";
+                errorView.Message = exeception.Message;
                 errorView.Title = "No Open Meeting";
                 return errorView.ErrorViewResult;
             }
@@ -77,13 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">A meeting has a Group.</param>
         private void SetCurrentMeeting(int groupId)
         {
-            Meeting = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId && m.Status == MeetingStatus.Open)
-                .FirstOrDefault();
-            if (Meeting == null)
-            {
-                throw new NullReferenceException("No Meeting");
-            }
+            Meeting = GetRepository<Group>().Get(group => group.Id == groupId).Single().CurrentMeeting;
         }
 
         /// <summary>
