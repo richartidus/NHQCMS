@@ -1,12 +1,12 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MySubmissions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
@@ -108,24 +108,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
             var commentSheets = GetRepository<CommentSheet>()
-                .Get(
-                    cs => cs.Originator.Id == participatingEntity
-                          && cs.Revisions.Where(r => r.Meeting.Group.Id == Meeting.Group.Id).Any()
-                          &&
-                          (cs.Revisions.Where(
-                              r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending).Any()
-                           ||
-                           (cs.ChangeProposal.Movements.OrderByDescending(m => m.MovedTime)
-                               .ThenByDescending(m => m.Section.MovementOrder)
-                               .FirstOrDefault()
-                               .Section.VoteFrom
-                            ||
-                            cs.ChangeProposalGroupBase.ChangeProposals.Where(
-                                cp =>
-                                    cp.Movements.OrderByDescending(m => m.MovedTime)
-                                        .ThenByDescending(m => m.Section.MovementOrder)
-                                        .FirstOrDefault()
-                                        .Section.VoteFrom).Any())))
+                .Get(commentSheet => commentSheet.Originator.Id == participatingEntity)
+                .Where(commentSheet =>
+                    commentSheet.SubmittedTo().Id == Meeting.Group.Id &&
+                    (commentSheet.Revisions.Any(revision => revision.Status.IsDraft())
+                    || commentSheet.ChangeProposal.CurrentSection().VoteFrom
+                    || (commentSheet.ChangeProposalGroupBase != null &&
+                        commentSheet.ChangeProposalGroupBase.ChangeProposals.Any(changeProposal => changeProposal.CurrentSection().VoteFrom))))
                  .Select(commentSheet =>
                  {
                      var revision = commentSheet.GetLatestCreatedRevision();
