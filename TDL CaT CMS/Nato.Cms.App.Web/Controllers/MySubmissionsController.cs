@@ -1,12 +1,12 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MySubmissions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
@@ -62,10 +62,10 @@ namespace Nato.Cms.App.Web.Controllers
                 GetPapers();
                 return View(_viewModel);
             }
-            catch (NullReferenceException)
+            catch (NoCurrentMeetingException exeception)
             {
                 var errorView = new ErrorAlertView();
-                errorView.Message = "There is no current Meeting";
+                errorView.Message = exeception.Message;
                 errorView.Title = "No Open Meeting";
                 return errorView.ErrorViewResult;
             }
@@ -77,13 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">A meeting has a Group.</param>
         private void SetCurrentMeeting(int groupId)
         {
-            Meeting = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId && m.Status == MeetingStatus.Open)
-                .FirstOrDefault();
-            if (Meeting == null)
-            {
-                throw new NullReferenceException("No Meeting");
-            }
+            Meeting = GetRepository<Group>().Get(group => group.Id == groupId).Single().CurrentMeeting;
         }
 
         /// <summary>
@@ -94,19 +88,10 @@ namespace Nato.Cms.App.Web.Controllers
             var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
 
             var changeProposals = GetRepository<ChangeProposal>()
-                .Get(
-                    cp => cp.Originator.Id == participatingEntity &&
-                          (cp.Revisions.Where(
-                              r =>
-                                  r.Meeting.Group.Id == Meeting.Group.Id &&
-                                  (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
-                              .Any()
-                           ||
-                           (cp.Revisions.FirstOrDefault().Meeting.Group.Id == Meeting.Group.Id &&
-                            cp.Movements.OrderByDescending(m => m.MovedTime)
-                                .ThenByDescending(m => m.Section.MovementOrder)
-                                .FirstOrDefault()
-                                .Section.VoteFrom)))
+                .Get(changeProposal => changeProposal.Originator.Id == participatingEntity)
+                .Where(changeProposal =>
+                    changeProposal.SubmittedTo().Id == Meeting.Group.Id &&
+                    (changeProposal.Revisions.Any(revision => revision.Status.IsDraft()) || changeProposal.CurrentSection().VoteFrom))
                 .Select(changeProposal =>
                 {
                     var revision = changeProposal.GetLatestCreatedRevision();
@@ -123,24 +108,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
             var commentSheets = GetRepository<CommentSheet>()
-                .Get(
-                    cs => cs.Originator.Id == participatingEntity
-                          && cs.Revisions.Where(r => r.Meeting.Group.Id == Meeting.Group.Id).Any()
-                          &&
-                          (cs.Revisions.Where(
-                              r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending).Any()
-                           ||
-                           (cs.ChangeProposal.Movements.OrderByDescending(m => m.MovedTime)
-                               .ThenByDescending(m => m.Section.MovementOrder)
-                               .FirstOrDefault()
-                               .Section.VoteFrom
-                            ||
-                            cs.ChangeProposalGroupBase.ChangeProposals.Where(
-                                cp =>
-                                    cp.Movements.OrderByDescending(m => m.MovedTime)
-                                        .ThenByDescending(m => m.Section.MovementOrder)
-                                        .FirstOrDefault()
-                                        .Section.VoteFrom).Any())))
+                .Get(commentSheet => commentSheet.Originator.Id == participatingEntity)
+                .Where(commentSheet =>
+                    commentSheet.SubmittedTo().Id == Meeting.Group.Id &&
+                    (commentSheet.Revisions.Any(revision => revision.Status.IsDraft())
+                    || commentSheet.ChangeProposal.CurrentSection().VoteFrom
+                    || (commentSheet.ChangeProposalGroupBase != null &&
+                        commentSheet.ChangeProposalGroupBase.ChangeProposals.Any(changeProposal => changeProposal.CurrentSection().VoteFrom))))
                  .Select(commentSheet =>
                  {
                      var revision = commentSheet.GetLatestCreatedRevision();
@@ -161,13 +135,12 @@ namespace Nato.Cms.App.Web.Controllers
             var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
 
             var papers = GetRepository<Paper>()
-                .Get(
-                    d => d.Originator.Id == participatingEntity &&
-                         d.Revisions.Where(
-                             r =>
-                                 (r.Meeting.Group.Id == Meeting.Group.Id &&
-                                  (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
-                                 || (r.Meeting.Id == Meeting.Id && r.Status == RevisionStatus.Approved)).Any())
+                .Get(paper => paper.Originator.Id == participatingEntity)
+                .Where(paper =>
+                         paper.Revisions.Any(
+                             revision =>
+                                 (revision.Meeting.Group.Id == Meeting.Group.Id && revision.Status.IsDraft())
+                                 || (revision.Meeting.Id == Meeting.Id && revision.Status == RevisionStatus.Approved)))
                 .Select(paper =>
                 {
                     var revision = paper.GetLatestCreatedRevision();
