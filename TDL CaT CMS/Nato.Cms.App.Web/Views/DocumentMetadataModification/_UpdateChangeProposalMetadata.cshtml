@@ -88,8 +88,11 @@
         /// <field name="releasabilityInput" type="String">Id for the Releasability input.</field>
         var releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)")
 
+        /// <field name="changeProposalDetailsHelper" type="Object">Helper for the client-side helpers for the update view.</field>
+        var changeProposalDetailsHelper;
+
         $(function () {
-            changeProposalDetails({
+            changeProposalDetailsHelper = changeProposalDetails({
                 cirInput: $("#@Html.IdFor(model => model.Cir)"),
                 nedInput: $("#@Html.IdFor(model => model.Ned)"),
                 configurationItemInput: $("#@Html.IdFor(model => model.ConfigurationItemId)"),
@@ -106,6 +109,7 @@
 
             $(releasabilityInput).change(onReleasabilityChange);
             onReleasabilityChange();
+            changeProposalDetailsHelper.onCirChange();
         });
 
         function onReleasabilityChange() {
