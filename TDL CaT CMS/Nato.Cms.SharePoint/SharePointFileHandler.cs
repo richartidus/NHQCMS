@@ -193,5 +193,19 @@ namespace Nato.Cms.SharePoint
             file.ListItemAllFields.Update();
             _context.ExecuteQuery();
         }
+
+        /// <summary>
+        /// Updates the name of a <see cref="SharePointFile"/>.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to update the name for. </param>
+        /// <param name="fileName">The name of the file to update with.</param>
+        public void UpdateName(SharePointFile file, string fileName)
+        {
+            _context.Load(file.ListItemAllFields);
+            _context.ExecuteQuery();
+
+            file.MoveTo($"{file.ListItemAllFields["FileDirRef"]}/{fileName}", MoveOperations.Overwrite);
+            _context.ExecuteQuery();
+        }
     }
 }
