@@ -76,6 +76,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
             var modelErrors = new Dictionary<string, string>();
             ValidateSelectedConfigurationItem(changeProposal, modelErrors);
             ValidateConfigurationItemEdition(changeProposal, modelErrors);
+            ValidateCirNed(changeProposal, modelErrors);
 
             if (modelErrors.Any())
             {
@@ -113,6 +114,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
                 {
                     modelErrors.Add(nameof(changeProposal.EditionIncorporatedIn), "Invalid Configuration Item Edition selected.");
                 }
+            }
+        }
+
+        /// <summary>
+        /// Validates that the <see cref="ChangeProposal.CoordinatedImplementationRequired"/> and <see cref="ChangeProposal.NatoEffectiveDate"/>
+        /// values are correct.
+        /// </summary>
+        /// <param name="changeProposal"><see cref="ChangeProposal"/> to validate.</param>
+        /// <param name="modelErrors">Model errors to add to.</param>
+        private void ValidateCirNed(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
+        {
+            if (changeProposal.NatoEffectiveDate.HasValue && changeProposal.CoordinatedImplementationRequired == false)
+            {
+                modelErrors.Add(nameof(changeProposal.NatoEffectiveDate), "NED cannot be set without selecting CIR.");
+            }
+
+            if (changeProposal.CoordinatedImplementationRequired && changeProposal.NatoEffectiveDate.HasValue == false)
+            {
+                modelErrors.Add(nameof(changeProposal.NatoEffectiveDate), "NED is required when CIR is selected.");
             }
         }
     }
