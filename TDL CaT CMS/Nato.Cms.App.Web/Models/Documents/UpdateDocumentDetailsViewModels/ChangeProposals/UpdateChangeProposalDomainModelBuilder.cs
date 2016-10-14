@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         }
 
         /// <summary>
-        /// Create a new Change Proposal object, with a new Document Number,
+        /// Create a new Change Proposal object, with a new Document Number.
         /// </summary>
         /// <param name="existingChangeProposal">The existing change proposal to construct the change proposal from.</param>
         /// <returns>A new Change Proposal object, with a new Document Number.</returns>
