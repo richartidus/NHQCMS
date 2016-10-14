@@ -70,23 +70,24 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         public ChangeProposal Build()
         {
             Validate();
-            var constructedChangeProposal = default(ChangeProposal);
-
             var existingChangeProposal = _unitOfWork.GetRepository<ChangeProposal>().Get(_changeProposalViewModel.ChangeProposalId);
-            var revision = existingChangeProposal.Revisions.FirstOrDefault(changeProposalRevision => changeProposalRevision.Id == _changeProposalViewModel.RevisionId);
-            if (_changeProposalViewModel.ConfigurationItemId == existingChangeProposal.ConfigurationItem.Id)
+            var constructedChangeProposal = existingChangeProposal;
+            var revision = constructedChangeProposal.Revisions.FirstOrDefault(changeProposalRevision => changeProposalRevision.Id == _changeProposalViewModel.RevisionId);
+
+            // Only change the Title and Configuration Item if only one Revision exists within the Change Proposal.
+            if (constructedChangeProposal.Revisions.Count == 1)
             {
-                constructedChangeProposal = existingChangeProposal;
-            }
-            else
-            {
-                // Create a new Change Proposal with a new document number.
-                constructedChangeProposal = GetNewChangeProposal(existingChangeProposal);
+                if (_changeProposalViewModel.ConfigurationItemId != existingChangeProposal.ConfigurationItem.Id)
+                {
+                    constructedChangeProposal = GetNewChangeProposal(existingChangeProposal);
+                }
+
+                constructedChangeProposal.Title = _changeProposalViewModel.Title;
             }
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
             constructedChangeProposal.NatoEffectiveDate = _changeProposalViewModel.Ned;
-            constructedChangeProposal.Title = _changeProposalViewModel.Title;
+
             revision.Releasability = _releasabilityMembersHelper
                 .DetermineReleasabilityFromViewModel(_changeProposalViewModel.ReleasabilityId, _changeProposalViewModel.OriginatorsChoice.Members);
             revision.Classification = _unitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.ClassificationId);
