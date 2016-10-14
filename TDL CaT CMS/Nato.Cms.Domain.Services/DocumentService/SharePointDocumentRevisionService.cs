@@ -376,7 +376,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to change the file name for.</param>
         /// <param name="userPerfomingAction">The user performing the current action.</param>
-        /// <param name="name">The name of the new file name.</param>
         public void UpdateRevisionFileName(Revision revision, User userPerfomingAction)
         {
             var sharePointFile = GetDraftFileDetails(revision);
