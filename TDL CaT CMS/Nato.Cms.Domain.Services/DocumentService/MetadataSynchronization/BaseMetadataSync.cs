@@ -105,6 +105,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         }
 
         /// <summary>
+        /// Retrieve the metadata priority, enforcing <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/> if
+        /// required.
+        /// </summary>
+        /// <param name="defaultPriority">The priority to use if forcing of priority has not been set.</param>
+        /// <param name="forceCmsPriority">Force the <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>.</param>
+        /// <returns>
+        /// The correct metadata priority, forcing <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>
+        /// where necessary.
+        /// </returns>
+        protected MetadataSourcePriority GetMetadataSourcePriority (MetadataSourcePriority defaultPriority, bool forceCmsPriority = false)
+        {
+            return forceCmsPriority ? MetadataSourcePriority.AlwaysCmsDataStoreProperty : defaultPriority;
+        }
+
+        /// <summary>
         /// Checks if a revisions releasability is the "None" releasability.
         /// </summary>
         /// <param name="revision">The revision to check the releasability of.</param>
