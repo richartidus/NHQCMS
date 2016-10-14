@@ -60,10 +60,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
                 _sharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
                 var fileStream = _sharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
                 _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
+                _sharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser);
 
                 _unitOfWork.GetRepository<ChangeProposal>().Save(newChangeProposal);
-
-                _sharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser, $"{revisionToUpdate.Document.DocumentNumber}.docx");
             }
         }
 

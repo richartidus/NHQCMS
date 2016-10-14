@@ -82,8 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to update the file name for. </param>
         /// <param name="userPerfomingAction">The user performing the action.</param>
-        /// <param name="name">The name of the file to update the revision with.</param>
-        void UpdateRevisionFileName(Revision revision, User userPerfomingAction, string name);
+        void UpdateRevisionFileName(Revision revision, User userPerfomingAction);
 
         /// <summary>
         /// Gets the published <see cref="Revision"/> file stream.
