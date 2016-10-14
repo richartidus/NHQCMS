@@ -505,6 +505,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
                 }
+                else
+                {
+                    Response.StatusCode = 400;
+                    result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+                }
             }
             catch (ModelInvalidException exception)
             {
