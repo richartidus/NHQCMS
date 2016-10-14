@@ -60,13 +60,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                     associatedDocument,
                     document => document.Title,
                     openXml => openXml.Title,
-                    MetadataSourcePriority.PrioritiseDocumentProperty);
+                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
                 SyncMetadataProperty(
                     assignedClassification,
                     classification => classification.Name,
                     openXml => openXml.Classification,
-                    MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
                 SetMetadataProperty(
                     Revision.ApprovedDate ?? DateTime.UtcNow,

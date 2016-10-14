@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumber,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",

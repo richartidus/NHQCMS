@@ -58,19 +58,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
                 associatedConfigurationItem,
                 configurationItem => configurationItem.Name,
                 openXml => openXml.ConfigurationItemVersion,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 ChangeProposal,
                 changeProposal => changeProposal.CoordinatedImplementationRequired,
                 openXml => openXml.CoordinatedImplementation,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 ChangeProposal,
                 changeProposal => changeProposal.NatoEffectiveDate,
                 openXml => openXml.NatoEffectiveDate,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetContentControlBlockValue(
                 OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,

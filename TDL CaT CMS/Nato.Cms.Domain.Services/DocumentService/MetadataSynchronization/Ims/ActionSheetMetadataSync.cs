@@ -48,13 +48,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 documentOriginator,
                 originator => originator.Name,
                 openXml => openXml.Originator,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 Ac322Document,
                 document => document.Addressee,
                 openXml => openXml.Addressee,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert Seen By here...",
