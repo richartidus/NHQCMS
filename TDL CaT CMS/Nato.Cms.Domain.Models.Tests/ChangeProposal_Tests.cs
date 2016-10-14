@@ -112,7 +112,8 @@ namespace Nato.Cms.Domain.Models.Tests
             var changeProposal = new Mock<ChangeProposal>();
             try
             {
-                changeProposal.Object.ChangeDocumentNumber(documentNumber);
+                var configurationItem = new Mock<ConfigurationItem>();
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
             }
             catch (ArgumentException exception)
             {
@@ -129,7 +130,8 @@ namespace Nato.Cms.Domain.Models.Tests
             var changeProposal = new Mock<ChangeProposal>();
             try
             {
-                changeProposal.Object.ChangeDocumentNumber(null);
+                var configurationItem = new Mock<ConfigurationItem>();
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, null);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException exception)
@@ -157,7 +159,8 @@ namespace Nato.Cms.Domain.Models.Tests
 
             try
             {
-                changeProposal.Object.ChangeDocumentNumber(documentNumber);
+                var configurationItem = new Mock<ConfigurationItem>();
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
                 Assert.Fail($"{nameof(CannotChangeDocumentNumberException)} not thrown.");
             }
             catch (CannotChangeDocumentNumberException)
@@ -183,7 +186,8 @@ namespace Nato.Cms.Domain.Models.Tests
 
             try
             {
-                changeProposal.Object.ChangeDocumentNumber(documentNumber);
+                var configurationItem = new Mock<ConfigurationItem>();
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
                 Assert.Fail($"{nameof(CannotChangeDocumentNumberException)} not thrown.");
             }
             catch (CannotChangeDocumentNumberException)
@@ -207,7 +211,8 @@ namespace Nato.Cms.Domain.Models.Tests
             var revisions = new List<Revision>() { revision };
             changeProposal.Setup(doc => doc.Revisions).Returns(revisions);
 
-            changeProposal.Object.ChangeDocumentNumber(documentNumber);
+            var configurationItem = new Mock<ConfigurationItem>();
+            changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
 
             Assert.AreEqual(documentNumber, changeProposal.Object.DocumentNumberBase);
         }
