@@ -44,24 +44,24 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Retrieve the <see cref="PartialViewResult"/> for a <see cref="ChangeProposal"/>, based on its
+        /// Retrieve the <see cref="PartialViewResult"/> for a <see cref="Document"/>, based on its
         /// <see cref="Document.PaperType"/>.
         /// </summary>
-        /// <param name="changeProposal">Change Proposal to retrieve partial view for.</param>
-        /// <returns>Partial view result containing the details of the provided <see cref="ChangeProposal"/>.</returns>
-        public ViewDto GetViewForDocument(ChangeProposal changeProposal)
+        /// <param name="document">Document to retrieve partial view for.</param>
+        /// <returns>Partial view result containing the details of the provided <see cref="Document"/>.</returns>
+        public ViewDto GetViewForDocument(Document document)
         {
-            if (changeProposal == null)
+            if (document == null)
             {
-                throw new ArgumentNullException(nameof(changeProposal), "Change Proposal cannot be null.");
+                throw new ArgumentNullException(nameof(document), "Change Proposal cannot be null.");
             }
 
             var partialViewToReturn = default(ViewDto);
 
-            switch (changeProposal.PaperType)
+            switch (document.PaperType)
             {
                 case PaperType.ChangeProposal:
-                    partialViewToReturn = GetChangeProposalPartialView(changeProposal);
+                    partialViewToReturn = GetChangeProposalPartialView(document as ChangeProposal);
                 break;
             }
 
@@ -71,12 +71,12 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Retrieve the partial view result for a <see cref="ChangeProposal"/>.
         /// </summary>
-        /// <param name="revision">Revision to retrieve partial view for.</param>
+        /// <param name="changeProposal">Revision to retrieve partial view for.</param>
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
-        private ViewDto GetChangeProposalPartialView(ChangeProposal revision)
+        private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
         {
             var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
-            var viewModel = builder.WithChangeProposal(revision).Build();
+            var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
             return new ViewDto("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
         }
