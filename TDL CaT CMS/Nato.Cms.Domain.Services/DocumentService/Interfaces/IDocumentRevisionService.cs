@@ -78,6 +78,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void DraftPublish(Revision revision, User userPerformingAction);
 
         /// <summary>
+        /// Updates the name of a <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to update the file name for. </param>
+        /// <param name="userPerfomingAction">The user performing the action.</param>
+        /// <param name="name">The name of the file to update the revision with.</param>
+        void UpdateRevisionFileName(Revision revision, User userPerfomingAction, string name);
+
+        /// <summary>
         /// Gets the published <see cref="Revision"/> file stream.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
