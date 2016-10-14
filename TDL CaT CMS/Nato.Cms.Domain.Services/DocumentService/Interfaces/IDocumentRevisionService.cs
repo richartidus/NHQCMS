@@ -24,7 +24,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="fileType">The <see cref="FileType"/> to store.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <param name="comment">The <see cref="User"/>'s check in comment.</param>
-        void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment);
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment, bool prioritizeCms = false);
 
         /// <summary>
         /// Checks out the draft <see cref="Revision"/>.

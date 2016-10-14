@@ -25,7 +25,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         /// Updates metadata related to all Capability Team documents.
         /// If overridden by implementations to add more metadata ensure base.SyncAdditionalMetadata() is called.
         /// </summary>
-        protected override void SyncAdditionalMetadata()
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
+        protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
             var groupSubmittedTo = Revision.Document.SubmittedTo();
             var documentOriginator = Revision.Document.Originator;

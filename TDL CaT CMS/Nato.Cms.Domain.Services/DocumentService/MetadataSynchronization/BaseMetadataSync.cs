@@ -47,8 +47,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// Updates metadata between a OpenXML document and the CMS metadata.
         /// </summary>
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
         /// <exception cref="MetadataSyncException">Thrown if the sync fails.</exception>
-        public void Sync()
+        public void Sync(bool prioritizeCms = false)
         {
             try
             {
@@ -119,7 +120,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// Updates additional metadata on top of the base classes metadata.
         /// </summary>
-        protected abstract void SyncAdditionalMetadata();
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
+        protected abstract void SyncAdditionalMetadata(bool prioritizeCms = false);
 
         /// <summary>
         /// Updates a metadata property with the passed value.

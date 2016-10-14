@@ -128,7 +128,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The <see cref="FileType"/> to store.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <param name="comment">The <see cref="User"/>'s check in comment.</param>
-        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment)
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment, bool prioritizeCms = false)
         {
             var sharePointFile = default(SharePointFile);
 
@@ -152,7 +153,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
+                metadataSync.Sync(prioritizeCms);
             }
             catch (MetadataSyncException exception)
             {
