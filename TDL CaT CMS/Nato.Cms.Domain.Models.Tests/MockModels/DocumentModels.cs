@@ -49,5 +49,24 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
 
             return document;
         }
+
+        /// <summary>
+        /// Gets a valid <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <returns>Valid change proposal.</returns>
+        public static ChangeProposal GetValidChangeProposal()
+        {
+            var document = new ChangeProposal(
+                "EXA-DOC",
+                NationModels.GetValidNation(),
+                ConfigurationItemModels.GetValidConfigurationItem(),
+                1,
+                DocumentTypeModels.GetValidWorkingPaperDocumentType());
+
+            var meetingForRevision = new Meeting(1, DateTime.UtcNow, DateTime.UtcNow.AddDays(4), GroupModels.GetValidGroup());
+            document.NewRevision(meetingForRevision, ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
     }
 }
