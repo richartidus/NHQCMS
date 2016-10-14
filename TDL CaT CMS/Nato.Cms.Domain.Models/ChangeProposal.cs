@@ -287,12 +287,21 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Change the Document's <see cref="Document.DocumentNumber"/>.
+        /// Change the Document's <see cref="ConfigurationItem"/> and corresponding
+        /// <see cref="Document.DocumentNumber"/>.
         /// </summary>
+        /// <param name="configurationItem">Configuration i</param>
         /// <param name="documentNumber">Document number to change.</param>
-        /// <remarks>Can only change the <see cref="Document.DocumentNumber"/>If it contains a single draft <see cref="Revision"/>.</remarks>
-        public void ChangeDocumentNumber(string documentNumber)
+        /// <remarks>
+        /// Can only change the <see cref="Document.DocumentNumber"/>If it contains a single draft <see cref="Revision"/>,
+        /// and the <see cref="ConfigurationItem"/> has been changed.</remarks>
+        public void ChangeConfigurationItem(ConfigurationItem configurationItem, string documentNumber)
         {
+            if (configurationItem == null)
+            {
+                throw new ArgumentException("Configuration Item cannot be null.", nameof(configurationItem));
+            }
+
             if (string.IsNullOrWhiteSpace(documentNumber))
             {
                 throw new ArgumentException("Document number cannot be empty or null.", nameof(documentNumber));
@@ -301,6 +310,7 @@ namespace Nato.Cms.Domain.Models
             if (Revisions.Count == 1 && Revisions.First().Status == RevisionStatus.Draft)
             {
                 DocumentNumberBase = documentNumber;
+                ConfigurationItem = configurationItem;
             }
             else
             {
