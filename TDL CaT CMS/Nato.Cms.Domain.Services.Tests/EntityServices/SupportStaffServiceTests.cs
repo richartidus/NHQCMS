@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
@@ -32,7 +33,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(supportStaffRepo.Object);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-            var supportStaffService = new SupportStaffService(mockUnitOfWork.Object);
+            var supportStaffService = new SupportStaffService(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
 
             var supportStaffWithoutGroups = supportStaffService.GetSupportStaffWithoutGroups();
 
@@ -53,7 +54,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             supportStaffs.Add(supportStaffWithGroup);
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-            var supportStaffHelper = new SupportStaffService(mockUnitOfWork.Object);
+            var supportStaffHelper = new SupportStaffService(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
 
             var supportStaffsWithGroups = supportStaffHelper.GetSupportStaffWithGroups();
 
@@ -68,9 +69,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_Assigned_True()
         {
-            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object, MockObject.Get<ISharePointWebService>());
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
-            var group = new CapabilityTeam("Test Group", 1)
+            var group = new Group("Test Group", 1)
             {
                 SupportStaff = supportStaff
             };
@@ -85,9 +86,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_NotAssigned_False()
         {
-            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object, MockObject.Get<ISharePointWebService>());
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
-            var group = new CapabilityTeam("Test Group", 1)
+            var group = new Group("Test Group", 1)
             {
                 SupportStaff = new SupportStaff("Different Support Staff", "DSS", 2)
             };
@@ -102,7 +103,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_NullGroup_False()
         {
-            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object, MockObject.Get<ISharePointWebService>());
             var supportStaff = new SupportStaff("Test Support Staff", "TSS");
 
             Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(null, supportStaff));
@@ -117,7 +118,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var groupsWithSupportStaff = new List<Group>
             {
-                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
+                new Group("Test Group", 1) { SupportStaff = supportStaff }
             };
 
             return groupsWithSupportStaff;

@@ -85,7 +85,6 @@
     <Compile Include="DgwmWorkflowTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
-    <Compile Include="CapabilityTeam_Tests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="Group_Tests.cs" />
     <Compile Include="ImsDocumentTests.cs" />
@@ -93,12 +92,17 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseActionTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElementTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\ImsHeaderLogoModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\AgendaModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\SectionHeaderModels.cs" />
@@ -149,7 +153,6 @@
     <Compile Include="PasswordResetTests.cs" />
     <Compile Include="McmDocumentTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemTests.cs" />
-    <Compile Include="ReportActionsTests.cs" />
     <Compile Include="ReportTests.cs" />
     <Compile Include="UserTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -10,7 +10,10 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -71,8 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
             var errorMessage =
                 "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
 
-            if (viewModel.Meeting.Group is CapabilityTeam &&
-                GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
+            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
             {
                 result = View("CloseMeeting", viewModel);
             }
@@ -96,13 +98,10 @@ namespace Nato.Cms.App.Web.Controllers
                             GetRepository<Meeting>().Save(newMeeting);
 
                             var votingPeriodViewModel = new VotingPeriodViewModel(newMeeting);
-                            if (viewModel.Meeting.Group is CapabilityTeam)
-                            {
-                                votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
-                                votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
-                                votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
-                                viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
-                            }
+                            votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
+                            votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
+                            votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
+                            viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
 
                             result = View("Success", viewModel);
                             transaction.Commit();
@@ -210,34 +209,40 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<AgendaItem>().Save(agendaItem);
 
                     // references.
-                    foreach (var reference in reportAgendaItem.ReportReferences.Where(r => r.IsDeleted == false))
+                    var nextPosition = AgendaItem.StartingActionReferencePosition;
+                    foreach (var reference in reportAgendaItem.ReportReferences
+                        .Where(r => r.State == AgendaItemElementState.Open)
+                        .OrderBy(reference => reference.Position))
                     {
-                        var agendaReference = new AgendaReferences
+                        var agendaReference = new AgendaReference
                         {
-                            AgendaItemId = agendaItem.Id,
-                            Position = reference.Order,
-                            RevisionId = reference.RevisionId,
-                            IntroducedAtMeeting = reference.IntroducedAtMeeting
+                            AgendaAgendaItem = agendaItem,
+                            Position = nextPosition++,
+                            Revision = reference.Revision,
+                            CarriedOverFrom = reference
                         };
-                        GetRepository<AgendaReferences>().Save(agendaReference);
+                        GetRepository<AgendaReference>().Save(agendaReference);
                     }
 
                     // actions.
-                    foreach (var action in reportAgendaItem.ReportActions.Where(r => r.AddToNextAgenda == true))
+                    nextPosition = AgendaItem.StartingActionReferencePosition;
+                    foreach (var action in reportAgendaItem.ReportActions
+                        .Where(r => r.State == AgendaItemElementState.Open)
+                        .OrderBy(action => action.Position))
                     {
                         var agendaAction = new AgendaAction
                         {
-                            Agenda_Item_Id = agendaItem.Id,
-                            Position = action.Order,
+                            AgendaItem = agendaItem,
+                            Position = nextPosition++,
                             Description = action.Description,
-                            IntroducedAtMeeting = action.IntroducedAtMeeting
+                            CarriedOverFrom = action
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
                     }
 
                     // action items.
                     foreach (var recordActionItem in reportAgendaItem.RecordActionItems.Where(
-                        recordActionItem => recordActionItem.State == ActionItemState.Open))
+                        recordActionItem => recordActionItem.State == AgendaItemElementState.Open))
                     {
                         // Create the base item and set properties.
                         var agendaActionItem = new AgendaActionItem
@@ -331,11 +336,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
-
-            if (meeting.Group is CapabilityTeam)
-            {
-                viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
-            }
+            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
@@ -363,25 +364,22 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var changeProposalsWithNoMovementsThisMeeting = new List<ChangeProposal>();
 
-            if (meeting.Group is CapabilityTeam)
+            // Get the voting period for the meeting
+            var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
+                .Get(vp => vp.Meeting.Id == meeting.Id)
+                .FirstOrDefault();
+
+            // Get all vote-able change proposals for a meeting
+            var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
+
+            // Check all change proposals for a movement record.
+            foreach (var changeProposal in votableChangeProposalsForAMeeting)
             {
-                // get the voting period for the meeting
-                var votingPeriodForTheMeeting = GetRepository<VotingPeriod>()
-                    .Get(vp => vp.Meeting.Id == meeting.Id)
-                    .FirstOrDefault();
-
-                // get all vote-able change proposals for a meeting
-                var votableChangeProposalsForAMeeting = GetVoteableChangeProposals(votingPeriodForTheMeeting);
-
-                // check all change proposals for a movement record.
-                foreach (var changeProposal in votableChangeProposalsForAMeeting)
+                var movementsThisMeeting = changeProposal.Movements
+                    .Where(m => m.Meeting.Id == meeting.Id);
+                if (movementsThisMeeting.Count() == 0)
                 {
-                    var movementsThisMeeting = changeProposal.Movements
-                        .Where(m => m.Meeting.Id == meeting.Id);
-                    if (movementsThisMeeting.Count() == 0)
-                    {
-                        changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
-                    }
+                    changeProposalsWithNoMovementsThisMeeting.Add(changeProposal);
                 }
             }
 

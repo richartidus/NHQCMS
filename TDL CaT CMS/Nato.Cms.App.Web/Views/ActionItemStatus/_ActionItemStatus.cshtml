@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
+﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 @if (Model == null)
 {
@@ -134,13 +134,13 @@ else
                     </td>
 
 
-                    @if (actionItem.State == ActionItemState.Open)
+                    @if (actionItem.State == AgendaItemElementState.Open)
                     {
                         <td class="col-md-1 text-center warning">
                             <strong class="alert-warning">Open</strong>
                         </td>
                     }
-                    else if(actionItem.State == ActionItemState.Closed)
+                    else if(actionItem.State == AgendaItemElementState.Closed)
                     {
                         <td class="col-md-1 text-center success">
                             <strong class="alert-success">Closed</strong>

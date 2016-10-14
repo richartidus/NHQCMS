@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             // ensure they are called only when needed (preventing loops in unit tests when a model references a
             // model).
             mockMeeting.Object.Status = MeetingStatus.Open;
-            mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidCapabilityTeam);
+            mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
             mockMeeting.SetupGet(meeting => meeting.Host).Returns(() => NationModels.GetValidNation());
             mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(() => ReleasabilityModels.GetValidReleasability());
 

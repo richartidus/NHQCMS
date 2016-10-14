@@ -1,5 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -62,6 +66,46 @@ namespace Nato.Cms.Domain.Models.Tests
             agendaItem.Name = "  Some Agenda Name  "; // This is trimmed in the property when set.
 
             Assert.AreEqual(expected, agendaItem.Name);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaItem.GetNextActionPosition"/> returns 1 if there are no actions in
+        /// <see cref="AgendaItem.MeetingActions"/> yet.
+        /// </summary>
+        [TestMethod]
+        public void GetNextActionPosition_NoActions_One()
+        {
+            const int firstPosition = 1;
+
+            // Get an agenda item and ensure that there are no associated actions.
+            var agendaItem = AgendaItemModels.GetValidAgendaItem();
+            agendaItem.MeetingActions = new List<AgendaAction>();
+
+            Assert.AreEqual(firstPosition, agendaItem.GetNextActionPosition());
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AgendaItem.GetNextActionPosition"/> returns the next number if there are existing
+        /// actions in <see cref="AgendaItem.MeetingActions"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetNextActionPosition_ExistingActions_NextNumber()
+        {
+            // Get an agenda item and ensure that there are no associated actions to start with.
+            var agendaItem = AgendaItemModels.GetValidAgendaItem();
+            agendaItem.MeetingActions = new List<AgendaAction>();
+
+            // Loop over multiple actions to ensure that the next number is always returned.
+            for (var actionCount = 1; actionCount < 10; actionCount++)
+            {
+                var highestAction = AgendaActionModels.GetValidAgendaAction();
+                highestAction.Position = actionCount;
+                agendaItem.MeetingActions.Add(highestAction);
+
+                var expectedNextActionPosition = actionCount + 1;
+                var nextActionPosition = agendaItem.GetNextActionPosition();
+                Assert.AreEqual(expectedNextActionPosition, nextActionPosition);
+            }
         }
     }
 }

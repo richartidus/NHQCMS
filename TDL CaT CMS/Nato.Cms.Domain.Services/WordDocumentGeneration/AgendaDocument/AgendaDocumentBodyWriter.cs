@@ -9,6 +9,8 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
@@ -30,7 +32,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private readonly IAgendaItemWriter _agendaAgendaItemWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="AgendaReferences"/>s.
+        /// Writer to use when writing <see cref="AgendaReference"/>s.
         /// </summary>
         private readonly IAgendaReferenceWriter _agendaReferenceWriter;
 
@@ -239,7 +241,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
                     paragraph.ParagraphProperties = new ParagraphProperties();
 
-                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    if (reference.IsInitialRaising)
                     {
                         paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
                         {
@@ -260,7 +262,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         new Run(new Text(reference.Revision.DocumentNumberForRevision)));
 
                     paragraph.ParagraphProperties = new ParagraphProperties();
-                    if (reference.ItemWasAddedAtMeeting(m_meeting))
+                    if (reference.IsInitialRaising)
                     {
                         paragraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
                         {

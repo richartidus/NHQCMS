@@ -336,7 +336,6 @@
                     $("#EditSectionHeaderArea").attr("disabled", false);
                     UpdateSectionHeaderDropDown(data.Id);
                     $('#AgendaItems').show(); // This is found in the other partial view.
-                    RenderAction($('select[name="Agenda_Items"]').val());
                     $('#AddNewSectionHeaderCloseButton').click();
                 } else {
                     $("#SectionHeaderButtonSave").addClass("btn-danger").html('Failed!');
@@ -459,24 +458,4 @@
         $("#dropDownHeader").empty(); // Clear out the old section headers.
         GetListOfSectionHeaders(param); // Update the list of Section Headers to include the new Section Header.
     }
-
-
-    function RenderAction(id) {
-        if (id != null) {
-            var query = {
-                AgendaItemId: id
-            }
-
-            $.ajax({
-                type: "POST",
-                url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
-                data: query,
-                success: function(data) {
-                    $("#ActionView").empty();
-                    $("#ActionView").html(data);
-                }
-            })
-        }
-    };
-
 </script>

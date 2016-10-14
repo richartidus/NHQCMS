@@ -8,52 +8,35 @@ using Nato.Cms.Domain.Models.Exceptions;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents a group within the C3 board structure
+    /// Represents a group.
     /// </summary>
-    public abstract class Group : DataStoreEntityBase
+    public class Group : DataStoreEntityBase
     {
-        /// <summary>
-        /// Collection of Children for this group
-        /// </summary>
-        private ICollection<Group> m_children = new Collection<Group>();
-
-        /// <summary>
-        /// Member variable behind public property <see cref="FullName"/>
-        /// </summary>
-        private string m_fullName;
-
-        /// <summary>
-        /// Member variable for <see cref="Meetings"/>.
-        /// </summary>
-        private ICollection<Meeting> m_meetings = new Collection<Meeting>();
-
-        /// <summary>
-        /// Member variable for the <see cref="Name"/> property
-        /// </summary>
-        private string m_Name = string.Empty;
-
-        /// <summary>
-        /// Member variable for this group
-        /// </summary>
-        private Group m_Parent = default(Group);
-
         /// <summary>
         /// Only return Meetings on or after this date.
         /// </summary>
         private readonly DateTime _meetingDateTimeCutoff = new DateTime(2011, 10, 16);
 
         /// <summary>
-        /// Constructor for EF
+        /// Storage for the <see cref="Name"/> property.
         /// </summary>
-        protected Group()
-        {
-        }
+        private string _name = string.Empty;
+
+        /// <summary>
+        /// Storage for the <see cref="FullName"/> property.
+        /// </summary>
+        private string _fullName;
+
+        /// <summary>
+        /// Storage for the <see cref="Parent"/> property.
+        /// </summary>
+        private Group _parent;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Group"/> class.
         /// </summary>
-        /// <param name="name">Name of the group</param>
-        protected Group(string name)
+        /// <param name="name">Name of the <see cref="Group"/></param>
+        public Group(string name)
             : this(name, default(int))
         {
         }
@@ -61,36 +44,30 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="Group"/> class.
         /// </summary>
-        /// <param name="name">Name of the group</param>
-        /// <param name="id">Id of the object</param>
-        protected Group(string name, int id)
+        /// <param name="name">Name of the <see cref="Group"/></param>
+        /// <param name="id">Identifier of the <see cref="Group"/></param>
+        public Group(string name, int id)
             : base(id)
         {
             Name = name;
         }
 
         /// <summary>
-        /// Navigation property to accounts that belong to this group.
+        /// Initializes a new instance of the <see cref="Group"/> class.
         /// </summary>
-        public virtual ICollection<Account> Accounts { get; set; } = new List<Account>();
-
-        /// <summary>
-        /// Meetings that are run by the group.
-        /// </summary>
-        public virtual ICollection<Meeting> Meetings
+        /// <remarks>Used by Entity Framework.</remarks>
+        protected Group()
         {
-            get { return m_meetings; }
-            set { m_meetings = value; }
         }
 
         /// <summary>
-        /// Name of the group
+        /// Gets or sets name of the <see cref="Group"/>.
         /// </summary>
         public string Name
         {
             get
             {
-                return m_Name;
+                return _name;
             }
 
             set
@@ -100,58 +77,25 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException("Name");
                 }
 
+                value = value.Trim();
+
                 if (value == string.Empty)
                 {
                     throw new ArgumentException("Name cannot be empty", "Name");
                 }
 
-                value.Trim();
-
-                m_Name = value;
+                _name = value;
             }
         }
 
         /// <summary>
-        /// Group that this group is a part of
-        /// </summary>
-        public virtual Group Parent
-        {
-            get { return m_Parent; }
-
-            private set { m_Parent = value; }
-        }
-
-        /// <summary>
-        /// Id of the parent. Used by EF for navigation
-        /// </summary>
-        public int? ParentId { get; set; }
-
-        /// <summary>
-        /// List of groups that this group is a parent to
-        /// </summary>
-        public virtual ICollection<Group> Children
-        {
-            get { return m_children; }
-        }
-
-        /// <summary>
-        /// The support staff for the group.
-        /// </summary>
-        public virtual SupportStaff SupportStaff { get; set; }
-
-        /// <summary>
-        /// The type of this group
-        /// </summary>
-        public GroupType GroupType { get; set; }
-
-        /// <summary>
-        /// Full name of the group.
+        /// Gets or sets full name of the <see cref="Group"/>.
         /// </summary>
         public string FullName
         {
             get
             {
-                return m_fullName;
+                return _fullName;
             }
 
             set
@@ -161,22 +105,92 @@ namespace Nato.Cms.Domain.Models
                     value = value.Trim();
                 }
 
-                m_fullName = value;
+                _fullName = value;
             }
         }
 
         /// <summary>
-        /// Prefix that will be used in the generation of document numbers for the group
+        /// Gets or sets the type of this <see cref="Group"/>.
+        /// </summary>
+        public GroupType GroupType { get; set; }
+
+        /// <summary>
+        /// Gets or sets the prefix that will be used in the generation of document numbers for the <see cref="Group"/>.
         /// </summary>
         public string DocumentPrefix { get; set; }
 
         /// <summary>
-        /// Contains the path to the Groups logo
+        /// Gets or sets the path to the <see cref="Group"/>'s logo.
         /// </summary>
         public string GroupLogoLocation { get; set; }
 
         /// <summary>
-        /// The current meeting for the group.
+        /// Gets or sets the navigation property to the <see cref="SupportStaff"/> for the <see cref="Group"/>.
+        /// </summary>
+        public virtual SupportStaff SupportStaff { get; set; }
+
+        /// <summary>
+        /// Gets or sets the navigation property to the parent <see cref="Group"/>.
+        /// </summary>
+        public virtual Group Parent
+        {
+            get
+            {
+                return _parent;
+            }
+
+            set
+            {
+                // Ensure the parent is being changed.
+                if (_parent != value)
+                {
+                    // Check that we do not parent ourselves.
+                    if (Equals(value))
+                    {
+                        throw new ArgumentException("Cannot set parent as self", nameof(Parent));
+                    }
+                    else if (value != null)
+                    {
+                        // Ensure that the new parent does not cause a parent cycle!
+                        value.RecursiveParentageCheck(new List<Group> { this });
+                    }
+
+                    // Set the new parent.
+                    _parent = value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets gets the navigation property to the <see cref="Group"/>s that this <see cref="Group"/> is a parent to.
+        /// </summary>
+        public virtual ICollection<Group> Children { get; protected set; } = new List<Group>();
+
+        /// <summary>
+        /// Gets or sets the navigation property to the <see cref="Account"/>s that belong to this <see cref="Group"/>.
+        /// </summary>
+        public virtual ICollection<Account> Accounts { get; set; } = new List<Account>();
+
+        /// <summary>
+        /// Gets or sets the navigation property to the <see cref="Meeting"/>s that belong to this <see cref="Group"/>.
+        /// </summary>
+        public virtual ICollection<Meeting> Meetings { get; set; } = new Collection<Meeting>();
+
+        /// <summary>
+        /// Gets or sets gets the navigation property to the <see cref="ConfigurationItem"/>s that belong to this <see cref="Group"/>.
+        /// </summary>
+        public virtual ICollection<ConfigurationItem> ConfigurationItems { get; protected set; } = new Collection<ConfigurationItem>();
+
+        /// <summary>
+        /// Gets a value indicating whether whether the group has an active current meeting.
+        /// </summary>
+        public bool HasCurrentMeeting
+        {
+            get { return GetCurrentMeeting() != null; }
+        }
+
+        /// <summary>
+        /// Gets the current meeting for the group.
         /// </summary>
         /// <exception cref="NoCurrentMeetingException">Thrown if the group does not have a current meeting.</exception>
         public Meeting CurrentMeeting
@@ -217,123 +231,6 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Whether the group has an active current meeting.
-        /// </summary>
-        public bool HasCurrentMeeting
-        {
-            get { return GetCurrentMeeting() != null; }
-        }
-
-        /// <summary>
-        /// Changes the parent of the group
-        /// </summary>
-        /// <param name="parent">New parent</param>
-        public void ChangeParent(Group parent)
-        {
-            if (Parent != parent)
-            {
-                if (Equals(parent))
-                {
-                    throw new ArgumentException("Cannot set parent as self", "parent");
-                }
-                else if (parent != null)
-                {
-                    var seenContainers = new List<Group>();
-                    seenContainers.Add(this);
-                    parent.RecursiveParentageCheck(seenContainers);
-                }
-
-                var oldParent = Parent;
-                m_Parent = parent;
-
-                if (Parent != null)
-                {
-                    Parent.AddChild(this);
-                }
-
-                if (oldParent != null)
-                {
-                    oldParent.RemoveChild(this);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Ensures that the hierarchy of containers is not recursive
-        /// </summary>
-        /// <exception cref="CyclicHeirarchException">Thrown when the group encounters itself in the seen groups list</exception>
-        public void RecursiveParentageCheck(ICollection<Group> seenGroups)
-        {
-            // Should not have already seen this group
-            if (seenGroups.Contains(this))
-            {
-                throw new CyclicHeirarchyException("Change in group hierarchy would result in a recursive hierarchy");
-            }
-
-            // Reached the root on null
-            if (Parent == null)
-            {
-                return;
-            }
-
-            // add this group to seen groups and continue hierarchy traversal
-            seenGroups.Add(this);
-            Parent.RecursiveParentageCheck(seenGroups);
-        }
-
-        /// <summary>
-        /// Adds a child group to this group
-        /// </summary>
-        /// <param name="child">Child to add</param>
-        public void AddChild(Group child)
-        {
-            if (child == null)
-            {
-                throw new ArgumentNullException("child");
-            }
-
-            if (Parent != null)
-            {
-                var seenContainers = new List<Group>();
-                seenContainers.Add(child);
-                Parent.RecursiveParentageCheck(seenContainers);
-            }
-
-            if (!m_children.Contains(child))
-            {
-                m_children.Add(child);
-            }
-
-            if (child.Parent != this)
-            {
-                child.ChangeParent(this);
-            }
-        }
-
-        /// <summary>
-        /// Removes a child from the group
-        /// </summary>
-        /// <param name="child">Child to remove</param>
-        public void RemoveChild(Group child)
-        {
-            if (child == null)
-            {
-                throw new ArgumentException("Child cannot be null", "child");
-            }
-            if (!Children.Contains(child))
-            {
-                throw new ArgumentException("Group does not contain this child", "child");
-            }
-
-            if (child.Parent == this)
-            {
-                child.ChangeParent(null);
-            }
-
-            m_children.Remove(child);
-        }
-
-        /// <summary>
         /// Gets the name of the Group.
         /// </summary>
         /// <returns>The group's name.</returns>
@@ -343,10 +240,28 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Whether the group is currently accepting new submissions
+        /// Ensures that the hierarchy of containers is not recursive.
         /// </summary>
-        /// <returns>Boolean value indicating whether or not the group may accept new document submissions.</returns>
-        public abstract bool AcceptingNewSubmissions();
+        /// <param name="seenGroups">The <see cref="Group"/>s already seen.</param>
+        /// <exception cref="CyclicHeirarchyException">Thrown when the group encounters itself in the seen groups list.</exception>
+        protected void RecursiveParentageCheck(ICollection<Group> seenGroups)
+        {
+            // Should not have already seen this group.
+            if (seenGroups.Contains(this))
+            {
+                throw new CyclicHeirarchyException("Change in group hierarchy would result in a recursive hierarchy");
+            }
+
+            // Reached the root on null?
+            if (Parent == null)
+            {
+                return;
+            }
+
+            // Add this group to seen groups and continue hierarchy traversal
+            seenGroups.Add(this);
+            Parent.RecursiveParentageCheck(seenGroups);
+        }
 
         /// <summary>
         /// Gets the current meeting for the group.

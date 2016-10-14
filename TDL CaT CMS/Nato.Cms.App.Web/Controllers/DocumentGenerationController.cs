@@ -101,7 +101,6 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup("id")]
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
-            var group = GetRepository<Group>().Get(id);
             var supportedTypes = new List<DocumentType>();
 
             if (CurrentUserNatoHqStaff())
@@ -109,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
                 supportedTypes.AddRange(GetImsDocumentTypes());
             }
 
-            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(group));
+            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup());
 
             var supportedTypesPropertiesToReturn = supportedTypes
                 .Select(type => new { typeName = type.Name, id = type.Id });
@@ -134,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var currentUser = GetCurrentUser();
-                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 var workingPaperModel = new DocumentModel
@@ -232,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var currentUser = GetCurrentUser();
-                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 var informationPaperModel = new DocumentModel
@@ -825,7 +824,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var currentUser = GetCurrentUser();
-                var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
+                var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
                 var presentationModel = new PresentationModel
@@ -909,15 +908,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the document types supported by the supplied group.
         /// </summary>
-        /// <param name="group">The group to get supported document types for.</param>
         /// <returns>Document types that are supported by the passed group.</returns>
-        private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup(Group group)
+        private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
         {
             return GetRepository<DocumentType>().Get(
                 type =>
                     type.IsDeprecated == false
                     && type.CanCreate
-                    && type.GroupTypeSubmissibleTo == group.GroupType)
+                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
                 .OrderBy(type => type.Name);
         }
 

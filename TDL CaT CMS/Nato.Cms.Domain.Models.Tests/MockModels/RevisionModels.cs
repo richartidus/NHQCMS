@@ -41,6 +41,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockRevision.SetupGet(revision => revision.Meeting).Returns(() => MeetingModels.GetValidMeeting());
             var releasability = ReleasabilityModels.GetValidReleasability();
             mockRevision.SetupGet(revision => revision.Releasability).Returns(releasability);
+            mockRevision.SetupGet(revision => revision.Document).Returns(DocumentModels.GetValidImsmDocument);
 
             return mockRevision;
         }
@@ -50,7 +51,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <param name="currentRevision">The revision to change the group of.</param>
         /// <param name="newGroup">The group to use for the revision.</param>
-        public static void SetMockRevisionGroup(Revision currentRevision, CapabilityTeam newGroup)
+        public static void SetMockRevisionGroup(Revision currentRevision, Group newGroup)
         {
             var meetingWithNewGroupMock = Mock.Get(MeetingModels.GetValidMeeting());
             meetingWithNewGroupMock.Setup(meeting => meeting.Group).Returns(newGroup);

@@ -5,6 +5,7 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.PermissionService;
 
@@ -135,8 +136,8 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             {
                 // Not a record action item, so state is based on accepting responses.
                 _viewModel.State = _actionItem.AcceptingResponses
-                    ? ActionItemState.Open
-                    : ActionItemState.Closed;
+                    ? AgendaItemElementState.Open
+                    : AgendaItemElementState.Closed;
             }
             else
             {

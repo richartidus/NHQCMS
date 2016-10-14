@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// <summary>
         /// Capability Team used by all the tests
         /// </summary>
-        private CapabilityTeam TdlCat { get; set; }
+        private Group TdlCat { get; set; }
 
         /// <summary>
         /// Change Proposal used in the tests
@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         private void SetupTdlCat()
         {
-            TdlCat = new CapabilityTeam("TDL CaT");
+            TdlCat = new Group("TDL CaT");
         }
 
         /// <summary>

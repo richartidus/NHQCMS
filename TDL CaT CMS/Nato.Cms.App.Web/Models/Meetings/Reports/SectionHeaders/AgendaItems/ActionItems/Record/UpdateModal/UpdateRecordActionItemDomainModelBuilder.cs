@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -7,6 +6,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal
 {
@@ -15,6 +15,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
     /// </summary>
     public class UpdateRecordActionItemDomainModelBuilder
     {
+        /// <summary>
+        /// Service to use when working with <see cref="RecordActionItem"/> entities.
+        /// </summary>
         private readonly RecordActionItemService _recordActionItemService;
 
         /// <summary>
@@ -36,15 +39,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="UpdateRecordActionItemDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public UpdateRecordActionItemDomainModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public UpdateRecordActionItemDomainModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork));
-            }
-
             _recordActionItemService = new RecordActionItemService(unitOfWork);
-            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork);
+            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, sharePointWebService);
         }
 
         /// <summary>

@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Controllers
     public class NavigationController : CmsController
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="NavigationController"/> class.
         /// </summary>
         /// <param name="logger">Logger this object will use</param>
         /// <param name="unitOfWork">Unit of work this controller will use</param>
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns the navbar
+        /// Returns the top navbar.
         /// </summary>
         /// <returns>Navbar as partial view</returns>
         public PartialViewResult NavBar()
@@ -68,19 +68,41 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing the sidebar.</returns>
         public PartialViewResult SideBar()
         {
-            var view = default(PartialViewResult);
+            var result = default(PartialViewResult);
 
             if (TempData["SideBar_GroupId"] == null)
             {
-                view = PartialView("_CapabilityTeamSideBar");
+                result = PartialView("_CapabilityTeamSideBar");
             }
             else
             {
                 var groupId = Convert.ToInt32(TempData["SideBar_GroupId"]);
-                view = BuildSideBarView(groupId);
+                result = BuildSideBarView(groupId);
             }
 
-            return view;
+            return result;
+        }
+
+        /// <summary>
+        /// Handles ajax requests for the view model.
+        /// </summary>
+        /// <param name="model">View model to populate.</param>
+        /// <returns>Build partial view.</returns>
+        [HttpPost]
+        public PartialViewResult SideBarAjax(SideBarViewModel model)
+        {
+            var result = default(PartialViewResult);
+
+            if (model.GroupId == null)
+            {
+                result = PartialView("_CapabilityTeamSideBar");
+            }
+            else
+            {
+                result = BuildSideBarView(model.GroupId.Value);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -102,20 +124,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The correct side bar for either a Capability Team or NHQC3S</returns>
         private PartialViewResult BuildSideBarView(int groupId)
         {
-            var returnValue = default(PartialViewResult);
             var group = GetRepository<Group>().Get(groupId);
             var viewModel = BuildViewModelForGroup(group);
 
-            if (group is CapabilityTeam)
-            {
-                returnValue = PartialView("_CapabilityTeamSideBar", viewModel);
-            }
-            else
-            {
-                returnValue = PartialView("_NHQC3SSideBar", viewModel);
-            }
-
-            return returnValue;
+            return PartialView("_CapabilityTeamSideBar", viewModel);
         }
 
         /// <summary>
@@ -134,15 +146,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Builds the side bar view model for the supplied group
+        /// Builds the <see cref="SideBarViewModel"/> for the supplied <see cref="Group"/>.
         /// </summary>
-        /// <param name="group"></param>
-        /// <returns></returns>
+        /// <param name="group">The <see cref="Group"/> to check.</param>
+        /// <returns>The popualted <see cref="SideBarViewModel"/>.</returns>
         private SideBarViewModel BuildViewModelForGroup(Group group)
         {
             var currentUser = GetCurrentUser();
-            var currentUserRoleInGroup = default(AccountRole?);
 
+            // Is the user associated to the group?
+            var currentUserRoleInGroup = default(AccountRole?);
             try
             {
                 currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
@@ -152,63 +165,42 @@ namespace Nato.Cms.App.Web.Controllers
                 // User is not in the group (i.e. they are a collaborator). Leave role in group null.
             }
 
-            var viewModel = new SideBarViewModel
+            return new SideBarViewModel
             {
                 GroupId = group.Id,
                 GroupName = group.Name,
                 GroupLogo = group.GroupLogoLocation,
                 GroupUserRole = currentUserRoleInGroup,
-                NtdlipActive = false,
-                CanCastVotes = CanCurrentUserCanVote(group),
+                CanCastVotes = CurrentUserHasPermission(group, Permission.VotingVoteOnChangeProposals),
+                CanManagePendingAccess = currentUserRoleInGroup != AccountRole.User,
+                CanManageConfigurationItems = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems),
+                CanManageMeetings = CurrentUserHasPermission(group, Permission.MeetingsManage),
+                CanManageVotingPeriods = CurrentUserHasPermission(group, Permission.VotingManagePeriods),
+                CanManageManageGroups = CurrentUserHasPermission(group, Permission.GroupsManage),
+                NtdlipActive = group.Id == 3 && currentUserRoleInGroup != null
             };
-
-            if (group.Id.Equals(3) && viewModel.GroupUserRole != null)
-            {
-                viewModel.NtdlipActive = true;
-            }
-
-            return viewModel;
         }
 
         /// <summary>
-        /// Determines if the currently logged in user can vote
+        /// Determines if the currently logged in user has a specific permission.
         /// </summary>
+        /// <param name="group">The <see cref="Group"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
         /// <returns>Result of query</returns>
-        private bool CanCurrentUserCanVote(Group group)
+        private bool CurrentUserHasPermission(Group group, Permission permission)
         {
-            var userCanVote = false;
+            var hasPermission = false;
+
             try
             {
-                userCanVote = UserHasGroupPermission(GetCurrentUser(), group, Permission.VotingVoteOnChangeProposals);
+                hasPermission = UserHasGroupPermission(GetCurrentUser(), group, permission);
             }
             catch (GroupAccountNotFoundException)
             {
-                // User is not in the group (i.e. they are a collaborator). Leave can vote false.
+                // User is not in the group (i.e. they are a collaborator).
             }
 
-            return userCanVote;
-        }
-
-        /// <summary>
-        /// Handles ajax requests for the view model
-        /// </summary>
-        /// <param name="model">View model to populate</param>
-        /// <returns>Build partial view</returns>
-        [HttpPost]
-        public PartialViewResult SideBarAjax(SideBarViewModel model)
-        {
-            var result = default(PartialViewResult);
-
-            if (model.GroupId == null)
-            {
-                result = PartialView("_CapabilityTeamSideBar");
-            }
-            else
-            {
-                result = BuildSideBarView(model.GroupId.Value);
-            }
-
-            return result;
+            return hasPermission;
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System.Linq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -120,11 +120,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         public int GetNextMultiLinkNumber()
         {
-            var highestNumber =
-                GetRepository<MultiDocumentGroup>()
-                    .Get(documentGroup => documentGroup.Group.Id == Meeting.Group.Id)
-                    .Max(m => m.Number);
-            return highestNumber + 1;
+            var nextMultiLinkNumber = 1;
+
+            var highestMultiDocument = GetRepository<MultiDocumentGroup>()
+                .Get(documentGroup => documentGroup.Group.Id == Meeting.Group.Id)
+                .OrderByDescending(documentGroup => documentGroup.Number)
+                .FirstOrDefault();
+
+            if (highestMultiDocument != null)
+            {
+                nextMultiLinkNumber = highestMultiDocument.Number + 1;
+            }
+
+            return nextMultiLinkNumber;
         }
 
         public int GetNextChangeProposalNumber()

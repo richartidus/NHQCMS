@@ -1,5 +1,6 @@
 ﻿@using Nato.Cms.App.Web.Models.MySubmissions
 @using Nato.Cms.Domain.Models
+@using Nato.Cms.Domain.Models.Extensions;
 @model IEnumerable<MySubmissionsChangeProposalViewModel>
 <table class="table four-column-table">
     <thead>
@@ -17,7 +18,7 @@
         {
             foreach (var revision in viewModel.ChangeProposal.Revisions)
             {
-                if (revision.Status == RevisionStatus.Draft)
+                if (revision.Status.IsDraft() && revision.Status != RevisionStatus.ApprovalPending)
                 {
                     <tr>
                         <td>

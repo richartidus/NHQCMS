@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
@@ -10,15 +9,27 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.DeleteModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.DeleteModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Constants;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -32,17 +43,39 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AgendaAgendaItemService _agendaAgendaItemService;
 
         /// <summary>
+        /// Service to use when working with <see cref="AgendaReference"/> entities.
+        /// </summary>
+        private readonly AgendaReferenceService _agendaReferenceService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaAction"/> entities.
+        /// </summary>
+        private readonly AgendaActionService _agendaActionService;
+
+        /// <summary>
         /// Service to use when working with <see cref="AgendaActionItem"/> entities.
         /// </summary>
         private readonly AgendaActionItemService _agendaActionItemService;
 
-        public AgendaController(
-            ILogger logger,
-            UnitOfWork unitOfWork)
+        /// <summary>
+        /// Builder for exisiting <see cref="AgendaActionItem"/>s.
+        /// </summary>
+        private readonly UpdateAgendaActionItemDomainModelBuilder _updateAgendaActionItemDomainModelBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Pipeline to the database.</param>
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public AgendaController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
+            _agendaReferenceService = new AgendaReferenceService(unitOfWork);
+            _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
+            _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -321,24 +354,155 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the next position for the Agenda Action.
+        /// Gets the partial panel used to display <see cref="AgendaReference"/> entities associated with a
+        /// <see cref="AgendaItem"/>.
         /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaItemId)]
-        public JsonResult GetNextActionPosition(int id)
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="AgendaReference"/> for the <see cref="AgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult AgendaReferencePanel(int agendaAgendaItemId)
         {
-            var model = GetRepository<AgendaAction>().Get(ai => ai.Agenda_Item_Id == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
+            var viewModel = new AgendaReferencePartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            return PartialView("_AgendaReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="AgendaReference"/> entities.
+        /// </summary>
+        /// <param name="referenceAId">Id of the first <see cref="AgendaAction"/> to swap.</param>
+        /// <param name="referenceBId">Id of the second <see cref="AgendaAction"/> to swap.</param>
+        /// <returns><see cref="AgendaReferencePanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult SwapAgendaReferencePositions(int referenceAId, int referenceBId)
+        {
+            var referenceA = _agendaReferenceService.Get(referenceAId);
+            var referenceB = _agendaReferenceService.Get(referenceBId);
+
+            _agendaReferenceService.SwapPositions(referenceA, referenceB);
+
+            return AgendaReferencePanel(referenceA.AgendaAgendaItem.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="AgendaReference"/>.
+        /// </summary>
+        /// <param name="agendaAgendaItemId">
+        /// ID of the <see cref="AgendaItem"/> to raise the <see cref="AgendaReference"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="AgendaReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAgendaReferenceModal(int agendaAgendaItemId)
+        {
+            var viewModel = new NewAgendaReferenceViewModelBuilder(UnitOfWork)
+                .SetAgendaAgendaItem(_agendaAgendaItemService.Get(agendaAgendaItemId))
+                .Build();
+            return PartialView("_NewAgendaReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="AgendaReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAgendaReferenceModal(NewAgendaReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
             {
-                nextPosition = 1;
+                var newAgendaReference = new NewAgendaReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaReferenceService.Save(newAgendaReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewAgendaReferenceViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAgendaReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
+        public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_agendaReferenceService.GetReferenceableRevisions(group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
             }
             else
             {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
             }
 
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting an <see cref="AgendaReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaReference"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="AgendaReference"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult DeleteAgendaReferenceModal(int id)
+        {
+            var viewModel = new DeleteAgendaReferenceViewModel(_agendaReferenceService.Get(id));
+            return PartialView("_DeleteAgendaReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="AgendaReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult DeleteAgendaReferenceModal(DeleteAgendaReferenceViewModel viewModel)
+        {
+            _agendaReferenceService.Delete(_agendaReferenceService.Get(viewModel.Id));
+            return default(PartialViewResult);
         }
 
         /// <summary>
@@ -387,7 +551,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var updatingAgendaActionItem = new UpdateAgendaActionItemDomainModelBuilder(UnitOfWork)
+                var updatingAgendaActionItem = _updateAgendaActionItemDomainModelBuilder
                     .SetViewModel(viewModel)
                     .Build();
                 _agendaActionItemService.Save(updatingAgendaActionItem);
@@ -431,6 +595,158 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult DeleteAgendaActionItemModal(DeleteAgendaActionItemViewModel viewModel)
         {
             _agendaActionItemService.Delete(_agendaActionItemService.Get(viewModel.Id));
+            return default(PartialViewResult);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="AgendaAction"/> entities associated with a
+        /// <see cref="AgendaItem"/>.
+        /// </summary>
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="AgendaAction"/> for the <see cref="AgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult AgendaActionPanel(int agendaAgendaItemId)
+        {
+            var viewModel = new AgendaActionPartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            return PartialView("_AgendaActionPanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="AgendaAction"/> entities.
+        /// </summary>
+        /// <param name="actionAId">Id of the first <see cref="AgendaAction"/> to swap.</param>
+        /// <param name="actionBId">Id of the second <see cref="AgendaAction"/> to swap.</param>
+        /// <returns><see cref="AgendaActionPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "actionAId", ResolverIdSource.BaseActionId)]
+        public PartialViewResult SwapAgendaActionPositions(int actionAId, int actionBId)
+        {
+            var actionA = _agendaActionService.Get(actionAId);
+            var actionB = _agendaActionService.Get(actionBId);
+
+            _agendaActionService.SwapPositions(actionA, actionB);
+
+            return AgendaActionPanel(actionA.AgendaItem.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="agendaItemId">
+        /// ID of the <see cref="AgendaItem"/> to raise the <see cref="AgendaAction"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="AgendaAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAgendaActionModal(int agendaItemId)
+        {
+            var viewModel = new NewAgendaActionViewModel(_agendaAgendaItemService.Get(agendaItemId));
+            return PartialView("_NewAgendaActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAgendaActionModal(NewAgendaActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newAgendaAction = new NewAgendaActionDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaActionService.Save(newAgendaAction);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAgendaActionModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaAction"/> to update.</param>
+        /// <returns>Modal contents with form to update an <see cref="AgendaAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateAgendaActionModal(int id)
+        {
+            var viewModel = new UpdateAgendaActionViewModel(_agendaActionService.Get(id));
+            return PartialView("_UpdateAgendaActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateAgendaActionModal(UpdateAgendaActionViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingAgendaAction = new UpdateAgendaActionDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaActionService.Save(updatingAgendaAction);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateAgendaActionModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting an <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaAction"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="AgendaAction"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult DeleteAgendaActionModal(int id)
+        {
+            var viewModel = new DeleteAgendaActionViewModel(_agendaActionService.Get(id));
+            return PartialView("_DeleteAgendaActionModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="AgendaAction"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult DeleteAgendaActionModal(DeleteAgendaActionViewModel viewModel)
+        {
+            _agendaActionService.Delete(_agendaActionService.Get(viewModel.Id));
             return default(PartialViewResult);
         }
 
@@ -527,328 +843,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Responsible for the Actions section.
-        /// </summary>
-        /// <param name="AgendaItemId">Used when looking up all Actions that belong to an Agenda.</param>
-        /// <returns>Partial view for either no preexisting data or a partial view containing the Actions.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
-        public ActionResult DisplayAgendaActionItems(int AgendaItemId)
-        {
-            var returnable = default(ActionResult);
-            var viewModel = new List<AgendaActionViewModel>();
-            var allItems = GetRepository<AgendaAction>().Get();
-            var query = SelectActionsBasedOnAgendaItemRelationship(allItems, AgendaItemId);
-
-            foreach (var item in query)
-            {
-                viewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = (int)AgendaItemId,
-                        Description = item.Description,
-                        Id = item.Id,
-                        Order = item.Position
-                    });
-            }
-
-            if (viewModel.Count > 0)
-            {
-                viewModel = viewModel.OrderBy(m => m.Order).ToList();
-                returnable = PartialView("_Actions", viewModel);
-            }
-            else
-            {
-                returnable = PartialView("_ActionsBlank");
-            }
-
-            ViewBag.MaximumLength = MeetingManagementConstants.MaximumLength;
-
-            return returnable;
-        }
-
-        /// <summary>
-        /// Returns a list of Agenda Actions based on the Agenda Item Relationship.
-        /// Given <paramref name="AgendaItemId"/>, select from query items that match.
-        /// </summary>
-        /// <returns>Agenda Actions where the foreign key for the Agenda Item Id matches that of <param name="agendaItemId"></param></returns>
-        private IEnumerable<AgendaAction> SelectActionsBasedOnAgendaItemRelationship(
-            IEnumerable<AgendaAction> query,
-            int agendaItemId)
-        {
-            return query.Where(a => a.Agenda_Item_Id == agendaItemId);
-        }
-
-        /// <summary>
-        /// Adds a new Action pertaining to an Agenda to the database.
-        /// </summary>
-        /// <param name="postData">All required parameters of the AgendaActionViewModel object.</param>
-        /// <returns>JSON which contains whether or not the update was successful (and any exception message).</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Agenda_Item_Id", ResolverIdSource.AgendaItemId)]
-        public JsonResult SaveAction(AgendaActionViewModel postData)
-        {
-            var success = default(bool);
-            var exception = default(string);
-            var agendaAction = default(AgendaAction);
-
-            try
-            {
-                var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Agenda.Meeting.Group;
-
-                if (!GetCurrentUser().GetActiveGroups().Contains(group))
-                {
-                    throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-                }
-
-                agendaAction = new AgendaAction(postData.Id)
-                {
-                    Agenda_Item_Id = postData.Agenda_Item_Id,
-                    Description = postData.Description,
-                    Position = postData.Order,
-                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-                };
-
-                GetRepository<AgendaAction>().Save(agendaAction);
-                success = true;
-            }
-            catch (Exception ex)
-            {
-                success = false;
-                exception = ex.Message;
-            }
-
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Call to load up a view for editing an existing Action.
-        /// </summary>
-        /// <param name="id">The unique identifier of the object to be updated.</param>
-        /// <returns>Partial view with the model existing populated with the existing properties.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaActionId)]
-        public PartialViewResult EditAction(int id)
-        {
-            var ActionToBeEdited = GetRepository<AgendaAction>().Get().Where(a => a.Id == id);
-            var ViewModel = new List<AgendaActionViewModel>();
-            foreach (var item in ActionToBeEdited)
-            {
-                ViewModel.Add(
-                    new AgendaActionViewModel
-                    {
-                        Agenda_Item_Id = item.Agenda_Item_Id,
-                        Description = item.Description,
-                        Id = item.Id,
-                        Order = item.Position
-                    });
-            }
-
-            return PartialView("_EditAction", ViewModel);
-        }
-
-        /// <summary>
-        /// Used for deleting an Action from the Database.
-        /// </summary>
-        /// <param name="id">The Id of the Action that we want to delete.</param>
-        /// <returns>JSON object with two properties; Error is only populated when success = false.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaActionId)]
-        public JsonResult DeleteAction(int id)
-        {
-            var success = default(bool);
-            var error = default(string);
-            try
-            {
-                GetRepository<AgendaAction>().Delete(id);
-                success = true;
-            }
-            catch (Exception ex)
-            {
-                success = false;
-                error = ex.Message;
-            }
-
-            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Populates the References drop down in the Manage Agenda.
-        /// </summary>
-        /// <returns>JSON representation of Groups.</returns>
-        [HttpGet]
-        public JsonResult GetListOfGroups()
-        {
-            var groups = GetRepository<Group>().Get();
-            var groupViewModel = new List<GroupViewModel>();
-            foreach (var item in groups)
-            {
-                groupViewModel.Add(new GroupViewModel { Id = item.Id, Name = item.Name });
-            }
-
-            groupViewModel = groupViewModel.OrderBy(group => group.Name).ToList();
-
-            return Json(groupViewModel, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Populates the Type drop down in the manage agenda.
-        /// </summary>
-        /// <returns>JSON representation of Document Types.</returns>
-        [HttpGet]
-        public JsonResult GetListOfDocumentTypes()
-        {
-            var documentDiscriminator = GetRepository<PaperDocumentType>().Get();
-
-            var documentTypeViewModel = new List<DocumentTypeViewModel>();
-            foreach (var item in documentDiscriminator)
-            {
-                documentTypeViewModel.Add(new DocumentTypeViewModel { Id = item.Id, Title = item.Name });
-            }
-
-            documentTypeViewModel = documentTypeViewModel.OrderByDescending(type => type.Title).ToList();
-
-            return Json(documentTypeViewModel, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Populates the Documents drop down in the manage agenda.
-        /// </summary>
-        /// <returns>Based on Group and Type, a JSON representation of Documents.</returns>
-        [HttpGet]
-        public JsonResult GetListOfDocuments(AgendaReferenceDocumentQueryViewModel viewModel)
-        {
-            var publishedGroupDocuments = GetRepository<Document>()
-                .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
-            var matchingReferences = publishedGroupDocuments
-                .Select(
-                    document => new AgendaReferenceViewModel()
-                    {
-                        RevisionId = document.GetLatestPublishedRevision().Id,
-                        RevisionName = document.GetLatestPublishedRevision().DocumentNumberForRevision
-                    });
-            matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
-            return Json(matchingReferences, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Save a Reference to an Agenda Item.
-        ///     Exceptions: Throws ArgumentException on RevisionName for string.IsNullOrWhiteSpace.
-        /// </summary>
-        /// <param name="newReference">The Reference pertaining to the Agenda Item.</param>
-        [HttpPost]
-        public JsonResult SaveAgendaReference(AgendaReferenceViewModel newReference)
-        {
-            var elementAlreadyExists =
-                GetRepository<AgendaReferences>()
-                    .Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
-            var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Agenda.Meeting.Group;
-
-            if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
-            {
-                var reference = new AgendaReferences
-                {
-                    AgendaItemId = newReference.AgendaId,
-                    RevisionId = newReference.RevisionId,
-                    Position = newReference.Order,
-                    IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-                };
-                GetRepository<AgendaReferences>().Save(reference);
-            }
-
-            return Json(new { exists = elementAlreadyExists.Count() }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public JsonResult GetExistingReferences(AgendaReferenceViewModel viewModel)
-        {
-            var referencesBasedOnAgendaId = ReferencesBasedOnAgendaId(viewModel.AgendaId);
-            var referencesBasedOnGroupId = referencesBasedOnAgendaId
-                .Where(r => r.Revision.Meeting.GroupId == viewModel.GroupId);
-            var referencesConvertedToViewModel = ConvertReferencesToViewModel(referencesBasedOnGroupId);
-
-            return Json(referencesConvertedToViewModel, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Get References from database and filter to only those References that match the parameter.
-        /// </summary>
-        /// <param name="AgendaId">Only show References belonging to a certain Agenda Item.</param>
-        /// <returns>List of models from the database.</returns>
-        private IEnumerable<AgendaReferences> ReferencesBasedOnAgendaId(int AgendaId)
-        {
-            return GetRepository<AgendaReferences>()
-                .Get(reference => reference.AgendaItemId == AgendaId);
-        }
-
-        /// <summary>
-        /// Converts the database model to the view model.
-        /// </summary>
-        /// <param name="references">Model from the database.</param>
-        /// <returns>The Order, the Document Id and the Document Name.</returns>
-        private IEnumerable<AgendaReferenceViewModel> ConvertReferencesToViewModel(
-            IEnumerable<AgendaReferences> references)
-        {
-            var sortedReferenceViewModel = new List<AgendaReferenceViewModel>();
-            foreach (var reference in references)
-            {
-                sortedReferenceViewModel.Add(
-                    new AgendaReferenceViewModel
-                    {
-                        Id = reference.Id,
-                        Order = reference.Position,
-                        RevisionId = reference.RevisionId,
-                        RevisionName = reference.Revision.DocumentNumberForRevision,
-                        Group = reference.Revision.Meeting.Group.Name,
-                        Type = reference.Revision.Document.Type.Name,
-                    });
-            }
-
-            sortedReferenceViewModel = sortedReferenceViewModel
-                .OrderBy(s => s.Order)
-                .ToList();
-
-            return sortedReferenceViewModel;
-        }
-
-        /// <summary>
-        /// Removes an Agenda Document Reference.
-        /// </summary>
-        /// <param name="ReferenceIdToDelete">The Unique Id of the Reference within the Reference table in the database.</param>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReferenceIdToDelete", ResolverIdSource.AgendaReferenceId)]
-        public JsonResult DeleteAgendaReference(int ReferenceIdToDelete)
-        {
-            var deleteWasSuccessful = false;
-            var exceptionMessage = default(string);
-            try
-            {
-                try
-                {
-                    GetRepository<AgendaReferences>().Delete(ReferenceIdToDelete);
-                    deleteWasSuccessful = true;
-                }
-                catch (Exception)
-                {
-                    // Unable to access EF exceptions.
-                    throw new OperationCanceledException("The Reference could not be deleted");
-                }
-            }
-            catch (OperationCanceledException ex)
-            {
-                exceptionMessage = ex.Message;
-            }
-
-            return Json(
-                new { Success = deleteWasSuccessful, Exception = exceptionMessage },
-                JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Populate and save a report object within the database
         /// </summary>
         /// <param name="report">Report object to populate and save</param>
@@ -891,11 +885,11 @@ namespace Nato.Cms.App.Web.Controllers
             var reportAgendaItems = new List<ReportAgendaItem>();
             foreach (var agendaItem in agendaItems)
             {
-                var agendaReferences = GetRepository<AgendaReferences>()
-                    .Get(r => r.AgendaItemId == agendaItem.Id);
+                var agendaReferences = GetRepository<AgendaReference>()
+                    .Get(r => r.AgendaAgendaItem.Id == agendaItem.Id);
 
                 var agendaActions = GetRepository<AgendaAction>()
-                    .Get(a => a.Agenda_Item_Id == agendaItem.Id);
+                    .Get(a => a.AgendaItem.Id == agendaItem.Id);
 
                 var reportAgendaItem = new ReportAgendaItem
                 {
@@ -956,36 +950,33 @@ namespace Nato.Cms.App.Web.Controllers
             return convertedRecordActionItems;
         }
 
-        private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReferences> agendaReferences)
+        private IEnumerable<RecordReference> PopulateReferences(IEnumerable<AgendaReference> agendaReferences)
         {
-            var reportAgendaReferences = new List<ReportReference>();
+            var reportAgendaReferences = new List<RecordReference>();
             foreach (var reference in agendaReferences)
             {
                 reportAgendaReferences.Add(
-                    new ReportReference
+                    new RecordReference
                     {
-                        RevisionId = reference.RevisionId,
-                        Order = reference.Position,
-                        IntroducedAtMeeting = reference.IntroducedAtMeeting
+                        Revision = reference.Revision,
+                        Position = reference.Position
                     });
             }
 
             return reportAgendaReferences;
         }
 
-        private IEnumerable<ReportAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
+        private IEnumerable<RecordAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
         {
-            var reportAgendaActions = new List<ReportAction>();
+            var reportAgendaActions = new List<RecordAction>();
             foreach (var action in agendaActions)
             {
                 reportAgendaActions.Add(
-                    new ReportAction
+                    new RecordAction
                     {
                         Description = action.Description,
-                        Order = action.Position,
-                        AddToNextAgenda = true,
-                        Status = "NotDiscussed",
-                        IntroducedAtMeeting = action.IntroducedAtMeeting
+                        Position = action.Position,
+                        Status = DiscussionStatus.NotDiscussed
                     });
             }
 

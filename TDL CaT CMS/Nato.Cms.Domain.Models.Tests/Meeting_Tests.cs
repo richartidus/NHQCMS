@@ -13,9 +13,9 @@ namespace Nato.Cms.Domain.Models.Tests
         /// Creates a group for testing
         /// </summary>
         /// <returns></returns>
-        private CapabilityTeam MakeGroup()
+        private Group MakeGroup()
         {
-            var group = new CapabilityTeam("TDL CaT");
+            var group = new Group("TDL CaT");
             return group;
         }
 

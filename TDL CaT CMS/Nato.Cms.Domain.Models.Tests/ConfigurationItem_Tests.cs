@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -105,42 +104,6 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var ci = CreateConfigurationItem();
             TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Custodian);
-        }
-
-        /// <summary>
-        /// Ensure a null edition cannot be added
-        /// </summary>
-        [TestMethod]
-        public void AddNullEditionFails_Test()
-        {
-            var nation = new Mock<Nation>();
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", nation.Object);
-
-            try
-            {
-                configurationItem.AddEdition(null);
-                Assert.Fail();
-            }
-            catch (ArgumentNullException)
-            {
-                // pass
-            }
-        }
-
-        /// <summary>
-        /// Ensure that when adding an edition both object update to reflect change
-        /// </summary>
-        [TestMethod]
-        public void AddEdition_Test()
-        {
-            var nation = new Mock<Nation>();
-            var edition = new ConfigurationItemEdition("Ed 2 Original");
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", nation.Object);
-
-            configurationItem.AddEdition(edition);
-
-            Assert.IsTrue(configurationItem.Editions.Contains(edition));
-            Assert.AreEqual(configurationItem, edition.ConfigurationItem);
         }
     }
 }

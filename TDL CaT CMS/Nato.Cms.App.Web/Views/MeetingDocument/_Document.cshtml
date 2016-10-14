@@ -1,6 +1,7 @@
-﻿@model Nato.Cms.Domain.Models.Report
+﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@model Nato.Cms.Domain.Models.Report
 
-<hr/>
+<hr />
 
 @{ int freeTextCounter = 0; }
 
@@ -18,7 +19,7 @@ else
         </strong>
     </h1>
 
-    <hr/>
+    <hr />
     {
         var headingCount = 0;
 
@@ -90,12 +91,12 @@ else
                     References:
                 </h4>
                 <ol type="a">
-                    @foreach (var reference in agendaItem.ReportReferences)
+                    @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
                     {
                         <li>
-                            @if (reference.IsDeleted)
+                            @if (reference.State == AgendaItemElementState.Closed)
                             {
-                                if (reference.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reference.IsInitialRaising)
                                 {
                                     <strong>
                                         <s>
@@ -112,7 +113,7 @@ else
                             }
                             else
                             {
-                                if (reference.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reference.IsInitialRaising)
                                 {
                                     <strong>
                                         @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
@@ -123,11 +124,11 @@ else
                                     @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
                                 }
                             }
-                            @if (!string.IsNullOrEmpty(reference.FreeText))
+                            @if (!string.IsNullOrEmpty(reference.Comments))
                             {
-                                <br/>
+                                <br />
 
-                                foreach (var paragraph in reference.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
+                                foreach (var paragraph in reference.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
                                     if (!string.IsNullOrWhiteSpace(paragraph))
                                     {
@@ -146,12 +147,12 @@ else
                     Actions:
                 </h4>
                 <ol type="a">
-                    @foreach (var reportAction in agendaItem.ReportActions)
+                    @foreach (var reportAction in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
                     {
                         <li>
-                            @if (reportAction.IsDeleted)
+                            @if (reportAction.Status == DiscussionStatus.Discussed)
                             {
-                                if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reportAction.IsInitialRaising)
                                 {
                                     <strong>
                                         <s>
@@ -168,7 +169,7 @@ else
                             }
                             else
                             {
-                                if (reportAction.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (reportAction.IsInitialRaising)
                                 {
                                     <strong>
                                         @reportAction.Description
@@ -179,11 +180,11 @@ else
                                     @reportAction.Description
                                 }
                             }
-                            @if (!string.IsNullOrEmpty(reportAction.FreeText))
+                            @if (!string.IsNullOrEmpty(reportAction.Comments))
                             {
-                                <br/>
+                                <br />
 
-                                foreach (var paragraph in reportAction.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
+                                foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
                                 {
                                     if (!string.IsNullOrWhiteSpace(paragraph))
                                     {

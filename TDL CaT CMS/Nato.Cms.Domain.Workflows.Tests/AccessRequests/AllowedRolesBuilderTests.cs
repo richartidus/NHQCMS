@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             // Setup a group which uses the accounts added.
-            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupMock = GroupModels.GetValidGroupMock(1);
             var groupAccounts = new List<Account>();
             groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var request = new AccessRequest
             {
                 Status = Statuses.National,
-                GroupId = GroupModels.GetValidCapabilityTeam().Id,
+                GroupId = GroupModels.GetValidGroup().Id,
                 NationId = NationModels.GetValidNation().Id
             };
 
@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             // Setup a group which uses the accounts added.
-            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupMock = GroupModels.GetValidGroupMock(1);
             var groupAccounts = new List<Account>();
             groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var request = new AccessRequest
             {
                 Status = Statuses.National,
-                GroupId = GroupModels.GetValidCapabilityTeam().Id,
+                GroupId = GroupModels.GetValidGroup().Id,
                 NationId = NationModels.GetValidNation().Id
             };
 

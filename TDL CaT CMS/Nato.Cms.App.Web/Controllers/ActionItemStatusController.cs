@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
-            var group = GetRepository<CapabilityTeam>().Get(groupId);
+            var group = GetRepository<Group>().Get(groupId);
             if (group != null)
             {
                 try
@@ -457,13 +457,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 actionItemsForMeeting = GetRepository<AgendaActionItem>()
                     .Get()
-                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id);
+                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id)
+                    .OrderBy(agendaActionItem => agendaActionItem.Number);
             }
             else
             {
                 actionItemsForMeeting = GetRepository<RecordActionItem>()
                     .Get()
-                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id);
+                    .Where(recordActionItem => recordActionItem.Meeting.Id == meeting.Id)
+                    .OrderBy(recordActionItem => recordActionItem.Number);
             }
 
             return actionItemsForMeeting;

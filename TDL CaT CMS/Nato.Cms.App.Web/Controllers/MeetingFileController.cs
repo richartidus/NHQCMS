@@ -12,6 +12,7 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -268,7 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="zipFile">The zip file that is returned to the user.</param>
         private void PopulateAgendaReferences(int id, DotNetZipWrapper zipFile)
         {
-            var references = GetRepository<AgendaReferences>().Get(ar => ar.AgendaItem.Section_Header.Agenda.Meeting.Id == id);
+            var references = GetRepository<AgendaReference>().Get(ar => ar.AgendaAgendaItem.Section_Header.Agenda.Meeting.Id == id);
             foreach (var reference in references)
             {
                 try

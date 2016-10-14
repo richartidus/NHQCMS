@@ -1,8 +1,9 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces
 {
-    internal interface IAgendaReferenceWriter : INatoReportContentWriter<AgendaReferences>
+    internal interface IAgendaReferenceWriter : INatoReportContentWriter<AgendaReference>
     {
         // Reference
     }

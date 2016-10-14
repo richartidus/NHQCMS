@@ -7,51 +7,42 @@ namespace Nato.Cms.Domain.Models
     /// <summary>
     /// Represents an item that is under configuration management.
     /// </summary>
-    /// <remarks>Within NATO this is usually a standards document</remarks>
+    /// <remarks>Within NATO this is usually a standards document.</remarks>
     public class ConfigurationItem : DataStoreEntityBase
     {
         /// <summary>
-        /// Member variable for property<see cref="Abbreviation"/>
+        /// Storage for property <see cref="Name"/>.
         /// </summary>
-        private string m_Abbreviation = string.Empty;
+        private string _name;
 
         /// <summary>
-        /// Member variable for property <see cref="Custodian"/>
+        /// Storage for property <see cref="Abbreviation"/>.
         /// </summary>
-        private DocumentOwner m_Custodian = default(DocumentOwner);
-
-        private ICollection<ConfigurationItemEdition> m_Editions = new Collection<ConfigurationItemEdition>();
+        private string _abbreviation;
 
         /// <summary>
-        /// Member variable for property <see cref="Group"/>
+        /// Storage for property <see cref="Custodian"/>.
         /// </summary>
-        private CapabilityTeam m_Group = default(CapabilityTeam);
+        private DocumentOwner _custodian;
 
         /// <summary>
-        /// Member variable for property <see cref="Name"/>
+        /// Storage for property <see cref="Group"/>.
         /// </summary>
-        private string m_Name = string.Empty;
+        private Group _group;
 
         /// <summary>
-        /// Constructor for EF
-        /// </summary>
-        protected ConfigurationItem()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ConfigurationItem"/> class.
         /// </summary>
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(string name, string abbreviation, Nation custodian)
+        public ConfigurationItem(string name, string abbreviation, DocumentOwner custodian)
             : this(default(int), name, abbreviation, custodian)
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ConfigurationItem"/> class.
         /// </summary>
         /// <param name="id">DB id for the configuration item</param>
         /// <param name="name">Name of the configuration item</param>
@@ -66,154 +57,131 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Name of configuration item
+        /// Initializes a new instance of the <see cref="ConfigurationItem"/> class.
+        /// </summary>
+        /// <remarks>Used by Entity Framework.</remarks>
+        protected ConfigurationItem()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets name of configuration item.
         /// </summary>
         public string Name
         {
             get
             {
-                return m_Name;
+                return _name;
             }
 
             set
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Name");
+                    throw new ArgumentNullException(nameof(Name));
                 }
 
                 value = value.Trim();
 
                 if (value == string.Empty)
                 {
-                    throw new ArgumentException("Name");
+                    throw new ArgumentException(nameof(Name));
                 }
 
-                m_Name = value;
+                _name = value;
             }
         }
 
         /// <summary>
-        /// Abbreviation for the configuration item
+        /// Gets or sets abbreviation for the configuration item.
         /// </summary>
         public string Abbreviation
         {
             get
             {
-                return m_Abbreviation;
+                return _abbreviation;
             }
 
             set
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Abbreviation");
+                    throw new ArgumentNullException(nameof(Abbreviation));
                 }
 
                 value = value.Trim();
 
                 if (value == string.Empty)
                 {
-                    throw new ArgumentException("Abbreviation");
+                    throw new ArgumentException(nameof(Abbreviation));
                 }
 
-                m_Abbreviation = value;
+                _abbreviation = value;
             }
         }
 
         /// <summary>
-        /// Database id of the custodian
-        /// </summary>
-        public int CustodianId { get; set; }
-
-        /// <summary>
-        /// Customdian of the Configuration item
+        /// Gets custodian of the configuration item.
         /// </summary>
         public virtual DocumentOwner Custodian
         {
             get
             {
-                return m_Custodian;
+                return _custodian;
             }
 
             private set
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Configuration must have a custodian", "Custodian");
+                    throw new ArgumentNullException(nameof(Custodian), "Configuration must have a custodian");
                 }
                 else
                 {
-                    m_Custodian = value;
+                    _custodian = value;
                 }
             }
         }
 
         /// <summary>
-        /// Database id of the group that manages this configuration item
+        /// Gets or sets the <see cref="Group"/> that manages this configuration item.
         /// </summary>
-        public int GroupId { get; set; }
-
-        /// <summary>
-        /// Group that manages this configuration item
-        /// </summary>
-        public virtual CapabilityTeam Group
+        public virtual Group Group
         {
-            get { return m_Group; }
-            private set { m_Group = value; }
+            get
+            {
+                return _group;
+            }
+
+            set
+            {
+                if (value == null)
+                {
+                    throw new ArgumentNullException(nameof(Group), "Configuration item must be managed by a Capability Team");
+                }
+
+                _group = value;
+            }
         }
 
         /// <summary>
-        /// Editions of this configuration item
+        /// Gets or sets the editions of this configuration item.
         /// </summary>
-        public virtual ICollection<ConfigurationItemEdition> Editions
-        {
-            get { return m_Editions; }
-        }
+        public virtual ICollection<ConfigurationItemEdition> Editions { get; protected set; } = new Collection<ConfigurationItemEdition>();
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the configuration item is active.
+        /// </summary>
         public bool Active { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the configuration item is dormant.
+        /// </summary>
         public bool Dormant { get; set; }
 
+        /// <summary>
+        /// Gets or sets configuration item ordering.
+        /// </summary>
         public int CiOrder { get; set; }
-
-        /// <summary>
-        /// Adds an edition to the configuration item
-        /// </summary>
-        /// <param name="edition">Edition to add</param>
-        public void AddEdition(ConfigurationItemEdition edition)
-        {
-            if (edition == null)
-            {
-                throw new ArgumentNullException("edition");
-            }
-
-            if (!m_Editions.Contains(edition))
-            {
-                m_Editions.Add(edition);
-            }
-
-            if (!Equals(edition.ConfigurationItem))
-            {
-                edition.SetConfigurationItem(this);
-            }
-        }
-
-        /// <summary>
-        /// Sets the capability team this item is configuration managed by
-        /// </summary>
-        /// <param name="capabilityTeam">Capability Team</param>
-        public void SetGroup(CapabilityTeam capabilityTeam)
-        {
-            if (capabilityTeam == null)
-            {
-                throw new ArgumentNullException(
-                    "Configuration item must be managed by a Capability Team",
-                    "capabilityTeam");
-            }
-
-            Group = capabilityTeam;
-            capabilityTeam.AddConfigurationItem(this);
-        }
     }
 }

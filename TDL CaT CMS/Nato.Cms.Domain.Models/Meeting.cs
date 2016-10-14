@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
@@ -35,11 +36,11 @@ namespace Nato.Cms.Domain.Models
             "Microsoft.Usage",
             "CA2214:DoNotCallOverridableMethodsInConstructors",
             Justification = "Supressed warning as property is only virtual due to Entity framework")]
-        public Meeting(int number, DateTime start, DateTime end, Group capabilityTeam, int id = default(int))
+        public Meeting(int number, DateTime start, DateTime end, Group group, int id = default(int))
             : base(id)
         {
             Number = number;
-            Group = capabilityTeam;
+            Group = group;
             ChangesDates(start, end);
         }
 
@@ -148,6 +149,16 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the <see cref="Report"/> for the meeting.
         /// </summary>
         public virtual Report RecordOfMeeting { get; set; }
+
+        /// <summary>
+        /// Gets the previous meeting.
+        /// </summary>
+        /// <remarks>Fetch a group's meetings that started before this meeting, then order by start date and return the latest.</remarks>
+        /// <returns>The previous meeting.</returns>
+        public Meeting PreviousMeeting =>
+            Group.Meetings.Where(meeting => meeting.Start < Start)
+                .OrderByDescending(meeting => meeting.Start)
+                .FirstOrDefault();
 
         /// <summary>
         /// Change meeting dates

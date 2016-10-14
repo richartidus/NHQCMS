@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -135,7 +136,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockMail = new Mock<IMailHandler>();
             var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
 
-            var sampleGroup = GroupModels.GetValidCapabilityTeam();
+            var sampleGroup = GroupModels.GetValidGroup();
             var sampleAccount = new Mock<Account>();
             sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
             sampleAccount.Object.Role = AccountRole.HeadOfDelegation;
@@ -163,7 +164,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object);
+                mockMail.Object,
+                MockObject.Get<ISharePointWebService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -206,7 +208,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object);
+                mockMail.Object,
+                MockObject.Get<ISharePointWebService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -287,7 +290,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object);
+                mockMail.Object,
+                MockObject.Get<ISharePointWebService>());
             return controller;
         }
 
@@ -322,7 +326,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object);
+                mockMail.Object,
+                MockObject.Get<ISharePointWebService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -348,7 +353,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object);
+                mockMail.Object,
+                MockObject.Get<ISharePointWebService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 

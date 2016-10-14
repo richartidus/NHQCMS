@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -14,8 +14,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Initializes a new instance of the <see cref="NatoBodyService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public NatoBodyService(UnitOfWork unitOfWork)
-            : base(unitOfWork)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public NatoBodyService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+            : base(unitOfWork, sharePointWebService)
         {
         }
     }

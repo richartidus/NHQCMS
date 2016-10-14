@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial
@@ -63,11 +64,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the current status of the item.
         /// </summary>
-        public RecordActionItemStatus Status { get; private set; }
+        public DiscussionStatus Status { get; private set; }
 
         /// <summary>
         /// Gets the current state of the item.
         /// </summary>
-        public ActionItemState State { get; private set; }
+        public AgendaItemElementState State { get; private set; }
     }
 }

@@ -294,7 +294,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             return new Account
             {
                 Role = AccountRole.User,
-                Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff", "TSS") },
+                Group = new Group("Test group") { SupportStaff = new SupportStaff("Test Support Staff", "TSS") },
                 User = new User { Status = userStatus }
             };
         }

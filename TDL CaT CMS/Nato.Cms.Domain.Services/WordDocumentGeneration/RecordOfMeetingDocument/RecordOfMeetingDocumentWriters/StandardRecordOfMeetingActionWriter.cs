@@ -4,20 +4,19 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
     internal class StandardRecordOfMeetingActionWriter : IROMActionWriter
     {
-        public List<Paragraph> WriteParagraph(ReportAction reportAction)
+        public List<Paragraph> WriteParagraph(RecordAction reportAction)
         {
             var returnValue = new List<Paragraph>();
-            if (reportAction.IsDeleted)
+            if (reportAction.Status == DiscussionStatus.Discussed)
             {
-                if (
-                    reportAction.ItemWasAddedAtMeeting(
-                        reportAction.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
+                if (reportAction.IsInitialRaising)
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
@@ -34,9 +33,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             }
             else
             {
-                if (
-                    reportAction.ItemWasAddedAtMeeting(
-                        reportAction.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id))
+                if (reportAction.IsInitialRaising)
                 {
                     returnValue.Add(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
@@ -52,9 +49,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 }
             }
 
-            if (!string.IsNullOrEmpty(reportAction.FreeText))
+            if (!string.IsNullOrEmpty(reportAction.Comments))
             {
-                var freeTextParagraphs = reportAction.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
+                var freeTextParagraphs = reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
 
                 returnValue.Add(
                     WordprocessingMLHelper.QuickParagraphCreate(

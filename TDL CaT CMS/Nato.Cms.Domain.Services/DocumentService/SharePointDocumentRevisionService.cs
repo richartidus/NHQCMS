@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Replace the existing SharePoint file.
-                sharePointFile = ReplaceDraftFile(revision, fileStream, fileType);
+                sharePointFile = ReplaceDraftFile(revision, fileStream, fileType, userPerformingAction);
             }
             else
             {
@@ -403,11 +403,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">The <see cref="Revision"/> to replace.</param>
         /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
         /// <param name="fileType">The <see cref="FileType"/> to store.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The updated draft <see cref="SharePointFile"/>.</returns>
-        private SharePointFile ReplaceDraftFile(Revision revision, Stream fileStream, FileType fileType)
+        private SharePointFile ReplaceDraftFile(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction)
         {
             // Try and fetch the existing file.
             var sharePointFile = GetDraftFileDetails(revision);
+
+            // Check the file is currently checked out to the user.
+            var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
+            if (checkedOutUser == null || checkedOutUser.Id != userPerformingAction.Id)
+            {
+                throw new UnauthorizedAccessException("File is not checked out to the user attempting to check in the file.");
+            }
 
             // Check the file type is expected.
             if (revision.DraftFile.Type != fileType)
@@ -627,7 +635,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             // Compute the PDF file we are trying to file.
             var pdfFileType = _unitOfWork.GetRepository<FileType>().GetPdf();
-            var pdfFileName = $"{revision.PublishedFile.Name}.{pdfFileType.Extension}";
+            var pdfFileName = SharePointFilenameValidator.GetValidSharePointFilename($"{revision.PublishedFile.Name}.{pdfFileType.Extension}");
 
             // Time (seconds) to wait before the PDF conversion is considered to have failed.
             const int pdfConversionTimeout = 300;
