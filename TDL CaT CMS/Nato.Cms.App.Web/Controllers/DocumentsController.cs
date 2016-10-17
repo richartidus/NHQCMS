@@ -494,8 +494,10 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var result = default(PartialViewResult);
-            var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService);
-            var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
+            Response.StatusCode = 400;
+            viewModel = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser())
+                .WithChangeProposal(changeProposalToUpdate)
                 .WithViewModel(viewModel)
                 .Build();
 
@@ -503,18 +505,17 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
+                    var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService);
+                    var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+                        .WithViewModel(viewModel)
+                        .Build();
                     changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
-                }
-                else
-                {
-                    Response.StatusCode = 400;
-                    result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+                    Response.StatusCode = 200;
                 }
             }
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                Response.StatusCode = 400;
                 result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
             }
 
