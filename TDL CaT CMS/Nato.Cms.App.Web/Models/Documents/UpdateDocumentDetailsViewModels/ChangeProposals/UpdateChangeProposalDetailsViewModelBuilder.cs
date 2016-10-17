@@ -42,6 +42,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         private ChangeProposal _changeProposal;
 
         /// <summary>
+        /// Existing view model to construct with.
+        /// </summary>
+        private UpdateChangeProposalDetailsViewModel _viewModel;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UpdateChangeProposalDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -76,6 +81,17 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         }
 
         /// <summary>
+        /// Set the <see cref="UpdateChangeProposalDetailsViewModel"/> to construct the view model from.
+        /// </summary>
+        /// <param name="viewModel">View model to construct the view model form.</param>
+        /// <returns>Builder with the <see cref="UpdateChangeProposalDetailsViewModel"/> set to construct from. </returns>
+        public UpdateChangeProposalDetailsViewModelBuilder WithViewModel (UpdateChangeProposalDetailsViewModel viewModel)
+        {
+            _viewModel = viewModel;
+            return this;
+        }
+
+        /// <summary>
         /// Build the <see cref="UpdateChangeProposalDetailsViewModel"/>.
         /// </summary>
         /// <returns>Constructed view model.</returns>
@@ -92,25 +108,34 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <returns>Constructed view model.</returns>
         private UpdateChangeProposalDetailsViewModel ConstructViewModel()
         {
-            return new UpdateChangeProposalDetailsViewModel()
+            var viewModel = (_viewModel == null) ? new UpdateChangeProposalDetailsViewModel() : _viewModel;
+
+            if (_viewModel == null)
             {
-                ChangeProposalId = _changeProposal.Id,
-                RevisionId = _changeProposal.GetLatestCreatedRevision().Id,
-                Title = _changeProposal.Title,
-                Cir = _changeProposal.CoordinatedImplementationRequired,
-                Ned = _changeProposal.NatoEffectiveDate,
-                IsFirstRevision = _changeProposal.Revisions.Count == 1,
-                Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoice = GetOriginatorsChoiceModal(),
-                ReleasabilityId = GetReleasabilityId(),
-                ClassificationId = _changeProposal.Classification.Id,
-                ConfigurationItemId = _changeProposal.ConfigurationItem.Id,
-                ConfigurationItemEditionId = _changeProposal.TargetEdition?.Id,
-                Classifications = GetClassificationsSelectList(),
-                ConfigurationItems = GetConfigurationItemsSelectList(),
-                ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(),
-                OriginatorsChoiceReleasability = _unitOfwork.GetRepository<Releasability>().GetOriginatorsChoice()
-            };
+                viewModel.Title = _changeProposal.Title;
+                viewModel.Cir = _changeProposal.CoordinatedImplementationRequired;
+                viewModel.Ned = _changeProposal.NatoEffectiveDate;
+                viewModel.ReleasabilityId = GetReleasabilityId();
+                viewModel.ClassificationId = _changeProposal.Classification.Id;
+                viewModel.ConfigurationItemId = _changeProposal.ConfigurationItem.Id;
+                viewModel.ConfigurationItemEditionId = _changeProposal.TargetEdition?.Id;
+                viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(_changeProposal.ConfigurationItem.Id);
+            }
+            else
+            {
+                viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(_viewModel.ConfigurationItemId);
+            }
+
+            viewModel.ChangeProposalId = _changeProposal.Id;
+            viewModel.RevisionId = _changeProposal.GetLatestCreatedRevision().Id;
+            viewModel.IsFirstRevision = _changeProposal.Revisions.Count == 1;
+            viewModel.Releasabilities = _releasabilityHelper.GetReleasabilitiesSelectList();
+            viewModel.Classifications = GetClassificationsSelectList();
+            viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
+            viewModel.OriginatorsChoiceReleasability = _unitOfwork.GetRepository<Releasability>().GetOriginatorsChoice();
+            viewModel.OriginatorsChoice = GetOriginatorsChoiceModal();
+
+            return viewModel;
         }
 
         /// <summary>
@@ -201,12 +226,15 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Retrieve the <see cref="SelectList"/> for <see cref="ConfigurationItemEdition"/> items.
         /// </summary>
+        /// <param name="configurationItemId">
+        /// The Id of the <see cref="ConfigurationItem"/> to retrieve <see cref="ConfigurationItemEdition"/> entities for.
+        /// </param>
         /// <returns>Select list containing <see cref="ConfigurationItemEdition"/> entities.</returns>
-        private SelectList GetConfigurationItemEditionsSelectList()
+        private SelectList GetConfigurationItemEditionsSelectList(int configurationItemId)
         {
             var configurationItemEditions = _unitOfwork.GetRepository<ConfigurationItemEdition>()
                 .Get()
-                .Where(edition => edition.ConfigurationItem.Id == _changeProposal.ConfigurationItem.Id);
+                .Where(edition => edition.ConfigurationItem.Id == configurationItemId);
 
             return new SelectList(configurationItemEditions.OrderBy(edition => edition.Name), "Id", "Name");
         }
