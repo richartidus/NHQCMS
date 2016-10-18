@@ -203,6 +203,7 @@
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
     <Compile Include="Filters\UserResolver\AccountResolver.cs" />
     <Compile Include="Filters\UserResolver\BaseUserResolver.cs" />
