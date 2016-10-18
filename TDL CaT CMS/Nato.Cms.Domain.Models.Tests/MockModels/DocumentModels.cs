@@ -53,15 +53,17 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <summary>
         /// Gets a valid <see cref="ChangeProposal"/>.
         /// </summary>
+        /// <param name="id">The id of the <see cref="ChangeProposal"/>.</param>
         /// <returns>Valid change proposal.</returns>
-        public static ChangeProposal GetValidChangeProposal()
+        public static ChangeProposal GetValidChangeProposal(int id = 1)
         {
             var document = new ChangeProposal(
                 "EXA-DOC",
                 NationModels.GetValidNation(),
                 ConfigurationItemModels.GetValidConfigurationItem(),
                 1,
-                DocumentTypeModels.GetValidWorkingPaperDocumentType());
+                DocumentTypeModels.GetValidWorkingPaperDocumentType(),
+                id);
 
             var meetingForRevision = new Meeting(1, DateTime.UtcNow, DateTime.UtcNow.AddDays(4), GroupModels.GetValidGroup());
             document.NewRevision(meetingForRevision, ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
