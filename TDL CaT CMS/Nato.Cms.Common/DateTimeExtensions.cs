@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace Nato.Cms.Common
 {
@@ -32,6 +33,39 @@ namespace Nato.Cms.Common
 
             // Return the modified date.
             return returnDate;
+        }
+
+        /// <summary>
+        /// Generates a formatted date range.
+        /// </summary>
+        /// <param name="startDate">The start date.</param>
+        /// <param name="endDate">The end date.</param>
+        /// <returns>The formatted date range.</returns>
+        public static string FormattedDateRange(DateTime startDate, DateTime endDate)
+        {
+            var returnFormatted = default(string);
+
+            if (startDate.Month == endDate.Month)
+            {
+                returnFormatted = string.Format(
+                    "{0:D2} to {1:D2} {2} {3}",
+                    startDate.Day,
+                    endDate.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(startDate.Month),
+                    startDate.Year);
+            }
+            else
+            {
+                returnFormatted = string.Format(
+                    "{0:D2} {1} to {2:D2} {3} {4}",
+                    startDate.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(startDate.Month),
+                    endDate.Day,
+                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(endDate.Month),
+                    startDate.Year);
+            }
+
+            return returnFormatted;
         }
     }
 }
