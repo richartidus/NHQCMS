@@ -27,21 +27,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// Initializes a new instance of the <see cref="ChangeProposalMetadataUpdateService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="sharePointRevisionService">Service for interacting with SharePoint Revision files</param>
-        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService sharePointRevisionService)
+        /// <param name="documentRevisionService">Service for interacting with SharePoint Revision files</param>
+        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
         {
             if (unitOfWork == null)
             {
                 throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
             }
 
-            if (sharePointRevisionService == null)
+            if (documentRevisionService == null)
             {
-                throw new ArgumentNullException(nameof(sharePointRevisionService), "Share Point Revision Service cannot be null.");
+                throw new ArgumentNullException(nameof(documentRevisionService), "Document Revision Service cannot be null.");
             }
 
             _unitOfWork = unitOfWork;
-            _sharePointRevisionService = sharePointRevisionService;
+            _sharePointRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -54,21 +54,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         {
             ValidateChangeProposal(newChangeProposal);
 
-            var revisionToUpdate = newChangeProposal.GetLatestCreatedRevision();
-            if (revisionToUpdate.Status == RevisionStatus.Draft)
+            var revisionToUpdate = newChangeProposal.GetUnpublishedRevision();
+
+            _sharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
+            var fileStream = _sharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
+            _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
+
+            // If there is only one revision, rename it.
+            if (newChangeProposal.Revisions.Count == 1)
             {
-                _sharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
-                var fileStream = _sharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
-                _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
-
-                // If there is only one revision, rename it.
-                if (newChangeProposal.Revisions.Count == 1)
-                {
-                    _sharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser);
-                }
-
-                _unitOfWork.GetRepository<ChangeProposal>().Save(newChangeProposal);
+                _sharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser);
             }
+
+            _unitOfWork.GetRepository<ChangeProposal>().Save(newChangeProposal);
         }
 
         /// <summary>
@@ -130,12 +128,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <param name="modelErrors">Model errors to add to.</param>
         private void ValidateRevisionDraftState(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
         {
-            var latestCreatedRevision = changeProposal.GetLatestCreatedRevision();
-            if (latestCreatedRevision == null
-                || latestCreatedRevision.Status != RevisionStatus.Draft
-                || _sharePointRevisionService.DraftCheckedOut(latestCreatedRevision))
+            var latestDraftRevision = changeProposal.GetUnpublishedRevision();
+            if (latestDraftRevision == null)
             {
-                modelErrors.Add(nameof(changeProposal), "Change Proposal must contain a draft revision.");
+                modelErrors.Add("noDraftRevision", "Change Proposal must contain a draft revision.");
+            }
+
+            if (latestDraftRevision != null && _sharePointRevisionService.DraftCheckedOut(latestDraftRevision))
+            {
+                var checkedOutTo = _sharePointRevisionService.DraftCheckedOutTo(latestDraftRevision);
+                modelErrors.Add("draftCheckedOut", $"Draft Revision is currently checked out by {checkedOutTo.DisplayName}.");
             }
         }
 
