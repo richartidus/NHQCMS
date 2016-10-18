@@ -178,7 +178,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
                 User.GetParticipatingEntity().Id == document.Originator.Id,
-                document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false
+                document.HasDraft && _revisionService.DraftExists(document.Draft),
+                document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
             };
 
             return rulesToValidate.TrueForAll(rule => rule);
