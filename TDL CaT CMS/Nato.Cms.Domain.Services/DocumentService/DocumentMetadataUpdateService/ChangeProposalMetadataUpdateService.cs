@@ -74,6 +74,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         private void ValidateChangeProposal(ChangeProposal changeProposal)
         {
             var modelErrors = new Dictionary<string, string>();
+            ValidateRevisionDraftState(changeProposal, modelErrors);
             ValidateSelectedConfigurationItem(changeProposal, modelErrors);
             ValidateConfigurationItemEdition(changeProposal, modelErrors);
             ValidateCirNed(changeProposal, modelErrors);
@@ -114,6 +115,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
                 {
                     modelErrors.Add(nameof(changeProposal.EditionIncorporatedIn), "Invalid Configuration Item Edition selected.");
                 }
+            }
+        }
+
+        /// <summary>
+        /// Validates that the <see cref="ChangeProposal"/> contains a <see cref="Revision"/> that is in the draft state.
+        /// </summary>
+        /// <param name="changeProposal">Change proposal to validate.</param>
+        /// <param name="modelErrors">Model errors to add to.</param>
+        private void ValidateRevisionDraftState(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
+        {
+            var latestCreatedRevision = changeProposal.GetLatestCreatedRevision();
+            if (latestCreatedRevision == null || latestCreatedRevision.Status != RevisionStatus.Draft)
+            {
+                modelErrors.Add(nameof(changeProposal), "Change Proposal must contain a draft revision.");
             }
         }
 
