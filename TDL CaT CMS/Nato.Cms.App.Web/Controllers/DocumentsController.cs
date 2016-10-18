@@ -502,7 +502,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService);
+                    var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
                     var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
                         .WithViewModel(viewModel)
                         .Build();

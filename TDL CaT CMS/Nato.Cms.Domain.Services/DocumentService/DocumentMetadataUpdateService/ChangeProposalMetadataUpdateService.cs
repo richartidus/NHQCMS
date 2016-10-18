@@ -5,6 +5,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 
 namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
 {
@@ -24,11 +26,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         private readonly IDocumentRevisionService _sharePointRevisionService;
 
         /// <summary>
+        /// Service for handling the permissions of a document.
+        /// </summary>
+        private readonly IPermissionChecker _permissionChecker;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalMetadataUpdateService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="documentRevisionService">Service for interacting with SharePoint Revision files</param>
-        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
+        /// <param name="documentRevisionService">Service for interacting with SharePoint Revision files.</param>
+        /// <param name="permissionChecker">Permission checker for checking permissions.</param>
+        public ChangeProposalMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService, IPermissionChecker permissionChecker)
         {
             if (unitOfWork == null)
             {
@@ -40,8 +48,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
                 throw new ArgumentNullException(nameof(documentRevisionService), "Document Revision Service cannot be null.");
             }
 
+            if (permissionChecker == null)
+            {
+                throw new ArgumentNullException(nameof(permissionChecker), "Permission Checker cannot be null.");
+            }
+
             _unitOfWork = unitOfWork;
             _sharePointRevisionService = documentRevisionService;
+            _permissionChecker = permissionChecker;
         }
 
         /// <summary>
@@ -52,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <exception cref="ModelInvalidException">Thrown if the provided model for the new details is invalid.</exception>
         public void UpdateMetadata(ChangeProposal newChangeProposal, User currentUser)
         {
-            ValidateChangeProposal(newChangeProposal);
+            ValidateChangeProposal(newChangeProposal, currentUser);
 
             var revisionToUpdate = newChangeProposal.GetUnpublishedRevision();
 
@@ -73,11 +87,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// Validate that the provided change proposal is in a valid state.
         /// </summary>
         /// <param name="changeProposal">Change Proposal to validate.</param>
+        /// <param name="user">User performing the operation.</param>
         /// <exception cref="ModelInvalidException">Exception thrown when provided model is invalid.</exception>
-        private void ValidateChangeProposal(ChangeProposal changeProposal)
+        private void ValidateChangeProposal(ChangeProposal changeProposal, User user)
         {
             var modelErrors = new Dictionary<string, string>();
-            ValidateRevisionDraftState(changeProposal, modelErrors);
+
+            ValidateCanEditMetadata(changeProposal, user);
             ValidateSelectedConfigurationItem(changeProposal, modelErrors);
             ValidateConfigurationItemEdition(changeProposal, modelErrors);
             ValidateCirNed(changeProposal, modelErrors);
@@ -85,6 +101,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
             if (modelErrors.Any())
             {
                 throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Validate that the provided <see cref="User"/> has the permissions
+        /// </summary>
+        /// <param name="changeProposal">Change Proposal to determine if the user can edit metadata for.</param>
+        /// <param name="user">User performing the operation.</param>
+        /// <exception cref="UpdateMetadataPermissionException">Thrown when the user does not have the permission to update the metadata.</exception>
+        private void ValidateCanEditMetadata(ChangeProposal changeProposal, User user)
+        {
+            var documentFactory = new DocumentPermissionServiceFactory(_unitOfWork, _permissionChecker, _sharePointRevisionService);
+            var service = documentFactory.GetServiceForDocument(changeProposal, user);
+            var canEditMetadata = service.CanEditMetadata(changeProposal);
+
+            if (canEditMetadata == false)
+            {
+                throw new UpdateMetadataPermissionException("User does not have the required permissions to update document metadata.");
             }
         }
 
