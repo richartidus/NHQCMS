@@ -133,6 +133,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 new[] { DocumentOwnerModels.GetValidSupportStaff() });
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="NatoRankTitle"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="NatoRankTitle"/> entities. </returns>
         public static Mock<GenericRepository<NatoRankTitle>> MockNatoRankTitleSetup()
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
@@ -200,6 +204,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 new List<Meeting> { MeetingModels.GetValidMeeting() });
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="Community"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="Community"/> entities.</returns>
         public static Mock<GenericRepository<Community>> MockCommunitySetup()
         {
             List<Community> communities = new List<Community>()
@@ -217,6 +225,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 communities);
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="ConfigurationItem"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="ConfigurationItem"/> entities.</returns>
         public static Mock<GenericRepository<ConfigurationItem>> MockConfigItemSetup()
         {
             List<ConfigurationItem> items = new List<ConfigurationItem>
@@ -233,6 +245,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockConfigItem;
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="VotingPeriod"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="VotingPeriod"/> entities.</returns>
         public static Mock<GenericRepository<VotingPeriod>> MockVotingPeriodSetup()
         {
             Meeting meeting1 = MeetingModels.GetValidMeeting();
@@ -248,17 +264,25 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockVotingPeriodRepo;
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="DataLink"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="DataLink"/> entities.</returns>
         public static Mock<GenericRepository<DataLink>> MockDataLinkSetup()
         {
             var mockDataLink = new Mock<GenericRepository<DataLink>>();
 
-            DataLink link = new DataLink("test", null, 1);
+            DataLink link = new DataLink("Test Data Link", null, 1);
 
             mockDataLink.Setup(d => d.Get(false)).Returns(new List<DataLink> { link });
 
             return mockDataLink;
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="DocumentOwner"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="DocumentOwner"/> entities.</returns>
         public static Mock<GenericRepository<DocumentOwner>> MockDocumentOwnerSetup()
         {
             IEnumerable<DocumentOwner> mockOwners = MockNationSetup().Object.Get();
@@ -270,6 +294,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockedRepository;
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="Platform"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="Platform"/> entities.</returns>
         public static Mock<GenericRepository<Platform>> MockPlatformSetup()
         {
             List<Platform> mockPlatforms = new List<Platform>
@@ -325,6 +353,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockPlatform;
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="Service"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="Service"/> entities.</returns>
         public static Mock<GenericRepository<Service>> MockServiceSetup()
         {
             var services = new List<Service>
@@ -344,6 +376,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockService;
         }
 
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="PlatformRole"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="PlatformRole"/> entities.</returns>
         public static Mock<GenericRepository<PlatformRole>> MockRoleSetup()
         {
             var roles = new List<PlatformRole>
