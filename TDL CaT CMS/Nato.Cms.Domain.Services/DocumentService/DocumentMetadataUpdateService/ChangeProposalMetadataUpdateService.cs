@@ -156,26 +156,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         }
 
         /// <summary>
-        /// Validates that the <see cref="ChangeProposal"/> contains a <see cref="Revision"/> that is in the draft state.
-        /// </summary>
-        /// <param name="changeProposal">Change proposal to validate.</param>
-        /// <param name="modelErrors">Model errors to add to.</param>
-        private void ValidateRevisionDraftState(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
-        {
-            var latestDraftRevision = changeProposal.GetUnpublishedRevision();
-            if (latestDraftRevision == null)
-            {
-                modelErrors.Add("noDraftRevision", "Change Proposal must contain a draft revision.");
-            }
-
-            if (latestDraftRevision != null && _sharePointRevisionService.DraftCheckedOut(latestDraftRevision))
-            {
-                var checkedOutTo = _sharePointRevisionService.DraftCheckedOutTo(latestDraftRevision);
-                modelErrors.Add("draftCheckedOut", $"Draft Revision is currently checked out by {checkedOutTo.DisplayName}.");
-            }
-        }
-
-        /// <summary>
         /// Validates that the <see cref="ChangeProposal.CoordinatedImplementationRequired"/> and <see cref="ChangeProposal.NatoEffectiveDate"/>
         /// values are correct.
         /// </summary>
