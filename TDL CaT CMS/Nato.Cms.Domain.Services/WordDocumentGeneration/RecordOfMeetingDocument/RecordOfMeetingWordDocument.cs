@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Globalization;
-using DocumentFormat.OpenXml.Wordprocessing;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Models;
@@ -57,9 +55,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
         internal void WriteRecordOfMeetingDocument(Meeting meeting)
         {
-            // Set header and footer.
+            // Set footer.
             var footerCreator = new StandardNatoDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
+
+            // Set hedaer.
             var headerCreator = new StandardNatoDocumentHeaderCreator();
             WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(meeting.Releasability.DisplayName));
 
@@ -83,124 +83,43 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
         private void WriteIntroductionText(Meeting meeting)
         {
-            /*      An example of the introduction text that was added to the hand craft documents
-                        CONSULTATION, COMMAND AND CONTROL BOARD (C3B)
-                COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)
-
-                        TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)
-                                5th TDL CaT Meeting
-                                Draft Agenda Chg 2
-                        NATO HQ, Brussels, 18 – 20 February 2013
-            */
-            var headerlines = GetHeaderIntroductionTextForGroup(meeting.Group);
-            headerlines.Reverse();
-            foreach (var line in headerlines)
-            {
-                WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(line));
-            }
-
-            WordDocumentFacade.AppendParagraph(new Paragraph());
-
-            string meetingLine = "{0} " + meeting.Group.Name + " Meeting";
-            string meetingNumberWithSuperScript = NumberOrdinal.Ordinal(meeting.Number);
-            WordDocumentFacade.AppendParagraph(
-                FormatIntroductionTextParagraph(string.Format(meetingLine, meetingNumberWithSuperScript)));
-            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph("Record of the Meeting"));
-
-            WordDocumentFacade.AppendParagraph(new Paragraph());
-
-            string meetingDatesAndLocation = default(string);
-
-            if (meeting.Start.Month == meeting.End.Month)
-            {
-                meetingDatesAndLocation = string.Format(
-                    "({0:D2} - {1:D2} {2} {3}, {4})",
-                    meeting.Start.Day,
-                    meeting.End.Day,
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(meeting.Start.Month),
-                    meeting.Start.Year,
-                    meeting.Location);
-            }
-            else
-            {
-                meetingDatesAndLocation = string.Format(
-                    "({0:D2} {1} - {2:D2} {3} {4}, {5})",
-                    meeting.Start.Day,
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(meeting.Start.Month),
-                    meeting.End.Day,
-                    CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(meeting.End.Month),
-                    meeting.Start.Year,
-                    meeting.Location);
-            }
-
-            WordDocumentFacade.AppendParagraph(FormatSmallIntroductionTextParagraph(meetingDatesAndLocation));
+            AddHeaderIntroductionTextForGroup(meeting.Group);
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph($"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting"));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(string.Empty));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph($"Held at {meeting.Location}"));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(string.Empty));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(DateTimeExtensions.FormattedDateRange(meeting.Start, meeting.End)));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(string.Empty));
         }
 
         /// <summary>
-        /// Foramts a small paragraph.
-        /// </summary>
-        /// <param name="agendaIntroductionLine">The text to use.</param>
-        /// <returns>The formatted small paragraph.</returns>
-        private Paragraph FormatSmallIntroductionTextParagraph(string agendaIntroductionLine)
-        {
-            // Have to create whole paragraph here as the run properties needed to be created here
-            Paragraph paragraph = new Paragraph();
-            Run paragraphRun = new Run();
-            Text runText = new Text(agendaIntroductionLine);
-            paragraphRun.AppendChild<Text>(runText);
-            paragraph.AppendChild<Run>(paragraphRun);
-            RunProperties b = new RunProperties();
-            paragraph.ParagraphProperties = new ParagraphProperties();
-            paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
-            b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            b.AppendChild<FontSize>(new FontSize { Val = "24" });
-            paragraphRun.PrependChild<RunProperties>(b);
-
-            return paragraph;
-        }
-
-        /// <summary>
-        /// Gets the header introduction text.
+        /// Add the header introduction text for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> of the <see cref="Meeting"/>.</param>
-        /// <param name="headerIntroductionLines">The header introduction lines already added.</param>
-        /// <returns>The header introduction text.</returns>
-        private List<string> GetHeaderIntroductionTextForGroup(Group group, List<string> headerIntroductionLines = null)
+        private void AddHeaderIntroductionTextForGroup(Group group)
         {
-            if (headerIntroductionLines == null)
-            {
-                headerIntroductionLines = new List<string>();
-            }
-
-            // add group details to list
-            if (group.FullName != null)
-            {
-                headerIntroductionLines.Add(group.FullName);
-            }
-            else
-            {
-                headerIntroductionLines.Add(group.Name);
-            }
-
+            // If the group has a parent, add its details first.
             if (group.Parent != null)
             {
-                return GetHeaderIntroductionTextForGroup(group.Parent, headerIntroductionLines);
+                AddHeaderIntroductionTextForGroup(group.Parent);
             }
 
-            return headerIntroductionLines;
+            // Add group details.
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(group.FullName ?? group.Name));
+            WordDocumentFacade.AppendParagraph(FormatIntroductionTextParagraph(string.Empty));
         }
 
         /// <summary>
         /// Foramts the introduction text.
         /// </summary>
-        /// <param name="agendaIntroductionLine">The text to use.</param>
+        /// <param name="introductionLine">The text to use.</param>
         /// <returns>The formatted introduction text.</returns>
-        private Paragraph FormatIntroductionTextParagraph(string agendaIntroductionLine)
+        private Paragraph FormatIntroductionTextParagraph(string introductionLine)
         {
             // Have to create whole paragraph here as the run properties needed to be created here
             Paragraph paragraph = new Paragraph();
             Run paragraphRun = new Run();
-            Text runText = new Text(agendaIntroductionLine);
+            Text runText = new Text(introductionLine);
             paragraphRun.AppendChild<Text>(runText);
             paragraph.AppendChild<Run>(paragraphRun);
             RunProperties b = new RunProperties();
@@ -210,7 +129,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             paragraph.ParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
             b.AppendChild<Bold>(new Bold());
             b.AppendChild<RunFonts>(new RunFonts { Ascii = "Arial" });
-            b.AppendChild<FontSize>(new FontSize { Val = "24" });
+            b.AppendChild<FontSize>(new FontSize { Val = "28" });
             paragraphRun.PrependChild<RunProperties>(b);
             return paragraph;
         }

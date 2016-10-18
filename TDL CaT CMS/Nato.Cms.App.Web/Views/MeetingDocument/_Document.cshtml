@@ -1,30 +1,36 @@
-﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+﻿@using Nato.Cms.Common
+@using Nato.Cms.Domain.Models
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 @model Nato.Cms.Domain.Models.Report
 
-<hr />
-
-@{ int freeTextCounter = 0; }
-
-@if (Model == null)
+@helper PopulateGroupHeader(Group group)
 {
-    <div class="alert alert-danger" role="alert">
-        <strong>There is no Record of Meeting for the selected meeting.</strong>
-    </div>
+if (group.Parent != null)
+{
+        @PopulateGroupHeader(group.Parent);
 }
-else
-{
-    <h1 class="text-center">
-        <strong>
-            @Model.Meeting.Group.Name Meeting @Model.Meeting.Number Record of Meeting
-        </strong>
-    </h1>
+    <h1>@(group.FullName ?? group.Name)</h1>
+}
 
-    <hr />
 <div id="meeting-document">
 
+    @if (Model == null)
     {
-        var headingCount = 0;
+        <div class="alert alert-danger" role="alert">
+            <strong>There is no Record of Meeting for the selected meeting.</strong>
+        </div>
+    }
+    else
+    {
+        <div class="title">
+            @PopulateGroupHeader(Model.Meeting.Group)
+            <h1>Record of the @NumberOrdinal.Ordinal(Model.Meeting.Number) @Model.Meeting.Group.Name Meeting</h1>
+            <h1>Held at @Model.Meeting.Location</h1>
+            <h1>@DateTimeExtensions.FormattedDateRange(Model.Meeting.Start, Model.Meeting.End)</h1>
+        </div>
 
+        var freeTextCounter = 0;
+        var headingCount = 0;
         foreach (var sectionHeader in Model.ReportSectionHeaders.OrderBy(s => s.Position))
         {
             var subHeadingCount = 0;
@@ -58,7 +64,7 @@ else
                 }
             }
 
-            foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
+            @foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
             {
                 subHeadingCount++;
                 <h3 class="text-capitalize">
@@ -253,6 +259,7 @@ else
                     }
                 </ol>
             }
+            </div>
         }
     }
-}</div>
+</div>
