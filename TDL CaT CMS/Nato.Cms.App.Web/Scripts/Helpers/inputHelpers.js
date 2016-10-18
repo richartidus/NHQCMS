@@ -73,6 +73,20 @@ var inputHelpers = {
         input.val("");
     },
 
+    enableInput: function (input) {
+        /// <summary>Enables an input.</summary>
+        /// <param name="input" type="Object">jQuery object of the input field to enable.</param>
+
+        input.removeAttr('disabled');
+    },
+
+    disableInput: function (input) {
+        /// <summary>Disables an input.</summary>
+        /// <param name="input" type="Object">jQuery object of the input field to disable.</param>
+
+        input.attr('disabled', 'disabled');
+    },
+
     validateInput: function (input) {
         /// <summary>Executes validation on a single input.</summary>
         /// <param name="input" type="Object">jQuery object of the input to validate.</param>
