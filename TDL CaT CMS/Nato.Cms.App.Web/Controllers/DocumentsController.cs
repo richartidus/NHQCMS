@@ -493,13 +493,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
-            var result = default(PartialViewResult);
+            var result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
             Response.StatusCode = 400;
-            viewModel = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser())
-                .WithChangeProposal(changeProposalToUpdate)
-                .WithViewModel(viewModel)
-                .Build();
 
             try
             {
@@ -510,13 +507,18 @@ namespace Nato.Cms.App.Web.Controllers
                         .WithViewModel(viewModel)
                         .Build();
                     changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
+                    result = default(PartialViewResult);
                     Response.StatusCode = 200;
+                }
+                else
+                {
+                    viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
                 }
             }
             catch (ModelInvalidException exception)
             {
+                viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
-                result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
             }
 
             return result;
