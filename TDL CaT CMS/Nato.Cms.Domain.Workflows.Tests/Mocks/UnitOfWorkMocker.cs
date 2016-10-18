@@ -144,6 +144,26 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 });
         }
 
+        /// <summary>
+        /// Return a valid repository mock for <see cref="ChangeProposal"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="ChangeProposal"/> entities.</returns>
+        public static Mock<GenericRepository<ChangeProposal>> MockChangeProposalSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ChangeProposal>, ChangeProposal>(
+                new List<ChangeProposal>
+                {
+                    DocumentModels.GetValidChangeProposal(1),
+                    DocumentModels.GetValidChangeProposal(2),
+                    DocumentModels.GetValidChangeProposal(3)
+                });
+        }
+
+        /// <summary>
+        /// Returns a valid repository mock for <see cref="User"/> entities.
+        /// </summary>
+        /// <param name="associatedAccount">The account that the <see cref="User"/> entities are to be associated with.</param>
+        /// <returns>Valid repository mock for <see cref="User"/> entities.</returns>
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
         {
             // Guid of the user created in unit tests.
