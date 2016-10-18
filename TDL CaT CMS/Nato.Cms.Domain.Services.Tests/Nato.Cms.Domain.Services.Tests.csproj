@@ -110,6 +110,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Builders\LogEntryQueryBuilderTests.cs" />
+    <Compile Include="DocumentService\DocumentMetadataUpdateService\ChangeProposalMetadataUpdateServiceTests.cs" />
     <Compile Include="EntityServices\ClassificationServiceTests.cs" />
     <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
