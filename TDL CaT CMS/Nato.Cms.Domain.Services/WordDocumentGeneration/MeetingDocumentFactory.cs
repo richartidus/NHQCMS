@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 RecordOfMeetingActionWriter = new StandardRecordOfMeetingActionWriter(),
                 RecordActionItemWriter = new StandardRecordActionItemWriter(wordDocument, withLinks)
             };
-            var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters, unitOfWork);
+            var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters);
 
             var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, unitOfWork, styler, documentBodyWriter);
             standardDocument.WriteRecordOfMeetingDocument(meeting);

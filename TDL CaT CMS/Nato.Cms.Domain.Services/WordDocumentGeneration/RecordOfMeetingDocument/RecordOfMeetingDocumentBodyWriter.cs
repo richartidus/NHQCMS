@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
@@ -7,7 +6,6 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
@@ -45,11 +43,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly INatoReportContentWriter<RecordActionItem> _recordActionItemWriter;
 
         /// <summary>
-        /// The <see cref="UnitOfWork"/> to use.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// Document that the Record of Meeting will be written to.
         /// </summary>
         private WordprocessingDocumentFacade _wordDocument;
@@ -58,15 +51,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// Initializes a new instance of the <see cref="RecordOfMeetingDocumentBodyWriter"/> class.
         /// </summary>
         /// <param name="setUpParameters">The setup resources.</param>
-        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> to use.</param>
-        public RecordOfMeetingDocumentBodyWriter(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, UnitOfWork unitOfWork)
+        public RecordOfMeetingDocumentBodyWriter(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters)
         {
             _recordSectionHeaderWriter = setUpParameters.RecordOfMeetingSectionHeaderWriter;
             _recordAgendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
             _recordReferenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
             _recordActionWriter = setUpParameters.RecordOfMeetingActionWriter;
             _recordActionItemWriter = setUpParameters.RecordActionItemWriter;
-            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -79,8 +70,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             _wordDocument = wordDocument;
 
             // Write each section, ordered by position.
-            var sections = _unitOfWork.GetRepository<ReportSectionHeader>().Get(r => r.Report.Meeting.Id == meeting.Id);
-            foreach (var section in sections.OrderBy(s => s.Position))
+            foreach (var section in meeting.RecordOfMeeting.ReportSectionHeaders.OrderBy(s => s.Position))
             {
                 WriteSectionWithSubContent(section);
             }
