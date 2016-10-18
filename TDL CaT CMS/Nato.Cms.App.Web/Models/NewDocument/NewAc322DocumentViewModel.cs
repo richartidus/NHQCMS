@@ -22,8 +22,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public SelectList Communities { get; set; }
 
         /// <summary>
-        /// Id of the substructure document is being submitted to
+        /// Gets or sets the ID of the Panel the document is being created for.
         /// </summary>
+        /// <remarks>
+        /// Used during header generation. Drop-down populated using <see cref="TargetSubstructures"/>.
+        /// </remarks>
         [Required]
         [DisplayName("Panel")]
         public int? PanelId { get; set; }
@@ -31,14 +34,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Gets or sets the ID of the Capability Team the document is being created for.
         /// </summary>
-        /// <remarks>Optional. Used during header generation. Populated client-side.</remarks>0
+        /// <remarks>Optional. Used during header generation. Drop-down populated via client-side AJAX.</remarks>
         [DisplayName("Capability Team")]
         public int? CapabilityTeamId { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the Subordinate Group the document is being created for.
         /// </summary>
-        /// <remarks>Optional. Used during header generation. Populated client-side.</remarks>
+        /// <remarks>Optional. Used during header generation. Drop-down populated via client-side AJAX.</remarks>
         [DisplayName("Subordinate Group")]
         public int? SubordinateGroupId { get; set; }
 
