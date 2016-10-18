@@ -76,9 +76,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             }
 
             _wordDocument.SetDocumentPageProperties();
-            _wordDocument.SetDocumentPageMargins(
-                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)),
-                Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
         }
 
         /// <summary>
