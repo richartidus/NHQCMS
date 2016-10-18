@@ -955,7 +955,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
 
-            details.TargetSubstructure = GetRepository<Group>().Get(model.TargetSubstructureId.Value);
+            details.TargetSubstructure = GetRepository<Group>().Get(model.PanelId.Value);
             details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
