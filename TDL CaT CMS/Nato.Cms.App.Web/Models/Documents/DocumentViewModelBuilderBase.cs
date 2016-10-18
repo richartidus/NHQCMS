@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 _documentRevisionService);
             _documentPermissionService = documentPermissionFactory.GetServiceForDocument(Document, User);
 
-            _latestRevision = Document.GetLatestPublishedRevision() ?? Document.GetUnpublishedRevision();
+            _latestRevision = Document.GetUnpublishedRevision() ?? Document.GetLatestPublishedRevision();
             if (_latestRevision == null)
             {
                 throw new NoRevisionsException("Document contains no published or draft revisions.");
