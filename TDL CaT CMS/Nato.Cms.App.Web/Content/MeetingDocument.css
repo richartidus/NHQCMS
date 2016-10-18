@@ -14,3 +14,8 @@
 #meeting-document .strikethrough {
     text-decoration: line-through;
 }
+
+#meeting-document .indent {
+    float: left;
+    width: 40px;
+}

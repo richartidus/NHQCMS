@@ -30,231 +30,243 @@ if (group.Parent != null)
         </div>
 
         var freeTextCounter = 0;
-        var headingCount = 0;
+        var sectionHeaderCount = 0;
+        var agendaItemCount = 0;
+
         foreach (var sectionHeader in Model.ReportSectionHeaders.OrderBy(s => s.Position))
         {
-            var subHeadingCount = 0;
-            headingCount++;
+            sectionHeaderCount++;
+            agendaItemCount = 0;
 
             <div class="section">
+
                 @if (sectionHeader.IsDeleted)
                 {
-                    <h2 class="strikethrough">@headingCount. @sectionHeader.Name</h2>
+                    <h2 class="strikethrough">
+                        <span class="indent">@sectionHeaderCount</span>
+                        @sectionHeader.Name
+                    </h2>
                 }
                 else
                 {
-                    <h2>@headingCount. @sectionHeader.Name</h2>
+                    <h2>
+                        <span class="indent">@sectionHeaderCount</span>
+                        @sectionHeader.Name
+                    </h2>
                 }
 
-            @if (!string.IsNullOrEmpty(sectionHeader.FreeText))
-            {
-                foreach (var paragraph in sectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
+                @if (string.IsNullOrEmpty(sectionHeader.FreeText) == false)
                 {
-                    if (!string.IsNullOrWhiteSpace(paragraph))
+                    foreach (var sectionHeaderCommentParagraph in sectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
                     {
-                        freeTextCounter = freeTextCounter + 1;
-                        <p>
-                            <i>(@freeTextCounter) @paragraph</i>
-                        </p>
-                    }
-                }
-            }
-
-            @foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
-            {
-                subHeadingCount++;
-                <h3 class="text-capitalize">
-                    @if (agendaItem.IsDeleted)
-                    {
-                        <s>
-                            @subHeadingCount. @agendaItem.Name
-                        </s>
-                    }
-                    else
-                    {
-                        <span>
-                            @subHeadingCount. @agendaItem.Name
-                        </span>
-                    }
-                </h3>
-                if (!string.IsNullOrEmpty(agendaItem.FreeText))
-                {
-                    foreach (var paragraph in agendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
-                    {
-                        if (!string.IsNullOrWhiteSpace(paragraph))
+                        if (string.IsNullOrWhiteSpace(sectionHeaderCommentParagraph) == false)
                         {
-                            freeTextCounter = freeTextCounter + 1;
+                            freeTextCounter++;
+
                             <p>
-                                <i>(@freeTextCounter) @paragraph</i>
+                                <span class="indent">(@freeTextCounter)</span>
+                                @sectionHeaderCommentParagraph
                             </p>
                         }
                     }
                 }
 
-                <h4>
-                    References:
-                </h4>
-                <ol type="a">
-                    @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
-                    {
-                        <li>
-                            @if (reference.State == AgendaItemElementState.Closed)
-                            {
-                                if (reference.IsInitialRaising)
-                                {
-                                    <strong>
-                                        <s>
-                                            @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                        </s>
-                                    </strong>
-                                }
-                                else
-                                {
-                                    <s>
-                                        @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                    </s>
-                                }
-                            }
-                            else
-                            {
-                                if (reference.IsInitialRaising)
-                                {
-                                    <strong>
-                                        @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                    </strong>
-                                }
-                                else
-                                {
-                                    @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                }
-                            }
-                            @if (!string.IsNullOrEmpty(reference.Comments))
-                            {
-                                <br />
+                @foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
+                {
+                    agendaItemCount++;
 
-                                foreach (var paragraph in reference.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
-                                {
-                                    if (!string.IsNullOrWhiteSpace(paragraph))
-                                    {
-                                        freeTextCounter = freeTextCounter + 1;
-                                        <p>
-                                            <i>(@freeTextCounter) @paragraph</i>
-                                        </p>
-                                    }
-                                }
-                            }
-                        </li>
-                    }
-                </ol>
-
-                <h4>
-                    Actions:
-                </h4>
-                <ol type="a">
-                    @foreach (var reportAction in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
-                    {
-                        <li>
-                            @if (reportAction.Status == DiscussionStatus.Discussed)
-                            {
-                                if (reportAction.IsInitialRaising)
-                                {
-                                    <strong>
-                                        <s>
-                                            @reportAction.Description
-                                        </s>
-                                    </strong>
-                                }
-                                else
-                                {
-                                    <s>
-                                        @reportAction.Description
-                                    </s>
-                                }
-                            }
-                            else
-                            {
-                                if (reportAction.IsInitialRaising)
-                                {
-                                    <strong>
-                                        @reportAction.Description
-                                    </strong>
-                                }
-                                else
-                                {
-                                    @reportAction.Description
-                                }
-                            }
-                            @if (!string.IsNullOrEmpty(reportAction.Comments))
-                            {
-                                <br />
-
-                                foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
-                                {
-                                    if (!string.IsNullOrWhiteSpace(paragraph))
-                                    {
-                                        freeTextCounter = freeTextCounter + 1;
-                                        <p>
-                                            <i>(@freeTextCounter) @paragraph</i>
-                                        </p>
-                                    }
-                                }
-                            }
-                        </li>
-                    }
-                    @if (agendaItem.RecordActionItems.Any())
-                    {
-                        foreach (var actionItem in agendaItem.RecordActionItems)
+                    <h3 class="text-capitalize">
+                        @if (agendaItem.IsDeleted)
                         {
-                            if (actionItem.Discussed)
+                            <s>
+                                @agendaItemCount. @agendaItem.Name
+                            </s>
+                        }
+                        else
+                        {
+                            <span>
+                                @agendaItemCount. @agendaItem.Name
+                            </span>
+                        }
+                    </h3>
+                    if (!string.IsNullOrEmpty(agendaItem.FreeText))
+                    {
+                        foreach (var paragraph in agendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
+                        {
+                            if (!string.IsNullOrWhiteSpace(paragraph))
                             {
-                                if (actionItem.IsInitialRaising)
-                                {
-                                    <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                        <strong>
-                                            <s>
-                                                <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                                    New @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                                                </a>
-                                            </s>
-                                        </strong>
-                                    </li>
-                                }
-                                else
-                                {
-                                    <li id="@actionItem.FormattedNumber">
-                                        <s>
-                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                                @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                                            </a>
-                                        </s>
-                                    </li>
-                                }
-                            }
-                            else
-                            {
-                                if (actionItem.IsInitialRaising)
-                                {
-                                    <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                        <strong>
-                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                                New @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                                            </a>
-                                        </strong>
-                                    </li>
-                                }
-                                else
-                                {
-                                    <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                        <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
-                                            @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                                        </a>
-                                    </li>
-                                }
+                                freeTextCounter = freeTextCounter + 1;
+                                <p>
+                                    <i>(@freeTextCounter) @paragraph</i>
+                                </p>
                             }
                         }
                     }
-                </ol>
-            }
+
+                    <h4>
+                        References:
+                    </h4>
+                    <ol type="a">
+                        @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
+                        {
+                            <li>
+                                @if (reference.State == AgendaItemElementState.Closed)
+                            {
+                                if (reference.IsInitialRaising)
+                                {
+                                        <strong>
+                                            <s>
+                                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                            </s>
+                                        </strong>
+                                    }
+                                    else
+                                    {
+                                        <s>
+                                            @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                        </s>
+                                    }
+                                }
+                                else
+                                {
+                                    if (reference.IsInitialRaising)
+                                    {
+                                        <strong>
+                                            @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                        </strong>
+                                    }
+                                    else
+                                    {
+                                        @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                    }
+                                }
+                                @if (!string.IsNullOrEmpty(reference.Comments))
+                            {
+                                    <br />
+
+                                    foreach (var paragraph in reference.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
+                                    {
+                                        if (!string.IsNullOrWhiteSpace(paragraph))
+                                        {
+                                            freeTextCounter = freeTextCounter + 1;
+                                            <p>
+                                                <i>(@freeTextCounter) @paragraph</i>
+                                            </p>
+                                        }
+                                    }
+                                }
+                            </li>
+                        }
+                    </ol>
+
+                    <h4>
+                        Actions:
+                    </h4>
+                    <ol type="a">
+                        @foreach (var reportAction in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
+                        {
+                            <li>
+                                @if (reportAction.Status == DiscussionStatus.Discussed)
+                            {
+                                if (reportAction.IsInitialRaising)
+                                {
+                                        <strong>
+                                            <s>
+                                                @reportAction.Description
+                                            </s>
+                                        </strong>
+                                    }
+                                    else
+                                    {
+                                        <s>
+                                            @reportAction.Description
+                                        </s>
+                                    }
+                                }
+                                else
+                                {
+                                    if (reportAction.IsInitialRaising)
+                                    {
+                                        <strong>
+                                            @reportAction.Description
+                                        </strong>
+                                    }
+                                    else
+                                    {
+                                        @reportAction.Description
+                                    }
+                                }
+                                @if (!string.IsNullOrEmpty(reportAction.Comments))
+                            {
+                                    <br />
+
+                                    foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
+                                    {
+                                        if (!string.IsNullOrWhiteSpace(paragraph))
+                                        {
+                                            freeTextCounter = freeTextCounter + 1;
+                                            <p>
+                                                <i>(@freeTextCounter) @paragraph</i>
+                                            </p>
+                                        }
+                                    }
+                                }
+                            </li>
+                        }
+                        @if (agendaItem.RecordActionItems.Any())
+                        {
+                            foreach (var actionItem in agendaItem.RecordActionItems)
+                            {
+                                if (actionItem.Discussed)
+                                {
+                                    if (actionItem.IsInitialRaising)
+                                    {
+                                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                            <strong>
+                                                <s>
+                                                    <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                                        New @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                                    </a>
+                                                </s>
+                                            </strong>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li id="@actionItem.FormattedNumber">
+                                            <s>
+                                                <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                                    @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                                </a>
+                                            </s>
+                                        </li>
+                                    }
+                                }
+                                else
+                                {
+                                    if (actionItem.IsInitialRaising)
+                                    {
+                                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                            <strong>
+                                                <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                                    New @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                                </a>
+                                            </strong>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li id="@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.GetMeetingRaisedAt().Number@actionItem.Number">
+                                                @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            }
+                        }
+                    </ol>
+                }
             </div>
         }
     }
