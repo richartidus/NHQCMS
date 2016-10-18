@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.Releasabilities;
@@ -19,6 +20,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
@@ -35,6 +37,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with documents.
         /// </summary>
         private readonly DocumentsService _documentsService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="Group"/>s.
+        /// </summary>
+        private readonly GroupService _groupService;
 
         /// <summary>
         /// Service for accessing IMS header logos.
@@ -69,6 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _imsHeaderLogoService,
                 groupLogoService,
                 documentRevisionService);
+            _groupService = new GroupService(unitOfWork);
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
@@ -862,6 +870,25 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets a list of child capability teams for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id">Data store ID of the <see cref="Group"/> to get the children of.</param>
+        /// <returns>JSON of child capability teams.</returns>
+        [HttpGet]
+        [RequireNatoUser]
+        public JsonResult ChildCapabilityTeams(int id)
+        {
+            var parentGroup = _groupService.Get(id);
+            var childCapabilityTeams = _groupService.GetChildCapabilityTeams(parentGroup);
+
+            return Json(
+                childCapabilityTeams
+                    .Select(childGroup => new CapabilityTeamOptionViewModel(childGroup))
+                    .OrderBy(childGroup => childGroup.Name),
+                JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
