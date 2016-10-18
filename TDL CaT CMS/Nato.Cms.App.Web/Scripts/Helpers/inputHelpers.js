@@ -133,6 +133,18 @@ var inputHelpers = {
         }
     },
 
+    setDropdownProcessingState: function(dropdown) {
+        /// <summary>Replaces options in a select to show a processing message, and disabled the field.</summary>
+        /// <param name="dropdown" type="Object">jQuery object of the drop-down to change.</param>
+
+        // Set contents of drop-down to only show Processing.
+        var processingOption = $('<option/>').text('Processing...');
+        dropdown.html(processingOption);
+
+        // Disable the drop-down.
+        inputHelpers.disableInput(dropdown);
+    },
+
     formIsValid: function(form) {
         /// <summary>Checks with jQuery validate to see if the passed form is valid.</summary>
         /// <param name="form" type="object">jQuery object of the form to validate.</param>
