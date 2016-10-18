@@ -8,10 +8,11 @@
         /// <summary>
         /// Return a <see cref="ConfigurationItem"/>, considered valid in tests.
         /// </summary>
+        /// <param name="id">The id of the configuration item.</param>
         /// <returns>Configuration Item considered valid in tests.</returns>
-        public static ConfigurationItem GetValidConfigurationItem()
+        public static ConfigurationItem GetValidConfigurationItem(int id = 1)
         {
-            return new ConfigurationItem("Example Configuration Item", "ECI", DocumentOwnerModels.GetValidSupportStaff());
+            return new ConfigurationItem(id, "Example Configuration Item", "ECI", DocumentOwnerModels.GetValidSupportStaff());
         }
     }
 }
