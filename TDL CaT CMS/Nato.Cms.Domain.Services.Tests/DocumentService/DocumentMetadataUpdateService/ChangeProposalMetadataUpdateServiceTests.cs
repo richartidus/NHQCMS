@@ -4,11 +4,13 @@ using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateService
@@ -30,6 +32,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         private Mock<IDocumentRevisionService> _documentRevisionService;
 
         /// <summary>
+        /// Permission checker for use in tests.
+        /// </summary>
+        private Mock<IPermissionChecker> _permissionChecker;
+
+        /// <summary>
         /// Set up the testing enviornment at the start of each test.
         /// </summary>
         [TestInitialize]
@@ -43,11 +50,17 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
 
             _documentRevisionService = new Mock<IDocumentRevisionService>();
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>()))
-                .Returns(true);
+                .Returns(false);
             _documentRevisionService.Setup(service => service.DraftFileStream(It.IsAny<Revision>(), It.IsAny<User>()))
                 .Returns(new Mock<Stream>().Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOutTo(It.IsAny<Revision>()))
                 .Returns(UserModels.GetValidUser());
+            _documentRevisionService.Setup(service => service.DraftExists(It.IsAny<Revision>()))
+                .Returns(true);
+
+            _permissionChecker = new Mock<IPermissionChecker>();
+            _permissionChecker.Setup(checker => checker.HasPermission(It.IsAny<Account>(), It.IsAny<Permission>()))
+                .Returns(true);
         }
 
         /// <summary>
@@ -58,7 +71,10 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         {
             try
             {
-                var metadataUpdateService = new ChangeProposalMetadataUpdateService(null, MockObject.Get<IDocumentRevisionService>());
+                var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                    null,
+                    MockObject.Get<IDocumentRevisionService>(),
+                    MockObject.Get<IPermissionChecker>());
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -76,7 +92,10 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         {
             try
             {
-                var metadataUpdateService = new ChangeProposalMetadataUpdateService(MockObject.Get<UnitOfWork>(), null);
+                var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                    MockObject.Get<UnitOfWork>(),
+                    null,
+                    MockObject.Get<IPermissionChecker>());
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -86,49 +105,50 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         }
 
         /// <summary>
-        /// Ensures that a <see cref="ModelInvalidException"/> is thrown when a <see cref="ChangeProposal"/> metadata modification
-        /// is attempt, whilst not having a draft <see cref="Revision"/>.
+        /// Ensures that providing a null <see cref="IPermissionChecker"/> to the constructor
+        /// throws a <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void UpdateMetadata_GivenChangeProposalWithoutDraftRevision_ThrowsModelInvalidException()
+        public void ChangeProposalMetadataUpdateService_GivenNullPermissionChecker_ThrowsArgumentNullException()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
-            var changeProposal = new Mock<ChangeProposal>();
-            changeProposal.Setup(document => document.Revisions).Returns(new List<Revision>() { RevisionModels.GetValidRevision() });
-            changeProposal.Setup(document => document.ConfigurationItem).Returns(ConfigurationItemModels.GetValidConfigurationItem());
-            changeProposal.Setup(document => document.SubmittedTo()).Returns(RevisionModels.GetValidRevision().Meeting.Group);
             try
             {
-                metadataUpdateService.UpdateMetadata(changeProposal.Object, UserModels.GetValidUser());
-                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+                var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                    MockObject.Get<UnitOfWork>(),
+                    MockObject.Get<IDocumentRevisionService>(),
+                    null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ModelInvalidException exception)
+            catch (ArgumentNullException exception)
             {
-                Assert.IsTrue(exception.ModelErrors.ContainsKey("noDraftRevision"));
+                Assert.AreEqual("permissionChecker", exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that a <see cref="ModelInvalidException"/> is thrown when a <see cref="ChangeProposal"/> metadata modification
-        /// is attempted, whilst the draft is checked out.
+        /// Ensures that a <see cref="UpdateMetadataPermissionException"/> is thrown when a <see cref="ChangeProposal"/> metadata modification
+        /// is attempt, whilst not having a draft <see cref="Revision"/>.
         /// </summary>
         [TestMethod]
-        public void UpdateMetadata_GivenDraftCheckedOut_ThrowsModelInvalidException()
+        public void UpdateMetadata_GivenChangeProposalWithoutDraftRevision_UpdateMetadataPermissionException()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             var changeProposal = new Mock<ChangeProposal>();
             var revision = RevisionModels.GetValidRevision();
-            revision.SetToDraft();
             changeProposal.Setup(document => document.Revisions).Returns(new List<Revision>() { revision });
+            changeProposal.Setup(document => document.ConfigurationItem).Returns(ConfigurationItemModels.GetValidConfigurationItem());
+            changeProposal.Setup(document => document.SubmittedTo()).Returns(revision.Meeting.Group);
+            changeProposal.Setup(document => document.Originator).Returns(NationModels.GetValidNation());
 
             try
             {
                 metadataUpdateService.UpdateMetadata(changeProposal.Object, UserModels.GetValidUser());
-                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+                Assert.Fail($"{nameof(UpdateMetadataPermissionException)} not thrown.");
             }
-            catch (ModelInvalidException exception)
+            catch (UpdateMetadataPermissionException)
             {
-                Assert.IsTrue(exception.ModelErrors.ContainsKey("draftCheckedOut"));
+                // Expected, test pass!
             }
         }
 
@@ -139,7 +159,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenConfigurationItemForDifferentGroup_ThrowsModelInvalidException()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var invalidConfigurationItem = ConfigurationItemModels.GetValidConfigurationItem(1000);
             invalidConfigurationItem.Group = new Group("Example Group", 1000);
@@ -164,7 +185,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenInvalidConfigurationItemEdition_ThrowsModelInvalidException()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
 
             // Configuration Item has no editions.
             var changeProposal = DocumentModels.GetValidChangeProposal();
@@ -190,7 +212,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenNedNoCir_ThrowsModelInvalidException()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
 
             var changeProposal = DocumentModels.GetValidChangeProposal();
             changeProposal.NatoEffectiveDate = DateTime.UtcNow;
@@ -215,7 +238,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenCirNoNed_ThrowsModelInvalidException()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
 
             var changeProposal = DocumentModels.GetValidChangeProposal();
             changeProposal.NatoEffectiveDate = null;
@@ -233,6 +257,31 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         }
 
         /// <summary>
+        /// Ensures that a <see cref="UpdateMetadataPermissionException"/> is thrown when the user
+        /// cannot edit the metadata of a document.
+        /// </summary>
+        [TestMethod]
+        public void UpdateMetadata_GivenCannotEditMetadata_ThrowsUpdateMetadataPermissionException()
+        {
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
+
+            var changeProposal = DocumentModels.GetValidChangeProposal();
+            _permissionChecker.Setup(service => service.HasPermission(It.IsAny<Account>(), It.IsAny<Permission>()))
+                .Returns(false);
+
+            try
+            {
+                metadataUpdateService.UpdateMetadata(changeProposal, UserModels.GetValidUser());
+                Assert.Fail($"{nameof(UpdateMetadataPermissionException)} not thrown.");
+            }
+            catch (UpdateMetadataPermissionException)
+            {
+                // Exception thrown, test passed.
+            }
+        }
+
+        /// <summary>
         /// Ensures that providing a valid <see cref="ChangeProposal"/> to the
         /// <see cref="ChangeProposalMetadataUpdateService.UpdateMetadata(ChangeProposal, User)"/> method
         /// checks out the document, and checks it back in.
@@ -240,7 +289,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenValidChangeProposal_ChecksOutAndInDocument()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             changeProposal.ConfigurationItem.Group = changeProposal.SubmittedTo();
@@ -266,7 +316,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenValidChangeProposal_EnforcesCmsPriority()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             changeProposal.ConfigurationItem.Group = changeProposal.SubmittedTo();
@@ -290,7 +341,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestMethod]
         public void UpdateMetadata_GivenValidChangeProposalWithOneRevision_RenamesFile()
         {
-            var metadataUpdateService = new ChangeProposalMetadataUpdateService(_unitOfWork.Object, _documentRevisionService.Object);
+            var metadataUpdateService = new ChangeProposalMetadataUpdateService(
+                _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             changeProposal.ConfigurationItem.Group = changeProposal.SubmittedTo();
