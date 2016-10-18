@@ -3,3 +3,14 @@
     font-weight: bold;
     text-align: center;
 }
+
+#meeting-document h2 {
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+#meeting-document .strikethrough {
+    text-decoration: line-through;
+}

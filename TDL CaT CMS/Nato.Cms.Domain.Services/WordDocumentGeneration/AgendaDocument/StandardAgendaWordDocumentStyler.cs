@@ -57,9 +57,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         }
 
         /// <summary>
-        ///
+        /// Generates a <see cref="Style"/> for section headers.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The <see cref="Style"/> for section headers.</returns>
         private Style CreateSectionHeaderStyle()
         {
             Style headerStyle = CreateNumberedStyleHelper(
@@ -67,18 +67,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 AgendaDocumentStyleInformation.SectionHeaderStyleId,
                 "Section Header Style",
                 "Arial",
-                "24",
-                0.75,
-                1,
-                0.1);
+                "28",
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(18.0),
+                WordprocessingMLHelper.PointToCemtimetre(6.0));
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             return headerStyle;
         }
 
         /// <summary>
-        ///
+        /// Generates a <see cref="Style"/> for striked-through section headers.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The <see cref="Style"/> for striked-through section headers.</returns>
         private Style CreateStrikedThroughSectionHeaderStyle()
         {
             Style headerStyle = CreateNumberedStyleHelper(
@@ -86,10 +86,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId,
                 "Section Header Style",
                 "Arial",
-                "24",
-                0.75,
-                1,
-                0.1);
+                "28",
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(18.0),
+                WordprocessingMLHelper.PointToCemtimetre(6.0));
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             headerStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.SectionHeaderStyleId };
@@ -364,9 +364,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <param name="styleId">Style Id for the new style</param>
         /// <param name="name">Style name for the new style</param>
         /// <param name="fontName">Font type for the new style</param>
-        /// <param name="fontSize">Font size for the new style</param>
-        /// <param name="indent">Line indent</param>
-        /// <returns></returns>
+        /// <param name="fontSize">Font size for the new style, in half-points.</param>
+        /// <param name="indent">Line indent, in cm.</param>
+        /// <param name="lineSpacingBefore">Line spacing before the line, in cm.</param>
+        /// <param name="lineSpaceingAfter">Line spacing after the line, in cm.</param>
+        /// <returns>The populated style.</returns>
         private Style CreateNumberedStyleHelper(
             int itemLevelInList,
             string styleId,

@@ -2,51 +2,50 @@
 using System.Collections.Generic;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
+    /// <summary>
+    /// Writer for <see cref="ReportSectionHeader"/>s.
+    /// </summary>
     internal class StandardRecordOfMeetingSectionHeaderWriter : IROMSectionHeaderWriter
     {
+        /// <summary>
+        /// Generate the <see cref="ReportSectionHeader"/> paragraphs.
+        /// </summary>
+        /// <param name="reportSectionHeader">The <see cref="ReportSectionHeader"/> to use.</param>
+        /// <returns>The <see cref="ReportSectionHeader"/> paragraphs.</returns>
         public List<Paragraph> WriteParagraph(ReportSectionHeader reportSectionHeader)
         {
-            List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
-            Paragraph agendaItemParagraph = default(Paragraph);
+            var agendaItemParagraphs = new List<Paragraph>();
 
+            // Choose the correct styling based on whether the section header is to be carried over.
+            var sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionHeaderStyleId;
             if (reportSectionHeader.IsDeleted)
             {
-                agendaItemParagraph =
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportSectionHeader.Name.ToUpper(),
-                        AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId);
-            }
-            else
-            {
-                agendaItemParagraph =
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportSectionHeader.Name.ToUpper(),
-                        AgendaDocumentStyleInformation.SectionHeaderStyleId);
+                sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId;
             }
 
-            agendaItemParagraphs.Add(agendaItemParagraph);
-            if (!string.IsNullOrEmpty(reportSectionHeader.FreeText))
+            // Add the section header paragraph.
+            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), sectionHeaderStyleId));
+
+            // Are there any comment sfor the section header?
+            if (string.IsNullOrEmpty(reportSectionHeader.FreeText) == false)
             {
-                var freeTextParagraphs = reportSectionHeader.FreeText.Split(
-                    new[] { "\n" },
-                    StringSplitOptions.None);
+                // Add the default comment title.
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportSectionHeader.Report.Meeting.Group.Name}:"));
 
-                agendaItemParagraphs.Add(
-                    WordprocessingMLHelper.QuickParagraphCreate(
-                        string.Format("The {0}:", reportSectionHeader.Report.Meeting.Group.Name)));
-
+                // Split each comment paragraph, as these are numbered individually.
+                var freeTextParagraphs = reportSectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
                 foreach (var paragraph in freeTextParagraphs)
                 {
-                    if (!string.IsNullOrWhiteSpace(paragraph))
+                    // Add each comment paragaph, if its not empty.
+                    if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        agendaItemParagraphs.Add(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                        agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
                     }
                 }
             }

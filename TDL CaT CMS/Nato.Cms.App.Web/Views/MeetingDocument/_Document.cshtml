@@ -36,21 +36,17 @@ if (group.Parent != null)
             var subHeadingCount = 0;
             headingCount++;
 
-            <h2 class="text-uppercase">
+            <div class="section">
                 @if (sectionHeader.IsDeleted)
                 {
-                    <s>
-                        @headingCount. @sectionHeader.Name
-                    </s>
+                    <h2 class="strikethrough">@headingCount. @sectionHeader.Name</h2>
                 }
                 else
                 {
-                    <span>
-                        @headingCount. @sectionHeader.Name
-                    </span>
+                    <h2>@headingCount. @sectionHeader.Name</h2>
                 }
-            </h2>
-            if (!string.IsNullOrEmpty(sectionHeader.FreeText))
+
+            @if (!string.IsNullOrEmpty(sectionHeader.FreeText))
             {
                 foreach (var paragraph in sectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
                 {
