@@ -126,7 +126,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         private void ValidateRevisionDraftState(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
         {
             var latestCreatedRevision = changeProposal.GetLatestCreatedRevision();
-            if (latestCreatedRevision == null || latestCreatedRevision.Status != RevisionStatus.Draft)
+            if (latestCreatedRevision == null
+                || latestCreatedRevision.Status != RevisionStatus.Draft
+                || _sharePointRevisionService.DraftCheckedOut(latestCreatedRevision))
             {
                 modelErrors.Add(nameof(changeProposal), "Change Proposal must contain a draft revision.");
             }
