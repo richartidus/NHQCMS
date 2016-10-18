@@ -18,7 +18,7 @@
     @Html.HiddenFor(model => model.RevisionId)
 
     <div class="modal-body">
-        @Html.ValidationSummary(false, "Error updating Change Proposal details.")
+        @Html.ValidationSummary(false, "Error updating Change Proposal details.", new { @class = "alert alert-danger" }, "strong")
         @if (Model.IsFirstRevision)
         {
             { Html.RenderPartial("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadataFirstRevision.cshtml", Model);}
