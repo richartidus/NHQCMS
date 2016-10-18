@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -40,7 +41,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="document">Not used.</param>
         /// <returns>Manager Group account for the user this service is for.</returns>
-        protected override Account GetUserGroupAccountForDocument(Document document)
+        protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
             if (!User.IsNatoSupportStaff())
             {
@@ -57,7 +58,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return groupsWithGroupManagerRole.First().GetAccount(User);
         }
 
-        protected override bool CanViewDraftOfDocument(Document documentWithDraft)
+        protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
         {
             var canViewDraft = false;
 
@@ -79,7 +80,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return canViewDraft;
         }
 
-        private bool DocumentUnderReview(Document document)
+        private bool DocumentUnderReview(IDocument document)
         {
             var workflowProcess = GetActiveWorkflowProcessForDocument(document);
             return workflowProcess != null;
@@ -90,7 +91,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDocument">Document to retrieve workfow process for</param>
         /// <returns></returns>
-        private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(Document documentWithDocument)
+        private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(IDocument documentWithDocument)
         {
             var process = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
@@ -110,7 +111,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDraft">Document to determine permission for</param>
         /// <returns>Boolean value as to whether a user can edit the draft Ims Document provided</returns>
-        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        protected override bool CanEditDraftOfDocument(IDocument documentWithDraft)
         {
             var canEdit = false;
             if (DocumentUnderReview(documentWithDraft))

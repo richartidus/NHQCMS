@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
@@ -25,12 +26,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="document">The document to get the group account of.</param>
         /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
-        protected override Account GetUserGroupAccountForDocument(Document document)
+        protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
             return document.SubmittedTo().GetAccount(User);
         }
 
-        protected override bool CanViewDraftOfDocument(Document documentWithDraft)
+        protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
         {
             return documentWithDraft.UserCanWorkWithDrafts(User)
                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
@@ -41,7 +42,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDraft">Document to determine permissions for</param>
         /// <returns></returns>
-        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        protected override bool CanEditDraftOfDocument(IDocument documentWithDraft)
         {
             bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User)
                            &&
