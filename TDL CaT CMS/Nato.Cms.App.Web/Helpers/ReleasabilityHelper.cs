@@ -1,23 +1,36 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Helpers
 {
+    /// <summary>
+    /// Helper for <see cref="Releasability"/> construction.
+    /// </summary>
     public class ReleasabilityHelper
     {
-        private GenericRepository<Releasability> m_releasabilityRepository;
+        /// <summary>
+        /// Repository for <see cref="Releasability"/> entities.
+        /// </summary>
+        private GenericRepository<Releasability> _releasabilityRepository;
 
-        private User m_user;
+        /// <summary>
+        /// User performing the operation.
+        /// </summary>
+        private User _user;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityHelper"/> class.
+        /// </summary>
+        /// <param name="user">User performing the operation.</param>
+        /// <param name="releasabilityRepository">Repository for <see cref="Releasability"/> entities.</param>
         public ReleasabilityHelper(User user, GenericRepository<Releasability> releasabilityRepository)
         {
-            m_user = user;
-            m_releasabilityRepository = releasabilityRepository;
+            _user = user;
+            _releasabilityRepository = releasabilityRepository;
         }
 
         /// <summary>
@@ -31,20 +44,12 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Builds the select list of releasabilties
+        /// Generate select list of <see cref="Releasability"/> entities, within a <see cref="SelectList"/>, for the given document.
         /// </summary>
-        /// <param name="releasabilities">Releasabilities</param>
-        /// <returns></returns>
-        private SelectList BuildSelectListFromReleasabilities(IEnumerable<Releasability> releasabilities)
-        {
-            return new SelectList(releasabilities.OrderBy(r => r.DisplayName), "Id", "DisplayName");
-        }
-
-        /// <summary>
-        /// Generate select list of releasabilities for the given document
-        /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
+        /// <param name="document">
+        /// <see cref="Document"/> to retrieve <see cref="SelectList"/> containing <see cref="Releasability"/> entities.
+        /// </param>
+        /// <returns><see cref="SelectList"/> containing <see cref="Releasability"/> entities for the provided <see cref="Document"/>.</returns>
         public SelectList GetReleasabilitiesSelectListForDocument(Document document)
         {
             var releasabilitiesList = GetReleasabilitiesChoicesForCurrentUser().ToList();
@@ -58,16 +63,26 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
+        /// Builds the <see cref="SelectList"/> of <see cref="Releasability"/> entities.
+        /// </summary>
+        /// <param name="releasabilities">Releasabilities to construct <see cref="SelectList"/> with.</param>
+        /// <returns><see cref="SelectList"/> of <see cref="Releasability"/> entities.</returns>
+        private SelectList BuildSelectListFromReleasabilities(IEnumerable<Releasability> releasabilities)
+        {
+            return new SelectList(releasabilities.OrderBy(r => r.DisplayName), "Id", "DisplayName");
+        }
+
+        /// <summary>
         /// Gets a list of releasabilities that the current user can choose from when creating a document.
         /// </summary>
         /// <returns>List of releasabilities the user can choose.</returns>
         private IEnumerable<Releasability> GetReleasabilitiesChoicesForCurrentUser()
         {
-            var choices = m_releasabilityRepository.GetDisplayableReleasabilities()
+            var choices = _releasabilityRepository.GetDisplayableReleasabilities()
                 .Where(
                     releasability =>
-                        m_user.Nationality.IsInReleasability(releasability) ||
-                        releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id);
+                        _user.Nationality.IsInReleasability(releasability) ||
+                        releasability.Id == _releasabilityRepository.GetOriginatorsChoice().Id);
 
             return choices;
         }
