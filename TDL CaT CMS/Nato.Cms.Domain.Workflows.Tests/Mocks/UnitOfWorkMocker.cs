@@ -256,11 +256,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 new ConfigurationItem(2, "STANAG 5522", "5522", MockNationSetup().Object.Get(1)) { Group = GroupModels.GetValidGroup() }
             };
 
-            var mockConfigItem = new Mock<GenericRepository<ConfigurationItem>>();
-
-            mockConfigItem.Setup(m => m.Get(false)).Returns(items);
-
-            return mockConfigItem;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ConfigurationItem>, ConfigurationItem>(items);
         }
 
         /// <summary>
