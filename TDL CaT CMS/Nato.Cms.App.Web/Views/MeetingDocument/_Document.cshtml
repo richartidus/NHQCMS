@@ -21,6 +21,8 @@
 {
     if (string.IsNullOrEmpty(comments) == false)
     {
+        <p>The @Model.Meeting.Group.Name:</p>
+
         foreach (var commentParagraph in comments.Split(new[] { "\n" }, StringSplitOptions.None))
         {
             if (string.IsNullOrWhiteSpace(commentParagraph) == false)
@@ -101,48 +103,30 @@
 
                     @PopulateComment(agendaItem.FreeText)
 
-                    <h4>
-                        References:
-                    </h4>
-                    <ol type="a">
-                        @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
-                        {
-                            <li>
-                                @if (reference.State == AgendaItemElementState.Closed)
+                    if (agendaItem.ReportReferences.Any())
+                    {
+                        <h4>References:</h4>
+                        <ol class="reference" type="a">
+                            @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
+                            {
+                                var referenceClasses = "";
+                                if (reference.State != AgendaItemElementState.Closed)
                                 {
-                                    if (reference.IsInitialRaising)
-                                    {
-                                        <strong>
-                                            <s>
-                                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                            </s>
-                                        </strong>
-                                    }
-                                    else
-                                    {
-                                        <s>
-                                            @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                        </s>
-                                    }
+                                    referenceClasses += " strikethrough";
                                 }
-                                else
+                                if (reference.IsInitialRaising)
                                 {
-                                    if (reference.IsInitialRaising)
-                                    {
-                                        <strong>
-                                            @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                        </strong>
-                                    }
-                                    else
-                                    {
-                                        @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
-                                    }
+                                    referenceClasses += " bold";
                                 }
 
+                                <li class="@referenceClasses">
+                                    @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                </li>
+
                                 @PopulateComment(reference.Comments)
-                            </li>
-                        }
-                    </ol>
+                            }
+                        </ol>
+                    }
 
                     <h4>
                         Actions:

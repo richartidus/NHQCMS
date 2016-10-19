@@ -1,4 +1,10 @@
-﻿#meeting-document h1 {
+﻿#meeting-document p {
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+#meeting-document h1 {
     font-size: 19px;
     font-weight: bold;
     text-align: center;
@@ -7,14 +13,46 @@
 #meeting-document h2 {
     font-size: 19px;
     font-weight: bold;
-    margin-top: 20px;
+    margin-top: 24px;
+    margin-bottom: 8px;
     text-transform: uppercase;
 }
 
 #meeting-document h3 {
     font-size: 16px;
     font-weight: bold;
-    margin-top: 20px;
+    margin-top: 10px;
+    margin-bottom: 3px;
+}
+
+#meeting-document h4 {
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+#meeting-document ol {
+    counter-reset: list;
+    list-style: none;
+    padding: 0;
+}
+
+#meeting-document ol > li:before {
+    counter-increment: list;
+    content: "(" counter(list, lower-alpha) ") ";
+    float: left;
+    width: 40px;
+}
+
+#meeting-document .reference li, #meeting-document .reference a:link, #meeting-document .reference a:visited {
+    color: #365F91;
+    font-style: italic;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+#meeting-document .bold {
+    font-weight: bold;
 }
 
 #meeting-document .strikethrough {
