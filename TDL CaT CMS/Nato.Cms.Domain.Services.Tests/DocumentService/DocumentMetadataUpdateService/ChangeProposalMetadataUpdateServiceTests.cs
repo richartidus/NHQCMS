@@ -42,11 +42,10 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestInitialize]
         public void TestInitialize()
         {
-            var configurationItemsRepo = UnitOfWorkMocker.MockConfigItemSetup();
-            var changeProposalRepo = UnitOfWorkMocker.MockChangeProposalSetup();
-            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            _unitOfWork.RegisterMockRepository(configurationItemsRepo.Object);
-            _unitOfWork.RegisterMockRepository(changeProposalRepo.Object);
+
+            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
+                .WithRepository(UnitOfWorkMocker.MockChangeProposalSetup)
+                .WithRepository(UnitOfWorkMocker.MockConfigItemSetup);
 
             _documentRevisionService = new Mock<IDocumentRevisionService>();
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>()))
