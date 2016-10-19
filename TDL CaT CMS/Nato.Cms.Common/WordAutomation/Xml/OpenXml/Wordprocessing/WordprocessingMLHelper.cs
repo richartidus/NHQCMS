@@ -42,6 +42,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <summary>
         /// Convert from Centimetres to TWIPs, as a string.
         /// </summary>
+        /// <remarks>See https://support.microsoft.com/en-gb/kb/76388</remarks>
         /// <param name="centimetre">The centimetre value to convert.</param>
         /// <returns>The TWIPs value, as as string.</returns>
         public static string CentimetreToTwipAsString(double centimetre)
@@ -53,6 +54,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <summary>
         /// Convert from Centimetres to TWIPs.
         /// </summary>
+        /// <remarks>See https://support.microsoft.com/en-gb/kb/76388</remarks>
         /// <param name="centimetre">The centimetre value to convert.</param>
         /// <returns>The TWIPs value.</returns>
         public static double CentimetreToTwip(double centimetre)
@@ -65,6 +67,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <summary>
         /// Convert from Points to Centimetres.
         /// </summary>
+        /// <remarks>See https://support.microsoft.com/en-gb/kb/76388</remarks>
         /// <param name="point">The point value to convert.</param>
         /// <returns>The Centimetres value.</returns>
         public static double PointToCemtimetre(double point)
