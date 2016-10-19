@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
@@ -105,34 +106,35 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to write.</param>
         private void WriteAgendaItemWithSubContent(ReportAgendaItem recordAgendaItem)
         {
+            // Write the agenda item.
             var paragraphs = _recordAgendaItemWriter.WriteParagraph(recordAgendaItem);
             foreach (var paragraph in paragraphs)
             {
                 _wordDocument.AppendParagraph(paragraph);
             }
 
-            // Order References, Actions and Meeting Action Items before writing
+            // Write the references if available.
             if (recordAgendaItem.ReportReferences.Any())
             {
-                var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("References:");
-                _wordDocument.AppendParagraph(actionHeadingParagraph);
+                _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("References:", AgendaDocumentStyleInformation.ReferenceTitleStyleId));
+
                 WriteReferences(recordAgendaItem.ReportReferences);
             }
 
+            // Write the action/action items if available.
             if (recordAgendaItem.ReportActions.Any() || recordAgendaItem.RecordActionItems.Any())
             {
-                var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
-                _wordDocument.AppendParagraph(actionHeadingParagraph);
-            }
+                _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreate("Actions:"));
 
-            if (recordAgendaItem.ReportActions.Any())
-            {
-                WriteActions(recordAgendaItem.ReportActions);
-            }
+                if (recordAgendaItem.ReportActions.Any())
+                {
+                    WriteActions(recordAgendaItem.ReportActions);
+                }
 
-            if (recordAgendaItem.RecordActionItems.Any())
-            {
-                WriteRecordActionItems(recordAgendaItem.RecordActionItems);
+                if (recordAgendaItem.RecordActionItems.Any())
+                {
+                    WriteRecordActionItems(recordAgendaItem.RecordActionItems);
+                }
             }
         }
 
@@ -144,6 +146,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             foreach (var reference in recordReferences.OrderBy(r => r.Position))
             {
+                // Write the reference header.
                 var paragraphs = _recordReferenceWriter.WriteParagraph(reference);
                 foreach (var paragraph in paragraphs)
                 {

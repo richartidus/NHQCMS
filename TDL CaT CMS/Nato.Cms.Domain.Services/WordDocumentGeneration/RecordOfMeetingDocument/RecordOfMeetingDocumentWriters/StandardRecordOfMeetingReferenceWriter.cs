@@ -4,142 +4,128 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
+    /// <summary>
+    /// Writer for <see cref="RecordReference"/>s.
+    /// </summary>
     internal class StandardRecordOfMeetingReferenceWriter : IROMReferenceWriter
     {
-        private RecordReference m_reportReference = default(RecordReference);
-
-        private bool m_WithLinks = false;
-
-        private WordprocessingDocumentFacade m_wordDocument = default(WordprocessingDocumentFacade);
+        /// <summary>
+        /// The document to populate.
+        /// </summary>
+        private readonly WordprocessingDocumentFacade _document;
 
         /// <summary>
-        /// Constructor used to pass a reference to the word document (for adding hyper-link id's too) and for determining
-        /// whether the Record of Meeting is being created using the "download zip folder" option or not
+        /// Whether to include hyperlink.
         /// </summary>
-        /// <param name="wordDocument"></param>
-        /// <param name="withLinks"></param>
-        public StandardRecordOfMeetingReferenceWriter(WordprocessingDocumentFacade wordDocument, bool withLinks = false)
+        private readonly bool _withHyperlink;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StandardRecordOfMeetingReferenceWriter"/> class.
+        /// </summary>
+        /// <param name="document">The document to populate.</param>
+        /// <param name="withHyperlink">Whether to include hyperlink.</param>
+        public StandardRecordOfMeetingReferenceWriter(WordprocessingDocumentFacade document, bool withHyperlink = false)
         {
-            m_WithLinks = withLinks;
-            m_wordDocument = wordDocument;
+            _document = document;
+            _withHyperlink = withHyperlink;
         }
 
         /// <summary>
-        /// Creates a <see cref="Paragraph"/> based on the report reference given
+        /// Generate the <see cref="RecordReference"/> paragraphs.
         /// </summary>
-        /// <param name="reportReference"></param>
-        /// <returns></returns>
+        /// <param name="reportReference">The <see cref="RecordReference"/> to use.</param>
+        /// <returns>The <see cref="RecordReference"/> paragraphs.</returns>
         public List<Paragraph> WriteParagraph(RecordReference reportReference)
         {
-            m_reportReference = reportReference;
+            var referenceParagraphs = new List<Paragraph>();
 
-            var returnValue = new List<Paragraph>();
+            // Add the reference paragraph.
+            referenceParagraphs.Add(CreateParagraph(reportReference));
 
-            returnValue.Add(
-                CreateParagraph(
-                    reportReference.State == AgendaItemElementState.Closed,
-                    reportReference.IsInitialRaising));
-
-            if (!string.IsNullOrEmpty(reportReference.Comments))
+            // Are there any comments for the agenda item?
+            if (string.IsNullOrEmpty(reportReference.Comments) == false)
             {
+                // Add the default comment title.
+                referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.Report_Section_Header.Report.Meeting.Group.Name}:"));
+
+                // Split each comment paragraph, as these are numbered individually.
                 var freeTextParagraphs = reportReference.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
-
-                returnValue.Add(
-                    WordprocessingMLHelper.QuickParagraphCreate(
-                        string.Format(
-                            "The {0}:",
-                            reportReference.RecordAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
-
                 foreach (var paragraph in freeTextParagraphs)
                 {
-                    if (!string.IsNullOrWhiteSpace(paragraph))
+                    // Add each comment paragaph, if its not empty.
+                    if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        returnValue.Add(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
+                        referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }
 
-            return returnValue;
+            return referenceParagraphs;
         }
 
         /// <summary>
-        /// Create a paragraph for a reference (for the Record of Meeting)
+        /// Generate the <see cref="RecordReference"/> paragraphs.
         /// </summary>
-        /// <param name="referenceIsDeleted">If true, Paragraph will have the <see cref="Strike"/> run property applied</param>
-        /// <param name="referenceWasAddedAtCurrentMeeting">If true, Paragraph will have the <see cref="Bold"/> run property applied</param>
-        /// <returns>Fully formatted paragraph</returns>
-        private Paragraph CreateParagraph(bool referenceIsDeleted, bool referenceWasAddedAtCurrentMeeting)
+        /// <param name="reportReference">The <see cref="RecordReference"/> to use.</param>
+        /// <returns>The <see cref="RecordReference"/> paragraphs.</returns>
+        private Paragraph CreateParagraph(RecordReference reportReference)
         {
-            var returnValue = default(Paragraph);
+            var referenceParagraph = default(Paragraph);
 
-            var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}",
-                MeetingZipDirectoryStructure.ReferenceDirectory,
-                m_reportReference.Revision.PublishedFile.FullFileName);
-            var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id),
-                UriKind.RelativeOrAbsolute);
-            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                fileUri,
-                true,
-                "rs" + m_reportReference.Id.ToString());
-
-            var text = new Text(m_reportReference.Revision.DocumentNumberForRevision);
-            var run = new Run();
-            var runProperties = new RunProperties();
-            var colour = new Color { Val = "242990" };
-            var bold = new Bold();
-            var strike = new Strike();
-
-            if (referenceIsDeleted)
+            // Bold if this is a new reference.
+            var referenceStyleId = AgendaDocumentStyleInformation.ReferenceStyleId;
+            if (reportReference.IsInitialRaising)
             {
-                runProperties.Append(strike);
-            }
+                referenceStyleId = AgendaDocumentStyleInformation.ReferenceBoldStyleId;
 
-            if (referenceWasAddedAtCurrentMeeting)
-            {
-                runProperties.Append(bold);
-            }
-
-            if (m_WithLinks)
-            {
-                runProperties.Append(colour);
-            }
-
-            runProperties.Append(text);
-
-            run.Append(runProperties);
-
-            if (m_WithLinks)
-            {
-                var referenceLink = new Hyperlink(run)
+                // Bold and Striked-through if reference is not to be carried over as well.
+                if (reportReference.State == AgendaItemElementState.Closed)
                 {
-                    Id = hlRelationship.Id
-                };
-
-                returnValue = new Paragraph(referenceLink);
-            }
-            else
-            {
-                returnValue = new Paragraph(run);
+                    referenceStyleId = AgendaDocumentStyleInformation.ReferenceBoldStrikedThroughStyleId;
+                }
             }
 
-            returnValue.ParagraphProperties = new ParagraphProperties();
-            returnValue.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId
+            // Striked-through if reference is not to be carried over.
+            else if (reportReference.State == AgendaItemElementState.Closed)
             {
-                Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId
+                referenceStyleId = AgendaDocumentStyleInformation.ReferenceStrikedThroughStyleId;
+            }
+
+            // Create the default paragraph.
+            referenceParagraph = WordprocessingMLHelper.QuickParagraphCreate(reportReference.Revision.DocumentNumberForRevision);
+
+            // Should we include hyperlink?
+            if (_withHyperlink)
+            {
+                // Generate hyperlink if published file is available.
+                if (reportReference.Revision.PublishedFile != null)
+                {
+                    var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.ReferenceDirectory}/{reportReference.Revision.PublishedFile.FullFileName}";
+                    var fileUri = new Uri($"{fileLocationRelativeToDocument}#{reportReference.Id}", UriKind.RelativeOrAbsolute);
+                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"rs{reportReference.Id.ToString()}");
+
+                    // Update paragraph with hyperlink.
+                    referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(reportReference.Revision.DocumentNumberForRevision)))
+                    {
+                        Id = fileHyperlink.Id
+                    });
+                }
+            }
+
+            // Set the reference style.
+            referenceParagraph.ParagraphProperties = new ParagraphProperties
+            {
+                ParagraphStyleId = new ParagraphStyleId { Val = referenceStyleId }
             };
 
-            return returnValue;
+            return referenceParagraph;
         }
     }
 }

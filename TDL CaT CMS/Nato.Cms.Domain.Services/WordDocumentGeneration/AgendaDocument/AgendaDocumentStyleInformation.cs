@@ -24,7 +24,7 @@
         public const string SectionHeaderStrikedThroughStyleId = "SectionHeaderStrikedThroughStyle";
 
         /// <summary>
-        /// Level in the numbered list that section headers appear at
+        /// The level at which the section headers appear in the numbered list.
         /// </summary>
         public const int SectionHeaderLevelIndex = 0;
 
@@ -39,9 +39,39 @@
         public const string AgendaItemStrikedThroughStyleId = "AgendaItemStrikedThroughStyle";
 
         /// <summary>
-        /// The level at which the agenda items appear in the numbered list
+        /// The level at which the agenda items appear in the numbered list.
         /// </summary>
         public const int AgendaItemLevelIndex = 1;
+
+        /// <summary>
+        /// Identifier for the reference title style.
+        /// </summary>
+        public const string ReferenceTitleStyleId = "ReferenceTitleStyle";
+
+        /// <summary>
+        /// Identifier for the reference style.
+        /// </summary>
+        public const string ReferenceStyleId = "ReferenceStyle";
+
+        /// <summary>
+        /// Identifier for the bold reference style.
+        /// </summary>
+        public const string ReferenceBoldStyleId = "ReferenceBoldStyle";
+
+        /// <summary>
+        /// Identifier for the bold striked-through reference style.
+        /// </summary>
+        public const string ReferenceBoldStrikedThroughStyleId = "ReferenceBoldStrikedThroughStyle";
+
+        /// <summary>
+        /// Identifier for the striked-through reference style.
+        /// </summary>
+        public const string ReferenceStrikedThroughStyleId = "ReferenceStrikedThroughStyle";
+
+        /// <summary>
+        /// The level at which the references appear in the numbered list.
+        /// </summary>
+        public const int ReferenceLevelIndex = 2;
 
         /// <summary>
         /// Identifier for the comment style.
@@ -49,16 +79,12 @@
         public const string CommentStyleId = "CommentStyle";
 
         /// <summary>
-        /// The level at which the comment appear in the numbered list
+        /// The level at which the comments appear in the numbered list.
         /// </summary>
         public const int CommentLevelIndex = 0;
 
 
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
-
-        public const string ListItemStyleId = "ListItemStyle";
-
-        public const string FreeTextId = "FreeText";
 
         public const string AgendaStrikeThroughReferenceStyleId = "StrikeThroughReference";
 
@@ -70,10 +96,7 @@
 
         public const string IndentedNationStyleId = "IndentedNationStyle";
 
-        /// <summary>
-        /// The level index for sub lists of the agenda item
-        /// </summary>
-        public const int ReferenceLevelIndex = 2;
+        public const string AgendaReferenceStyleId = "AgendaReferenceStyle";
 
         public const int ActionLevelIndex = 3;
 
@@ -81,13 +104,7 @@
 
         public const string NewAgendaReferenceStyleLinkId = "NewAgendaReferenceStyleLink";
 
-        public const string AgendaReferenceStyleId = "AgendaReferenceStyle";
-
         public const string AgendaReferenceStyleLinkId = "AgendaReferenceStyleLink";
-
-        public const string AgendaReferenceHyperLinkStyleID = "AgendaReferenceHyperLinkStyle";
-
-        public const string NewAgendaReferenceHyperLinkStyleID = "NewAgendaReferenceHyperLinkStyle";
 
         public const string NewAgendaItemStyleId = "NewAgendaItemStyle";
     }
