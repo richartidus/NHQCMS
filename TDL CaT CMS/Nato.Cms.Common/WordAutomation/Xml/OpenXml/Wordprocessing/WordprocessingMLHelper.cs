@@ -14,11 +14,12 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <returns>The generated <see cref="Paragraph"/>.</returns>
         public static Paragraph QuickParagraphCreate(string paragraphText)
         {
-            Paragraph paragraph = new Paragraph();
-            Run paragraphRun = new Run();
-            Text runText = new Text(paragraphText);
-            paragraphRun.AppendChild<Text>(runText);
-            paragraph.AppendChild<Run>(paragraphRun);
+            var paragraph = new Paragraph();
+
+            var paragraphRun = new Run();
+            paragraphRun.AppendChild(new Text(paragraphText));
+            paragraph.AppendChild(paragraphRun);
+
             return paragraph;
         }
 

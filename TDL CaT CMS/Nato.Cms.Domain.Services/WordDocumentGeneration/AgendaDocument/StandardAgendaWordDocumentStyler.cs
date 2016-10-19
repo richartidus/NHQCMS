@@ -51,12 +51,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             baseRunStyle.RunFonts = new RunFonts() { Ascii = "Arial" };
 
             // Set base font style.
-            var documentRunDefaults = new RunPropertiesDefault();
-            documentRunDefaults.RunPropertiesBaseStyle = baseRunStyle;
-            defaultStyle.RunPropertiesDefault = documentRunDefaults;
+            var runDefaults = new RunPropertiesDefault();
+            runDefaults.RunPropertiesBaseStyle = baseRunStyle;
+            defaultStyle.RunPropertiesDefault = runDefaults;
 
-            // Set paragraph defaults.
-            defaultStyle.ParagraphPropertiesDefault = new ParagraphPropertiesDefault();
+            // Create base paragraph style.
+            var baseParagraphStyle = new ParagraphPropertiesBaseStyle();
+
+            // Set base paragraph style.
+            var paragraphDefaults = new ParagraphPropertiesDefault();
+            paragraphDefaults.ParagraphPropertiesBaseStyle = baseParagraphStyle;
+            defaultStyle.ParagraphPropertiesDefault = paragraphDefaults;
 
             return defaultStyle;
         }
@@ -112,7 +117,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The base <see cref="Style"/> for agenda items.</returns>
         private Style CreateBaseAgendaItemStyle(string styleIdentifier, string styleName)
         {
-            Style agendaItemStyle = CreateNumberedStyleHelper(
+            var agendaItemStyle = CreateNumberedStyleHelper(
                 AgendaDocumentStyleInformation.DocumentNumberInstanceID,
                 AgendaDocumentStyleInformation.AgendaItemLevelIndex,
                 styleIdentifier,
@@ -293,7 +298,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 0.1,
                 0.1);
             referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "000000" };
-            referenceBaseStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
+            referenceBaseStyle.StyleRunProperties.AppendChild(new Italic());
             return referenceBaseStyle;
         }
 
