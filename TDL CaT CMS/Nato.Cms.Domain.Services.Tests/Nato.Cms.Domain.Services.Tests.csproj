@@ -135,6 +135,7 @@
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
+    <Compile Include="PermissionService\BaseDocumentPermissionServiceTests.cs" />
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RecordOfMovementAndRevisionsDataBlockWriterTests.cs" />
