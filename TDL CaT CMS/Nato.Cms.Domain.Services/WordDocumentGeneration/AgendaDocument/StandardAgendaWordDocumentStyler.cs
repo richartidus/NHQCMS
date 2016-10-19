@@ -62,15 +62,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for section headers.
+        /// Generates a base <see cref="Style"/> for section headers.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for section headers.</returns>
-        private Style CreateSectionHeaderStyle()
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <returns>The base <see cref="Style"/> for section headers.</returns>
+        private Style CreateBaseSectionHeaderStyle(string styleIdentifier, string styleName)
         {
-            Style headerStyle = CreateNumberedStyleHelper(
+            var headerStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
                 AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
-                AgendaDocumentStyleInformation.SectionHeaderStyleId,
-                "Section Header Style",
+                styleIdentifier,
+                styleName,
                 "Arial",
                 "28",
                 1.25,
@@ -78,6 +81,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 WordprocessingMLHelper.PointToCemtimetre(6.0));
             headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             return headerStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for section headers.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for section headers.</returns>
+        private Style CreateSectionHeaderStyle()
+        {
+            return CreateBaseSectionHeaderStyle(AgendaDocumentStyleInformation.SectionHeaderStyleId, "Section Header Style");
         }
 
         /// <summary>
@@ -86,52 +98,51 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for striked-through section headers.</returns>
         private Style CreateStrikedThroughSectionHeaderStyle()
         {
-            Style headerStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
-                AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId,
-                "Section Header Style",
-                "Arial",
-                "28",
-                1.25,
-                WordprocessingMLHelper.PointToCemtimetre(18.0),
-                WordprocessingMLHelper.PointToCemtimetre(6.0));
-            headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            var headerStyle = CreateBaseSectionHeaderStyle(AgendaDocumentStyleInformation.SectionHeaderStrikedThroughStyleId, "Section Header Striked-Through Style");
             headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             headerStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.SectionHeaderStyleId };
             return headerStyle;
         }
 
         /// <summary>
-        ///
+        /// Generates a base <see cref="Style"/> for agenda items.
         /// </summary>
-        /// <returns></returns>
-        private Style CreateAgendaItemStyle()
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <returns>The base <see cref="Style"/> for agenda items.</returns>
+        private Style CreateBaseAgendaItemStyle(string styleIdentifier, string styleName)
         {
             Style agendaItemStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
                 AgendaDocumentStyleInformation.AgendaItemLevelIndex,
-                AgendaDocumentStyleInformation.AgendaItemStyleId,
-                "Agenda Item Style",
+                styleIdentifier,
+                styleName,
                 "Arial",
                 "24",
-                1,
-                0.5,
-                0.1);
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(14.15),
+                WordprocessingMLHelper.PointToCemtimetre(2.8));
             agendaItemStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
             return agendaItemStyle;
         }
 
+        /// <summary>
+        /// Generates a <see cref="Style"/> for agenda items.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for agenda items.</returns>
+        private Style CreateAgendaItemStyle()
+        {
+            return CreateBaseAgendaItemStyle(AgendaDocumentStyleInformation.AgendaItemStyleId, "Agenda Item Style");
+        }
+
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for striked-through agenda items.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for striked-through agenda items.</returns>
         private Style CreateStrikeThroughAgendaItemStyle()
         {
-            Style agendaItemStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.AgendaItemLevelIndex,
-                AgendaDocumentStyleInformation.AgendaStrikeThroughItemStyleId,
-                "Agenda Item Style",
-                "Arial",
-                "24",
-                1,
-                0.5,
-                0.1);
-            agendaItemStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            var agendaItemStyle = CreateBaseAgendaItemStyle(AgendaDocumentStyleInformation.AgendaItemStrikedThroughStyleId, "Agenda Item Striked-Through Style");
             agendaItemStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
             agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
             return agendaItemStyle;
@@ -297,6 +308,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
         {
             Style referenceBaseStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
                 AgendaDocumentStyleInformation.ReferenceLevelIndex,
                 referenceStyleID,
                 referenceStyleName,
@@ -317,7 +329,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateMeetingActionStyle()
         {
             Style meetingActionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.ActionItemLevelIndex,
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
+                AgendaDocumentStyleInformation.ActionLevelIndex,
                 AgendaDocumentStyleInformation.ExistingAgendaItemStyleId,
                 "Meeting Action Style",
                 "Arial",
@@ -332,7 +345,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateBoldStrikeMeetingActionStyle()
         {
             Style meetingActionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.ActionItemLevelIndex,
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
+                AgendaDocumentStyleInformation.ActionLevelIndex,
                 AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId,
                 "Meeting Action Style",
                 "Arial",
@@ -349,7 +363,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateStrikeMeetingActionStyle()
         {
             Style meetingActionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.ActionItemLevelIndex,
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
+                AgendaDocumentStyleInformation.ActionLevelIndex,
                 AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId,
                 "Meeting Action Style",
                 "Arial",
@@ -363,75 +378,88 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         }
 
         /// <summary>
-        /// Creates a style for use in a numbered list
+        /// Creates a base numbering list <see cref="Style"/>.
         /// </summary>
-        /// <param name="itemLevelInList">Level in numbering instance that this style will use</param>
-        /// <param name="styleId">Style Id for the new style</param>
-        /// <param name="name">Style name for the new style</param>
-        /// <param name="fontName">Font type for the new style</param>
-        /// <param name="fontSize">Font size for the new style, in half-points.</param>
+        /// <param name="numberingInstance">The numbering instance to use.</param>
+        /// <param name="itemLevel">The level of the item within the numbering instance.</param>
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <param name="fontName">The <see cref="Style"/> font name.</param>
+        /// <param name="fontSize">The <see cref="Style"/> font size, in half-points.</param>
         /// <param name="indent">Line indent, in cm.</param>
         /// <param name="lineSpacingBefore">Line spacing before the line, in cm.</param>
         /// <param name="lineSpaceingAfter">Line spacing after the line, in cm.</param>
         /// <returns>The populated style.</returns>
         private Style CreateNumberedStyleHelper(
-            int itemLevelInList,
-            string styleId,
-            string name,
+            int numberingInstance,
+            int itemLevel,
+            string styleIdentifier,
+            string styleName,
             string fontName,
             string fontSize,
             double indent,
             double lineSpacingBefore,
             double lineSpaceingAfter)
         {
-            // uses the simple style helper function and then adds numbering properties
-            Style newListStyle = CreateStyleHelper(styleId, name, fontName, fontSize);
-            newListStyle.StyleParagraphProperties = new StyleParagraphProperties();
-            string lineIndentInTwips = WordprocessingMLHelper.CentimetreToTwipAsString(indent);
+            // Create the base style.
+            var style = CreateStyleHelper(styleIdentifier, styleName, fontName, fontSize);
 
-            string lineSpacingBeforeTwip = WordprocessingMLHelper.CentimetreToTwipAsString(lineSpacingBefore);
-            string lineSpacingAfterTwip = WordprocessingMLHelper.CentimetreToTwipAsString(lineSpaceingAfter);
-            SpacingBetweenLines lineSpacing = new SpacingBetweenLines
+            // Set the line spacing.
+            style.StyleParagraphProperties.AppendChild<SpacingBetweenLines>(new SpacingBetweenLines
             {
-                Before = lineSpacingBeforeTwip,
-                After = lineSpacingAfterTwip
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(lineSpacingBefore),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(lineSpaceingAfter)
+            });
+
+            // Set the line indent.
+            var lineIndentInTwips = WordprocessingMLHelper.CentimetreToTwipAsString(indent);
+            style.StyleParagraphProperties.AppendChild<Indentation>(new Indentation
+            {
+                FirstLine = "0",
+                Left = lineIndentInTwips,
+                Hanging = lineIndentInTwips
+            });
+
+            // Set the number style.
+            style.StyleParagraphProperties.NumberingProperties = new NumberingProperties();
+            style.StyleParagraphProperties.NumberingProperties.NumberingLevelReference = new NumberingLevelReference
+            {
+                Val = itemLevel
             };
-            newListStyle.StyleParagraphProperties.AppendChild<SpacingBetweenLines>(lineSpacing);
-            newListStyle.StyleParagraphProperties.AppendChild<Indentation>(
-                new Indentation { FirstLine = "0", Left = lineIndentInTwips, Hanging = lineIndentInTwips });
-            newListStyle.StyleParagraphProperties.NumberingProperties = new NumberingProperties();
-            newListStyle.StyleParagraphProperties.NumberingProperties.NumberingLevelReference =
-                new NumberingLevelReference() { Val = itemLevelInList };
-            newListStyle.StyleParagraphProperties.NumberingProperties.NumberingId = new NumberingId()
+            style.StyleParagraphProperties.NumberingProperties.NumberingId = new NumberingId
             {
-                Val = AgendaDocumentStyleInformation.AgendaWordDocumentNumberInstanceID
+                Val = numberingInstance
             };
 
-            // all list will have same indentation
-            return newListStyle;
+            return style;
         }
 
         /// <summary>
-        /// Helper function that creates a basic style object for use in the word document
+        /// Creates a base <see cref="Style"/>.
         /// </summary>
-        /// <param name="styleId">Style Id for the new style</param>
-        /// <param name="name">Style name for the new style</param>
-        /// <param name="fontName">Font type for the new style</param>
-        /// <param name="fontSize">Font size for the new style</param>
-        /// <returns>New style made using basic </returns>
-        private Style CreateStyleHelper(string styleId, string name, string fontName, string fontSize)
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <param name="fontName">The <see cref="Style"/> font name.</param>
+        /// <param name="fontSize">The <see cref="Style"/> font size, in half-points.</param>
+        /// <returns>The base <see cref="Style"/>.</returns>
+        private Style CreateStyleHelper(string styleIdentifier, string styleName, string fontName, string fontSize)
         {
-            Style newStyle = new Style();
-            newStyle.StyleId = styleId;
-            newStyle.StyleName = new StyleName() { Val = name };
-            newStyle.StyleParagraphProperties = new StyleParagraphProperties();
-            StyleRunProperties styleRunProperties = new StyleRunProperties();
-            RunFonts runFont = new RunFonts() { Ascii = fontName };
-            styleRunProperties.RunFonts = runFont;
+            var baseStyle = new Style();
+
+            // Set the style identifier/name.
+            baseStyle.StyleId = styleIdentifier;
+            baseStyle.StyleName = new StyleName() { Val = styleName };
+
+            // Ensure the paragraph properties are initilaised.
+            baseStyle.StyleParagraphProperties = new StyleParagraphProperties();
+
+            // Set the font name and size.
+            var styleRunProperties = new StyleRunProperties();
+            styleRunProperties.RunFonts = new RunFonts() { Ascii = fontName };
             styleRunProperties.FontSize = new FontSize() { Val = fontSize };
-            newStyle.StyleRunProperties = styleRunProperties;
-            newStyle.StyleRunProperties = styleRunProperties;
-            return newStyle;
+            baseStyle.StyleRunProperties = styleRunProperties;
+
+            return baseStyle;
         }
     }
 }

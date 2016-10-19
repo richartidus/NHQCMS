@@ -3,15 +3,49 @@
     /// <summary>Static class Constaining important style information</summary>
     public static class AgendaDocumentStyleInformation
     {
+        /// <summary>
+        /// The document numbering instance (for section headers, agenda items, references, actions).
+        /// </summary>
+        public const int DocumentNumberInstanceID = 1;
+
+        /// <summary>
+        /// The comment numbering instance (seperate from rest of document).
+        /// </summary>
+        public const int CommentNumberInstanceID = 2;
+
+        /// <summary>
+        /// Identifier for the section header style.
+        /// </summary>
         public const string SectionHeaderStyleId = "SectionHeaderStyle";
 
-        public const string SectionStrikeThroughHeaderStyleId = "StrikedThroughHeaderStyle";
+        /// <summary>
+        /// Identifier for the striked-through section header style.
+        /// </summary>
+        public const string SectionHeaderStrikedThroughStyleId = "SectionHeaderStrikedThroughStyle";
 
+        /// <summary>
+        /// Level in the numbered list that section headers appear at
+        /// </summary>
+        public const int SectionHeaderLevelIndex = 0;
+
+        /// <summary>
+        /// Identifier for the agenda item style.
+        /// </summary>
         public const string AgendaItemStyleId = "AgendaItemStyle";
 
-        public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
+        /// <summary>
+        /// Identifier for the striked-through agenda item header style.
+        /// </summary>
+        public const string AgendaItemStrikedThroughStyleId = "AgendaItemStrikedThroughStyle";
 
-        public const string AgendaStrikeThroughItemStyleId = "AgendaStrikeThroughItemStyle";
+        /// <summary>
+        /// The level at which the agenda items appear in the numbered list
+        /// </summary>
+        public const int AgendaItemLevelIndex = 1;
+
+
+
+        public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
 
         public const string ListItemStyleId = "ListItemStyle";
 
@@ -28,31 +62,11 @@
         public const string IndentedNationStyleId = "IndentedNationStyle";
 
         /// <summary>
-        /// The ID for the abstract numbering object for the word document
-        /// </summary>
-        public const int AgendaWordDocumentAbstractNumberingID = 1;
-
-        /// <summary>
-        /// ID number for the section header number instance
-        /// </summary>
-        public const int AgendaWordDocumentNumberInstanceID = 1;
-
-        /// <summary>
-        /// Level in the numbered list that section headers appear at
-        /// </summary>
-        public const int SectionHeaderLevelIndex = 0;
-
-        /// <summary>
-        /// The level at which the agenda items appear in the numbered list
-        /// </summary>
-        public const int AgendaItemLevelIndex = 1;
-
-        /// <summary>
         /// The level index for sub lists of the agenda item
         /// </summary>
         public const int ReferenceLevelIndex = 2;
 
-        public const int ActionItemLevelIndex = 3;
+        public const int ActionLevelIndex = 3;
 
         public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
 
