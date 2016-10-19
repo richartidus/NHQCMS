@@ -475,6 +475,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the revision to update details for.</param>
         /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update. </returns>
         [HttpGet]
+        [RequireInGroup("id", ResolverIdSource.RevisionId)]
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
             var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser());
