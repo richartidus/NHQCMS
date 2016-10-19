@@ -2,50 +2,50 @@
 using System.Collections.Generic;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
+    /// <summary>
+    /// Writer for <see cref="ReportAgendaItem"/>s.
+    /// </summary>
     internal class StandardRecordOfMeetingAgendaItemWriter : IROMAgendaItemWriter
     {
+        /// <summary>
+        /// Generate the <see cref="ReportAgendaItem"/> paragraphs.
+        /// </summary>
+        /// <param name="reportAgendaItem">The <see cref="ReportAgendaItem"/> to use.</param>
+        /// <returns>The <see cref="ReportAgendaItem"/> paragraphs.</returns>
         public List<Paragraph> WriteParagraph(ReportAgendaItem reportAgendaItem)
         {
-            List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
-            Paragraph agendaItemParagraph = default(Paragraph);
+            var agendaItemParagraphs = new List<Paragraph>();
 
+            // Choose the correct styling based on whether the agenda item is to be carried over.
+            var agendaItemStyleId = AgendaDocumentStyleInformation.AgendaItemStyleId;
             if (reportAgendaItem.IsDeleted)
             {
-                agendaItemParagraph =
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportAgendaItem.Name.ToUpper(),
-                        AgendaDocumentStyleInformation.AgendaStrikeThroughItemStyleId);
-            }
-            else
-            {
-                agendaItemParagraph =
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                        reportAgendaItem.Name.ToUpper(),
-                        AgendaDocumentStyleInformation.AgendaItemStyleId);
+                agendaItemStyleId = AgendaDocumentStyleInformation.AgendaItemStrikedThroughStyleId;
             }
 
-            agendaItemParagraphs.Add(agendaItemParagraph);
+            // Add the agenda item paragraph.
+            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAgendaItem.Name, agendaItemStyleId));
 
-            if (!string.IsNullOrEmpty(reportAgendaItem.FreeText))
+            // Are there any comments for the agenda item?
+            if (string.IsNullOrEmpty(reportAgendaItem.FreeText) == false)
             {
+                // Add the default comment title.
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name}:"));
+
+                // Split each comment paragraph, as these are numbered individually.
                 var freeTextParagraphs = reportAgendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
-
-                agendaItemParagraphs.Add(
-                    WordprocessingMLHelper.QuickParagraphCreate(
-                        string.Format("The {0}:", reportAgendaItem.Report_Section_Header.Report.Meeting.Group.Name)));
-
                 foreach (var paragraph in freeTextParagraphs)
                 {
-                    if (!string.IsNullOrWhiteSpace(paragraph))
+                    // Add each comment paragaph, if its not empty.
+                    if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        agendaItemParagraphs.Add(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                        agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }
