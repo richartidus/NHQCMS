@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 1.25,
                 WordprocessingMLHelper.PointToCemtimetre(18.0),
                 WordprocessingMLHelper.PointToCemtimetre(6.0));
-            headerStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            headerStyle.StyleRunProperties.AppendChild(new Bold());
             return headerStyle;
         }
 
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateSectionHeaderStrikedThroughStyle()
         {
             var headerStyle = CreateBaseSectionHeaderStyle(AgendaDocumentStyleInformation.SectionHeaderStrikedThroughStyleId, "Section Header Striked-Through Style");
-            headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            headerStyle.StyleRunProperties.AppendChild(new Strike());
             headerStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.SectionHeaderStyleId };
             return headerStyle;
         }
@@ -122,7 +122,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 1.25,
                 WordprocessingMLHelper.PointToCemtimetre(14.15),
                 WordprocessingMLHelper.PointToCemtimetre(2.8));
-            agendaItemStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
+            agendaItemStyle.StyleRunProperties.AppendChild(new Bold());
             return agendaItemStyle;
         }
 
@@ -143,7 +143,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateAgendaItemStrikeThroughStyle()
         {
             var agendaItemStyle = CreateBaseAgendaItemStyle(AgendaDocumentStyleInformation.AgendaItemStrikedThroughStyleId, "Agenda Item Striked-Through Style");
-            agendaItemStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
+            agendaItemStyle.StyleRunProperties.AppendChild(new Strike());
             agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
             return agendaItemStyle;
         }
@@ -380,7 +380,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             var style = CreateStyleHelper(styleIdentifier, styleName, fontName, fontSize);
 
             // Set the line spacing.
-            style.StyleParagraphProperties.AppendChild<SpacingBetweenLines>(new SpacingBetweenLines
+            style.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
             {
                 Before = WordprocessingMLHelper.CentimetreToTwipAsString(lineSpacingBefore),
                 After = WordprocessingMLHelper.CentimetreToTwipAsString(lineSpaceingAfter)
@@ -388,7 +388,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             // Set the line indent.
             var lineIndentInTwips = WordprocessingMLHelper.CentimetreToTwipAsString(indent);
-            style.StyleParagraphProperties.AppendChild<Indentation>(new Indentation
+            style.StyleParagraphProperties.AppendChild(new Indentation
             {
                 FirstLine = "0",
                 Left = lineIndentInTwips,

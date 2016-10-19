@@ -88,10 +88,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             documentAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.DocumentNumberInstanceID;
 
             // Define the numbering levels.
-            documentAbstractNumbering.AppendChild<Level>(CreateSectionHeaderLevel());
-            documentAbstractNumbering.AppendChild<Level>(CreateAgendaItemLevel());
-            documentAbstractNumbering.AppendChild<Level>(CreateReferenceLevel());
-            documentAbstractNumbering.AppendChild<Level>(CreateActionLevel());
+            documentAbstractNumbering.AppendChild(CreateSectionHeaderLevel());
+            documentAbstractNumbering.AppendChild(CreateAgendaItemLevel());
+            documentAbstractNumbering.AppendChild(CreateReferenceLevel());
+            documentAbstractNumbering.AppendChild(CreateActionLevel());
 
             return documentAbstractNumbering;
         }
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             documentCommentsAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.CommentNumberInstanceID;
 
             // Define the numbering levels.
-            documentCommentsAbstractNumbering.AppendChild<Level>(CreateCommentLevel());
+            documentCommentsAbstractNumbering.AppendChild(CreateCommentLevel());
 
             return documentCommentsAbstractNumbering;
         }
