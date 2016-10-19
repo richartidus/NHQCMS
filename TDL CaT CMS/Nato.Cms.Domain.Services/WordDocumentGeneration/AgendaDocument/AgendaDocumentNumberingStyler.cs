@@ -4,177 +4,229 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
-    /// Responsible for adding the numbering styles to the word document
+    /// Responsible for adding the numbering styles to a document.
     /// </summary>
     internal class AgendaDocumentNumberingStyler
     {
         /// <summary>
-        /// Defines what numbering the section header will use
+        /// The starting number for lists.
         /// </summary>
-        private const NumberFormatValues SectionHeaderAndAgendaItemNumberingType = NumberFormatValues.Decimal;
+        private const int StartingNumber = 1;
 
         /// <summary>
-        /// Defines how the numbering for the top level of the list should be formatted
+        /// The section header numbering type.
         /// </summary>
-        private const string SectionHeaderLevelText = "%1";
+        private const NumberFormatValues SectionHeadersNumberingType = NumberFormatValues.Decimal;
 
         /// <summary>
-        /// The starting number for section header in the agenda document
+        /// The section header numbering format.
         /// </summary>
-        private const int SectionHeaderStartingNumber = 1;
+        private const string SectionHeadersNumberingFormat = "%1";
 
         /// <summary>
-        /// The starting number for the first item in the list
+        /// The agenda item numbering type.
         /// </summary>
-        private const int AgendaItemStartingNumber = 1;
+        private const NumberFormatValues AgendaItemsNumberingType = NumberFormatValues.Decimal;
 
         /// <summary>
-        /// The formatting for the text for the agenda item
+        /// The agenda item numbering format.
         /// </summary>
-        private const string AgendaItemLevelText = "%1.%2";
+        private const string AgendaItemsNumberingFormat = "%1.%2";
 
         /// <summary>
-        /// The format text for sub items found under the agenda items
+        /// The reference numbering type.
         /// </summary>
-        private const string ReferenceLevelText = "(%3)";
+        private const NumberFormatValues ReferencesNumberingType = NumberFormatValues.LowerLetter;
 
         /// <summary>
-        /// The start number for the sub items under agenda items
+        /// The reference numbering format.
         /// </summary>
-        private const int ReferenceLevelStartingNumber = 1;
+        private const string ReferencesNumberingFormat = "(%3)";
 
         /// <summary>
-        /// The numbering format for sub item lists of agenda item
+        /// The action numbering type.
         /// </summary>
-        private const NumberFormatValues ReferenceAndAgendaActionsFormatType = NumberFormatValues.LowerLetter;
-
-        private const int ActionItemLevelStartingNumber = 1;
-
-        private const string ActionItemLevelText = "(%4)";
+        private const NumberFormatValues ActionsNumberingType = NumberFormatValues.LowerLetter;
 
         /// <summary>
-        /// Creates the numbering defintions for the agenda word document
+        /// The action numbering format.
         /// </summary>
+        private const string ActionsNumberingFormat = "(%4)";
+
+        /// <summary>
+        /// The comment numbering type.
+        /// </summary>
+        private const NumberFormatValues CommentsNumberingType = NumberFormatValues.Decimal;
+
+        /// <summary>
+        /// The comment numbering format.
+        /// </summary>
+        private const string CommentsNumberingFormat = "(%1)";
+
+        /// <summary>
+        /// Sets up the numbering definitions for the document.
+        /// </summary>
+        /// <param name="wordDocument">The word document to apply the numbering definitions to.</param>
         public void SetUpNumberingDefinitionsPart(WordprocessingDocumentFacade wordDocument)
         {
-            AbstractNum documentAbstractNumbering = createAgendaWordDocumentAbstractNumbering();
+            wordDocument.AppendAbstractNumbering(CreateDocumentAbstractNumbering());
+            wordDocument.AppendAbstractNumbering(CreateDocumentCommentsAbstractNumbering());
 
-            // numbering object that will contain the numbering definitions for the document and then append
-            Numbering wordDocumentNumbering = new Numbering();
-            wordDocument.AppendAbstractNumbering(documentAbstractNumbering);
-            NumberingInstance numberInstance = CreateAgendaWordDocumentNumberingInstance();
-            wordDocument.AppendNumberListIntance(numberInstance);
+            wordDocument.AppendNumberListIntance(CreateDocumentNumberingInstance());
+            wordDocument.AppendNumberListIntance(CreateDocumentCommentsNumberingInstance());
         }
 
         /// <summary>
-        /// Creates the numbering instance for the section header
+        /// Creates the abstract number definition for a document.
         /// </summary>
-        /// <returns></returns>
-        private NumberingInstance CreateAgendaWordDocumentNumberingInstance()
+        /// <returns>The abstract number definition for a document.</returns>
+        private AbstractNum CreateDocumentAbstractNumbering()
         {
-            // these few lines creates a numbering instances object that inherits it's styling from the abstract number list defined for the document
-            NumberingInstance sectionHeaderNumberInstance = new NumberingInstance();
-            sectionHeaderNumberInstance.NumberID = AgendaDocumentStyleInformation.AgendaWordDocumentNumberInstanceID;
-            sectionHeaderNumberInstance.AbstractNumId = new AbstractNumId()
+            var documentAbstractNumbering = new AbstractNum();
+
+            // Set the abstract numbering instance for the document numbering.
+            documentAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.DocumentNumberInstanceID;
+
+            // Define the numbering levels.
+            documentAbstractNumbering.AppendChild<Level>(CreateSectionHeaderLevel());
+            documentAbstractNumbering.AppendChild<Level>(CreateAgendaItemLevel());
+            documentAbstractNumbering.AppendChild<Level>(CreateReferenceLevel());
+            documentAbstractNumbering.AppendChild<Level>(CreateActionLevel());
+
+            return documentAbstractNumbering;
+        }
+
+        /// <summary>
+        /// Creates the numbering instance for the document.
+        /// </summary>
+        /// <returns>The numbering instance for the document.</returns>
+        private NumberingInstance CreateDocumentNumberingInstance()
+        {
+            var documentNumberInstance = new NumberingInstance();
+
+            documentNumberInstance.NumberID = AgendaDocumentStyleInformation.DocumentNumberInstanceID;
+            documentNumberInstance.AbstractNumId = new AbstractNumId
             {
-                Val = AgendaDocumentStyleInformation.AgendaWordDocumentAbstractNumberingID
+                Val = AgendaDocumentStyleInformation.DocumentNumberInstanceID
             };
-            return sectionHeaderNumberInstance;
+
+            return documentNumberInstance;
         }
 
         /// <summary>
-        /// Creates the abstract number definition for the section headers
+        /// Creates the abstract number definition for a document comments.
         /// </summary>
-        /// <returns></returns>
-        private AbstractNum createAgendaWordDocumentAbstractNumbering()
+        /// <returns>The abstract number definition for a document comments.</returns>
+        private AbstractNum CreateDocumentCommentsAbstractNumbering()
         {
-            AbstractNum AgendaWordDocumentAbstractNumbering = new AbstractNum();
-            AgendaWordDocumentAbstractNumbering.AbstractNumberId =
-                AgendaDocumentStyleInformation.AgendaWordDocumentAbstractNumberingID;
+            var documentCommentsAbstractNumbering = new AbstractNum();
 
-            // define the styling for object at first level (0) of this list.
-            Level sectionHeaderLevelStyling = CreateSectionHeaderLevel();
-            AgendaWordDocumentAbstractNumbering.AppendChild<Level>(sectionHeaderLevelStyling);
-            AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateAgendaItemLevel());
-            AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateReferenceLevel());
-            AgendaWordDocumentAbstractNumbering.AppendChild<Level>(CreateActionItemLevel());
+            // Set the abstract numbering instance for the document comments numbering.
+            documentCommentsAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.CommentNumberInstanceID;
 
-            return AgendaWordDocumentAbstractNumbering;
+            // Define the numbering levels.
+            documentCommentsAbstractNumbering.AppendChild<Level>(CreateCommentLevel());
+
+            return documentCommentsAbstractNumbering;
         }
 
         /// <summary>
-        /// Creates a new level object definining the style for the top level of the agenda word list(Section headers)
+        /// Creates the numbering instance for the document comments.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The numbering instance for the document comments.</returns>
+        private NumberingInstance CreateDocumentCommentsNumberingInstance()
+        {
+            var documentCommentsNumberInstance = new NumberingInstance();
+
+            documentCommentsNumberInstance.NumberID = AgendaDocumentStyleInformation.CommentNumberInstanceID;
+            documentCommentsNumberInstance.AbstractNumId = new AbstractNumId
+            {
+                Val = AgendaDocumentStyleInformation.CommentNumberInstanceID
+            };
+
+            return documentCommentsNumberInstance;
+        }
+
+        /// <summary>
+        /// Creates the section header <see cref="Level"/>.
+        /// </summary>
+        /// <returns>The section header <see cref="Level"/>.</returns>
         private Level CreateSectionHeaderLevel()
         {
-            Level numberingTopLevelStyling =
-                CreateNumberingLevelHelper(
-                    AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
-                    SectionHeaderLevelText,
-                    SectionHeaderStartingNumber,
-                    SectionHeaderAndAgendaItemNumberingType);
-            return numberingTopLevelStyling;
+            return CreateNumberingLevelHelper(
+                AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
+                SectionHeadersNumberingFormat,
+                SectionHeadersNumberingType);
         }
 
         /// <summary>
-        /// Defines the styling information for level two of the number list of the agenda document.  This is for the agenda items
+        /// Creates the agenda item <see cref="Level"/>.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The agenda item <see cref="Level"/>.</returns>
         private Level CreateAgendaItemLevel()
         {
-            Level numberingAgendaItemLevelStyling =
-                CreateNumberingLevelHelper(
-                    AgendaDocumentStyleInformation.AgendaItemLevelIndex,
-                    AgendaItemLevelText,
-                    AgendaItemStartingNumber,
-                    SectionHeaderAndAgendaItemNumberingType);
-            return numberingAgendaItemLevelStyling;
-        }
-
-        private Level CreateReferenceLevel()
-        {
-            Level agendaItemSubLevel = CreateNumberingLevelHelper(
-                AgendaDocumentStyleInformation.ReferenceLevelIndex,
-                ReferenceLevelText,
-                ReferenceLevelStartingNumber,
-                ReferenceAndAgendaActionsFormatType);
-            return agendaItemSubLevel;
-        }
-
-        private Level CreateActionItemLevel()
-        {
-            Level numberingActionItemLevelStyling =
-                CreateNumberingLevelHelper(
-                    AgendaDocumentStyleInformation.ActionItemLevelIndex,
-                    ActionItemLevelText,
-                    ActionItemLevelStartingNumber,
-                    ReferenceAndAgendaActionsFormatType);
-            return numberingActionItemLevelStyling;
+            return CreateNumberingLevelHelper(
+                AgendaDocumentStyleInformation.AgendaItemLevelIndex,
+                AgendaItemsNumberingFormat,
+                SectionHeadersNumberingType);
         }
 
         /// <summary>
-        /// Helper function that creates a level using the styling information supplied in the arguments
+        /// Creates the reference <see cref="Level"/>.
         /// </summary>
-        /// <param name="levelIndex">The level in the numbering list that this level is for</param>
-        /// <param name="levelTextFormat">The format in which the text will appear</param>
-        /// <param name="startingNumber">The start number for items in the list</param>
-        /// <param name="levelFormatType">The format type of the numbering that is displayed</param>
-        /// <returns></returns>
-        private Level CreateNumberingLevelHelper(
-            int levelIndex,
-            string levelTextFormat,
-            int startingNumber,
-            NumberFormatValues levelFormatType)
+        /// <returns>The reference <see cref="Level"/>.</returns>
+        private Level CreateReferenceLevel()
         {
-            Level newLevelStyle = new Level();
-            newLevelStyle.LevelIndex = levelIndex;
+            return CreateNumberingLevelHelper(
+                AgendaDocumentStyleInformation.ReferenceLevelIndex,
+                ReferencesNumberingFormat,
+                ReferencesNumberingType);
+        }
 
-            // Although the level index starts at zero using it when defining the text starts at one
-            newLevelStyle.LevelText = new LevelText() { Val = levelTextFormat };
-            newLevelStyle.StartNumberingValue = new StartNumberingValue() { Val = startingNumber };
-            newLevelStyle.NumberingFormat = new NumberingFormat() { Val = levelFormatType };
-            return newLevelStyle;
+        /// <summary>
+        /// Creates the action <see cref="Level"/>.
+        /// </summary>
+        /// <returns>The action <see cref="Level"/>.</returns>
+        private Level CreateActionLevel()
+        {
+            return CreateNumberingLevelHelper(
+                AgendaDocumentStyleInformation.ActionLevelIndex,
+                ActionsNumberingFormat,
+                ActionsNumberingType);
+        }
+
+        /// <summary>
+        /// Creates the comment <see cref="Level"/>.
+        /// </summary>
+        /// <returns>The comment <see cref="Level"/>.</returns>
+        private Level CreateCommentLevel()
+        {
+            return CreateNumberingLevelHelper(
+                AgendaDocumentStyleInformation.CommentLevelIndex,
+                CommentsNumberingFormat,
+                CommentsNumberingType);
+        }
+
+        /// <summary>
+        /// Creates a base <see cref="Level"/>.
+        /// </summary>
+        /// <param name="levelIndex">The <see cref="Level"/> index.</param>
+        /// <param name="levelNumberingFormat">The <see cref="Level"/> numbering format.</param>
+        /// <param name="levelNumberingFormatType">The <see cref="Level"/> numbering format type.d</param>
+        /// <returns>The base <see cref="Level"/>.</returns>
+        private Level CreateNumberingLevelHelper(int levelIndex, string levelNumberingFormat, NumberFormatValues levelNumberingFormatType)
+        {
+            var level = new Level();
+
+            // Set the level index.
+            level.LevelIndex = levelIndex;
+
+            // Set the level formatting.
+            level.LevelText = new LevelText() { Val = levelNumberingFormat };
+            level.NumberingFormat = new NumberingFormat() { Val = levelNumberingFormatType };
+            level.StartNumberingValue = new StartNumberingValue() { Val = StartingNumber };
+
+            return level;
         }
     }
 }
