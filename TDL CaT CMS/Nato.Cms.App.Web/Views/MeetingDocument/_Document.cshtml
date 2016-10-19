@@ -5,10 +5,10 @@
 
 @helper PopulateGroupHeader(Group group)
 {
-if (group.Parent != null)
-{
+    if (group.Parent != null)
+    {
         @PopulateGroupHeader(group.Parent);
-}
+    }
     <h1>@(group.FullName ?? group.Name)</h1>
 }
 
@@ -84,20 +84,19 @@ if (group.Parent != null)
                 {
                     agendaItemCount++;
 
-                    <h3 class="text-capitalize">
-                        @if (agendaItem.IsDeleted)
-                        {
-                            <s>
-                                @agendaItemCount. @agendaItem.Name
-                            </s>
-                        }
-                        else
-                        {
-                            <span>
-                                @agendaItemCount. @agendaItem.Name
-                            </span>
-                        }
-                    </h3>
+                    if (agendaItem.IsDeleted)
+                    {
+                        <h3 class="strikethrough">
+                            <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
+                            @agendaItem.Name
+                        </h3>
+                    }
+                    else
+                    {
+                        <h3>
+                            <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
+                            @agendaItem.Name
+                        </h3>
                     }
 
                     @PopulateComment(agendaItem.FreeText)
@@ -110,9 +109,9 @@ if (group.Parent != null)
                         {
                             <li>
                                 @if (reference.State == AgendaItemElementState.Closed)
-                            {
-                                if (reference.IsInitialRaising)
                                 {
+                                    if (reference.IsInitialRaising)
+                                    {
                                         <strong>
                                             <s>
                                                 @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
@@ -153,9 +152,9 @@ if (group.Parent != null)
                         {
                             <li>
                                 @if (reportAction.Status == DiscussionStatus.Discussed)
-                            {
-                                if (reportAction.IsInitialRaising)
                                 {
+                                    if (reportAction.IsInitialRaising)
+                                    {
                                         <strong>
                                             <s>
                                                 @reportAction.Description

@@ -11,6 +11,12 @@
     text-transform: uppercase;
 }
 
+#meeting-document h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
 #meeting-document .strikethrough {
     text-decoration: line-through;
 }
