@@ -227,6 +227,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         }
 
         /// <summary>
+        /// Returns a valid repository mock for <see cref="Classification"/> entities.
+        /// </summary>
+        /// <returns>Valid repository mock for <see cref="Classification"/> entities.</returns>
+        public static Mock<GenericRepository<Classification>> MockClassificationSetup()
+        {
+            var classifications = new List<Classification>()
+            {
+                new Classification("Example Classification", 1),
+                new Classification("NATO Example Classification", 2),
+                new Classification("TDL CAT Example Classification", 3)
+            };
+
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(
+                classifications);
+        }
+
+        /// <summary>
         /// Returns a valid repository mock for <see cref="ConfigurationItem"/> entities.
         /// </summary>
         /// <returns>Valid repository mock for <see cref="ConfigurationItem"/> entities.</returns>
