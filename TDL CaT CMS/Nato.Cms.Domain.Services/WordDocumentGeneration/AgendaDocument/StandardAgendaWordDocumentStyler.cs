@@ -18,11 +18,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             document.AppendDocumentDefaultStyle(CreateDocumentDefaultStyle());
             document.AppendStyle(CreateSectionHeaderStyle());
-            document.AppendStyle(CreateStrikedThroughSectionHeaderStyle());
+            document.AppendStyle(CreateSectionHeaderStrikedThroughStyle());
             document.AppendStyle(CreateAgendaItemStyle());
+            document.AppendStyle(CreateAgendaItemStrikeThroughStyle());
             document.AppendStyle(CreateCommentStyle());
 
-            document.AppendStyle(CreateStrikeThroughAgendaItemStyle());
             document.AppendStyle(CreateMeetingActionStyle());
             document.AppendStyle(CreateAgendaReferenceStyle());
             document.AppendStyle(CreateAgendaStrikeThroughReferenceStyle());
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// Generates a <see cref="Style"/> for striked-through section headers.
         /// </summary>
         /// <returns>The <see cref="Style"/> for striked-through section headers.</returns>
-        private Style CreateStrikedThroughSectionHeaderStyle()
+        private Style CreateSectionHeaderStrikedThroughStyle()
         {
             var headerStyle = CreateBaseSectionHeaderStyle(AgendaDocumentStyleInformation.SectionHeaderStrikedThroughStyleId, "Section Header Striked-Through Style");
             headerStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// Generates a <see cref="Style"/> for striked-through agenda items.
         /// </summary>
         /// <returns>The <see cref="Style"/> for striked-through agenda items.</returns>
-        private Style CreateStrikeThroughAgendaItemStyle()
+        private Style CreateAgendaItemStrikeThroughStyle()
         {
             var agendaItemStyle = CreateBaseAgendaItemStyle(AgendaDocumentStyleInformation.AgendaItemStrikedThroughStyleId, "Agenda Item Striked-Through Style");
             agendaItemStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
