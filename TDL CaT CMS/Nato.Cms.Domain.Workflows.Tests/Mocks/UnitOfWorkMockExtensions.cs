@@ -1,17 +1,22 @@
-﻿using Moq;
-using Nato.Cms.Domain.Repositories;
+﻿using System;
+using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
+    /// <summary>
+    /// Extension methods for the <see cref="Mock{UnitOfWork}"/> class.
+    /// </summary>
     public static class UnitOfWorkMockExtensions
     {
         /// <summary>
-        /// Registers the supplied repository with unit of work mock
+        /// Registers the supplied repository with unit of work mock.
         /// </summary>
-        /// <typeparam name="TEntity"></typeparam>
-        /// <param name="unitOfWorkMock"></param>
-        /// <param name="repository"></param>
+        /// <typeparam name="TEntity">The type of repository to register.</typeparam>
+        /// <param name="unitOfWorkMock">The unit of work mock.</param>
+        /// <param name="repository">The repository to register.</param>
+        /// <returns>Mock Unit of work instance with a repository,</returns>
         public static Mock<UnitOfWork> RegisterMockRepository<TEntity>(
             this Mock<UnitOfWork> unitOfWorkMock,
             GenericRepository<TEntity> repository)
