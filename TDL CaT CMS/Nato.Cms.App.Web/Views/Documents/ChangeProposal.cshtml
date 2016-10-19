@@ -107,7 +107,7 @@
                             "UpdateDocumentDetailsModal",
                             "Documents",
                             new { id = Model.Id },
-                            new { @class = "btn btn-default" },
+                            new { @class = "btn btn-default", id = "updateMetadata" },
                             AjaxModalSize.Large)
         }
 
@@ -416,6 +416,13 @@
         /// <summary>Initializes the download prompt for documents. </summary>
 
         $(".link-download").DownloadPrompt();
+    });
+
+    $(document).on('updateSuccess', "#updateChangeProposalDetailsModalForm", function () {
+        /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+        inputHelpers.setButtonProcessingState($("#updateMetadata"), true);
+        window.location.reload();
     });
 
     $('#addNewMovementRecord').on("click", function () {

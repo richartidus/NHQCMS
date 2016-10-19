@@ -93,8 +93,8 @@
         function onSuccessFormAjax() {
             /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
 
+            $('#@formId').trigger("updateSuccess");
             $('#ajaxModal').modal('hide');
-            window.location.reload();
         }
     </script>
 }
