@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                     if (!string.IsNullOrWhiteSpace(paragraph))
                     {
                         returnValue.Add(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }

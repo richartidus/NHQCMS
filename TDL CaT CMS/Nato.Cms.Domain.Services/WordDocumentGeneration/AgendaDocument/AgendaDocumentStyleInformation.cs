@@ -43,6 +43,15 @@
         /// </summary>
         public const int AgendaItemLevelIndex = 1;
 
+        /// <summary>
+        /// Identifier for the comment style.
+        /// </summary>
+        public const string CommentStyleId = "CommentStyle";
+
+        /// <summary>
+        /// The level at which the comment appear in the numbered list
+        /// </summary>
+        public const int CommentLevelIndex = 0;
 
 
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";

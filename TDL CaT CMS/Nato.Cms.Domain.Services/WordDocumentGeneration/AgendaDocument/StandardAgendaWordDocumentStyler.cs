@@ -16,25 +16,25 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <param name="document">The document to append <see cref="Style"/>s to.</param>
         public virtual void AppendStylesToDocument(WordprocessingDocumentFacade document)
         {
-            wordDocument.AppendStyle(CreateSectionHeaderStyle());
-            wordDocument.AppendStyle(CreateStrikedThroughSectionHeaderStyle());
-            wordDocument.AppendStyle(CreateAgendaItemStyle());
-            wordDocument.AppendStyle(CreateStrikeThroughAgendaItemStyle());
-            wordDocument.AppendStyle(CreateMeetingActionStyle());
-            wordDocument.AppendStyle(CreateAgendaReferenceStyle());
-            wordDocument.AppendStyle(CreateAgendaStrikeThroughReferenceStyle());
-            wordDocument.AppendStyle(CreateNewAgendaStrikeThroughReferenceStyle());
-            wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
-            wordDocument.AppendStyle(CreateNewAgendaStyle());
-            wordDocument.AppendStyle(CreateFreeTextStyle());
-            wordDocument.AppendStyle(CreateBoldStrikeMeetingActionStyle());
-            wordDocument.AppendStyle(CreateStrikeMeetingActionStyle());
-            wordDocument.AppendStyle(FreeTextStyle());
-            wordDocument.AppendStyle(IndentedNationStyle());
-            wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
-            wordDocument.AppendStyle(CreateAgendaReferenceStyleLink());
-            wordDocument.AppendStyle(NewAgendaReferenceStyleLink());
             document.AppendDocumentDefaultStyle(CreateDocumentDefaultStyle());
+            document.AppendStyle(CreateSectionHeaderStyle());
+            document.AppendStyle(CreateStrikedThroughSectionHeaderStyle());
+            document.AppendStyle(CreateAgendaItemStyle());
+            document.AppendStyle(CreateCommentStyle());
+
+            document.AppendStyle(CreateStrikeThroughAgendaItemStyle());
+            document.AppendStyle(CreateMeetingActionStyle());
+            document.AppendStyle(CreateAgendaReferenceStyle());
+            document.AppendStyle(CreateAgendaStrikeThroughReferenceStyle());
+            document.AppendStyle(CreateNewAgendaStrikeThroughReferenceStyle());
+            document.AppendStyle(CreateNewAgendaReferenceStyle());
+            document.AppendStyle(CreateNewAgendaStyle());
+            document.AppendStyle(CreateBoldStrikeMeetingActionStyle());
+            document.AppendStyle(CreateStrikeMeetingActionStyle());
+            document.AppendStyle(IndentedNationStyle());
+            document.AppendStyle(CreateNewAgendaReferenceStyle());
+            document.AppendStyle(CreateAgendaReferenceStyleLink());
+            document.AppendStyle(NewAgendaReferenceStyleLink());
         }
 
         /// <summary>
@@ -148,23 +148,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             return agendaItemStyle;
         }
 
-        private Style CreateFreeTextStyle()
+        /// <summary>
+        /// Generates a <see cref="Style"/> for comments.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for comments.</returns>
+        private Style CreateCommentStyle()
         {
-            Style agendaItemStyle = CreateNumberedStyleHelper(
-                2,
-                AgendaDocumentStyleInformation.FreeTextId,
-                "Agenda Item Style",
+            var commentStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.CommentNumberInstanceID,
+                AgendaDocumentStyleInformation.CommentLevelIndex,
+                AgendaDocumentStyleInformation.CommentStyleId,
+                "Comment Style",
                 "Arial",
                 "24",
-                0,
-                0.5,
-                0.1);
-            agendaItemStyle.StyleRunProperties.Color = new Color { Val = "000000" };
-            agendaItemStyle.StyleRunProperties.AppendChild<Italic>(new Italic());
-
-            agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
-
-            return agendaItemStyle;
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(6.0),
+                WordprocessingMLHelper.PointToCemtimetre(0.0));
+            return commentStyle;
         }
 
         /// <summary>
@@ -176,31 +176,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             return CreateBaseAgendaReferenceStyle(
                 AgendaDocumentStyleInformation.AgendaReferenceStyleId,
                 "Agenda Reference Style");
-        }
-
-        /// <summary>
-        /// Style for the meeting comments in the Record of Meeting
-        /// </summary>
-        /// <returns></returns>
-        private Style FreeTextStyle()
-        {
-            Style style5 = new Style() { Type = StyleValues.Paragraph, StyleId = "ListParagraph" };
-
-            StyleParagraphProperties styleParagraphProperties1 = new StyleParagraphProperties();
-            Indentation indentation1 = new Indentation() { Start = "720" };
-
-            styleParagraphProperties1.Append(indentation1);
-
-            styleParagraphProperties1.NumberingProperties = new NumberingProperties();
-            styleParagraphProperties1.NumberingProperties.NumberingLevelReference = new NumberingLevelReference()
-            {
-                Val = 4
-            };
-            styleParagraphProperties1.NumberingProperties.NumberingId = new NumberingId() { Val = 4 };
-
-            style5.Append(styleParagraphProperties1);
-
-            return style5;
         }
 
         private Style CreateAgendaStrikeThroughReferenceStyle()

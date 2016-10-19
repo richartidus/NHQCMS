@@ -20,23 +20,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <returns>The <see cref="ReportSectionHeader"/> paragraphs.</returns>
         public List<Paragraph> WriteParagraph(ReportSectionHeader reportSectionHeader)
         {
-            var agendaItemParagraphs = new List<Paragraph>();
+            var sectionHeadeParagraphs = new List<Paragraph>();
 
             // Choose the correct styling based on whether the section header is to be carried over.
             var sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionHeaderStyleId;
             if (reportSectionHeader.IsDeleted)
             {
-                sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionStrikeThroughHeaderStyleId;
+                sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionHeaderStrikedThroughStyleId;
             }
 
             // Add the section header paragraph.
-            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), sectionHeaderStyleId));
+            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), sectionHeaderStyleId));
 
-            // Are there any comment sfor the section header?
+            // Are there any comments for the section header?
             if (string.IsNullOrEmpty(reportSectionHeader.FreeText) == false)
             {
                 // Add the default comment title.
-                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportSectionHeader.Report.Meeting.Group.Name}:"));
+                sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportSectionHeader.Report.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
                 var freeTextParagraphs = reportSectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
@@ -45,12 +45,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                     // Add each comment paragaph, if its not empty.
                     if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, "ListParagraph"));
+                        sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }
 
-            return agendaItemParagraphs;
+            return sectionHeadeParagraphs;
         }
     }
 }
