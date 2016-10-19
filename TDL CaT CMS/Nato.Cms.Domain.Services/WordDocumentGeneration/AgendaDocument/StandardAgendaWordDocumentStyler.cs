@@ -6,18 +6,16 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocum
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
-    /// Defines all the correct styles for the standard word document
+    /// Defines all the <see cref="Style"/>s for the standard document.
     /// </summary>
     internal class StandardAgendaWordDocumentStyler : IWordDocumentStyler
     {
-        protected WordprocessingDocumentFacade m_document = default(WordprocessingDocumentFacade);
-
-        public virtual void AppendStylesToWordDocument(WordprocessingDocumentFacade wordDocument)
+        /// <summary>
+        /// Appends the <see cref="Style"/>s to the document.
+        /// </summary>
+        /// <param name="document">The document to append <see cref="Style"/>s to.</param>
+        public virtual void AppendStylesToDocument(WordprocessingDocumentFacade document)
         {
-            m_document = wordDocument;
-
-            DocDefaults documentDefaultStyling = CreateDocumentDefaultStyle();
-            wordDocument.AppendDocumentDefaultStyle(documentDefaultStyling);
             wordDocument.AppendStyle(CreateSectionHeaderStyle());
             wordDocument.AppendStyle(CreateStrikedThroughSectionHeaderStyle());
             wordDocument.AppendStyle(CreateAgendaItemStyle());
@@ -36,24 +34,31 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             wordDocument.AppendStyle(CreateNewAgendaReferenceStyle());
             wordDocument.AppendStyle(CreateAgendaReferenceStyleLink());
             wordDocument.AppendStyle(NewAgendaReferenceStyleLink());
+            document.AppendDocumentDefaultStyle(CreateDocumentDefaultStyle());
         }
 
         /// <summary>
-        /// Creates the defaults for the document
+        /// Creates the defaults for the document.
         /// </summary>
-        /// <returns>Object containing the documents default information</returns>
+        /// <returns>The defaults for the document.</returns>
         private DocDefaults CreateDocumentDefaultStyle()
         {
-            DocDefaults documentDefaultStyling = new DocDefaults();
-            ParagraphPropertiesDefault documentDefaultParagraphStyling = new ParagraphPropertiesDefault();
-            RunPropertiesDefault documentRunDefaults = new RunPropertiesDefault();
-            RunPropertiesBaseStyle baseRunStyle = new RunPropertiesBaseStyle();
-            baseRunStyle.FontSize = new FontSize() { Val = "22" };
+            var defaultStyle = new DocDefaults();
+
+            // Create base font style.
+            var baseRunStyle = new RunPropertiesBaseStyle();
+            baseRunStyle.FontSize = new FontSize() { Val = "24" };
             baseRunStyle.RunFonts = new RunFonts() { Ascii = "Arial" };
+
+            // Set base font style.
+            var documentRunDefaults = new RunPropertiesDefault();
             documentRunDefaults.RunPropertiesBaseStyle = baseRunStyle;
-            documentDefaultStyling.RunPropertiesDefault = documentRunDefaults;
-            documentDefaultStyling.ParagraphPropertiesDefault = documentDefaultParagraphStyling;
-            return documentDefaultStyling;
+            defaultStyle.RunPropertiesDefault = documentRunDefaults;
+
+            // Set paragraph defaults.
+            defaultStyle.ParagraphPropertiesDefault = new ParagraphPropertiesDefault();
+
+            return defaultStyle;
         }
 
         /// <summary>

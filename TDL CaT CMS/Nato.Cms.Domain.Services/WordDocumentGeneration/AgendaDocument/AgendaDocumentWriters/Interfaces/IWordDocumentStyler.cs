@@ -4,6 +4,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
 {
     public interface IWordDocumentStyler
     {
-        void AppendStylesToWordDocument(WordprocessingDocumentFacade wordDocument);
+        void AppendStylesToDocument(WordprocessingDocumentFacade wordDocument);
     }
 }

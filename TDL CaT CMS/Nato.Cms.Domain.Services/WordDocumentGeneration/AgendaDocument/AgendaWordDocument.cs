@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
 
             // append styles
-            m_documentStyler.AppendStylesToWordDocument(WordDocumentFacade);
+            m_documentStyler.AppendStylesToDocument(WordDocumentFacade);
 
             // append numbering
             AgendaDocumentNumberingStyler numberStyler = new AgendaDocumentNumberingStyler();

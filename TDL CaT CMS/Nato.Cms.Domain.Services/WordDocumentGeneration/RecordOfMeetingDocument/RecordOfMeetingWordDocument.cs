@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(meeting.Releasability.DisplayName));
 
             // Append styles.
-            _styler.AppendStylesToWordDocument(WordDocumentFacade);
+            _styler.AppendStylesToDocument(WordDocumentFacade);
 
             // Append numbering.
             var numberStyler = new AgendaDocumentNumberingStyler();
