@@ -12,6 +12,30 @@ if (group.Parent != null)
     <h1>@(group.FullName ?? group.Name)</h1>
 }
 
+@functions
+{
+    int commentCount = 0;
+}
+
+@helper PopulateComment(string comments)
+{
+    if (string.IsNullOrEmpty(comments) == false)
+    {
+        foreach (var commentParagraph in comments.Split(new[] { "\n" }, StringSplitOptions.None))
+        {
+            if (string.IsNullOrWhiteSpace(commentParagraph) == false)
+            {
+                commentCount++;
+
+                <p>
+                    <span class="indent">(@commentCount)</span>
+                    @commentParagraph
+                </p>
+            }
+        }
+    }
+}
+
 <div id="meeting-document">
 
     @if (Model == null)
@@ -29,7 +53,6 @@ if (group.Parent != null)
             <h1>@DateTimeExtensions.FormattedDateRange(Model.Meeting.Start, Model.Meeting.End)</h1>
         </div>
 
-        var freeTextCounter = 0;
         var sectionHeaderCount = 0;
         var agendaItemCount = 0;
 
@@ -55,21 +78,7 @@ if (group.Parent != null)
                     </h2>
                 }
 
-                @if (string.IsNullOrEmpty(sectionHeader.FreeText) == false)
-                {
-                    foreach (var sectionHeaderCommentParagraph in sectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
-                    {
-                        if (string.IsNullOrWhiteSpace(sectionHeaderCommentParagraph) == false)
-                        {
-                            freeTextCounter++;
-
-                            <p>
-                                <span class="indent">(@freeTextCounter)</span>
-                                @sectionHeaderCommentParagraph
-                            </p>
-                        }
-                    }
-                }
+                @PopulateComment(sectionHeader.FreeText)
 
                 @foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
                 {
@@ -89,19 +98,9 @@ if (group.Parent != null)
                             </span>
                         }
                     </h3>
-                    if (!string.IsNullOrEmpty(agendaItem.FreeText))
-                    {
-                        foreach (var paragraph in agendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None))
-                        {
-                            if (!string.IsNullOrWhiteSpace(paragraph))
-                            {
-                                freeTextCounter = freeTextCounter + 1;
-                                <p>
-                                    <i>(@freeTextCounter) @paragraph</i>
-                                </p>
-                            }
-                        }
                     }
+
+                    @PopulateComment(agendaItem.FreeText)
 
                     <h4>
                         References:
@@ -140,21 +139,8 @@ if (group.Parent != null)
                                         @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
                                     }
                                 }
-                                @if (!string.IsNullOrEmpty(reference.Comments))
-                            {
-                                    <br />
 
-                                    foreach (var paragraph in reference.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
-                                    {
-                                        if (!string.IsNullOrWhiteSpace(paragraph))
-                                        {
-                                            freeTextCounter = freeTextCounter + 1;
-                                            <p>
-                                                <i>(@freeTextCounter) @paragraph</i>
-                                            </p>
-                                        }
-                                    }
-                                }
+                                @PopulateComment(reference.Comments)
                             </li>
                         }
                     </ol>
@@ -196,21 +182,8 @@ if (group.Parent != null)
                                         @reportAction.Description
                                     }
                                 }
-                                @if (!string.IsNullOrEmpty(reportAction.Comments))
-                            {
-                                    <br />
 
-                                    foreach (var paragraph in reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None))
-                                    {
-                                        if (!string.IsNullOrWhiteSpace(paragraph))
-                                        {
-                                            freeTextCounter = freeTextCounter + 1;
-                                            <p>
-                                                <i>(@freeTextCounter) @paragraph</i>
-                                            </p>
-                                        }
-                                    }
-                                }
+                                @PopulateComment(reportAction.Comments)
                             </li>
                         }
                         @if (agendaItem.RecordActionItems.Any())
