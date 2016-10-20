@@ -1,6 +1,8 @@
 ﻿namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
-    /// <summary>Static class Constaining important style information</summary>
+    /// <summary>
+    /// Static class containing important style information.
+    /// </summary>
     public static class AgendaDocumentStyleInformation
     {
         /// <summary>
@@ -24,11 +26,6 @@
         public const string SectionHeaderStyleId = "SectionHeaderStyle";
 
         /// <summary>
-        /// Identifier for the striked-through section header style.
-        /// </summary>
-        public const string SectionHeaderStrikedThroughStyleId = "SectionHeaderStrikedThroughStyle";
-
-        /// <summary>
         /// The level at which the section headers appear in the numbered list.
         /// </summary>
         public const int SectionHeaderLevelIndex = 0;
@@ -37,11 +34,6 @@
         /// Identifier for the agenda item style.
         /// </summary>
         public const string AgendaItemStyleId = "AgendaItemStyle";
-
-        /// <summary>
-        /// Identifier for the striked-through agenda item header style.
-        /// </summary>
-        public const string AgendaItemStrikedThroughStyleId = "AgendaItemStrikedThroughStyle";
 
         /// <summary>
         /// The level at which the agenda items appear in the numbered list.
@@ -84,29 +76,24 @@
         public const string ActionTitleStyleId = "ActionTitleStyle";
 
         /// <summary>
-        /// Identifier for the action style.
-        /// </summary>
-        public const string ActionStyleId = "ActionStyle";
-
-        /// <summary>
         /// Identifier for the bold action style.
         /// </summary>
         public const string ActionBoldStyleId = "ActionBoldStyle";
 
         /// <summary>
-        /// Identifier for the bold striked-through action style.
-        /// </summary>
-        public const string ActionBoldStrikedThroughStyleId = "ActionBoldStrikedThroughStyle";
-
-        /// <summary>
-        /// Identifier for the striked-through action style.
-        /// </summary>
-        public const string ActionStrikedThroughStyleId = "ActionStrikedThroughStyle";
-
-        /// <summary>
         /// The level at which the actions appear in the numbered list.
         /// </summary>
         public const int ActionLevelIndex = 3;
+
+        /// <summary>
+        /// Identifier for the action item detail style.
+        /// </summary>
+        public const string ActionItemDetailStyleId = "ActionItemDetailStyle";
+
+        /// <summary>
+        /// Identifier for the action item detail bold style.
+        /// </summary>
+        public const string ActionItemDetailBoldStyleId = "ActionItemDetailBoldStyle";
 
         /// <summary>
         /// Identifier for the comment style.

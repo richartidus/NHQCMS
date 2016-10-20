@@ -75,9 +75,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private void WriteIntroductionText(Meeting meeting)
         {
             AddHeaderIntroductionTextForGroup(meeting.Group);
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting", AgendaDocumentStyleInformation.TitleStyleId));
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Held at {meeting.Location}", AgendaDocumentStyleInformation.TitleStyleId));
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(DateTimeExtensions.FormattedDateRange(meeting.Start, meeting.End), AgendaDocumentStyleInformation.TitleStyleId));
@@ -98,6 +100,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             // Add group details.
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(group.FullName ?? group.Name, AgendaDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
         }
     }
 }

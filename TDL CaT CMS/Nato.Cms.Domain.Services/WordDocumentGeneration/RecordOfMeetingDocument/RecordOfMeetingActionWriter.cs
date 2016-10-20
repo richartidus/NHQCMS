@@ -22,27 +22,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             var actionParagraphs = new List<Paragraph>();
 
-            // Bold if this is a new action.
-            var actionStyleId = AgendaDocumentStyleInformation.ActionStyleId;
-            if (reportAction.IsInitialRaising)
-            {
-                actionStyleId = AgendaDocumentStyleInformation.ActionBoldStyleId;
-
-                // Bold and Striked-through if action has been discussed as well.
-                if (reportAction.Discussed)
-                {
-                    actionStyleId = AgendaDocumentStyleInformation.ActionBoldStrikedThroughStyleId;
-                }
-            }
-
-            // Striked-through if action has been discussed.
-            else if (reportAction.Discussed)
-            {
-                actionStyleId = AgendaDocumentStyleInformation.ActionStrikedThroughStyleId;
-            }
-
             // Add the action paragraph.
-            actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description, actionStyleId));
+            actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description, AgendaDocumentStyleInformation.ActionBoldStyleId));
 
             // Are there any comments for the section header?
             if (string.IsNullOrEmpty(reportAction.Comments) == false)

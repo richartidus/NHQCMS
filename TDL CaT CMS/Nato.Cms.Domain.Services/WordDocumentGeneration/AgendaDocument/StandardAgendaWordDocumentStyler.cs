@@ -19,9 +19,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             document.AppendDocumentDefaultStyle(CreateDocumentDefaultStyle());
             document.AppendStyle(CreateTitleStyle());
             document.AppendStyle(CreateSectionHeaderStyle());
-            document.AppendStyle(CreateSectionHeaderStrikedThroughStyle());
             document.AppendStyle(CreateAgendaItemStyle());
-            document.AppendStyle(CreateAgendaItemStrikeThroughStyle());
             document.AppendStyle(CreateReferenceTitleStyle());
             document.AppendStyle(CreateReferenceStyle());
             document.AppendStyle(CreateReferenceBoldStyle());
@@ -29,9 +27,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             document.AppendStyle(CreateReferenceStrikeThroughStyle());
             document.AppendStyle(CreateActionTitleStyle());
             document.AppendStyle(CreateActionStyle());
-            document.AppendStyle(CreateActionBoldStyle());
-            document.AppendStyle(CreateActionBoldStrikeThroughStyle());
-            document.AppendStyle(CreateActionStrikeThroughStyle());
+            document.AppendStyle(CreateActionItemDetailStyle());
+            document.AppendStyle(CreateActionItemDetailBoldStyle());
             document.AppendStyle(CreateCommentStyle());
 
             document.AppendStyle(CreateMeetingActionStyle());
@@ -100,68 +97,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         }
 
         /// <summary>
-        /// Generates a base <see cref="Style"/> for section headers.
-        /// </summary>
-        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
-        /// <param name="styleName">The <see cref="Style"/> name.</param>
-        /// <returns>The base <see cref="Style"/> for section headers.</returns>
-        private Style CreateBaseSectionHeaderStyle(string styleIdentifier, string styleName)
-        {
-            var headerStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
-                styleIdentifier,
-                styleName,
-                "Arial",
-                "28",
-                1.25,
-                WordprocessingMLHelper.PointToCemtimetre(18.0),
-                WordprocessingMLHelper.PointToCemtimetre(6.0));
-            headerStyle.StyleRunProperties.AppendChild(new Bold());
-            return headerStyle;
-        }
-
-        /// <summary>
         /// Generates a <see cref="Style"/> for section headers.
         /// </summary>
         /// <returns>The <see cref="Style"/> for section headers.</returns>
         private Style CreateSectionHeaderStyle()
         {
-            return CreateBaseSectionHeaderStyle(AgendaDocumentStyleInformation.SectionHeaderStyleId, "Section Header Style");
-        }
-
-        /// <summary>
-        /// Generates a <see cref="Style"/> for striked-through section headers.
-        /// </summary>
-        /// <returns>The <see cref="Style"/> for striked-through section headers.</returns>
-        private Style CreateSectionHeaderStrikedThroughStyle()
-        {
-            var headerStyle = CreateBaseSectionHeaderStyle(AgendaDocumentStyleInformation.SectionHeaderStrikedThroughStyleId, "Section Header Striked-Through Style");
-            headerStyle.StyleRunProperties.AppendChild(new Strike());
-            headerStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.SectionHeaderStyleId };
-            return headerStyle;
-        }
-
-        /// <summary>
-        /// Generates a base <see cref="Style"/> for agenda items.
-        /// </summary>
-        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
-        /// <param name="styleName">The <see cref="Style"/> name.</param>
-        /// <returns>The base <see cref="Style"/> for agenda items.</returns>
-        private Style CreateBaseAgendaItemStyle(string styleIdentifier, string styleName)
-        {
-            var agendaItemStyle = CreateNumberedStyleHelper(
+            var sectionHeaderStyle = CreateNumberedStyleHelper(
                 AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.AgendaItemLevelIndex,
-                styleIdentifier,
-                styleName,
+                AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
+                AgendaDocumentStyleInformation.SectionHeaderStyleId,
+                "Section Header Style",
                 "Arial",
-                "24",
+                "28",
                 1.25,
-                WordprocessingMLHelper.PointToCemtimetre(14.15),
-                WordprocessingMLHelper.PointToCemtimetre(2.8));
-            agendaItemStyle.StyleRunProperties.AppendChild(new Bold());
-            return agendaItemStyle;
+                WordprocessingMLHelper.PointToCemtimetre(18.0),
+                WordprocessingMLHelper.PointToCemtimetre(6.0));
+            sectionHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+            return sectionHeaderStyle;
         }
 
         /// <summary>
@@ -170,19 +122,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for agenda items.</returns>
         private Style CreateAgendaItemStyle()
         {
-            return CreateBaseAgendaItemStyle(AgendaDocumentStyleInformation.AgendaItemStyleId, "Agenda Item Style");
-        }
-
-
-        /// <summary>
-        /// Generates a <see cref="Style"/> for striked-through agenda items.
-        /// </summary>
-        /// <returns>The <see cref="Style"/> for striked-through agenda items.</returns>
-        private Style CreateAgendaItemStrikeThroughStyle()
-        {
-            var agendaItemStyle = CreateBaseAgendaItemStyle(AgendaDocumentStyleInformation.AgendaItemStrikedThroughStyleId, "Agenda Item Striked-Through Style");
-            agendaItemStyle.StyleRunProperties.AppendChild(new Strike());
-            agendaItemStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaItemStyleId };
+            var agendaItemStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
+                AgendaDocumentStyleInformation.AgendaItemLevelIndex,
+                AgendaDocumentStyleInformation.AgendaItemStyleId,
+                "Agenda Item Style",
+                "Arial",
+                "24",
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(14.15),
+                WordprocessingMLHelper.PointToCemtimetre(2.8));
+            agendaItemStyle.StyleRunProperties.AppendChild(new Bold());
             return agendaItemStyle;
         }
 
@@ -302,70 +252,75 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         }
 
         /// <summary>
-        /// Generates a base <see cref="Style"/> for actions.
-        /// </summary>
-        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
-        /// <param name="styleName">The <see cref="Style"/> name.</param>
-        /// <returns>The base <see cref="Style"/> for actions.</returns>
-        private Style CreateBaseActionStyle(string styleIdentifier, string styleName)
-        {
-            var actionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ActionLevelIndex,
-                styleIdentifier,
-                styleName,
-                "Arial",
-                "24",
-                1.25,
-                WordprocessingMLHelper.PointToCemtimetre(6.0),
-                WordprocessingMLHelper.PointToCemtimetre(6.0));
-            return actionStyle;
-        }
-
-        /// <summary>
         /// Generates a <see cref="Style"/> for actions.
         /// </summary>
         /// <returns>The <see cref="Style"/> for actions.</returns>
         private Style CreateActionStyle()
         {
-            return CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionStyleId, "Action Style");
-        }
-
-        /// <summary>
-        /// Generates a <see cref="Style"/> for bold actions.
-        /// </summary>
-        /// <returns>The <see cref="Style"/> for bold actions.</returns>
-        private Style CreateActionBoldStyle()
-        {
-            var actionBoldStyle = CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionBoldStyleId, "Action Bold Style");
+            var actionBoldStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
+                AgendaDocumentStyleInformation.ActionLevelIndex,
+                AgendaDocumentStyleInformation.ActionBoldStyleId,
+                "Action Style",
+                "Arial",
+                "24",
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(6.0),
+                WordprocessingMLHelper.PointToCemtimetre(6.0));
             actionBoldStyle.StyleRunProperties.AppendChild(new Bold());
-            actionBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionStyleId };
             return actionBoldStyle;
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for bold striked-through actions.
+        /// Generates a base <see cref="Style"/> for action item details.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for bold striked-through actions.</returns>
-        private Style CreateActionBoldStrikeThroughStyle()
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <returns>The base <see cref="Style"/> for action item details.</returns>
+        private Style CreateBaseActionItemDetailStyle(string styleIdentifier, string styleName)
         {
-            var actionBoldStyle = CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionBoldStrikedThroughStyleId, "Action Bold Striked-Through Style");
-            actionBoldStyle.StyleRunProperties.AppendChild(new Bold());
-            actionBoldStyle.StyleRunProperties.AppendChild(new Strike());
-            actionBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionStyleId };
-            return actionBoldStyle;
+            // Create the base style.
+            var actionItemDetailStyle = CreateStyleHelper(
+                styleIdentifier,
+                styleName,
+                "Arial",
+                "24");
+
+            // Set the line indent.
+            actionItemDetailStyle.StyleParagraphProperties.AppendChild(new Indentation
+            {
+                Left = WordprocessingMLHelper.CentimetreToTwipAsString(1.25)
+            });
+
+            // Set the line spacing.
+            actionItemDetailStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            {
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(6.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(0.0))
+            });
+
+            return actionItemDetailStyle;
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for striked-through actions.
+        /// Generates a <see cref="Style"/> for action item details.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for striked-through actions.</returns>
-        private Style CreateActionStrikeThroughStyle()
+        /// <returns>The <see cref="Style"/> for action item details.</returns>
+        private Style CreateActionItemDetailStyle()
         {
-            var actionBoldStyle = CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionStrikedThroughStyleId, "Action Striked-Through Style");
-            actionBoldStyle.StyleRunProperties.AppendChild(new Strike());
-            actionBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionStyleId };
-            return actionBoldStyle;
+            return CreateBaseActionItemDetailStyle(AgendaDocumentStyleInformation.ActionItemDetailStyleId, "Action Item Detail Style");
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for bold action item details.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for bold action item details.</returns>
+        private Style CreateActionItemDetailBoldStyle()
+        {
+            var actionItemDetailStyle = CreateBaseActionItemDetailStyle(AgendaDocumentStyleInformation.ActionItemDetailBoldStyleId, "Action Item Detail Bold Style");
+            actionItemDetailStyle.StyleRunProperties.AppendChild(new Bold());
+            actionItemDetailStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionItemDetailStyleId };
+            return actionItemDetailStyle;
         }
 
         /// <summary>

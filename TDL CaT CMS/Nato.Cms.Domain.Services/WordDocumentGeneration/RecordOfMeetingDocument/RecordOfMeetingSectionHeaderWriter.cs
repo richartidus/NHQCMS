@@ -22,15 +22,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             var sectionHeadeParagraphs = new List<Paragraph>();
 
-            // Choose the correct styling based on whether the section header is to be carried over.
-            var sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionHeaderStyleId;
-            if (reportSectionHeader.IsDeleted)
-            {
-                sectionHeaderStyleId = AgendaDocumentStyleInformation.SectionHeaderStrikedThroughStyleId;
-            }
-
             // Add the section header paragraph.
-            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), sectionHeaderStyleId));
+            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionHeaderStyleId));
 
             // Are there any comments for the section header?
             if (string.IsNullOrEmpty(reportSectionHeader.FreeText) == false)

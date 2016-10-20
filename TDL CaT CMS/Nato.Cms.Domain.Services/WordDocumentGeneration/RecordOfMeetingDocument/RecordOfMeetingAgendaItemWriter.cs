@@ -22,15 +22,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             var agendaItemParagraphs = new List<Paragraph>();
 
-            // Choose the correct styling based on whether the agenda item is to be carried over.
-            var agendaItemStyleId = AgendaDocumentStyleInformation.AgendaItemStyleId;
-            if (reportAgendaItem.IsDeleted)
-            {
-                agendaItemStyleId = AgendaDocumentStyleInformation.AgendaItemStrikedThroughStyleId;
-            }
-
             // Add the agenda item paragraph.
-            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAgendaItem.Name, agendaItemStyleId));
+            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAgendaItem.Name, AgendaDocumentStyleInformation.AgendaItemStyleId));
 
             // Are there any comments for the agenda item?
             if (string.IsNullOrEmpty(reportAgendaItem.FreeText) == false)
