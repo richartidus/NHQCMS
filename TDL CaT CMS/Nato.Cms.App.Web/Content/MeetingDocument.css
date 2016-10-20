@@ -40,12 +40,12 @@
 
 #meeting-document ol > li:before {
     counter-increment: list;
-    content: "(" counter(list, lower-alpha) ") ";
+    content: "(" counter(list, lower-alpha) ")";
     float: left;
     width: 40px;
 }
 
-#meeting-document .reference li, #meeting-document .reference a:link, #meeting-document .reference a:visited {
+#meeting-document .references li, #meeting-document .references a:link, #meeting-document .references a:visited {
     color: #365F91;
     font-style: italic;
     margin-top: 3px;

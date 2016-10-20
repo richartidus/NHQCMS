@@ -106,11 +106,11 @@
                     if (agendaItem.ReportReferences.Any())
                     {
                         <h4>References:</h4>
-                        <ol class="reference" type="a">
+                        <ol class="references" type="a">
                             @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
                             {
                                 var referenceClasses = "";
-                                if (reference.State != AgendaItemElementState.Closed)
+                                if (reference.State == AgendaItemElementState.Closed)
                                 {
                                     referenceClasses += " strikethrough";
                                 }
