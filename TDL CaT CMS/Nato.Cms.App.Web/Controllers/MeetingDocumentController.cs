@@ -4,28 +4,135 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.MeetingDocument;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Generator for agenda/record of meeting web views.
+    /// </summary>
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class MeetingDocumentController : CmsController
     {
-        private UnitOfWork unitOfWork;
-
-        public MeetingDocumentController(
-            ILogger logger,
-            UnitOfWork unitOfWork)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingDocumentController"/> class.
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Unit of Work for interaction with the database.</param>
+        public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            this.unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Generates and downloads the Record of Meeting HTML view, with navigation options.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
+        /// <returns>The generated Record of Meeting HTML view, with navigation options.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult RecordOfMeeting(int id)
+        {
+            var returnResult = default(ActionResult);
+
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (meeting != null)
+            {
+                var viewModel = new MeetingDocumentViewModel
+                {
+                    MeetingId = meeting.Id,
+                    Meeting = meeting,
+                    AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
+                };
+                returnResult = View("RecordOfMeeting", viewModel);
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                returnResult = errorView.ErrorViewResult;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Determines the current Record of Meeting to show for the <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id">The <see cref="Group"/> to lookup.</param>
+        /// <returns>The current Record of Meeting to show for the <see cref="Group"/>.</returns>
+        [RequireInGroup("id", ResolverIdSource.GroupId)]
+        public ActionResult RecordOfMeetingByGroup(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
+            {
+                // Default to showing the current meeting.
+                var defaultMeeting = group.CurrentMeeting;
+
+                // Does the current meeting not have a record, but we do have previous meetings instead?
+                if (defaultMeeting.RecordOfMeeting == null && defaultMeeting.PreviousMeeting != null)
+                {
+                    // Attempt to default to the previous meeting instead, as this should have a record.
+                    defaultMeeting = defaultMeeting.PreviousMeeting;
+                }
+
+                return RedirectToAction("RecordOfMeeting", "MeetingDocument", new { id = defaultMeeting.Id });
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = $"No Open Meetings for {group.Name}",
+                    Message = "There are no open meetings associated with this group."
+                };
+                return errorView.ErrorViewResult;
+            }
+        }
+
+        /// <summary>
+        /// Generates and downloads the Record of Meeting HTML view.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
+        /// <returns>The generated Record of Meeting HTML view.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult GetRecordOfMeetingDocumentPartial(int id)
+        {
+            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
+            return PartialView("_Document", recordOfMeeting);
+        }
+
+        /// <summary>
+        /// Generates and downloads the Record of Meeting word document.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to generate the document for.</param>
+        /// <returns>The generated Record of Meeting word document.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult GetRecordOfMeetingDocument(int id)
+        {
+            var meeting = GetRepository<Meeting>().Get(id);
+
+            var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting);
+
+            return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDocument.DocumentName + ".docx"
+            };
         }
 
         /// <summary>
@@ -71,73 +178,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a Record of Meeting as a HTML document.
-        /// </summary>
-        /// <param name="id">The Meeting.</param>
-        /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
-        [GroupSideBar("id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult RecordOfMeeting(int id)
-        {
-            ViewBag.MeetingId = id;
-
-            var returnResult = default(ActionResult);
-            var meeting = GetRepository<Meeting>().Get(id);
-            if (meeting != null)
-            {
-                returnResult = View("RecordOfMeeting");
-            }
-            else
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Meeting Not Found.",
-                    Message = "No Meeting could be found."
-                };
-                returnResult = errorView.ErrorViewResult;
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Return the Record of Meeting view, accessed via the SideBar where only the GroupId is available.
-        /// </summary>
-        /// <param name="id">Id of the Group that the user is currently in.</param>
-        /// <returns>MeetingDocument view or ErrorResult depending if a Meeting was found.</returns>
-        [RequireInGroup("id", ResolverIdSource.GroupId)]
-        public ActionResult RecordOfMeetingByGroup(int id)
-        {
-            var group = GetRepository<Group>().Get(id);
-
-            // Does the group have a current meeting?
-            if (group.HasCurrentMeeting)
-            {
-                // Default to showing hte current meeting.
-                var defaultMeeting = group.CurrentMeeting;
-
-                // Does the current meeting not have a record, but we do have previous meetings instead?
-                if (defaultMeeting.RecordOfMeeting == null && group.Meetings.Count > 1)
-                {
-                    // Attempt to default to the previous meeting instead, as this should have a record.
-                    defaultMeeting = group.GetAllOpenAndClosedMeetings()
-                        .Where(meeting => meeting.Id != defaultMeeting.Id)
-                        .FirstOrDefault();
-                }
-
-                return RedirectToAction("RecordOfMeeting", "MeetingDocument", new { id = defaultMeeting.Id });
-            }
-            else
-            {
-                var errorView = new ErrorAlertView();
-                errorView.Message = "There are no open meetings associated with this group.";
-                errorView.Title = string.Concat("No Open Meetings for ", group.Name);
-                return errorView.ErrorViewResult;
-            }
-        }
-
-        /// <summary>
         /// The partial view for an Agenda.
         /// </summary>
         /// <param name="id">The Meeting pertaining to the Agenda.</param>
@@ -148,19 +188,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
             return PartialView("_AgendaDocument", sectionHeaders);
-        }
-
-        /// <summary>
-        /// Returns a Record of Meeting HTML view.
-        /// </summary>
-        /// <param name="id">The Meeting pertaining to the Agenda.</param>
-        /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult GetRecordOfMeetingDocumentPartial(int id)
-        {
-            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_Document", recordOfMeeting);
         }
 
         /// <summary>
@@ -189,55 +216,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Used to produce the Agenda Word document which is then downloaded to the users computer.
+        /// Generates the Agenda Word document which is then downloaded to the users computer.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">The <see cref="Meeting"/> to generate the document for.</param>
+        /// <returns>The generated Agenda Word document.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetAgendaWordDocument(int id)
         {
             var meeting = GetRepository<Meeting>().Get(id);
-            var document = GetRepository<Agenda>().Get(a => a.Meeting.Id == meeting.Id).FirstOrDefault();
 
-            if (document == null)
+            var meetingAgenda = GetRepository<Agenda>().Get(a => a.Meeting.Id == meeting.Id).FirstOrDefault();
+            if (meetingAgenda == null)
             {
-                document = new Agenda { Meeting = meeting };
+                meetingAgenda = new Agenda { Meeting = meeting };
             }
 
             var meetingActionItems = GetRepository<AgendaActionItem>()
                 .Get()
                 .Where(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItem != null);
 
-            document.SectionHeaders = GetAgendaMeeting(id).ToList();
+            meetingAgenda.SectionHeaders = GetAgendaMeeting(id).ToList();
 
-            AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateStandardAgendaDocument(
-                document,
+            var wordDocument = MeetingDocumentFactory.CreateStandardAgendaDocument(
+                meetingAgenda,
                 meeting.Releasability.DisplayName,
                 meetingActionItems);
 
-            return new FileStreamResult(
-                wordDoc.GetStream(),
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-            {
-                FileDownloadName = wordDoc.DocumentName + ".docx"
-            };
-        }
-
-        /// <summary>
-        /// Used to produce the Record of Meeting Word document which is then downloaded to the users computer.
-        /// </summary>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult GetRecordOfMeetingDocument(int id)
-        {
-            var meeting = GetRepository<Meeting>().Get(id);
-
-            var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, unitOfWork);
-
-            return new FileStreamResult(
-                wordDocument.GetStream(),
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDocument.DocumentName + ".docx"
             };

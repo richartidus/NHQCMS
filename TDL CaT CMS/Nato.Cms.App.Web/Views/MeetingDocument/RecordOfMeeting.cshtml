@@ -1,43 +1,32 @@
-﻿<script>
+﻿@model Nato.Cms.App.Web.Models.MeetingDocument.MeetingDocumentViewModel
+
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.AvailableMeetings)
+    </div>
+
+    @if (Model.Meeting.RecordOfMeeting != null)
+    {
+        <div class="pull-right">
+            @Html.ActionLink("Download As Word Document", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = @Model.Meeting.Id }, new { @class = "btn btn-primary" })
+        </div>
+    }
+</div>
+
+<hr />
+
+<div id="action">
+    @{ Html.RenderPartial("_Document", Model.Meeting.RecordOfMeeting, new ViewDataDictionary()); }
+</div>
+
+<script>
     (function () {
         $(document).ready(function () {
-            var data = {
-                id: '@ViewBag.MeetingId'
-            };
-
-            $.get('@Url.Action("GetRecordOfMeetingDocumentPartial", "MeetingDocument")', data, function (response) {
-                $('#action').empty().append(response);
-            });
-
-            $.getJSON('@Url.Action("GetMeetings", "MeetingDocument")', data, function (response) {
-                $.each(response, function (index, value) {
-                    var option = $("<option/>").val(value.Id).text(value.Number);
-                    $("#meetings").append(option);
-                });
-                $("#meetings").val(@ViewBag.MeetingId);
-            });
-
-            $("#meetings").change(function () {
-                var url = '@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = string.Empty })' + "/" + $("#meetings").val();
+            $("#MeetingId").change(function () {
+                var url = '@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = string.Empty })' + "/" + $("#MeetingId").val();
                 window.location.href = url;
             });
         });
 
     }());
 </script>
-
-<div class="clearfix">
-    <div id="meeting" class="pull-left">
-        Meeting Archive: <select id="meetings"></select>
-    </div>
-
-    <div class="pull-right">
-        @Html.ActionLink("Download As Word Document", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = @ViewBag.MeetingId }, new { @class = "btn btn-primary" })
-    </div>
-</div>
-
-<hr />
-
-<div id="action">
-
-</div>
