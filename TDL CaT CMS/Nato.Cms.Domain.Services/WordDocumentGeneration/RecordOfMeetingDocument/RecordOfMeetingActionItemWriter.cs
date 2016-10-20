@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
@@ -46,57 +48,30 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         {
             var actionItemParagraphs = new List<Paragraph>();
 
-            actionItemParagraphs.Add(CreateParagraph(recordActionItem));
+            // Default values.
+            var actionItemName = $"{recordActionItem.Meeting.Group.Name} Action Item {recordActionItem.FormattedNumber}";
+            var actionItemPrefixRun = new Run(new Text("Note the status of"));
+            var actionItemPostfixRun = new Run();
 
-            return actionItemParagraphs;
-        }
-
-        /// <summary>
-        /// Creates a paragraog for the <see cref="RecordActionItem"/>.
-        /// </summary>
-        /// <param name="recordActionItem">The <see cref="RecordActionItem"/> to use.</param>
-        /// <returns>The populated paragraph.</returns>
-        private Paragraph CreateParagraph(RecordActionItem recordActionItem)
-        {
-            var actionItemParagraph = default(Paragraph);
-
-            // Bold if this is a new action item.
-            var actionItemStyleId = AgendaDocumentStyleInformation.ActionStyleId; // ActionItemStyleId
+            // Update values if this is a new action item.
+            var actionItemDetailStyleId = AgendaDocumentStyleInformation.ActionItemDetailBoldStyleId;
             if (recordActionItem.IsInitialRaising)
             {
-                actionItemStyleId = AgendaDocumentStyleInformation.ActionBoldStyleId; // ActionItemBoldStyleId
+                actionItemPrefixRun = new Run(
+                    new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("agreed")),
+                    CreateTextSpace(),
+                    new Run(new Text("new")));
+                actionItemPostfixRun = new Run(
+                    new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("to be")),
+                    CreateTextSpace(),
+                    new Run(new Text("ESTABLISHED")));
 
-                // Bold and Striked-through if action item has been discussed as well.
-                if (recordActionItem.Discussed)
-                {
-                    actionItemStyleId = AgendaDocumentStyleInformation.ActionBoldStrikedThroughStyleId; // ActionItemBoldStrikedThroughStyleId
-                }
+                // Action item detail does not need to be bold.
+                actionItemDetailStyleId = AgendaDocumentStyleInformation.ActionItemDetailStyleId;
             }
 
-            // Striked-through if action item is not to be carried over.
-            else if (recordActionItem.Discussed)
-            {
-                actionItemStyleId = AgendaDocumentStyleInformation.ActionStrikedThroughStyleId; // ActionItemStrikedThroughStyleId
-            }
-
-
-            /**
-            // If links are required, then add colour.
-            if (_withHyperlink)
-            {
-                runProperties.Color = new Color { Val = "242990" };
-            }
-            */
-
-
-            // Setup text run.
-            var text = new Run(new Text($"{recordActionItem.Meeting.Group.Name} Action Item {recordActionItem.FormattedNumber}"));
-
-            // Setup pre-text run.
-            var noteTheStatusOf = new Run(new Text("Note the status of ") { Space = SpaceProcessingModeValues.Preserve });
-
-            // Create the default paragraph.
-            actionItemParagraph = new Paragraph(noteTheStatusOf, text);
+            // Create default action iten name run.
+            OpenXmlElement actionItemNameRun = new Run(new Text(actionItemName));
 
             // Should we include hyperlink?
             if (_withHyperlink)
@@ -106,20 +81,52 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 var fileUri = new Uri($"{fileLocationRelativeToDocument}#{recordActionItem.Id}", UriKind.RelativeOrAbsolute);
                 var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"ai{recordActionItem.Id.ToString()}");
 
-                // Update paragraph with hyperlink.
-                actionItemParagraph = new Paragraph(noteTheStatusOf, new Hyperlink(text)
+                // Update action item name run with hyperlink.
+                actionItemNameRun = new Hyperlink(new Run(new Text(actionItemName)))
                 {
                     Id = fileHyperlink.Id
-                });
+                };
             }
 
-            // Set the reference style.
-            actionItemParagraph.ParagraphProperties = new ParagraphProperties
+            // Create the title paragraph.
+            var actionItemTitleParagraph = new Paragraph(actionItemPrefixRun, CreateTextSpace(), actionItemNameRun, CreateTextSpace(), actionItemPostfixRun);
+            actionItemTitleParagraph.ParagraphProperties = new ParagraphProperties
             {
-                ParagraphStyleId = new ParagraphStyleId { Val = actionItemStyleId }
+                ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.ActionBoldStyleId }
             };
+            actionItemParagraphs.Add(actionItemTitleParagraph);
 
-            return actionItemParagraph;
+            // Add the detail paragraph.
+            actionItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(recordActionItem.Action, actionItemDetailStyleId));
+
+            // Calculate actionees.
+            var actionees = "Nations and SCs";
+            if (recordActionItem.IncludeAllActionees == false)
+            {
+                actionees = string.Join(", ", recordActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+            }
+
+            // Add the actionees/deadline.
+            var actionItemActioneeDeadlineParagraph = new Paragraph(
+                new Run(new Text($"- {actionees}")),
+                new Break(),
+                new Run(new Text($"- {recordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}")));
+            actionItemActioneeDeadlineParagraph.ParagraphProperties = new ParagraphProperties
+            {
+                ParagraphStyleId = new ParagraphStyleId { Val = actionItemDetailStyleId }
+            };
+            actionItemParagraphs.Add(actionItemActioneeDeadlineParagraph);
+
+            return actionItemParagraphs;
+        }
+
+        /// <summary>
+        /// Create a text space between words.
+        /// </summary>
+        /// <returns>A text space.</returns>
+        private Run CreateTextSpace()
+        {
+            return new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve });
         }
     }
 }
