@@ -1251,7 +1251,7 @@
     <Content Include="Views\MeetingDocument\Action.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
     <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
-    <Content Include="Views\MeetingDocument\_Document.cshtml" />
+    <Content Include="Views\MeetingDocument\_RecordDocument.cshtml" />
     <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\Meeting\Index.cshtml" />

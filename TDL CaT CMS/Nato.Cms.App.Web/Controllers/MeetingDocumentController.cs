@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
             var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_Document", recordOfMeeting);
+            return PartialView("_RecordDocument", recordOfMeeting);
         }
 
         /// <summary>
