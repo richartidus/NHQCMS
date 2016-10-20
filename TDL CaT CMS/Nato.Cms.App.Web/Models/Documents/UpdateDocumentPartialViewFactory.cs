@@ -15,12 +15,12 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
-        private UnitOfWork _unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// The current user retrieving the view.
         /// </summary>
-        private User _currentUser;
+        private readonly User _currentUser;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDocumentPartialViewFactory"/> class.
