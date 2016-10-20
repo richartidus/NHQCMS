@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces
 {
     /// <summary>
     /// Objects that implement this interface write content for a word processing document report for the TDL CaT

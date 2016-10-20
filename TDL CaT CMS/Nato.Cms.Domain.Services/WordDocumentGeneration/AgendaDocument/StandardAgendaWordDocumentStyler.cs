@@ -165,20 +165,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateReferenceTitleStyle()
         {
             // Create the base style.
-            var renfenceTitleStyle = CreateStyleHelper(
+            var referenceTitleStyle = CreateStyleHelper(
                 AgendaDocumentStyleInformation.ReferenceTitleStyleId,
                 "Reference Title Style",
                 "Arial",
                 "24");
 
             // Set the line spacing.
-            renfenceTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            referenceTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
             {
                 Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(6.0)),
                 After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(0.0))
             });
 
-            return renfenceTitleStyle;
+            return referenceTitleStyle;
         }
 
         /// <summary>

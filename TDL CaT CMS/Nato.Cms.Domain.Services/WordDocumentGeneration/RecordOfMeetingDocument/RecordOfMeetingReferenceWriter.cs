@@ -7,14 +7,14 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
     /// <summary>
     /// Writer for <see cref="RecordReference"/>s.
     /// </summary>
-    internal class StandardRecordOfMeetingReferenceWriter : IROMReferenceWriter
+    internal class RecordOfMeetingReferenceWriter : INatoReportContentWriter<RecordReference>
     {
         /// <summary>
         /// The document to populate.
@@ -27,11 +27,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         private readonly bool _withHyperlink;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StandardRecordOfMeetingReferenceWriter"/> class.
+        /// Initializes a new instance of the <see cref="RecordOfMeetingReferenceWriter"/> class.
         /// </summary>
         /// <param name="document">The document to populate.</param>
         /// <param name="withHyperlink">Whether to include hyperlink.</param>
-        public StandardRecordOfMeetingReferenceWriter(WordprocessingDocumentFacade document, bool withHyperlink = false)
+        public RecordOfMeetingReferenceWriter(WordprocessingDocumentFacade document, bool withHyperlink = false)
         {
             _document = document;
             _withHyperlink = withHyperlink;
@@ -56,8 +56,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.Report_Section_Header.Report.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
-                var freeTextParagraphs = reportReference.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
-                foreach (var paragraph in freeTextParagraphs)
+                var commentParagraphs = reportReference.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
+                foreach (var paragraph in commentParagraphs)
                 {
                     // Add each comment paragaph, if its not empty.
                     if (string.IsNullOrWhiteSpace(paragraph) == false)

@@ -4,14 +4,14 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
     /// <summary>
     /// Writer for <see cref="ReportSectionHeader"/>s.
     /// </summary>
-    internal class StandardRecordOfMeetingSectionHeaderWriter : IROMSectionHeaderWriter
+    internal class RecordOfMeetingSectionHeaderWriter : INatoReportContentWriter<ReportSectionHeader>
     {
         /// <summary>
         /// Generate the <see cref="ReportSectionHeader"/> paragraphs.

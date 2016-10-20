@@ -329,7 +329,6 @@ namespace Nato.Cms.App.Web.Controllers
                     var meeting = GetRepository<Meeting>().Get(meetingId);
                     var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(
                         meeting,
-                        UnitOfWork,
                         true);
                     string reportLocationInZip = string.Format(
                         @"{0}\{1}.docx",

@@ -3,11 +3,9 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
@@ -52,26 +50,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// Create the Record of Meeting Word Document based on a <see cref="Meeting"/>.
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
-        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> to use.</param>
-        /// <param name="withLinks">Whether to include links in the document.</param>
+        /// <param name="withHyperlinks">Whether to include hyperlinks in the document.</param>
         /// <returns>Record of Meeting Word Document.</returns>
-        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, UnitOfWork unitOfWork, bool withLinks = false)
+        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, bool withHyperlinks = false)
         {
             var documentName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Record of Meeting";
             var wordDocument = new WordprocessingDocumentFacade();
             var styler = new StandardAgendaWordDocumentStyler();
+            var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(
+                new RecordOfMeetingDocumentBodyWriterSetUpParameters
+                {
+                    RecordOfMeetingSectionHeaderWriter = new RecordOfMeetingSectionHeaderWriter(),
+                    RecordOfMeetingAgendaItemWriter = new RecordOfMeetingAgendaItemWriter(),
+                    RecordOfMeetingReferenceWriter = new RecordOfMeetingReferenceWriter(wordDocument, withHyperlinks),
+                    RecordOfMeetingActionWriter = new RecordOfMeetingActionWriter(),
+                    RecordOfMeetingActionItemWriter = new RecordOfMeetingActionItemWriter(wordDocument, withHyperlinks)
+                });
 
-            var setUpParameters = new RecordOfMeetingDocumentBodyWriterSetUpParameters
-            {
-                RecordOfMeetingSectionHeaderWriter = new StandardRecordOfMeetingSectionHeaderWriter(),
-                RecordOfMeetingAgendaItemWriter = new StandardRecordOfMeetingAgendaItemWriter(),
-                RecordOfMeetingReferenceWriter = new StandardRecordOfMeetingReferenceWriter(wordDocument, withLinks),
-                RecordOfMeetingActionWriter = new StandardRecordOfMeetingActionWriter(),
-                RecordActionItemWriter = new StandardRecordActionItemWriter(wordDocument, withLinks)
-            };
-            var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters);
-
-            var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, unitOfWork, styler, documentBodyWriter);
+            var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, styler, documentBodyWriter);
             standardDocument.WriteRecordOfMeetingDocument(meeting);
 
             return standardDocument;
