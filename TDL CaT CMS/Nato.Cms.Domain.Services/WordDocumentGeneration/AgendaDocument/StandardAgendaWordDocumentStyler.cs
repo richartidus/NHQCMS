@@ -17,6 +17,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public virtual void AppendStylesToDocument(WordprocessingDocumentFacade document)
         {
             document.AppendDocumentDefaultStyle(CreateDocumentDefaultStyle());
+            document.AppendStyle(CreateTitleStyle());
             document.AppendStyle(CreateSectionHeaderStyle());
             document.AppendStyle(CreateSectionHeaderStrikedThroughStyle());
             document.AppendStyle(CreateAgendaItemStyle());
@@ -26,6 +27,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             document.AppendStyle(CreateReferenceBoldStyle());
             document.AppendStyle(CreateReferenceBoldStrikeThroughStyle());
             document.AppendStyle(CreateReferenceStrikeThroughStyle());
+            document.AppendStyle(CreateActionTitleStyle());
+            document.AppendStyle(CreateActionStyle());
+            document.AppendStyle(CreateActionBoldStyle());
+            document.AppendStyle(CreateActionBoldStrikeThroughStyle());
+            document.AppendStyle(CreateActionStrikeThroughStyle());
             document.AppendStyle(CreateCommentStyle());
 
             document.AppendStyle(CreateMeetingActionStyle());
@@ -69,6 +75,28 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             defaultStyle.ParagraphPropertiesDefault = paragraphDefaults;
 
             return defaultStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for title.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for title.</returns>
+        private Style CreateTitleStyle()
+        {
+            // Create the base style.
+            var titleStyle = CreateStyleHelper(
+                AgendaDocumentStyleInformation.TitleStyleId,
+                "Title Style",
+                "Arial",
+                "28");
+
+            // Set bold.
+            titleStyle.StyleRunProperties.AppendChild(new Bold());
+
+            // Set center aligned.
+            titleStyle.StyleParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+
+            return titleStyle;
         }
 
         /// <summary>
@@ -248,6 +276,96 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             referenceBoldStyle.StyleRunProperties.AppendChild(new Strike());
             referenceBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ReferenceStyleId };
             return referenceBoldStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for action title.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for action title.</returns>
+        private Style CreateActionTitleStyle()
+        {
+            // Create the base style.
+            var actionTitleStyle = CreateStyleHelper(
+                AgendaDocumentStyleInformation.ActionTitleStyleId,
+                "Action Title Style",
+                "Arial",
+                "24");
+
+            // Set the line spacing.
+            actionTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            {
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(6.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(0.0))
+            });
+
+            return actionTitleStyle;
+        }
+
+        /// <summary>
+        /// Generates a base <see cref="Style"/> for actions.
+        /// </summary>
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <returns>The base <see cref="Style"/> for actions.</returns>
+        private Style CreateBaseActionStyle(string styleIdentifier, string styleName)
+        {
+            var actionStyle = CreateNumberedStyleHelper(
+                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
+                AgendaDocumentStyleInformation.ActionLevelIndex,
+                styleIdentifier,
+                styleName,
+                "Arial",
+                "24",
+                1.25,
+                WordprocessingMLHelper.PointToCemtimetre(6.0),
+                WordprocessingMLHelper.PointToCemtimetre(6.0));
+            return actionStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for actions.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for actions.</returns>
+        private Style CreateActionStyle()
+        {
+            return CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionStyleId, "Action Style");
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for bold actions.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for bold actions.</returns>
+        private Style CreateActionBoldStyle()
+        {
+            var actionBoldStyle = CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionBoldStyleId, "Action Bold Style");
+            actionBoldStyle.StyleRunProperties.AppendChild(new Bold());
+            actionBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionStyleId };
+            return actionBoldStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for bold striked-through actions.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for bold striked-through actions.</returns>
+        private Style CreateActionBoldStrikeThroughStyle()
+        {
+            var actionBoldStyle = CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionBoldStrikedThroughStyleId, "Action Bold Striked-Through Style");
+            actionBoldStyle.StyleRunProperties.AppendChild(new Bold());
+            actionBoldStyle.StyleRunProperties.AppendChild(new Strike());
+            actionBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionStyleId };
+            return actionBoldStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for striked-through actions.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for striked-through actions.</returns>
+        private Style CreateActionStrikeThroughStyle()
+        {
+            var actionBoldStyle = CreateBaseActionStyle(AgendaDocumentStyleInformation.ActionStrikedThroughStyleId, "Action Striked-Through Style");
+            actionBoldStyle.StyleRunProperties.AppendChild(new Strike());
+            actionBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionStyleId };
+            return actionBoldStyle;
         }
 
         /// <summary>

@@ -14,6 +14,11 @@
         public const int CommentNumberInstanceID = 2;
 
         /// <summary>
+        /// Identifier for the title style.
+        /// </summary>
+        public const string TitleStyleId = "TitleStyle";
+
+        /// <summary>
         /// Identifier for the section header style.
         /// </summary>
         public const string SectionHeaderStyleId = "SectionHeaderStyle";
@@ -74,6 +79,36 @@
         public const int ReferenceLevelIndex = 2;
 
         /// <summary>
+        /// Identifier for the action title style.
+        /// </summary>
+        public const string ActionTitleStyleId = "ActionTitleStyle";
+
+        /// <summary>
+        /// Identifier for the action style.
+        /// </summary>
+        public const string ActionStyleId = "ActionStyle";
+
+        /// <summary>
+        /// Identifier for the bold action style.
+        /// </summary>
+        public const string ActionBoldStyleId = "ActionBoldStyle";
+
+        /// <summary>
+        /// Identifier for the bold striked-through action style.
+        /// </summary>
+        public const string ActionBoldStrikedThroughStyleId = "ActionBoldStrikedThroughStyle";
+
+        /// <summary>
+        /// Identifier for the striked-through action style.
+        /// </summary>
+        public const string ActionStrikedThroughStyleId = "ActionStrikedThroughStyle";
+
+        /// <summary>
+        /// The level at which the actions appear in the numbered list.
+        /// </summary>
+        public const int ActionLevelIndex = 3;
+
+        /// <summary>
         /// Identifier for the comment style.
         /// </summary>
         public const string CommentStyleId = "CommentStyle";
@@ -97,8 +132,6 @@
         public const string IndentedNationStyleId = "IndentedNationStyle";
 
         public const string AgendaReferenceStyleId = "AgendaReferenceStyle";
-
-        public const int ActionLevelIndex = 3;
 
         public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
 

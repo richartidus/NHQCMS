@@ -296,9 +296,9 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordParagraphWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordActionItemWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingActionItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingSectionHeaderWriter.cs" />
