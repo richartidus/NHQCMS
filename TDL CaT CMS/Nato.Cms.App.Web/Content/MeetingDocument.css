@@ -52,6 +52,11 @@
     margin-bottom: 3px;
 }
 
+#meeting-document .actions li {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
 #meeting-document .bold {
     font-weight: bold;
 }
