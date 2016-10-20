@@ -57,12 +57,24 @@
     margin-bottom: 8px;
 }
 
+#meeting-document .actions li.action-item:before {
+    font-weight: bold;
+}
+
 #meeting-document .bold {
     font-weight: bold;
 }
 
-#meeting-document .strikethrough {
+#meeting-document .deleted {
+    color: green;
+}
+
+#meeting-document .discussed {
     text-decoration: line-through;
+}
+
+#meeting-document .revisited {
+    color: red;
 }
 
 #meeting-document .indent {
