@@ -31,7 +31,7 @@
 
                 <p>
                     <span class="indent">(@commentCount)</span>
-                    @commentParagraph
+                    @Html.Raw(commentParagraph)
                 </p>
             }
         }
@@ -155,23 +155,46 @@
                             {
                                 foreach (var actionItem in agendaItem.RecordActionItems)
                                 {
-                                    var actionClasses = "";
-                                    var actionPrefix = "";
+                                    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
+                                    var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";
+
+                                    var actionItemClasses = "";
+                                    var actionItemPrefix = "agreed <b>new</b>";
+                                    var actionItemPostfix = "to be <b>ESTABLISHED</b>";
+
                                     if (actionItem.Discussed)
                                     {
-                                        actionClasses += " strikethrough";
+                                        actionItemClasses += " strikethrough";
                                     }
-                                    if (actionItem.IsInitialRaising)
+                                    if (actionItem.IsInitialRaising == false)
                                     {
-                                        actionClasses += " bold";
-                                        actionPrefix = "New ";
+                                        actionItemClasses += " bold";
+                                        actionItemPrefix = "Note the Status of ";
+                                        actionItemPostfix = "";
                                     }
 
-                                    <li class="@actionClasses" id="@actionItem.FormattedNumber">
-                                        <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.FormattedNumber">
-                                            @actionPrefix @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
-                                        </a>
+                                    var actionees = "Nations and SCs";
+                                    if (actionItem.IncludeAllActionees == false)
+                                    {
+                                        actionees = string.Join(", ", actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                                    }
+
+                                    <li class="@actionItemClasses" id="@actionItem.FormattedNumber">
+                                        @Html.Raw(actionItemPrefix) @Html.Raw(actionItemName) @Html.Raw(actionItemPostfix)
+                                        <p>
+                                            <span class="indent">&nbsp;</span>@actionItem.Action
+                                        </p>
+                                        <p>
+                                            <span class="indent">&nbsp;</span>- @actionees
+                                            <br />
+                                            <span class="indent">&nbsp;</span>- @actionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                        </p>
                                     </li>
+
+                                    if (actionItem.CarriedOverFrom != null && actionItem.CarriedOverFrom.Deadline != actionItem.Deadline)
+                                    {
+                                        @PopulateComment($"agreed {actionItemName} to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of {actionItem.Deadline.Date.ToString("dd MMMM yyyy")}");
+                                    }
                                 }
                             }
                         </ol>
