@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDocumentPartialViewFactory"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work for interactionw with the database.</param>
+        /// <param name="unitOfWork">Unit of work for interactions with the database.</param>
         /// <param name="currentUser">Current user that is retrieving the view.</param>
         public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser)
         {

@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         public int RevisionId { get; set; }
 
         /// <summary>
-        /// Gets or sets the title of the <see cref="ChangeProposal"/> that the view model represents
+        /// Gets or sets the title of the <see cref="ChangeProposal"/> that the view model represents.
         /// </summary>
         [Required]
         public string Title { get; set; }

@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// </summary>
         /// <param name="viewModel">View model to construct the view model form.</param>
         /// <returns>Builder with the <see cref="UpdateChangeProposalDetailsViewModel"/> set to construct from. </returns>
-        public UpdateChangeProposalDetailsViewModelBuilder WithViewModel (UpdateChangeProposalDetailsViewModel viewModel)
+        public UpdateChangeProposalDetailsViewModelBuilder WithViewModel(UpdateChangeProposalDetailsViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;

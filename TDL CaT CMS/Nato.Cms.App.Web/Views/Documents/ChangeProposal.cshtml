@@ -102,13 +102,13 @@
         @if (Model.CanEditMetaData)
         {
             @Ajax.ModalLink(
-                            "Update Metadata",
-                            "Update Metadata",
-                            "UpdateDocumentDetailsModal",
-                            "Documents",
-                            new { id = Model.Id },
-                            new { @class = "btn btn-default", id = "updateMetadata" },
-                            AjaxModalSize.Large)
+                "Update Metadata",
+                "Update Metadata",
+                "UpdateDocumentDetailsModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-default", id = "updateMetadata" },
+                AjaxModalSize.Large)
         }
 
         @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
