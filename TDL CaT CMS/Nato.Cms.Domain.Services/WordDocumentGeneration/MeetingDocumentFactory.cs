@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {

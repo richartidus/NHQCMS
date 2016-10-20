@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 {
     /// <summary>
     /// Writer for <see cref="RecordReference"/>s.

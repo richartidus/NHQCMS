@@ -296,14 +296,14 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordParagraphWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingActionItemWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingActionWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingAgendaItemWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingSectionHeaderWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentBodyWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingAgendaItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingReferenceWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingSectionHeaderWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentFooterCreator.cs" />
     <Compile Include="WordDocumentGeneration\StandardNatoDocumentHeaderCreator.cs" />
   </ItemGroup>

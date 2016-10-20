@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 {
     /// <summary>
     /// Writers for a Record of Meeting.

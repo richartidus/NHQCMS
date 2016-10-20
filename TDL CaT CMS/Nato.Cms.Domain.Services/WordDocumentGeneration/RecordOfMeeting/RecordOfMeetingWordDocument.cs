@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 {
     /// <summary>
     /// Record of Meeting document writer.
@@ -78,10 +78,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting", AgendaDocumentStyleInformation.TitleStyleId));
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
 
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Held at {meeting.Location}", AgendaDocumentStyleInformation.TitleStyleId));
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(DateTimeExtensions.FormattedDateRange(meeting.Start, meeting.End), AgendaDocumentStyleInformation.TitleStyleId));
             WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
         }
