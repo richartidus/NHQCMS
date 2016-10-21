@@ -4,9 +4,8 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
     public class MovementRecordWordDocument : DocumentWriterBase
     {
@@ -27,10 +26,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
         public void WriteMovementRecord(XDocument movementRecord, UnitOfWork unitOfWork, bool withLinks)
         {
-            StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
-            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
-            StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
+            StandardDocumentFooterCreator footerCreator = new StandardDocumentFooterCreator();
+            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter("NATO UNCLASSIFIED"));
+            StandardDocumentHeaderCreator headerCreator = new StandardDocumentHeaderCreator();
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader("NATO UNCLASSIFIED", m_releasability));
 
             WordDocumentFacade.AppendStyle(
                 new Style(

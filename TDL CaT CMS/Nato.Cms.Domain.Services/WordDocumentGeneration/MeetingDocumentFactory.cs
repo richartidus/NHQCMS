@@ -54,9 +54,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <returns>Record of Meeting Word Document.</returns>
         public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, bool withHyperlinks = false)
         {
-            var documentName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Record of Meeting";
+            var documentName = $"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting";
             var wordDocument = new WordprocessingDocumentFacade();
-            var styler = new StandardAgendaWordDocumentStyler();
+            var styler = new StandardDocumentStyler();
             var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(
                 new RecordOfMeetingDocumentBodyWriterSetUpParameters
                 {

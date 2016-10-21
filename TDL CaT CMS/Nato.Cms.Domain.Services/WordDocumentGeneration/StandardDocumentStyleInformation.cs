@@ -1,9 +1,9 @@
-﻿namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
+﻿namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
     /// <summary>
     /// Static class containing important style information.
     /// </summary>
-    public static class AgendaDocumentStyleInformation
+    public static class StandardDocumentStyleInformation
     {
         /// <summary>
         /// The document numbering instance (for section headers, agenda items, references, actions).
@@ -76,6 +76,11 @@
         public const string ActionTitleStyleId = "ActionTitleStyle";
 
         /// <summary>
+        /// Identifier for the action style.
+        /// </summary>
+        public const string ActionStyleId = "ActionStyle";
+
+        /// <summary>
         /// Identifier for the bold action style.
         /// </summary>
         public const string ActionBoldStyleId = "ActionBoldStyle";
@@ -104,28 +109,5 @@
         /// The level at which the comments appear in the numbered list.
         /// </summary>
         public const int CommentLevelIndex = 0;
-
-
-        public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
-
-        public const string AgendaStrikeThroughReferenceStyleId = "StrikeThroughReference";
-
-        public const string NewAgendaStrikeThroughReferenceStyleId = "StrikeThroughBoldReference";
-
-        public const string NewActionStrikeThroughItemStyleId = "StrikeThroughBoldActionItemStyle";
-
-        public const string ActionStrikeThroughItemStyleId = "StrikeThroughActionItemStyle";
-
-        public const string IndentedNationStyleId = "IndentedNationStyle";
-
-        public const string AgendaReferenceStyleId = "AgendaReferenceStyle";
-
-        public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
-
-        public const string NewAgendaReferenceStyleLinkId = "NewAgendaReferenceStyleLink";
-
-        public const string AgendaReferenceStyleLinkId = "AgendaReferenceStyleLink";
-
-        public const string NewAgendaItemStyleId = "NewAgendaItemStyle";
     }
 }

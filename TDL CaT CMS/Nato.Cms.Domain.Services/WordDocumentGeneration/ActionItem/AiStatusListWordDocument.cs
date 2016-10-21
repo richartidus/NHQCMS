@@ -33,10 +33,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         internal void WriteActionItemReport()
         {
             // set header and footer
-            StandardNatoDocumentFooterCreator footerCreator = new StandardNatoDocumentFooterCreator();
-            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
-            StandardNatoDocumentHeaderCreator headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_releasability));
+            StandardDocumentFooterCreator footerCreator = new StandardDocumentFooterCreator();
+            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter("NATO UNCLASSIFIED"));
+            StandardDocumentHeaderCreator headerCreator = new StandardDocumentHeaderCreator();
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader("NATO UNCLASSIFIED", m_releasability));
 
             WordDocumentFacade.AppendStyle(
                 new Style(

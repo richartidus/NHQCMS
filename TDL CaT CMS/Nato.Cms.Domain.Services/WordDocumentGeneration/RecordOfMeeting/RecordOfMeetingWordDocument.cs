@@ -2,8 +2,7 @@
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 {
@@ -20,7 +19,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         /// <summary>
         /// The document styler to use.
         /// </summary>
-        private readonly IWordDocumentStyler _styler;
+        private readonly IDocumentStyler _styler;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordOfMeetingWordDocument"/> class.
@@ -32,7 +31,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         public RecordOfMeetingWordDocument(
             string documentName,
             WordprocessingDocumentFacade wordDocument,
-            IWordDocumentStyler styler,
+            IDocumentStyler styler,
             RecordOfMeetingDocumentBodyWriter documentBodyWriter)
             : base(documentName, wordDocument)
         {
@@ -47,18 +46,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         internal void WriteRecordOfMeetingDocument(Meeting meeting)
         {
             // Set footer.
-            var footerCreator = new StandardNatoDocumentFooterCreator();
-            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
+            var footerCreator = new StandardDocumentFooterCreator();
+            WordDocumentFacade.AppendFooter(footerCreator.CreateFooter("NATO UNCLASSIFIED"));
 
             // Set hedaer.
-            var headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(meeting.Releasability.DisplayName));
+            var headerCreator = new StandardDocumentHeaderCreator();
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader("NATO UNCLASSIFIED", meeting.Releasability.DisplayName));
 
             // Append styles.
             _styler.AppendStylesToDocument(WordDocumentFacade);
 
             // Append numbering.
-            var numberStyler = new AgendaDocumentNumberingStyler();
+            var numberStyler = new StandardDocumentNumberingStyler();
             numberStyler.SetUpNumberingDefinitionsPart(WordDocumentFacade);
 
             // Write introduction text.
@@ -76,14 +75,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         {
             AddHeaderIntroductionTextForGroup(meeting.Group);
 
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting", AgendaDocumentStyleInformation.TitleStyleId));
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(DocumentName, StandardDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, StandardDocumentStyleInformation.TitleStyleId));
 
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Held at {meeting.Location}", AgendaDocumentStyleInformation.TitleStyleId));
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Held at {meeting.Location}", StandardDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, StandardDocumentStyleInformation.TitleStyleId));
 
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(DateTimeExtensions.FormattedDateRange(meeting.Start, meeting.End), AgendaDocumentStyleInformation.TitleStyleId));
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(DateTimeExtensions.FormattedDateRange(meeting.Start, meeting.End), StandardDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, StandardDocumentStyleInformation.TitleStyleId));
         }
 
         /// <summary>
@@ -99,8 +98,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             }
 
             // Add group details.
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(group.FullName ?? group.Name, AgendaDocumentStyleInformation.TitleStyleId));
-            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, AgendaDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(group.FullName ?? group.Name, StandardDocumentStyleInformation.TitleStyleId));
+            WordDocumentFacade.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle(string.Empty, StandardDocumentStyleInformation.TitleStyleId));
         }
     }
 }

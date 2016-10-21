@@ -1,12 +1,12 @@
 ﻿using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
     /// <summary>
     /// Responsible for adding the numbering styles to a document.
     /// </summary>
-    internal class AgendaDocumentNumberingStyler
+    internal class StandardDocumentNumberingStyler
     {
         /// <summary>
         /// The starting number for lists.
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             var documentAbstractNumbering = new AbstractNum();
 
             // Set the abstract numbering instance for the document numbering.
-            documentAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.DocumentNumberInstanceID;
+            documentAbstractNumbering.AbstractNumberId = StandardDocumentStyleInformation.DocumentNumberInstanceID;
 
             // Define the numbering levels.
             documentAbstractNumbering.AppendChild(CreateSectionHeaderLevel());
@@ -104,10 +104,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             var documentNumberInstance = new NumberingInstance();
 
-            documentNumberInstance.NumberID = AgendaDocumentStyleInformation.DocumentNumberInstanceID;
+            documentNumberInstance.NumberID = StandardDocumentStyleInformation.DocumentNumberInstanceID;
             documentNumberInstance.AbstractNumId = new AbstractNumId
             {
-                Val = AgendaDocumentStyleInformation.DocumentNumberInstanceID
+                Val = StandardDocumentStyleInformation.DocumentNumberInstanceID
             };
 
             return documentNumberInstance;
@@ -122,7 +122,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             var documentCommentsAbstractNumbering = new AbstractNum();
 
             // Set the abstract numbering instance for the document comments numbering.
-            documentCommentsAbstractNumbering.AbstractNumberId = AgendaDocumentStyleInformation.CommentNumberInstanceID;
+            documentCommentsAbstractNumbering.AbstractNumberId = StandardDocumentStyleInformation.CommentNumberInstanceID;
 
             // Define the numbering levels.
             documentCommentsAbstractNumbering.AppendChild(CreateCommentLevel());
@@ -138,10 +138,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             var documentCommentsNumberInstance = new NumberingInstance();
 
-            documentCommentsNumberInstance.NumberID = AgendaDocumentStyleInformation.CommentNumberInstanceID;
+            documentCommentsNumberInstance.NumberID = StandardDocumentStyleInformation.CommentNumberInstanceID;
             documentCommentsNumberInstance.AbstractNumId = new AbstractNumId
             {
-                Val = AgendaDocumentStyleInformation.CommentNumberInstanceID
+                Val = StandardDocumentStyleInformation.CommentNumberInstanceID
             };
 
             return documentCommentsNumberInstance;
@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Level CreateSectionHeaderLevel()
         {
             return CreateNumberingLevelHelper(
-                AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
+                StandardDocumentStyleInformation.SectionHeaderLevelIndex,
                 SectionHeadersNumberingFormat,
                 SectionHeadersNumberingType);
         }
@@ -166,7 +166,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Level CreateAgendaItemLevel()
         {
             return CreateNumberingLevelHelper(
-                AgendaDocumentStyleInformation.AgendaItemLevelIndex,
+                StandardDocumentStyleInformation.AgendaItemLevelIndex,
                 AgendaItemsNumberingFormat,
                 SectionHeadersNumberingType);
         }
@@ -178,7 +178,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Level CreateReferenceLevel()
         {
             return CreateNumberingLevelHelper(
-                AgendaDocumentStyleInformation.ReferenceLevelIndex,
+                StandardDocumentStyleInformation.ReferenceLevelIndex,
                 ReferencesNumberingFormat,
                 ReferencesNumberingType);
         }
@@ -190,7 +190,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Level CreateActionLevel()
         {
             return CreateNumberingLevelHelper(
-                AgendaDocumentStyleInformation.ActionLevelIndex,
+                StandardDocumentStyleInformation.ActionLevelIndex,
                 ActionsNumberingFormat,
                 ActionsNumberingType);
         }
@@ -202,7 +202,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Level CreateCommentLevel()
         {
             return CreateNumberingLevelHelper(
-                AgendaDocumentStyleInformation.CommentLevelIndex,
+                StandardDocumentStyleInformation.CommentLevelIndex,
                 CommentsNumberingFormat,
                 CommentsNumberingType);
         }

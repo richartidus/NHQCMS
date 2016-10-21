@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
@@ -11,7 +10,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     /// <summary>
     /// Writer for <see cref="RecordAction"/>s.
     /// </summary>
-    internal class RecordOfMeetingActionWriter : INatoReportContentWriter<RecordAction>
+    internal class RecordOfMeetingActionWriter : IDocumentContentWriter<RecordAction>
     {
         /// <summary>
         /// Generate the <see cref="RecordAction"/> paragraphs.
@@ -23,7 +22,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var actionParagraphs = new List<Paragraph>();
 
             // Add the action paragraph.
-            actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description, AgendaDocumentStyleInformation.ActionBoldStyleId));
+            actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description, StandardDocumentStyleInformation.ActionBoldStyleId));
 
             // Are there any comments for the section header?
             if (string.IsNullOrEmpty(reportAction.Comments) == false)
@@ -38,7 +37,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     // Add each comment paragaph, if its not empty.
                     if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
+                        actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, StandardDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }

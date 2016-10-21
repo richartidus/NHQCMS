@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
@@ -11,7 +10,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     /// <summary>
     /// Writer for <see cref="ReportSectionHeader"/>s.
     /// </summary>
-    internal class RecordOfMeetingSectionHeaderWriter : INatoReportContentWriter<ReportSectionHeader>
+    internal class RecordOfMeetingSectionHeaderWriter : IDocumentContentWriter<ReportSectionHeader>
     {
         /// <summary>
         /// Generate the <see cref="ReportSectionHeader"/> paragraphs.
@@ -23,7 +22,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var sectionHeadeParagraphs = new List<Paragraph>();
 
             // Add the section header paragraph.
-            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), AgendaDocumentStyleInformation.SectionHeaderStyleId));
+            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), StandardDocumentStyleInformation.SectionHeaderStyleId));
 
             // Are there any comments for the section header?
             if (string.IsNullOrEmpty(reportSectionHeader.FreeText) == false)
@@ -38,7 +37,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     // Add each comment paragaph, if its not empty.
                     if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
+                        sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, StandardDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }

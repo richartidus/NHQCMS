@@ -8,7 +8,6 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
@@ -16,7 +15,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     /// <summary>
     /// Writer for <see cref="RecordActionItem"/>s.
     /// </summary>
-    internal class RecordOfMeetingActionItemWriter : INatoReportContentWriter<RecordActionItem>
+    internal class RecordOfMeetingActionItemWriter : IDocumentContentWriter<RecordActionItem>
     {
         /// <summary>
         /// The document to populate.
@@ -54,7 +53,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var actionItemPostfixRun = new Run();
 
             // Update values if this is a new action item.
-            var actionItemDetailStyleId = AgendaDocumentStyleInformation.ActionItemDetailBoldStyleId;
+            var actionItemDetailStyleId = StandardDocumentStyleInformation.ActionItemDetailBoldStyleId;
             if (recordActionItem.IsInitialRaising)
             {
                 actionItemPrefixRun = new Run(
@@ -67,7 +66,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     new Run(new Text("ESTABLISHED")));
 
                 // Action item detail does not need to be bold.
-                actionItemDetailStyleId = AgendaDocumentStyleInformation.ActionItemDetailStyleId;
+                actionItemDetailStyleId = StandardDocumentStyleInformation.ActionItemDetailStyleId;
             }
 
             // Create default action iten name run.
@@ -92,7 +91,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var actionItemTitleParagraph = new Paragraph(actionItemPrefixRun, CreateTextSpace(), actionItemNameRun, CreateTextSpace(), actionItemPostfixRun);
             actionItemTitleParagraph.ParagraphProperties = new ParagraphProperties
             {
-                ParagraphStyleId = new ParagraphStyleId { Val = AgendaDocumentStyleInformation.ActionBoldStyleId }
+                ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.ActionBoldStyleId }
             };
             actionItemParagraphs.Add(actionItemTitleParagraph);
 

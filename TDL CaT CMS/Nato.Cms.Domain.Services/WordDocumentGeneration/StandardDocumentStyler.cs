@@ -1,14 +1,14 @@
 ﻿using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
     /// <summary>
     /// Defines all the <see cref="Style"/>s for the standard document.
     /// </summary>
-    internal class StandardAgendaWordDocumentStyler : IWordDocumentStyler
+    internal class StandardDocumentStyler : IDocumentStyler
     {
         /// <summary>
         /// Appends the <see cref="Style"/>s to the document.
@@ -27,22 +27,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             document.AppendStyle(CreateReferenceStrikeThroughStyle());
             document.AppendStyle(CreateActionTitleStyle());
             document.AppendStyle(CreateActionStyle());
+            document.AppendStyle(CreateActionBoldStyle());
             document.AppendStyle(CreateActionItemDetailStyle());
             document.AppendStyle(CreateActionItemDetailBoldStyle());
             document.AppendStyle(CreateCommentStyle());
-
-            document.AppendStyle(CreateMeetingActionStyle());
-            document.AppendStyle(CreateAgendaReferenceStyle());
-            document.AppendStyle(CreateAgendaStrikeThroughReferenceStyle());
-            document.AppendStyle(CreateNewAgendaStrikeThroughReferenceStyle());
-            document.AppendStyle(CreateNewAgendaReferenceStyle());
-            document.AppendStyle(CreateNewAgendaStyle());
-            document.AppendStyle(CreateBoldStrikeMeetingActionStyle());
-            document.AppendStyle(CreateStrikeMeetingActionStyle());
-            document.AppendStyle(IndentedNationStyle());
-            document.AppendStyle(CreateNewAgendaReferenceStyle());
-            document.AppendStyle(CreateAgendaReferenceStyleLink());
-            document.AppendStyle(NewAgendaReferenceStyleLink());
         }
 
         /// <summary>
@@ -82,10 +70,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             // Create the base style.
             var titleStyle = CreateStyleHelper(
-                AgendaDocumentStyleInformation.TitleStyleId,
+                StandardDocumentStyleInformation.TitleStyleId,
                 "Title Style",
                 "Arial",
-                "28");
+                "24");
 
             // Set bold.
             titleStyle.StyleRunProperties.AppendChild(new Bold());
@@ -103,9 +91,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateSectionHeaderStyle()
         {
             var sectionHeaderStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.SectionHeaderLevelIndex,
-                AgendaDocumentStyleInformation.SectionHeaderStyleId,
+                StandardDocumentStyleInformation.DocumentNumberInstanceID,
+                StandardDocumentStyleInformation.SectionHeaderLevelIndex,
+                StandardDocumentStyleInformation.SectionHeaderStyleId,
                 "Section Header Style",
                 "Arial",
                 "28",
@@ -123,9 +111,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateAgendaItemStyle()
         {
             var agendaItemStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.AgendaItemLevelIndex,
-                AgendaDocumentStyleInformation.AgendaItemStyleId,
+                StandardDocumentStyleInformation.DocumentNumberInstanceID,
+                StandardDocumentStyleInformation.AgendaItemLevelIndex,
+                StandardDocumentStyleInformation.AgendaItemStyleId,
                 "Agenda Item Style",
                 "Arial",
                 "24",
@@ -144,7 +132,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             // Create the base style.
             var referenceTitleStyle = CreateStyleHelper(
-                AgendaDocumentStyleInformation.ReferenceTitleStyleId,
+                StandardDocumentStyleInformation.ReferenceTitleStyleId,
                 "Reference Title Style",
                 "Arial",
                 "24");
@@ -168,8 +156,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateBaseReferenceStyle(string styleIdentifier, string styleName)
         {
             var referenceStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ReferenceLevelIndex,
+                StandardDocumentStyleInformation.DocumentNumberInstanceID,
+                StandardDocumentStyleInformation.ReferenceLevelIndex,
                 styleIdentifier,
                 styleName,
                 "Arial",
@@ -188,7 +176,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for references.</returns>
         private Style CreateReferenceStyle()
         {
-            return CreateBaseReferenceStyle(AgendaDocumentStyleInformation.ReferenceStyleId, "Reference Style");
+            return CreateBaseReferenceStyle(StandardDocumentStyleInformation.ReferenceStyleId, "Reference Style");
         }
 
         /// <summary>
@@ -197,9 +185,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for bold references.</returns>
         private Style CreateReferenceBoldStyle()
         {
-            var referenceBoldStyle = CreateBaseReferenceStyle(AgendaDocumentStyleInformation.ReferenceBoldStyleId, "Reference Bold Style");
+            var referenceBoldStyle = CreateBaseReferenceStyle(StandardDocumentStyleInformation.ReferenceBoldStyleId, "Reference Bold Style");
             referenceBoldStyle.StyleRunProperties.AppendChild(new Bold());
-            referenceBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ReferenceStyleId };
+            referenceBoldStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.ReferenceStyleId };
             return referenceBoldStyle;
         }
 
@@ -209,10 +197,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for bold striked-through references.</returns>
         private Style CreateReferenceBoldStrikeThroughStyle()
         {
-            var referenceBoldStyle = CreateBaseReferenceStyle(AgendaDocumentStyleInformation.ReferenceBoldStrikedThroughStyleId, "Reference Bold Striked-Through Style");
+            var referenceBoldStyle = CreateBaseReferenceStyle(StandardDocumentStyleInformation.ReferenceBoldStrikedThroughStyleId, "Reference Bold Striked-Through Style");
             referenceBoldStyle.StyleRunProperties.AppendChild(new Bold());
             referenceBoldStyle.StyleRunProperties.AppendChild(new Strike());
-            referenceBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ReferenceStyleId };
+            referenceBoldStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.ReferenceStyleId };
             return referenceBoldStyle;
         }
 
@@ -222,9 +210,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for striked-through references.</returns>
         private Style CreateReferenceStrikeThroughStyle()
         {
-            var referenceBoldStyle = CreateBaseReferenceStyle(AgendaDocumentStyleInformation.ReferenceStrikedThroughStyleId, "Reference Striked-Through Style");
+            var referenceBoldStyle = CreateBaseReferenceStyle(StandardDocumentStyleInformation.ReferenceStrikedThroughStyleId, "Reference Striked-Through Style");
             referenceBoldStyle.StyleRunProperties.AppendChild(new Strike());
-            referenceBoldStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ReferenceStyleId };
+            referenceBoldStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.ReferenceStyleId };
             return referenceBoldStyle;
         }
 
@@ -236,7 +224,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         {
             // Create the base style.
             var actionTitleStyle = CreateStyleHelper(
-                AgendaDocumentStyleInformation.ActionTitleStyleId,
+                StandardDocumentStyleInformation.ActionTitleStyleId,
                 "Action Title Style",
                 "Arial",
                 "24");
@@ -252,22 +240,44 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for actions.
+        /// Generates a base <see cref="Style"/> for actions.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for actions.</returns>
-        private Style CreateActionStyle()
+        /// <param name="styleIdentifier">The <see cref="Style"/> identifier.</param>
+        /// <param name="styleName">The <see cref="Style"/> name.</param>
+        /// <returns>The base <see cref="Style"/> for actions.</returns>
+        private Style CreateBaseActionStyle(string styleIdentifier, string styleName)
         {
-            var actionBoldStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ActionLevelIndex,
-                AgendaDocumentStyleInformation.ActionBoldStyleId,
-                "Action Style",
+            var actionStyle = CreateNumberedStyleHelper(
+                StandardDocumentStyleInformation.DocumentNumberInstanceID,
+                StandardDocumentStyleInformation.ActionLevelIndex,
+                styleIdentifier,
+                styleName,
                 "Arial",
                 "24",
                 1.25,
                 WordprocessingMLHelper.PointToCemtimetre(6.0),
                 WordprocessingMLHelper.PointToCemtimetre(6.0));
+            return actionStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for actions.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for actions.</returns>
+        private Style CreateActionStyle()
+        {
+            return CreateBaseActionStyle(StandardDocumentStyleInformation.ActionStyleId, "Action Style");
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for bold actions.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for bold actions.</returns>
+        private Style CreateActionBoldStyle()
+        {
+            var actionBoldStyle = CreateBaseActionStyle(StandardDocumentStyleInformation.ActionBoldStyleId, "Action Bold Style");
             actionBoldStyle.StyleRunProperties.AppendChild(new Bold());
+            actionBoldStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.ActionStyleId };
             return actionBoldStyle;
         }
 
@@ -308,7 +318,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for action item details.</returns>
         private Style CreateActionItemDetailStyle()
         {
-            return CreateBaseActionItemDetailStyle(AgendaDocumentStyleInformation.ActionItemDetailStyleId, "Action Item Detail Style");
+            return CreateBaseActionItemDetailStyle(StandardDocumentStyleInformation.ActionItemDetailStyleId, "Action Item Detail Style");
         }
 
         /// <summary>
@@ -317,9 +327,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// <returns>The <see cref="Style"/> for bold action item details.</returns>
         private Style CreateActionItemDetailBoldStyle()
         {
-            var actionItemDetailStyle = CreateBaseActionItemDetailStyle(AgendaDocumentStyleInformation.ActionItemDetailBoldStyleId, "Action Item Detail Bold Style");
+            var actionItemDetailStyle = CreateBaseActionItemDetailStyle(StandardDocumentStyleInformation.ActionItemDetailBoldStyleId, "Action Item Detail Bold Style");
             actionItemDetailStyle.StyleRunProperties.AppendChild(new Bold());
-            actionItemDetailStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ActionItemDetailStyleId };
+            actionItemDetailStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.ActionItemDetailStyleId };
             return actionItemDetailStyle;
         }
 
@@ -330,9 +340,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private Style CreateCommentStyle()
         {
             var commentStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.CommentNumberInstanceID,
-                AgendaDocumentStyleInformation.CommentLevelIndex,
-                AgendaDocumentStyleInformation.CommentStyleId,
+                StandardDocumentStyleInformation.CommentNumberInstanceID,
+                StandardDocumentStyleInformation.CommentLevelIndex,
+                StandardDocumentStyleInformation.CommentStyleId,
                 "Comment Style",
                 "Arial",
                 "24",
@@ -340,191 +350,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 WordprocessingMLHelper.PointToCemtimetre(6.0),
                 WordprocessingMLHelper.PointToCemtimetre(0.0));
             return commentStyle;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <returns></returns>
-        private Style CreateAgendaReferenceStyle()
-        {
-            return CreateBaseAgendaReferenceStyle(
-                AgendaDocumentStyleInformation.AgendaReferenceStyleId,
-                "Agenda Reference Style");
-        }
-
-        private Style CreateAgendaStrikeThroughReferenceStyle()
-        {
-            var style =
-                CreateBaseAgendaReferenceStyle(
-                    AgendaDocumentStyleInformation.AgendaStrikeThroughReferenceStyleId,
-                    "Agenda Reference Style");
-            style.StyleRunProperties.AppendChild<Italic>(new Italic());
-
-            return style;
-        }
-
-        /// <summary>
-        /// References added during the meeting period should appear bold this style should be applied to those instead of the normal agenda reference style.
-        /// </summary>
-        /// <returns></returns>
-        private Style CreateNewAgendaReferenceStyle()
-        {
-            Style newReferenceStyle = new Style();
-
-            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaReferenceStyleLinkId;
-            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
-            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
-
-            // add bold property
-            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
-            newReferenceStyle.StyleRunProperties.Color = new Color { Val = "242990" };
-            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
-            return newReferenceStyle;
-        }
-
-        /// <summary>
-        /// References added during the meeting period should appear bold this style should be applied to those instead of the normal agenda reference style.
-        /// </summary>
-        /// <returns></returns>
-        private Style CreateAgendaReferenceStyleLink()
-        {
-            Style newReferenceStyle = new Style();
-
-            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.AgendaReferenceStyleLinkId;
-            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
-            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
-            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
-            newReferenceStyle.StyleRunProperties.Color = new Color { Val = "242990" };
-
-            return newReferenceStyle;
-        }
-
-        private Style NewAgendaReferenceStyleLink()
-        {
-            Style newReferenceStyle = new Style();
-
-            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaReferenceStyleId;
-            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
-            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
-
-            // add bold property
-            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
-            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
-            return newReferenceStyle;
-        }
-
-        private Style CreateNewAgendaStrikeThroughReferenceStyle()
-        {
-            Style newReferenceStyle = new Style();
-
-            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaStrikeThroughReferenceStyleId;
-            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Reference Style" };
-            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.AgendaReferenceStyleId };
-
-            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
-            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
-            newReferenceStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
-            newReferenceStyle.StyleRunProperties.Color = new Color { Val = "000000" };
-            return newReferenceStyle;
-        }
-
-        private Style CreateNewAgendaStyle()
-        {
-            Style newReferenceStyle = new Style();
-
-            newReferenceStyle.StyleId = AgendaDocumentStyleInformation.NewAgendaItemStyleId;
-            newReferenceStyle.StyleName = new StyleName { Val = "New Agenda Style" };
-            newReferenceStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
-
-            // add bold property
-            newReferenceStyle.StyleRunProperties = new StyleRunProperties();
-            newReferenceStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
-            return newReferenceStyle;
-        }
-
-        private Style IndentedNationStyle()
-        {
-            Style indentStyle = new Style();
-            indentStyle.StyleName = new StyleName { Val = "Nation Style" };
-            indentStyle.StyleId = AgendaDocumentStyleInformation.IndentedNationStyleId;
-
-            indentStyle.StyleParagraphProperties = new StyleParagraphProperties();
-            indentStyle.StyleParagraphProperties.AppendChild<Indentation>(new Indentation() { Start = "720" });
-
-            return indentStyle;
-        }
-
-        private Style CreateBaseAgendaReferenceStyle(string referenceStyleID, string referenceStyleName)
-        {
-            Style referenceBaseStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ReferenceLevelIndex,
-                referenceStyleID,
-                referenceStyleName,
-                "Arial",
-                "24",
-                1.25,
-                0.1,
-                0.1);
-            referenceBaseStyle.StyleRunProperties.Color = new Color { Val = "000000" };
-            referenceBaseStyle.StyleRunProperties.AppendChild(new Italic());
-            return referenceBaseStyle;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <returns></returns>
-        private Style CreateMeetingActionStyle()
-        {
-            Style meetingActionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ActionLevelIndex,
-                AgendaDocumentStyleInformation.ExistingAgendaItemStyleId,
-                "Meeting Action Style",
-                "Arial",
-                "24",
-                1.25,
-                0.1,
-                0.1);
-            meetingActionStyle.StyleRunProperties.Color = new Color { Val = "000000" };
-            return meetingActionStyle;
-        }
-
-        private Style CreateBoldStrikeMeetingActionStyle()
-        {
-            Style meetingActionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ActionLevelIndex,
-                AgendaDocumentStyleInformation.NewActionStrikeThroughItemStyleId,
-                "Meeting Action Style",
-                "Arial",
-                "24",
-                1.25,
-                0.1,
-                0.1);
-            meetingActionStyle.StyleRunProperties.AppendChild<Bold>(new Bold());
-            meetingActionStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
-            meetingActionStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
-            return meetingActionStyle;
-        }
-
-        private Style CreateStrikeMeetingActionStyle()
-        {
-            Style meetingActionStyle = CreateNumberedStyleHelper(
-                AgendaDocumentStyleInformation.DocumentNumberInstanceID,
-                AgendaDocumentStyleInformation.ActionLevelIndex,
-                AgendaDocumentStyleInformation.ActionStrikeThroughItemStyleId,
-                "Meeting Action Style",
-                "Arial",
-                "24",
-                1.25,
-                0.1,
-                0.1);
-            meetingActionStyle.StyleRunProperties.AppendChild<Strike>(new Strike());
-            meetingActionStyle.BasedOn = new BasedOn { Val = AgendaDocumentStyleInformation.ExistingAgendaItemStyleId };
-            return meetingActionStyle;
         }
 
         /// <summary>

@@ -6,7 +6,6 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
@@ -14,7 +13,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     /// <summary>
     /// Writer for <see cref="RecordReference"/>s.
     /// </summary>
-    internal class RecordOfMeetingReferenceWriter : INatoReportContentWriter<RecordReference>
+    internal class RecordOfMeetingReferenceWriter : IDocumentContentWriter<RecordReference>
     {
         /// <summary>
         /// The document to populate.
@@ -62,7 +61,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     // Add each comment paragaph, if its not empty.
                     if (string.IsNullOrWhiteSpace(paragraph) == false)
                     {
-                        referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, AgendaDocumentStyleInformation.CommentStyleId));
+                        referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, StandardDocumentStyleInformation.CommentStyleId));
                     }
                 }
             }
@@ -80,22 +79,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var referenceParagraph = default(Paragraph);
 
             // Bold if this is a new reference.
-            var referenceStyleId = AgendaDocumentStyleInformation.ReferenceStyleId;
+            var referenceStyleId = StandardDocumentStyleInformation.ReferenceStyleId;
             if (reportReference.IsInitialRaising)
             {
-                referenceStyleId = AgendaDocumentStyleInformation.ReferenceBoldStyleId;
+                referenceStyleId = StandardDocumentStyleInformation.ReferenceBoldStyleId;
 
                 // Bold and Striked-through if reference is not to be carried over as well.
                 if (reportReference.State == AgendaItemElementState.Closed)
                 {
-                    referenceStyleId = AgendaDocumentStyleInformation.ReferenceBoldStrikedThroughStyleId;
+                    referenceStyleId = StandardDocumentStyleInformation.ReferenceBoldStrikedThroughStyleId;
                 }
             }
 
             // Striked-through if reference is not to be carried over.
             else if (reportReference.State == AgendaItemElementState.Closed)
             {
-                referenceStyleId = AgendaDocumentStyleInformation.ReferenceStrikedThroughStyleId;
+                referenceStyleId = StandardDocumentStyleInformation.ReferenceStrikedThroughStyleId;
             }
 
             // Create the default paragraph.
