@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 StandardDocumentStyleInformation.SectionHeaderStyleId,
                 "Section Header Style",
                 "Arial",
-                "28",
+                "24",
                 1.25,
                 WordprocessingMLHelper.PointToCemtimetre(18.0),
                 WordprocessingMLHelper.PointToCemtimetre(6.0));

@@ -1,48 +1,32 @@
-﻿<script>
-    (function() {
-        $(document).ready(function() {
-            var data = {
-                id: '@ViewBag.MeetingId'
-            };
+﻿@model Nato.Cms.App.Web.Models.MeetingDocument.MeetingDocumentViewModel
 
-            $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function (response) {
-                $('#action').empty().append(response);
-            }).done(scrollToElementFromHash);
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.AvailableMeetings)
+    </div>
 
-            $.getJSON('@Url.Action("GetMeetings", "MeetingDocument")', data, function(response) {
-                $.each(response, function(index, value) {
-                    var option = $("<option/>").val(value.Id).text(value.Number);
-                    $("#meetings").append(option);
-                });
-                $("#meetings").val(@ViewBag.MeetingId);
+    @if (Model.Meeting.Agenda != null)
+    {
+        <div class="pull-right">
+            @Html.ActionLink("Download As Word Document", "GetAgendaWordDocument", "MeetingDocument", new { id = @Model.Meeting.Id }, new { @class = "btn btn-primary" })
+        </div>
+    }
+</div>
 
-            });
+<hr />
 
-            $("#meetings").change(function() {
-                var url = '@Url.Action("Action", "MeetingDocument", new { id = string.Empty })' + "/" + $("#meetings :selected").val();
+<div id="action">
+    @{ Html.RenderPartial("_AgendaDocument", Model.Meeting.Agenda, new ViewDataDictionary()); }
+</div>
+
+<script>
+    (function () {
+        $(document).ready(function () {
+            $("#MeetingId").change(function () {
+                var url = '@Url.Action("Action", "MeetingDocument", new { id = string.Empty })' + "/" + $("#MeetingId").val();
                 window.location.href = url;
             });
         });
+
     }());
-
-    function scrollToElementFromHash() {
-        ///<summary>Scroll to the element id provided by the hash.</summary>
-        var url = window.location.href;
-        var hash = url.substring(url.indexOf("#") + 1);
-        document.getElementById(hash).scrollIntoView(true);
-    }
 </script>
-
-<div>
-    <div id="meeting" class="pull-left">
-        Meeting Archive: <select id="meetings"></select>
-    </div>
-
-    <div class="pull-right">
-        @Html.ActionLink("Download As Word Document", "GetAgendaWordDocument", "MeetingDocument", new { id = @ViewBag.MeetingId }, new { @class = "btn btn-primary" })
-    </div>
-</div>
-
-<div id="action">
-
-</div>
