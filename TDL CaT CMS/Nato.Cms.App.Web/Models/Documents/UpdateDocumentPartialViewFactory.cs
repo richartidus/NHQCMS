@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             if (document == null)
             {
-                throw new ArgumentNullException(nameof(document), "Change Proposal cannot be null.");
+                throw new ArgumentNullException(nameof(document), "Document cannot be null.");
             }
 
             var partialViewToReturn = default(ViewDto);
