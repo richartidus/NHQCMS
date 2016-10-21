@@ -1,0 +1,99 @@
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Models.Calendar;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+
+namespace Nato.Cms.App.Web.Tests.Models.Calendar
+{
+    /// <summary>
+    /// Tests for the <see cref="MeetingCalendarEvent"/> class.
+    /// </summary>
+    [TestClass]
+    public class MeetingCalendarEventTests
+    {
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is provided as a
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenNull_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var meetingEvent = new MeetingCalendarEvent(null);
+                Assert.Fail(nameof(ArgumentNullException), "Argument Null Exception not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("meeting", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.Id"/> is set when a <see cref="Meeting"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsMeetingIdAsEventId()
+        {
+            const int meetingId = 6;
+            var meeting = MeetingModels.GetValidMeeting(meetingId);
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meetingId, meetingEvent.Id);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.Location"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsLocationAsLocation()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meeting.Location, meetingEvent.Location);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.StartTime"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsStartTimeAsStartTime()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meeting.Start, meetingEvent.StartTime);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.EndTime"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsEndTimeAsEndTime()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meeting.End, meetingEvent.EndTime);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.EventType"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsEventType()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(CalendarEventType.Meeting, meetingEvent.EventType);
+        }
+    }
+}
