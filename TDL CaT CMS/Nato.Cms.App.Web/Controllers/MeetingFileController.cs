@@ -306,17 +306,10 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
         {
-            var document = GetRepository<Meeting>().Get(meetingId).Agenda;
-            if (document != null)
+            var meeting = GetRepository<Meeting>().Get(meetingId);
+            if (meeting.Agenda != null)
             {
-                document.SectionHeaders = GetAgendaSectionHeaders(meetingId).ToList();
-                var meetingActionItem = GetRepository<AgendaActionItem>().Get()
-                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meetingId);
-                AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateStandardAgendaDocument(
-                    document,
-                    GetReleasability(meetingId),
-                    meetingActionItem,
-                    true);
+                AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateAgendaWordDocument(meeting, true);
                 string agendaLocationInZip = string.Format(
                     @"{0}\{1}.docx",
                     MeetingZipDirectoryStructure.AgendaDirectory_Agenda,
@@ -324,12 +317,9 @@ namespace Nato.Cms.App.Web.Controllers
                 zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
 
                 // Add Record of Meeting to the Zip file
-                if (document.IsClosed)
+                if (meeting.Agenda.IsClosed)
                 {
-                    var meeting = GetRepository<Meeting>().Get(meetingId);
-                    var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(
-                        meeting,
-                        true);
+                    var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, true);
                     string reportLocationInZip = string.Format(
                         @"{0}\{1}.docx",
                         MeetingZipDirectoryStructure.AgendaDirectory_Record,
@@ -477,15 +467,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return GetRepository<Agenda>()
                 .Get(a => a.Meeting.Id == id).FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Gets an Agenda from the database where the Agenda is for the given Meeting.
-        /// </summary>
-        private IEnumerable<SectionHeader> GetAgendaSectionHeaders(int meetingId)
-        {
-            return GetRepository<SectionHeader>()
-                .Get(sh => sh.Agenda.Meeting.Id == meetingId);
         }
 
         /// <summary>
