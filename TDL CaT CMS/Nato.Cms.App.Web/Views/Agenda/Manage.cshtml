@@ -1,6 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.AgendaViewModel
+
 @{
-    ViewBag.Title = "Manage Meeting Agenda";
+    ViewBag.Title = "Meeting Agenda Management";
 }
 
 <script>
@@ -78,42 +79,30 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
+<header class="clearfix">
+    <h2 class="pull-left">Meeting Agenda Management</h2>
 
-<div class="row-fluid">
-    <div id="ErrorMessage"></div>
-
-    <header>
-        <h2 class="pull-left">Manage Agenda for @Model.Group_Name Meeting: @Model.Section_Header_Meeting_Number</h2>
+    <div class="btn-toolbar pull-right">
+        @Html.ActionLink("Download Meeting Agenda", "GetAgendaWordDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
+        @Html.ActionLink("View Meeting Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
 
         @if (Model.IsAgendaClosedAndAgreed)
         {
-            @Html.ActionLink("View Report", "Index", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-success pull-right reportButton" })
+            @Html.ActionLink("Manage Record of Meeting", "Index", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-success quickReportButtons" })
         }
-        else
+        else if(Model.CanAgendaBeAgreed)
         {
-            <div id="agreeTheAgendaButton" hidden>
-                <button class="pull-right btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> </button>
-            </div>
+            <button class="btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok"></span></button>
         }
-    </header>
-    <br/>
-    <br/>
-    <br/>
-
-
-    <div class="panel panel-default">
-        <div class="panel-heading">
-            <h3 class="panel-title">Quick Reports</h3>
-        </div>
-        <div class="panel-body">
-            @Html.ActionLink("View Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
-
-            @Html.ActionLink("Download Agenda Document", "GetAgendaWordDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
-        </div>
     </div>
+</header>
+
+<hr />
+
+<div class="row">
+    <div id="ErrorMessage"></div>
 
     <div class="col-sm-8" id="manageWindow">
-
         @{
             Html.RenderPartial("_SectionHeaders");
             Html.RenderPartial("_AgendaItems");
@@ -137,22 +126,6 @@
 
     </div>
 </div>
-
-<script>
-    (function() {
-        var postData = {
-            id: '@Model.MeetingId'
-        };
-        $.getJSON('@Url.Action("CanAgendaBeAgreed", "AgreeAgenda")', postData, function(response) {
-            if (response.AgendaCanBeAgreed) {
-                $('#agreeTheAgendaButton').show();
-            } else {
-                $('#agreeTheAgendaButton').hide();
-            };
-        });
-    }());
-</script>
-
 
 <div class="col-sm-4" id="previewWindow">
 

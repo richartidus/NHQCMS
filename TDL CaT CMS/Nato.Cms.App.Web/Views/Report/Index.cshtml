@@ -1,6 +1,10 @@
 ﻿@using Nato.Cms.Domain.Repositories.Constants
 @model Nato.Cms.App.Web.Models.ReportViewModel
 
+@{
+    ViewBag.Title = "Record of the Meeting Management";
+}
+
 @Scripts.Render("~/bundles/jqueryval")
 
 <!--Modals-->
@@ -93,26 +97,24 @@
 </script>
 <!--End Template for the Agenda Item-->
 
-<h2>Record of Meeting </h2>
+<header class="clearfix">
+    <h2 class="pull-left">Record of the Meeting Management</h2>
+
+    <div class="btn-toolbar pull-right">
+        @Html.ActionLink("Download Record of Meeting", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
+        @Html.ActionLink("View Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
+    </div>
+</header>
+
+<hr />
+
 <!--Repose Exception Messages end up here.-->
 <div id="reportSectionHeaderException" class="alert alert-warning" role="alert"></div>
-
-
-<div class="panel panel-default">
-    <div class="panel-heading">
-        <h3 class="panel-title">Quick Reports</h3>
-    </div>
-    <div class="panel-body">
-        @Html.ActionLink("View Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
-        @Html.ActionLink("Download Word Document", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
-    </div>
-</div>
-
-
 
 <div class="row">
 
     <div class="col-md-8" id="manageWindow">
+
         <!--======================================================================================-->
         <!--             Contains all the DOM elements to do with the Section Header.             -->
         <!------------------------------------------------------------------------------------------>
