@@ -33,10 +33,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Get the calendar for the CMS instance.
         /// </summary>
+        /// <returns>View for showing a calendar.</returns>
         [HttpGet]
-        public void Index()
+        public ActionResult Index()
         {
             _calendarService.CreateCalendar();
+
+            return View();
+        }
+
+        /// <summary>
+        /// Retrieve the data for the Calendar.
+        /// </summary>
+        /// <returns>Json data for the Calendar.</returns>
+        public JsonResult GetCalendarData()
+        {
+            return Json(new { });
         }
     }
 }
