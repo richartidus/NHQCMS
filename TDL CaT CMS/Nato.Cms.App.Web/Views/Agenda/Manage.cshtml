@@ -51,7 +51,7 @@
     };
 
     function getPreview() {
-        $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function(response) {
+        $.get('@Url.Action("GetAgendaPartial", "MeetingDocument")', data, function(response) {
             $('#previewWindow').empty().append(response);
         });
     };
@@ -83,8 +83,8 @@
     <h2 class="pull-left">Meeting Agenda Management</h2>
 
     <div class="btn-toolbar pull-right">
-        @Html.ActionLink("Download Meeting Agenda", "GetAgendaWordDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
-        @Html.ActionLink("View Meeting Agenda", "Action", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
+        @Html.ActionLink("Download Meeting Agenda", "GetAgendaDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
+        @Html.ActionLink("View Meeting Agenda", "Agenda", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
 
         @if (Model.IsAgendaClosedAndAgreed)
         {

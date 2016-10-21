@@ -8,7 +8,7 @@
     @if (Model.Meeting.Agenda != null)
     {
         <div class="pull-right">
-            @Html.ActionLink("Download As Word Document", "GetAgendaWordDocument", "MeetingDocument", new { id = @Model.Meeting.Id }, new { @class = "btn btn-primary" })
+            @Html.ActionLink("Download As Word Document", "GetAgendaDocument", "MeetingDocument", new { id = @Model.Meeting.Id }, new { @class = "btn btn-primary" })
         </div>
     }
 </div>
@@ -23,7 +23,7 @@
     (function () {
         $(document).ready(function () {
             $("#MeetingId").change(function () {
-                var url = '@Url.Action("Action", "MeetingDocument", new { id = string.Empty })' + "/" + $("#MeetingId").val();
+                var url = '@Url.Action("Agenda", "MeetingDocument", new { id = string.Empty })' + "/" + $("#MeetingId").val();
                 window.location.href = url;
             });
         });

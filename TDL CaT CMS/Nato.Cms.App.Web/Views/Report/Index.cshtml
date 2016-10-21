@@ -369,7 +369,7 @@
             id: '@Model.MeetingId'
         };
 
-        $.get('@Url.Action("GetRecordOfMeetingDocumentPartial", "MeetingDocument")', data, function (response) {
+        $.get('@Url.Action("GetRecordOfMeetingPartial", "MeetingDocument")', data, function (response) {
             $('#previewWindow').empty().append(response);
         });
     };

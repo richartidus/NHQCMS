@@ -29,6 +29,110 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Generates and downloads the Agenda HTML view, with navigation options.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
+        /// <returns>The generated Agenda HTML view, with navigation options.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult Agenda(int id)
+        {
+            var returnResult = default(ActionResult);
+
+            var meeting = GetRepository<Meeting>().Get(id);
+            if (meeting != null)
+            {
+                var viewModel = new MeetingDocumentViewModel
+                {
+                    MeetingId = meeting.Id,
+                    Meeting = meeting,
+                    AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
+                };
+                returnResult = View("Agenda", viewModel);
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                returnResult = errorView.ErrorViewResult;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Determines the current Agenda to show for the <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id">The <see cref="Group"/> to lookup.</param>
+        /// <returns>The current Agenda to show for the <see cref="Group"/>.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id")]
+        public ActionResult AgendaByGroup(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
+            {
+                // Default to showing the current meeting.
+                var defaultMeeting = group.CurrentMeeting;
+
+                // Does the current meeting not have an agenda, but we do have previous meetings instead?
+                if (defaultMeeting.Agenda == null && defaultMeeting.PreviousMeeting != null)
+                {
+                    // Attempt to default to the previous meeting instead, as this should have an agenda.
+                    defaultMeeting = defaultMeeting.PreviousMeeting;
+                }
+
+                return RedirectToAction("Agenda", "MeetingDocument", new { id = defaultMeeting.Id });
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = $"No Open Meetings for {group.Name}",
+                    Message = "There are no open meetings associated with this group."
+                };
+                return errorView.ErrorViewResult;
+            }
+        }
+
+        /// <summary>
+        /// Generates and downloads the Agenda HTML view.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
+        /// <returns>The generated Agenda HTML view.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult GetAgendaPartial(int id)
+        {
+            var agenda = GetRepository<Agenda>().Get(r => r.Meeting.Id == id).FirstOrDefault();
+            return PartialView("_AgendaDocument", agenda);
+        }
+
+        /// <summary>
+        /// Generates and downloads the Agenda word document.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to generate the document for.</param>
+        /// <returns>The generated Agenda word document.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult GetAgendaDocument(int id)
+        {
+            var meeting = GetRepository<Meeting>().Get(id);
+
+            var wordDocument = MeetingDocumentFactory.CreateAgendaWordDocument(meeting);
+
+            return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDocument.DocumentName + ".docx"
+            };
+        }
+
+        /// <summary>
         /// Generates and downloads the Record of Meeting HTML view, with navigation options.
         /// </summary>
         /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
@@ -107,7 +211,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The generated Record of Meeting HTML view.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult GetRecordOfMeetingDocumentPartial(int id)
+        public ActionResult GetRecordOfMeetingPartial(int id)
         {
             var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
             return PartialView("_RecordDocument", recordOfMeeting);
@@ -125,110 +229,6 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(id);
 
             var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting);
-
-            return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-            {
-                FileDownloadName = wordDocument.DocumentName + ".docx"
-            };
-        }
-
-        /// <summary>
-        /// Generates and downloads the Agenda HTML view, with navigation options.
-        /// </summary>
-        /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
-        /// <returns>The generated Agenda HTML view, with navigation options.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
-        [GroupSideBar("id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult Action(int id)
-        {
-            var returnResult = default(ActionResult);
-
-            var meeting = GetRepository<Meeting>().Get(id);
-            if (meeting != null)
-            {
-                var viewModel = new MeetingDocumentViewModel
-                {
-                    MeetingId = meeting.Id,
-                    Meeting = meeting,
-                    AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
-                };
-                returnResult = View("Action", viewModel);
-            }
-            else
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Meeting Not Found.",
-                    Message = "No Meeting could be found."
-                };
-                returnResult = errorView.ErrorViewResult;
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Determines the current Agenda to show for the <see cref="Group"/>.
-        /// </summary>
-        /// <param name="id">The <see cref="Group"/> to lookup.</param>
-        /// <returns>The current Agenda to show for the <see cref="Group"/>.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id")]
-        public ActionResult ActionByGroup(int id)
-        {
-            var group = GetRepository<Group>().Get(id);
-
-            // Does the group have a current meeting?
-            if (group.HasCurrentMeeting)
-            {
-                // Default to showing the current meeting.
-                var defaultMeeting = group.CurrentMeeting;
-
-                // Does the current meeting not have an agenda, but we do have previous meetings instead?
-                if (defaultMeeting.Agenda == null && defaultMeeting.PreviousMeeting != null)
-                {
-                    // Attempt to default to the previous meeting instead, as this should have an agenda.
-                    defaultMeeting = defaultMeeting.PreviousMeeting;
-                }
-
-                return RedirectToAction("Action", "MeetingDocument", new { id = defaultMeeting.Id });
-            }
-            else
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = $"No Open Meetings for {group.Name}",
-                    Message = "There are no open meetings associated with this group."
-                };
-                return errorView.ErrorViewResult;
-            }
-        }
-
-        /// <summary>
-        /// Generates and downloads the Agenda HTML view.
-        /// </summary>
-        /// <param name="id">The <see cref="Meeting"/> to generate the HTML view for.</param>
-        /// <returns>The generated Agenda HTML view.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult ActionPartial(int id)
-        {
-            var agenda = GetRepository<Agenda>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_AgendaDocument", agenda);
-        }
-
-        /// <summary>
-        /// Generates and downloads the Agenda word document.
-        /// </summary>
-        /// <param name="id">The <see cref="Meeting"/> to generate the document for.</param>
-        /// <returns>The generated Agenda word document.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult GetAgendaWordDocument(int id)
-        {
-            var meeting = GetRepository<Meeting>().Get(id);
-
-            var wordDocument = MeetingDocumentFactory.CreateAgendaWordDocument(meeting);
 
             return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {

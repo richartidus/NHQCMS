@@ -1247,7 +1247,7 @@
     <Content Include="Views\ImsHeaderLogo\New.cshtml" />
     <Content Include="Views\Logo\Index.cshtml" />
     <Content Include="Views\Logs\Index.cshtml" />
-    <Content Include="Views\MeetingDocument\Action.cshtml" />
+    <Content Include="Views\MeetingDocument\Agenda.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
     <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
     <Content Include="Views\MeetingDocument\_RecordDocument.cshtml" />
