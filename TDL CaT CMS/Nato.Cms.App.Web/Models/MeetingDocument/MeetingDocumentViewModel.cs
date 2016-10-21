@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocument
@@ -8,6 +9,22 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument
     /// </summary>
     public class MeetingDocumentViewModel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingDocumentViewModel"/> class.
+        /// </summary>
+        /// <param name="meeting">Meeting to construct the view model from.</param>
+        public MeetingDocumentViewModel(Meeting meeting)
+        {
+            if (meeting == null)
+            {
+                throw new ArgumentNullException(nameof(meeting), "Meeting cannot be null.");
+            }
+
+            MeetingId = meeting.Id;
+            Meeting = meeting;
+            AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
+        }
+
         /// <summary>
         /// Gets or sets selected <see cref="Meeting"/> identifer.
         /// </summary>
