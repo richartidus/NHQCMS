@@ -42,7 +42,6 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
         [TestInitialize]
         public void TestInitialize()
         {
-
             _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
                 .WithRepository(UnitOfWorkMocker.MockChangeProposalSetup)
                 .WithRepository(UnitOfWorkMocker.MockConfigItemSetup);
