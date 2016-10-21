@@ -47,7 +47,7 @@ namespace Nato.Cms.SharePoint
                 var fileCreationInformation = new FileCreationInformation
                 {
                     ContentStream = editableStream,
-                    Overwrite = false,
+                    Overwrite = true,
                     Url = SharePointFilenameValidator.GetValidSharePointFilename(fileName)
                 };
 
