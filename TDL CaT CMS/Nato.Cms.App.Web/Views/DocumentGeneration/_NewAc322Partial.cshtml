@@ -35,10 +35,26 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.TargetSubstructureId, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.PanelId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.TargetSubstructureId, Model.TargetSubstructures, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.TargetSubstructureId)
+                @Html.DropDownListFor(model => model.PanelId, Model.TargetSubstructures, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PanelId)
+            </div>
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.CapabilityTeamId, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.DropDownListFor(model => model.CapabilityTeamId, new List<SelectListItem>(), new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CapabilityTeamId)
+            </div>
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.SubordinateGroupId, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.DropDownListFor(model => model.SubordinateGroupId, new List<SelectListItem>(), new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.SubordinateGroupId)
             </div>
         </div>
 
@@ -87,6 +103,15 @@
 
     @(Html.GetEnums<TemplateType>())
     <script type="text/javascript">
+        /// <field name="panelInput" type="Object">jQuery object of the Panel input element.</field>
+        var panelInput;
+
+        /// <field name="capabilityTeamInput" type="Object">jQuery object of the Capability Team input element.</field>
+        var capabilityTeamInput;
+
+        /// <field name="subordinateGroupInput" type="Object">jQuery object of the Subordinate Group input element.</field>
+        var subordinateGroupInput;
+
         /// <field name="headerLogoInput" type="Object">jQuery object of the header logo input element.</field>
         var headerLogoInput;
 
@@ -98,7 +123,7 @@
 
         function onDocumentDetailsChange() {
             ///<summary>Sets the document number displayed if the populated fields allow it</summary>
-            if ($("#@Html.IdFor(model => model.SubType)").val() === "") {
+            if ($("#@Html.IdFor(model => model.PanelId)").val() === "" || $("#@Html.IdFor(model => model.SubType)").val() === "") {
                 $("#DocumentNumber").empty();
                 return;
             }
@@ -106,7 +131,7 @@
             var jsonData = {
                 Year: $("#@Html.IdFor(model => model.Year)").val(),
                 CaveatId: $("#@Html.IdFor(model => model.CommunityId)").val(),
-                TargetSubStructureId: $("#@Html.IdFor(model => model.TargetSubstructureId)").val(),
+                TargetSubStructureId: $("#@Html.IdFor(model => model.PanelId)").val(),
                 Type: $("#@Html.IdFor(model => model.SubType)").val()
             };
 
@@ -127,6 +152,98 @@
 
                 });
 
+        }
+
+        function onPanelChange() {
+            /// <summary>Event handler for when the Panel input is changed.</summary>
+
+            // Reset other header inputs since they both depend on the value of this input.
+            inputHelpers.hideInput(capabilityTeamInput);
+            inputHelpers.hideInput(subordinateGroupInput);
+
+            // Get the selected Panel ID. If not blank, prepare the Capability Team input.
+            var panelId = inputHelpers.getValueAsInt($(this));
+            if (isNaN(panelId) === false) {
+                populateChildGroupsDropDown(panelId, capabilityTeamInput);
+            }
+
+            // Update the document number preview.
+            onDocumentDetailsChange();
+        }
+
+        function onCapabilityTeamChange() {
+            /// <summary>Event handler for when the Capability Team input is changed.</summary>
+
+            // Reset Subordinate Group input, since it depends on the value of this input.
+            inputHelpers.hideInput(subordinateGroupInput);
+
+            // Get the selected Capability Team ID. If not blank, prepare the Subordinate Group input.
+            var capabilityTeamId = inputHelpers.getValueAsInt($(this));
+            if (isNaN(capabilityTeamId) === false) {
+                populateChildGroupsDropDown(capabilityTeamId, subordinateGroupInput);
+            }
+        }
+
+        // Create variable to hold the XHR object containing the request to populate child group down-downs.
+        // Used to make sure only one request can occur at a time.
+        var lastPopulateChildGroupsDropDownRequest = null;
+
+        function populateChildGroupsDropDown(parentGroupId, childDropDown) {
+            /// <summary>Populates a drop-down with child groups of a parent selected in another input.</summary>
+            /// <param name="parentGroupId" type="Number">ID of the parent group that has been selected.</param>
+            /// <param name="childDropDown" type="Object">jQuery object of the drop-down to place the child groups in.</param>
+
+            // Set the processing state of the drop-down and show it.
+            inputHelpers.setDropDownProcessingState(childDropDown);
+            inputHelpers.showInput(childDropDown);
+
+            // Check if an existing request is running, and stop it if it is.
+            if (lastPopulateChildGroupsDropDownRequest !== null) {
+                lastPopulateChildGroupsDropDownRequest.abort();
+            }
+
+            // Start the AJAX call to get the child groups of the selected parent group.
+            lastPopulateChildGroupsDropDownRequest = $.get({
+                url: "@Url.Action("ChildCapabilityTeams")",
+                data: { id: parentGroupId },
+                success: onPopulateChildGroupsDropDownSuccess(childDropDown)
+            });
+        }
+
+        function onPopulateChildGroupsDropDownSuccess(childDropDown) {
+            /// <summary>Event handler for when the query to get group children is successful.</summary>
+            /// <param name="childDropDown" type="Object">jQuery object of the element to place the results in.</param>
+            /// <remarks>
+            /// Wrapped in a closure so the child drop-down can be passed in to the callback, along with the response.
+            /// See http://stackoverflow.com/a/939206 for details.
+            /// </remarks>
+
+            return function (data) {
+                // Reset the drop-down so it is ready to be populated.
+                childDropDown.empty();
+
+                if (data.length === 0) {
+                    // There are no child groups, show a message in the drop-down and disable it.
+                    var noChildGroupsLabel = $('<option/>').text('(No options available)');
+                    childDropDown.append(noChildGroupsLabel);
+
+                    inputHelpers.disableInput(childDropDown);
+                } else {
+                    // Child groups exist, add initial blank option.
+                    childDropDown.append('<option/>');
+
+                    // Add the child group options.
+                    $.each(data, function (index, childGroup) {
+                        var childGroupOption = $("<option/>")
+                            .val(childGroup.Id)
+                            .text(childGroup.Name);
+                        childDropDown.append(childGroupOption);
+                    });
+
+                    // Enable the populated drop-down.
+                    inputHelpers.enableInput(childDropDown);
+                }
+            }
         }
 
         function onTemplateChange() {
@@ -155,6 +272,9 @@
         $(document).ready(function() {
             /// <summary>Initialise the page once the DOM is ready.</summary>
 
+            panelInput = $("#@Html.IdFor(model => model.PanelId)");
+            capabilityTeamInput = $("#@Html.IdFor(model => model.CapabilityTeamId)");
+            subordinateGroupInput = $("#@Html.IdFor(model => model.SubordinateGroupId)");
             headerLogoInput = $("#@Html.IdFor(model => model.ImsHeaderLogoId)");
             templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
             templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
@@ -162,7 +282,8 @@
             $("#@Html.IdFor(model => model.Year)").change(onDocumentDetailsChange);
             $("#@Html.IdFor(model => model.SubType)").change(onDocumentDetailsChange);
             $("#@Html.IdFor(model => model.CommunityId)").change(onDocumentDetailsChange);
-            $("#@Html.IdFor(model => model.TargetSubstructureId)").change(onDocumentDetailsChange);
+            panelInput.change(onPanelChange);
+            capabilityTeamInput.change(onCapabilityTeamChange);
             templateInput.change(onTemplateChange);
             templateTypeInput.change(onTemplateTypeChange);
 

@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -68,6 +70,21 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public IEnumerable<Group> GetInactiveGroups()
         {
             return Repository.Get(group => group.Archived, true);
+        }
+
+        /// <summary>
+        /// Gets a list of child <see cref="Group"/>s with a type of <see cref="GroupType.CATLevel"/>.
+        /// </summary>
+        /// <param name="parentGroup">The parent <see cref="Group"/> to get the children for.</param>
+        /// <returns>All child groups with a type of <see cref="GroupType.CATLevel"/>.</returns>
+        public IEnumerable<Group> GetChildCapabilityTeams(Group parentGroup)
+        {
+            if (parentGroup == null)
+            {
+                throw new ArgumentNullException(nameof(parentGroup));
+            }
+
+            return parentGroup.Children.Where(childGroup => childGroup.GroupType == GroupType.CATLevel);
         }
     }
 }
