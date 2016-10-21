@@ -40,18 +40,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
 
-            var meeting = GetRepository<Meeting>().Get(id);
-            if (meeting != null)
+            try
             {
-                var viewModel = new MeetingDocumentViewModel
-                {
-                    MeetingId = meeting.Id,
-                    Meeting = meeting,
-                    AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
-                };
-                returnResult = View("Agenda", viewModel);
+                var meeting = GetRepository<Meeting>().Get(id);
+                returnResult = View("Agenda", new MeetingDocumentViewModel(meeting));
             }
-            else
+            catch (EntityNotFoundException)
             {
                 var errorView = new ErrorAlertView
                 {
@@ -144,18 +138,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
 
-            var meeting = GetRepository<Meeting>().Get(id);
-            if (meeting != null)
+            try
             {
-                var viewModel = new MeetingDocumentViewModel
-                {
-                    MeetingId = meeting.Id,
-                    Meeting = meeting,
-                    AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
-                };
-                returnResult = View("RecordOfMeeting", viewModel);
+                var meeting = GetRepository<Meeting>().Get(id);
+                returnResult = View("RecordOfMeeting", new MeetingDocumentViewModel(meeting));
             }
-            else
+            catch (EntityNotFoundException)
             {
                 var errorView = new ErrorAlertView
                 {
