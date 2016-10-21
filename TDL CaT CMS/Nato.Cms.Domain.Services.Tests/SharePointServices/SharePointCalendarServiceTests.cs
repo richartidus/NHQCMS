@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="List"/> already exists within the Sharepoint, a new one is not created.
+        /// Ensures that if the <see cref="List"/> already exists within the SharePoint, a new one is not created.
         /// </summary>
         [TestMethod]
         public void CreateCalendar_GivenListExists_DoesNotCreate()
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="List"/> does not exist within the Sharepoint, a new one is created.
+        /// Ensures that if the <see cref="List"/> does not exist within the SharePoint, a new one is created.
         /// </summary>
         [TestMethod]
         public void CreateCalendar_GivenListDoesNotExist_DoesCreate()

@@ -5,22 +5,22 @@ using Nato.Cms.SharePoint;
 namespace Nato.Cms.Domain.Services.SharePointServices
 {
     /// <summary>
-    /// Th
+    /// Service for dealing
     /// </summary>
     public class SharePointCalendarService : ISharePointCalendarService
     {
         /// <summary>
-        /// The name of the <see cref="List"/> within the SharePoint.
+        /// The name of the calendar <see cref="List"/> within SharePoint.
         /// </summary>
         private const string ListName = "Calendar";
 
         /// <summary>
-        /// The Id of the <see cref="List"/> feature.
+        /// The Id of the feature containing the calendar <see cref="List"/> definition.
         /// </summary>
         private const string CalendarListFeatureId = "00bfea71-ec85-4903-972d-ebe475780106";
 
         /// <summary>
-        /// The type of feature within the SharePoint.
+        /// The ID of the calendar list definition template.
         /// </summary>
         private const int CalendarListTemplateType = 106;
 

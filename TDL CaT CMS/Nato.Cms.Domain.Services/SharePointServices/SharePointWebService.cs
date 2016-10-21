@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
-        /// Create a Sharepoint <see cref="List"/>, using the provided <see cref="ListCreationInformation"/> and <see cref="Web"/>.
+        /// Create a SharePoint <see cref="List"/>, using the provided <see cref="ListCreationInformation"/> and <see cref="Web"/>.
         /// </summary>
         /// <param name="web">The <see cref="Web"/> to create the <see cref="List"/> within.</param>
         /// <param name="creationInformation">The creation information for the new <see cref="List"/>.</param>
