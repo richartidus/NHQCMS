@@ -68,18 +68,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         {
             ValidateChangeProposal(newChangeProposal, currentUser);
 
+            // Fetch the current draft revision.
             var revisionToUpdate = newChangeProposal.GetUnpublishedRevision();
 
+            // Check out, then back in, which will force a meta-data sync of any changes made.
             _sharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
             var fileStream = _sharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
             _sharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
 
-            // If there is only one revision, rename it.
+            // If there is only one revision, we can also rename the file within SharePoint.
             if (newChangeProposal.Revisions.Count == 1)
             {
                 _sharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser);
             }
 
+            // Save the changes.
             _unitOfWork.GetRepository<ChangeProposal>().Save(newChangeProposal);
         }
 
