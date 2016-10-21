@@ -104,5 +104,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// </summary>
         /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
         string PublishedRevisionListTitle();
+
+        /// <summary>
+        /// Returns a boolean value as to whether a <see cref="List"/> exists within the provided <see cref="Web"/>.
+        /// </summary>
+        /// <param name="webToSearch">Web to search <see cref="List"/> for.</param>
+        /// <param name="listName">Name of the <see cref="List"/> to search for.</param>
+        /// <returns>Boolean value as to whether a <see cref="List"/> exists.</returns>
+        bool ListExistsInWeb(Web webToSearch, string listName);
     }
 }

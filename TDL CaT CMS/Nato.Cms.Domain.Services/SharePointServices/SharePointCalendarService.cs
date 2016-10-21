@@ -10,6 +10,21 @@ namespace Nato.Cms.Domain.Services.SharePointServices
     public class SharePointCalendarService : ISharePointCalendarService
     {
         /// <summary>
+        /// The name of the <see cref="List"/> within the SharePoint.
+        /// </summary>
+        private const string ListName = "Calendar";
+
+        /// <summary>
+        /// The Id of the <see cref="List"/> feature.
+        /// </summary>
+        private const string CalendarListFeatureId = "00bfea71-ec85-4903-972d-ebe475780106";
+
+        /// <summary>
+        /// The type of feature within the SharePoint.
+        /// </summary>
+        private const int CalendarListTemplateType = 106;
+
+        /// <summary>
         /// Service for interacting with SharePoint webs.
         /// </summary>
         private readonly ISharePointWebService _sharePointWebService;
@@ -33,20 +48,18 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// </summary>
         public void CreateCalendar()
         {
-            const string listName = "Calendar";
-            const string calendarListFeatureId = "00bfea71-ec85-4903-972d-ebe475780106";
-            const int calendarListTemplateType = 106;
-
-            var listCreationInformation = new ListCreationInformation
-            {
-                Title = listName,
-                Url = SharePointHelper.GetUrlOfString(listName),
-                TemplateFeatureId = Guid.Parse(calendarListFeatureId),
-                TemplateType = calendarListTemplateType
-            };
-
             var rootWeb = _sharePointWebService.GetRootWeb();
-            _sharePointWebService.CreateList(rootWeb, listCreationInformation);
+            if (_sharePointWebService.ListExistsInWeb(rootWeb, ListName) == false)
+            {
+                var listCreationInformation = new ListCreationInformation
+                {
+                    Title = ListName,
+                    Url = SharePointHelper.GetUrlOfString(ListName),
+                    TemplateFeatureId = Guid.Parse(CalendarListFeatureId),
+                    TemplateType = CalendarListTemplateType
+                };
+                _sharePointWebService.CreateList(rootWeb, listCreationInformation);
+            }
         }
     }
 }

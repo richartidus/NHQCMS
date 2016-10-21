@@ -108,6 +108,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Returns a boolean value as to whether a <see cref="List"/> exists within the provided <see cref="Web"/>.
+        /// </summary>
+        /// <param name="webToSearch">Web to search <see cref="List"/> for.</param>
+        /// <param name="listName">Name of the <see cref="List"/> to search for.</param>
+        /// <returns>Boolean value as to whether a <see cref="List"/> exists.</returns>
+        public bool ListExistsInWeb(Web webToSearch, string listName)
+        {
+            _sharePointContext.Load(webToSearch, web => web.Lists);
+            _sharePointContext.ExecuteQuery();
+
+            return webToSearch.Lists.Any(list => list.Title == listName);
+        }
+
+        /// <summary>
         /// Creates a <see cref="Web"/> for the provided <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner">Owner to create web for.</param>
@@ -286,6 +300,36 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
+        /// </summary>
+        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
+        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
+        public static string GetDocumentOwnerContainerTitle(Type ownerType)
+        {
+            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
+            {
+                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
+            }
+
+            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
+            {
+                return "Nations";
+            }
+
+            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
+            {
+                return "Support Staffs";
+            }
+
+            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
+            {
+                return "NATO Bodies";
+            }
+
+            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
+        }
+
+        /// <summary>
         /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
@@ -359,36 +403,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.ExecuteQuery();
 
             return createdList;
-        }
-
-        /// <summary>
-        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
-        /// </summary>
-        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
-        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
-        public static string GetDocumentOwnerContainerTitle(Type ownerType)
-        {
-            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
-            {
-                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
-            }
-
-            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
-            {
-                return "Nations";
-            }
-
-            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
-            {
-                return "Support Staffs";
-            }
-
-            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
-            {
-                return "NATO Bodies";
-            }
-
-            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
         }
     }
 }
