@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the calendar for the CMS instance.
         /// </summary>
         [HttpGet]
-        public void GetCalendar()
+        public void Index()
         {
             _calendarService.CreateCalendar();
         }
