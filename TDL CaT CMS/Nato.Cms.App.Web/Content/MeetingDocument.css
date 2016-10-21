@@ -5,13 +5,13 @@
 }
 
 #meeting-document h1 {
-    font-size: 19px;
+    font-size: 16px;
     font-weight: bold;
     text-align: center;
 }
 
 #meeting-document h2 {
-    font-size: 19px;
+    font-size: 16px;
     font-weight: bold;
     margin-top: 24px;
     margin-bottom: 8px;
@@ -21,7 +21,7 @@
 #meeting-document h3 {
     font-size: 16px;
     font-weight: bold;
-    margin-top: 10px;
+    margin-top: 20px;
     margin-bottom: 3px;
 }
 
@@ -49,12 +49,14 @@
     color: #365F91;
     font-style: italic;
     margin-top: 3px;
-    margin-bottom: 3px;
 }
 
 #meeting-document .actions li {
+    margin-top: 3px;
+}
+
+#meeting-document.record .actions li {
     margin-top: 8px;
-    margin-bottom: 8px;
 }
 
 #meeting-document .actions li.action-item:before {
