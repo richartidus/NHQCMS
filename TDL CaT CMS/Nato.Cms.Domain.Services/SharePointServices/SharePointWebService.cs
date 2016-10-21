@@ -79,6 +79,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Create a Sharepoint <see cref="List"/>, using the provided <see cref="ListCreationInformation"/> and <see cref="Web"/>.
+        /// </summary>
+        /// <param name="web">The <see cref="Web"/> to create the <see cref="List"/> within.</param>
+        /// <param name="creationInformation">The creation information for the new <see cref="List"/>.</param>
+        /// <returns>Created SharePoint <see cref="List"/></returns>
+        public List CreateList(Web web, ListCreationInformation creationInformation)
+        {
+            var createdList = web.Lists.Add(creationInformation);
+            _sharePointContext.ExecuteQuery();
+
+            return createdList;
+        }
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
