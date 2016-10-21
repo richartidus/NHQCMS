@@ -98,8 +98,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 "Arial",
                 "24",
                 1.25,
-                WordprocessingMLHelper.PointToCemtimetre(18.0),
-                WordprocessingMLHelper.PointToCemtimetre(6.0));
+                WordprocessingMLHelper.PointToCentimetre(18.0),
+                WordprocessingMLHelper.PointToCentimetre(6.0));
             sectionHeaderStyle.StyleRunProperties.AppendChild(new Bold());
             return sectionHeaderStyle;
         }
@@ -118,8 +118,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 "Arial",
                 "24",
                 1.25,
-                WordprocessingMLHelper.PointToCemtimetre(14.15),
-                WordprocessingMLHelper.PointToCemtimetre(2.8));
+                WordprocessingMLHelper.PointToCentimetre(14.15),
+                WordprocessingMLHelper.PointToCentimetre(2.8));
             agendaItemStyle.StyleRunProperties.AppendChild(new Bold());
             return agendaItemStyle;
         }
@@ -140,8 +140,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             // Set the line spacing.
             referenceTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
             {
-                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(6.0)),
-                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(0.0))
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(6.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(0.0))
             });
 
             return referenceTitleStyle;
@@ -163,8 +163,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 "Arial",
                 "24",
                 1.25,
-                WordprocessingMLHelper.PointToCemtimetre(2.8),
-                WordprocessingMLHelper.PointToCemtimetre(2.8));
+                WordprocessingMLHelper.PointToCentimetre(2.8),
+                WordprocessingMLHelper.PointToCentimetre(2.8));
             referenceStyle.StyleRunProperties.Color = new Color { Val = "365F91" };
             referenceStyle.StyleRunProperties.AppendChild(new Italic());
             return referenceStyle;
@@ -232,8 +232,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             // Set the line spacing.
             actionTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
             {
-                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(6.0)),
-                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(0.0))
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(6.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(0.0))
             });
 
             return actionTitleStyle;
@@ -255,8 +255,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 "Arial",
                 "24",
                 1.25,
-                WordprocessingMLHelper.PointToCemtimetre(6.0),
-                WordprocessingMLHelper.PointToCemtimetre(6.0));
+                WordprocessingMLHelper.PointToCentimetre(6.0),
+                WordprocessingMLHelper.PointToCentimetre(6.0));
             return actionStyle;
         }
 
@@ -305,8 +305,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             // Set the line spacing.
             actionItemDetailStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
             {
-                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(6.0)),
-                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCemtimetre(0.0))
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(6.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(0.0))
             });
 
             return actionItemDetailStyle;
@@ -347,8 +347,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 "Arial",
                 "24",
                 1.25,
-                WordprocessingMLHelper.PointToCemtimetre(6.0),
-                WordprocessingMLHelper.PointToCemtimetre(0.0));
+                WordprocessingMLHelper.PointToCentimetre(6.0),
+                WordprocessingMLHelper.PointToCentimetre(0.0));
             return commentStyle;
         }
 

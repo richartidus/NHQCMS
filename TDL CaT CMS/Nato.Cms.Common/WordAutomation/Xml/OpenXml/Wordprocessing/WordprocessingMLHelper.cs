@@ -71,7 +71,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// <remarks>See https://support.microsoft.com/en-gb/kb/76388</remarks>
         /// <param name="point">The point value to convert.</param>
         /// <returns>The Centimetres value.</returns>
-        public static double PointToCemtimetre(double point)
+        public static double PointToCentimetre(double point)
         {
             // There are 20 TWIPs to a point.
             const int numberOfTwipsToPoint = 20;
