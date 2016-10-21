@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var invalidConfigurationItem = ConfigurationItemModels.GetValidConfigurationItem(1000);
             invalidConfigurationItem.Group = new Group("Example Group", 1000);
-            changeProposal.ChangeConfigurationItem(invalidConfigurationItem, "EXAMPLE-DOC-NUMBER");
+            changeProposal.ChangeConfigurationItem(invalidConfigurationItem, "EXAMPLE-DOC-NUMBER", 32);
 
             try
             {

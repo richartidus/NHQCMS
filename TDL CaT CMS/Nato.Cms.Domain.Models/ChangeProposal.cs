@@ -292,10 +292,11 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="configurationItem">Configuration i</param>
         /// <param name="documentNumber">Document number to change.</param>
+        /// <param name="changeProposalNumber">Change Proposal number to change.</param>
         /// <remarks>
         /// Can only change the <see cref="Document.DocumentNumber"/>If it contains a single draft <see cref="Revision"/>,
         /// and the <see cref="ConfigurationItem"/> has been changed.</remarks>
-        public void ChangeConfigurationItem(ConfigurationItem configurationItem, string documentNumber)
+        public void ChangeConfigurationItem(ConfigurationItem configurationItem, string documentNumber, int changeProposalNumber)
         {
             if (configurationItem == null)
             {
@@ -311,6 +312,7 @@ namespace Nato.Cms.Domain.Models
             {
                 DocumentNumberBase = documentNumber;
                 ConfigurationItem = configurationItem;
+                Number = changeProposalNumber;
             }
             else
             {

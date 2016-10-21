@@ -109,11 +109,12 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ChangeDocumentNumber_GivenEmpty_ThrowsArgumentException()
         {
             const string documentNumber = "";
+            const int changeProposalNumber = 0;
             var changeProposal = new Mock<ChangeProposal>();
             try
             {
                 var configurationItem = new Mock<ConfigurationItem>();
-                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber, changeProposalNumber);
             }
             catch (ArgumentException exception)
             {
@@ -128,10 +129,11 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ChangeDocumentNumber_GivenNull_ThrowsArgumentException()
         {
             var changeProposal = new Mock<ChangeProposal>();
+            const int changeProposalNumber = 0;
             try
             {
                 var configurationItem = new Mock<ConfigurationItem>();
-                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, null);
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, null, changeProposalNumber);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException exception)
@@ -147,6 +149,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ChangeDocumentNumber_GivenMultipleRevisions_ThrowsException()
         {
             const string documentNumber = "TDL-EXA-32";
+            const int changeProposalNumber = 32;
             var changeProposal = new Mock<ChangeProposal>();
             var revisions = new List<Revision>()
             {
@@ -160,7 +163,7 @@ namespace Nato.Cms.Domain.Models.Tests
             try
             {
                 var configurationItem = new Mock<ConfigurationItem>();
-                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber, changeProposalNumber);
                 Assert.Fail($"{nameof(CannotChangeDocumentNumberException)} not thrown.");
             }
             catch (CannotChangeDocumentNumberException)
@@ -177,6 +180,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ChangeDocumentNumber_GivenRevisionNotInDraft_ThrowsException()
         {
             const string documentNumber = "TDL-EXA-32";
+            const int changeProposalNumber = 32;
             var changeProposal = new Mock<ChangeProposal>();
             var revision = RevisionModels.GetValidRevision();
             revision.SetToApproved(DateTime.UtcNow);
@@ -187,7 +191,7 @@ namespace Nato.Cms.Domain.Models.Tests
             try
             {
                 var configurationItem = new Mock<ConfigurationItem>();
-                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
+                changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber, changeProposalNumber);
                 Assert.Fail($"{nameof(CannotChangeDocumentNumberException)} not thrown.");
             }
             catch (CannotChangeDocumentNumberException)
@@ -204,6 +208,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ChangeDocumentNumber_GivenDraftRevision_ChangesDocumentNumber()
         {
             const string documentNumber = "TDL-EXA-32";
+            const int changeProposalNumber = 32;
             var changeProposal = new Mock<ChangeProposal>();
             var revision = RevisionModels.GetValidRevision();
             revision.SetToDraft();
@@ -212,7 +217,7 @@ namespace Nato.Cms.Domain.Models.Tests
             changeProposal.Setup(doc => doc.Revisions).Returns(revisions);
 
             var configurationItem = new Mock<ConfigurationItem>();
-            changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber);
+            changeProposal.Object.ChangeConfigurationItem(configurationItem.Object, documentNumber, changeProposalNumber);
 
             Assert.AreEqual(documentNumber, changeProposal.Object.DocumentNumberBase);
         }

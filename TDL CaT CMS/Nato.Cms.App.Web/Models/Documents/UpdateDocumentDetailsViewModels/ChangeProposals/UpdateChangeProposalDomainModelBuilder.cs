@@ -124,8 +124,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 .SetMeeting(existingChangeProposal.GetLatestCreatedRevision().Meeting)
                 .SetOriginator(existingChangeProposal.Originator)
                 .GetNumber();
+            var changeProposalNumber = documentNumberGenerator.GetNextChangeProposalNumber();
 
-            existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber);
+            existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber, changeProposalNumber);
 
             return existingChangeProposal;
         }
