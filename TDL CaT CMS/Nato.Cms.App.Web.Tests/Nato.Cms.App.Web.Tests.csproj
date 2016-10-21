@@ -144,6 +144,7 @@
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
     <Compile Include="Models\AccessRequestViewModelBuilderTests.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilderTests.cs" />
+    <Compile Include="Models\Documents\CapabilityTeamOptionViewModelTests.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelsBuilderTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemDomainModelBuilderTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModelBuilderTests.cs" />

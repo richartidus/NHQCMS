@@ -188,6 +188,7 @@
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\AgreeAgendaController.cs" />
+    <Compile Include="Controllers\CalendarController.cs" />
     <Compile Include="Controllers\ChangeProposalConverterController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
@@ -205,6 +206,7 @@
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
     <Compile Include="Filters\UserResolver\AccountResolver.cs" />
     <Compile Include="Filters\UserResolver\BaseUserResolver.cs" />
@@ -221,6 +223,7 @@
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\ViewDto.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModel.cs" />
@@ -358,6 +361,7 @@
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
+    <Compile Include="Ninject\SharePointCalendarServiceResolver.cs" />
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
