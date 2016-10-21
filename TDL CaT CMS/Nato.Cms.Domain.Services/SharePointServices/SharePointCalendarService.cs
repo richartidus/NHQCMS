@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
     /// <summary>
     /// Th
     /// </summary>
-    public class SharePointCalendarService
+    public class SharePointCalendarService : ISharePointCalendarService
     {
         /// <summary>
         /// Service for interacting with SharePoint webs.
