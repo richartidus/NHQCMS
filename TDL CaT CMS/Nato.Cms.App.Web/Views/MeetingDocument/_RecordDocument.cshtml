@@ -15,6 +15,10 @@
 @functions
 {
     int commentCount = 0;
+    const string DiscussedCssClass = "discussed";
+    const string DeletedCssClass = "deleted";
+    const string BoldCssClass = "bold";
+    const string RevisitedCssClass = "revisited";
 }
 
 @helper PopulateComment(string comments)
@@ -66,11 +70,11 @@
             var sectionHeaderClasses = "";
             if (sectionHeader.AllDiscussed)
             {
-                sectionHeaderClasses += " discussed";
+                sectionHeaderClasses += $" {DiscussedCssClass}";
             }
             if (sectionHeader.IsDeleted)
             {
-                sectionHeaderClasses += " deleted";
+                sectionHeaderClasses += $" {DeletedCssClass}";
             }
 
             <h2 class="@sectionHeaderClasses">
@@ -87,12 +91,12 @@
                 var agendaItemClasses = "";
                 if (agendaItem.AllDiscussed)
                 {
-                    agendaItemClasses += " discussed";
+                    agendaItemClasses += $" {DiscussedCssClass}";
                 }
-                if (agendaItem.IsDeleted)
-                {
-                    agendaItemClasses += " deleted";
-                }
+                    if (agendaItem.IsDeleted)
+                    {
+                        agendaItemClasses += $" {DeletedCssClass}";
+                    }
 
                 <h3 class="@agendaItemClasses">
                     <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
@@ -110,11 +114,11 @@
                             var referenceClasses = "";
                             if (reference.State == AgendaItemElementState.Closed)
                             {
-                                referenceClasses += " discussed";
+                                referenceClasses += $" {DiscussedCssClass}";
                             }
                             if (reference.IsInitialRaising)
                             {
-                                referenceClasses += " bold";
+                                referenceClasses += $" {BoldCssClass}";
                             }
 
                             <li class="@referenceClasses">
@@ -132,14 +136,14 @@
                     <ol class="actions" type="a">
                         @foreach (var action in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
                         {
-                            var actionClasses = "bold";
+                            var actionClasses = BoldCssClass;
                             if (action.Discussed)
                             {
-                                actionClasses += " discussed";
+                                actionClasses += $" {DiscussedCssClass}";
                             }
                             if (action.Status == DiscussionStatus.ToBeRevisited)
                             {
-                                actionClasses += " revisited";
+                                actionClasses += $" {RevisitedCssClass}";
                             }
                             if (action.State == AgendaItemElementState.Closed)
                             {
@@ -161,7 +165,7 @@
                                 var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";
 
                                 var actionItemTitleClasses = "";
-                                var actionItemClasses = "bold";
+                                var actionItemClasses = BoldCssClass;
                                 var actionItemPrefix = "Note the status of";
                                 var actionItemPostfix = "";
 
@@ -174,15 +178,15 @@
 
                                 if (actionItem.Discussed)
                                 {
-                                    actionItemTitleClasses += " discussed";
+                                    actionItemTitleClasses += $" {DiscussedCssClass}";
                                 }
                                 if (actionItem.Status == DiscussionStatus.ToBeRevisited)
                                 {
-                                    actionItemTitleClasses += " revisited";
+                                    actionItemTitleClasses += $" {RevisitedCssClass}";
                                 }
                                 if (actionItem.State == AgendaItemElementState.Closed)
                                 {
-                                    actionItemTitleClasses += " deleted";
+                                    actionItemTitleClasses += $" {DeletedCssClass}";
                                 }
 
                                 var actionees = "Nations and SCs";
