@@ -24,6 +24,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices
         public void TestInitialize()
         {
             _webService = new Mock<ISharePointWebService>();
+            _webService.Setup(service => service.ListExistsInWeb(It.IsAny<Web>(), It.IsAny<string>())).Returns(true);
         }
 
         /// <summary>
@@ -64,6 +65,33 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices
         public void CreateCalendar_GivenRequest_CreatesList()
         {
             var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
+
+            sharePointCalendarService.CreateCalendar();
+
+            _webService.Verify(service => service.CreateList(It.IsAny<Web>(), It.IsAny<ListCreationInformation>()), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="List"/> already exists within the Sharepoint, a new one is not created.
+        /// </summary>
+        [TestMethod]
+        public void CreateCalendar_GivenListExists_DoesNotCreate()
+        {
+            var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
+
+            sharePointCalendarService.CreateCalendar();
+
+            _webService.Verify(service => service.CreateList(It.IsAny<Web>(), It.IsAny<ListCreationInformation>()), Times.Never);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="List"/> does not exist within the Sharepoint, a new one is created.
+        /// </summary>
+        [TestMethod]
+        public void CreateCalendar_GivenListDoesNotExist_DoesCreate()
+        {
+            var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
+            _webService.Setup(service => service.ListExistsInWeb(It.IsAny<Web>(), It.IsAny<string>())).Returns(false);
 
             sharePointCalendarService.CreateCalendar();
 
