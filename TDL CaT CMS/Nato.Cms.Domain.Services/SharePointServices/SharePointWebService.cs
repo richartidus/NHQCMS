@@ -79,6 +79,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Create a SharePoint <see cref="List"/>, using the provided <see cref="ListCreationInformation"/> and <see cref="Web"/>.
+        /// </summary>
+        /// <param name="web">The <see cref="Web"/> to create the <see cref="List"/> within.</param>
+        /// <param name="creationInformation">The creation information for the new <see cref="List"/>.</param>
+        /// <returns>Created SharePoint <see cref="List"/></returns>
+        public List CreateList(Web web, ListCreationInformation creationInformation)
+        {
+            var createdList = web.Lists.Add(creationInformation);
+            _sharePointContext.ExecuteQuery();
+
+            return createdList;
+        }
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
@@ -91,6 +105,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.ExecuteQuery();
 
             return containerWeb.Webs.First(web => web.Title == documentOwner.Name);
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a <see cref="List"/> exists within the provided <see cref="Web"/>.
+        /// </summary>
+        /// <param name="webToSearch">Web to search <see cref="List"/> for.</param>
+        /// <param name="listName">Name of the <see cref="List"/> to search for.</param>
+        /// <returns>Boolean value as to whether a <see cref="List"/> exists.</returns>
+        public bool ListExistsInWeb(Web webToSearch, string listName)
+        {
+            _sharePointContext.Load(webToSearch, web => web.Lists);
+            _sharePointContext.ExecuteQuery();
+
+            return webToSearch.Lists.Any(list => list.Title == listName);
         }
 
         /// <summary>
@@ -167,6 +195,18 @@ namespace Nato.Cms.Domain.Services.SharePointServices
                 documentOwnerWeb.Update();
                 _sharePointContext.ExecuteQuery();
             }
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Web"/> that is considered the root.
+        /// </summary>
+        /// <returns>Root <see cref="Web"/> object. </returns>
+        public Web GetRootWeb()
+        {
+            _sharePointContext.Load(_sharePointContext.Web);
+            _sharePointContext.ExecuteQuery();
+
+            return _sharePointContext.Web;
         }
 
         /// <summary>
@@ -260,6 +300,36 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
+        /// </summary>
+        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
+        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
+        public static string GetDocumentOwnerContainerTitle(Type ownerType)
+        {
+            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
+            {
+                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
+            }
+
+            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
+            {
+                return "Nations";
+            }
+
+            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
+            {
+                return "Support Staffs";
+            }
+
+            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
+            {
+                return "NATO Bodies";
+            }
+
+            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
+        }
+
+        /// <summary>
         /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
@@ -333,36 +403,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.ExecuteQuery();
 
             return createdList;
-        }
-
-        /// <summary>
-        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
-        /// </summary>
-        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
-        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
-        public static string GetDocumentOwnerContainerTitle(Type ownerType)
-        {
-            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
-            {
-                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
-            }
-
-            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
-            {
-                return "Nations";
-            }
-
-            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
-            {
-                return "Support Staffs";
-            }
-
-            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
-            {
-                return "NATO Bodies";
-            }
-
-            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
         }
     }
 }
