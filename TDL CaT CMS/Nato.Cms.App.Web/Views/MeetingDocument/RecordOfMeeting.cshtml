@@ -1,35 +1,32 @@
-﻿<script>
-    (function() {
-        $(document).ready(function() {
-            var data = {
-                id: '@ViewBag.MeetingId'
-            };
+﻿@model Nato.Cms.App.Web.Models.MeetingDocument.MeetingDocumentViewModel
 
-            $.get('@Url.Action("GetRecordOfMeetingDocumentPartial", "MeetingDocument")', data, function(response) {
-                $('#action').empty().append(response);
-            });
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.AvailableMeetings)
+    </div>
 
-            $.getJSON('@Url.Action("GetMeetings", "MeetingDocument")', data, function(response) {
-                $.each(response, function(index, value) {
-                    var option = $("<option/>").val(value.Id).text(value.Number);
-                    $("#meetings").append(option);
-                });
-                $("#meetings").val(@ViewBag.MeetingId);
-            });
+    @if (Model.Meeting.RecordOfMeeting != null)
+    {
+        <div class="pull-right">
+            @Html.ActionLink("Download As Word Document", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = @Model.Meeting.Id }, new { @class = "btn btn-primary" })
+        </div>
+    }
+</div>
 
-            $("#meetings").change(function() {
-                var url = '@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = string.Empty })' + "/" + $("#meetings").val();
+<hr />
+
+<div id="action">
+    @{ Html.RenderPartial("_RecordDocument", Model.Meeting.RecordOfMeeting, new ViewDataDictionary()); }
+</div>
+
+<script>
+    (function () {
+        $(document).ready(function () {
+            $("#MeetingId").change(function () {
+                var url = '@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = string.Empty })' + "/" + $("#MeetingId").val();
                 window.location.href = url;
             });
         });
 
     }());
 </script>
-
-<div id="meeting">
-    Meeting Archive: <select id="meetings"></select>
-</div>
-
-<div id="action">
-
-</div>

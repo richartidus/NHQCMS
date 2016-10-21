@@ -1,0 +1,216 @@
+﻿@using Nato.Cms.Common
+@using Nato.Cms.Domain.Models
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@model Report
+
+@helper PopulateGroupHeader(Group group)
+{
+    if (group.Parent != null)
+    {
+        @PopulateGroupHeader(group.Parent);
+    }
+    <h1>@(group.FullName ?? group.Name)</h1>
+}
+
+@functions
+{
+    int commentCount = 0;
+    const string DiscussedCssClass = "discussed";
+    const string DeletedCssClass = "deleted";
+    const string BoldCssClass = "bold";
+    const string RevisitedCssClass = "revisited";
+}
+
+@helper PopulateComment(string comments)
+{
+    if (string.IsNullOrEmpty(comments) == false)
+    {
+        <p>The @Model.Meeting.Group.Name:</p>
+
+        foreach (var commentParagraph in comments.Split(new[] { "\n" }, StringSplitOptions.None))
+        {
+            if (string.IsNullOrWhiteSpace(commentParagraph) == false)
+            {
+                commentCount++;
+
+                <p>
+                    <span class="indent">(@commentCount)</span>
+                    @Html.Raw(commentParagraph)
+                </p>
+            }
+        }
+    }
+}
+
+<div id="meeting-document" class="record">
+
+    @if (Model == null)
+    {
+        <div class="alert alert-danger" role="alert">
+            <strong>There is no Record of Meeting for the selected meeting.</strong>
+        </div>
+    }
+    else
+    {
+        <div class="title">
+            @PopulateGroupHeader(Model.Meeting.Group)
+            <h1>Record of the @NumberOrdinal.Ordinal(Model.Meeting.Number) @Model.Meeting.Group.Name Meeting</h1>
+            <h1>Held at @Model.Meeting.Location</h1>
+            <h1>@DateTimeExtensions.FormattedDateRange(Model.Meeting.Start, Model.Meeting.End)</h1>
+        </div>
+
+        var sectionHeaderCount = 0;
+        var agendaItemCount = 0;
+
+        foreach (var sectionHeader in Model.ReportSectionHeaders.OrderBy(s => s.Position))
+        {
+            sectionHeaderCount++;
+            agendaItemCount = 0;
+
+            var sectionHeaderClasses = "";
+            if (sectionHeader.AllDiscussed)
+            {
+                sectionHeaderClasses += $" {DiscussedCssClass}";
+            }
+            if (sectionHeader.IsDeleted)
+            {
+                sectionHeaderClasses += $" {DeletedCssClass}";
+            }
+
+            <h2 class="@sectionHeaderClasses">
+                <span class="indent">@sectionHeaderCount</span>
+                @sectionHeader.Name
+            </h2>
+
+            @PopulateComment(sectionHeader.FreeText)
+
+            foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
+            {
+                agendaItemCount++;
+
+                var agendaItemClasses = "";
+                if (agendaItem.AllDiscussed)
+                {
+                    agendaItemClasses += $" {DiscussedCssClass}";
+                }
+                    if (agendaItem.IsDeleted)
+                    {
+                        agendaItemClasses += $" {DeletedCssClass}";
+                    }
+
+                <h3 class="@agendaItemClasses">
+                    <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
+                    @agendaItem.Name
+                </h3>
+
+                @PopulateComment(agendaItem.FreeText)
+
+                if (agendaItem.ReportReferences.Any())
+                {
+                    <h4>References:</h4>
+                    <ol class="references" type="a">
+                        @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
+                        {
+                            var referenceClasses = "";
+                            if (reference.State == AgendaItemElementState.Closed)
+                            {
+                                referenceClasses += $" {DiscussedCssClass}";
+                            }
+                            if (reference.IsInitialRaising)
+                            {
+                                referenceClasses += $" {BoldCssClass}";
+                            }
+
+                            <li class="@referenceClasses">
+                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                            </li>
+
+                            @PopulateComment(reference.Comments)
+                        }
+                    </ol>
+                }
+
+                if (agendaItem.ReportActions.Any() || agendaItem.RecordActionItems.Any())
+                {
+                    <h4>Actions:</h4>
+                    <ol class="actions" type="a">
+                        @foreach (var action in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
+                        {
+                            var actionClasses = BoldCssClass;
+                            if (action.Discussed)
+                            {
+                                actionClasses += $" {DiscussedCssClass}";
+                            }
+                            if (action.Status == DiscussionStatus.ToBeRevisited)
+                            {
+                                actionClasses += $" {RevisitedCssClass}";
+                            }
+                            if (action.State == AgendaItemElementState.Closed)
+                            {
+                                actionClasses += " deleted";
+                            }
+
+                            <li class="@actionClasses">
+                                @action.Description
+                            </li>
+
+                            @PopulateComment(action.Comments)
+                        }
+
+                        @if (agendaItem.RecordActionItems.Any())
+                        {
+                            foreach (var actionItem in agendaItem.RecordActionItems)
+                            {
+                                var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
+                                var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";
+
+                                var actionItemTitleClasses = "";
+                                var actionItemClasses = BoldCssClass;
+                                var actionItemPrefix = "Note the status of";
+                                var actionItemPostfix = "";
+
+                                if (actionItem.IsInitialRaising)
+                                {
+                                    actionItemClasses = "";
+                                    actionItemPrefix = "agreed <b>new</b>";
+                                    actionItemPostfix = "to be <b>ESTABLISHED</b>";
+                                }
+
+                                if (actionItem.Discussed)
+                                {
+                                    actionItemTitleClasses += $" {DiscussedCssClass}";
+                                }
+                                if (actionItem.Status == DiscussionStatus.ToBeRevisited)
+                                {
+                                    actionItemTitleClasses += $" {RevisitedCssClass}";
+                                }
+                                if (actionItem.State == AgendaItemElementState.Closed)
+                                {
+                                    actionItemTitleClasses += $" {DeletedCssClass}";
+                                }
+
+                                var actionees = "Nations and SCs";
+                                if (actionItem.IncludeAllActionees == false)
+                                {
+                                    actionees = string.Join(", ", actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                                }
+
+                                <li class="action-item @actionItemClasses" id="@actionItem.FormattedNumber">
+                                    <span class="@actionItemTitleClasses">@Html.Raw(actionItemPrefix) @Html.Raw(actionItemName) @Html.Raw(actionItemPostfix)</span>
+                                    <p>
+                                        <span class="indent">&nbsp;</span>@actionItem.Action
+                                    </p>
+                                    <p>
+                                        <span class="indent">&nbsp;</span>- @actionees
+                                        <br />
+                                        <span class="indent">&nbsp;</span>- @actionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                    </p>
+                                </li>
+                            }
+                        }
+                    </ol>
+                }
+            }
+        }
+    }
+</div>
