@@ -28,7 +28,7 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.Comments)
-            @Html.TextAreaFor(model => model.Comments, new { @class = "form-control", @rows = 10 })
+            @Html.TextAreaFor(model => model.Comments, new { @class = "form-control", rows = 10 })
             @Html.ValidationMessageFor(model => model.Comments)
         </div>
     </div>
