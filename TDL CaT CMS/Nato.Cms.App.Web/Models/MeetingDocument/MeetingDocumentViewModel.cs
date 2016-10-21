@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument
 
             MeetingId = meeting.Id;
             Meeting = meeting;
-            AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number")
+            AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number");
         }
 
         /// <summary>
