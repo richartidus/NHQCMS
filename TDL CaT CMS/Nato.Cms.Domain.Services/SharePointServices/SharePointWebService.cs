@@ -170,6 +170,18 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Retrieve the <see cref="Web"/> that is considered the root.
+        /// </summary>
+        /// <returns>Root <see cref="Web"/> object. </returns>
+        public Web GetRootWeb()
+        {
+            _sharePointContext.Load(_sharePointContext.Web);
+            _sharePointContext.ExecuteQuery();
+
+            return _sharePointContext.Web;
+        }
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> to get the web for.</param>

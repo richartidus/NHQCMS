@@ -64,6 +64,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         Web GetGroupWeb(Group group);
 
         /// <summary>
+        /// Retrieves the root <see cref="Web"/>.
+        /// </summary>
+        /// <returns>The root <see cref="Web"/> object.</returns>
+        Web GetRootWeb();
+
+        /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
         /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
