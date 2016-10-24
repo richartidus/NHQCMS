@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             try
             {
                 var meetingEvent = new MeetingCalendarEvent(null);
-                Assert.Fail(nameof(ArgumentNullException), "Argument Null Exception not thrown.");
+                Assert.Fail("Argument Null Exception not thrown.");
             }
             catch (ArgumentNullException exception)
             {
