@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.App.Web.Models.Calendar
+﻿namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 {
     /// <summary>
     /// Event types for a Calendar Event.
