@@ -149,9 +149,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <param name="modelErrors">Model errors to add to.</param>
         private void ValidateConfigurationItemEdition(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
         {
-            if (changeProposal.TargetEdition != null)
+            var targetEdition = changeProposal.TargetEdition;
+            if (targetEdition != null)
             {
-                if (changeProposal.ConfigurationItem.Editions.Contains(changeProposal.TargetEdition) == false)
+                if (changeProposal.ConfigurationItem.Editions.Contains(targetEdition) == false)
                 {
                     modelErrors.Add(nameof(changeProposal.TargetEdition), "Invalid Configuration Item Edition selected.");
                 }
