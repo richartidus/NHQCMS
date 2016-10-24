@@ -10,6 +10,10 @@
     text-align: center;
 }
 
+#meeting-document.log h1 {
+    font-size: 22px;
+}
+
 #meeting-document h2 {
     font-size: 16px;
     font-weight: bold;
@@ -25,10 +29,19 @@
     margin-bottom: 3px;
 }
 
+#meeting-document.log h3 {
+    font-weight: normal;
+}
+
 #meeting-document h4 {
     font-size: 16px;
     margin-top: 8px;
     margin-bottom: 0;
+}
+
+#meeting-document.log ul {
+    list-style: none;
+    padding-left: 0;
 }
 
 #meeting-document ol {
