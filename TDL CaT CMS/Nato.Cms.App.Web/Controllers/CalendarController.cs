@@ -1,6 +1,6 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -46,9 +46,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Retrieve the data for the Calendar.
         /// </summary>
         /// <returns>Json data for the Calendar.</returns>
+        [HttpGet]
         public JsonResult GetCalendarData()
         {
-            return Json(new { });
+            var meetingEvents = _calendarService.GetMeetingEvents(GetCurrentUser());
+
+            return Json(meetingEvents, JsonRequestBehavior.AllowGet);
         }
     }
 }
