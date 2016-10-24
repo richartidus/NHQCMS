@@ -1332,7 +1332,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
-    <Content Include="Views\SubmissionLog\Error.cshtml" />
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
     <Content Include="Views\Submissions\MeetingList.cshtml" />

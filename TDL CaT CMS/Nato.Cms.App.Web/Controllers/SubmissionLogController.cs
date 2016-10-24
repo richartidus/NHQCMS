@@ -61,16 +61,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Displays the error page for no open or closed meetings.
-        /// </summary>
-        [GroupSideBar("id", ResolverIdSource.GroupId)]
-        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id")]
-        public ActionResult Error(int id)
-        {
-            return View("Error");
-        }
-
-        /// <summary>
         /// Page that displays the Meeting Log.
         /// </summary>
         /// <param name="id">Id of the Meeting that the log should be generated for.</param>
