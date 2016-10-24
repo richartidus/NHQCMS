@@ -22,18 +22,20 @@
     @Scripts.Render("~/bundles/DataTables-Generic")
 
     <script>
-        $.ajax('@Url.Action("GetCalendarEvents", "Calendar")')
-            .success(function (data) {
-                $("#eventsTable").DataTable({
-                    data: data,
-                    columns: [
-                        { data: "Title" },
-                        { data: "Location" },
-                        { data: "StartTime", render: ToJavaScriptDate },
-                        { data: "EndTime", render: ToJavaScriptDate }
-                    ]
+        $(function() {
+            $.ajax('@Url.Action("GetCalendarEvents", "Calendar")')
+                .success(function (data) {
+                    $("#eventsTable").DataTable({
+                        data: data,
+                        columns: [
+                            { data: "Title" },
+                            { data: "Location" },
+                            { data: "StartTime", render: ToJavaScriptDate },
+                            { data: "EndTime", render: ToJavaScriptDate }
+                        ]
+                    });
                 });
-            });
+        });
 
         function ToJavaScriptDate(value) {
             /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
