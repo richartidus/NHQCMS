@@ -1,13 +1,8 @@
-﻿using System.Collections.Generic;
-using Nato.Cms.Common;
+﻿using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
@@ -19,31 +14,26 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <summary>
         /// Create the Agenda Word Document based on a <see cref="Meeting"/>.
         /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> of the Agenda.</param>
+        /// <param name="withHyperlinks">Whether to include hyperlinks in the document.</param>
         /// <returns>Agenda Word Document.</returns>
-        public static AgendaWordDocument CreateStandardAgendaDocument(
-            Agenda agenda,
-            string releasability,
-            IEnumerable<AgendaActionItem> agendaActionItems,
-            bool withLinks = false)
+        public static AgendaWordDocument CreateAgendaWordDocument(Meeting meeting, bool withHyperlinks = false)
         {
-            var documentName = $"{NumberOrdinal.Ordinal(agenda.Meeting.Number)} {agenda.Meeting.Group.Name} Meeting Agenda";
+            var documentName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Agenda";
             var wordDocument = new WordprocessingDocumentFacade();
-            var styler = new StandardAgendaWordDocumentStyler();
+            var styler = new StandardDocumentStyler();
+            var documentBodyWriter = new AgendaDocumentBodyWriter(
+                new AgendaDocumentBodyWriterSetUpParameters
+                {
+                    AgendaSectionHeaderWriter = new AgendaSectionHeaderWriter(),
+                    AgendaAgendaItemWriter = new AgendaAgendaItemWriter(),
+                    AgendaReferenceWriter = new AgendaReferenceWriter(wordDocument, withHyperlinks),
+                    AgendaActionWriter = new AgendaActionWriter(),
+                    AgendaActionItemWriter = new AgendaActionItemWriter(wordDocument, withHyperlinks)
+                });
 
-            var setUpParameters = new AgendaDocumentBodyWriterSetUpParameters
-            {
-                SectionHeaderWriter = new StandardAgendaSectionHeaderWriter(),
-                AgendaItemWriter = new StandardAgendaItemWriter(),
-                ReferenceWriter = new StandardAgendaReferenceWriter(),
-                MeetingActionWriter = new StandardAgendaMeetingActionWriter(),
-                ActionItemWriter = new StandardAgendaActionItemWriter()
-            };
-
-            var documentBodyWriter = new AgendaDocumentBodyWriter(setUpParameters);
-            documentBodyWriter.WithLinks = withLinks;
-
-            var standardDocument = new AgendaWordDocument(agenda, releasability, agendaActionItems, documentName, styler, documentBodyWriter, wordDocument);
-            standardDocument.WriteAgendaDocument(agenda.Meeting.Group);
+            var standardDocument = new AgendaWordDocument(documentName, wordDocument, styler, documentBodyWriter);
+            standardDocument.WriteAgendaDocument(meeting);
 
             return standardDocument;
         }
@@ -52,26 +42,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// Create the Record of Meeting Word Document based on a <see cref="Meeting"/>.
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
-        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> to use.</param>
-        /// <param name="withLinks">Whether to include links in the document.</param>
+        /// <param name="withHyperlinks">Whether to include hyperlinks in the document.</param>
         /// <returns>Record of Meeting Word Document.</returns>
-        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, UnitOfWork unitOfWork, bool withLinks = false)
+        public static RecordOfMeetingWordDocument CreateRecordOfMeetingWordDocument(Meeting meeting, bool withHyperlinks = false)
         {
-            var documentName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Record of Meeting";
+            var documentName = $"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting";
             var wordDocument = new WordprocessingDocumentFacade();
-            var styler = new StandardAgendaWordDocumentStyler();
+            var styler = new StandardDocumentStyler();
+            var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(
+                new RecordOfMeetingDocumentBodyWriterSetUpParameters
+                {
+                    RecordOfMeetingSectionHeaderWriter = new RecordOfMeetingSectionHeaderWriter(),
+                    RecordOfMeetingAgendaItemWriter = new RecordOfMeetingAgendaItemWriter(),
+                    RecordOfMeetingReferenceWriter = new RecordOfMeetingReferenceWriter(wordDocument, withHyperlinks),
+                    RecordOfMeetingActionWriter = new RecordOfMeetingActionWriter(),
+                    RecordOfMeetingActionItemWriter = new RecordOfMeetingActionItemWriter(wordDocument, withHyperlinks)
+                });
 
-            var setUpParameters = new RecordOfMeetingDocumentBodyWriterSetUpParameters
-            {
-                RecordOfMeetingSectionHeaderWriter = new StandardRecordOfMeetingSectionHeaderWriter(),
-                RecordOfMeetingAgendaItemWriter = new StandardRecordOfMeetingAgendaItemWriter(),
-                RecordOfMeetingReferenceWriter = new StandardRecordOfMeetingReferenceWriter(wordDocument, withLinks),
-                RecordOfMeetingActionWriter = new StandardRecordOfMeetingActionWriter(),
-                RecordActionItemWriter = new StandardRecordActionItemWriter(wordDocument, withLinks)
-            };
-            var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters, unitOfWork);
-
-            var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, unitOfWork, styler, documentBodyWriter);
+            var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, styler, documentBodyWriter);
             standardDocument.WriteRecordOfMeetingDocument(meeting);
 
             return standardDocument;

@@ -15,17 +15,17 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
-        private UnitOfWork _unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// The current user retrieving the view.
         /// </summary>
-        private User _currentUser;
+        private readonly User _currentUser;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDocumentPartialViewFactory"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work for interactionw with the database.</param>
+        /// <param name="unitOfWork">Unit of work for interactions with the database.</param>
         /// <param name="currentUser">Current user that is retrieving the view.</param>
         public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser)
         {
@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             if (document == null)
             {
-                throw new ArgumentNullException(nameof(document), "Change Proposal cannot be null.");
+                throw new ArgumentNullException(nameof(document), "Document cannot be null.");
             }
 
             var partialViewToReturn = default(ViewDto);

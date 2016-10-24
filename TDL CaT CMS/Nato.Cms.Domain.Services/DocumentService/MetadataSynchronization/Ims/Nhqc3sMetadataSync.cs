@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 Nhqc3sDocument,
                 ac322Document => ac322Document.Title,
                 openXml => openXml.DocumentSubject,
-                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",

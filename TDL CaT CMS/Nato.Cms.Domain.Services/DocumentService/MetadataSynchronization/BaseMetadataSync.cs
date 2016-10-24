@@ -5,9 +5,9 @@ using System.Reflection;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                     associatedDocument,
                     document => document.Title,
                     openXml => openXml.Title,
-                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+                    GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
                 SyncMetadataProperty(
                     assignedClassification,

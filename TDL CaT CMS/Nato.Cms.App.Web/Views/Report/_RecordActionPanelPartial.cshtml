@@ -18,8 +18,8 @@ else
         <tr>
             <th style="width: 80px;">@Html.DisplayNameFor(model => model.RecordActions.First().Position)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActions.First().Description)</th>
-            <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordActions.First().State)</th>
             <th style="width: 150px;">@Html.DisplayNameFor(model => model.RecordActions.First().Status)</th>
+            <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordActions.First().State)</th>
             <th style="width: 285px;"></th>
         </tr>
         </thead>
@@ -30,7 +30,6 @@ else
                 <tr data-action-id="@recordAction.Id">
                     <td>@Html.DisplayFor(model => recordAction.Position)</td>
                     <td>@Html.DisplayFor(model => recordAction.Description)</td>
-                    <td>@Html.DisplayFor(model => recordAction.State)</td>
                     <td>
                         @Html.EnumDropDownListFor(
                             model => recordAction.Status,
@@ -40,6 +39,7 @@ else
                                 data_record_action_id = recordAction.Id
                             })
                     </td>
+                    <td>@Html.DisplayFor(model => recordAction.State)</td>
                     <td class="text-right">
                         <div class="btn-group reorder-group">
                             @if (recordAction.Id == Model.RecordActions.First().Id)

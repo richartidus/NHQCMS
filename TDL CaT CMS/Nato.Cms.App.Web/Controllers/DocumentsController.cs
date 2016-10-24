@@ -473,7 +473,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Retrieve the modal for updating a <see cref="Revision"/>'s details.
         /// </summary>
         /// <param name="id">Id of the revision to update details for.</param>
-        /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update. </returns>
+        /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update.</returns>
         [HttpGet]
         [RequireInGroup("id", ResolverIdSource.RevisionId)]
         public PartialViewResult UpdateDocumentDetailsModal(int id)

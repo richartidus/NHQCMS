@@ -37,6 +37,11 @@ namespace Nato.Cms.App.Web.Models
 
         public bool IsAgendaClosedAndAgreed { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the agenda can be agreed.
+        /// </summary>
+        public bool CanAgendaBeAgreed { get; set; }
+
         public int ReportId { get; set; }
 
         public Meeting Meeting { get; set; }

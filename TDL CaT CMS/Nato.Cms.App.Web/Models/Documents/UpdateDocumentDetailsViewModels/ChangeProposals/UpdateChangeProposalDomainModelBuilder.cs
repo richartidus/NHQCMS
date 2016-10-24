@@ -15,19 +15,19 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     public class UpdateChangeProposalDomainModelBuilder
     {
         /// <summary>
-        /// View model to construct the domain model with.
-        /// </summary>
-        private UpdateChangeProposalDetailsViewModel _changeProposalViewModel;
-
-        /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
-        private UnitOfWork _unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Releasability Members Helper for retrieving the correct <see cref="Releasability"/>.
         /// </summary>
-        private ReleasabilityMembersHelper _releasabilityMembersHelper;
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
+        /// View model to construct the domain model with.
+        /// </summary>
+        private UpdateChangeProposalDetailsViewModel _changeProposalViewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateChangeProposalDomainModelBuilder"/> class.
@@ -130,8 +130,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 .SetMeeting(existingChangeProposal.GetLatestCreatedRevision().Meeting)
                 .SetOriginator(existingChangeProposal.Originator)
                 .GetNumber();
+            var changeProposalNumber = documentNumberGenerator.GetNextChangeProposalNumber();
 
-            existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber);
+            existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber, changeProposalNumber);
 
             return existingChangeProposal;
         }

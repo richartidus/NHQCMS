@@ -375,14 +375,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Update the file name for a <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The revision to change the file name for.</param>
-        /// <param name="userPerfomingAction">The user performing the current action.</param>
-        public void UpdateRevisionFileName(Revision revision, User userPerfomingAction)
+        /// <param name="userPerformingAction">The user performing the current action.</param>
+        public void UpdateRevisionFileName(Revision revision, User userPerformingAction)
         {
+            // Fetch the revision draft file from SharePoint.
             var sharePointFile = GetDraftFileDetails(revision);
+
+            // Check the user can access the revision due to security requirements.
+            CheckRevisionSecurityRequirements(revision, userPerformingAction);
 
             // Update draft revision filename to new document name.
             revision.DraftFile.Name = revision.Document.DocumentNumber;
 
+            // Update SharePoint file name.
             _sharePointFileHandler.UpdateName(sharePointFile, revision.DraftFile.FullFileName);
         }
 

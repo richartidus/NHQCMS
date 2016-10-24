@@ -15,12 +15,12 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Repository for <see cref="Releasability"/> entities.
         /// </summary>
-        private GenericRepository<Releasability> _releasabilityRepository;
+        private readonly GenericRepository<Releasability> _releasabilityRepository;
 
         /// <summary>
         /// User performing the operation.
         /// </summary>
-        private User _user;
+        private readonly User _user;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityHelper"/> class.

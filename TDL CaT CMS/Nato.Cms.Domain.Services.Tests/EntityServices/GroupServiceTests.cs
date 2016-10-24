@@ -229,5 +229,78 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             Assert.IsNotNull(inactiveGroups.Single(inactiveGroup => inactiveGroup.Id == expectedGroup.Id));
         }
+
+        /// <summary>
+        /// Ensures <see cref="GroupService.GetChildCapabilityTeams"/> throws if passed a null parent
+        /// <see cref="Group"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetChildCapabilityTeams_Null_Throws()
+        {
+            var groupService = new GroupService(UnitOfWorkMocker.MockUnitOfWork().Object);
+
+            try
+            {
+                groupService.GetChildCapabilityTeams(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("parentGroup", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="GroupService.GetChildCapabilityTeams"/> returns a list of child CAT level
+        /// <see cref="Group"/> assigned to the passed parent.
+        /// </summary>
+        [TestMethod]
+        public void GetChildCapabilityTeams_Valid_ReturnsChildCatLevel()
+        {
+            var expectedChildGroup = GroupModels.GetValidGroup();
+
+            var groupWithChildren = GroupModels.GetValidGroup();
+            groupWithChildren.Children.Add(expectedChildGroup);
+
+            var groupService = new GroupService(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var returnedChildGroups = groupService.GetChildCapabilityTeams(groupWithChildren);
+
+            CollectionAssert.Contains(returnedChildGroups.ToList(), expectedChildGroup);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="GroupService.GetChildCapabilityTeams"/> does not return any children with a
+        /// <see cref="Group.GroupType"/> that is not <see cref="GroupType.CATLevel"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetChildCapabilityTeams_Valid_ReturnsOnlyCatLevel()
+        {
+            var nonCatLevelGroup = GroupModels.GetValidGroup();
+            nonCatLevelGroup.GroupType = GroupType.CAP;
+
+            var groupWithChildren = GroupModels.GetValidGroup();
+            groupWithChildren.Children.Add(nonCatLevelGroup);
+
+            var groupService = new GroupService(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var returnedChildGroups = groupService.GetChildCapabilityTeams(groupWithChildren);
+
+            CollectionAssert.DoesNotContain(returnedChildGroups.ToList(), nonCatLevelGroup);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="GroupService.GetChildCapabilityTeams"/> returns an empty non-null enumerable when the
+        /// passed parent has no child <see cref="GroupType.CATLevel"/> <see cref="Group"/>s.
+        /// </summary>
+        [TestMethod]
+        public void GetChildCapabilityTeams_Valid_ReturnsEmptyOnNoChildren()
+        {
+            var groupWithNoChildren = GroupModels.GetValidGroup();
+            groupWithNoChildren.Children.Clear();
+
+            var groupService = new GroupService(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var returnedChildGroups = groupService.GetChildCapabilityTeams(groupWithNoChildren);
+
+            Assert.IsFalse(returnedChildGroups.Any());
+        }
     }
 }

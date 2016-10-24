@@ -36,7 +36,7 @@
     @Scripts.Render("~/bundles/jqueryval")
     <script>
         /// <field name="releasabilityInput" type="String">Id for the Releasability input.</field>
-        var releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)")
+        var releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
 
         /// <field name="changeProposalDetailsHelper" type="Object">Helper for the client-side helpers for the update view.</field>
         var changeProposalDetailsHelper;
@@ -54,7 +54,7 @@
 
             $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
 
-            //Disables client-side validation because our jquery.validate.js only supports US date formats.
+            // Disables client-side validation because our jquery.validate.js only supports US date formats.
             $(".datepicker").rules("remove", "date");
 
             $(releasabilityInput).change(onReleasabilityChange);
