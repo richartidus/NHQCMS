@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         private Mock<ISharePointWebService> _webService;
 
         /// <summary>
-        /// Setups the testing enviorment.
+        /// Setups the testing environment.
         /// </summary>
         [TestInitialize]
         public void TestInitialize()

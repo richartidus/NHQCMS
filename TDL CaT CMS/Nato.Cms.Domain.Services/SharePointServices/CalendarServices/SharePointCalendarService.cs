@@ -9,7 +9,7 @@ using CmsUser = Nato.Cms.Domain.Models.User;
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 {
     /// <summary>
-    /// Service for dealing
+    /// Service for dealing with SharePoint calendars.
     /// </summary>
     public class SharePointCalendarService : ISharePointCalendarService
     {
