@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models.SubmissionLog
     public class SubmissionLogViewModel
     {
         /// <summary>
-        /// Gets or sets selected <see cref="Meeting"/> identifer.
+        /// Gets or sets selected <see cref="Meeting"/> identifier.
         /// </summary>
         public int MeetingId { get; set; }
 
