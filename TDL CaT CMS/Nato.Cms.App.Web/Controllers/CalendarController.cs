@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Json data for the Calendar.</returns>
         [HttpGet]
-        public JsonResult GetCalendarData()
+        public JsonResult GetCalendarEvents()
         {
             var meetingEvents = _calendarService.GetMeetingEvents(GetCurrentUser());
 
