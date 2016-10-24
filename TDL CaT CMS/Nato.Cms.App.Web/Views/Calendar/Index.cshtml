@@ -29,7 +29,7 @@
                 columns: [
                     { data: "Title" },
                     { data: "Location" },
-                    { data: "StartTime"},
+                    { data: "StartTime", render: ToJavaScriptDate },
                     { data: "EndTime", render: ToJavaScriptDate }
                 ]
             });
