@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 
-namespace Nato.Cms.App.Web.Tests.Models.Calendar.CalendarServices
+namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 {
     /// <summary>
     /// Tests for the <see cref="MeetingCalendarEvent"/> class.
