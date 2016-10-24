@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
     public class MeetingCalendarEventTests
     {
         /// <summary>
-        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is provided as a
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is provided.
         /// </summary>
         [TestMethod]
         public void MeetingCalendarEvent_GivenNull_ThrowsArgumentNullException()
