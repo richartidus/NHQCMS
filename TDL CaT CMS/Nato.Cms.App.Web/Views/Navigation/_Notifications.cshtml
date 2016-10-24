@@ -88,9 +88,9 @@
             <span class="hidden-md hidden-sm hidden-lg">@User.Identity.Name</span>
             <span class="caret"></span>
         </a>
-        <ul class="dropdown-menu" role="menu">
+        <ul id="accountProfile" class="dropdown-menu" role="menu">
             <li class="dropdown-header hidden-xs">@User.Identity.Name</li>
-            <li class="divider"></li>
+            <li class="divider hidden-xs"></li>
             <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
             <li>@Html.ActionLink("My Account", "Details", "User", new { id = Model.CurrentUserId }, null)</li>
             <li>@Html.ActionLink("Change Password", "ChangePassword", "User")</li>
