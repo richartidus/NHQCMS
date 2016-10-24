@@ -9,7 +9,6 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
-using CmsGroup = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 {
