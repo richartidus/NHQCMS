@@ -84,7 +84,8 @@ namespace Nato.Cms.App.Web
                 new StyleBundle("~/Content/css").IncludeWithCssRewriteUrlTransform(
                     "~/Content/site.css",
                     "~/Content/notifications.css",
-                    "~/Content/Navbar.css"));
+                    "~/Content/Navbar.css",
+                    "~/Content/MeetingDocument.css"));
 
             bundles.Add(
                 new ScriptBundle("~/bundles/formatter").Include(
