@@ -13,14 +13,7 @@
 
 <div class="form-group">
     @Html.LabelFor(model => model.ConfigurationItemEditionId)
-    @if (Model.ConfigurationItemEditionId.HasValue)
-    {
-        @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Model.ConfigurationItemEditions, string.Empty, new { @class = "form-control" })
-    }
-    else
-    {
-        @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Model.ConfigurationItemEditions, string.Empty, new { @class = "form-control", @disabled = "disabled" })
-    }
+    @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Model.ConfigurationItemEditions, string.Empty, new { @class = "form-control" })
 
     @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
 </div>
