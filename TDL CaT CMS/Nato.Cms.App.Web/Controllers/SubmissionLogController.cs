@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.SubmissionLog;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -18,46 +18,13 @@ namespace Nato.Cms.App.Web.Controllers
     public class SubmissionLogController : CmsController
     {
         /// <summary>
-        /// Containing the Meeting asked for.
+        /// Initializes a new instance of the <see cref="SubmissionLogController"/> class.
         /// </summary>
-        private Meeting m_meeting;
-
-        /// <summary>
-        /// Containing all the Documents for a meeting.
-        /// </summary>
-        private List<Revision> m_RevisionsSubmittedDuringMeeting = new List<Revision>();
-
-        public SubmissionLogController(
-            ILogger logger,
-            UnitOfWork unitOfWork)
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Unit of Work for interaction with the database.</param>
+        public SubmissionLogController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-        }
-
-        /// <summary>
-        /// For a given group, resolve the Meeting for Meeting status either being open or closed.
-        /// If this is not null, return the Log, else return the error page.
-        /// </summary>
-        /// <param name="id">The Id of the group that the user has selected.</param>
-        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id")]
-        public ActionResult Index(int id)
-        {
-            var latestMeetingForGroup = GetRepository<Meeting>()
-                .Get(
-                    m =>
-                        (m.Group.Id == id && m.Status == MeetingStatus.Open)
-                        || m.Status == MeetingStatus.Closed)
-                .OrderByDescending(m => m.End)
-                .FirstOrDefault();
-
-            if (latestMeetingForGroup == null)
-            {
-                return RedirectToAction("Error", "SubmissionLog", new { id = id });
-            }
-            else
-            {
-                return RedirectToAction("Log", "SubmissionLog", new { id = latestMeetingForGroup.Id });
-            }
         }
 
         /// <summary>
@@ -69,96 +36,95 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id", ResolverIdSource.MeetingId)]
         public ActionResult Log(int id)
         {
-            // get meeting
-            m_meeting = GetRepository<Meeting>().Get(id);
+            var returnResult = default(ActionResult);
 
-            // get documents for meeting
-            PopulateRevisionsSubmittedAtMeeting();
-
-            // build up view model and return to view
-            var viewModel = new MeetingLogViewModel
+            try
             {
-                DocumentRevisions = BuildMeetingLogViewModel(),
-                DocumentType = GetRepository<DocumentType>().Get(),
-                GroupName = m_meeting.Group.Name,
-                MeetingNumber = m_meeting.Number,
-                OtherMeetings = GetOtherMeetings()
-            };
+                var meeting = GetRepository<Meeting>().Get(id);
 
-            return View(viewModel);
-        }
+                var viewModel = new SubmissionLogViewModel
+                {
+                    MeetingId = meeting.Id,
+                    MeetingNumber = meeting.Number,
+                    GroupName = meeting.Group.Name,
+                    AvailableMeetings = new SelectList(meeting.Group.GetAllNewOpenAndClosedMeetings(), "Id", "Number"),
+                    DocumentTypes = GetRepository<DocumentType>().Get(),
+                    PublishedRevisionsForDate = PopulatePublishedRevisions(meeting)
+                };
 
-        /// <summary>
-        /// Generates a list of Meetings that can be chosen.
-        /// Does not include meetings older than 2011-05-11
-        /// Does not include pending meetings.
-        /// </summary>
-        /// <returns></returns>
-        private List<SelectListItem> GetOtherMeetings()
-        {
-            var selectList = new List<SelectListItem>();
-            var meetingsToDisplay = GetRepository<Meeting>()
-                .Get(
-                    m => m.Group.Id == m_meeting.Group.Id
-                         && (m.Status == MeetingStatus.Open || m.Status == MeetingStatus.Closed)
-                         && m.End > new DateTime(2011, 05, 11))
-                .OrderByDescending(m => m.End);
-            foreach (var meeting in meetingsToDisplay)
+                returnResult = View("Log", viewModel);
+            }
+            catch (EntityNotFoundException)
             {
-                selectList.Add(new SelectListItem { Text = meeting.Number.ToString(), Value = meeting.Id.ToString() });
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                returnResult = errorView.ErrorViewResult;
             }
 
-            return selectList;
+            return returnResult;
         }
 
         /// <summary>
-        /// Populates the list of revisions submitted at the meeting
+        /// Determines the current Submission Log to show for the <see cref="Group"/>.
         /// </summary>
-        private void PopulateRevisionsSubmittedAtMeeting()
+        /// <param name="id">The <see cref="Group"/> to lookup.</param>
+        /// <returns>The current Submission Log to show for the <see cref="Group"/>.</returns>
+        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id")]
+        public ActionResult Index(int id)
         {
-            if (m_meeting != null)
+            var group = GetRepository<Group>().Get(id);
+
+            // Does the group have a current meeting?
+            if (group.HasCurrentMeeting)
             {
-                var documents = GetRepository<CapabilityTeamDocument>().Get();
-                foreach (var document in documents)
+                return RedirectToAction("Log", "SubmissionLog", new { id = group.CurrentMeeting.Id });
+            }
+            else
+            {
+                var errorView = new ErrorAlertView
                 {
-                    var publishedRevisions = document.GetPublishedRevisions(m_meeting);
-                    m_RevisionsSubmittedDuringMeeting.AddRange(publishedRevisions);
-                }
+                    Title = $"No Open Meetings for {group.Name}",
+                    Message = "There are no open meetings associated with this group."
+                };
+                return errorView.ErrorViewResult;
             }
         }
 
         /// <summary>
-        /// Creates a meeting log view model.
-        /// If the date already exists, then add the revision to the date.
-        /// Else, create a new <see cref="MeetingLogRevisionsForDate"/>
+        /// Fetches the published <see cref="Revision"/>s for a <see cref="Meeting"/>, grouped by date.
         /// </summary>
-        /// <returns>View-model.</returns>
-        private List<MeetingLogRevisionsForDate> BuildMeetingLogViewModel()
+        /// <param name="meeting">The <see cref="Meeting"/> to lookup.</param>
+        /// <returns>The published <see cref="Revision"/>s for a <see cref="Meeting"/>, grouped by date.</returns>
+        private List<SubmissionLogDateRevisionsViewModel> PopulatePublishedRevisions(Meeting meeting)
         {
-            var viewModel = new List<MeetingLogRevisionsForDate>();
-            if (m_RevisionsSubmittedDuringMeeting.Any() && m_meeting != null)
+            var publishedRevisionsByDate = new List<SubmissionLogDateRevisionsViewModel>();
+
+            // Fetch the documents for the group.
+            var documentsForGroup = GetRepository<CapabilityTeamDocument>().Get().Where(document => document.SubmittedTo().Id == meeting.Group.Id);
+
+            // Fetch the published revisions from this meeting.
+            var publishedRevisionsForMeeting = new List<Revision>();
+            foreach (var document in documentsForGroup)
             {
-                foreach (var revision in m_RevisionsSubmittedDuringMeeting)
+                // For each published revision, add it to the date collection.
+                foreach (var publishedRevision in document.GetPublishedRevisions(meeting))
                 {
-                    var existingSubmissionLogDate =
-                        viewModel.FirstOrDefault(m => m.DateTime.Date == revision.ApprovedDate.Value.Date);
+                    var existingSubmissionLogDate = publishedRevisionsByDate.FirstOrDefault(model => model.PublishedDate.Date == publishedRevision.ApprovedDate.Value.Date);
                     if (existingSubmissionLogDate != null)
                     {
-                        existingSubmissionLogDate.Revisions.Add(revision);
+                        existingSubmissionLogDate.PublishedRevisions.Add(publishedRevision);
                     }
                     else
                     {
-                        var newSubmissionLogDate = new MeetingLogRevisionsForDate
-                        {
-                            DateTime = revision.ApprovedDate.Value,
-                        };
-                        newSubmissionLogDate.Revisions.Add(revision);
-                        viewModel.Add(newSubmissionLogDate);
+                        publishedRevisionsByDate.Add(new SubmissionLogDateRevisionsViewModel(publishedRevision));
                     }
                 }
             }
 
-            return viewModel.OrderByDescending(m => m.DateTime.Date).ToList();
+            return publishedRevisionsByDate;
         }
     }
 }

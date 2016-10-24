@@ -752,8 +752,8 @@
     <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
     <Compile Include="Models\ChangePasswordViewModel.cs" />
     <Compile Include="Models\MeetingDatesViewModel.cs" />
-    <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
-    <Compile Include="Models\MeetingLogViewModel.cs" />
+    <Compile Include="Models\SubmissionLog\SubmissionLogDateRevisionsViewModel.cs" />
+    <Compile Include="Models\SubmissionLog\SubmissionLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
