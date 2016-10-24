@@ -57,6 +57,7 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -244,12 +245,15 @@
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
+    <Compile Include="SharePointServices\CalendarServices\BaseCalendarEvent.cs" />
+    <Compile Include="SharePointServices\CalendarServices\CalendarEventType.cs" />
+    <Compile Include="SharePointServices\CalendarServices\MeetingCalendarEvent.cs" />
     <Compile Include="SharePointServices\Exceptions\DocumentOwnerWebExistsException.cs" />
     <Compile Include="SharePointServices\Exceptions\WebBaseException.cs" />
     <Compile Include="SharePointServices\Exceptions\WebCreationException.cs" />
-    <Compile Include="SharePointServices\ISharePointCalendarService.cs" />
+    <Compile Include="SharePointServices\CalendarServices\ISharePointCalendarService.cs" />
     <Compile Include="SharePointServices\ISharePointWebService.cs" />
-    <Compile Include="SharePointServices\SharePointCalendarService.cs" />
+    <Compile Include="SharePointServices\CalendarServices\SharePointCalendarService.cs" />
     <Compile Include="SharePointServices\SharePointWebService.cs" />
     <Compile Include="EntityServices\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />

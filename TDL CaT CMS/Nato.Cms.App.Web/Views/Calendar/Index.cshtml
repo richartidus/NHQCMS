@@ -1,0 +1,49 @@
+﻿@{
+    ViewBag.Title = "NHQC3S Calendar";
+}
+
+<h2>@ViewBag.Title</h2>
+<table class="dataTable table" id="eventsTable">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+@section styles{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/DataTables-Generic")
+
+    <script>
+        $(function() {
+            $.ajax('@Url.Action("GetCalendarEvents", "Calendar")')
+                .success(function (data) {
+                    $("#eventsTable").DataTable({
+                        data: data,
+                        columns: [
+                            { data: "Title" },
+                            { data: "Location" },
+                            { data: "StartTime", render: ToJavaScriptDate },
+                            { data: "EndTime", render: ToJavaScriptDate }
+                        ]
+                    });
+                });
+        });
+
+        function ToJavaScriptDate(value) {
+            /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
+            /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
+            /// <returns type="String">Parsed date string.</returns>
+
+            var date = new Date(parseInt(value.substr(6)));
+            return date.toUTCString();
+        }
+    </script>
+}

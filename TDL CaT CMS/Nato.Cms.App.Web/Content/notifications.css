@@ -64,6 +64,12 @@
     border-color: #d43f3a;
 }
 
+#accountProfile .dropdown-header {
+    color: #000;
+    font-size: 16px;
+    padding-top: 5px;
+}
+
 .info-badge {
     background-color: blue;
 }

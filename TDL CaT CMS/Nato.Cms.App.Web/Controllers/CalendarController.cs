@@ -1,6 +1,6 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -33,10 +33,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Get the calendar for the CMS instance.
         /// </summary>
+        /// <returns>View for showing a calendar.</returns>
         [HttpGet]
-        public void GetCalendar()
+        public ActionResult Index()
         {
             _calendarService.CreateCalendar();
+
+            return View();
+        }
+
+        /// <summary>
+        /// Retrieve the data for the Calendar.
+        /// </summary>
+        /// <returns>Json data for the Calendar.</returns>
+        [HttpGet]
+        public JsonResult GetCalendarEvents()
+        {
+            var meetingEvents = _calendarService.GetMeetingEvents(GetCurrentUser());
+
+            return Json(meetingEvents, JsonRequestBehavior.AllowGet);
         }
     }
 }

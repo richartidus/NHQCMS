@@ -1,11 +1,15 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint;
+using CmsUser = Nato.Cms.Domain.Models.User;
 
-namespace Nato.Cms.Domain.Services.SharePointServices
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 {
     /// <summary>
-    /// Service for dealing
+    /// Service for dealing with SharePoint calendars.
     /// </summary>
     public class SharePointCalendarService : ISharePointCalendarService
     {
@@ -60,6 +64,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
                 };
                 _sharePointWebService.CreateList(rootWeb, listCreationInformation);
             }
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Meeting"/> events for a <see cref="CmsUser"/>.
+        /// </summary>
+        /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
+        /// <returns>Meeting Calendar Events for the provided <see cref="CmsUser"/>.</returns>
+        public IEnumerable<MeetingCalendarEvent> GetMeetingEvents(CmsUser user)
+        {
+            var groups = user.GetActiveGroups();
+            var meetings = groups.SelectMany(group => group.Meetings
+                    .Select(meeting => new MeetingCalendarEvent(meeting)));
+
+            return meetings;
         }
     }
 }
