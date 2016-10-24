@@ -1,10 +1,16 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.SharePoint.Client;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 
-namespace Nato.Cms.Domain.Services.Tests.SharePointServices
+namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 {
     /// <summary>
     /// Tests for the <see cref="SharePointCalendarServiceTests"/>.
@@ -18,7 +24,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices
         private Mock<ISharePointWebService> _webService;
 
         /// <summary>
-        /// Setups the testing enviorment.
+        /// Setups the testing environment.
         /// </summary>
         [TestInitialize]
         public void TestInitialize()
@@ -96,6 +102,36 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices
             sharePointCalendarService.CreateCalendar();
 
             _webService.Verify(service => service.CreateList(It.IsAny<Web>(), It.IsAny<ListCreationInformation>()), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that calling the <see cref="SharePointCalendarService.GetMeetingEvents(Models.User)"/> returns the
+        /// <see cref="MeetingCalendarEvent"/> models for the <see cref="Meeting"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetMeetingEvents_GivenUser_ReturnsMeetings()
+        {
+            var accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 2),
+                AccountModels.GetValidAccount(AccountRole.User, 3)
+            };
+            var user = UserModels.GetValidUser();
+            user.Accounts = accounts;
+
+            var calendarService = new SharePointCalendarService(_webService.Object);
+
+            var meetingEvents = calendarService.GetMeetingEvents(user);
+
+            var expectedMeetings = accounts.SelectMany(account => account.Group.Meetings);
+
+            foreach (var meeting in expectedMeetings)
+            {
+                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.Id == meeting.Id
+                    && meetingEvent.StartTime == meeting.Start
+                    && meetingEvent.EndTime == meeting.End));
+            }
         }
     }
 }
