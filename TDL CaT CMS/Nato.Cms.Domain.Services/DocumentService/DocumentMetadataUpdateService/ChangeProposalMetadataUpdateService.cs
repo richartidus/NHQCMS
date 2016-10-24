@@ -146,11 +146,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <param name="modelErrors">Model errors to add to.</param>
         private void ValidateConfigurationItemEdition(ChangeProposal changeProposal, Dictionary<string, string> modelErrors)
         {
-            if (changeProposal.EditionIncorporatedIn != null)
+            if (changeProposal.TargetEdition != null)
             {
-                if (changeProposal.ConfigurationItem.Editions.Contains(changeProposal.EditionIncorporatedIn) == false)
+                if (changeProposal.ConfigurationItem.Editions.Contains(changeProposal.TargetEdition) == false)
                 {
-                    modelErrors.Add(nameof(changeProposal.EditionIncorporatedIn), "Invalid Configuration Item Edition selected.");
+                    modelErrors.Add(nameof(changeProposal.TargetEdition), "Invalid Configuration Item Edition selected.");
                 }
             }
         }

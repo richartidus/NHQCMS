@@ -190,7 +190,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
             // Configuration Item has no editions.
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var configurationItemEdition = new ConfigurationItemEdition("Example Configuration Item Edition");
-            changeProposal.EditionIncorporatedIn = configurationItemEdition;
+            changeProposal.TargetEdition = configurationItemEdition;
 
             try
             {
@@ -199,7 +199,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
             }
             catch (ModelInvalidException exception)
             {
-                Assert.IsTrue(exception.ModelErrors.ContainsKey("EditionIncorporatedIn"));
+                Assert.IsTrue(exception.ModelErrors.ContainsKey("TargetEdition"));
             }
         }
 
