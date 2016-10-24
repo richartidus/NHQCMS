@@ -69,7 +69,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         public ChangeProposal Build()
         {
             Validate();
-            var existingChangeProposal = _unitOfWork.GetRepository<ChangeProposal>().Get(_changeProposalViewModel.ChangeProposalId);
+            var existingChangeProposal = _unitOfWork.GetRepository<ChangeProposal>()
+                .Get(_changeProposalViewModel.ChangeProposalId);
+
             var constructedChangeProposal = existingChangeProposal;
             var revision = constructedChangeProposal.Revisions.FirstOrDefault(changeProposalRevision => changeProposalRevision.Id == _changeProposalViewModel.RevisionId);
 
@@ -82,12 +84,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 }
 
                 constructedChangeProposal.Title = _changeProposalViewModel.Title;
+                constructedChangeProposal.TargetEdition = GetConfigurationItemEdition(constructedChangeProposal);
 
-                var editionSelected = _changeProposalViewModel.ConfigurationItemEditionId.HasValue;
-                constructedChangeProposal.TargetEdition = editionSelected
-                    ? _unitOfWork.GetRepository<ConfigurationItemEdition>()
-                        .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value)
-                    : null;
             }
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
@@ -135,6 +133,25 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber, changeProposalNumber);
 
             return existingChangeProposal;
+        }
+
+        /// <summary>
+        /// Retrieve the selected <see cref="ConfigurationItemEdition"/> for the <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="changeProposal"><see cref="ChangeProposal"/> to retrieve <see cref="ConfigurationItemEdition"/> for.</param>
+        /// <returns>The selected <see cref="ConfigurationItemEdition"/>.</returns>
+        private ConfigurationItemEdition GetConfigurationItemEdition(ChangeProposal changeProposal)
+        {
+            var editionSelected = _changeProposalViewModel.ConfigurationItemEditionId.HasValue;
+
+            // Required by EF to access the value, otherwise lazy-loading does not assign null values.
+            var editionToUpdate = changeProposal.TargetEdition;
+            editionToUpdate = editionSelected
+                ? _unitOfWork.GetRepository<ConfigurationItemEdition>()
+                    .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value)
+                : null;
+
+            return editionToUpdate;
         }
     }
 }
