@@ -106,7 +106,6 @@ namespace Nato.Cms.App.Web.Controllers
             var documentsForGroup = GetRepository<CapabilityTeamDocument>().Get().Where(document => document.SubmittedTo().Id == meeting.Group.Id);
 
             // Fetch the published revisions from this meeting.
-            var publishedRevisionsForMeeting = new List<Revision>();
             foreach (var document in documentsForGroup)
             {
                 // For each published revision, add it to the date collection.
