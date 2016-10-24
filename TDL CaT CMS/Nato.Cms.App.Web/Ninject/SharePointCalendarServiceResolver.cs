@@ -1,4 +1,4 @@
-﻿using Nato.Cms.Domain.Services.SharePointServices;
+﻿using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Ninject;
 using Ninject.Modules;
 
