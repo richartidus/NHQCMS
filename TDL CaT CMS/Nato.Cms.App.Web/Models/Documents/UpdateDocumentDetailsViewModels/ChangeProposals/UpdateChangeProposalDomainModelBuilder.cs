@@ -82,6 +82,12 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 }
 
                 constructedChangeProposal.Title = _changeProposalViewModel.Title;
+
+                var editionSelected = _changeProposalViewModel.ConfigurationItemEditionId.HasValue;
+                constructedChangeProposal.TargetEdition = editionSelected
+                    ? _unitOfWork.GetRepository<ConfigurationItemEdition>()
+                        .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value)
+                    : null;
             }
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
