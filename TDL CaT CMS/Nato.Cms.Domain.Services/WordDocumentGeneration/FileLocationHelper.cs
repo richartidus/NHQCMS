@@ -1,54 +1,51 @@
 ﻿using System;
-using System.Linq;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
+    /// <summary>
+    /// Helper for determine file locations.
+    /// </summary>
     public static class FileLocationHelper
     {
         /// <summary>
-        /// Figure out the directory for the hyperlink
+        /// Determines a <see cref="Revision"/> submission folder.
         /// </summary>
-        /// <param name="actionItemResponse"></param>
-        /// <returns></returns>
-        public static string DetermineDocumentType(ActionItemResponse actionItemResponse, Meeting currentMeeting)
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <returns>The determined <see cref="Revision"/> submission folder.</returns>
+        public static string DetermineSubmissionFolder(Revision revision)
         {
-            string directory = string.Empty;
+            var directory = MeetingZipDirectoryStructure.SubmissionDirectoryOther;
 
-            // Is it a Change Proposal?
-            if (actionItemResponse.Revision.Document is ChangeProposal)
+            // Is it a Change Proposal document?
+            if (revision.Document is ChangeProposal)
             {
-                var changeProposal = (ChangeProposal)actionItemResponse.Revision.Document;
+                var changeProposal = (ChangeProposal) revision.Document;
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectoryMultiLinkChangeProposals;
                 }
                 else
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectorySingleLinkChangeProposals;
                 }
             }
 
-            // Is it a Comment Sheet?
-            if (actionItemResponse.Revision.Document is CommentSheet)
+            // Is it a Comment Sheet document?
+            else if (revision.Document is CommentSheet)
             {
-                if (actionItemResponse.Meeting.Id == currentMeeting.Id)
-                {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Dcs;
-                }
-                else
-                {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets;
-                }
+                directory = MeetingZipDirectoryStructure.SubmissionDirectoryChangeProposalCommentSheets;
             }
 
-            if (actionItemResponse.Revision.Document is Paper)
+            // Is it a Paper document?
+            else if (revision.Document is Paper)
             {
-                var paper = (Paper)actionItemResponse.Revision.Document;
+                var paper = (Paper) revision.Document;
+
+                // Determine the paper type.
                 var paperType = PaperType.Undefined;
-
                 if (Enum.IsDefined(typeof(PaperType), paper.Type.Id))
                 {
                     paperType = (PaperType)paper.Type.Id;
@@ -56,43 +53,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
                 if (paperType == PaperType.WorkingPaper)
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Wps;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectoryWorkingPapers;
                 }
 
                 if (paperType == PaperType.InformationPaper)
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Ips;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectoryInformationPapers;
                 }
 
                 if (paperType == PaperType.Presentation)
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Presentations;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectoryPresentations;
                 }
 
                 if (paperType == PaperType.Document)
                 {
-                    directory = MeetingZipDirectoryStructure.SubmissionDirectory_Documents;
+                    directory = MeetingZipDirectoryStructure.SubmissionDirectoryDocuments;
                 }
-
-                if (paperType == PaperType.ChangeProposal)
-                {
-                    var revisions = paper.GetPublishedRevisions();
-                    if (revisions.Any())
-                    {
-                        var noNewRevisionsWereAddedAtCurrentMeeting =
-                            !revisions.Select(revision => revision.Meeting.Id == currentMeeting.Id).Any();
-
-                        if (noNewRevisionsWereAddedAtCurrentMeeting)
-                        {
-                            directory = MeetingZipDirectoryStructure.SubmissionDirectory_DLCPsNoRevisions;
-                        }
-                    }
-                }
-            }
-
-            if (directory == string.Empty)
-            {
-                directory = MeetingZipDirectoryStructure.SubmissionDirectory_Default;
             }
 
             return directory;
