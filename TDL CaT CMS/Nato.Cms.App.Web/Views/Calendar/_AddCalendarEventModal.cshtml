@@ -1,0 +1,30 @@
+﻿@model Nato.Cms.App.Web.Models.Calendar.NewCalendarEventViewModel
+@{
+    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+    // event binding.
+    const string formId = "newCalendarEventModalForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("NewCalendarEventModal", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Unable to create calendar event.", new { @class = "alert alert-danger"}, "strong")
+
+        <div class="form-group">
+            Stuff goes here.
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </div>
+}
