@@ -10,33 +10,28 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
     public abstract class BaseCalendarEvent
     {
         /// <summary>
-        /// Gets or sets the Id of the Calendar Event.
-        /// </summary>
-        public int Id { get; protected set; }
-
-        /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
-        public string Title { get; protected set; }
+        public string Title { get; set; }
 
         /// <summary>
         /// Gets or sets the location of the Calendar Event.
         /// </summary>
-        public string Location { get; protected set; }
+        public string Location { get; set; }
 
         /// <summary>
         /// Gets or sets the start time of the Calendar Event.
         /// </summary>
-        public DateTimeOffset StartTime { get; protected set; }
+        public DateTimeOffset StartTime { get; set; }
 
         /// <summary>
         /// Gets or sets the end time of the Calendar Event.
         /// </summary>
-        public DateTimeOffset EndTime { get; protected set; }
+        public DateTimeOffset EndTime { get; set; }
 
         /// <summary>
         /// Gets or sets the event type of the Calendar Event.
         /// </summary>
-        public CalendarEventType EventType { get; protected set; }
+        public CalendarEventType EventType { get; set; }
     }
 }
