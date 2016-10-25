@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
     /// Represents a SharePoint Calendar Event.
     /// </summary>
     [DataContract]
-    public abstract class BaseCalendarEvent
+    public abstract class BaseCalendarEvent : ICalendarEvent
     {
         /// <summary>
         /// Gets or sets the title of the Calendar Event.
