@@ -32,6 +32,26 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <summary>
         /// Gets or sets the event type of the Calendar Event.
         /// </summary>
-        public CalendarEventType EventType { get; set; }
+        public CalendarEventType EventType { get; protected set; }
+
+        /// <summary>
+        /// Gets the scope of the Calendar Event.
+        /// </summary>
+        public CalendarEventScope EventScope => GetEventScope();
+
+        /// <summary>
+        /// Returns the scope of the event.
+        /// </summary>
+        /// <returns>The scope of the event.</returns>
+        private CalendarEventScope GetEventScope()
+        {
+            var scope = CalendarEventScope.Nato;
+            if (EventType == CalendarEventType.Meeting)
+            {
+                scope = CalendarEventScope.Group;
+            }
+
+            return scope;
+        }
     }
 }

@@ -244,8 +244,11 @@
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
     <Compile Include="SharePointServices\CalendarServices\BaseCalendarEvent.cs" />
+    <Compile Include="SharePointServices\CalendarServices\CalendarEventScope.cs" />
     <Compile Include="SharePointServices\CalendarServices\CalendarEventType.cs" />
+    <Compile Include="SharePointServices\CalendarServices\ICalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\MeetingCalendarEvent.cs" />
+    <Compile Include="SharePointServices\CalendarServices\NatoUserCalendarEvent.cs" />
     <Compile Include="SharePointServices\Exceptions\DocumentOwnerWebExistsException.cs" />
     <Compile Include="SharePointServices\Exceptions\WebBaseException.cs" />
     <Compile Include="SharePointServices\Exceptions\WebCreationException.cs" />
