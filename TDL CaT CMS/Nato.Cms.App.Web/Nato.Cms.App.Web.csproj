@@ -197,6 +197,8 @@
     <Compile Include="Controllers\OfficeSymbolController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
+    <Compile Include="Extensions\AjaxModalSize.cs" />
+    <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
     <Compile Include="Extensions\HtmlHelperExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
@@ -221,6 +223,11 @@
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\ViewDto.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentPartialViewFactory.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\DeleteModal\DeleteAgendaActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemDomainModelBuilder.cs" />
@@ -360,6 +367,7 @@
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Scripts\AjaxPanel.js" />
+    <Content Include="Scripts\Documents\change-proposal-details.js" />
     <Content Include="Views\Report\_RecordActionItemPanelPartial.cshtml" />
     <Content Include="Views\Report\_UpdateRecordActionItemModal.cshtml" />
     <Content Include="Views\Agenda\_AgendaActionItemPanelPartial.cshtml" />
@@ -1019,6 +1027,9 @@
     <Content Include="Views\Report\_NewRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_CommentRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordReferenceModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
     <Content Include="Views\Calendar\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>

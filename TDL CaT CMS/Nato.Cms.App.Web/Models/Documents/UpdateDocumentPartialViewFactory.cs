@@ -1,0 +1,84 @@
+﻿using System;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.App.Web.Models.Documents
+{
+    /// <summary>
+    /// Factory for constructing correct partial view results for a document.
+    /// </summary>
+    public class UpdateDocumentPartialViewFactory
+    {
+        /// <summary>
+        /// Unit of work for interaction with the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// The current user retrieving the view.
+        /// </summary>
+        private readonly User _currentUser;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UpdateDocumentPartialViewFactory"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for interactions with the database.</param>
+        /// <param name="currentUser">Current user that is retrieving the view.</param>
+        public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser)
+        {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork), $"Unit of Work cannot be null.");
+            }
+
+            if (currentUser == null)
+            {
+                throw new ArgumentNullException(nameof(currentUser), $"Current user cannot be null.");
+            }
+
+            _unitOfWork = unitOfWork;
+            _currentUser = currentUser;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="PartialViewResult"/> for a <see cref="Document"/>, based on its
+        /// <see cref="Document.PaperType"/>.
+        /// </summary>
+        /// <param name="document">Document to retrieve partial view for.</param>
+        /// <returns>Partial view result containing the details of the provided <see cref="Document"/>.</returns>
+        public ViewDto GetViewForDocument(Document document)
+        {
+            if (document == null)
+            {
+                throw new ArgumentNullException(nameof(document), "Document cannot be null.");
+            }
+
+            var partialViewToReturn = default(ViewDto);
+
+            switch (document.PaperType)
+            {
+                case PaperType.ChangeProposal:
+                    partialViewToReturn = GetChangeProposalPartialView(document as ChangeProposal);
+                break;
+            }
+
+            return partialViewToReturn;
+        }
+
+        /// <summary>
+        /// Retrieve the partial view result for a <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="changeProposal">Revision to retrieve partial view for.</param>
+        /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
+        private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
+        {
+            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var viewModel = builder.WithChangeProposal(changeProposal).Build();
+
+            return new ViewDto("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+        }
+    }
+}

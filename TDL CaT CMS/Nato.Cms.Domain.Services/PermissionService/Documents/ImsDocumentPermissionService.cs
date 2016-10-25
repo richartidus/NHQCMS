@@ -7,6 +7,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -18,15 +20,18 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Checks permissions for IMS documents.
+        /// Initializes a new instance of the <see cref="ImsDocumentPermissionService"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="permissionChecker">Permission checker service to use.</param>
+        /// <param name="revisionService">Service for </param>
         /// <param name="user">The user interacting with the document.</param>
         public ImsDocumentPermissionService(
             UnitOfWork unitOfWork,
             IPermissionChecker permissionChecker,
+            IDocumentRevisionService revisionService,
             User user)
-            : base(permissionChecker, user)
+            : base(permissionChecker, revisionService, user)
         {
             m_unitOfWork = unitOfWork;
         }
@@ -36,7 +41,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="document">Not used.</param>
         /// <returns>Manager Group account for the user this service is for.</returns>
-        protected override Account GetUserGroupAccountForDocument(Document document)
+        protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
             if (!User.IsNatoSupportStaff())
             {
@@ -53,7 +58,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return groupsWithGroupManagerRole.First().GetAccount(User);
         }
 
-        protected override bool CanViewDraftOfDocument(Document documentWithDraft)
+        protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
         {
             var canViewDraft = false;
 
@@ -75,7 +80,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             return canViewDraft;
         }
 
-        private bool DocumentUnderReview(Document document)
+        private bool DocumentUnderReview(IDocument document)
         {
             var workflowProcess = GetActiveWorkflowProcessForDocument(document);
             return workflowProcess != null;
@@ -86,7 +91,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDocument">Document to retrieve workfow process for</param>
         /// <returns></returns>
-        private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(Document documentWithDocument)
+        private DgwmWorkflowProcess GetActiveWorkflowProcessForDocument(IDocument documentWithDocument)
         {
             var process = default(DgwmWorkflowProcess);
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
@@ -106,7 +111,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDraft">Document to determine permission for</param>
         /// <returns>Boolean value as to whether a user can edit the draft Ims Document provided</returns>
-        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        protected override bool CanEditDraftOfDocument(IDocument documentWithDraft)
         {
             var canEdit = false;
             if (DocumentUnderReview(documentWithDraft))

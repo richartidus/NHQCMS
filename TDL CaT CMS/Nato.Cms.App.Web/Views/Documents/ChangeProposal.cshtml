@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.ChangeProposalViewModel
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.ChangeProposalViewModel
 
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
 {
@@ -95,15 +96,25 @@
                     </div>
                 </div>
             }
-            else if (Model.Draft == null && Model.CanConvertToMultiDocument)
-            {
-                <div class="form-group">
-                    <div class="col-sm-10 col-md-offset-2">
-                        <button id="convertToMultiLink" class="btn btn-success" data-toggle="modal" data-target="#convertToMultiLinkModal">Convert To Multi Document</button>
-                    </div>
-                </div>
-            }
         </div>
+    </div>
+    <div class="panel-footer">
+        @if (Model.CanEditMetaData)
+        {
+            @Ajax.ModalLink(
+                "Update Metadata",
+                "Update Metadata",
+                "UpdateDocumentDetailsModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-default", id = "updateMetadata" },
+                AjaxModalSize.Large)
+        }
+
+        @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
+        {
+            <button id="convertToMultiLink" class="btn btn-default" data-toggle="modal" data-target="#convertToMultiLinkModal">Convert To Multi Document</button>
+        }
     </div>
 </div>
 
@@ -396,11 +407,22 @@
 }
 
 @Scripts.Render("~/bundles/downloadpromptjs")
+@Styles.Render("~/Content/dateTimePicker")
+@Scripts.Render("~/bundles/dateTimePicker")
+@Scripts.Render("~/bundles/ChangeProposalDetails")
+
 <script>
     $(function () {
         /// <summary>Initializes the download prompt for documents. </summary>
 
         $(".link-download").DownloadPrompt();
+    });
+
+    $(document).on('updateSuccess', "#updateChangeProposalDetailsModalForm", function () {
+        /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+        inputHelpers.setButtonProcessingState($("#updateMetadata"), true);
+        window.location.reload();
     });
 
     $('#addNewMovementRecord').on("click", function () {

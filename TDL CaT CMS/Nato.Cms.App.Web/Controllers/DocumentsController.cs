@@ -5,11 +5,13 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -20,6 +22,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
@@ -53,6 +56,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service to use when working with documents.
         /// </summary>
         private readonly DocumentsService _documentsService;
+
+        /// <summary>
+        /// Helper for handling the selecting of a <see cref="Releasability"/>.
+        /// </summary>
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
         /// Service for handling mail messages.
@@ -106,10 +114,12 @@ namespace Nato.Cms.App.Web.Controllers
                 documentRevisionService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
-                PermissionChecker);
+                PermissionChecker,
+                documentRevisionService);
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
+            _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
         /// <summary>
@@ -457,6 +467,62 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Retrieve the modal for updating a <see cref="Revision"/>'s details.
+        /// </summary>
+        /// <param name="id">Id of the revision to update details for.</param>
+        /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update.</returns>
+        [HttpGet]
+        [RequireInGroup("id", ResolverIdSource.RevisionId)]
+        public PartialViewResult UpdateDocumentDetailsModal(int id)
+        {
+            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser());
+            var changeProposal = UnitOfWork.GetRepository<ChangeProposal>().Get(id);
+            var viewDto = viewDtoFactory.GetViewForDocument(changeProposal);
+
+            return PartialView(viewDto.ViewName, viewDto.Model);
+        }
+
+        /// <summary>
+        /// Processes a request to update a document's details.
+        /// </summary>
+        /// <param name="viewModel">View model containing post data for the request.</param>
+        /// <returns>View containing the success of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
+        {
+            var result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
+            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+                        .WithViewModel(viewModel)
+                        .Build();
+                    changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -1059,11 +1125,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =
-                    releasabilityMembersHelper.PopulateCommunityNations(
+                    _releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
                         GetCurrentUser().Nationality)
@@ -1266,8 +1331,7 @@ namespace Nato.Cms.App.Web.Controllers
         private Releasability SaveNewReleasabilityFromOriginatorChoiceData(
             EditorForReleasabilityViewModel releasabilityInformation)
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
-            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+            var generatedOriginatorsChoiceReleasability = _releasabilityMembersHelper
                 .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
                     releasabilityInformation.OriginatorsChoice.Members);
             GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);

@@ -287,6 +287,40 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Change the Document's <see cref="ConfigurationItem"/> and corresponding
+        /// <see cref="Document.DocumentNumber"/>.
+        /// </summary>
+        /// <param name="configurationItem">Configuration i</param>
+        /// <param name="documentNumber">Document number to change.</param>
+        /// <param name="changeProposalNumber">Change Proposal number to change.</param>
+        /// <remarks>
+        /// Can only change the <see cref="Document.DocumentNumber"/>If it contains a single draft <see cref="Revision"/>,
+        /// and the <see cref="ConfigurationItem"/> has been changed.</remarks>
+        public void ChangeConfigurationItem(ConfigurationItem configurationItem, string documentNumber, int changeProposalNumber)
+        {
+            if (configurationItem == null)
+            {
+                throw new ArgumentException("Configuration Item cannot be null.", nameof(configurationItem));
+            }
+
+            if (string.IsNullOrWhiteSpace(documentNumber))
+            {
+                throw new ArgumentException("Document number cannot be empty or null.", nameof(documentNumber));
+            }
+
+            if (Revisions.Count == 1 && Revisions.First().Status == RevisionStatus.Draft)
+            {
+                DocumentNumberBase = documentNumber;
+                ConfigurationItem = configurationItem;
+                Number = changeProposalNumber;
+            }
+            else
+            {
+                throw new CannotChangeDocumentNumberException("Change Proposal must contain a single draft Revision.");
+            }
+        }
+
+        /// <summary>
         /// Generates the document number for a new comment sheet (not a comment sheet revision).
         /// </summary>
         /// <param name="originator">The owner raising the comment sheet.</param>

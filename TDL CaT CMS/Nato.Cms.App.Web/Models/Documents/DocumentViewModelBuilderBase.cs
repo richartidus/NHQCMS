@@ -93,10 +93,11 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 UnitOfWork,
-                permissionChecker);
+                permissionChecker,
+                _documentRevisionService);
             _documentPermissionService = documentPermissionFactory.GetServiceForDocument(Document, User);
 
-            _latestRevision = Document.GetLatestPublishedRevision() ?? Document.GetUnpublishedRevision();
+            _latestRevision = Document.GetUnpublishedRevision() ?? Document.GetLatestPublishedRevision();
             if (_latestRevision == null)
             {
                 throw new NoRevisionsException("Document contains no published or draft revisions.");
@@ -501,6 +502,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.IsFromOriginator = User.GetParticipatingEntity().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.SubmittedTo());
+            ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
         }
 
         /// <summary>

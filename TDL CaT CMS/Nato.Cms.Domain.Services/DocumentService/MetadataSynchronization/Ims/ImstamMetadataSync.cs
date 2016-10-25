@@ -30,13 +30,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <summary>
         /// Updates metadata between the OpenXML document and the CMS metadata.
         /// </summary>
-        protected override void SyncAdditionalMetadata()
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
             SyncMetadataProperty(
                 Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumber,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetActionOfficerMetadata();
 
@@ -44,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 ImstamDocument,
                 document => document.Addressee,
                 openXml => openXml.Addressee,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",

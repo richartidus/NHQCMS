@@ -32,7 +32,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <summary>
         /// Updates metadata between an OpenXML document and the CMS metadata.
         /// </summary>
-        protected override void SyncAdditionalMetadata()
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
             var documentOriginator = Ac322Document.Originator;
 
@@ -47,13 +48,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 documentOriginator,
                 originator => originator.Name,
                 openXml => openXml.Originator,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 Ac322Document,
                 document => document.Addressee,
                 openXml => openXml.Addressee,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert Seen By here...",

@@ -171,6 +171,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/AjaxPanel").Include(
                     "~/Scripts/AjaxPanel.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/ChangeProposalDetails").Include(
+                    "~/Scripts/Documents/change-proposal-details.js"));
         }
     }
 }

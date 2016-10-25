@@ -54,7 +54,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <summary>
         /// Updates metadata between an AC/322 OpenXML document and the CMS metadata.
         /// </summary>
-        protected override void SyncAdditionalMetadata()
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
             SetMetadataProperty(
                 GetAc322DocumentTypeValue(),
@@ -65,19 +66,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumbers,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 m_metadataModel,
                 substructure => substructure.Ac322GroupIdentification,
                 openXml => openXml.GroupIdentification,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 Ac322Document,
                 ac322Document => ac322Document.Title,
                 openXml => openXml.DocumentSubject,
-                MetadataSourcePriority.PrioritiseDocumentProperty);
+                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",

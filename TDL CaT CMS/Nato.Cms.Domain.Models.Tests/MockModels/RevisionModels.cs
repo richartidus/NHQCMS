@@ -37,6 +37,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         public static Mock<Revision> GetValidRevisionMock()
         {
             var mockRevision = new Mock<Revision>();
+            mockRevision.SetupAllProperties();
             mockRevision.Object.SetToApproved(DateTime.Now);
             mockRevision.SetupGet(revision => revision.Meeting).Returns(() => MeetingModels.GetValidMeeting());
             var releasability = ReleasabilityModels.GetValidReleasability();

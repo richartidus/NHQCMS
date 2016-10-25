@@ -18,6 +18,7 @@ namespace Nato.Cms.App.Web.Extensions
         /// <param name="controllerName">Controller to retrieve the modal from.</param>
         /// <param name="routeValues">Routing values to provided to the action.</param>
         /// <param name="htmlAttributes">Attributes to add to the anchor element.</param>
+        /// <param name="modalSize">The size of the modal. Applies corresponding CSS class to the dialog.</param>
         /// <returns>Anchor link which will load and show the modal.</returns>
         public static MvcHtmlString ModalLink(
             this AjaxHelper ajaxHelper,
@@ -26,7 +27,8 @@ namespace Nato.Cms.App.Web.Extensions
             string actionName,
             string controllerName,
             object routeValues,
-            object htmlAttributes)
+            object htmlAttributes,
+            AjaxModalSize modalSize = AjaxModalSize.Medium)
         {
             return ajaxHelper.ActionLink(
                 linkText,
@@ -37,7 +39,7 @@ namespace Nato.Cms.App.Web.Extensions
                 {
                     InsertionMode = InsertionMode.Replace,
                     UpdateTargetId = "ajaxModalContent", // Element ID that will be updated once the AJAX is loaded.
-                    OnBegin = $"ajaxModalHelpers.onBegin(xhr, \"{modalTitle}\")", // JS method that will show the loading modal.
+                    OnBegin = $"ajaxModalHelpers.onBegin(xhr, \"{modalTitle}\", \"{modalSize.GetCssClass()}\")", // JS method that will show the loading modal.
                     OnFailure = "ajaxModalHelpers.onFailure" // JS method that will be used to show errors.
                 },
                 htmlAttributes);

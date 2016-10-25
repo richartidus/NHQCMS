@@ -64,6 +64,8 @@
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
+    <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
+    <Compile Include="Interfaces\IDocument.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemElementState.cs" />
     <Compile Include="Enums\DocumentCollaborationStatus.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\DiscussionStatus.cs" />

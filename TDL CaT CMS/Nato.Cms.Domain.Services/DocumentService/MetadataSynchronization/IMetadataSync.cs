@@ -8,6 +8,7 @@
         /// <summary>
         /// Updates metadata between the classes objects.
         /// </summary>
-        void Sync();
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
+        void Sync(bool prioritizeCms = false);
     }
 }
