@@ -1,6 +1,9 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Logging;
@@ -67,6 +70,31 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new NewCalendarEventViewModel();
 
             return PartialView("_AddCalendarEventModal", viewModel);
+        }
+
+        [HttpPost]
+        [RequireNatoUser]
+        [ValidateAntiForgeryToken]
+        public PartialViewResult NewCalendarEventModal(NewCalendarEventViewModel viewModel)
+        {
+            var partialView = PartialView("_AddCalendarEventModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoUserCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    partialView = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return partialView;
         }
     }
 }
