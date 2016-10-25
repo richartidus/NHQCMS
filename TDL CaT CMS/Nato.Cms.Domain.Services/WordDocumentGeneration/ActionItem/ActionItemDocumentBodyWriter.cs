@@ -291,7 +291,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             var fileLocationRelativeToDocument = string.Format(
                 @"../../{0}/{1}",
-                MeetingZipDirectoryStructure.AgendaDirectory_Record,
+                MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting,
                 NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " +
                 "Meeting Agenda.docx");
 
