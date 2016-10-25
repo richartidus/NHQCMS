@@ -83,6 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoUserCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    _calendarService.CreateEvent(natoUserCalendarEvent);
                     partialView = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }

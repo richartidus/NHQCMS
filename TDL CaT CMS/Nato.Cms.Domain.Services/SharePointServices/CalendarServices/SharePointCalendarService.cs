@@ -80,5 +80,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 
             return meetings;
         }
+
+        /// <summary>
+        /// Create a calendar event, using the data structure provided.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar event structure.</param>
+        public void CreateEvent(ICalendarEvent calendarEvent)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
