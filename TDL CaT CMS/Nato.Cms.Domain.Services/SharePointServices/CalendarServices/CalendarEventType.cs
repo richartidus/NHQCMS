@@ -6,13 +6,23 @@
     public enum CalendarEventType
     {
         /// <summary>
-        /// Indicates the event type is a custom type.
-        /// </summary>
-        Custom,
-
-        /// <summary>
         /// Indicates the event type is a meeting.
         /// </summary>
-        Meeting
+        Meeting,
+
+        /// <summary>
+        /// Indicates that the event type is for leave.
+        /// </summary>
+        Leave,
+
+        /// <summary>
+        /// Indicates that the event type is for staff leave.
+        /// </summary>
+        Sick,
+
+        /// <summary>
+        /// Indicates that the event type is for Temporary Duty.
+        /// </summary>
+        TDY
     }
 }
