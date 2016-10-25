@@ -142,6 +142,7 @@
     <Compile Include="RequestAccessService\RequestAccessServiceTests.cs" />
     <Compile Include="EntityServices\SupportStaffServiceTests.cs" />
     <Compile Include="EntityServices\OfficeSymbolServiceTests.cs" />
+    <Compile Include="SharePointServices\CalendarServices\NatoUserCalendarEventTests.cs" />
     <Compile Include="SharePointServices\CalendarServices\SharePointCalendarServiceTests.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipServiceTests.cs" />
     <Compile Include="UserService\PasswordValidationServiceTests.cs" />
