@@ -68,7 +68,19 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <param name="calendarEvent">Calendar event structure.</param>
         public void CreateEvent(ICalendarEvent calendarEvent)
         {
-            throw new NotImplementedException();
+            var rootWeb = _sharePointWebService.GetRootWeb();
+            var list = _sharePointWebService.GetListByName(rootWeb, ListName);
+            var listCreationInformation = new ListItemCreationInformation() { };
+            var listItem = list.AddItem(listCreationInformation);
+
+            listItem["Title"] = calendarEvent.Title;
+            listItem["Location"] = calendarEvent.Location;
+            listItem["EventDate"] = calendarEvent.StartTime.DateTime;
+            listItem["EndDate"] = calendarEvent.EndTime.DateTime;
+            listItem["Category"] = calendarEvent.EventType.ToString();
+
+            _sharePointWebService.AddListItem(listItem);
+        }
 
         /// <summary>
         /// Create a SharePoint Calendar.
