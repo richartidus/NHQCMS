@@ -128,7 +128,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             foreach (var meeting in expectedMeetings)
             {
-                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.Id == meeting.Id
+                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.MeetingId == meeting.Id
                     && meetingEvent.StartTime == meeting.Start
                     && meetingEvent.EndTime == meeting.End));
             }

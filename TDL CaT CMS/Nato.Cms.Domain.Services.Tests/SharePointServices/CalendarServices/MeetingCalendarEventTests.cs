@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
-            Assert.AreEqual(meetingId, meetingEvent.Id);
+            Assert.AreEqual(meetingId, meetingEvent.MeetingId);
         }
 
         /// <summary>
