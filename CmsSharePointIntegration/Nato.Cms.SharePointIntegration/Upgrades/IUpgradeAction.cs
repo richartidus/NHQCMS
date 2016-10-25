@@ -11,7 +11,7 @@ namespace Nato.Cms.SharePointIntegration.Upgrades
         /// <summary>
         /// Performs the upgrade action.
         /// </summary>
-        /// <param name="properties">Properties realted to the event that triggered the upgrade action.</param>
+        /// <param name="properties">Properties related to the event that triggered the upgrade action.</param>
         /// <param name="parameters">List of parameters to use in the upgrade action.</param>
         void Upgrade(SPFeatureReceiverProperties properties, IDictionary<string, string> parameters);
     }

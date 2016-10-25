@@ -12,7 +12,7 @@ namespace Nato.Cms.SharePointIntegration.Upgrades.Actions
         /// <summary>
         /// Performs the upgrade action.
         /// </summary>
-        /// <param name="properties">Properties realted to the event that triggered the upgrade action.</param>
+        /// <param name="properties">Properties related to the event that triggered the upgrade action.</param>
         /// <param name="parameters">List of parameters to use in the upgrade action.</param>
         public void Upgrade(SPFeatureReceiverProperties properties, IDictionary<string, string> parameters)
         {
@@ -58,13 +58,15 @@ namespace Nato.Cms.SharePointIntegration.Upgrades.Actions
         /// <summary>
         /// Sets the Addressee field to optional on all lists.
         /// </summary>
-        /// <param name="allWebs">Collection of all <see cref="SPWeb"/>s within the site the feature being upgraded is in.</param>
+        /// <param name="allWebs">
+        /// Collection of all <see cref="SPWeb"/>s within the site the feature being upgraded is in.
+        /// </param>
         /// <remarks>Only updates the PublishedRevisions and DraftRevisions lists.</remarks>
         private void SetAddresseeOptionalOnLists(IEnumerable<SPWeb> allWebs)
         {
             // Set the IDs of the list templates that need to be upgraded.
-            const int DraftRevisionsListTemplateId = 15001;
-            const int PublishedRevisionsListTemplateId = 15002;
+            const int draftRevisionsListTemplateId = 15001;
+            const int publishedRevisionsListTemplateId = 15002;
 
             Console.WriteLine($"Setting Addressee field to optional on lists...");
 
@@ -76,7 +78,8 @@ namespace Nato.Cms.SharePointIntegration.Upgrades.Actions
             {
                 foreach (SPList list in web.Lists)
                 {
-                    if ((int)list.BaseTemplate == DraftRevisionsListTemplateId || (int)list.BaseTemplate == PublishedRevisionsListTemplateId)
+                    if ((int)list.BaseTemplate == draftRevisionsListTemplateId
+                        || (int)list.BaseTemplate == publishedRevisionsListTemplateId)
                     {
                         listsToUpdate.Add(list);
                     }

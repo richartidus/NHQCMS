@@ -11,7 +11,9 @@ namespace Nato.Cms.SharePointIntegration.Upgrades
         /// <summary>
         /// Gets the correct <see cref="IUpgradeAction"/> for the passed name.
         /// </summary>
-        /// <param name="upgradeActionName">Name of the upgrade action to determine <see cref="IUpgradeAction"/> from.</param>
+        /// <param name="upgradeActionName">
+        /// Name of the upgrade action to determine <see cref="IUpgradeAction"/> from.
+        /// </param>
         /// <returns><see cref="IUpgradeAction"/> for the provided name.</returns>
         public static IUpgradeAction GetUpgradeAction(string upgradeActionName)
         {
