@@ -26,7 +26,10 @@ namespace Nato.Cms.SharePointIntegration.Features.CmsIntegrationSiteFeature
         /// <param name="parameters">
         /// List of parameters to pass to the upgrade action (specified via CmsIntegrationSiteFeature.Template.xml).
         /// </param>
-        public override void FeatureUpgrading(SPFeatureReceiverProperties properties, string upgradeActionName, IDictionary<string, string> parameters)
+        public override void FeatureUpgrading(
+            SPFeatureReceiverProperties properties,
+            string upgradeActionName,
+            IDictionary<string, string> parameters)
         {
             Console.WriteLine($"Beginning upgrade action '{upgradeActionName}'...");
 
