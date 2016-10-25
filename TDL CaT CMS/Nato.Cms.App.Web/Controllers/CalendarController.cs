@@ -53,5 +53,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(meetingEvents, JsonRequestBehavior.AllowGet);
         }
+
+        /// <summary>
+        /// Retreives the modal contents for creating a <see cref="BaseCalendarEvent"/>.
+        /// </summary>
+        /// <returns>Modal for creating a calendar event.</returns>
+        [HttpGet]
+        [RequireNatoUser]
+        public PartialViewResult NewCalendarEventModal()
+        {
+            var viewModel = new NewCalendarEventViewModel();
+            return PartialView("_AddCalendarEventModal", viewModel);
+        }
     }
 }
