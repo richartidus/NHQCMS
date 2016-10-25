@@ -2,27 +2,30 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Generates a <see cref="Meeting"/> zip file.
+    /// </summary>
     public class MeetingFileController : CmsController
     {
         /// <summary>
@@ -41,39 +44,372 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        public MeetingFileController(
-            ILogger logger,
-            UnitOfWork unitOfWork,
-            IDocumentRevisionService documentRevisionService)
+        public MeetingFileController(ILogger logger, UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
-        /// Generates the .zip containing all the documents for a Meeting.
+        /// Generates the <see cref="Meeting"/> zip file.
         /// </summary>
-        /// <param name="id">A Meeting Id.</param>
-        /// <returns>The MemoryStream zip file which is directly downloaded to the user.</returns>
+        /// <param name="id">The <see cref="Meeting"/> identifier to use.</param>
+        /// <returns>The <see cref="FileStreamResult"/> of the <see cref="Meeting"/> zip file.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.MeetingId)]
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GenerateMeetingZipFolder(int id)
         {
-            var memoryStream = new MemoryStream();
-            using (var zipFile = new DotNetZipWrapper())
+            try
             {
-                GenerateFolderTree(zipFile);
-                PopulateFolders(id, zipFile);
-                WriteOutErrors(zipFile);
-                zipFile.Save(memoryStream);
-                memoryStream.Seek(0, SeekOrigin.Begin);
+                var meeting = GetRepository<Meeting>().Get(id);
+
+                // Generate the zip file.
+                var memoryStream = new MemoryStream();
+                using (var zipFile = new DotNetZipWrapper())
+                {
+                    // Populate the folders.
+                    PopulateAgendaFolder(meeting, zipFile);
+                    PopulateReferencesFolder(meeting, zipFile);
+                    PopulateSubmissionsFolder(meeting, zipFile);
+
+                    // Write out the error log file.
+                    WriteOutErrors(zipFile);
+
+                    // Save the zip file to the memory stream.
+                    zipFile.Save(memoryStream);
+
+                    // Reset pointer, as needs to be at begining before passing it to be written to the zip file.
+                    memoryStream.Seek(0, SeekOrigin.Begin);
+                }
+
+                // Return the Meeting zip file.
+                return new FileStreamResult(memoryStream, "application/zip")
+                {
+                    FileDownloadName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting.zip"
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                return errorView.ErrorViewResult;
+            }
+        }
+
+        /// <summary>
+        /// Populate the Agenda folder.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        /// <param name="zipFile">The zip file to populate.</param>
+        private void PopulateAgendaFolder(Meeting meeting, DotNetZipWrapper zipFile)
+        {
+            // Create Agenda directories.
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectoryAgenda);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectoryActionItemStatusList);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectoryMovementRecord);
+
+            // Do we have a Meeting Agenda?
+            if (meeting.Agenda != null)
+            {
+                // Generate and add the Meeting Agenda document.
+                var agendaDocument = MeetingDocumentFactory.CreateAgendaWordDocument(meeting, true);
+                zipFile.AddFile(
+                    agendaDocument.GetStream(),
+                    $@"{MeetingZipDirectoryStructure.AgendaDirectoryAgenda}\{agendaDocument.DocumentName}.docx");
+
+                // Do we also have a Record of Meeting?
+                if (meeting.RecordOfMeeting != null)
+                {
+                    // Generate and add the Record of Meeting document.
+                    var recordOfMeetingDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, true);
+                    zipFile.AddFile(
+                        recordOfMeetingDocument.GetStream(),
+                        $@"{MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting}\{recordOfMeetingDocument.DocumentName}.docx");
+                }
             }
 
-            return new FileStreamResult(memoryStream, "application/zip")
+            // Generate and add the Action Item Status List document.
+            var actionItemStatusListDocument = GenerateActionItemStatusListDocument(meeting, true);
+            if (actionItemStatusListDocument != null)
             {
-                FileDownloadName = GenerateDownloadName(id)
-            };
+                zipFile.AddFile(
+                    actionItemStatusListDocument.GetStream(),
+                    $@"{MeetingZipDirectoryStructure.AgendaDirectoryActionItemStatusList}\{actionItemStatusListDocument.DocumentName}.docx");
+            }
+
+            // Generate and add the Movment Record document.
+            var movementRecordController = new MovementRecordController(Logger, UnitOfWork);
+            var movementRecordDocument = movementRecordController.GenerateMovementRecordWordDocument(meeting.Id, true);
+            zipFile.AddFile(
+                movementRecordDocument.GetStream(),
+                $@"{MeetingZipDirectoryStructure.AgendaDirectoryMovementRecord}\{movementRecordDocument.DocumentName}.docx");
         }
+
+        /// <summary>
+        /// Populate the References folder.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        /// <param name="zipFile">The zip file to populate.</param>
+        private void PopulateReferencesFolder(Meeting meeting, DotNetZipWrapper zipFile)
+        {
+            var currentUser = GetCurrentUser();
+
+            // Create Reference directories.
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.ReferenceDirectory);
+
+            // For each section header...
+            foreach (var sectionHeader in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
+            {
+                // For each agenda item...
+                foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+                {
+                    // Do we have any references for the agenda item?
+                    if (agendaItem.References.Any())
+                    {
+                        // Create the reference folder for the agenda item.
+                        var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{sectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
+                        zipFile.CreateDirectory(referenceFolder);
+
+                        // Add each agenda item reference to the zip file.
+                        foreach (var reference in agendaItem.References.OrderBy(r => r.Position))
+                        {
+                            if (reference.Revision.PublishedFile != null)
+                            {
+                                try
+                                {
+                                    var referenceRevisionFileStream = _documentRevisionService.PublishedFileStream(
+                                        reference.Revision,
+                                        reference.Revision.PublishedFile,
+                                        currentUser);
+                                    zipFile.AddFile(
+                                        referenceRevisionFileStream,
+                                        $@"{referenceFolder}\{reference.Revision.PublishedFile.FullFileName}");
+                                }
+                                catch (RevisionFileNotFoundException exception)
+                                {
+                                    ErrorFileNotFound(referenceFolder, exception.Message);
+                                }
+                            }
+                            else
+                            {
+                                ErrorFileNotFound(referenceFolder, $"Published file {reference.Revision.DocumentNumberForRevision} does not exist");
+                            }
+                        }
+                    }
+                }
+            }
+
+            // For each action item....
+            foreach (var actionItem in GetActionItemsForMeeting(meeting))
+            {
+                // Add each response to the zip file.
+                foreach (var response in actionItem.ActionItemResponses)
+                {
+                    // Determine the reference folder for the response.
+                    var referenceResponseLocation = MeetingZipDirectoryStructure.ReferenceDirectory;
+                    var recordActionItem = response.ActionItem as RecordActionItem;
+                    if (recordActionItem != null)
+                    {
+                        referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.Report_Section_Header.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+                    }
+                    else
+                    {
+                        var agendaActionItem = response.ActionItem as AgendaActionItem;
+                        referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                    }
+
+                    // Add the response to the reference folder.
+                    if (response.Revision.PublishedFile != null)
+                    {
+                        try
+                        {
+                            var responseRevisionFileStream = _documentRevisionService.PublishedFileStream(
+                                response.Revision,
+                                response.Revision.PublishedFile,
+                                currentUser);
+                            zipFile.AddFile(
+                                responseRevisionFileStream,
+                                $@"{referenceResponseLocation}\{response.Revision.PublishedFile.FullFileName}");
+                        }
+                        catch (RevisionFileNotFoundException exception)
+                        {
+                            ErrorFileNotFound(referenceResponseLocation, exception.Message);
+                        }
+                    }
+                    else
+                    {
+                        ErrorFileNotFound(referenceResponseLocation, $"Published file {response.Revision.DocumentNumberForRevision} does not exist");
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Populate the Submissions folder.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        /// <param name="zipFile">The zip file to populate.</param>
+        private void PopulateSubmissionsFolder(Meeting meeting, DotNetZipWrapper zipFile)
+        {
+            var currentUser = GetCurrentUser();
+
+            // Create Submission directories.
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectorySingleLinkChangeProposals);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryMultiLinkChangeProposals);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryChangeProposalCommentSheets);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryWorkingPapers);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryInformationPapers);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryPresentations);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryDocuments);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisions);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsSingleLink);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsMultiLink);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets);
+            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryOther);
+
+            // Add each published revisions from this meeting.
+            var documentsForGroup = GetRepository<CapabilityTeamDocument>().Get().Where(document => document.SubmittedTo().Id == meeting.Group.Id);
+            foreach (var publishedRevision in documentsForGroup.SelectMany(document => document.GetPublishedRevisions(meeting)))
+            {
+                // Determine where to locate the revision within the submissions folder.
+                var revisionSubmissionFolder = FileLocationHelper.DetermineSubmissionFolder(publishedRevision);
+
+                // Add the revision file to the submissions folder.
+                if (publishedRevision.PublishedFile != null)
+                {
+                    try
+                    {
+                        var responseRevisionFileStream = _documentRevisionService.PublishedFileStream(
+                            publishedRevision,
+                            publishedRevision.PublishedFile,
+                            currentUser);
+                        zipFile.AddFile(
+                            responseRevisionFileStream,
+                            $@"{revisionSubmissionFolder}\{publishedRevision.PublishedFile.FullFileName}");
+                    }
+                    catch (RevisionFileNotFoundException exception)
+                    {
+                        ErrorFileNotFound(revisionSubmissionFolder, exception.Message);
+                    }
+                }
+                else
+                {
+                    ErrorFileNotFound(revisionSubmissionFolder, $"Published file {publishedRevision.DocumentNumberForRevision} does not exist");
+                }
+            }
+
+            // Add the Movement Record submission documents.
+            PopulateSubmissionsMovementRecordDocuments(meeting, zipFile, currentUser);
+        }
+
+        /// <summary>
+        /// Populates the Movement Record submission documents.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        /// <param name="zipFile">The zip file to populate.</param>
+        /// <param name="currentUser">The current <see cref="User"/>.</param>
+        private void PopulateSubmissionsMovementRecordDocuments(Meeting meeting, DotNetZipWrapper zipFile, User currentUser)
+        {
+            // Fetch the change proposals for the movement record.
+            var movementRecordController = new MovementRecordController(Logger, UnitOfWork);
+            var changeProposals = movementRecordController.GetChangeProposalsForMovementRecord(meeting);
+            foreach (var changeProposal in changeProposals)
+            {
+                // Determine location to store based on single/multi link.
+                var changeProposalRevisionLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsSingleLink;
+                if (changeProposal.IsMultiDocumentChangeProposal)
+                {
+                    changeProposalRevisionLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsMultiLink;
+                }
+
+                // Add each change proposal revision to the submissions folder.
+                foreach (var changeProposalRevision in changeProposal.Revisions)
+                {
+                    if (changeProposalRevision.PublishedFile != null)
+                    {
+                        try
+                        {
+                            var changeProposalRevisionFileStream = _documentRevisionService.PublishedFileStream(changeProposalRevision, changeProposalRevision.PublishedFile, currentUser);
+                            zipFile.AddFile(
+                                changeProposalRevisionFileStream,
+                                $@"{changeProposalRevisionLocation}\{changeProposalRevision.PublishedFile.FullFileName}");
+                        }
+                        catch (RevisionFileNotFoundException exception)
+                        {
+                            ErrorFileNotFound(changeProposalRevisionLocation, exception.Message);
+                        }
+                    }
+                    else
+                    {
+                        ErrorFileNotFound(changeProposalRevisionLocation, $"Published file {changeProposalRevision.DocumentNumberForRevision} does not exist");
+                    }
+                }
+
+                // Add each change proposal comment sheet revision to the submissions folder.
+                foreach (var commentSheet in changeProposal.CommentSheets)
+                {
+                    foreach (var commentSheetRevision in commentSheet.Revisions)
+                    {
+                        var commentSheetRevisionLocation = MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets;
+
+                        if (commentSheetRevision.PublishedFile != null)
+                        {
+                            try
+                            {
+                                var commentSheetRevisionFileStream = _documentRevisionService.PublishedFileStream(commentSheetRevision, commentSheetRevision.PublishedFile, currentUser);
+                                zipFile.AddFile(
+                                    commentSheetRevisionFileStream,
+                                    $@"{commentSheetRevisionLocation}\{commentSheetRevision.PublishedFile.FullFileName}");
+                            }
+                            catch (RevisionFileNotFoundException exception)
+                            {
+                                ErrorFileNotFound(commentSheetRevisionLocation, exception.Message);
+                            }
+                        }
+                        else
+                        {
+                            ErrorFileNotFound(commentSheetRevisionLocation, $"Published file {commentSheetRevision.DocumentNumberForRevision} does not exist");
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Writes the errors collected during the <see cref="Meeting"/> zip generation to a file located within the zip.
+        /// </summary>
+        /// <param name="zipFile">The <see cref="Meeting"/> zip file to insert the error file.</param>
+        private void WriteOutErrors(DotNetZipWrapper zipFile)
+        {
+            // Generate content of error log.
+            var stringBuilder = new StringBuilder();
+            foreach (string line in _errorLogLines)
+            {
+                stringBuilder.AppendLine(line);
+            }
+
+            // Add to the zip file.
+            zipFile.AddFileFromContent(stringBuilder.ToString(), "Error log.txt");
+        }
+
+        /// <summary>
+        /// Adds an error to be written out to the <see cref="Meeting"/> zip file when a file cannot be found.
+        /// </summary>
+        /// <param name="filePath">The path to the file.</param>
+        /// <param name="exceptionMessage">The <see cref="Exception"/> message.</param>
+        private void ErrorFileNotFound(string filePath, string exceptionMessage)
+        {
+            var errorMessage = $"{exceptionMessage}. Unable to add file to path '{filePath}'";
+            Logger.Warn(errorMessage);
+            _errorLogLines.Add(errorMessage);
+        }
+
 
         /// <summary>
         /// Returns the word document based on a meeting.
@@ -84,311 +420,79 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetActionItemStatusWordDocument(int id)
         {
-            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(id);
-            return new FileStreamResult(
-                wordDoc.GetStream(),
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            try
             {
-                FileDownloadName = wordDoc.DocumentName + ".docx"
-            };
-        }
+                var meeting = GetRepository<Meeting>().Get(id);
 
-        /// <summary>
-        /// Contains methods which populate relevant folders within the .zip file.
-        /// </summary>
-        /// <param name="id">A Meeting Id for selecting the correct Document from the Database.</param>
-        /// <param name="zipFile">The .zip file that is downloaded to the users machine.</param>
-        private void PopulateFolders(int id, DotNetZipWrapper zipFile)
-        {
-            PopulateAgendaFolder(id, zipFile);
-            PopulateActionItemStatusListFolder(id, zipFile);
-            PopulateAgendaReferences(id, zipFile);
-            PopulateMovementRecord(id, zipFile);
-            PopulateMovementRecordDocuments(id, zipFile);
-            PopulateSubmissions(id, zipFile);
-        }
+                var actionItemStatusListDocument = GenerateActionItemStatusListDocument(meeting);
 
-        private void PopulateMovementRecordDocuments(int id, DotNetZipWrapper zipFile)
-        {
-            var movementRecordController = new MovementRecordController(
-                Logger,
-                UnitOfWork);
-            var meeting = GetRepository<Meeting>().Get(id);
-            var changeProposals = movementRecordController.GetChangeProposalsForMovementRecord(meeting);
-            foreach (var changeProposal in changeProposals)
-            {
-                var revisionLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
-
-                if (changeProposal.IsMultiDocumentChangeProposal)
+                return new FileStreamResult(
+                    actionItemStatusListDocument.GetStream(),
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
                 {
-                    revisionLocation = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
-                }
-
-                foreach (var revision in changeProposal.Revisions)
-                {
-                    try
-                    {
-                        var documentStream = _documentRevisionService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
-                        var agendaLocationInZip = string.Format(
-                            @"{0}\{1}",
-                            revisionLocation,
-                            revision.PublishedFile.FullFileName);
-                        zipFile.AddFile(documentStream, agendaLocationInZip);
-                    }
-                    catch (EntityNotFoundException)
-                    {
-                        // file not found, no need to do anything
-                    }
-                    catch (RevisionFileNotFoundException exception)
-                    {
-                        Logger.Warn(
-                            string.Format(
-                                "Could not open revision {0}. SharePoint server error: {1}",
-                                id,
-                                exception.Message));
-                    }
-                }
-
-                foreach (var commentSheet in changeProposal.CommentSheets)
-                {
-                    foreach (var revision in commentSheet.Revisions)
-                    {
-                        try
-                        {
-                            var documentStream = _documentRevisionService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
-                            var agendaLocationInZip = string.Format(
-                                @"{0}\{1}",
-                                MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
-                                revision.PublishedFile.FullFileName);
-                            zipFile.AddFile(documentStream, agendaLocationInZip);
-                        }
-                        catch (EntityNotFoundException)
-                        {
-                            // file not found, no need to do anything
-                        }
-                        catch (RevisionFileNotFoundException exception)
-                        {
-                            Logger.Warn(
-                                string.Format(
-                                    "Could not open revision {0}. SharePoint server error: {1}",
-                                    id,
-                                    exception.Message));
-                        }
-                    }
-                }
+                    FileDownloadName = actionItemStatusListDocument.DocumentName + ".docx"
+                };
             }
-        }
-
-        private void PopulateSubmissions(int id, DotNetZipWrapper zipFile)
-        {
-            var meetingActionItems = GetRepository<RecordActionItem>().Get()
-                .Where(recordActionItem => recordActionItem.Meeting.Id == id);
-            var currentMeeting = GetRepository<Meeting>().Get(id);
-            var responses = new List<ActionItemResponse>();
-
-            foreach (var meetingActionItem in meetingActionItems)
+            catch (EntityNotFoundException)
             {
-                responses.AddRange(GetRepository<ActionItemResponse>()
-                    .Get(response => response.ActionItem.Id == meetingActionItem.Id));
-            }
-
-            // Get document from SharePoint
-            foreach (var response in responses)
-            {
-                try
+                var errorView = new ErrorAlertView
                 {
-                    string directory = FileLocationHelper.DetermineDocumentType(response, currentMeeting);
-                    var documentStream = _documentRevisionService.PublishedFileStream(response.Revision, response.Revision.PublishedFile, GetCurrentUser());
-
-                    var file = new FileStreamResult(documentStream, response.Revision.PublishedFile.Type.ContentType)
-                    {
-                        FileDownloadName = response.Revision.PublishedFile.FullFileName
-                    };
-
-                    string agendaLocationInZip = string.Format(@"{0}\{1}", directory, file.FileDownloadName);
-                    zipFile.AddFile(file.FileStream, agendaLocationInZip);
-                }
-                catch (EntityNotFoundException)
-                {
-                    // do nothing, file was not found.
-                }
-                catch (RevisionFileNotFoundException exception)
-                {
-                    Logger.Warn(
-                        string.Format(
-                            "Could not open revision {0}. SharePoint server error: {1}",
-                            id,
-                            exception.Message));
-                }
+                    Title = "Meeting Not Found.",
+                    Message = "No Meeting could be found."
+                };
+                return errorView.ErrorViewResult;
             }
         }
 
         /// <summary>
-        /// Populates the Agenda Movement Record with the Movement Record Word Document.
+        /// Gets <see cref="BaseActionItem"/>s for the <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="id">The Id of a Meeting</param>
-        /// <param name="zipFile"></param>
-        private void PopulateMovementRecord(int id, DotNetZipWrapper zipFile)
+        /// <param name="meeting">The <see cref="Meeting"/> to lookup.</param>
+        /// <returns>The <see cref="BaseActionItem"/>s for the <see cref="Meeting"/>.</returns>
+        private IEnumerable<BaseActionItem> GetActionItemsForMeeting(Meeting meeting)
         {
-            var movementRecordController = new MovementRecordController(
-                Logger,
-                UnitOfWork);
-            var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id, true);
-            string agendaLocationInZip = string.Format(
-                @"{0}\{1}.docx",
-                MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord,
-                wordDoc.DocumentName);
-            zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
-        }
+            var actionItemsForMeeting = default(IEnumerable<BaseActionItem>);
 
-        /// <summary>
-        /// Once the <see cref="_errorLogLines"/> has been populated, write out the
-        /// error .txt file to the .zip file.
-        /// </summary>
-        /// <param name="zipFile">To be downloaded to the user.</param>
-        private void WriteOutErrors(DotNetZipWrapper zipFile)
-        {
-            var errors = _errorLogLines.ToArray();
-            var documentPath = "Error log.txt";
-            var memoryStream = new MemoryStream();
-            var sw = new StreamWriter(memoryStream);
-            foreach (string line in errors)
+            if (meeting.RecordOfMeeting == null)
             {
-                sw.WriteLine(line + Environment.NewLine);
+                actionItemsForMeeting = GetRepository<AgendaActionItem>()
+                    .Get()
+                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id)
+                    .OrderBy(agendaActionItem => agendaActionItem.Number);
+            }
+            else
+            {
+                actionItemsForMeeting = GetRepository<RecordActionItem>()
+                    .Get()
+                    .Where(recordActionItem => recordActionItem.Meeting.Id == meeting.Id)
+                    .OrderBy(recordActionItem => recordActionItem.Number);
             }
 
-            sw.Flush();
-            memoryStream.Seek(0, SeekOrigin.Begin);
-            zipFile.AddFile(memoryStream, documentPath);
+            return actionItemsForMeeting;
         }
 
-        /// <summary>
-        /// Gets the References from SharePoint and adds them to the .zip file.
-        /// </summary>
-        /// <param name="id">The Id of the Meeting.</param>
-        /// <param name="zipFile">The zip file that is returned to the user.</param>
-        private void PopulateAgendaReferences(int id, DotNetZipWrapper zipFile)
+        private AiStatusListWordDocument GenerateActionItemStatusListDocument(Meeting meeting, bool withLinks = false)
         {
-            var references = GetRepository<AgendaReference>().Get(ar => ar.AgendaAgendaItem.Section_Header.Agenda.Meeting.Id == id);
-            foreach (var reference in references)
-            {
-                try
-                {
-                    var documentStream = _documentRevisionService.PublishedFileStream(reference.Revision, reference.Revision.PublishedFile, GetCurrentUser());
-                    string agendaLocationInZip = string.Format(
-                        @"{0}\{1}",
-                        MeetingZipDirectoryStructure.ReferenceDirectory,
-                        reference.Revision.PublishedFile.FullFileName);
-                    zipFile.AddFile(documentStream, agendaLocationInZip);
-                }
-                catch (RevisionFileNotFoundException ex)
-                {
-                    Logger.Warn(ex.Message);
-                    var error = new ZipFileErrorLogViewModel
-                    {
-                        ExceptionMessage = ex.Message,
-                        Path = "/References/"
-                    };
-                    ErrorLogger(error);
-                }
-            }
-        }
+            var meetingActionItems = GetActionItemsForMeeting(meeting);
 
-        /// <summary>
-        /// Writes any errors out to a text file within the root of the Zip file.
-        /// </summary>
-        /// <param name="data">The .zip file that is downloaded to the user.</param>
-        private void ErrorLogger(ZipFileErrorLogViewModel data)
-        {
-            var error = data.ExceptionMessage + ". Unable to add file to path " + data.Path;
-            _errorLogLines.Add(error);
-        }
-
-        private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
-        {
-            var meeting = GetRepository<Meeting>().Get(meetingId);
-            if (meeting.Agenda != null)
-            {
-                AgendaWordDocument wordDoc = MeetingDocumentFactory.CreateAgendaWordDocument(meeting, true);
-                string agendaLocationInZip = string.Format(
-                    @"{0}\{1}.docx",
-                    MeetingZipDirectoryStructure.AgendaDirectory_Agenda,
-                    wordDoc.DocumentName);
-                zipFile.AddFile(wordDoc.GetStream(), agendaLocationInZip);
-
-                // Add Record of Meeting to the Zip file
-                if (meeting.Agenda.IsClosed)
-                {
-                    var wordDocument = MeetingDocumentFactory.CreateRecordOfMeetingWordDocument(meeting, true);
-                    string reportLocationInZip = string.Format(
-                        @"{0}\{1}.docx",
-                        MeetingZipDirectoryStructure.AgendaDirectory_Record,
-                        wordDocument.DocumentName);
-                    zipFile.AddFile(wordDocument.GetStream(), reportLocationInZip);
-                }
-            }
-        }
-
-        private string GetReleasability(int meetingId)
-        {
-            var returnValue = default(string);
-
-            returnValue = GetRepository<Meeting>().Get(meetingId).Releasability.DisplayName;
-
-            return returnValue;
-        }
-
-        private void PopulateActionItemStatusListFolder(int meetingId, DotNetZipWrapper zipFile)
-        {
-            AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(meetingId, true);
-            if (wordDoc != null)
-            {
-                string aiStatusLocationInZip = string.Format(
-                    @"{0}\{1}.docx",
-                    MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList,
-                    wordDoc.DocumentName);
-                zipFile.AddFile(wordDoc.GetStream(), aiStatusLocationInZip);
-            }
-        }
-
-        private AiStatusListWordDocument GenerateActionItemStatusWordDocument(int meetingId, bool withLinks = false)
-        {
-            var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
-            var meetingActionItems = GetRecordActionItemsForMeeting(meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
 
-            AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(
+            return ActionItemDocumentFactory.GenerateStandardWordDocument(
                 xmlDocument,
                 meeting.Group,
                 meeting.Releasability.DisplayName,
                 GetCurrentUser(),
                 UnitOfWork,
                 withLinks);
-            return wordDoc;
         }
 
-        /// <summary>
-        /// Gets action items for the meeting
-        /// </summary>
-        /// <param name="meetingId"></param>
-        /// <returns></returns>
-        private IEnumerable<RecordActionItem> GetRecordActionItemsForMeeting(int meetingId)
-        {
-            var meetingHasRecord = GetRepository<Report>().Get(r => r.Meeting.Id == meetingId).Any();
-            var meetingActionItems =
-                GetRepository<RecordActionItem>()
-                    .Get(mai => mai.Meeting.Id == meetingId && ((mai.ReportAgendaItem.Id == null) == meetingHasRecord));
-
-            return meetingActionItems;
-        }
-
-        private XDocument GenerateXMLForActionList(IEnumerable<RecordActionItem> recordActionItems, Meeting meeting)
+        private XDocument GenerateXMLForActionList(IEnumerable<BaseActionItem> actionItems, Meeting meeting)
         {
             XDocument Document = new XDocument();
             XElement ActionList = new XElement("ActionList");
             ActionList.SetAttributeValue("MeetingID", meeting.Id);
             ActionList.SetAttributeValue("MeetingNumber", meeting.Number);
-            foreach (var actionItem in recordActionItems)
+            foreach (var actionItem in actionItems)
             {
                 XElement AIXml = GenerateActionItemStatusDocumentXML(actionItem);
                 ActionList.Add(AIXml);
@@ -398,42 +502,51 @@ namespace Nato.Cms.App.Web.Controllers
             return Document;
         }
 
-        private XElement GenerateActionItemStatusDocumentXML(RecordActionItem recordActionItem)
+        private XElement GenerateActionItemStatusDocumentXML(BaseActionItem actionItem)
         {
+            // Calculate action state.
+            var actionItemState = actionItem.AcceptingResponses ? AgendaItemElementState.Open : AgendaItemElementState.Closed;
+            var recordActionItem = actionItem as RecordActionItem;
+            if (recordActionItem != null)
+            {
+                // A record action item, so use the state itself.
+                actionItemState = recordActionItem.State;
+            }
+
             XElement ActionItem = new XElement(
                 "ActionItem",
-                new XElement("Id", recordActionItem.Id),
-                new XElement("Reference", recordActionItem.FormattedNumber),
-                new XElement("MeetingRaised", recordActionItem.GetMeetingRaisedAt().Id),
-                new XElement("ActionItemSub", recordActionItem.Id),
-                new XElement("Description", recordActionItem.Action),
-                new XElement("Deadline", recordActionItem.Deadline.ToString("dd-MMM-yyyy")),
-                new XElement("SilenceProcedure", recordActionItem.SilentProcedure),
-                new XElement("MeetingRaisedNumber", recordActionItem.GetMeetingRaisedAt().Number),
-                new XElement("Status", recordActionItem.Status.ToString()));
+                new XElement("Id", actionItem.Id),
+                new XElement("Reference", actionItem.FormattedNumber),
+                new XElement("MeetingRaised", actionItem.GetMeetingRaisedAt().Id),
+                new XElement("ActionItemSub", actionItem.Id),
+                new XElement("Description", actionItem.Action),
+                new XElement("Deadline", actionItem.Deadline.ToString("dd-MMM-yyyy")),
+                new XElement("SilenceProcedure", actionItem.SilentProcedure),
+                new XElement("MeetingRaisedNumber", actionItem.GetMeetingRaisedAt().Number),
+                new XElement("Status", actionItemState.ToString()));
 
             XElement Actionees = new XElement("Actionees");
             XElement exemptElement = new XElement("Exemptions");
 
-            if (recordActionItem.IncludeAllActionees)
+            if (actionItem.IncludeAllActionees)
             {
                 Actionees.Add(new XElement("Nation", "Nations and SCs"));
             }
             else
             {
-                foreach (var actionee in recordActionItem.ExplicitlyIncludedActionees)
+                foreach (var actionee in actionItem.ExplicitlyIncludedActionees)
                 {
                     Actionees.Add(new XElement("Nation", actionee.Abbreviation));
                 }
 
-                foreach (var actionee in recordActionItem.SelfExemptedActionees)
+                foreach (var actionee in actionItem.SelfExemptedActionees)
                 {
                     exemptElement.Add(new XElement("Nation", actionee.Abbreviation));
                 }
             }
 
             XElement Responses = new XElement("RecievedResponses");
-            foreach (var response in recordActionItem.ActionItemResponses)
+            foreach (var response in actionItem.ActionItemResponses)
             {
                 Responses.Add(GenerateResponseXml(response));
             }
@@ -450,68 +563,17 @@ namespace Nato.Cms.App.Web.Controllers
                 "Response",
                 new XElement("Ntion", actionItemResponse.CreatedBy.GetParticipatingEntity().Abbreviation));
             Response.Add(new XElement("DocumentName", actionItemResponse.Revision.DocumentNumberForRevision));
-            Response.Add(new XElement("FileName", actionItemResponse.Revision.PublishedFile.Name));
+
+            if (actionItemResponse.Revision.PublishedFile != null)
+            {
+                Response.Add(new XElement("FileName", actionItemResponse.Revision.PublishedFile.Name));
+            }
+
             Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
             Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
             Response.Add(new XElement("MeetingSubmitted", actionItemResponse.Meeting.Id));
             Response.Add(new XElement("Id", actionItemResponse.Id));
             return Response;
-        }
-
-        /// <summary>
-        /// Gets the Agenda for a Meeting.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
-        private Agenda GetAgenda(int id)
-        {
-            return GetRepository<Agenda>()
-                .Get(a => a.Meeting.Id == id).FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Generate the name of the .zip based on the Meeting.
-        /// </summary>
-        /// <param name="meetingId"></param>
-        /// <returns>The full name of the .zip file including the .zip file type.</returns>
-        private string GenerateDownloadName(int meetingId)
-        {
-            var meeting = GetRepository<Meeting>()
-                .Get(m => m.Id == meetingId)
-                .FirstOrDefault();
-            return NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name + " Meeting " + ".zip";
-        }
-
-        /// <summary>
-        /// Creates the file structure for the meeting .zip download first so that documents can be
-        /// placed into the folders via the <see cref="DotNetZipWrapper"/>.
-        /// </summary>
-        /// <param name="zipFile">Passed by reference.</param>
-        private void GenerateFolderTree(DotNetZipWrapper zipFile)
-        {
-            // Create Agenda directories.
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_Agenda);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.AgendaDirectory_MovementRecord);
-
-            // Create Reference Directory.
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.ReferenceDirectory);
-
-            // Create Submission directories.
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Dcs);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Wps);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Ips);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Presentations);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Documents);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_DLCPsNoRevisions);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_OldCommentSheets);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Default);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_SL);
-            zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_ML);
         }
     }
 }
