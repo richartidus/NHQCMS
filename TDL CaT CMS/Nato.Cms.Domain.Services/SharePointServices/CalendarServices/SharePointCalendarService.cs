@@ -49,25 +49,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Create a SharePoint Calendar.
-        /// </summary>
-        private void CreateCalendar()
-        {
-            var rootWeb = _sharePointWebService.GetRootWeb();
-            if (_sharePointWebService.ListExistsInWeb(rootWeb, ListName) == false)
-            {
-                var listCreationInformation = new ListCreationInformation
-                {
-                    Title = ListName,
-                    Url = SharePointHelper.GetUrlOfString(ListName),
-                    TemplateFeatureId = Guid.Parse(CalendarListFeatureId),
-                    TemplateType = CalendarListTemplateType
-                };
-                _sharePointWebService.CreateList(rootWeb, listCreationInformation);
-            }
-        }
-
-        /// <summary>
         /// Retrieve the <see cref="Meeting"/> events for a <see cref="CmsUser"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
@@ -88,6 +69,24 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         public void CreateEvent(ICalendarEvent calendarEvent)
         {
             throw new NotImplementedException();
+
+        /// <summary>
+        /// Create a SharePoint Calendar.
+        /// </summary>
+        private void CreateCalendar()
+        {
+            var rootWeb = _sharePointWebService.GetRootWeb();
+            if (_sharePointWebService.ListExistsInWeb(rootWeb, ListName) == false)
+            {
+                var listCreationInformation = new ListCreationInformation
+                {
+                    Title = ListName,
+                    Url = SharePointHelper.GetUrlOfString(ListName),
+                    TemplateFeatureId = Guid.Parse(CalendarListFeatureId),
+                    TemplateType = CalendarListTemplateType
+                };
+                _sharePointWebService.CreateList(rootWeb, listCreationInformation);
+            }
         }
     }
 }
