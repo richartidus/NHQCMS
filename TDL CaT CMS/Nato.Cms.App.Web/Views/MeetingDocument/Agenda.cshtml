@@ -1,0 +1,32 @@
+﻿@model Nato.Cms.App.Web.Models.MeetingDocument.MeetingDocumentViewModel
+
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.AvailableMeetings)
+    </div>
+
+    @if (Model.Meeting.Agenda != null)
+    {
+        <div class="pull-right">
+            @Html.ActionLink("Download As Word Document", "GetAgendaDocument", "MeetingDocument", new { id = @Model.Meeting.Id }, new { @class = "btn btn-primary" })
+        </div>
+    }
+</div>
+
+<hr />
+
+<div id="action">
+    @{ Html.RenderPartial("_AgendaDocument", Model.Meeting.Agenda, new ViewDataDictionary()); }
+</div>
+
+<script>
+    (function () {
+        $(document).ready(function () {
+            $("#MeetingId").change(function () {
+                var url = '@Url.Action("Agenda", "MeetingDocument", new { id = string.Empty })' + "/" + $("#MeetingId").val();
+                window.location.href = url;
+            });
+        });
+
+    }());
+</script>

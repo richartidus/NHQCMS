@@ -99,6 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Group_Name = meetingForGroup.Group.Name,
                 MeetingId = id,
                 IsAgendaClosedAndAgreed = meetingForGroup.Agenda != null && meetingForGroup.Agenda.IsClosed,
+                CanAgendaBeAgreed = DateTime.UtcNow.Date >= meetingForGroup.Start.Date,
                 ReportId = GetReportIdFromMeetingId(id)
             };
             return View(viewModel);

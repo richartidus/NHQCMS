@@ -1,0 +1,98 @@
+﻿#meeting-document p {
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+#meeting-document h1 {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#meeting-document.log h1 {
+    font-size: 22px;
+}
+
+#meeting-document h2 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+#meeting-document h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 3px;
+}
+
+#meeting-document.log h3 {
+    font-weight: normal;
+}
+
+#meeting-document h4 {
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+#meeting-document.log ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+#meeting-document ol {
+    counter-reset: list;
+    list-style: none;
+    font-size: 16px;
+    padding: 0;
+}
+
+#meeting-document ol > li:before {
+    counter-increment: list;
+    content: "(" counter(list, lower-alpha) ")";
+    float: left;
+    width: 40px;
+}
+
+#meeting-document .references li, #meeting-document .references a:link, #meeting-document .references a:visited {
+    color: #365F91;
+    font-style: italic;
+    margin-top: 3px;
+}
+
+#meeting-document .actions li {
+    margin-top: 3px;
+}
+
+#meeting-document.record .actions li {
+    margin-top: 8px;
+}
+
+#meeting-document .actions li.action-item:before {
+    font-weight: bold;
+}
+
+#meeting-document .bold {
+    font-weight: bold;
+}
+
+#meeting-document .deleted {
+    color: green;
+}
+
+#meeting-document .discussed {
+    text-decoration: line-through;
+}
+
+#meeting-document .revisited {
+    color: red;
+}
+
+#meeting-document .indent {
+    float: left;
+    width: 40px;
+}

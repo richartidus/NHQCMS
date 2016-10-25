@@ -20,8 +20,8 @@ else
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Action)</th>
             <th style="width: 165px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().Deadline)</th>
             <th style="width: 125px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().SilentProcedure)</th>
-            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().State)</th>
             <th style="width: 150px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().Status)</th>
+            <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().State)</th>
             <th></th>
         </tr>
         </thead>
@@ -34,7 +34,6 @@ else
                     <td>@Html.DisplayFor(model => recordActionItem.Action)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.Deadline)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.SilentProcedure)</td>
-                    <td>@Html.DisplayFor(model => recordActionItem.State)</td>
                     <td>
                         @Html.EnumDropDownListFor(
                             model => recordActionItem.Status,
@@ -44,6 +43,7 @@ else
                                 data_record_action_item_id = recordActionItem.Id
                             })
                     </td>
+                    <td>@Html.DisplayFor(model => recordActionItem.State)</td>
                     <td class="text-right">
                         @Ajax.ModalLink(
                             "Update",

@@ -21,7 +21,7 @@ else
 
 
 <h3>View Meeting Reports</h3>
-@Html.ActionLink("Meeting Agenda", "Action", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
+@Html.ActionLink("Meeting Agenda", "Agenda", "MeetingDocument", new { id = @Model.MeetingId }, new { @class = "btn btn-sm btn-primary" })
 
 @if (Model.IsAgendaClosedAndAgreed)
 {

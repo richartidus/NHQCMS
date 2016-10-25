@@ -50,6 +50,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         Web CreateDocumentOwnerWeb(DocumentOwner documentOwner);
 
         /// <summary>
+        /// Create a SharePoint <see cref="List"/>, using the provided <see cref="ListCreationInformation"/> and <see cref="Web"/>.
+        /// </summary>
+        /// <param name="web">The <see cref="Web"/> to create the <see cref="List"/> within.</param>
+        /// <param name="creationInformation">The creation information for the new <see cref="List"/>.</param>
+        /// <returns>Created SharePoint <see cref="List"/></returns>
+        List CreateList(Web web, ListCreationInformation creationInformation);
+
+        /// <summary>
         /// Renames the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="updatedDocumentOwner">The updated <see cref="DocumentOwner"/>.</param>
@@ -62,6 +70,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <param name="group"><see cref="Group"/> to get the web for.</param>
         /// <returns>The web for the <see cref="Group"/>.</returns>
         Web GetGroupWeb(Group group);
+
+        /// <summary>
+        /// Retrieves the root <see cref="Web"/>.
+        /// </summary>
+        /// <returns>The root <see cref="Web"/> object.</returns>
+        Web GetRootWeb();
 
         /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
@@ -90,5 +104,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// </summary>
         /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
         string PublishedRevisionListTitle();
+
+        /// <summary>
+        /// Returns a boolean value as to whether a <see cref="List"/> exists within the provided <see cref="Web"/>.
+        /// </summary>
+        /// <param name="webToSearch">Web to search <see cref="List"/> for.</param>
+        /// <param name="listName">Name of the <see cref="List"/> to search for.</param>
+        /// <returns>Boolean value as to whether a <see cref="List"/> exists.</returns>
+        bool ListExistsInWeb(Web webToSearch, string listName);
     }
 }

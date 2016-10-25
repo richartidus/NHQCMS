@@ -106,5 +106,10 @@ namespace Nato.Cms.Domain.Models
         /// A Section Header can have many Agenda Items.
         /// </summary>
         public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether all <see cref="ReportAgendaItem"/>s have been discussed.
+        /// </summary>
+        public bool AllDiscussed => ReportAgendaItems.All(reportAgendaItem => reportAgendaItem.AllDiscussed);
     }
 }

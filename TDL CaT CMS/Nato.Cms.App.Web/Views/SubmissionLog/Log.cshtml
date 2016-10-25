@@ -1,43 +1,46 @@
-﻿@model Nato.Cms.App.Web.Models.MeetingLogViewModel
+﻿@using Nato.Cms.Common
+@model Nato.Cms.App.Web.Models.SubmissionLog.SubmissionLogViewModel
 
-Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.OtherMeetings)
+Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.AvailableMeetings)
 
-<h1>@Model.GroupName Meeting @Model.MeetingNumber Submission Log</h1>
-<hr/>
+<hr />
 
-@foreach (var documentRevision in Model.DocumentRevisions)
-{
-    <h2>
-        @documentRevision.DateTime.Date.ToLongDateString()
-    </h2>
+<div id="meeting-document" class="log">
 
-    foreach (var documentType in Model.DocumentType)
+    <h1>@NumberOrdinal.Ordinal(Model.MeetingNumber) @Model.GroupName Meeting Submission Log</h1>
+
+    @foreach (var documentRevision in Model.PublishedRevisionsForDate.OrderByDescending(revisionForDate => revisionForDate.PublishedDate.Date))
     {
-        bool displayHeading = true;
-        foreach (var revision in documentRevision.Revisions)
-        {
-            if (revision.Document.Type.Name == documentType.Name)
-            {
-                if (displayHeading)
-                {
-                    displayHeading = false;
-                    <h3>@documentType.Name</h3>
-                }
+        <h2>@documentRevision.PublishedDate.Date.ToLongDateString()</h2>
 
-                string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Id, original = false });
-                <a href="@uri"> @revision.DocumentNumberForRevision</a>
-                <br/>
+        foreach (var documentType in Model.DocumentTypes.OrderBy(documentType => documentType.Name))
+        {
+            var documentTypeRevisions = documentRevision.PublishedRevisions.Where(revision => revision.Document.Type == documentType);
+            if (documentTypeRevisions.Any())
+            {
+                <h3>@documentType.Name</h3>
+                <ul>
+                    @foreach (var revision in documentTypeRevisions)
+                    {
+                        <li>
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = revision.Id, original = false }, null)
+                        </li>
+                    }
+                </ul>
             }
         }
     }
 
-    <br/>
-    <br/>
-}
+</div>
 
 <script>
-    $('#Id').on("change", function() {
-        var id = $('#Id :selected').val();
-        location.href = '@Url.Action("Log", "SubmissionLog", new { id = string.Empty })' + "/" + id;
-    });
+    (function () {
+        $(document).ready(function () {
+            $("#MeetingId").change(function () {
+                var url = '@Url.Action("Log", "SubmissionLog", new { id = string.Empty })' + "/" + $("#MeetingId").val();
+                window.location.href = url;
+            });
+        });
+
+    }());
 </script>

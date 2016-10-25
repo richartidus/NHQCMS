@@ -1,0 +1,57 @@
+﻿using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Logging;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for handling interacting
+    /// </summary>
+    public class CalendarController : CmsController
+    {
+        /// <summary>
+        /// Service for interacting with a SharePoint calendar.
+        /// </summary>
+        private readonly ISharePointCalendarService _calendarService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CalendarController"/> class.
+        /// </summary>
+        /// <param name="calendarService">Calendar service for interaction with SharePoint calendars.</param>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public CalendarController(
+            ISharePointCalendarService calendarService,
+            ILogger logger,
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
+        {
+            _calendarService = calendarService;
+        }
+
+        /// <summary>
+        /// Get the calendar for the CMS instance.
+        /// </summary>
+        /// <returns>View for showing a calendar.</returns>
+        [HttpGet]
+        public ActionResult Index()
+        {
+            _calendarService.CreateCalendar();
+
+            return View();
+        }
+
+        /// <summary>
+        /// Retrieve the data for the Calendar.
+        /// </summary>
+        /// <returns>Json data for the Calendar.</returns>
+        [HttpGet]
+        public JsonResult GetCalendarEvents()
+        {
+            var meetingEvents = _calendarService.GetMeetingEvents(GetCurrentUser());
+
+            return Json(meetingEvents, JsonRequestBehavior.AllowGet);
+        }
+    }
+}
