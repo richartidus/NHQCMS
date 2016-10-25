@@ -45,12 +45,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             }
 
             _sharePointWebService = sharePointWebService;
+            CreateCalendar();
         }
 
         /// <summary>
         /// Create a SharePoint Calendar.
         /// </summary>
-        public void CreateCalendar()
+        private void CreateCalendar()
         {
             var rootWeb = _sharePointWebService.GetRootWeb();
             if (_sharePointWebService.ListExistsInWeb(rootWeb, ListName) == false)

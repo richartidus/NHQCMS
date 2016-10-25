@@ -42,8 +42,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            _calendarService.CreateCalendar();
-
             return View();
         }
 

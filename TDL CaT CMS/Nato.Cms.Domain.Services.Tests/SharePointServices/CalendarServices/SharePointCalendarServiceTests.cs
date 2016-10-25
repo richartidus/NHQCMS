@@ -58,8 +58,6 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
 
-            sharePointCalendarService.CreateCalendar();
-
             _webService.Verify(service => service.GetRootWeb(), Times.Once);
         }
 
@@ -72,8 +70,6 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
 
-            sharePointCalendarService.CreateCalendar();
-
             _webService.Verify(service => service.CreateList(It.IsAny<Web>(), It.IsAny<ListCreationInformation>()), Times.Once);
         }
 
@@ -83,10 +79,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateCalendar_GivenListExists_DoesNotCreate()
         {
-            var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
             _webService.Setup(service => service.ListExistsInWeb(It.IsAny<Web>(), It.IsAny<string>())).Returns(true);
 
-            sharePointCalendarService.CreateCalendar();
+            var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
 
             _webService.Verify(service => service.CreateList(It.IsAny<Web>(), It.IsAny<ListCreationInformation>()), Times.Never);
         }
@@ -98,8 +93,6 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void CreateCalendar_GivenListDoesNotExist_DoesCreate()
         {
             var sharePointCalendarService = new SharePointCalendarService(_webService.Object);
-
-            sharePointCalendarService.CreateCalendar();
 
             _webService.Verify(service => service.CreateList(It.IsAny<Web>(), It.IsAny<ListCreationInformation>()), Times.Once);
         }
