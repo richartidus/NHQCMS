@@ -1,4 +1,6 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.Calendar;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Logging;
@@ -63,6 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult NewCalendarEventModal()
         {
             var viewModel = new NewCalendarEventViewModel();
+
             return PartialView("_AddCalendarEventModal", viewModel);
         }
     }
