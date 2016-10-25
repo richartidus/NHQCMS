@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             try
             {
-                var natoUserCalendarEvent = new NatoUserCalendarEvent(null);
+                var natoUserCalendarEvent = new NatoUserCalendarEvent(null, CalendarEventType.Sick);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -36,9 +36,41 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void NatoUserCalendarEvent_GivenUser_AssociatesUser()
         {
             var user = UserModels.GetValidUser();
-            var natoUserCalendarEvent = new NatoUserCalendarEvent(user);
+            var natoUserCalendarEvent = new NatoUserCalendarEvent(user, CalendarEventType.Leave);
 
             Assert.AreEqual(user, natoUserCalendarEvent.User);
+        }
+
+        /// <summary>
+        /// Ensures that providing a <see cref="CalendarEventType.Meeting"/> status throws a
+        /// <see cref="ArgumentException"/>.
+        /// </summary>
+        [TestMethod]
+        public void NatoUserCalendarEvent_GivenUserAndMeetingType_ThrowsArgumentException()
+        {
+            var user = UserModels.GetValidUser();
+            try
+            {
+                var natoUserCalendarEvent = new NatoUserCalendarEvent(user, CalendarEventType.Meeting);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual("eventType", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing a <see cref="CalendarEventType"/> associates it to the
+        /// <see cref="BaseCalendarEvent.EventType"/> property.
+        /// </summary>
+        [TestMethod]
+        public void NatoUserCalendarEvent_GivenUserAndMeetingType_AssociatesCalendarEventType()
+        {
+            var user = UserModels.GetValidUser();
+            var natoUserCalendarEvent = new NatoUserCalendarEvent(user, CalendarEventType.Sick);
+
+            Assert.AreEqual(CalendarEventType.Sick, natoUserCalendarEvent.EventType);
         }
     }
 }

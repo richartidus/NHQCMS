@@ -94,5 +94,18 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             Assert.AreEqual(CalendarEventType.Meeting, meetingEvent.EventType);
         }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.EventScope "/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsEventScope()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(CalendarEventScope.Group, meetingEvent.EventScope);
+        }
     }
 }
