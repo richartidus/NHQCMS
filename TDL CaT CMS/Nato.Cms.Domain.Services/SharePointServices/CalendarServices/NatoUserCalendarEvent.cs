@@ -12,14 +12,23 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Initializes a new instance of the <see cref="NatoUserCalendarEvent"/> class.
         /// </summary>
         /// <param name="user">User that has created the event.</param>
-        public NatoUserCalendarEvent(User user)
+        /// <param name="eventType">The type of event.</param>
+        public NatoUserCalendarEvent(User user, CalendarEventType eventType)
         {
             if (user == null)
             {
                 throw new ArgumentNullException(nameof(user), "User cannot be null.");
             }
 
+            if (eventType == CalendarEventType.Meeting)
+            {
+                throw new ArgumentException(
+                    $"'{nameof(CalendarEventType.Meeting)}' is not a valid event type for NATO user events.",
+                    nameof(eventType));
+            }
+
             User = user;
+            EventType = eventType;
         }
 
         /// <summary>
