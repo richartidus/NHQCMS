@@ -840,7 +840,6 @@
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
-    <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
