@@ -162,88 +162,92 @@ namespace Nato.Cms.App.Web.Controllers
             // Create Reference directories.
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.ReferenceDirectory);
 
-            // For each section header...
-            foreach (var sectionHeader in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
+            // Do we have a Meeting Agenda?
+            if (meeting.Agenda != null)
             {
-                // For each agenda item...
-                foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+                // For each section header...
+                foreach (var sectionHeader in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
                 {
-                    // Do we have any references for the agenda item?
-                    if (agendaItem.References.Any())
+                    // For each agenda item...
+                    foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
                     {
-                        // Create the reference folder for the agenda item.
-                        var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{sectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
-                        zipFile.CreateDirectory(referenceFolder);
-
-                        // Add each agenda item reference to the zip file.
-                        foreach (var reference in agendaItem.References.OrderBy(r => r.Position))
+                        // Do we have any references for the agenda item?
+                        if (agendaItem.References.Any())
                         {
-                            if (reference.Revision.PublishedFile != null)
+                            // Create the reference folder for the agenda item.
+                            var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{sectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
+                            zipFile.CreateDirectory(referenceFolder);
+
+                            // Add each agenda item reference to the zip file.
+                            foreach (var reference in agendaItem.References.OrderBy(r => r.Position))
                             {
-                                try
+                                if (reference.Revision.PublishedFile != null)
                                 {
-                                    var referenceRevisionFileStream = _documentRevisionService.PublishedFileStream(
-                                        reference.Revision,
-                                        reference.Revision.PublishedFile,
-                                        currentUser);
-                                    zipFile.AddFile(
-                                        referenceRevisionFileStream,
-                                        $@"{referenceFolder}\{reference.Revision.PublishedFile.FullFileName}");
+                                    try
+                                    {
+                                        var referenceRevisionFileStream = _documentRevisionService.PublishedFileStream(
+                                            reference.Revision,
+                                            reference.Revision.PublishedFile,
+                                            currentUser);
+                                        zipFile.AddFile(
+                                            referenceRevisionFileStream,
+                                            $@"{referenceFolder}\{reference.Revision.PublishedFile.FullFileName}");
+                                    }
+                                    catch (RevisionFileNotFoundException exception)
+                                    {
+                                        ErrorFileNotFound(referenceFolder, exception.Message);
+                                    }
                                 }
-                                catch (RevisionFileNotFoundException exception)
+                                else
                                 {
-                                    ErrorFileNotFound(referenceFolder, exception.Message);
+                                    ErrorFileNotFound(referenceFolder, $"Published file {reference.Revision.DocumentNumberForRevision} does not exist");
                                 }
-                            }
-                            else
-                            {
-                                ErrorFileNotFound(referenceFolder, $"Published file {reference.Revision.DocumentNumberForRevision} does not exist");
                             }
                         }
                     }
                 }
-            }
 
-            // For each action item....
-            foreach (var actionItem in GetActionItemsForMeeting(meeting))
-            {
-                // Add each response to the zip file.
-                foreach (var response in actionItem.ActionItemResponses)
+                // For each action item....
+                foreach (var actionItem in GetActionItemsForMeeting(meeting))
                 {
-                    // Determine the reference folder for the response.
-                    var referenceResponseLocation = MeetingZipDirectoryStructure.ReferenceDirectory;
-                    var recordActionItem = response.ActionItem as RecordActionItem;
-                    if (recordActionItem != null)
+                    // Add each response to the zip file.
+                    foreach (var response in actionItem.ActionItemResponses)
                     {
-                        referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.Report_Section_Header.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
-                    }
-                    else
-                    {
-                        var agendaActionItem = response.ActionItem as AgendaActionItem;
-                        referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
-                    }
+                        // Determine the reference folder for the response.
+                        var referenceResponseLocation = MeetingZipDirectoryStructure.ReferenceDirectory;
+                        var recordActionItem = response.ActionItem as RecordActionItem;
+                        if (recordActionItem != null)
+                        {
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.Report_Section_Header.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+                        }
+                        else
+                        {
+                            var agendaActionItem = response.ActionItem as AgendaActionItem;
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                        }
 
-                    // Add the response to the reference folder.
-                    if (response.Revision.PublishedFile != null)
-                    {
-                        try
+                        // Add the response to the reference folder.
+                        if (response.Revision.PublishedFile != null)
                         {
-                            var responseRevisionFileStream = _documentRevisionService.PublishedFileStream(
-                                response.Revision,
-                                response.Revision.PublishedFile,
-                                currentUser);
-                            zipFile.AddFile(
-                                responseRevisionFileStream,
-                                $@"{referenceResponseLocation}\{response.Revision.PublishedFile.FullFileName}");
+                            try
+                            {
+                                var responseRevisionFileStream = _documentRevisionService.PublishedFileStream(
+                                    response.Revision,
+                                    response.Revision.PublishedFile,
+                                    currentUser);
+                                zipFile.AddFile(
+                                    responseRevisionFileStream,
+                                    $@"{referenceResponseLocation}\{response.Revision.PublishedFile.FullFileName}");
+                            }
+                            catch (RevisionFileNotFoundException exception)
+                            {
+                                ErrorFileNotFound(referenceResponseLocation, exception.Message);
+                            }
                         }
-                        catch (RevisionFileNotFoundException exception)
+                        else
                         {
-                            ErrorFileNotFound(referenceResponseLocation, exception.Message);
+                            ErrorFileNotFound(referenceResponseLocation, $"Published file {response.Revision.DocumentNumberForRevision} does not exist");
                         }
-                    }
-                    else
-                    {
-                        ErrorFileNotFound(referenceResponseLocation, $"Published file {response.Revision.DocumentNumberForRevision} does not exist");
                     }
                 }
             }
