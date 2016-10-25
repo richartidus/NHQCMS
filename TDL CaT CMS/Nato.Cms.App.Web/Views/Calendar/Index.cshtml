@@ -1,8 +1,19 @@
-﻿@{
+﻿@using Nato.Cms.App.Web.Extensions
+@{
     ViewBag.Title = "NHQC3S Calendar";
 }
-
-<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <h2 class="inline-block">@ViewBag.Title</h2>
+    <div class="pull-right btn-toolbar">
+        @Ajax.ModalLink(
+            "Create Event",
+            "Create Calendar Event",
+            "NewCalendarEventModal",
+            "Calendar",
+            null,
+            new { @class = "btn btn-default" })
+    </div>
+</div>
 <table class="dataTable table" id="eventsTable">
     <thead>
         <tr>
@@ -22,7 +33,7 @@
     @Scripts.Render("~/bundles/DataTables-Generic")
 
     <script>
-        $(function() {
+        $(function () {
             $.ajax('@Url.Action("GetCalendarEvents", "Calendar")')
                 .success(function (data) {
                     $("#eventsTable").DataTable({
