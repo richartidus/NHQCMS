@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Change the value of <see cref="CapabilityTeam"/>.
+        /// Sets the value of <see cref="CapabilityTeam"/>.
         /// </summary>
         /// <param name="newCapabilityTeam">The new value for <see cref="CapabilityTeam"/>.</param>
         /// <remarks>
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Models
         /// - When changed the value of <see cref="SubordinateGroup"/> is reset to null.
         /// - Used during header generation.
         /// </remarks>
-        public void ChangeCapabilityTeam(Group newCapabilityTeam)
+        public void SetCapabilityTeam(Group newCapabilityTeam)
         {
             // If a value has been provided, ensure it is a child of TargetSubstructure.
             if (newCapabilityTeam != null && TargetSubstructure.Children.Contains(newCapabilityTeam) == false)
@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Change the value of <see cref="SubordinateGroup"/>.
+        /// Sets the value of <see cref="SubordinateGroup"/>.
         /// </summary>
         /// <param name="newSubordinateGroup">The new value for <see cref="SubordinateGroup"/>.</param>
         /// <remarks>
@@ -135,7 +135,7 @@ namespace Nato.Cms.Domain.Models
         /// - If set must be a child group of <see cref="CapabilityTeam"/>.
         /// - Used during header generation.
         /// </remarks>
-        public void ChangeSubordinateGroup(Group newSubordinateGroup)
+        public void SetSubordinateGroup(Group newSubordinateGroup)
         {
             // If a value has been provided, ensure CapabilityTeam is not null.
             if (newSubordinateGroup != null && CapabilityTeam == null)

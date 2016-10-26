@@ -60,38 +60,38 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.CapabilityTeam"/> can be set to a valid value.
+        /// Ensures <see cref="Ac322Document.SetCapabilityTeam"/> can be set to a valid value.
         /// </summary>
         [TestMethod]
-        public void CapabilityTeam_ValidGroup_Stores()
+        public void SetCapabilityTeam_ValidGroup_Stores()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
             var validCapabilityTeam = ac322Document.TargetSubstructure.Children.First();
 
-            ac322Document.ChangeCapabilityTeam(validCapabilityTeam);
+            ac322Document.SetCapabilityTeam(validCapabilityTeam);
 
             Assert.AreEqual(validCapabilityTeam, ac322Document.CapabilityTeam);
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.CapabilityTeam"/> allows null values.
+        /// Ensures <see cref="Ac322Document.SetCapabilityTeam"/> allows null values.
         /// </summary>
         [TestMethod]
-        public void CapabilityTeam_Null_Stores()
+        public void SetCapabilityTeam_Null_Stores()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
 
-            ac322Document.ChangeCapabilityTeam(null);
+            ac322Document.SetCapabilityTeam(null);
 
             Assert.IsNull(ac322Document.CapabilityTeam);
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.CapabilityTeam"/> throws if set to a <see cref="Group"/> which is not a
+        /// Ensures <see cref="Ac322Document.SetCapabilityTeam"/> throws if set to a <see cref="Group"/> which is not a
         /// child of <see cref="ImsDocument.TargetSubstructure"/>.
         /// </summary>
         [TestMethod]
-        public void CapabilityTeam_IncorrectParent_Throws()
+        public void SetCapabilityTeam_IncorrectParent_Throws()
         {
             // Create a new group that is not a child of the target substructure of the document.
             var invalidCapabilityTeam = GroupModels.GetValidGroupMock(99999).Object;
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             try
             {
-                ac322Document.ChangeCapabilityTeam(invalidCapabilityTeam);
+                ac322Document.SetCapabilityTeam(invalidCapabilityTeam);
                 Assert.Fail($"{nameof(ParentGroupMismatchException)} not thrown.");
             }
             catch (ParentGroupMismatchException exception)
@@ -110,46 +110,46 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.CapabilityTeam"/> resets <see cref="Ac322Document.SubordinateGroup"/> to a
-        /// null value when changed.
+        /// Ensures <see cref="Ac322Document.SetCapabilityTeam"/> resets <see cref="Ac322Document.SubordinateGroup"/>
+        /// to a null value when changed.
         /// </summary>
         [TestMethod]
-        public void CapabilityTeam_Set_ResetsSubordinateGroup()
+        public void SetCapabilityTeam_Set_ResetsSubordinateGroup()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
 
-            ac322Document.ChangeCapabilityTeam(null);
+            ac322Document.SetCapabilityTeam(null);
 
             Assert.IsNull(ac322Document.SubordinateGroup);
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.SubordinateGroup"/> can be set to a valid value.
+        /// Ensures <see cref="Ac322Document.SetSubordinateGroup"/> can be set to a valid value.
         /// </summary>
         [TestMethod]
-        public void SubordinateGroup_ValidGroup_Stores()
+        public void SetSubordinateGroup_ValidGroup_Stores()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
             var validSubordinateGroup = ac322Document.CapabilityTeam.Children.First();
 
-            ac322Document.ChangeSubordinateGroup(validSubordinateGroup);
+            ac322Document.SetSubordinateGroup(validSubordinateGroup);
 
             Assert.AreEqual(validSubordinateGroup, ac322Document.SubordinateGroup);
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.SubordinateGroup"/> throws if set to a group when
+        /// Ensures <see cref="Ac322Document.SetSubordinateGroup"/> throws if set to a group when
         /// <see cref="Ac322Document.CapabilityTeam"/> is null.
         /// </summary>
         [TestMethod]
-        public void SubordinateGroup_NullCapabilityTeam_Throws()
+        public void SetSubordinateGroup_NullCapabilityTeam_Throws()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
-            ac322Document.ChangeCapabilityTeam(null);
+            ac322Document.SetCapabilityTeam(null);
 
             try
             {
-                ac322Document.ChangeSubordinateGroup(GroupModels.GetValidGroup());
+                ac322Document.SetSubordinateGroup(GroupModels.GetValidGroup());
                 Assert.Fail($"{nameof(MissingCapabilityTeamException)} not thrown.");
             }
             catch (MissingCapabilityTeamException)
@@ -159,24 +159,24 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.SubordinateGroup"/> allows null values.
+        /// Ensures <see cref="Ac322Document.SetSubordinateGroup"/> allows null values.
         /// </summary>
         [TestMethod]
-        public void SubordinateGroup_Null_Stores()
+        public void SetSubordinateGroup_Null_Stores()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
 
-            ac322Document.ChangeSubordinateGroup(null);
+            ac322Document.SetSubordinateGroup(null);
 
             Assert.IsNull(ac322Document.SubordinateGroup);
         }
 
         /// <summary>
-        /// Ensures <see cref="Ac322Document.SubordinateGroup"/> throws if set to a <see cref="Group"/> which is not a
-        /// child of <see cref="Ac322Document.CapabilityTeam"/>.
+        /// Ensures <see cref="Ac322Document.SetSubordinateGroup"/> throws if set to a <see cref="Group"/> which is not
+        /// a child of <see cref="Ac322Document.CapabilityTeam"/>.
         /// </summary>
         [TestMethod]
-        public void SubordinateGroup_IncorrectParent_Throws()
+        public void SetSubordinateGroup_IncorrectParent_Throws()
         {
             // Create a new group that is not a child of the capability team of the document.
             var invalidSubordinateGroup = GroupModels.GetValidGroupMock(99999).Object;
@@ -184,7 +184,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             try
             {
-                ac322Document.ChangeSubordinateGroup(invalidSubordinateGroup);
+                ac322Document.SetSubordinateGroup(invalidSubordinateGroup);
                 Assert.Fail($"{nameof(ParentGroupMismatchException)} not thrown.");
             }
             catch (ParentGroupMismatchException exception)
