@@ -153,6 +153,10 @@
     <Compile Include="Migrations\201610041208511_RefactorReferences.Designer.cs">
       <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201610260939461_RemoveSourceSubstructure.cs" />
+    <Compile Include="Migrations\201610260939461_RemoveSourceSubstructure.Designer.cs">
+      <DependentUpon>201610260939461_RemoveSourceSubstructure.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -305,6 +309,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610041208511_RefactorReferences.resx">
       <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201610260939461_RemoveSourceSubstructure.resx">
+      <DependentUpon>201610260939461_RemoveSourceSubstructure.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

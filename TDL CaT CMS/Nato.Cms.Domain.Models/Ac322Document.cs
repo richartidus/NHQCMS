@@ -67,11 +67,6 @@ namespace Nato.Cms.Domain.Models
         public int Number { get; private set; }
 
         /// <summary>
-        /// Gets or sets the Source group of the document
-        /// </summary>
-        public virtual Group SourceSubstructure { get; set; }
-
-        /// <summary>
         /// Gets the Community that owns this document
         /// </summary>
         public virtual Community Owner { get; private set; }

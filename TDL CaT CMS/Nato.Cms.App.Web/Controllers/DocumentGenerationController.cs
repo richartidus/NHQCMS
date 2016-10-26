@@ -956,7 +956,6 @@ namespace Nato.Cms.App.Web.Controllers
             var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
 
             details.TargetSubstructure = GetAc322TargetSubstructure(model);
-            details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
             details.TemplateType = model.TemplateType;
@@ -1037,7 +1036,6 @@ namespace Nato.Cms.App.Web.Controllers
                     model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
                 Title = model.Title,
                 TargetSubstructure = document.TargetSubstructure,
-                SourceSubstructure = document.SourceSubstructure,
                 SubType = model.SubType.Value,
                 Community = document.Owner,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),

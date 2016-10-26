@@ -13,11 +13,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public Group TargetSubstructure { get; set; }
 
         /// <summary>
-        /// The Source group of the document
-        /// </summary>
-        public Group SourceSubstructure { get; set; }
-
-        /// <summary>
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; set; }

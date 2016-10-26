@@ -603,7 +603,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ac322DocumentType)
             {
                 Title = details.Title,
-                SourceSubstructure = details.SourceSubstructure,
                 ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
@@ -1201,7 +1200,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 baseDocument)
             {
                 Title = details.Title,
-                SourceSubstructure = details.SourceSubstructure,
                 ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
