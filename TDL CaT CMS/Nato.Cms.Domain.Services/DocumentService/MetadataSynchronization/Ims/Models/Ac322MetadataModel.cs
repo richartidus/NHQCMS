@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿using System.Text;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models
@@ -35,28 +35,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.M
         {
             get
             {
-                var allGroupNames = GetListOfGroupParentsName(m_ac322Document.SubmittedTo());
-                return string.Join("\n", allGroupNames);
+                var ac322GroupIdentificationBuilder = new StringBuilder();
+
+                // Add Board and Panel level groups (these always exist).
+                ac322GroupIdentificationBuilder.AppendLine(
+                    GetGroupDisplayNameForAc322(m_ac322Document.TargetSubstructure.Parent));
+                ac322GroupIdentificationBuilder.Append(
+                    GetGroupDisplayNameForAc322(m_ac322Document.TargetSubstructure));
+
+                // Add capability team if it exists.
+                if (m_ac322Document.CapabilityTeam != null)
+                {
+                    ac322GroupIdentificationBuilder.AppendLine();
+                    ac322GroupIdentificationBuilder.Append(GetGroupDisplayNameForAc322(m_ac322Document.CapabilityTeam));
+                }
+
+                // Add subordinate group if it exists.
+                if (m_ac322Document.SubordinateGroup != null)
+                {
+                    ac322GroupIdentificationBuilder.AppendLine();
+                    ac322GroupIdentificationBuilder.AppendLine("IN");
+                    ac322GroupIdentificationBuilder.Append(GetGroupDisplayNameForAc322(m_ac322Document.SubordinateGroup));
+                }
+
+                return ac322GroupIdentificationBuilder.ToString();
             }
-        }
-
-        /// <summary>
-        /// Returns a list of group names for the passed group and each of its parents.
-        /// </summary>
-        /// <param name="baseGroup">The group to end the list of names with.</param>
-        /// <returns>List of group names, starting with the highest parent and ending with the passed base group.</returns>
-        private static IEnumerable<string> GetListOfGroupParentsName(Group baseGroup)
-        {
-            var groupNames = new List<string>();
-
-            if (baseGroup.Parent != null)
-            {
-                groupNames.AddRange(GetListOfGroupParentsName(baseGroup.Parent));
-            }
-
-            groupNames.Add(GetGroupDisplayNameForAc322(baseGroup));
-
-            return groupNames;
         }
 
         /// <summary>
