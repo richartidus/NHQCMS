@@ -9,13 +9,13 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
-    /// Unit tests for the group class
+    /// Unit tests for <see cref="Group"/>.
     /// </summary>
     [TestClass]
     public class GroupTests
     {
         /// <summary>
-        /// Ensures constructor for group works
+        /// Ensures constructor for <see cref="Group"/> works.
         /// </summary>
         [TestMethod]
         public void Constructor_Test()
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures name of group cannot be empty
+        /// Ensures <see cref="Group.Name"/> cannot be empty.
         /// </summary>
         [TestMethod]
         public void EnsureNameCannotBeSetEmpty_Test()
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure the name cannot be set to null
+        /// Ensure <see cref="Group.Name"/> cannot be set to null.
         /// </summary>
         [TestMethod]
         public void EnsureNameCannotBeSetToNull_Test()
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure the parent of a group can be changed
+        /// Ensure the <see cref="Group.Parent"/> can be changed.
         /// </summary>
         [TestMethod]
         public void ChangeParentOfGroup_Test()
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that the parent of group can be set to itself
+        /// Ensure that <see cref="Group.Parent"/> cannot be set to itself.
         /// </summary>
         [TestMethod]
         public void EnsureParentCannotBeSelf_Test()
@@ -97,7 +97,8 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that attempts to create a recursive hierarchy fails when setting a parent of an ancestor to be that of a descendant
+        /// Ensure that attempts to create a recursive hierarchy fails when setting a parent of an ancestor to be that
+        /// of a descendant.
         /// </summary>
         [TestMethod]
         public void EnsureRecursiveHeirarchyFailsOnParentSet_Test()
@@ -122,7 +123,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure a child can be removed from a group
+        /// Ensure a child can be removed from a <see cref="Group"/>.
         /// </summary>
         [TestMethod]
         public void RemoveChild_Test()
@@ -137,7 +138,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that when moving one container to another that the hierarchy is correct
+        /// Ensure that when moving one container to another that the hierarchy is correct.
         /// </summary>
         [TestMethod]
         public void EnsureHeirarchyValidAfterGroupMove_Test()
@@ -156,7 +157,8 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that setting the parent of a child to its existing parent doesn't cause the parent to be set to null
+        /// Ensure that setting the parent of a child to its existing parent doesn't cause the parent to be set to
+        /// null.
         /// </summary>
         [TestMethod]
         public void ParentOfChildNotNullAfterChangingToSameParent_Test()
@@ -171,7 +173,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that when setting changing the parent of a container from one to another the hierarchies update
+        /// Ensure that when changing the parent of a container from one to another the hierarchies update.
         /// </summary>
         [TestMethod]
         public void EnsureParentChildRelationshipUpdatesOnChangeParent_Test()
@@ -187,7 +189,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that CurrentMeeting returns the current meeting for the group.
+        /// Ensures that <see cref="Group.CurrentMeeting"/> returns the current meeting.
         /// </summary>
         [TestMethod]
         public void GetCurrentMeetingReturns_Test()
@@ -214,7 +216,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that GetCurrentMeeting throws if there is no current meeting.
+        /// Ensures that <see cref="Group.CurrentMeeting"/> throws if there is no current meeting.
         /// </summary>
         [TestMethod]
         public void GetCurrentMeetingThrows_Test()
@@ -242,7 +244,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that the Group has a way to return all of its open and closed Meetings.
+        /// Ensure that the <see cref="Group"/> has a way to return all of its open and closed <see cref="Meeting"/>s.
         /// </summary>
         [TestMethod]
         public void GetAllOpenAndClosedMeetings_ForAllMeetingsInGroup_ReturnAllNonPlannedMeetings()
@@ -259,7 +261,8 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that the Group has a way to return all of its open and closed Meetings that are after the 16-10-2011.
+        /// Ensure that the <see cref="Group"/> has a way to return all of its open and closed <see cref="Meeting"/>s
+        /// that are after 16-10-2011.
         /// </summary>
         [TestMethod]
         public void GetAllNewOpenAndClosedMeetings_ForAllMeetingsInGroup_ReturnAllNonPlannedMeetingsAfterCutoffDate()
@@ -321,8 +324,8 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <summary>
         /// Get a single group with set up meetings.
         /// </summary>
-        /// <returns>A group with an open, closed and planned meeting</returns>
-        private Group GetGroup()
+        /// <returns>A group with an open, closed and planned meeting.</returns>
+        private static Group GetGroup()
         {
             var group = new Group("Test Capability Team");
             var closedMeeting = new Meeting(1, new DateTime(1999, 5, 1), new DateTime(1999, 5, 4), group)
