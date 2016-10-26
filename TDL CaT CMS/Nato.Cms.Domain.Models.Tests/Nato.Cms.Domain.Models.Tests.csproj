@@ -86,7 +86,7 @@
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
-    <Compile Include="Group_Tests.cs" />
+    <Compile Include="GroupTests.cs" />
     <Compile Include="ImsDocumentTests.cs" />
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
