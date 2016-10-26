@@ -10,11 +10,6 @@ namespace Nato.Cms.Domain.Models
     public class Ac322Document : ImsDocument
     {
         /// <summary>
-        /// Member variable for <see cref="CapabilityTeam"/>.
-        /// </summary>
-        private Group _capabilityTeam;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="Ac322Document"/> class.
         /// </summary>
         /// <param name="originatingUser">User that created the document</param>
@@ -78,31 +73,9 @@ namespace Nato.Cms.Domain.Models
         public virtual Community Owner { get; private set; }
 
         /// <summary>
-        /// Gets or sets the Capability Team the document is part of.
+        /// Gets the Capability Team the document is part of.
         /// </summary>
-        /// <remarks>
-        /// - Optional / nullable
-        /// - If set must be a child group of <see cref="ImsDocument.TargetSubstructure"/>
-        /// - Used during header generation
-        /// </remarks>
-        public virtual Group CapabilityTeam
-        {
-            get
-            {
-                return _capabilityTeam;
-            }
-
-            set
-            {
-                // If a value has been provided, ensure it is a child of TargetSubstructure.
-                if (value != null && TargetSubstructure.Children.Contains(value) == false)
-                {
-                    throw new ParentGroupMismatchException(value, TargetSubstructure);
-                }
-
-                _capabilityTeam = value;
-            }
-        }
+        public virtual Group CapabilityTeam { get; private set; }
 
         /// <summary>
         /// Gets the subtype of the document
@@ -122,6 +95,29 @@ namespace Nato.Cms.Domain.Models
         public override bool CanStartCollaborationOnDocument(User user)
         {
             return OriginatingUser.Id == user.Id;
+        }
+
+        /// <summary>
+        /// Change the value of <see cref="CapabilityTeam"/>.
+        /// </summary>
+        /// <param name="newCapabilityTeam">The new value for <see cref="CapabilityTeam"/>.</param>
+        /// <remarks>
+        /// - Can be changed to null.
+        /// - If set must be a child group of <see cref="ImsDocument.TargetSubstructure"/>.
+        /// - Used during header generation.
+        /// </remarks>
+        public void ChangeCapabilityTeam(Group newCapabilityTeam)
+        {
+            // If a value has been provided, ensure it is a child of TargetSubstructure.
+            if (newCapabilityTeam != null && TargetSubstructure.Children.Contains(newCapabilityTeam) == false)
+            {
+                throw new ParentGroupMismatchException(newCapabilityTeam, TargetSubstructure);
+            }
+
+            CapabilityTeam = newCapabilityTeam;
+
+            // Value has changed, reset the value of Subordinate Group since it depends on this property.
+            SubordinateGroup = null;
         }
 
         /// <summary>

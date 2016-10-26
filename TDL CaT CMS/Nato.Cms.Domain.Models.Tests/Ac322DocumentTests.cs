@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
             var validCapabilityTeam = ac322Document.TargetSubstructure.Children.First();
 
-            ac322Document.CapabilityTeam = validCapabilityTeam;
+            ac322Document.ChangeCapabilityTeam(validCapabilityTeam);
 
             Assert.AreEqual(validCapabilityTeam, ac322Document.CapabilityTeam);
         }
@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
 
-            ac322Document.CapabilityTeam = null;
+            ac322Document.ChangeCapabilityTeam(null);
 
             Assert.IsNull(ac322Document.CapabilityTeam);
         }
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             try
             {
-                ac322Document.CapabilityTeam = invalidCapabilityTeam;
+                ac322Document.ChangeCapabilityTeam(invalidCapabilityTeam);
                 Assert.Fail($"{nameof(ParentGroupMismatchException)} not thrown.");
             }
             catch (ParentGroupMismatchException exception)

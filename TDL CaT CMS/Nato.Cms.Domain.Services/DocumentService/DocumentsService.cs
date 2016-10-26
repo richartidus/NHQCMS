@@ -610,8 +610,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired,
-                CapabilityTeam = details.CapabilityTeam
             };
+            ac322Document.ChangeCapabilityTeam(details.CapabilityTeam);
 
             ac322Document.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Ac322Document>();
@@ -1208,8 +1208,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired,
-                CapabilityTeam = details.CapabilityTeam
             };
+            ac322Document.ChangeCapabilityTeam(details.CapabilityTeam);
 
             return ac322Document;
         }
