@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddSubordinateGroupToAc322 : IMigrationMetadata
+    public sealed partial class AddAc322HeaderFields : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddSubordinateGroupToAc322));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddAc322HeaderFields));
         
         string IMigrationMetadata.Id
         {
-            get { return "201610261231004_AddSubordinateGroupToAc322"; }
+            get { return "201610261509252_AddAc322HeaderFields"; }
         }
         
         string IMigrationMetadata.Source
