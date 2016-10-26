@@ -7,10 +7,10 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Model
 namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization.Ims.Models
 {
     /// <summary>
-    /// Tests for the <see cref="Ac322MetadataModel" />.
+    /// Tests for the <see cref="Ac322MetadataModel"/>.
     /// </summary>
     [TestClass]
-    public class Ac322MetadataModel_Tests
+    public class Ac322MetadataModelTests
     {
         /// <summary>
         /// Ensures that the <see cref="Ac322MetadataModel.Ac322GroupIdentification"/> property returns
