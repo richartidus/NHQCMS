@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
@@ -192,6 +193,126 @@ namespace Nato.Cms.Domain.Models.Tests
                 Assert.AreEqual(invalidSubordinateGroup, exception.InvalidChild);
                 Assert.AreEqual(ac322Document.CapabilityTeam, exception.RequiredParent);
             }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="Ac322Document.DocumentHeader"/> returns a correctly formatted header string for a
+        /// document that has a board level <see cref="ImsDocument.TargetSubstructure"/> and no
+        /// <see cref="Ac322Document.CapabilityTeam"/> or <see cref="Ac322Document.SubordinateGroup"/>.
+        /// </summary>
+        [TestMethod]
+        public void DocumentHeader_BoardDocument_CorrectFormat()
+        {
+            var boardLevelGroup = GroupModels.GetValidBoardGroup();
+            var expectedHeaderString = boardLevelGroup.GetGroupDocumentName();
+
+            var ac322Document = GetAc322DocumentForTargetSubstructure(boardLevelGroup);
+
+            Assert.AreEqual(expectedHeaderString, ac322Document.DocumentHeader);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="Ac322Document.DocumentHeader"/> returns a correctly formatted header string for a
+        /// document that has a CaP level <see cref="ImsDocument.TargetSubstructure"/> and no
+        /// <see cref="Ac322Document.CapabilityTeam"/> or <see cref="Ac322Document.SubordinateGroup"/>.
+        /// </summary>
+        [TestMethod]
+        public void DocumentHeader_CapDocument_CorrectFormat()
+        {
+            var boardLevelGroup = GroupModels.GetValidBoardGroup();
+
+            var capLevelGroupMock = GroupModels.GetValidGroupMock(2);
+            capLevelGroupMock.Object.GroupType = GroupType.CAP;
+            capLevelGroupMock.SetupGet(group => group.Parent).Returns(boardLevelGroup);
+
+            var expectedHeaderString =
+                $"{boardLevelGroup.GetGroupDocumentName()}\r\n" +
+                $"{capLevelGroupMock.Object.GetGroupDocumentName()}";
+
+            var ac322Document = GetAc322DocumentForTargetSubstructure(capLevelGroupMock.Object);
+
+            Assert.AreEqual(expectedHeaderString, ac322Document.DocumentHeader);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="Ac322Document.DocumentHeader"/> returns a correctly formatted header string for a
+        /// document that has a <see cref="Ac322Document.CapabilityTeam"/> but no
+        /// <see cref="Ac322Document.SubordinateGroup"/>.
+        /// </summary>
+        [TestMethod]
+        public void DocumentHeader_CapabilityTeamDocument_CorrectFormat()
+        {
+            var boardLevelGroup = GroupModels.GetValidBoardGroup();
+            var capabilityTeamGroup = GroupModels.GetValidCapabilityTeamGroup();
+
+            var capLevelGroupMock = GroupModels.GetValidGroupMock(2);
+            capLevelGroupMock.Object.GroupType = GroupType.CAP;
+            capLevelGroupMock.SetupGet(group => group.Parent).Returns(boardLevelGroup);
+            capLevelGroupMock.SetupGet(group => group.Children).Returns(new List<Group> { capabilityTeamGroup });
+
+            var expectedHeaderString =
+                $"{boardLevelGroup.GetGroupDocumentName()}\r\n" +
+                $"{capLevelGroupMock.Object.GetGroupDocumentName()}\r\n" +
+                $"{capabilityTeamGroup.GetGroupDocumentName()}";
+
+            var ac322Document = GetAc322DocumentForTargetSubstructure(capLevelGroupMock.Object);
+            ac322Document.SetCapabilityTeam(capabilityTeamGroup);
+
+            Assert.AreEqual(expectedHeaderString, ac322Document.DocumentHeader);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="Ac322Document.DocumentHeader"/> returns a correctly formatted header string for a
+        /// document that has a <see cref="Ac322Document.SubordinateGroup"/>.
+        /// </summary>
+        [TestMethod]
+        public void DocumentHeader_SubordinateGroupDocument_CorrectFormat()
+        {
+            var subordinateGroup = GroupModels.GetValidGroup();
+            subordinateGroup.FullName = "Subordinate Group Full Name";
+
+            var boardLevelGroup = GroupModels.GetValidBoardGroup();
+            boardLevelGroup.Children.Add(subordinateGroup);
+
+            var capabilityTeamGroup = GroupModels.GetValidCapabilityTeamGroup();
+
+            var capLevelGroupMock = GroupModels.GetValidGroupMock(2);
+            capLevelGroupMock.Object.GroupType = GroupType.CAP;
+            capLevelGroupMock.SetupGet(group => group.Parent).Returns(boardLevelGroup);
+            capLevelGroupMock.SetupGet(group => group.Children).Returns(new List<Group> { capabilityTeamGroup });
+
+            var expectedHeaderString =
+                $"{boardLevelGroup.GetGroupDocumentName()}\r\n" +
+                $"{capLevelGroupMock.Object.GetGroupDocumentName()}\r\n" +
+                $"{capabilityTeamGroup.GetGroupDocumentName()}\r\n" +
+                "IN\r\n" +
+                $"{subordinateGroup.GetGroupDocumentName()}";
+
+            var ac322Document = GetAc322DocumentForTargetSubstructure(capLevelGroupMock.Object);
+            ac322Document.SetCapabilityTeam(capabilityTeamGroup);
+            ac322Document.SetSubordinateGroup(subordinateGroup);
+
+            Assert.AreEqual(expectedHeaderString, ac322Document.DocumentHeader);
+        }
+
+        /// <summary>
+        /// Gets <see cref="DocumentModels.GetValidAc322DocumentModel"/> but for the provided target substructure.
+        /// </summary>
+        /// <param name="targetSubstructure">Target substructure the document should have.</param>
+        /// <returns>Create document object.</returns>
+        private static Ac322Document GetAc322DocumentForTargetSubstructure(Group targetSubstructure)
+        {
+            return new Ac322Document(
+                DocumentModels.GetValidAc322DocumentModel().Year,
+                DocumentModels.GetValidAc322DocumentModel().Number,
+                DocumentModels.GetValidAc322DocumentModel().SubType,
+                DocumentModels.GetValidAc322DocumentModel().Owner,
+                targetSubstructure,
+                DocumentModels.GetValidAc322DocumentModel().OriginatingUser,
+                DocumentModels.GetValidAc322DocumentModel().DocumentNumberBase,
+                DocumentModels.GetValidAc322DocumentModel().Originator,
+                DocumentModels.GetValidAc322DocumentModel().Type,
+                DocumentModels.GetValidAc322DocumentModel().Id);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 
@@ -91,6 +92,48 @@ namespace Nato.Cms.Domain.Models
         /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
         /// </summary>
         public override PaperType PaperType => PaperType.AC322;
+
+        /// <summary>
+        /// Gets the header text to use in <see cref="Ac322Document"/>s.
+        /// </summary>
+        /// <returns>Formatted header text.</returns>
+        public string DocumentHeader
+        {
+            get
+            {
+                var documentHeaderBuilder = new StringBuilder();
+
+                // Add target substructure parent name if there is one (usually a board-level group).
+                if (TargetSubstructure.Parent != null)
+                {
+                    documentHeaderBuilder
+                        .Append(TargetSubstructure.Parent.GetGroupDocumentName())
+                        .AppendLine();
+                }
+
+                // Add target substructure name.
+                documentHeaderBuilder.Append(TargetSubstructure.GetGroupDocumentName());
+
+                // Add capability team name if one is set.
+                if (CapabilityTeam != null)
+                {
+                    documentHeaderBuilder
+                        .AppendLine()
+                        .Append(CapabilityTeam.GetGroupDocumentName());
+                }
+
+                // Add "IN" and subordinate group name if one is set.
+                if (SubordinateGroup != null)
+                {
+                    documentHeaderBuilder
+                        .AppendLine()
+                        .AppendLine("IN")
+                        .Append(SubordinateGroup.GetGroupDocumentName());
+                }
+
+                return documentHeaderBuilder.ToString();
+            }
+        }
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
