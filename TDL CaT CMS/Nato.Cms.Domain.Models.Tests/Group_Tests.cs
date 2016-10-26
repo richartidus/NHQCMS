@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -273,6 +274,48 @@ namespace Nato.Cms.Domain.Models.Tests
                 .ToList();
 
             CollectionAssert.AreEqual(expected, actual);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="Group.GetGroupDocumentName"/> returns <see cref="Group.Name"/> when
+        /// <see cref="Group.FullName"/> is null.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupDocumentName_NullFullName_Test()
+        {
+            var group = GroupModels.GetValidGroup();
+
+            group.FullName = null;
+
+            Assert.AreEqual(group.Name, group.GetGroupDocumentName());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="Group.GetGroupDocumentName"/> returns <see cref="Group.Name"/> when
+        /// <see cref="Group.FullName"/> is white space.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupDocumentName_WhiteSpaceFullName_Test()
+        {
+            var group = GroupModels.GetValidGroup();
+
+            group.FullName = "   \n\r   ";
+
+            Assert.AreEqual(group.Name, group.GetGroupDocumentName());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="Group.GetGroupDocumentName"/> returns <see cref="Group.FullName"/> when it contains
+        /// a string which is not null or white space.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupDocumentName_ValidFullName_Test()
+        {
+            var group = GroupModels.GetValidGroup();
+
+            group.FullName = "Valid Group Full Name (VGFN)";
+
+            Assert.AreEqual(group.FullName, group.GetGroupDocumentName());
         }
 
         /// <summary>
