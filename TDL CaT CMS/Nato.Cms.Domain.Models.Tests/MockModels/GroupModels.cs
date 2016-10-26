@@ -65,5 +65,24 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 Accounts = new List<Account>()
             };
         }
+
+        /// <summary>
+        /// Gets a board level group that is considered to be valid for use in tests.
+        /// </summary>
+        /// <returns>Valid board level group.</returns>
+        public static Group GetValidBoardGroup()
+        {
+            var panelGroup = GetValidGroup();
+
+            // Make the group board level.
+            panelGroup.GroupType = GroupType.Board;
+            panelGroup.Name = "Board Group";
+            panelGroup.FullName = "Board Level Group";
+
+            // Add child capability team to the board.
+            panelGroup.Children.Add(GetValidGroup());
+
+            return panelGroup;
+        }
     }
 }
