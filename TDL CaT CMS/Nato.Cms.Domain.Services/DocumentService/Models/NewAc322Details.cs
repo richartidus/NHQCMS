@@ -13,6 +13,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public Group TargetSubstructure { get; set; }
 
         /// <summary>
+        /// Gets or sets the Capability Team the document is part of.
+        /// </summary>
+        /// <remarks>Used during header generation.</remarks>
+        public Group CapabilityTeam { get; set; }
+
+        /// <summary>
         /// Subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; set; }

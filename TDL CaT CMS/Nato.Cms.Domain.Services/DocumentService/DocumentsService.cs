@@ -609,7 +609,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Remarks = details.Remarks,
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
+                ActionSheetRequired = details.ActionSheetRequired,
+                CapabilityTeam = details.CapabilityTeam
             };
 
             ac322Document.NewRevision(details.Classification, details.Releasability);
@@ -1207,6 +1208,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired,
+                CapabilityTeam = details.CapabilityTeam
             };
 
             return ac322Document;

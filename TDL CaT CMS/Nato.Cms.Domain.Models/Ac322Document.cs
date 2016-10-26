@@ -1,5 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -8,6 +9,11 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public class Ac322Document : ImsDocument
     {
+        /// <summary>
+        /// Member variable for <see cref="CapabilityTeam"/>.
+        /// </summary>
+        private Group _capabilityTeam;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322Document"/> class.
         /// </summary>
@@ -70,6 +76,33 @@ namespace Nato.Cms.Domain.Models
         /// Gets the Community that owns this document
         /// </summary>
         public virtual Community Owner { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the Capability Team the document is part of.
+        /// </summary>
+        /// <remarks>
+        /// - Optional / nullable
+        /// - If set must be a child group of <see cref="ImsDocument.TargetSubstructure"/>
+        /// - Used during header generation
+        /// </remarks>
+        public virtual Group CapabilityTeam
+        {
+            get
+            {
+                return _capabilityTeam;
+            }
+
+            set
+            {
+                // If a value has been provided, ensure it is a child of TargetSubstructure.
+                if (value != null && TargetSubstructure.Children.Contains(value) == false)
+                {
+                    throw new ParentGroupMismatchException(value, TargetSubstructure);
+                }
+
+                _capabilityTeam = value;
+            }
+        }
 
         /// <summary>
         /// Gets the subtype of the document
