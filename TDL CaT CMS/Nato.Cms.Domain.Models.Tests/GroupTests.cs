@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Esnure name of group cannot be empty
+        /// Ensures name of group cannot be empty
         /// </summary>
         [TestMethod]
         public void EnsureNameCannotBeSetEmpty_Test()
@@ -91,13 +91,13 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentException)
             {
-                // ensure no action has occured
+                // ensure no action has occurred
                 Assert.AreNotEqual(group, group.Parent);
             }
         }
 
         /// <summary>
-        /// Ensure that attempts to create a recursive heirarchy fails when setting a parent of an ancestor to be that of a decendant
+        /// Ensure that attempts to create a recursive hierarchy fails when setting a parent of an ancestor to be that of a descendant
         /// </summary>
         [TestMethod]
         public void EnsureRecursiveHeirarchyFailsOnParentSet_Test()
@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (CyclicHeirarchyException)
             {
-                // Ensure heirarchy hasn't been modified
+                // Ensure hierarchy hasn't been modified
                 Assert.AreNotEqual(levelThree, levelOne.Parent);
             }
         }
@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that when moving one container to another that the heirarchy is correct
+        /// Ensure that when moving one container to another that the hierarchy is correct
         /// </summary>
         [TestMethod]
         public void EnsureHeirarchyValidAfterGroupMove_Test()
@@ -166,12 +166,12 @@ namespace Nato.Cms.Domain.Models.Tests
 
             tdlCat.Parent = capOne;
             tdlCat.Parent = capOne;
-            
+
             Assert.AreEqual(capOne, tdlCat.Parent);
         }
 
         /// <summary>
-        /// Ensure that when setting changing the parent of a container from one to another the heirarchies update
+        /// Ensure that when setting changing the parent of a container from one to another the hierarchies update
         /// </summary>
         [TestMethod]
         public void EnsureParentChildRelationshipUpdatesOnChangeParent_Test()
