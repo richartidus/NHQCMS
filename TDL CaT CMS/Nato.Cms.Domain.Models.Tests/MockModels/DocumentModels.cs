@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -25,6 +26,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 id);
+            document.ChangeCapabilityTeam(document.TargetSubstructure.Children.First());
+            document.ChangeSubordinateGroup(document.CapabilityTeam.Children.First());
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 

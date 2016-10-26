@@ -78,6 +78,11 @@ namespace Nato.Cms.Domain.Models
         public virtual Group CapabilityTeam { get; private set; }
 
         /// <summary>
+        /// Gets or sets the Subordinate Group the document is part of.
+        /// </summary>
+        public virtual Group SubordinateGroup { get; private set; }
+
+        /// <summary>
         /// Gets the subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }
@@ -104,6 +109,7 @@ namespace Nato.Cms.Domain.Models
         /// <remarks>
         /// - Can be changed to null.
         /// - If set must be a child group of <see cref="ImsDocument.TargetSubstructure"/>.
+        /// - When changed the value of <see cref="SubordinateGroup"/> is reset to null.
         /// - Used during header generation.
         /// </remarks>
         public void ChangeCapabilityTeam(Group newCapabilityTeam)
@@ -118,6 +124,32 @@ namespace Nato.Cms.Domain.Models
 
             // Value has changed, reset the value of Subordinate Group since it depends on this property.
             SubordinateGroup = null;
+        }
+
+        /// <summary>
+        /// Change the value of <see cref="SubordinateGroup"/>.
+        /// </summary>
+        /// <param name="newSubordinateGroup">The new value for <see cref="SubordinateGroup"/>.</param>
+        /// <remarks>
+        /// - Can be changed to null.
+        /// - If set must be a child group of <see cref="CapabilityTeam"/>.
+        /// - Used during header generation.
+        /// </remarks>
+        public void ChangeSubordinateGroup(Group newSubordinateGroup)
+        {
+            // If a value has been provided, ensure CapabilityTeam is not null.
+            if (newSubordinateGroup != null && CapabilityTeam == null)
+            {
+                throw new MissingCapabilityTeamException();
+            }
+
+            // If a value has been provided, ensure it is a child of CapabilityTeam.
+            if (newSubordinateGroup != null && CapabilityTeam.Children.Contains(newSubordinateGroup) == false)
+            {
+                throw new ParentGroupMismatchException(newSubordinateGroup, CapabilityTeam);
+            }
+
+            SubordinateGroup = newSubordinateGroup;
         }
 
         /// <summary>

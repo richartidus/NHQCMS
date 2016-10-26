@@ -962,6 +962,11 @@ namespace Nato.Cms.App.Web.Controllers
                 details.CapabilityTeam = GetRepository<Group>().Get(model.CapabilityTeamId.Value);
             }
 
+            if (model.SubordinateGroupId.HasValue)
+            {
+                details.SubordinateGroup = GetRepository<Group>().Get(model.SubordinateGroupId.Value);
+            }
+
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
             details.TemplateType = model.TemplateType;
@@ -1018,6 +1023,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Title = model.Title,
                 TargetSubstructure = document.TargetSubstructure,
                 CapabilityTeam = document.CapabilityTeam,
+                SubordinateGroup = document.SubordinateGroup,
                 SubType = model.SubType.Value,
                 Community = document.Owner,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
