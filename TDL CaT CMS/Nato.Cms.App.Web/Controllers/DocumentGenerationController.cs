@@ -955,36 +955,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
 
-            details.TargetSubstructure = GetAc322TargetSubstructure(model);
+            details.TargetSubstructure = GetRepository<Group>().Get(model.PanelId.Value);
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
             details.TemplateType = model.TemplateType;
             return details;
-        }
-
-        /// <summary>
-        /// Gets the target substructure for an AC/322 document.
-        /// </summary>
-        /// <param name="model">View model containing details for new document.</param>
-        /// <returns>The lowest level substructure that was selected.</returns>
-        private Group GetAc322TargetSubstructure(NewAc322DocumentViewModel model)
-        {
-            var targetSubstructure = default(Group);
-
-            if (model.SubordinateGroupId != null)
-            {
-                targetSubstructure = GetRepository<Group>().Get(model.SubordinateGroupId.Value);
-            }
-            else if (model.CapabilityTeamId != null)
-            {
-                targetSubstructure = GetRepository<Group>().Get(model.CapabilityTeamId.Value);
-            }
-            else
-            {
-                targetSubstructure = GetRepository<Group>().Get(model.PanelId.Value);
-            }
-
-            return targetSubstructure;
         }
 
         /// <summary>
