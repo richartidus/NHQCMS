@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         {
             _viewModel.Id = _actionItem.Id;
             _viewModel.FormattedNumber = _actionItem.FormattedNumber;
-            _viewModel.Action = _actionItem.Action;
+            _viewModel.Description = _actionItem.Description;
             _viewModel.Deadline = _actionItem.Deadline;
             _viewModel.SilentProcedure = _actionItem.SilentProcedure;
             _viewModel.MeetingId = _actionItem.Meeting.Id;

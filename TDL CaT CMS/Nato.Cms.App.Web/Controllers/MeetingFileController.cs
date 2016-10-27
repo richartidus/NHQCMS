@@ -523,7 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
                 new XElement("Reference", actionItem.FormattedNumber),
                 new XElement("MeetingRaised", actionItem.GetMeetingRaisedAt().Id),
                 new XElement("ActionItemSub", actionItem.Id),
-                new XElement("Description", actionItem.Action),
+                new XElement("Description", actionItem.Description),
                 new XElement("Deadline", actionItem.Deadline.ToString("dd-MMM-yyyy")),
                 new XElement("SilenceProcedure", actionItem.SilentProcedure),
                 new XElement("MeetingRaisedNumber", actionItem.GetMeetingRaisedAt().Number),

@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var targetReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
             var existingModel = new NewRecordActionItemViewModel
             {
-                Action = "Test Action",
+                Description = "Test Action",
                 ReportAgendaItemId = targetReportAgendaItem.Id
             };
 

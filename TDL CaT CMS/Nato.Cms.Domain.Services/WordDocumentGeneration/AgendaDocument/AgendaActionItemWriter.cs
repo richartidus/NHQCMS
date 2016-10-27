@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             actionItemParagraphs.Add(actionItemTitleParagraph);
 
             // Add the detail paragraph.
-            actionItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(agendaActionItem.Action, StandardDocumentStyleInformation.ActionItemDetailStyleId));
+            actionItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(agendaActionItem.Description, StandardDocumentStyleInformation.ActionItemDetailStyleId));
 
             // Calculate actionees.
             var actionees = "Nations and SCs";

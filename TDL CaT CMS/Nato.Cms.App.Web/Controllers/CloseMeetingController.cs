@@ -250,7 +250,7 @@ namespace Nato.Cms.App.Web.Controllers
                             AgendaItem = agendaItem,
                             CarriedOverFrom = recordActionItem,
                             Number = recordActionItem.Number,
-                            Action = recordActionItem.Action,
+                            Description = recordActionItem.Description,
                             Deadline = recordActionItem.Deadline,
                             SilentProcedure = recordActionItem.SilentProcedure,
                             IncludeAllActionees = recordActionItem.IncludeAllActionees

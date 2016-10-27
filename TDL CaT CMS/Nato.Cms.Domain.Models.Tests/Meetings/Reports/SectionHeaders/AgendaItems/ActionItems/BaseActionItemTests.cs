@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures <see cref="BaseActionItem.Action"/> throws if a null value is provided.
+        /// Ensures <see cref="BaseActionItem.Description"/> throws if a null value is provided.
         /// </summary>
         [TestMethod]
         public void Action_Null_Throws()
@@ -39,17 +39,17 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             try
             {
-                actionItem.Action = null;
+                actionItem.Description = null;
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException exception)
             {
-                Assert.AreEqual(nameof(BaseActionItem.Action), exception.ParamName);
+                Assert.AreEqual(nameof(BaseActionItem.Description), exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures <see cref="BaseActionItem.Action"/> throws if white-space is provided.
+        /// Ensures <see cref="BaseActionItem.Description"/> throws if white-space is provided.
         /// </summary>
         [TestMethod]
         public void Action_WhiteSpace_Throws()
@@ -67,18 +67,18 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             {
                 try
                 {
-                    actionItem.Action = whiteSpaceValue;
+                    actionItem.Description = whiteSpaceValue;
                     Assert.Fail($"{nameof(ArgumentException)} not thrown for value '{whiteSpaceValue}'.");
                 }
                 catch (ArgumentException exception)
                 {
-                    Assert.AreEqual(nameof(BaseActionItem.Action), exception.ParamName);
+                    Assert.AreEqual(nameof(BaseActionItem.Description), exception.ParamName);
                 }
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.Action"/> trims any trailing white space.
+        /// Ensures that <see cref="BaseActionItem.Description"/> trims any trailing white space.
         /// </summary>
         [TestMethod]
         public void Action_TrailingWhiteSpace_Trims()
@@ -95,13 +95,13 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                actionItem.Action = untrimmedValue;
-                Assert.AreEqual(expectedValue, actionItem.Action);
+                actionItem.Description = untrimmedValue;
+                Assert.AreEqual(expectedValue, actionItem.Description);
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.Action"/> stores if a valid value is provided.
+        /// Ensures that <see cref="BaseActionItem.Description"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void Action_Valid_Stores()
@@ -109,9 +109,9 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             const string expectedValue = "Test Action";
             var actionItem = GetDerivedBaseActionItem();
 
-            actionItem.Action = expectedValue;
+            actionItem.Description = expectedValue;
 
-            Assert.AreEqual(expectedValue, actionItem.Action);
+            Assert.AreEqual(expectedValue, actionItem.Description);
         }
 
         /// <summary>

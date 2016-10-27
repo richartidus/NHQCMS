@@ -17,7 +17,7 @@ else
         <thead>
         <tr>
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().FormattedNumber)</th>
-            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Action)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Description)</th>
             <th style="width: 165px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().Deadline)</th>
             <th style="width: 125px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().SilentProcedure)</th>
             <th style="width: 150px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().Status)</th>
@@ -31,7 +31,7 @@ else
             {
                 <tr>
                     <td>@Html.DisplayFor(model => recordActionItem.FormattedNumber)</td>
-                    <td>@Html.DisplayFor(model => recordActionItem.Action)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.Description)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.Deadline)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.SilentProcedure)</td>
                     <td>

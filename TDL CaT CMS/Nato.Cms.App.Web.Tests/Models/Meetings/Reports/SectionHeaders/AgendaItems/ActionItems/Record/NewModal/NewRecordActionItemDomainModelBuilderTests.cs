@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 .SetViewModel(viewModel)
                 .Build();
 
-            Assert.AreEqual(viewModel.Action, recordActionItem.Action);
+            Assert.AreEqual(viewModel.Description, recordActionItem.Description);
             Assert.AreEqual(viewModel.Deadline, recordActionItem.Deadline);
             Assert.AreEqual(viewModel.SilentProcedure, recordActionItem.SilentProcedure);
         }
@@ -263,7 +263,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             return new NewRecordActionItemViewModel
             {
                 ReportAgendaItemId = ReportAgendaItemModels.GetValidReportAgendaItem().Id,
-                Action = "Test Action",
+                Description = "Test Action",
                 Deadline = DateTimeOffset.UtcNow.AddDays(1),
                 Actionees = actioneesModel,
                 SilentProcedure = true
