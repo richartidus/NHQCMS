@@ -166,7 +166,7 @@ namespace Nato.Cms.Domain.Models
             CapabilityTeam = newCapabilityTeam;
 
             // Value has changed, reset the value of Subordinate Group since it depends on this property.
-            SubordinateGroup = null;
+            SetSubordinateGroup(null);
         }
 
         /// <summary>
