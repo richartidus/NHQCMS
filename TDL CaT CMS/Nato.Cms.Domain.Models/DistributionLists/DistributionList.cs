@@ -22,7 +22,9 @@ namespace Nato.Cms.Domain.Models.DistributionLists
         /// Initializes a new instance of the <see cref="DistributionList"/> class.
         /// </summary>
         /// <param name="name">Name of the list.</param>
-        public DistributionList(string name)
+        /// <param name="id">Database ID for the list.</param>
+        public DistributionList(string name, int id = 0)
+            : base(id)
         {
             Name = name;
         }
