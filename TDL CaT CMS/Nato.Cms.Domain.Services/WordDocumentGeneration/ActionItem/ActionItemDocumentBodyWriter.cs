@@ -289,11 +289,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         {
             var returnValue = default(Paragraph);
 
-            var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}",
-                MeetingZipDirectoryStructure.AgendaDirectory_Record,
-                NumberOrdinal.Ordinal(actionItem.Meeting.Number) + " " + actionItem.Meeting.Group.Name + " " +
-                "Meeting Agenda.docx");
+            var recordOfMeetingName = $@"Record of the {NumberOrdinal.Ordinal(actionItem.Meeting.Number)} {actionItem.Meeting.Group.Name} Meeting.docx";
+            var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting}/{recordOfMeetingName}";
 
             var fileUri = new Uri(
                 string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id),

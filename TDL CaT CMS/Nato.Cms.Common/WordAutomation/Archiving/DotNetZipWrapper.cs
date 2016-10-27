@@ -5,71 +5,59 @@ using Ionic.Zip;
 namespace Nato.Cms.Common.WordAutomation.Archiving
 {
     /// <summary>
-    /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface
+    /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface.
     /// </summary>
-    public class DotNetZipWrapper
-        : IZipFile,
-            IDisposable
+    public class DotNetZipWrapper : IZipFile, IDisposable
     {
         /// <summary>
         /// The DotNetZip zip file that this class wraps
         /// </summary>
-        private ZipFile m_ZipFile = default(ZipFile);
+        private readonly ZipFile _zipFile;
 
         /// <summary>
-        /// Default constructor for the zip file
+        /// Initializes a new instance of the <see cref="DotNetZipWrapper"/> class.
         /// </summary>
         public DotNetZipWrapper()
         {
-            m_ZipFile = new ZipFile();
-            initaliseObject();
+            _zipFile = new ZipFile();
+            IsDisposed = false;
         }
 
         /// <summary>
-        /// Construct the zip file with a name
-        /// </summary>
-        /// <param name="name"></param>
-        public DotNetZipWrapper(string name)
-        {
-            m_ZipFile = new ZipFile(name);
-            initaliseObject();
-        }
-
-        /// <summary>
-        /// Property indicating if the object has been disposed
+        /// Gets a value indicating whether the object has been disposed.
         /// </summary>
         public bool IsDisposed { get; private set; }
 
         /// <summary>
-        /// Creates a directory in the zip file
+        /// Creates a directory in the zip file.
         /// </summary>
-        /// <param name="directory">Name of directory to create</param>
+        /// <param name="directory">Name of directory to create.</param>
         public void CreateDirectory(string directory)
         {
-            m_ZipFile.AddDirectoryByName(directory);
+            _zipFile.AddDirectoryByName(directory);
         }
 
         /// <summary>
-        /// Add a file to the zip file
+        /// Add a file to the zip file.
         /// </summary>
-        /// <param name="fileLocation">Location of the file to add</param>
-        /// <param name="fileDestination">Destination of where to place the file in the directory structure</param>
+        /// <param name="fileLocation">Location of the file to add.</param>
+        /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
         public void AddFile(string fileLocation, string fileDestination)
         {
-            m_ZipFile.AddFile(fileLocation, fileDestination);
+            _zipFile.AddFile(fileLocation, fileDestination);
         }
 
         /// <summary>
-        /// Add a file to the zip file
+        /// Add a file to the zip file.
         /// </summary>
-        /// <param name="stream">File as a stream</param>
-        /// <param name="fileDestination">Destination of where to place the file in the directory structure</param>
+        /// <param name="stream">File as a stream.</param>
+        /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
         public void AddFile(Stream stream, string fileDestination)
         {
             try
             {
                 stream.Position = 0;
-                m_ZipFile.AddEntry(fileDestination, stream);
+                _zipFile.AddEntry(fileDestination, stream);
             }
             catch (ArgumentException)
             {
@@ -79,54 +67,55 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         }
 
         /// <summary>
-        /// Saves the file at the specified location
+        /// Add a file from content to the zip file.
         /// </summary>
-        /// <param name="zipFileDestination">Location to save the file</param>
-        public void Save(string zipFileDestination)
+        /// <param name="content">The content to add.</param>
+        /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
+        public void AddFileFromContent(string content, string fileDestination)
         {
-            m_ZipFile.Save(zipFileDestination);
+            _zipFile.AddEntry(fileDestination, content);
         }
 
         /// <summary>
-        /// Saves the file to disk
+        /// Saves the file at the specified location.
         /// </summary>
-        /// <exception cref="NoZipLocationSpecified">Thrown if no file name has been specified before calling save</exception>
+        /// <param name="zipFileDestination">Location to save the file.</param>
+        public void Save(string zipFileDestination)
+        {
+            _zipFile.Save(zipFileDestination);
+        }
+
+        /// <summary>
+        /// Saves the file to disk.
+        /// </summary>
+        /// <exception cref="NoZipLocationSpecified">Thrown if no file name has been specified before calling save.</exception>
         public void Save()
         {
-            if (m_ZipFile.Name == string.Empty || m_ZipFile.Name == null)
+            if (_zipFile.Name == string.Empty || _zipFile.Name == null)
             {
-                m_ZipFile.Save();
+                _zipFile.Save();
             }
         }
 
         /// <summary>
-        /// Saves the file to the supplied stream
+        /// Saves the file to the supplied stream.
         /// </summary>
-        /// <param name="outputSteam">Stream to save the file to</param>
+        /// <param name="outputSteam">Stream to save the file to.</param>
         public void Save(Stream outputStream)
         {
-            m_ZipFile.Save(outputStream);
+            _zipFile.Save(outputStream);
         }
 
         /// <summary>
-        /// Implementation of the IDisposable interface
+        /// Implementation of the IDisposable interface.
         /// </summary>
         public void Dispose()
         {
-            // if not disposed dispose and set bool
-            if (!IsDisposed)
+            if (IsDisposed == false)
             {
-                m_ZipFile.Dispose();
+                _zipFile.Dispose();
                 IsDisposed = true;
             }
-        }
-
-        /// <summary>
-        /// Sets up class for use
-        /// </summary>
-        private void initaliseObject()
-        {
-            IsDisposed = false;
         }
     }
 }

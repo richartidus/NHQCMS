@@ -194,10 +194,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             // For Change Proposals
             if (m_changeProposalRevision != null && m_changeProposalRevision.PublishedFile != null)
             {
-                var documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
+                var documentLocation = MeetingZipDirectoryStructure.SubmissionDirectorySingleLinkChangeProposals;
                 if (m_changeProposal.IsMultiDocumentChangeProposal)
                 {
-                    documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_MLDlcps;
+                    documentLocation = MeetingZipDirectoryStructure.SubmissionDirectoryMultiLinkChangeProposals;
                 }
 
                 returnValue = string.Format(
@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             {
                 returnValue = string.Format(
                     @"../../{0}/{1}",
-                    MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
+                    MeetingZipDirectoryStructure.SubmissionDirectoryChangeProposalCommentSheets,
                     m_commentSheetRevision.PublishedFile.FullFileName);
             }
 

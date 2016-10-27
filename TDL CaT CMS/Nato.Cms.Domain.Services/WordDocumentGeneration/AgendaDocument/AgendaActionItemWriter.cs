@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             if (_withHyperlink)
             {
                 var documentName = $"{NumberOrdinal.Ordinal(agendaActionItem.Meeting.Number)} {agendaActionItem.Meeting.Group.Name} Meeting Action Item Status List.docx";
-                var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList}/{documentName}";
+                var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryActionItemStatusList}/{documentName}";
                 var fileUri = new Uri($"{fileLocationRelativeToDocument}#{agendaActionItem.Id}", UriKind.RelativeOrAbsolute);
                 var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"ai{agendaActionItem.Id.ToString()}");
 
