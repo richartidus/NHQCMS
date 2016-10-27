@@ -286,7 +286,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 $"{capLevelGroupMock.Object.GetGroupDocumentName()}\r\n" +
                 $"{capabilityTeamGroup.GetGroupDocumentName()}\r\n" +
                 "IN\r\n" +
-                $"{subordinateGroup.GetGroupDocumentName()}";
+                $"{subordinateGroup.GetGroupDocumentName()} SESSION";
 
             var ac322Document = GetAc322DocumentForTargetSubstructure(capLevelGroupMock.Object);
             ac322Document.SetCapabilityTeam(capabilityTeamGroup);

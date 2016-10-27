@@ -122,13 +122,13 @@ namespace Nato.Cms.Domain.Models
                         .Append(CapabilityTeam.GetGroupDocumentName());
                 }
 
-                // Add "IN" and subordinate group name if one is set.
+                // Add "IN" and subordinate group name with "SESSION" if one is set.
                 if (SubordinateGroup != null)
                 {
                     documentHeaderBuilder
                         .AppendLine()
                         .AppendLine("IN")
-                        .Append(SubordinateGroup.GetGroupDocumentName());
+                        .Append($"{SubordinateGroup.GetGroupDocumentName()} SESSION");
                 }
 
                 return documentHeaderBuilder.ToString();
