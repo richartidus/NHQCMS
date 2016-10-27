@@ -116,7 +116,6 @@
     <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
     <Compile Include="DocumentService\CollaborationServiceTests.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel_Tests.cs" />
     <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />

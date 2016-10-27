@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -19,12 +20,14 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 1,
                 Ac322DocumentSubType.Document,
                 CommunityModels.GetValidCommunity(),
-                GroupModels.GetValidGroup(),
+                GroupModels.GetValidBoardGroup(),
                 UserModels.GetValidUser(),
                 "Bl2342342342",
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 id);
+            document.SetCapabilityTeam(document.TargetSubstructure.Children.First());
+            document.SetSubordinateGroup(document.CapabilityTeam.Children.First());
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 

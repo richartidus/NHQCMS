@@ -240,6 +240,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the group's name to display in documents.
+        /// </summary>
+        /// <returns><see cref="FullName"/> property if it exists, otherwise uses <see cref="Name"/>.
+        /// </returns>
+        public string GetGroupDocumentName()
+        {
+            var displayName = FullName;
+
+            if (string.IsNullOrWhiteSpace(displayName))
+            {
+                displayName = Name;
+            }
+
+            return displayName;
+        }
+
+        /// <summary>
         /// Ensures that the hierarchy of containers is not recursive.
         /// </summary>
         /// <param name="seenGroups">The <see cref="Group"/>s already seen.</param>
