@@ -213,7 +213,7 @@ BEGIN
 
     SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
     INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "Parent_Id", "GroupType", "DocumentPrefix", "Archived", "SupportStaff_Id", "GroupLogoLocation", "FullName") VALUES
-        (3, N'TDL CaT', 11, 3, N'TDL', 0, 308, N'6c0d2ed2-c5b3-4ddd-baa3-026b7f52cb9a.png', 'TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)'),
+        (3, N'TDL CaT', 11, 3, N'TDL', 0, 308, N'6c0d2ed2-c5b3-4ddd-baa3-026b7f52cb9a.png', N'TACTICAL DATA LINK CAPABILITY TEAM (TDL CaT)'),
         (4, N'C3 Board', NULL, 1, N'AC/322', 0, 300, N'5917f8c7-b166-4f4b-9d55-b50556869ada.png', N'CONSULTATION, COMMAND AND CONTROL BOARD (C3B)'),
         (5, N'MC3 CaT', 4, 3, N'MC3', 0, 301, N'920e9e61-cad2-4bc7-bb12-75e7301f9aef.png', NULL),
         (6, N'NIMA', 4, 3, N'NIMA', 0, 302, N'16e9d29a-8d06-4d13-a3d6-49a1bbd13a7a.png', NULL),
@@ -222,7 +222,7 @@ BEGIN
         (10, N'NPMA-NPAG', 4, 3, N'NPMA-NPAG', 0, 306, N'9adf987b-d392-4b7d-bbd2-f3d864e9a2a2.png', NULL),
         (11, N'CaP/1 CIS', 4, 2, N'AC/322(CP/1)', 0, 307, N'cc7ed877-30a3-42b4-a721-826dd9d5da47.png', N'COMMUNICATION AND INFORMATION SERVICES CAPABILITY PANEL (CIS CaP)'),
         (13, N'TDL CaT NMS', 3, 3, N'TDL NMS', 0, 310, NULL, NULL),
-        (14, N'TDL CaT XMLS', 3, 3, N'TDL XMLS', 0, 311, NULL, 'EXTENSIBLE MARKUP LANGUAGE SYNDICATE (XMLS)'),
+        (14, N'TDL CaT XMLS', 3, 3, N'TDL XMLS', 0, 311, NULL, N'EXTENSIBLE MARKUP LANGUAGE SYNDICATE (XMLS)'),
         (15, N'ALTBMD Workshop', 3, 3, N'TDL ALTBMDWS', 0, 312, NULL, NULL),
         (16, N'Link 22 Transition Workshop', 3, 3, N'TDL L22TWS', 0, 313, NULL, NULL),
         (18, N'LOS Comms CaT', 11, 3, N'LOS Comms', 0, 315, N'2858e2b6-6c89-4aeb-bbea-b5c639c0bee5.png', NULL),
