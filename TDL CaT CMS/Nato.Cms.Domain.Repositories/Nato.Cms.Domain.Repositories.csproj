@@ -153,6 +153,10 @@
     <Compile Include="Migrations\201610041208511_RefactorReferences.Designer.cs">
       <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201610271606298_AddDistributionList.cs" />
+    <Compile Include="Migrations\201610271606298_AddDistributionList.Designer.cs">
+      <DependentUpon>201610271606298_AddDistributionList.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -161,6 +165,7 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
+    <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
@@ -305,6 +310,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610041208511_RefactorReferences.resx">
       <DependentUpon>201610041208511_RefactorReferences.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201610271606298_AddDistributionList.resx">
+      <DependentUpon>201610271606298_AddDistributionList.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
