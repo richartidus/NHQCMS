@@ -161,6 +161,10 @@
     <Compile Include="Migrations\201610261509252_AddAc322HeaderFields.Designer.cs">
       <DependentUpon>201610261509252_AddAc322HeaderFields.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201610271953275_RenamedActionItemActionDescription.cs" />
+    <Compile Include="Migrations\201610271953275_RenamedActionItemActionDescription.Designer.cs">
+      <DependentUpon>201610271953275_RenamedActionItemActionDescription.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -319,6 +323,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610261509252_AddAc322HeaderFields.resx">
       <DependentUpon>201610261509252_AddAc322HeaderFields.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201610271953275_RenamedActionItemActionDescription.resx">
+      <DependentUpon>201610271953275_RenamedActionItemActionDescription.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
