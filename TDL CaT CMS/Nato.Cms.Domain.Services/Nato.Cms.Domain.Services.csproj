@@ -100,6 +100,7 @@
     <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
+    <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemService.cs" />
