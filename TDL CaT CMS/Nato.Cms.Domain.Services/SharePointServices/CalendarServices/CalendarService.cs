@@ -1,0 +1,111 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
+
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+{
+    /// <summary>
+    /// Service for interaction with Calendar.
+    /// </summary>
+    public class CalendarService : ICalendarService
+    {
+        /// <summary>
+        /// Handler for interacting with calendar storage.
+        /// </summary>
+        private readonly ICalendarHandler _calendarHandler;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CalendarService"/> class.
+        /// </summary>
+        /// <param name="calendarHandler">The handler for interacting with calendar storage.</param>
+        public CalendarService(ICalendarHandler calendarHandler)
+        {
+            if (calendarHandler == null)
+            {
+                throw new ArgumentNullException(nameof(calendarHandler), "Calendar Handler cannot be null.");
+            }
+
+            _calendarHandler = calendarHandler;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
+        /// <returns>Meeting Calendar Events for the provided <see cref="User"/>.</returns>
+        public IEnumerable<MeetingCalendarEvent> GetMeetingEvents(User user)
+        {
+            var groups = user.GetActiveGroups();
+            var meetings = groups.SelectMany(group => group.Meetings
+                    .Select(meeting => new MeetingCalendarEvent(meeting)));
+
+            return meetings;
+        }
+
+        /// <summary>
+        /// Create a calendar event, using the data structure provided.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar event structure.</param>
+        /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
+        public void CreateEvent(ICalendarEvent calendarEvent)
+        {
+            if (calendarEvent == null)
+            {
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
+            }
+
+            ValidateCalendarEvent(calendarEvent);
+
+            _calendarHandler.CreateEvent(calendarEvent);
+        }
+
+        /// <summary>
+        /// Validate that the provided event is in a valid state.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar event to validate.</param>
+        /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
+        private void ValidateCalendarEvent(ICalendarEvent calendarEvent)
+        {
+            var modelErrors = new Dictionary<string, string>();
+
+            ValidateEventTime(calendarEvent, modelErrors);
+            ValidateScope(calendarEvent, modelErrors);
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Validates the <see cref="ICalendarEvent.EventType"/> to ensure it is a NATO permitted event type.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar event to validate.</param>
+        /// <param name="modelErrors">Thrown if the model provided is invalid.</param>
+        private void ValidateScope(ICalendarEvent calendarEvent, Dictionary<string, string> modelErrors)
+        {
+            if (calendarEvent.EventScope == CalendarEventScope.Group)
+            {
+                modelErrors.Add(nameof(calendarEvent.EventScope), "The Event Type must be of a NATO-permitted event type.");
+            }
+        }
+
+        /// <summary>
+        /// Validate that the <see cref="ICalendarEvent"/> provided has valid <see cref="ICalendarEvent.StartTime"/>
+        /// and <see cref="ICalendarEvent.EndTime"/> values.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar event to validate.</param>
+        /// <param name="modelErrors">Model errors to add to.</param>
+        private void ValidateEventTime(ICalendarEvent calendarEvent, Dictionary<string, string> modelErrors)
+        {
+            if (calendarEvent.StartTime >= calendarEvent.EndTime)
+            {
+                modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be at or after the End Time.");
+            }
+        }
+    }
+}
