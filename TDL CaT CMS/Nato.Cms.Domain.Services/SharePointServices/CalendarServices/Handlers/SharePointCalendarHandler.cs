@@ -1,17 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.SharePoint;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
-namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
 {
     /// <summary>
     /// Service for dealing with SharePoint calendars.
     /// </summary>
-    public class SharePointCalendarService : ISharePointCalendarService
+    public class SharePointCalendarHandler : ICalendarHandler
     {
         /// <summary>
         /// The name of the calendar <see cref="List"/> within SharePoint.
@@ -34,10 +32,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SharePointCalendarService"/> class.
+        /// Initializes a new instance of the <see cref="SharePointCalendarHandler"/> class.
         /// </summary>
         /// <param name="sharePointWebService">The service for interacting with SharePoint webs.</param>
-        public SharePointCalendarService(ISharePointWebService sharePointWebService)
+        public SharePointCalendarHandler(ISharePointWebService sharePointWebService)
         {
             if (sharePointWebService == null)
             {
@@ -49,23 +47,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Retrieve the <see cref="Meeting"/> events for a <see cref="CmsUser"/>.
-        /// </summary>
-        /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
-        /// <returns>Meeting Calendar Events for the provided <see cref="CmsUser"/>.</returns>
-        public IEnumerable<MeetingCalendarEvent> GetMeetingEvents(CmsUser user)
-        {
-            var groups = user.GetActiveGroups();
-            var meetings = groups.SelectMany(group => group.Meetings
-                    .Select(meeting => new MeetingCalendarEvent(meeting)));
-
-            return meetings;
-        }
-
-        /// <summary>
         /// Create a calendar event, using the data structure provided.
         /// </summary>
         /// <param name="calendarEvent">Calendar event structure.</param>
+        /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
         public void CreateEvent(ICalendarEvent calendarEvent)
         {
             var rootWeb = _sharePointWebService.GetRootWeb();
