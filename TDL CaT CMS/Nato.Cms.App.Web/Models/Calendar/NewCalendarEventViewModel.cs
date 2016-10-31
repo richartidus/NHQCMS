@@ -35,6 +35,11 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public string Location { get; set; }
 
         /// <summary>
+        /// Gets or sets the description for the event.
+        /// </summary>
+        public string Description { get; set; }
+
+        /// <summary>
         /// Gets or sets the start time for the event.
         /// </summary>
         [Display(Name = "Start Time")]
@@ -69,6 +74,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             {
                 StartTime = StartTime,
                 EndTime = EndTime,
+                Description = Description,
                 Location = Location,
                 Title = Title
             };

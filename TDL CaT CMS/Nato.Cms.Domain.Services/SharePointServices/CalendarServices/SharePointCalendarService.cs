@@ -78,6 +78,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             listItem["EventDate"] = calendarEvent.StartTime.DateTime;
             listItem["EndDate"] = calendarEvent.EndTime.DateTime;
             listItem["Category"] = calendarEvent.EventType.ToString();
+            listItem["Description"] = calendarEvent.Description;
 
             _sharePointWebService.AddListItem(listItem);
         }

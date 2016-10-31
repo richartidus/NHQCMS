@@ -20,6 +20,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         public string Location { get; set; }
 
         /// <summary>
+        /// Gets or sets the description of the Calendar Event.
+        /// </summary>
+        public string Description { get; set; }
+
+        /// <summary>
         /// Gets or sets the start time of the Calendar Event.
         /// </summary>
         public DateTimeOffset StartTime { get; set; }

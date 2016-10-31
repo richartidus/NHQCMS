@@ -21,6 +21,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 
             MeetingId = meeting.Id;
             Title = $"{meeting.Group.Name} Meeting {meeting.Number}";
+            Description = string.Empty;
             Location = meeting.Location;
             StartTime = meeting.Start;
             EndTime = meeting.End;
