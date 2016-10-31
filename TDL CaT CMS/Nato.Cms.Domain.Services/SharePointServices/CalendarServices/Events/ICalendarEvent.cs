@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Interface for a calendar event.

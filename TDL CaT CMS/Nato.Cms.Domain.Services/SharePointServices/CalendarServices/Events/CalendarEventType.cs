@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Event types for a Calendar Event.
@@ -23,6 +25,7 @@
         /// <summary>
         /// Indicates that the event type is for Temporary Duty.
         /// </summary>
+        [Display(Name = "Temporary Duty (TDY)")]
         TDY
     }
 }

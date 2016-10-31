@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+﻿namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Represents the scope of a <see cref="BaseCalendarEvent"/>.

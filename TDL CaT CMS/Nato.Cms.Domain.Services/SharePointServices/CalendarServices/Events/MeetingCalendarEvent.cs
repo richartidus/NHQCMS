@@ -1,7 +1,7 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Represents a meeting event

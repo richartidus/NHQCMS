@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Represents a SharePoint Calendar Event.
