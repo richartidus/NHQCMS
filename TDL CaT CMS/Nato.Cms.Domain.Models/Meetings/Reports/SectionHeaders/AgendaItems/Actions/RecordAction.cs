@@ -1,3 +1,4 @@
+﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
@@ -83,6 +84,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Gets or sets the <see cref="RecordActionItem"/> the action was raised against.
         /// </summary>
         public virtual RecordActionItem RecordActionItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="RecordActionItem"/>s assocaited to the action.
+        /// </summary>
+        public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
+            = new List<RecordActionItem>();
 
         /// <summary>
         /// Gets a value indicating whether item has been discussed.

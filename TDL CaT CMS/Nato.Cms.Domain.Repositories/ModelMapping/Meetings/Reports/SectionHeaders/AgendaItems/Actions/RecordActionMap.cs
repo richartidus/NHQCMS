@@ -16,6 +16,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
             ToTable("RecordAction");
 
             HasRequired(action => action.ReportAgendaItem);
+
+            HasMany(action => action.RecordActionItems)
+                .WithRequired(actionItem => actionItem.RecordAction);
         }
     }
 }
