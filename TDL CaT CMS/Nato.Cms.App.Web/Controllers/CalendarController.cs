@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Models.Calendar;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -18,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with a SharePoint calendar.
         /// </summary>
-        private readonly ISharePointCalendarService _calendarService;
+        private readonly ICalendarService _calendarService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CalendarController"/> class.
@@ -27,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public CalendarController(
-            ISharePointCalendarService calendarService,
+            ICalendarService calendarService,
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
