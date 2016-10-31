@@ -175,6 +175,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new StyleBundle("~/Content/Calendar").IncludeWithCssRewriteUrlTransform(
                     "~/Content/Calendar/calendar-events.css"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/ChangeProposalDetails").Include(
+                    "~/Scripts/Documents/change-proposal-details.js"));
         }
     }
 }

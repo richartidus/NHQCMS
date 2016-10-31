@@ -38,7 +38,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
         /// <summary>
         /// Updates the metadata of the content type instance this mapper is for.
         /// </summary>
-        public void Sync()
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        public void Sync(bool prioritizeCms = false)
         {
             UpdateBaseMetadata();
             UpdateAdditionalMetadata();

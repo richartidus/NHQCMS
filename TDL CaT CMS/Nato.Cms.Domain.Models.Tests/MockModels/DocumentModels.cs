@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -19,12 +20,14 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 1,
                 Ac322DocumentSubType.Document,
                 CommunityModels.GetValidCommunity(),
-                GroupModels.GetValidGroup(),
+                GroupModels.GetValidBoardGroup(),
                 UserModels.GetValidUser(),
                 "Bl2342342342",
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 id);
+            document.SetCapabilityTeam(document.TargetSubstructure.Children.First());
+            document.SetSubordinateGroup(document.CapabilityTeam.Children.First());
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 
@@ -46,6 +49,27 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 1);
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="ChangeProposal"/>.</param>
+        /// <returns>Valid change proposal.</returns>
+        public static ChangeProposal GetValidChangeProposal(int id = 1)
+        {
+            var document = new ChangeProposal(
+                "EXA-DOC",
+                NationModels.GetValidNation(),
+                ConfigurationItemModels.GetValidConfigurationItem(),
+                1,
+                DocumentTypeModels.GetValidWorkingPaperDocumentType(),
+                id);
+
+            var meetingForRevision = new Meeting(1, DateTime.UtcNow, DateTime.UtcNow.AddDays(4), GroupModels.GetValidGroup());
+            document.NewRevision(meetingForRevision, ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 
             return document;
         }

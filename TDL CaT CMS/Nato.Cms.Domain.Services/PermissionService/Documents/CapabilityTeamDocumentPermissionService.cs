@@ -1,5 +1,7 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -9,10 +11,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
     public class CapabilityTeamDocumentPermissionService : BaseDocumentPermissionService
     {
         /// <summary>
-        /// Creates a new service to check the permissions between a user and capability team document.
+        /// Initializes a new instance of the <see cref="CapabilityTeamDocumentPermissionService"/> class.
         /// </summary>
-        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, User user)
-            : base(permissionChecker, user)
+        /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
+        /// <param name="revisionService">Revision service for interaction with <see cref="Revision"/> entities.</param>
+        /// <param name="user">The user the document permission service is for.</param>
+        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, IDocumentRevisionService revisionService, User user)
+            : base(permissionChecker, revisionService, user)
         {
         }
 
@@ -21,12 +26,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="document">The document to get the group account of.</param>
         /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
-        protected override Account GetUserGroupAccountForDocument(Document document)
+        protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
             return document.SubmittedTo().GetAccount(User);
         }
 
-        protected override bool CanViewDraftOfDocument(Document documentWithDraft)
+        protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
         {
             return documentWithDraft.UserCanWorkWithDrafts(User)
                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
@@ -37,7 +42,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentWithDraft">Document to determine permissions for</param>
         /// <returns></returns>
-        protected override bool CanEditDraftOfDocument(Document documentWithDraft)
+        protected override bool CanEditDraftOfDocument(IDocument documentWithDraft)
         {
             bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User)
                            &&

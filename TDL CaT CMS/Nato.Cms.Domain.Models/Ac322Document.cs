@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Text;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -67,14 +69,19 @@ namespace Nato.Cms.Domain.Models
         public int Number { get; private set; }
 
         /// <summary>
-        /// Gets or sets the Source group of the document
-        /// </summary>
-        public virtual Group SourceSubstructure { get; set; }
-
-        /// <summary>
         /// Gets the Community that owns this document
         /// </summary>
         public virtual Community Owner { get; private set; }
+
+        /// <summary>
+        /// Gets the Capability Team the document is part of.
+        /// </summary>
+        public virtual Group CapabilityTeam { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the Subordinate Group the document is part of.
+        /// </summary>
+        public virtual Group SubordinateGroup { get; private set; }
 
         /// <summary>
         /// Gets the subtype of the document
@@ -87,6 +94,48 @@ namespace Nato.Cms.Domain.Models
         public override PaperType PaperType => PaperType.AC322;
 
         /// <summary>
+        /// Gets the header text to use in <see cref="Ac322Document"/>s.
+        /// </summary>
+        /// <returns>Formatted header text.</returns>
+        public string DocumentHeader
+        {
+            get
+            {
+                var documentHeaderBuilder = new StringBuilder();
+
+                // Add target substructure parent name if there is one (usually a board-level group).
+                if (TargetSubstructure.Parent != null)
+                {
+                    documentHeaderBuilder
+                        .Append(TargetSubstructure.Parent.GetGroupDocumentName())
+                        .AppendLine();
+                }
+
+                // Add target substructure name.
+                documentHeaderBuilder.Append(TargetSubstructure.GetGroupDocumentName());
+
+                // Add capability team name if one is set.
+                if (CapabilityTeam != null)
+                {
+                    documentHeaderBuilder
+                        .AppendLine()
+                        .Append(CapabilityTeam.GetGroupDocumentName());
+                }
+
+                // Add "IN" and subordinate group name with "SESSION" if one is set.
+                if (SubordinateGroup != null)
+                {
+                    documentHeaderBuilder
+                        .AppendLine()
+                        .AppendLine("IN")
+                        .Append($"{SubordinateGroup.GetGroupDocumentName()} SESSION");
+                }
+
+                return documentHeaderBuilder.ToString();
+            }
+        }
+
+        /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
         /// <param name="user">User to determine whether can start a collaboration on the document.</param>
@@ -94,6 +143,56 @@ namespace Nato.Cms.Domain.Models
         public override bool CanStartCollaborationOnDocument(User user)
         {
             return OriginatingUser.Id == user.Id;
+        }
+
+        /// <summary>
+        /// Sets the value of <see cref="CapabilityTeam"/>.
+        /// </summary>
+        /// <param name="newCapabilityTeam">The new value for <see cref="CapabilityTeam"/>.</param>
+        /// <remarks>
+        /// - Can be changed to null.
+        /// - If set must be a child group of <see cref="ImsDocument.TargetSubstructure"/>.
+        /// - When changed the value of <see cref="SubordinateGroup"/> is reset to null.
+        /// - Used during header generation.
+        /// </remarks>
+        public void SetCapabilityTeam(Group newCapabilityTeam)
+        {
+            // If a value has been provided, ensure it is a child of TargetSubstructure.
+            if (newCapabilityTeam != null && TargetSubstructure.Children.Contains(newCapabilityTeam) == false)
+            {
+                throw new ParentGroupMismatchException(newCapabilityTeam, TargetSubstructure);
+            }
+
+            CapabilityTeam = newCapabilityTeam;
+
+            // Value has changed, reset the value of Subordinate Group since it depends on this property.
+            SetSubordinateGroup(null);
+        }
+
+        /// <summary>
+        /// Sets the value of <see cref="SubordinateGroup"/>.
+        /// </summary>
+        /// <param name="newSubordinateGroup">The new value for <see cref="SubordinateGroup"/>.</param>
+        /// <remarks>
+        /// - Can be changed to null.
+        /// - If set must be a child group of <see cref="CapabilityTeam"/>.
+        /// - Used during header generation.
+        /// </remarks>
+        public void SetSubordinateGroup(Group newSubordinateGroup)
+        {
+            // If a value has been provided, ensure CapabilityTeam is not null.
+            if (newSubordinateGroup != null && CapabilityTeam == null)
+            {
+                throw new MissingCapabilityTeamException();
+            }
+
+            // If a value has been provided, ensure it is a child of CapabilityTeam.
+            if (newSubordinateGroup != null && CapabilityTeam.Children.Contains(newSubordinateGroup) == false)
+            {
+                throw new ParentGroupMismatchException(newSubordinateGroup, CapabilityTeam);
+            }
+
+            SubordinateGroup = newSubordinateGroup;
         }
 
         /// <summary>

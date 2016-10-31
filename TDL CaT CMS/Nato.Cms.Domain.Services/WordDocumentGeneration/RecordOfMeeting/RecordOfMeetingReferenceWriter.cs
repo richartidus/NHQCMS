@@ -106,7 +106,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 // Generate hyperlink if published file is available.
                 if (reportReference.Revision.PublishedFile != null)
                 {
-                    var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.ReferenceDirectory}/{reportReference.Revision.PublishedFile.FullFileName}";
+                    var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{reportReference.RecordAgendaItem.Report_Section_Header.Position}_{reportReference.RecordAgendaItem.Position} {reportReference.RecordAgendaItem.Name}";
+
+                    var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{reportReference.Revision.PublishedFile.FullFileName}";
                     var fileUri = new Uri($"{fileLocationRelativeToDocument}#{reportReference.Id}", UriKind.RelativeOrAbsolute);
                     var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"rs{reportReference.Id.ToString()}");
 

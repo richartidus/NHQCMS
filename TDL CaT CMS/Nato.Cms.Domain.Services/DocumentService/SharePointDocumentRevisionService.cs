@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _sharePointFileHandler = new SharePointFileHandler(sharePointContext);
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
-            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker);
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, this);
         }
 
         /// <summary>
@@ -128,7 +128,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="fileType">The <see cref="FileType"/> to store.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <param name="comment">The <see cref="User"/>'s check in comment.</param>
-        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment)
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment, bool prioritizeCms = false)
         {
             var sharePointFile = default(SharePointFile);
 
@@ -152,7 +153,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
+                metadataSync.Sync(prioritizeCms);
             }
             catch (MetadataSyncException exception)
             {
@@ -368,6 +369,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Return the file stream.
             return _sharePointFileHandler.GetStream(sharePointFile);
+        }
+
+        /// <summary>
+        /// Update the file name for a <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The revision to change the file name for.</param>
+        /// <param name="userPerformingAction">The user performing the current action.</param>
+        public void UpdateRevisionFileName(Revision revision, User userPerformingAction)
+        {
+            // Fetch the revision draft file from SharePoint.
+            var sharePointFile = GetDraftFileDetails(revision);
+
+            // Check the user can access the revision due to security requirements.
+            CheckRevisionSecurityRequirements(revision, userPerformingAction);
+
+            // Update draft revision filename to new document name.
+            revision.DraftFile.Name = revision.Document.DocumentNumber;
+
+            // Update SharePoint file name.
+            _sharePointFileHandler.UpdateName(sharePointFile, revision.DraftFile.FullFileName);
         }
 
         /// <summary>

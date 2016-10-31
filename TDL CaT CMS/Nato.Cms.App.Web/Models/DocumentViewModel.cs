@@ -1,63 +1,94 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// View model representing a <see cref="Document"/>.
+    /// </summary>
     public class DocumentViewModel
     {
-        private IEnumerable<RevisionViewModel> m_revisions = new List<RevisionViewModel>();
+        /// <summary>
+        /// Backing store for the <see cref="Title"/> property.
+        /// </summary>
+        private string _title = string.Empty;
 
-        private string m_title = string.Empty;
-
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Document"/>.
+        /// </summary>
         public int Id { get; set; }
 
+        /// <summary>
+        /// Gets or sets the document number.
+        /// </summary>
         [DisplayName("Document Number")]
         public string DocumentNumber { get; set; }
 
+        /// <summary>
+        /// Gets or sets the title of the <see cref="Document"/>.
+        /// </summary>
         public string Title
         {
-            get { return m_title; }
-            set { m_title = value.Trim(); }
+            get { return _title; }
+            set { _title = value.Trim(); }
         }
 
+        /// <summary>
+        /// Gets or sets the name of the security classification.
+        /// </summary>
         [DisplayName("Security Classification")]
         public string SecurityClassification { get; set; }
 
+        /// <summary>
+        /// Gets or sets the name of the <see cref="Releasability"/> for the <see cref="Document"/>.
+        /// </summary>
         public string Releasability { get; set; }
 
         /// <summary>
-        /// The Id relating to the actual document in the Database.
+        /// Gets or sets the Id relating to the actual document in the Database.
         /// </summary>
         public int FileRevisionId { get; set; }
 
         /// <summary>
-        /// The Name of the Document.
+        /// Gets or sets the name of the Document.
         /// </summary>
         public string FileRevisionTitle { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user is a <see cref="PermissionRole.GroupManager"/>
+        /// </summary>
         public bool IsGroupManager { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="Document"/> was created from the current user.
+        /// </summary>
         public bool IsFromOriginator { get; set; }
 
         /// <summary>
-        /// Whether the current user is a collaborator on the document or not.
+        /// Gets or sets a value indicating whether the current user is a collaborator on the document or not.
         /// </summary>
         public bool IsCollaborator { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user can edit the metadata.
+        /// </summary>
+        public bool CanEditMetaData { get; set; }
 
         /// <summary>
         /// Gets or sets the summary of the collaboration.
         /// </summary>
         public CollaborationSummaryViewModel CollaborationSummary { get; set; }
 
-        public IEnumerable<RevisionViewModel> Revisions
-        {
-            get { return m_revisions; }
-            set { m_revisions = value; }
-        }
+        /// <summary>
+        /// Gets or sets the view models for a <see cref="Revision"/>, that is associated with the <see cref="Document"/>.
+        /// </summary>
+        public IEnumerable<RevisionViewModel> Revisions { get; set; } = new List<RevisionViewModel>();
 
         /// <summary>
-        /// The details of a draft document (or null if the document contains no draft copy).
+        /// Gets or sets the details of a draft document (or null if the document contains no draft copy).
         /// </summary>
         public DocumentsDraftViewModel Draft { get; set; }
     }

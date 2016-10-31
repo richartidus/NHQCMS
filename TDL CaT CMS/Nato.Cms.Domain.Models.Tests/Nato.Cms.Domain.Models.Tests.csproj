@@ -86,7 +86,7 @@
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
-    <Compile Include="Group_Tests.cs" />
+    <Compile Include="GroupTests.cs" />
     <Compile Include="ImsDocumentTests.cs" />
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
@@ -98,6 +98,8 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\CalendarEventModels.cs" />
+    <Compile Include="MockModels\ConfigurationItemModels.cs" />
+    <Compile Include="MockModels\FileModels.cs" />
     <Compile Include="MockModels\ImsHeaderLogoModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\AgendaModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemModels.cs" />

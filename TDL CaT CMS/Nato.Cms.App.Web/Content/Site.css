@@ -341,11 +341,11 @@ input[type="checkbox"].input-validation-error {
 }
 
 /* CSS for modals containing originators choice */
-.modal-body-scroll > .modal-dialog {
+.modal-body-scroll .modal-dialog {
     overflow-y: initial !important;
 }
 
-    .modal-body-scroll > .modal-dialog > .modal-content > .modal-body {
+    .modal-body-scroll .modal-dialog .modal-content .modal-body {
         overflow-y: auto;
         max-height: 500px;
     }
@@ -519,3 +519,12 @@ input[type=file] {
                 cursor: not-allowed;
             }
 /* End actionee list styles */
+
+/* Meeting management styles */
+
+#manageWindow, #previewWindow {
+    height: calc(100vh - 230px);
+    overflow-y: scroll;
+}
+
+/* End meeting management styles */

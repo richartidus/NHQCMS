@@ -5,9 +5,9 @@ using System.Reflection;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
@@ -47,8 +47,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// Updates metadata between a OpenXML document and the CMS metadata.
         /// </summary>
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
         /// <exception cref="MetadataSyncException">Thrown if the sync fails.</exception>
-        public void Sync()
+        public void Sync(bool prioritizeCms = false)
         {
             try
             {
@@ -59,13 +60,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                     associatedDocument,
                     document => document.Title,
                     openXml => openXml.Title,
-                    MetadataSourcePriority.PrioritiseDocumentProperty);
+                    GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
                 SyncMetadataProperty(
                     assignedClassification,
                     classification => classification.Name,
                     openXml => openXml.Classification,
-                    MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
                 SetMetadataProperty(
                     Revision.ApprovedDate ?? DateTime.UtcNow,
@@ -104,6 +105,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         }
 
         /// <summary>
+        /// Retrieve the metadata priority, enforcing <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/> if
+        /// required.
+        /// </summary>
+        /// <param name="defaultPriority">The priority to use if forcing of priority has not been set.</param>
+        /// <param name="forceCmsPriority">Force the <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>.</param>
+        /// <returns>
+        /// The correct metadata priority, forcing <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>
+        /// where necessary.
+        /// </returns>
+        protected MetadataSourcePriority GetMetadataSourcePriority (MetadataSourcePriority defaultPriority, bool forceCmsPriority = false)
+        {
+            return forceCmsPriority ? MetadataSourcePriority.AlwaysCmsDataStoreProperty : defaultPriority;
+        }
+
+        /// <summary>
         /// Checks if a revisions releasability is the "None" releasability.
         /// </summary>
         /// <param name="revision">The revision to check the releasability of.</param>
@@ -119,7 +135,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// Updates additional metadata on top of the base classes metadata.
         /// </summary>
-        protected abstract void SyncAdditionalMetadata();
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
+        protected abstract void SyncAdditionalMetadata(bool prioritizeCms = false);
 
         /// <summary>
         /// Updates a metadata property with the passed value.

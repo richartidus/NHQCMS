@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 
@@ -119,11 +121,22 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         {
             var returnValue = default(Paragraph);
 
-            string directory = FileLocationHelper.DetermineDocumentType(actionItemResponse, currentMeeting);
+            // Determine the reference folder for the response.
+            var referenceResponseLocation = MeetingZipDirectoryStructure.ReferenceDirectory;
+            var recordActionItem = actionItemResponse.ActionItem as RecordActionItem;
+            if (recordActionItem != null)
+            {
+                referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.Report_Section_Header.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+            }
+            else
+            {
+                var agendaActionItem = actionItemResponse.ActionItem as AgendaActionItem;
+                referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+            }
 
             var fileLocationRelativeToDocument = string.Format(
                 @"../../{0}/{1}",
-                directory,
+                referenceResponseLocation,
                 actionItemResponse.Revision.PublishedFile.FullFileName);
             var fileUri = new Uri(
                 string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id),

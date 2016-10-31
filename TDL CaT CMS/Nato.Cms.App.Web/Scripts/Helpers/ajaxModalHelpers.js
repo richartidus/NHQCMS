@@ -5,7 +5,7 @@ var ajaxModalHelpers = {
     /// <param name="xhrLastRequest" type="Object">The last AjaxModal XHR request to be made.</param>
     xhrLastRequest: null,
 
-    onBegin: function (xhr, modalTitle) {
+    onBegin: function (xhr, modalTitle, modalDialogCss) {
         /// <summary>Event handler to run before the AJAX request for a modal is sent.</summary>
         /// <param name="xhr" type="Object">
         /// The XMLHttpRequest that will be executed after this method. Provided via MVC's AjaxHelpers.
@@ -19,7 +19,10 @@ var ajaxModalHelpers = {
         this.resetContentStructure();
 
         // Update the title of the modal.
-        $('#ajaxModal').find('.modal-title').text(modalTitle);
+        $('#ajaxModal .modal-title').text(modalTitle);
+
+        // Apply CSS classes to the dialog.
+        $('#ajaxModal .modal-dialog').addClass(modalDialogCss);
 
         // Add a loading message to the modal and show it.
         modalHelpers.setModalProcessing($('#ajaxModal'));

@@ -5,13 +5,14 @@ using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents Documents
     /// </summary>
-    public abstract class Document : DataStoreEntityBase
+    public abstract class Document : DataStoreEntityBase, IDocument
     {
         /// <summary>
         /// Private collection behind <see cref="Revisions"/>

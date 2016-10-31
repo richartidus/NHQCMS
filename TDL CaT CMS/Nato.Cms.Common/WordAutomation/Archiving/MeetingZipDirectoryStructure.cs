@@ -1,59 +1,103 @@
 ﻿namespace Nato.Cms.Common.WordAutomation.Archiving
 {
     /// <summary>
-    /// Static class containing direcory names for the meeting zip folder
+    /// Static class containing directory names for the Meeting zip file.
     /// </summary>
     public static class MeetingZipDirectoryStructure
     {
-        // Zip file root directory
-        public const string AdministrationDirectory = "0 Administration";
-
+        /// <summary>
+        /// Root - Agenda folder.
+        /// </summary>
         public const string AgendaDirectory = "1 Agenda";
 
+        /// <summary>
+        /// Agenda - Meeting Agenda.
+        /// </summary>
+        public const string AgendaDirectoryAgenda = AgendaDirectory + @"\01 Agenda";
+
+        /// <summary>
+        /// Agenda - Record of Meeting.
+        /// </summary>
+        public const string AgendaDirectoryRecordOfMeeting = AgendaDirectory + @"\02 Record of Meeting";
+
+        /// <summary>
+        /// Agenda - Action Item Status List.
+        /// </summary>
+        public const string AgendaDirectoryActionItemStatusList = AgendaDirectory + @"\03 Action Item Status List";
+
+        /// <summary>
+        /// Agenda - Movement Record.
+        /// </summary>
+        public const string AgendaDirectoryMovementRecord = AgendaDirectory + @"\04 Movement Record";
+
+        /// <summary>
+        /// Root - Reference folder.
+        /// </summary>
         public const string ReferenceDirectory = "2 References";
 
+        /// <summary>
+        /// Root - Submissions folder.
+        /// </summary>
         public const string SubmissionDirectory = "3 Submissions";
 
-        // Administration Folder
-        public const string AdministrationDirectory_Attendance = AdministrationDirectory + @"\Attendance List";
+        /// <summary>
+        /// Submissions - Single Link Change Proposals.
+        /// </summary>
+        public const string SubmissionDirectorySingleLinkChangeProposals = SubmissionDirectory + @"\01 Single Link (SL) DLCPs";
 
-        public const string AdministrationDirectory_CallingNotice = AdministrationDirectory + @"\Calling Notice";
+        /// <summary>
+        /// Submissions - Multi Link Change Proposals.
+        /// </summary>
+        public const string SubmissionDirectoryMultiLinkChangeProposals = SubmissionDirectory + @"\02 Multi Link (ML) DLCPs";
 
-        // Agenda Directories
-        public const string AgendaDirectory_Agenda = AgendaDirectory + @"\01 Agenda";
+        /// <summary>
+        /// Submissions - Change Proposal Comment Sheets.
+        /// </summary>
+        public const string SubmissionDirectoryChangeProposalCommentSheets = SubmissionDirectory + @"\03 DLCP Comment Sheets(DCSs)";
 
-        public const string AgendaDirectory_Record = AgendaDirectory + @"\02 Record of Meeting";
+        /// <summary>
+        /// Submissions - Working Papers.
+        /// </summary>
+        public const string SubmissionDirectoryWorkingPapers = SubmissionDirectory + @"\04 Working Papers (WPs)";
 
-        public const string AgendaDirectory_ActionItemList = AgendaDirectory + @"\03 Action Item Status List";
+        /// <summary>
+        /// Submissions - Information Papers.
+        /// </summary>
+        public const string SubmissionDirectoryInformationPapers = SubmissionDirectory + @"\05 Information Papers";
 
-        public const string AgendaDirectory_MovementRecord = AgendaDirectory + @"\04 Movement Record";
+        /// <summary>
+        /// Submissions - Presentations.
+        /// </summary>
+        public const string SubmissionDirectoryPresentations = SubmissionDirectory + @"\06 Presentations";
 
-        // Submission Directories
-        public const string SubmissionDirectory_SlDlcps = SubmissionDirectory + @"\01 Single Link (SL) DLCPs";
+        /// <summary>
+        /// Submissions - Documents.
+        /// </summary>
+        public const string SubmissionDirectoryDocuments = SubmissionDirectory + @"\07 Documents";
 
-        public const string SubmissionDirectory_MLDlcps = SubmissionDirectory + @"\02 Multi Link (ML) DLCPs";
+        /// <summary>
+        /// Submissions - Change Proposals without new Revisions.
+        /// </summary>
+        public const string SubmissionDirectoryNoRevisions = SubmissionDirectory + @"\08 DLCPs without new Revisions";
 
-        public const string SubmissionDirectory_Dcs = SubmissionDirectory + @"\03 DLCP Comment Sheets(DCSs)";
+        /// <summary>
+        /// Submissions - Change Proposals without new Revisions - Single Link Change Proposals.
+        /// </summary>
+        public const string SubmissionDirectoryNoRevisionsSingleLink = SubmissionDirectoryNoRevisions + @"\01 Single Link(SL) DLCPs";
 
-        public const string SubmissionDirectory_Wps = SubmissionDirectory + @"\04 Working Papers (WPs)";
+        /// <summary>
+        /// Submissions - Change Proposals without new Revisions - Multi Link Change Proposals.
+        /// </summary>
+        public const string SubmissionDirectoryNoRevisionsMultiLink = SubmissionDirectoryNoRevisions + @"\02 Multi Link(ML) DLCPs";
 
-        public const string SubmissionDirectory_Ips = SubmissionDirectory + @"\05 Information Papers";
+        /// <summary>
+        /// Submissions - Previous Meeting Comment Sheets.
+        /// </summary>
+        public const string SubmissionDirectoryPreviousMeetingCommentSheets = SubmissionDirectory + @"\09 Previous Meeting DLCP Comment Sheets (DCSs)";
 
-        public const string SubmissionDirectory_Presentations = SubmissionDirectory + @"\06 Presentations";
-
-        public const string SubmissionDirectory_Documents = SubmissionDirectory + @"\07 Documents";
-
-        public const string SubmissionDirectory_DLCPsNoRevisions =
-            SubmissionDirectory + @"\08 DLCPs without new Revisions";
-
-        public const string SubmissionDirectory_OldCommentSheets =
-            SubmissionDirectory + @"\09 Previous Meeting DLCP Comment Sheets (DCSs)";
-
-        public const string SubmissionDirectory_Default = SubmissionDirectory + @"\10 Other";
-
-        // No revisions for DLCPs
-        public const string DLCPsNoRevisions_SL = SubmissionDirectory_DLCPsNoRevisions + @"\01 Single Link(SL) DLCPs";
-
-        public const string DLCPsNoRevisions_ML = SubmissionDirectory_DLCPsNoRevisions + @"\02 Multi Link(ML) DLCPs";
+        /// <summary>
+        /// Submissions - Other documents.
+        /// </summary>
+        public const string SubmissionDirectoryOther = SubmissionDirectory + @"\10 Other";
     }
 }

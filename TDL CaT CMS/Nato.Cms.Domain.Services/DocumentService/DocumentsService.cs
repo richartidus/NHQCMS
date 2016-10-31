@@ -603,7 +603,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ac322DocumentType)
             {
                 Title = details.Title,
-                SourceSubstructure = details.SourceSubstructure,
                 ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
@@ -612,6 +611,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired
             };
+            ac322Document.SetCapabilityTeam(details.CapabilityTeam);
+            ac322Document.SetSubordinateGroup(details.SubordinateGroup);
 
             ac322Document.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Ac322Document>();
@@ -1201,7 +1202,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 baseDocument)
             {
                 Title = details.Title,
-                SourceSubstructure = details.SourceSubstructure,
                 ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
@@ -1210,6 +1210,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired,
             };
+            ac322Document.SetCapabilityTeam(details.CapabilityTeam);
+            ac322Document.SetSubordinateGroup(details.SubordinateGroup);
 
             return ac322Document;
         }
