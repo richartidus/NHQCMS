@@ -479,8 +479,8 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
             var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser());
-            var changeProposal = UnitOfWork.GetRepository<ChangeProposal>().Get(id);
-            var viewDto = viewDtoFactory.GetViewForDocument(changeProposal);
+            var document = UnitOfWork.GetRepository<Document>().Get(id);
+            var viewDto = viewDtoFactory.GetViewForDocument(document);
 
             return PartialView(viewDto.ViewName, viewDto.Model);
         }
@@ -496,7 +496,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
             var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
-            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
+            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.DocumentId);
             Response.StatusCode = 400;
 
             try

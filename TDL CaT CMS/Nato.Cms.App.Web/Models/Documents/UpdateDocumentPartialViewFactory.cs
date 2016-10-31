@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -63,6 +64,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.ChangeProposal:
                     partialViewToReturn = GetChangeProposalPartialView(document as ChangeProposal);
                 break;
+                case PaperType.WorkingPaper:
+                case PaperType.InformationPaper:
+                case PaperType.Presentation:
+                    partialViewToReturn = GetPaperPartialView(document as Paper);
+                break;
             }
 
             return partialViewToReturn;
@@ -71,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Retrieve the partial view result for a <see cref="ChangeProposal"/>.
         /// </summary>
-        /// <param name="changeProposal">Revision to retrieve partial view for.</param>
+        /// <param name="changeProposal">Change Proposal to retrieve partial view for.</param>
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
         private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
         {
@@ -79,6 +85,19 @@ namespace Nato.Cms.App.Web.Models.Documents
             var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
             return new ViewDto("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Retrieve the partial view result for a <see cref="Paper"/>.
+        /// </summary>
+        /// <param name="paper">Paper to retrieve partial view for.</param>
+        /// <returns>Partial View result for a <see cref="Paper"/>.</returns>
+        private ViewDto GetPaperPartialView(Paper paper)
+        {
+            var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var viewModel = builder.WithPaper(paper).Build();
+
+            return new ViewDto("~/Views/DocumentMetadataModification/_UpdatePaperMetadata.cshtml", viewModel);
         }
     }
 }
