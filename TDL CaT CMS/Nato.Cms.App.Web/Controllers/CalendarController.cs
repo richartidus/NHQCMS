@@ -42,7 +42,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            return View();
+            var viewModel = new CalendarViewModel(GetCurrentUser());
+            return View(viewModel);
         }
 
         /// <summary>
