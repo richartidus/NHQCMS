@@ -71,6 +71,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_AddCalendarEventModal", viewModel);
         }
 
+        /// <summary>
+        /// Retrieve the modal contents for creating a new calendar event.
+        /// </summary>
+        /// <param name="viewModel">View model containing the data for creating a new calendar event.</param>
+        /// <returns>Partial view containing the data for creating a new calendar event.</returns>
         [HttpPost]
         [RequireNatoUser]
         [ValidateAntiForgeryToken]
