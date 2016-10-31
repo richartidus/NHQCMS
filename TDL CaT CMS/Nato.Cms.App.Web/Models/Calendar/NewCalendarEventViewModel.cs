@@ -2,9 +2,10 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
 namespace Nato.Cms.App.Web.Models.Calendar
 {
@@ -93,7 +94,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
                 CalendarEventType.TDY
             };
 
-            return new SelectList(eventTypes);
+            return WebEnumHelper.GetSelectListFromEnumList(eventTypes);
         }
     }
 }
