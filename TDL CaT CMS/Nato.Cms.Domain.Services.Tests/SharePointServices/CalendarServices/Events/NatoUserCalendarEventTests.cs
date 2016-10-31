@@ -2,9 +2,9 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
-namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Tests for the <see cref="NatoUserCalendarEvent"/> class.

@@ -2,9 +2,9 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
-namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Tests for the <see cref="MeetingCalendarEvent"/> class.
@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Ensures that the <see cref="BaseCalendarEvent.Id"/> is set when a <see cref="Meeting"/> is provided.
+        /// Ensures that the <see cref="MeetingCalendarEvent.MeetingId"/> is set when a <see cref="Meeting"/> is provided.
         /// </summary>
         [TestMethod]
         public void MeetingCalendarEvent_GivenMeeting_SetsMeetingIdAsEventId()
