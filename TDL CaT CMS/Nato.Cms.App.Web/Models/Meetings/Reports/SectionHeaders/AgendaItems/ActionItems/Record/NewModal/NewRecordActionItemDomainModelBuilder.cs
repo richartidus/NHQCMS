@@ -3,9 +3,11 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal
@@ -19,6 +21,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
         private readonly ReportAgendaItemService _reportAgendaItemService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="RecordAction"/> entities.
+        /// </summary>
+        private readonly RecordActionService _recordActionService;
 
         /// <summary>
         /// Service to use when working with <see cref="DocumentOwner"/> entities.
@@ -43,6 +50,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public NewRecordActionItemDomainModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordActionService = new RecordActionService(unitOfWork);
             _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, sharePointWebService);
         }
 
@@ -112,10 +120,14 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         private void PopulateAssociations()
         {
             var reportAgendaItemRaisedAgainst = _reportAgendaItemService.Get(_viewModel.ReportAgendaItemId);
+            var recordActionRaisedAgainst = _recordActionService.Get(_viewModel.RecordActionId);
 
             _recordActionItem.ReportAgendaItem = reportAgendaItemRaisedAgainst;
+            _recordActionItem.RecordAction = recordActionRaisedAgainst;
             _recordActionItem.Number = reportAgendaItemRaisedAgainst.Report_Section_Header.Report.GetNextRecordActionItemNumber(
                 _recordActionItem.GetMeetingRaisedAt());
+
+            // TODO: Add comment to record action for establishing action item.
         }
 
         /// <summary>

@@ -104,6 +104,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             _recordActionItem.Deadline = _viewModel.Deadline.Value;
             _recordActionItem.SilentProcedure = _viewModel.SilentProcedure;
             _recordActionItem.State = _viewModel.State;
+
+            // TODO: Add comment to record action for closed action item, if state is changes to closed.
         }
 
         /// <summary>

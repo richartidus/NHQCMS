@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -80,6 +81,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _viewModel.ReportAgendaItemId = _reportAgendaItem.Id;
+            _viewModel.AvailableRecordActions = new SelectList(_reportAgendaItem.ReportActions, "Id", "Description");
             PopulateActionees();
 
             return _viewModel;

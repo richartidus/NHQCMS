@@ -21,6 +21,11 @@
         @Html.ValidationSummary(true, "Unable to update Action Item.", new { @class = "alert alert-danger" }, "strong")
 
         <div class="form-group">
+            @Html.LabelFor(model => model.RecordActionDescription)
+            <p>@Html.DisplayTextFor(model => model.RecordActionDescription)</p>
+        </div>
+
+        <div class="form-group">
             @Html.LabelFor(model => model.Description)
             @Html.TextAreaFor(model => model.Description, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Description)

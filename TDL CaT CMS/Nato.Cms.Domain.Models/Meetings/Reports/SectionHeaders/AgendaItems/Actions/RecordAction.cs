@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
     /// <summary>
     /// A <see cref="RecordAction"/> that has been raised within an <see cref="Report"/>.
@@ -76,6 +78,11 @@
         /// Gets or sets the <see cref="ReportAgendaItem"/> the action was raised against.
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="RecordActionItem"/> the action was raised against.
+        /// </summary>
+        public virtual RecordActionItem RecordActionItem { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether item has been discussed.

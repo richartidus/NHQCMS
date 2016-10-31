@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal
 {
@@ -14,6 +15,12 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         [Required]
         public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the associated <see cref="RecordAction"/>'s description.
+        /// </summary>
+        [Display(Name = "Action")]
+        public string RecordActionDescription { get; set; }
 
         /// <summary>
         /// Gets or sets the state of the <see cref="RecordActionItem"/>.
