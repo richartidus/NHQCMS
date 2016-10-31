@@ -171,6 +171,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/AjaxPanel").Include(
                     "~/Scripts/AjaxPanel.js"));
+
+            bundles.Add(
+                new StyleBundle("~/Content/Calendar").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/Calendar/calendar-events.css"));
         }
     }
 }
