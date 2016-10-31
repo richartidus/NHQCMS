@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         {
             Validate();
             var existingChangeProposal = _unitOfWork.GetRepository<ChangeProposal>()
-                .Get(_changeProposalViewModel.ChangeProposalId);
+                .Get(_changeProposalViewModel.DocumentId);
 
             var constructedChangeProposal = existingChangeProposal;
             var revision = constructedChangeProposal.Revisions.FirstOrDefault(changeProposalRevision => changeProposalRevision.Id == _changeProposalViewModel.RevisionId);
