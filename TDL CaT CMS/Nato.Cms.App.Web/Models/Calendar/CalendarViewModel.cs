@@ -20,6 +20,5 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Gets a value indicating whether the user is NATO.
         /// </summary>
         public bool IsNato { get; private set; }
-
     }
 }
