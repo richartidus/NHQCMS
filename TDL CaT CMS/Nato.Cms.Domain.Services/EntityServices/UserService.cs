@@ -1,0 +1,107 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.Domain.Services.EntityServices
+{
+    /// <summary>
+    /// Responsible for retrieving <see cref="User"/> entities.
+    /// </summary>
+    public class UserService : BaseDbEntityService<User>
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Pipeline to the database.</param>
+        public UserService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
+
+        /// <summary>
+        /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s.
+        /// </summary>
+        /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
+        /// <returns>Query with filter.</returns>
+        public IQueryable<User> SearchUsers(string searchTerms)
+        {
+            return FilterUsersQueryByTerms(searchTerms, GetActiveUsers());
+        }
+
+        /// <summary>
+        /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s with
+        /// the <see cref="Statuses.NATO"/> status.
+        /// </summary>
+        /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
+        /// <returns>Query with filter.</returns>
+        public IQueryable<User> SearchNatoUsers(string searchTerms)
+        {
+            // Filter search results to only include NATO users.
+            return SearchUsers(searchTerms)
+                .Where(user => user.Status == Statuses.NATO);
+        }
+
+        /// <summary>
+        /// Searches the <see cref="User.DisplayName"/> property of active <see cref="User"/>s.
+        /// </summary>
+        /// <param name="searchTerms">Search terms to look for (space delimited).</param>
+        /// <param name="usersQuery">Query to apply filter to.</param>
+        /// <returns>List of found <see cref="User"/>s.</returns>
+        private static IQueryable<User> FilterUsersQueryByTerms(string searchTerms, IQueryable<User> usersQuery)
+        {
+            var searchParts = searchTerms.Split(' ');
+            return FilterUsersQueryByTerms(searchParts.ToList(), usersQuery);
+        }
+
+        /// <summary>
+        /// Searches the <see cref="User.DisplayName"/> property of an <see cref="IQueryable{User}"/>.
+        /// </summary>
+        /// <param name="searchParts">Search part(s) to look for.</param>
+        /// <param name="usersQuery">Query to apply filter to.</param>
+        /// <returns>Updated query that filters by terms.</returns>
+        private static IQueryable<User> FilterUsersQueryByTerms(List<string> searchParts, IQueryable<User> usersQuery)
+        {
+            // Get the next term to search for.
+            var searchTerm = searchParts.FirstOrDefault();
+
+            // If there is another search term to search for, add Where clause to the query.
+            if (searchTerm != null)
+            {
+                usersQuery = usersQuery.Where(user =>
+                    user.FirstName.Contains(searchTerm) ||
+                    user.LastName.Contains(searchTerm) ||
+                    user.NatoRankTitle.Name.Contains(searchTerm) ||
+                    user.Nationality.Name.Contains(searchTerm));
+
+                // Remove the term since it has now been added to the query.
+                searchParts.RemoveAt(0);
+
+                // Re-curse to filter by any remaining terms.
+                usersQuery = FilterUsersQueryByTerms(searchParts, usersQuery);
+            }
+
+            return usersQuery;
+        }
+
+        /// <summary>
+        /// Gets a query for active users.
+        /// </summary>
+        /// <returns>Query for users which have an active account.</returns>
+        private IQueryable<User> GetActiveUsers()
+        {
+            // Get the underlying DB set to directly query the database.
+            var accountDbSet = UnitOfWork.GetRepository<Account>().UnderlyingDbSet;
+
+            // Get active accounts.
+            var activeAccounts = accountDbSet
+                .Where(account => account.Status == AccountStatus.Activated);
+
+            // Select only users and apply distinct to remove duplicates (users with more than 1 account).
+            return activeAccounts
+                .Select(account => account.User)
+                .Distinct();
+        }
+    }
+}
