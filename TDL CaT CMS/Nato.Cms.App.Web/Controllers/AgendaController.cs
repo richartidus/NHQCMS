@@ -20,7 +20,6 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Refere
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -34,6 +33,9 @@ using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for handling <see cref="Agenda"/> management.
+    /// </summary>
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class AgendaController : CmsController
     {
@@ -79,61 +81,38 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Given a Meeting Id, we return the matching Agenda for the Meeting.
+        /// Fetch the <see cref="Meeting"/>'s <see cref="Agenda"/> to mange.
         /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to lookup.</param>
         /// <returns>View with Manage Agenda options.</returns>
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         [GroupSideBar("id", ResolverIdSource.MeetingId)]
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {
-            var meetingForGroup = GetRepository<Meeting>().Get(id);
-
-            CreateAgendaReport(id);
-
-            var viewModel = new AgendaViewModel
-            {
-                Section_Header_Meeting_Number = meetingForGroup.Number,
-                Section_Header_Meeting_Id = meetingForGroup.Id,
-                Group_Id = meetingForGroup.GroupId,
-                Group_Name = meetingForGroup.Group.Name,
-                MeetingId = id,
-                IsAgendaClosedAndAgreed = meetingForGroup.Agenda != null && meetingForGroup.Agenda.IsClosed,
-                CanAgendaBeAgreed = DateTime.UtcNow.Date >= meetingForGroup.Start.Date,
-                ReportId = GetReportIdFromMeetingId(id)
-            };
-            return View(viewModel);
-        }
-
-        /// <summary>
-        /// If a report does not exist for the Meeting, create one.
-        /// </summary>
-        private void CreateAgendaReport(int id)
-        {
             var meeting = GetRepository<Meeting>().Get(id);
+
+            // Ensure that agenda has been created for the group.
             if (meeting.Agenda == null)
             {
-                var newAgenda = new Agenda
-                {
-                    Meeting = GetRepository<Meeting>().Get(id)
-                };
+                var newAgenda = new Agenda{ Meeting = meeting };
                 GetRepository<Agenda>().Save(newAgenda);
             }
-        }
 
-        /// <summary>
-        /// Fetches the Report Id for a given meeting.
-        /// </summary>
-        /// <param name="meetingId"></param>
-        /// <returns></returns>
-        private int GetReportIdFromMeetingId(int meetingId)
-        {
-            var returnable = default(int);
-            returnable = GetRepository<Report>()
-                .Get(rr => rr.Meeting.Id == meetingId)
-                .Select(rr => rr.Id)
-                .FirstOrDefault();
-            return returnable;
+            // Populate view model to return.
+            var viewModel = new AgendaViewModel
+            {
+                Section_Header_Meeting_Number = meeting.Number,
+                Section_Header_Meeting_Id = meeting.Id,
+                Group_Id = meeting.GroupId,
+                Group_Name = meeting.Group.Name,
+                MeetingId = id,
+                IsAgendaClosedAndAgreed = meeting.Agenda != null && meeting.Agenda.IsClosed,
+                CanAgendaBeAgreed = DateTime.UtcNow.Date >= meeting.Start.Date,
+                ReportId = meeting.RecordOfMeeting != null ? meeting.RecordOfMeeting.Id : default(int)
+            };
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -844,183 +823,45 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populate and save a report object within the database
+        /// View for agreeing the <see cref="Agenda"/>.
         /// </summary>
-        /// <param name="report">Report object to populate and save</param>
-        private void PopulateReport(Report report)
-        {
-            var agendaSectionHeaders = GetRepository<SectionHeader>()
-                .Get(sh => sh.Agenda.Meeting.Id == report.Meeting.Id);
-            var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
-            report.ReportSectionHeaders = sectionHeaders.ToList();
-            GetRepository<Report>().Save(report);
-        }
-
-        private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(
-            IEnumerable<SectionHeader> agendaSectionHeaders,
-            int reportId)
-        {
-            var sectionHeaders = new List<ReportSectionHeader>();
-            foreach (var sectionHeader in agendaSectionHeaders)
-            {
-                var agendaItems = GetRepository<AgendaItem>()
-                    .Get(ai => ai.SectionHeaderId == sectionHeader.Id);
-
-                sectionHeaders.Add(
-                    new ReportSectionHeader
-                    {
-                        Name = sectionHeader.Name,
-                        Position = sectionHeader.Position,
-                        ReportId = reportId,
-                        ReportAgendaItems = ConvertAgendaItemsToRecordOfMeetingItems(agendaItems).ToList(),
-                        AddToNextAgenda = true
-                    });
-            }
-
-            return sectionHeaders;
-        }
-
-        private IEnumerable<ReportAgendaItem> ConvertAgendaItemsToRecordOfMeetingItems(
-            IEnumerable<AgendaItem> agendaItems)
-        {
-            var reportAgendaItems = new List<ReportAgendaItem>();
-            foreach (var agendaItem in agendaItems)
-            {
-                var agendaReferences = GetRepository<AgendaReference>()
-                    .Get(r => r.AgendaAgendaItem.Id == agendaItem.Id);
-
-                var agendaActions = GetRepository<AgendaAction>()
-                    .Get(a => a.AgendaItem.Id == agendaItem.Id);
-
-                var reportAgendaItem = new ReportAgendaItem
-                {
-                    Name = agendaItem.Name,
-                    Position = agendaItem.Position,
-                    ReportReferences = PopulateReferences(agendaReferences).ToList(),
-                    ReportActions = PopulateActions(agendaActions).ToList(),
-                    RecordActionItems = ConvertToRecordActionItems(agendaItem.AgendaActionItems),
-                    AddToNextAgenda = true,
-                    AgendaItemId = agendaItem.Id,
-                };
-
-                reportAgendaItems.Add(reportAgendaItem);
-            }
-
-            return reportAgendaItems;
-        }
-
-        /// <summary>
-        /// Converts <see cref="AgendaActionItem"/>s to <see cref="RecordActionItem"/>s.
-        /// </summary>
-        /// <param name="agendaActionItems">The items to convert from.</param>
-        /// <returns>Converted items.</returns>
-        private ICollection<RecordActionItem> ConvertToRecordActionItems(IEnumerable<AgendaActionItem> agendaActionItems)
-        {
-            var convertedRecordActionItems = new List<RecordActionItem>();
-
-            foreach (var agendaActionItem in agendaActionItems)
-            {
-                var convertedRecordActionItem = new RecordActionItem
-                {
-                    CarriedOverFrom = agendaActionItem,
-                    Number = agendaActionItem.Number,
-                    Description = agendaActionItem.Description,
-                    Deadline = agendaActionItem.Deadline,
-                    SilentProcedure = agendaActionItem.SilentProcedure,
-                    IncludeAllActionees = agendaActionItem.IncludeAllActionees
-                };
-
-                // Copy any explicitly included actionees if include all is false.
-                if (agendaActionItem.IncludeAllActionees == false)
-                {
-                    foreach (var explicitlyIncludedActionee in agendaActionItem.ExplicitlyIncludedActionees)
-                    {
-                        convertedRecordActionItem.ExplictlyIncludeActionee(explicitlyIncludedActionee);
-                    }
-                }
-
-                // Copy self exempt actionees.
-                foreach (var selfExemptActionee in agendaActionItem.SelfExemptedActionees)
-                {
-                    convertedRecordActionItem.SelfExemptActionee(selfExemptActionee);
-                }
-
-                convertedRecordActionItems.Add(convertedRecordActionItem);
-            }
-
-            return convertedRecordActionItems;
-        }
-
-        private IEnumerable<RecordReference> PopulateReferences(IEnumerable<AgendaReference> agendaReferences)
-        {
-            var reportAgendaReferences = new List<RecordReference>();
-            foreach (var reference in agendaReferences)
-            {
-                reportAgendaReferences.Add(
-                    new RecordReference
-                    {
-                        Revision = reference.Revision,
-                        Position = reference.Position
-                    });
-            }
-
-            return reportAgendaReferences;
-        }
-
-        private IEnumerable<RecordAction> PopulateActions(IEnumerable<AgendaAction> agendaActions)
-        {
-            var reportAgendaActions = new List<RecordAction>();
-            foreach (var action in agendaActions)
-            {
-                reportAgendaActions.Add(
-                    new RecordAction
-                    {
-                        Description = action.Description,
-                        Position = action.Position,
-                        Status = DiscussionStatus.NotDiscussed
-                    });
-            }
-
-            return reportAgendaActions;
-        }
-
+        /// <param name="id">The <see cref="Meeting"/> to agree the <see cref="Agenda"/> for.</param>
+        /// <returns>The view model for agreeing the <see cref="Agenda"/>.</returns>
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public ViewResult AgreeAgenda(int id)
         {
-            var model = new AgreeAgendaViewModel
-            {
-                MeetingId = id
-            };
+            var model = new AgreeAgendaViewModel { MeetingId = id };
             return View("AgreeAgenda", model);
         }
 
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
+        /// <summary>
+        /// Creates the new record for the meeting.
+        /// </summary>
+        /// <param name="id">The <see cref="Meeting"/> to create the report for.</param>
+        /// <returns>The same view if the model state is not valid. Success view is it is.</returns>
         [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public ActionResult CreateReport(int id)
         {
             var returnValue = default(ActionResult);
+
+            // Fetch the meeting and ensure that it has started.
             var meeting = GetRepository<Meeting>().Get(id);
             if (DateTime.UtcNow.Date >= meeting.Start.Date)
             {
-                var reportId = default(int);
-                if (meeting.Agenda.IsClosed)
+                // Check that the agenda has not been closed.
+                if (meeting.Agenda.IsClosed == false)
                 {
-                    reportId = GetReportIdFromMeetingId(id);
-                }
-                else
-                {
+                    // Create a new record for the meeting.
+                    CreateRecordOfMeeting(meeting);
+
+                    // Update agenda to indicate that it has been closed.
                     var agenda = meeting.Agenda;
                     agenda.IsClosed = true;
                     GetRepository<Agenda>().Save(agenda);
-
-                    var report = new Report();
-                    report.Meeting = meeting;
-                    GetRepository<Report>().Save(report);
-                    PopulateReport(report);
-                    reportId = report.Id;
                 }
 
-                returnValue = RedirectToAction("Index", "Report", new { id = reportId });
+                returnValue = RedirectToAction("Index", "Report", new { id = meeting.RecordOfMeeting.Id });
             }
             else
             {
@@ -1028,6 +869,125 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnValue;
+        }
+
+        /// <summary>
+        /// Creates the new <see cref="Report"/> for the <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        private void CreateRecordOfMeeting(Meeting meeting)
+        {
+            // Create record for the meeting.
+            var record = new Report { Meeting = meeting };
+            GetRepository<Report>().Save(record);
+
+            // For each agenda section header...
+            foreach (var agendaSectionHeader in meeting.Agenda.SectionHeaders)
+            {
+                // Create the record section header (that carries out the agenda section header).
+                var recordSectionHeader = new ReportSectionHeader
+                {
+                    Report = record,
+                    Name = agendaSectionHeader.Name,
+                    Position = agendaSectionHeader.Position,
+                    AddToNextAgenda = true
+                };
+                GetRepository<ReportSectionHeader>().Save(recordSectionHeader);
+
+                // For each agenda agenda item...
+                foreach (var agendaAgendaItem in agendaSectionHeader.AgendaItems)
+                {
+                    // Create the record agenda item (that carries out the agenda agenda item).
+                    var recordAgendaItem = new ReportAgendaItem
+                    {
+                        Report_Section_Header = recordSectionHeader,
+                        Name = agendaAgendaItem.Name,
+                        Position = agendaAgendaItem.Position,
+                        AddToNextAgenda = true
+                    };
+                    GetRepository<ReportAgendaItem>().Save(recordAgendaItem);
+
+                    // For each agenda reference...
+                    foreach (var agendaReference in agendaAgendaItem.References
+                        .OrderBy(agendaReference => agendaReference.Position))
+                    {
+                        // Create the record reference (that carries out the agenda reference).
+                        var recordReference = new RecordReference
+                        {
+                            RecordAgendaItem = recordAgendaItem,
+                            Position = agendaReference.Position,
+                            Revision = agendaReference.Revision,
+                            CarriedOverFrom = agendaReference
+                        };
+                        GetRepository<RecordReference>().Save(recordReference);
+                    }
+
+                    // For each agenda action...
+                    foreach (var agendaAction in agendaAgendaItem.MeetingActions
+                        .OrderBy(agendaAction => agendaAction.Position))
+                    {
+                        // Create the record action (that carries out the agenda action).
+                        var recordAction = new RecordAction
+                        {
+                            ReportAgendaItem = recordAgendaItem,
+                            Position = agendaAction.Position,
+                            Description = agendaAction.Description,
+                            CarriedOverFrom = agendaAction
+                        };
+                        GetRepository<RecordAction>().Save(recordAction);
+
+                        // If action exists as it was raised by a previous action item, create the action item as well.
+                        if (agendaAction.AgendaActionItem != null)
+                        {
+                            CreateRecordActionItem(recordAgendaItem, recordAction, agendaAction.AgendaActionItem);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creates a <see cref="RecordActionItem"/> for the <see cref="RecordAction"/>.
+        /// </summary>
+        /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to associate the item to.</param>
+        /// <param name="recordAction">The <see cref="RecordAction"/> to associate the item to.</param>
+        /// <param name="agendaActionItem">The <see cref="AgendaActionItem"/> to use.</param>
+        private void CreateRecordActionItem(ReportAgendaItem recordAgendaItem, RecordAction recordAction, AgendaActionItem agendaActionItem)
+        {
+            // Create the base item and set properties.
+            var recordActionItem = new RecordActionItem
+            {
+                ReportAgendaItem = recordAgendaItem,
+                RecordAction = recordAction,
+                CarriedOverFrom = agendaActionItem,
+                Number = agendaActionItem.Number,
+                Description = agendaActionItem.Description,
+                Deadline = agendaActionItem.Deadline,
+                SilentProcedure = agendaActionItem.SilentProcedure,
+                IncludeAllActionees = agendaActionItem.IncludeAllActionees
+            };
+
+            // Copy any explicitly included actionees if include all is false.
+            if (agendaActionItem.IncludeAllActionees == false)
+            {
+                foreach (var explicitlyIncludedActionee in agendaActionItem.ExplicitlyIncludedActionees)
+                {
+                    recordActionItem.ExplictlyIncludeActionee(explicitlyIncludedActionee);
+                }
+            }
+
+            // Copy self exempt actionees.
+            foreach (var selfExemptActionee in agendaActionItem.SelfExemptedActionees)
+            {
+                recordActionItem.SelfExemptActionee(selfExemptActionee);
+            }
+
+            // Save the action item.
+            GetRepository<RecordActionItem>().Save(recordActionItem);
+
+            // Set the action to state that this action item raised it, then save it.
+            recordAction.RecordActionItem = recordActionItem;
+            GetRepository<RecordAction>().Save(recordAction);
         }
     }
 }

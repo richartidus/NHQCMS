@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
 
-                        // Create the agenda action item and associate to the agenda action.
+                        // If action exists as it was raised by a previous action item, create the action item as well.
                         if (recordAction.RecordActionItem != null)
                         {
                             CreateAgendaActionItem(agendaAgendaItem, agendaAction, recordAction.RecordActionItem);
