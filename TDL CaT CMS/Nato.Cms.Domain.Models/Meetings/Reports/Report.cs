@@ -1,42 +1,44 @@
 ﻿using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Meetings.Reports
 {
     /// <summary>
-    /// This is the business object "Meeting Report".
+    /// Represents a <see cref="Meeting"/> record.
     /// </summary>
     public class Report : DataStoreEntityBase
     {
         /// <summary>
         /// <see cref="BaseActionItem.Number"/> to use for the first <see cref="RecordActionItem"/> added to
-        /// <see cref="RecordActionItems"/>.
+        /// <see cref="Report"/>.
         /// </summary>
         private const int StartingRecordActionItemNumber = 1;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Report"/> class.
+        /// </summary>
+        /// <param name="id">Database ID for the action.</param>
+        public Report(int id = default(int))
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Report"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
         protected Report()
         {
         }
 
         /// <summary>
-        /// Used for creating a Report object.
-        /// </summary>
-        /// <param name="Id"></param>
-        public Report(int Id = default(int))
-            : base(Id)
-        {
-        }
-
-        /// <summary>
-        /// A Meeting has one Report, a Report belongs to one Meeting.
+        /// Gets or sets the <see cref="Meeting"/> for this <see cref="Report"/>.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
-        /// A meeting can have many Section Headers. This is also needed for the
-        /// <see cref="GetSectionHeaderBasedOnMeeting"/> method.
+        /// Gets or sets the <see cref="ReportSectionHeader"/>s associated to the <see cref="Report"/>.
         /// </summary>
         public virtual ICollection<ReportSectionHeader> ReportSectionHeaders { get; set; }
 

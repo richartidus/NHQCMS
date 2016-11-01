@@ -2,6 +2,7 @@
 using System.Linq;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 
 namespace Nato.Cms.App.Web.Controllers
 {

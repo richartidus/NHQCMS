@@ -71,7 +71,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new SupportStaffMap());
             modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
             modelBuilder.Configurations.Add(new ReportAgendaItemMap());
-            modelBuilder.Configurations.Add(new ReportMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
@@ -108,6 +107,7 @@ namespace Nato.Cms.Domain.Repositories
 
             // Meeting entity configurations
             modelBuilder.Configurations.Add(new AgendaMap());
+            modelBuilder.Configurations.Add(new ReportMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());

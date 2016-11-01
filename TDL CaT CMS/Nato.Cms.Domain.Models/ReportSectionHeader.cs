@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 
 namespace Nato.Cms.Domain.Models
 {

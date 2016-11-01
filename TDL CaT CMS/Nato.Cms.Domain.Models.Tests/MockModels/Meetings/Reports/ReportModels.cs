@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
 {
