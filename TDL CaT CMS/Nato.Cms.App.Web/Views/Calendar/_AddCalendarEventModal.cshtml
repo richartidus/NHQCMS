@@ -1,0 +1,98 @@
+﻿@model Nato.Cms.App.Web.Models.Calendar.NewCalendarEventViewModel
+@{
+    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+    // event binding.
+    const string formId = "newCalendarEventModalForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("NewCalendarEventModal", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Unable to create calendar event.", new { @class = "alert alert-danger" }, "strong")
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title)
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Title)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EventType)
+            @Html.DropDownListFor(model => model.EventType, Model.EventTypes, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.EventType)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description)
+            @Html.TextAreaFor(model => model.Description, new { @class = "form-control no-resize"})
+            @Html.ValidationMessageFor(model => model.Description)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Location)
+            @Html.TextBoxFor(model => model.Location, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Location)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.StartTime)
+            @Html.TextBoxFor(model => model.StartTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control datepicker" })
+            @Html.ValidationMessageFor(model => model.StartTime)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.EndTime)
+            @Html.TextBoxFor(model => model.EndTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control datepicker" })
+            @Html.ValidationMessageFor(model => model.EndTime)
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </div>
+}
+
+@Styles.Render("~/Content/dateTimePicker")
+@Styles.Render("~/Content/Calendar")
+@Scripts.Render("~/bundles/dateTimePicker")
+@Scripts.Render("~/bundles/jqueryval")
+
+<script>
+    $(document).ready(function(){
+        /// <summary>Initialize the elements within the DOM as required.</summary>
+
+        $(".datepicker").datetimepicker({
+            format: 'DD/MM/YYYY HH:mm[Z]',
+            sideBySide: true,
+            allowInputToggle: true
+        })
+    });
+
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $('#ajaxModal').modal('hide');
+    }
+</script>

@@ -78,6 +78,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         Web GetRootWeb();
 
         /// <summary>
+        /// Retrieve a <see cref="List"/> by its name.
+        /// </summary>
+        /// <param name="web">Web to search list in.</param>
+        /// <param name="listName">The name of the list to retrieve.</param>
+        /// <returns>List, retrieved via its name.</returns>
+        List GetListByName(Web web, string listName);
+
+        /// <summary>
+        /// Adds a <see cref="ListItem"/> to the context, and updates the context.
+        /// </summary>
+        /// <param name="item">Item to add to the context.</param>
+        void AddListItem(ListItem item);
+
+        /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
         /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
