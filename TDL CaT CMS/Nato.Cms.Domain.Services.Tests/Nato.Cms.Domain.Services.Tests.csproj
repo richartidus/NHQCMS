@@ -133,6 +133,7 @@
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
     <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />
+    <Compile Include="MockModels\CalendarEventModels.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\MeetingCalendarEventTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />

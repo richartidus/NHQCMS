@@ -2,7 +2,7 @@
 using Moq;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
-namespace Nato.Cms.Domain.Models.Tests.MockModels
+namespace Nato.Cms.Domain.Services.Tests.MockModels
 {
     /// <summary>
     /// Mock <see cref="ICalendarEvent"/> models for use in tests.
