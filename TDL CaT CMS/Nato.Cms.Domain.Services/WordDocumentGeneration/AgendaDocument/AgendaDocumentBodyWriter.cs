@@ -3,6 +3,7 @@ using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -90,7 +91,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             }
 
             // Write the section agenda items, ordered by position.
-            foreach (var agendaItem in agendaSectionHeader.AgendaItems.OrderBy(a => a.Position))
+            foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
             {
                 WriteAgendaItemWithSubContent(agendaItem);
             }

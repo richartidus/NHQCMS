@@ -189,7 +189,7 @@
     <Compile Include="ReportAgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReference.cs" />
     <Compile Include="ReportSectionHeader.cs" />
-    <Compile Include="SectionHeader.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\SectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DataStoreEntityBase.cs" />
     <Compile Include="NatoRankTitle.cs" />

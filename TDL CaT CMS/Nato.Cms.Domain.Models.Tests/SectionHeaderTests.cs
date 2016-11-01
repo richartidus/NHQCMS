@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 
 namespace Nato.Cms.Domain.Models.Tests
 {

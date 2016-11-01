@@ -239,7 +239,7 @@
     <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
-    <Compile Include="ModelMapping\SectionHeaderMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\SectionHeaderMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />

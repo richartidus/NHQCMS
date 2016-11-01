@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var sectionHeader in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
                 {
                     // For each agenda item...
-                    foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+                    foreach (var agendaItem in sectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
                     {
                         // Do we have any references for the agenda item?
                         if (agendaItem.References.Any())

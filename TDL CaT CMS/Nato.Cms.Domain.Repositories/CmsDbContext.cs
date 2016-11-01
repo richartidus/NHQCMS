@@ -3,6 +3,7 @@ using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -64,7 +65,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new DocumentOwnerMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
             modelBuilder.Configurations.Add(new AgendaItemMap());
-            modelBuilder.Configurations.Add(new SectionHeaderMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
             modelBuilder.Configurations.Add(new FileMap());
             modelBuilder.Configurations.Add(new RevisionMap());
@@ -108,6 +108,9 @@ namespace Nato.Cms.Domain.Repositories
             // Meeting entity configurations
             modelBuilder.Configurations.Add(new AgendaMap());
             modelBuilder.Configurations.Add(new RecordMap());
+
+            // Section Headers
+            modelBuilder.Configurations.Add(new SectionHeaderMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());

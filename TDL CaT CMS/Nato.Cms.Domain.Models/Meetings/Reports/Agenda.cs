@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports
 {

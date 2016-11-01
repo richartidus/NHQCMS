@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders
 {
     /// <summary>
     /// Sample <see cref="SectionHeader"/> models for use in tests.

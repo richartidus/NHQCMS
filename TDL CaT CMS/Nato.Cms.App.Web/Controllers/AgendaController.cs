@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -896,7 +897,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<ReportSectionHeader>().Save(recordSectionHeader);
 
                 // For each agenda agenda item...
-                foreach (var agendaAgendaItem in agendaSectionHeader.AgendaItems)
+                foreach (var agendaAgendaItem in agendaSectionHeader.AgendaAgendaItems)
                 {
                     // Create the record agenda item (that carries out the agenda agenda item).
                     var recordAgendaItem = new ReportAgendaItem
