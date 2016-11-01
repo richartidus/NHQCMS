@@ -26,7 +26,7 @@ namespace Nato.Cms.Common.Extensions
         public static DateTimeOffset RoundDownMinutes(this DateTimeOffset dateTime, uint minutesRound)
         {
             const uint maximumMinutes = 60;
-            if (minutesRound > maximumMinutes)
+            if (minutesRound >= maximumMinutes)
             {
                 throw new ArgumentException($"Minutes round limit cannot exceed {maximumMinutes}.", nameof(minutesRound));
             }
