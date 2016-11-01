@@ -30,6 +30,25 @@ namespace Nato.Cms.Common.Tests.Extensions
         }
 
         /// <summary>
+        /// Ensures that a <see cref="ArgumentException"/> is thrown if the maximum minutes
+        /// range is exceeded.
+        /// </summary>
+        [TestMethod]
+        public void RoundDownMinutes_GivenSixty_ThrowsArgumentException()
+        {
+            var dateTimeOffset = DateTimeOffset.UtcNow;
+            try
+            {
+                dateTimeOffset.RoundDownMinutes(60);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual("minutesRound", exception.ParamName);
+            }
+        }
+
+        /// <summary>
         /// Ensures that providing 30 minutes returns the correct date time.
         /// </summary>
         [TestMethod]
@@ -96,7 +115,7 @@ namespace Nato.Cms.Common.Tests.Extensions
         public void RoundDownMinutes_GivenHour_RoundsDown()
         {
             // Round down to the latest hour.
-            const int minutesToRoundDownTo = 60;
+            const int minutesToRoundDownTo = 59;
             const int expectedMinutes = 0;
             const int expectedHours = 14;
 
