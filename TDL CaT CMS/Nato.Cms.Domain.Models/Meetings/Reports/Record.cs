@@ -7,38 +7,38 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
     /// <summary>
     /// Represents a <see cref="Meeting"/> record.
     /// </summary>
-    public class Report : DataStoreEntityBase
+    public class Record : DataStoreEntityBase
     {
         /// <summary>
         /// <see cref="BaseActionItem.Number"/> to use for the first <see cref="RecordActionItem"/> added to
-        /// <see cref="Report"/>.
+        /// <see cref="Record"/>.
         /// </summary>
         private const int StartingRecordActionItemNumber = 1;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Report"/> class.
+        /// Initializes a new instance of the <see cref="Record"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>
-        public Report(int id = default(int))
+        public Record(int id = default(int))
             : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Report"/> class.
+        /// Initializes a new instance of the <see cref="Record"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected Report()
+        protected Record()
         {
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="Meeting"/> for this <see cref="Report"/>.
+        /// Gets or sets the <see cref="Meeting"/> for this <see cref="Record"/>.
         /// </summary>
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportSectionHeader"/>s associated to the <see cref="Report"/>.
+        /// Gets or sets the <see cref="ReportSectionHeader"/>s associated to the <see cref="Record"/>.
         /// </summary>
         public virtual ICollection<ReportSectionHeader> ReportSectionHeaders { get; set; }
 

@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingPartial(int id)
         {
-            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
+            var recordOfMeeting = GetRepository<Record>().Get(r => r.Meeting.Id == id).FirstOrDefault();
             return PartialView("_RecordDocument", recordOfMeeting);
         }
 

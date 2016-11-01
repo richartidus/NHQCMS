@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Repositories
 
             // Meeting entity configurations
             modelBuilder.Configurations.Add(new AgendaMap());
-            modelBuilder.Configurations.Add(new ReportMap());
+            modelBuilder.Configurations.Add(new RecordMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());

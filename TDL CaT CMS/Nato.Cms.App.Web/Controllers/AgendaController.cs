@@ -873,14 +873,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates the new <see cref="Report"/> for the <see cref="Meeting"/>.
+        /// Creates the new <see cref="Record"/> for the <see cref="Meeting"/>.
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
         private void CreateRecordOfMeeting(Meeting meeting)
         {
             // Create record for the meeting.
-            var record = new Report { Meeting = meeting };
-            GetRepository<Report>().Save(record);
+            var record = new Record { Meeting = meeting };
+            GetRepository<Record>().Save(record);
 
             // For each agenda section header...
             foreach (var agendaSectionHeader in meeting.Agenda.SectionHeaders)

@@ -4,18 +4,18 @@ using Nato.Cms.Domain.Models.Meetings.Reports;
 namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
 {
     /// <summary>
-    /// Sample <see cref="Report"/> models for use in tests.
+    /// Sample <see cref="Record"/> models for use in tests.
     /// </summary>
     public static class ReportModels
     {
         /// <summary>
-        /// Gets a <see cref="Report"/> considered valid in tests.
+        /// Gets a <see cref="Record"/> considered valid in tests.
         /// </summary>
         /// <param name="id">Unique identifier for the entity.</param>
         /// <returns>Valid entity.</returns>
-        public static Report GetValidReport(int id = 0)
+        public static Record GetValidReport(int id = 0)
         {
-            return new Report(id)
+            return new Record(id)
             {
                 Meeting = MeetingModels.GetValidMeeting(),
                 ReportSectionHeaders = new List<ReportSectionHeader>()

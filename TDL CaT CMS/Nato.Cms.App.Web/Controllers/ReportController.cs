@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public ActionResult EditReportForMeeting(int id)
         {
-            var report = GetRepository<Report>()
+            var report = GetRepository<Record>()
                 .Get(r => r.Meeting.Id == id)
                 .FirstOrDefault();
             return RedirectToAction("Index", new { id = report.Id });
@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.ReportId)]
         public ActionResult Index(int id)
         {
-            var report = GetRepository<Report>().Get(id);
+            var report = GetRepository<Record>().Get(id);
             var groupId = report.Meeting.GroupId;
             var meetingId = report.Meeting.Id;
             var viewModel = new ReportViewModel
@@ -781,9 +781,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="reportId">The known Id of the report you want to return from the Database.</param>
         /// <returns>A single report with the Report Section Headers populated.</returns>
-        private Report GetReportWithSectionHeaders(int reportId)
+        private Record GetReportWithSectionHeaders(int reportId)
         {
-            var report = GetRepository<Report>()
+            var report = GetRepository<Record>()
                 .Get((reports) => reports.Id == reportId)
                 .FirstOrDefault();
 
@@ -803,7 +803,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="report">A Report with the Section Header property populated.</param>
         /// <returns>The Report Section Headers in View Model format (containing Id, Name and Position).</returns>
-        private IEnumerable<ReportSectionHeaderViewModel> ConvertReportSectionHeadersToViewModel(Report report)
+        private IEnumerable<ReportSectionHeaderViewModel> ConvertReportSectionHeadersToViewModel(Record report)
         {
             var reportSectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
             if (report != null)

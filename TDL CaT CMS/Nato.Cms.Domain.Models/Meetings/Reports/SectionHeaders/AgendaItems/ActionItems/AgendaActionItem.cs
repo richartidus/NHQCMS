@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// - An agenda action item is accepting responses if:
         ///     1) <see cref="BaseActionItem.Deadline"/> has not passed.
         ///     2) Associated <see cref="Meeting"/> is open.
-        ///     3) <see cref="Meeting"/> does not yet have an associated <see cref="Report"/>.
+        ///     3) <see cref="Meeting"/> does not yet have an associated <see cref="Record"/>.
         /// </remarks>
         public override bool AcceptingResponses =>
             Deadline >= DateTimeOffset.UtcNow

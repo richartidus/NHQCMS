@@ -30,9 +30,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var listOfReports = new List<Report>()
+            var listOfReports = new List<Record>()
             {
-                new Report(1)
+                new Record(1)
                 {
                     Meeting = MeetingModels.GetValidMeeting(8)
                 }
@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             // Mock items within the Facade.
             var mockReportRepository =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Report>, Report>(
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Record>, Record>(
                     listOfReports);
             var mockReportSectionHeader =
                 RepositoryMockingHelpers

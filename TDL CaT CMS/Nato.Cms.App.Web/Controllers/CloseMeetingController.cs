@@ -169,30 +169,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the new meeting and creates an agenda based on it.
+        /// Gets the new <see cref="Meeting"/> and creates an <see cref="Agenda"/> based on the previous <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="previousMeetingId"></param>
+        /// <param name="previousMeetingId">The previous <see cref="Meeting"/> identifier.</param>
         private void CreateNewMeetingAgenda(int previousMeetingId)
         {
-            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == previousMeetingId).FirstOrDefault();
             var nextMeeting = GetGroupsNextMeeting(previousMeetingId);
-            CreateAgenda(nextMeeting, recordOfMeeting.ReportSectionHeaders);
+            var recordOfMeeting = GetRepository<Meeting>().Get(previousMeetingId).RecordOfMeeting;
+
+            CreateAgenda(nextMeeting, recordOfMeeting);
         }
 
         /// <summary>
-        /// Creates the new agenda for the meeting.
-        /// Only those items that are stated as either "not deleted" or "carry over" are carried over to the new Agenda.
+        /// Creates the new <see cref="Agenda"/> for the <see cref="Meeting"/>.
+        /// Only those items that are stated as either "not deleted" or "carry over" are carried over to the new <see cref="Agenda"/>.
         /// </summary>
-        /// <param name="nextMeeting">The new meeting for the group.</param>
-        /// <param name="reportSectionHeaders">The record of meeting from the last meeting.</param>
-        private void CreateAgenda(Meeting nextMeeting, ICollection<ReportSectionHeader> reportSectionHeaders)
+        /// <param name="nextMeeting">The new <see cref="Meeting"/> for the <<see cref="Group"/>.</param>
+        /// <param name="recordOfMeeting">The <see cref="Record"/> from the last <see cref="Meeting"/>.</param>
+        private void CreateAgenda(Meeting nextMeeting, Record recordOfMeeting)
         {
             // Create agenda for the next meeting.
             var agenda = new Agenda { Meeting = nextMeeting };
             GetRepository<Agenda>().Save(agenda);
 
             // For each record section header that is still open...
-            foreach (var recordSectionHeader in reportSectionHeaders
+            foreach (var recordSectionHeader in recordOfMeeting.ReportSectionHeaders
                 .Where(recordSectionHeader => recordSectionHeader.AddToNextAgenda == true))
             {
                 // Create the agenda section header (that carries out the record section header).

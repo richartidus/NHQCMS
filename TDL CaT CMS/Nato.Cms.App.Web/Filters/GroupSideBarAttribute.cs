@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Filters
 
         private int GetGroupId_ViaReportId(int reportId)
         {
-            var reportRepo = m_kernel.Get<GenericRepository<Report>>();
+            var reportRepo = m_kernel.Get<GenericRepository<Record>>();
             return reportRepo.Get(reportId).Meeting.GroupId;
         }
 

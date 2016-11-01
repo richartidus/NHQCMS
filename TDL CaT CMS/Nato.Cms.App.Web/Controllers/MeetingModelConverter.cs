@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Conversion from meeting entity to view model.
         /// </summary>
         /// <returns>Meeting view model</returns>
-        public MeetingViewModel ConvertToViewModel(Meeting meeting, IEnumerable<Report> report)
+        public MeetingViewModel ConvertToViewModel(Meeting meeting, IEnumerable<Record> report)
         {
             var viewModel = new MeetingViewModel
             {

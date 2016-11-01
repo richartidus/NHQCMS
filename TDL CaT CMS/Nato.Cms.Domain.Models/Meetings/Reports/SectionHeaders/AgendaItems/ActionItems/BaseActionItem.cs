@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the number of this item within the <see cref="Report"/> of <see cref="GetMeetingRaisedAt"/>.
+        /// Gets or sets the number of this item within the <see cref="Record"/> of <see cref="GetMeetingRaisedAt"/>.
         /// </summary>
         public int Number { get; set; }
 

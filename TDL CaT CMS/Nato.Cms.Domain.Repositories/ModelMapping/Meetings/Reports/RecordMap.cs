@@ -4,14 +4,14 @@ using Nato.Cms.Domain.Models.Meetings.Reports;
 namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports
 {
     /// <summary>
-    /// Configures the mapping between the <see cref="Report"/> domain object and the database.
+    /// Configures the mapping between the <see cref="Record"/> domain object and the database.
     /// </summary>
-    public class ReportMap : EntityTypeConfiguration<Report>
+    public class RecordMap : EntityTypeConfiguration<Record>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportMap"/> class.
+        /// Initializes a new instance of the <see cref="RecordMap"/> class.
         /// </summary>
-        public ReportMap()
+        public RecordMap()
         {
             ToTable("Report");
 

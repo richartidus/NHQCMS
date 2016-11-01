@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ReportAgendaItem>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordReference>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordAction>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Report>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Record>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Agenda>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Nation>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SupportStaff>>().Object);

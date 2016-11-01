@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
     /// <summary>
-    /// A <see cref="RecordAction"/> that has been raised within an <see cref="Report"/>.
+    /// A <see cref="RecordAction"/> that has been raised within an <see cref="Record"/>.
     /// </summary>
     public class RecordAction : BaseAction
     {

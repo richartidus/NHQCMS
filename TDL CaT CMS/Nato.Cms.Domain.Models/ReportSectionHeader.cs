@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// A Section Header belongs to a Report. A report can have many Section Headers.
         /// </summary>
-        public virtual Report Report { get; set; }
+        public virtual Record Report { get; set; }
 
         ///// Methods and members for access data below: /////
 

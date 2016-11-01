@@ -184,7 +184,7 @@
     <Compile Include="MultiDocumentGroup.cs" />
     <Compile Include="Nation.cs" />
     <Compile Include="CommonRegex.cs" />
-    <Compile Include="Meetings\Reports\Report.cs" />
+    <Compile Include="Meetings\Reports\Record.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
     <Compile Include="ReportAgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReference.cs" />
