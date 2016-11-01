@@ -2,6 +2,7 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers
 {
@@ -10,6 +11,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
     /// </summary>
     public class UpdatePaperDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
     {
+        /// <summary>
+        /// Existing view model to construct with.
+        /// </summary>
+        private UpdatePaperDetailsViewModel _viewModel;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdatePaperDetailsViewModelBuilder"/> class.
         /// </summary>
@@ -21,13 +27,19 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         }
 
         /// <summary>
+        /// Gets the Paper currently being constructed.
+        /// </summary>
+        private Paper Paper => Document as Paper;
+
+        /// <summary>
         /// Set the <see cref="UpdatePaperDetailsViewModel"/> to construct the view model from.
         /// </summary>
         /// <param name="viewModel">View model to construct the view model form.</param>
         /// <returns>Builder with the <see cref="UpdatePaperDetailsViewModel"/> set to construct from. </returns>
         public UpdatePaperDetailsViewModelBuilder WithViewModel(UpdatePaperDetailsViewModel viewModel)
         {
-            throw new NotImplementedException();
+            _viewModel = viewModel;
+            return this;
         }
 
         /// <summary>
@@ -48,7 +60,33 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// <exception cref="BuilderException">Thrown if an incorrect build has occured.</exception>
         public UpdatePaperDetailsViewModel Build()
         {
-            throw new NotImplementedException();
+            Validate();
+
+            return ConstructViewModel();
+        }
+
+        /// <summary>
+        /// Validates that the builder is in a correct state to build.
+        /// </summary>
+        /// <exception cref="BuilderException">Thrown if the builder is not in a correct state.</exception>
+        private void Validate()
+        {
+            if (Paper == null)
+            {
+                throw new BuilderException($"{nameof(WithPaper)} not called. Paper is null.", nameof(WithPaper));
+            }
+        }
+
+        /// <summary>
+        /// Construct the view model.
+        /// </summary>
+        /// <returns>Constructed view model.</returns>
+        private UpdatePaperDetailsViewModel ConstructViewModel()
+        {
+            var viewModel = (_viewModel == null) ? new UpdatePaperDetailsViewModel() : _viewModel;
+            ConstructViewModel(viewModel);
+
+            return viewModel;
         }
     }
 }

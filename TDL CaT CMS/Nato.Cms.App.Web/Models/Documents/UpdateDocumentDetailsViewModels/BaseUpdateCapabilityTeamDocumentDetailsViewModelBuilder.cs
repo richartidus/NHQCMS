@@ -58,9 +58,36 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         protected CapabilityTeamDocument Document { get; set; }
 
         /// <summary>
+        /// Gets or sets the view model that is currently being built.
+        /// </summary>
+        protected BaseUpdateCapabilityTeamDocumentViewModel BaseViewModel { get; set; }
+
+        /// <summary>
         /// Gets the helper for interacting with <see cref="Releasabilities"/>.
         /// </summary>
         protected ReleasabilityHelper ReleasabilityHelper { get; private set; }
+
+        /// <summary>
+        /// Append properties to an existing view model.
+        /// </summary>
+        /// <param name="viewModel">View model to append properties to.</param>
+        protected void ConstructViewModel(BaseUpdateCapabilityTeamDocumentViewModel viewModel)
+        {
+            if (BaseViewModel == null)
+            {
+                viewModel.Title = Document.Title;
+                viewModel.ReleasabilityId = GetReleasabilityId();
+                viewModel.ClassificationId = Document.Classification.Id;
+            }
+
+            viewModel.DocumentId = Document.Id;
+            viewModel.RevisionId = Document.GetLatestCreatedRevision().Id;
+            viewModel.IsFirstRevision = Document.Revisions.Count == 1;
+            viewModel.Releasabilities = ReleasabilityHelper.GetReleasabilitiesSelectList();
+            viewModel.Classifications = GetClassificationsSelectList();
+            viewModel.OriginatorsChoice = GetOriginatorsChoiceModal();
+            viewModel.OriginatorsChoiceReleasability = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
+        }
 
         /// <summary>
         /// Gets a SelectList of classifications ordered by name.

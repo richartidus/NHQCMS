@@ -14,11 +14,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     public class UpdateChangeProposalDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
     {
         /// <summary>
-        /// Existing view model to construct with.
-        /// </summary>
-        private UpdateChangeProposalDetailsViewModel _viewModel;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="UpdateChangeProposalDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -32,6 +27,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// Gets the Change Proposal currently being constructed.
         /// </summary>
         private ChangeProposal ChangeProposal => Document as ChangeProposal;
+
+        /// <summary>
+        /// Gets the existing view model to construct with.
+        /// </summary>
+        private UpdateChangeProposalDetailsViewModel ViewModel => BaseViewModel as UpdateChangeProposalDetailsViewModel;
 
         /// <summary>
         /// Build the <see cref="UpdateChangeProposalDetailsViewModel"/>.
@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <returns>Builder with the <see cref="UpdateChangeProposalDetailsViewModel"/> set to construct from. </returns>
         public UpdateChangeProposalDetailsViewModelBuilder WithViewModel(UpdateChangeProposalDetailsViewModel viewModel)
         {
-            _viewModel = viewModel;
+            BaseViewModel = viewModel;
             return this;
         }
 
@@ -72,32 +72,23 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <returns>Constructed view model.</returns>
         private UpdateChangeProposalDetailsViewModel ConstructViewModel()
         {
-            var viewModel = (_viewModel == null) ? new UpdateChangeProposalDetailsViewModel() : _viewModel;
+            var viewModel = (ViewModel == null) ? new UpdateChangeProposalDetailsViewModel() : ViewModel;
+            ConstructViewModel(viewModel);
 
-            if (_viewModel == null)
+            if (ViewModel == null)
             {
-                viewModel.Title = Document.Title;
                 viewModel.Cir = ChangeProposal.CoordinatedImplementationRequired;
                 viewModel.Ned = ChangeProposal.NatoEffectiveDate;
-                viewModel.ReleasabilityId = GetReleasabilityId();
-                viewModel.ClassificationId = ChangeProposal.Classification.Id;
                 viewModel.ConfigurationItemId = ChangeProposal.ConfigurationItem.Id;
                 viewModel.ConfigurationItemEditionId = ChangeProposal.TargetEdition?.Id;
                 viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(ChangeProposal.ConfigurationItem.Id);
             }
             else
             {
-                viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(_viewModel.ConfigurationItemId);
+                viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(ViewModel.ConfigurationItemId);
             }
 
-            viewModel.DocumentId = ChangeProposal.Id;
-            viewModel.RevisionId = ChangeProposal.GetLatestCreatedRevision().Id;
-            viewModel.IsFirstRevision = ChangeProposal.Revisions.Count == 1;
-            viewModel.Releasabilities = ReleasabilityHelper.GetReleasabilitiesSelectList();
-            viewModel.Classifications = GetClassificationsSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
-            viewModel.OriginatorsChoiceReleasability = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
-            viewModel.OriginatorsChoice = GetOriginatorsChoiceModal();
 
             return viewModel;
         }
