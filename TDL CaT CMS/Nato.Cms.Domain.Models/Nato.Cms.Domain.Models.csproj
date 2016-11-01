@@ -94,7 +94,7 @@
     <Compile Include="Ac322DocumentSubType.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItem.cs" />
     <Compile Include="ActionItemResponse.cs" />
-    <Compile Include="Agenda.cs" />
+    <Compile Include="Meetings\Reports\Agenda.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
     <Compile Include="AgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReference.cs" />

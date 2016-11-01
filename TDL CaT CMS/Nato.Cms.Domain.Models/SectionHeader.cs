@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 
 namespace Nato.Cms.Domain.Models
 {

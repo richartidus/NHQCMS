@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MeetingDocument;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
