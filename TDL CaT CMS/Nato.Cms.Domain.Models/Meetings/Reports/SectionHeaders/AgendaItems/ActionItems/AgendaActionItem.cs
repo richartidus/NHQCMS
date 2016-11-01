@@ -1,5 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
@@ -29,6 +30,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Gets or sets the <see cref="AgendaItem"/> the item was raised against.
         /// </summary>
         public virtual AgendaItem AgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="AgendaAction"/> the item was raised against.
+        /// </summary>
+        public virtual AgendaAction AgendaAction { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether the action item can have responses added to it.

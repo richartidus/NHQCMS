@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public virtual RecordActionItem RecordActionItem { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="RecordActionItem"/>s assocaited to the action.
+        /// Gets or sets the <see cref="RecordActionItem"/>s associated to the action.
         /// </summary>
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
             = new List<RecordActionItem>();

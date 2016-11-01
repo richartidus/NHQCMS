@@ -1,4 +1,7 @@
-﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
     /// <summary>
     /// A <see cref="BaseAction"/> that has been raised within an <see cref="Agenda"/>.
@@ -26,6 +29,17 @@
         /// Gets or sets the <see cref="AgendaItem"/> the action was raised against.
         /// </summary>
         public virtual AgendaItem AgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="AgendaActionItem"/> the action was raised against.
+        /// </summary>
+        public virtual AgendaActionItem AgendaActionItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="AgendaActionItem"/>s associated to the action.
+        /// </summary>
+        public virtual ICollection<AgendaActionItem> AgendaActionItems { get; set; }
+            = new List<AgendaActionItem>();
 
         /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
