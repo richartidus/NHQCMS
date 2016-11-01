@@ -14,7 +14,7 @@
 @using (Ajax.BeginForm("UpdateChangeProposalDetails", null, ajaxOptions, new { id = formId }))
 {
     @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.ChangeProposalId)
+    @Html.HiddenFor(model => model.DocumentId)
     @Html.HiddenFor(model => model.RevisionId)
 
     <div class="modal-body">
