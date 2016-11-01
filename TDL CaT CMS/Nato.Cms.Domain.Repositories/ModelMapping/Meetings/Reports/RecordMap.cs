@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports
         /// </summary>
         public RecordMap()
         {
-            ToTable("Report");
+            ToTable("Record");
 
             HasKey(record => record.Id);
 

@@ -173,6 +173,10 @@
     <Compile Include="Migrations\201611011136453_LinkedAgendaActionItemToAction.Designer.cs">
       <DependentUpon>201611011136453_LinkedAgendaActionItemToAction.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611012321150_RenamedReportRecord.cs" />
+    <Compile Include="Migrations\201611012321150_RenamedReportRecord.Designer.cs">
+      <DependentUpon>201611012321150_RenamedReportRecord.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -340,6 +344,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611011136453_LinkedAgendaActionItemToAction.resx">
       <DependentUpon>201611011136453_LinkedAgendaActionItemToAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611012321150_RenamedReportRecord.resx">
+      <DependentUpon>201611012321150_RenamedReportRecord.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
