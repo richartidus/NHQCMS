@@ -116,7 +116,7 @@ namespace Nato.Cms.Common.Tests.Extensions
         {
             // Round down to the latest hour.
             const int minutesToRoundDownTo = 59;
-            const int expectedMinutes = 0;
+            const int expectedMinutes = 59;
             const int expectedHours = 14;
 
             var dateTime = new DateTime(2016, 10, 30, 14, 59, 0, 0);
