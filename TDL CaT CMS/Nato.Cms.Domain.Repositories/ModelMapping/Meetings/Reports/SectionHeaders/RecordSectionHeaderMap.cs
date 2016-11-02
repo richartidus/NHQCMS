@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public RecordSectionHeaderMap()
         {
-            ToTable("ReportSectionHeader");
+            ToTable("RecordSectionHeader");
 
             HasKey(recordSectionHeader => recordSectionHeader.Id);
 

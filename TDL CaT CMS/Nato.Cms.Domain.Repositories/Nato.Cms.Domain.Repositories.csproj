@@ -181,6 +181,10 @@
     <Compile Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.Designer.cs">
       <DependentUpon>201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.cs" />
+    <Compile Include="Migrations\201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.Designer.cs">
+      <DependentUpon>201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -354,6 +358,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.resx">
       <DependentUpon>201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.resx">
+      <DependentUpon>201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
