@@ -251,7 +251,7 @@
     <Compile Include="SharePointServices\CalendarServices\Events\ICalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\ICalendarService.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\MeetingCalendarEvent.cs" />
-    <Compile Include="SharePointServices\CalendarServices\Events\NatoUserCalendarEvent.cs" />
+    <Compile Include="SharePointServices\CalendarServices\Events\SharePointCalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\CalendarService.cs" />
     <Compile Include="SharePointServices\Exceptions\DocumentOwnerWebExistsException.cs" />
     <Compile Include="SharePointServices\Exceptions\WebBaseException.cs" />

@@ -6,14 +6,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
     /// <summary>
     /// Calendar event for a NATO user.
     /// </summary>
-    public class NatoUserCalendarEvent : BaseCalendarEvent
+    public class SharePointCalendarEvent : BaseCalendarEvent
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoUserCalendarEvent"/> class.
+        /// Initializes a new instance of the <see cref="SharePointCalendarEvent"/> class.
         /// </summary>
         /// <param name="user">User that has created the event.</param>
         /// <param name="eventType">The type of event.</param>
-        public NatoUserCalendarEvent(User user, CalendarEventType eventType)
+        public SharePointCalendarEvent(User user, CalendarEventType eventType)
         {
             if (user == null)
             {
