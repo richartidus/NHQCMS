@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                referenceToComment.Comments = viewModel.Comments;
+                referenceToComment.Comments.Add(new RecordReferenceComment { Comment = viewModel.Comment });
                 _recordReferenceService.Save(referenceToComment);
             }
             catch (ModelInvalidException exception)
@@ -1037,18 +1037,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 return freetext;
             }
-            else if (reportSectionType == ReportSectionType.Report_Reference)
-            {
-                var freetext = GetRepository<RecordReference>()
-                    .Get(reportReference => reportReference.Id == id)
-                    .Select(rr => rr.Comments).FirstOrDefault();
-                if (freetext == null)
-                {
-                    freetext = string.Empty;
-                }
-
-                return freetext;
-            }
             else
             {
                 var freetext = GetRepository<RecordSectionHeader>()
@@ -1078,13 +1066,6 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(reportAgendaItem => reportAgendaItem.Id == id).FirstOrDefault();
                 item.FreeText = content;
                 GetRepository<RecordAgendaItem>().Save(item);
-            }
-            else if (reportSectionType == ReportSectionType.Report_Reference)
-            {
-                var item = GetRepository<RecordReference>()
-                    .Get(reportReference => reportReference.Id == id).FirstOrDefault();
-                item.Comments = content;
-                GetRepository<RecordReference>().Save(item);
             }
             else
             {

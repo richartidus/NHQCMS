@@ -201,6 +201,10 @@
     <Compile Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.Designer.cs">
       <DependentUpon>201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611022245429_AddRecordReferenceComment.cs" />
+    <Compile Include="Migrations\201611022245429_AddRecordReferenceComment.Designer.cs">
+      <DependentUpon>201611022245429_AddRecordReferenceComment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -231,6 +235,7 @@
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceCommentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
@@ -389,6 +394,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.resx">
       <DependentUpon>201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611022245429_AddRecordReferenceComment.resx">
+      <DependentUpon>201611022245429_AddRecordReferenceComment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

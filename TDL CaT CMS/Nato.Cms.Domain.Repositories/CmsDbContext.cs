@@ -119,6 +119,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new BaseReferenceMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new RecordReferenceMap());
+            modelBuilder.Configurations.Add(new RecordReferenceCommentMap());
 
             // Actions
             modelBuilder.Configurations.Add(new BaseActionMap());

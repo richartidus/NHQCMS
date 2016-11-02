@@ -1,5 +1,7 @@
-﻿@using Nato.Cms.Common
+﻿@using System.Linq
+@using Nato.Cms.Common
 @using Nato.Cms.Domain.Models
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 @using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 @model Nato.Cms.Domain.Models.Meetings.Reports.Record
 
@@ -38,6 +40,24 @@
                     @Html.Raw(commentParagraph)
                 </p>
             }
+        }
+    }
+}
+
+@helper PopulateComment(IEnumerable<BaseComment> comments)
+{
+    if (comments.Any())
+    {
+        <p>The @Model.Meeting.Group.Name:</p>
+
+        foreach (var comment in comments)
+        {
+            commentCount++;
+
+            <p>
+                <span class="indent">(@commentCount)</span>
+                @comment.Comment
+            </p>
         }
     }
 }
