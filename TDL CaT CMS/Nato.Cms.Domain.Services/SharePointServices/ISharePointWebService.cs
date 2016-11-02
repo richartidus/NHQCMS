@@ -115,6 +115,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         ListItemCollection GetListItemsInList(List list, CamlQuery camlQuery);
 
         /// <summary>
+        /// Retrieve a <see cref="ListItem"/> via its <see cref="ListItem.Id"/> property.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="id">The <see cref="ListItem.Id"/> to use to retrieve.</param>
+        /// <returns>A <see cref="ListItem"/> entity, retrieved using its <see cref="ListItem.Id"/>.</returns>
+        ListItem GetListItemById(List list, int id);
+
+        /// <summary>
         /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to use.</param>

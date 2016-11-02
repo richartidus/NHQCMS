@@ -125,6 +125,21 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Retrieve a <see cref="ListItem"/> via its <see cref="ListItem.Id"/> property.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="id">The <see cref="ListItem.Id"/> to use to retrieve.</param>
+        /// <returns>A <see cref="ListItem"/> entity, retrieved using its <see cref="ListItem.Id"/>.</returns>
+        public ListItem GetListItemById(List list, int id)
+        {
+            var item = list.GetItemById(id);
+            _sharePointContext.Load(item);
+            _sharePointContext.ExecuteQuery();
+
+            return item;
+        }
+
+        /// <summary>
         /// Adds a <see cref="ListItem"/> to the context, and updates the context.
         /// </summary>
         /// <param name="item">Item to add to the context.</param>
