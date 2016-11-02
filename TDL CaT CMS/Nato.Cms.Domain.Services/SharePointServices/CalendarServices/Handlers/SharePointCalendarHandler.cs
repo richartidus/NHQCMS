@@ -1,8 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.Extensions;
+using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
 {
@@ -32,17 +37,30 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Unit of work for interaction with the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfwork;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SharePointCalendarHandler"/> class.
         /// </summary>
         /// <param name="sharePointWebService">The service for interacting with SharePoint webs.</param>
-        public SharePointCalendarHandler(ISharePointWebService sharePointWebService)
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public SharePointCalendarHandler(ISharePointWebService sharePointWebService, UnitOfWork unitOfWork)
         {
             if (sharePointWebService == null)
             {
                 throw new ArgumentNullException(nameof(sharePointWebService), "SharePoint Web Service cannot be null.");
             }
 
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
+            }
+
             _sharePointWebService = sharePointWebService;
+            _unitOfwork = unitOfWork;
+
             CreateCalendar();
         }
 
@@ -66,6 +84,27 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
             listItem["Description"] = calendarEvent.Description;
 
             _sharePointWebService.AddListItem(listItem);
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="ICalendarEvent"/> contained within the SharePoint.
+        /// </summary>
+        /// <returns>The <see cref="ICalendarEvent"/>s contained within the SharePoint.</returns>
+        public IEnumerable<ICalendarEvent> GetEvents()
+        {
+            var events = new List<ICalendarEvent>();
+            var builder = new SharePointCalendarEventBuilder(_unitOfwork);
+            var rootWeb = _sharePointWebService.GetRootWeb();
+            var list = _sharePointWebService.GetListByName(rootWeb, ListName);
+            var listItems = _sharePointWebService.GetListItemsInList(list, new CamlQuery());
+
+            foreach (var item in listItems)
+            {
+                var sharePointEvent = builder.WithListItem(item).Build();
+                events.Add(sharePointEvent);
+            }
+
+            return events;
         }
 
         /// <summary>
