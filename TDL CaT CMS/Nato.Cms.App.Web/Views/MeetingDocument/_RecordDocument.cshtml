@@ -170,11 +170,39 @@
                                 actionClasses += " deleted";
                             }
 
+                            //// TODO: If action is related to action item, format description with actionees/deadline instead!
                             <li class="@actionClasses">
                                 @action.Description
                             </li>
 
-                            @PopulateComment(action.Comments)
+                            if (action.Comments.Any())
+                            {
+                                <p>The @Model.Meeting.Group.Name:</p>
+
+                                foreach (var actionComment in action.Comments)
+                                {
+                                    commentCount++;
+
+                                    // Is the comment related to an action item?
+                                    if (actionComment.RecordActionItem != null)
+                                    {
+                                        // TODO: Format as Action Item
+                                        <p>
+                                            <span class="indent">(@commentCount)</span>
+                                            @actionComment.Comment
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p>
+                                            <span class="indent">(@commentCount)</span>
+                                            @actionComment.Comment
+                                        </p>
+                                    }
+                                }
+                            }
+
+                            //// TODO: If action is associated to action item, and it is still open after being discussed then add line here to be RETAIN!
                         }
 
                         @if (recordAgendaItem.RecordActionItems.Any())

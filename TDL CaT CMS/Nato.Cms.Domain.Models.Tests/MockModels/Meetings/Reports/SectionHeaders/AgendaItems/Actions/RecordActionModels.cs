@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             {
                 Position = 1,
                 Description = "Test Action",
-                Comments = "This is a test action with a meeting comment.",
+                Comments = new[] { new RecordActionComment { Comment = "This is a test action with a meeting comment." } },
                 RecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
                 Status = DiscussionStatus.NotDiscussed
             };

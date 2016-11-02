@@ -2,6 +2,7 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
@@ -115,7 +116,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Populates properties which associate the item with a <see cref="ReportAgendaItem"/>.
+        /// Populates properties which associate the item with a <see cref="RecordAgendaItem"/>.
         /// </summary>
         private void PopulateAssociations()
         {
@@ -127,7 +128,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             _recordActionItem.Number = reportAgendaItemRaisedAgainst.RecordSectionHeader.Record.GetNextRecordActionItemNumber(
                 _recordActionItem.GetMeetingRaisedAt());
 
-            // TODO: Add comment to record action for establishing action item.
+            // Add comment to record action for establishing action item.
+            recordActionRaisedAgainst.Comments.Add(new RecordActionComment { RecordActionItem = _recordActionItem, RecordActionItemState = AgendaItemElementState.Open });
         }
 
         /// <summary>

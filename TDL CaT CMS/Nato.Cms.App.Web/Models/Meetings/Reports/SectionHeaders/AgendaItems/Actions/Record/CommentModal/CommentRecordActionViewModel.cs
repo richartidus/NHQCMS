@@ -22,7 +22,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             Id = actionToComment.Id;
             Description = actionToComment.Description;
-            Comments = actionToComment.Comments;
         }
 
         /// <summary>
@@ -45,8 +44,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public string Description { get; private set; }
 
         /// <summary>
-        /// Gets or sets the comments for the <see cref="RecordAction"/> being commented on.
+        /// Gets or sets the comment for the <see cref="RecordAction"/> being commented on.
         /// </summary>
-        public string Comments { get; set; }
+        public string Comment { get; set; }
     }
 }

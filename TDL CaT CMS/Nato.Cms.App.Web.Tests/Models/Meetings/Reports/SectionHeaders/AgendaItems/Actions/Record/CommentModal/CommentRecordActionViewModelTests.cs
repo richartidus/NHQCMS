@@ -25,7 +25,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             Assert.AreEqual(action.Id, viewModel.Id);
             Assert.AreEqual(action.Description, viewModel.Description);
-            Assert.AreEqual(action.Comments, viewModel.Comments);
         }
 
         /// <summary>

@@ -558,7 +558,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                actionToComment.Comments = viewModel.Comments;
+                actionToComment.Comments.Add(new RecordActionComment { Comment = viewModel.Comment });
                 _recordActionService.Save(actionToComment);
             }
             catch (ModelInvalidException exception)
@@ -1013,19 +1013,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private string GetFreeText(ReportSectionType reportSectionType, int id)
         {
-            if (reportSectionType == ReportSectionType.Report_Action)
-            {
-                var freetext = GetRepository<RecordAction>()
-                    .Get(reportAction => reportAction.Id == id)
-                    .Select(ra => ra.Comments).FirstOrDefault();
-                if (freetext == null)
-                {
-                    freetext = string.Empty;
-                }
-
-                return freetext;
-            }
-            else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
+            if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
                 var freetext = GetRepository<RecordAgendaItem>()
                     .Get(reportAgendaItem => reportAgendaItem.Id == id)
@@ -1053,14 +1041,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void SaveFreeText(ReportSectionType reportSectionType, int id, string content)
         {
-            if (reportSectionType == ReportSectionType.Report_Action)
-            {
-                var item = GetRepository<RecordAction>()
-                    .Get(reportAction => reportAction.Id == id).FirstOrDefault();
-                item.Comments = content;
-                GetRepository<RecordAction>().Save(item);
-            }
-            else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
+            if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
                 var item = GetRepository<RecordAgendaItem>()
                     .Get(reportAgendaItem => reportAgendaItem.Id == id).FirstOrDefault();

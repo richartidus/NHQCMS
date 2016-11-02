@@ -31,34 +31,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets any comments raised against the action during a meeting.
-        /// </summary>
-        /// <remarks>Null if no comments have been provided.</remarks>
-        public string Comments
-        {
-            get
-            {
-                return _comments;
-            }
-
-            set
-            {
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    // Set value to null if white space (since no comment was specified).
-                    value = null;
-                }
-                else
-                {
-                    // A value was provided, trim any trailing white space.
-                    value = value.Trim();
-                }
-
-                _comments = value;
-            }
-        }
-
-        /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
         /// </summary>
         public override Meeting Meeting => RecordAgendaItem.RecordSectionHeader.Record.Meeting;
@@ -90,6 +62,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// </summary>
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
             = new List<RecordActionItem>();
+
+        /// <summary>
+        /// Gets or sets the <see cref="RecordActionComment"/>s associated to the <see cref="RecordAction"/>.
+        /// </summary>
+        public virtual ICollection<RecordActionComment> Comments { get; set; }
+            = new List<RecordActionComment>();
 
         /// <summary>
         /// Gets a value indicating whether item has been discussed.

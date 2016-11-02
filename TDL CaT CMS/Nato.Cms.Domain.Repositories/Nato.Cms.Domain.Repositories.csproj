@@ -205,6 +205,10 @@
     <Compile Include="Migrations\201611022245429_AddRecordReferenceComment.Designer.cs">
       <DependentUpon>201611022245429_AddRecordReferenceComment.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611022338467_AddRecordActionComment.cs" />
+    <Compile Include="Migrations\201611022338467_AddRecordActionComment.Designer.cs">
+      <DependentUpon>201611022338467_AddRecordActionComment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -233,6 +237,7 @@
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
     <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionCommentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceCommentMap.cs" />
@@ -397,6 +402,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611022245429_AddRecordReferenceComment.resx">
       <DependentUpon>201611022245429_AddRecordReferenceComment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611022338467_AddRecordActionComment.resx">
+      <DependentUpon>201611022338467_AddRecordActionComment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -125,6 +125,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new BaseActionMap());
             modelBuilder.Configurations.Add(new AgendaActionMap());
             modelBuilder.Configurations.Add(new RecordActionMap());
+            modelBuilder.Configurations.Add(new RecordActionCommentMap());
 
             // Action Items
             modelBuilder.Configurations.Add(new BaseActionItemMap());
