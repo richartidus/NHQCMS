@@ -60,9 +60,9 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public string EventTypeDisplay { get; set; }
 
         /// <summary>
-        /// Gets or sets the value of the event type for the Calendar Event.
+        /// Gets or sets the value of the event scope for the Calendar Event.
         /// </summary>
-        public CalendarEventType EventType { get; set; }
+        public CalendarEventScope EventScope { get; set; }
 
         /// <summary>
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             Description = calendarEvent.Description;
             StartTime = calendarEvent.StartTime;
             EndTime = calendarEvent.EndTime;
-            EventType = calendarEvent.EventType;
+            EventScope = calendarEvent.EventScope;
             EventTypeDisplay = calendarEvent.EventType.ToString();
         }
     }
