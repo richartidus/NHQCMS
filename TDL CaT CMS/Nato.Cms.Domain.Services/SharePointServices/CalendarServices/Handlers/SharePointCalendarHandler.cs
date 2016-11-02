@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Builders;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.SharePoint;
-using Nato.Cms.SharePoint.Extensions;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
 {
