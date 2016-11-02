@@ -244,10 +244,10 @@
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
+    <Compile Include="SharePointServices\CalendarServices\Builders\SharePointCalendarEventBuilder.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\BaseCalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventScope.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventType.cs" />
-    <Compile Include="SharePointServices\CalendarServices\Events\SharePointCalendarEventBuilder.cs" />
     <Compile Include="SharePointServices\CalendarServices\Handlers\ICalendarHandler.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\ICalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\ICalendarService.cs" />
