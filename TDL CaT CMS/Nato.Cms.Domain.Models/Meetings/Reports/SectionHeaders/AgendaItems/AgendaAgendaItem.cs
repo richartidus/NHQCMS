@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
-    /// A <see cref="AgendaAgendaItem"/> that has been raised within an <see cref="SectionHeaders.AgendaSectionHeader"/>.
+    /// A <see cref="AgendaAgendaItem"/> that has been raised within an <see cref="AgendaSectionHeader"/>.
     /// </summary>
     public class AgendaAgendaItem : DataStoreEntityBase, IAgendaModel
     {
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="AgendaAgendaItem"/> within the <see cref="SectionHeaders.AgendaSectionHeader"/>.
+        /// Gets or sets the position of the <see cref="AgendaAgendaItem"/> within the <see cref="AgendaSectionHeader"/>.
         /// </summary>
         public int Position
         {
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="SectionHeaders.AgendaSectionHeader"/> the <see cref="AgendaAgendaItem"/> was raised against.
+        /// Gets or sets the <see cref="AgendaSectionHeader"/> the <see cref="AgendaAgendaItem"/> was raised against.
         /// </summary>
         public virtual AgendaSectionHeader AgendaSectionHeader { get; set; }
 
