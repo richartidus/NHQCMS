@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         }
 
         /// <summary>
-        /// Ensures that the <see cref="MeetingCalendarEvent.MeetingId"/> is set when a <see cref="Meeting"/> is provided.
+        /// Ensures that the <see cref="BaseCalendarEvent.Id"/> is set when a <see cref="Meeting"/> is provided.
         /// </summary>
         [TestMethod]
         public void MeetingCalendarEvent_GivenMeeting_SetsMeetingIdAsEventId()
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
-            Assert.AreEqual(meetingId, meetingEvent.MeetingId);
+            Assert.AreEqual(meetingId, meetingEvent.Id);
         }
 
         /// <summary>

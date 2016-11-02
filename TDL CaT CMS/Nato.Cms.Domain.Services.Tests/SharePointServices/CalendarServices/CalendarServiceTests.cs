@@ -76,13 +76,13 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var calendarService = new CalendarService(MockObject.Get<ICalendarHandler>());
 
-            var meetingEvents = calendarService.GetMeetingEvents(user);
+            var meetingEvents = calendarService.GetCalendarEvents(user);
 
             var expectedMeetings = accounts.SelectMany(account => account.Group.Meetings);
 
             foreach (var meeting in expectedMeetings)
             {
-                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.MeetingId == meeting.Id
+                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.Id == meeting.Id
                     && meetingEvent.StartTime == meeting.Start
                     && meetingEvent.EndTime == meeting.End));
             }
