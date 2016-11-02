@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class RenamedReportAgendaItemToRecordAgendaItem : IMigrationMetadata
+    public sealed partial class RemoveUnusedAgendaItem : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(RenamedReportAgendaItemToRecordAgendaItem));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(RemoveUnusedAgendaItem));
         
         string IMigrationMetadata.Id
         {
-            get { return "201611021058288_RenamedReportAgendaItemToRecordAgendaItem"; }
+            get { return "201611021129231_RemoveUnusedAgendaItem"; }
         }
         
         string IMigrationMetadata.Source

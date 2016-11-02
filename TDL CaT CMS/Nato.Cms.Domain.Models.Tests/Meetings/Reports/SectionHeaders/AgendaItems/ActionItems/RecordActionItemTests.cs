@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
             var expectedString =
-                $"{actionItem.ReportAgendaItem.RecordSectionHeader.Record.Meeting.Number:D2}/{actionItem.Number:D2}";
+                $"{actionItem.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Number:D2}/{actionItem.Number:D2}";
 
             var formattedNumber = actionItem.FormattedNumber;
 
@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItem.ReportAgendaItem"/> stores if a valid value is provided.
+        /// Ensures that <see cref="RecordActionItem.RecordAgendaItem"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void ReportAgendaItem_Valid_Stores()
@@ -37,9 +37,9 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
             var expectedAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
 
-            actionItem.ReportAgendaItem = expectedAgendaItem;
+            actionItem.RecordAgendaItem = expectedAgendaItem;
 
-            Assert.AreEqual(expectedAgendaItem, actionItem.ReportAgendaItem);
+            Assert.AreEqual(expectedAgendaItem, actionItem.RecordAgendaItem);
         }
 
         /// <summary>

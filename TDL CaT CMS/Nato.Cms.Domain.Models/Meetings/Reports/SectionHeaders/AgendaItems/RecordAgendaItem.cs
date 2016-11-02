@@ -118,13 +118,13 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         /// <summary>
         /// Gets or sets the <see cref="RecordReference"/>s associated to the <see cref="RecordAgendaItem"/>.
         /// </summary>
-        public virtual ICollection<RecordReference> ReportReferences { get; set; }
+        public virtual ICollection<RecordReference> RecordReferences { get; set; }
             = new List<RecordReference>();
 
         /// <summary>
         /// Gets or sets the <see cref="RecordAction"/>s associated to the <see cref="RecordAgendaItem"/>.
         /// </summary>
-        public virtual ICollection<RecordAction> ReportActions { get; set; }
+        public virtual ICollection<RecordAction> RecordActions { get; set; }
             = new List<RecordAction>();
 
         /// <summary>
@@ -138,21 +138,21 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         /// been discussed.
         /// </summary>
         public bool AllDiscussed =>
-            (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
+            (RecordActions.Any(reportAction => reportAction.Discussed == false) ||
              RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
 
         /// <summary>
         /// Gets the next <see cref="BaseAction.Position"/> for a new action being added to
-        /// <see cref="ReportActions"/>.
+        /// <see cref="RecordActions"/>.
         /// </summary>
         /// <returns>Number to use for a new <see cref="RecordAction"/> within this item.</returns>
         public int GetNextActionPosition()
         {
             var nextActionPosition = StartingActionReferencePosition;
 
-            if (ReportActions.Any())
+            if (RecordActions.Any())
             {
-                nextActionPosition = ReportActions.Max(agendaAction => agendaAction.Position) + 1;
+                nextActionPosition = RecordActions.Max(agendaAction => agendaAction.Position) + 1;
             }
 
             return nextActionPosition;
@@ -160,16 +160,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 
         /// <summary>
         /// Gets the next <see cref="BaseReference.Position"/> for a new reference being added to
-        /// <see cref="ReportReferences"/>.
+        /// <see cref="RecordReferences"/>.
         /// </summary>
         /// <returns>Number to use for a new <see cref="RecordReference"/> within this item.</returns>
         public int GetNextReferencePosition()
         {
             var nextReferencePosition = StartingActionReferencePosition;
 
-            if (ReportReferences.Any())
+            if (RecordReferences.Any())
             {
-                nextReferencePosition = ReportReferences.Max(agendaReference => agendaReference.Position) + 1;
+                nextReferencePosition = RecordReferences.Max(agendaReference => agendaReference.Position) + 1;
             }
 
             return nextReferencePosition;

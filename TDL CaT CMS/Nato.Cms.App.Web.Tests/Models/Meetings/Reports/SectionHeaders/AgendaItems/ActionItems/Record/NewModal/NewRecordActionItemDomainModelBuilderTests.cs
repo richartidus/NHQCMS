@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets the
-        /// <see cref="RecordActionItem.ReportAgendaItem"/> property.
+        /// <see cref="RecordActionItem.RecordAgendaItem"/> property.
         /// </summary>
         [TestMethod]
         public void Build_Valid_SetsReportAgendaItem()
@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 .SetViewModel(viewModel)
                 .Build();
 
-            Assert.AreEqual(expectedReportAgendaItem, recordActionItem.ReportAgendaItem);
+            Assert.AreEqual(expectedReportAgendaItem, recordActionItem.RecordAgendaItem);
         }
 
         /// <summary>

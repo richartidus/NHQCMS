@@ -76,12 +76,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
 
             // Create the action that will be deleted with a lower position than an action that will not be deleted.
             var agendaActionToDelete = AgendaActionModels.GetValidAgendaAction(1);
-            agendaActionToDelete.AgendaItem = parentAgendaItem;
+            agendaActionToDelete.AgendaAgendaItem = parentAgendaItem;
             agendaActionToDelete.Position = 1;
 
             // Create the action that will have its position changed, since it is higher than the action being deleted.
             var agendaActionToUpdate = AgendaActionModels.GetValidAgendaAction(2);
-            agendaActionToUpdate.AgendaItem = parentAgendaItem;
+            agendaActionToUpdate.AgendaAgendaItem = parentAgendaItem;
             agendaActionToUpdate.Position = 2;
 
             // Assign the actions to the agenda item so the navigation properties knows of them.
@@ -119,12 +119,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
 
             // Create the action that will be deleted with a lower position than an action that will not be deleted.
             var agendaActionToDelete = AgendaActionModels.GetValidAgendaAction(1);
-            agendaActionToDelete.AgendaItem = parentAgendaItem;
+            agendaActionToDelete.AgendaAgendaItem = parentAgendaItem;
             agendaActionToDelete.Position = 1;
 
             // Create the action that will have its position changed, since it is higher than the action being deleted.
             var agendaActionToUpdate = AgendaActionModels.GetValidAgendaAction(2);
-            agendaActionToUpdate.AgendaItem = parentAgendaItem;
+            agendaActionToUpdate.AgendaAgendaItem = parentAgendaItem;
             agendaActionToUpdate.Position = 2;
 
             // Assign the actions to the agenda item so the navigation properties knows of them.
@@ -282,11 +282,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
         {
             var actionA = AgendaActionModels.GetValidAgendaAction(1);
             actionA.Position = 1;
-            actionA.AgendaItem = AgendaItemModels.GetValidAgendaItem(1);
+            actionA.AgendaAgendaItem = AgendaItemModels.GetValidAgendaItem(1);
 
             var actionB = AgendaActionModels.GetValidAgendaAction(2);
             actionB.Position = 2;
-            actionB.AgendaItem = AgendaItemModels.GetValidAgendaItem(2);
+            actionB.AgendaAgendaItem = AgendaItemModels.GetValidAgendaItem(2);
 
             var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
                 GenericRepository<AgendaAction>, AgendaAction>(new[] { actionA, actionB });

@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             // Get a record agenda item and ensure it has no actions for the test.
             var validRecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            validRecordAgendaItem.ReportActions = new List<RecordAction>();
+            validRecordAgendaItem.RecordActions = new List<RecordAction>();
 
             // Build the view model.
             var viewModel = new RecordActionPartialViewModel(validRecordAgendaItem);
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             const int expectedRecordActionId = 99999;
 
             var recordAgendaItemWithActions = ReportAgendaItemModels.GetValidReportAgendaItem();
-            recordAgendaItemWithActions.ReportActions = new List<RecordAction>
+            recordAgendaItemWithActions.RecordActions = new List<RecordAction>
             {
                 RecordActionModels.GetValidRecordAction(expectedRecordActionId)
             };
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             // Add the actions to the item, ensuring the order is still wrong.
             var recordAgendaItemWithActions = ReportAgendaItemModels.GetValidReportAgendaItem();
-            recordAgendaItemWithActions.ReportActions = new List<RecordAction> { actionA, actionB };
+            recordAgendaItemWithActions.RecordActions = new List<RecordAction> { actionA, actionB };
 
             // Create the view model.
             var viewModel = new RecordActionPartialViewModel(recordAgendaItemWithActions);

@@ -218,12 +218,12 @@ namespace Nato.Cms.App.Web.Controllers
                         var recordActionItem = response.ActionItem as RecordActionItem;
                         if (recordActionItem != null)
                         {
-                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.RecordSectionHeader.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.RecordAgendaItem.RecordSectionHeader.Position}_{recordActionItem.RecordAgendaItem.Position} {recordActionItem.RecordAgendaItem.Name}";
                         }
                         else
                         {
                             var agendaActionItem = response.ActionItem as AgendaActionItem;
-                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaAgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaAgendaItem.Position} {agendaActionItem.AgendaAgendaItem.Name}";
                         }
 
                         // Add the response to the reference folder.

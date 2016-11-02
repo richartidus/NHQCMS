@@ -24,9 +24,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
 
             RecordAgendaItemId = recordAgendaItem.Id;
 
-            if (recordAgendaItem.ReportReferences != null)
+            if (recordAgendaItem.RecordReferences != null)
             {
-                RecordReferences = recordAgendaItem.ReportReferences
+                RecordReferences = recordAgendaItem.RecordReferences
                     .Select(recordReference => new RecordReferencePartialItemViewModel(recordReference))
                     .OrderBy(recordReference => recordReference.Position);
             }

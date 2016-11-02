@@ -614,7 +614,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             _agendaActionService.SwapPositions(actionA, actionB);
 
-            return AgendaActionPanel(actionA.AgendaItem.Id);
+            return AgendaActionPanel(actionA.AgendaAgendaItem.Id);
         }
 
         /// <summary>
@@ -934,7 +934,7 @@ namespace Nato.Cms.App.Web.Controllers
                         // Create the record action (that carries out the agenda action).
                         var recordAction = new RecordAction
                         {
-                            ReportAgendaItem = recordAgendaItem,
+                            RecordAgendaItem = recordAgendaItem,
                             Position = agendaAction.Position,
                             Description = agendaAction.Description,
                             CarriedOverFrom = agendaAction
@@ -962,7 +962,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Create the base item and set properties.
             var recordActionItem = new RecordActionItem
             {
-                ReportAgendaItem = recordAgendaItem,
+                RecordAgendaItem = recordAgendaItem,
                 RecordAction = recordAction,
                 CarriedOverFrom = agendaActionItem,
                 Number = agendaActionItem.Number,

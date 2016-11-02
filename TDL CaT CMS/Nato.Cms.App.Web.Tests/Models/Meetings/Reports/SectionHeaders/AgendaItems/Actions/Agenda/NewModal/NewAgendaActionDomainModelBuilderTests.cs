@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         }
 
         /// <summary>
-        /// Ensures <see cref="NewAgendaActionDomainModelBuilder.Build"/> sets <see cref="AgendaAction.AgendaItem"/>.
+        /// Ensures <see cref="NewAgendaActionDomainModelBuilder.Build"/> sets <see cref="AgendaAction.AgendaAgendaItem"/>.
         /// </summary>
         [TestMethod]
         public void Build_Valid_SetsAgendaItem()
@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 .SetViewModel(viewModel)
                 .Build();
 
-            Assert.AreEqual(expectedAgendaItem.Id, agendaAction.AgendaItem.Id);
+            Assert.AreEqual(expectedAgendaItem.Id, agendaAction.AgendaAgendaItem.Id);
         }
 
         /// <summary>

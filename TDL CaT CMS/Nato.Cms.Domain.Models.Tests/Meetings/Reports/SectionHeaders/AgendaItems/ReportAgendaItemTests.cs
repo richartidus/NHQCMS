@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.ReportActions.Add(new RecordAction());
+            reportAgendaItem.RecordActions.Add(new RecordAction());
             reportAgendaItem.RecordActionItems.Add(new RecordActionItem());
 
             // Act.
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.ReportActions.Add(new RecordAction());
+            reportAgendaItem.RecordActions.Add(new RecordAction());
             reportAgendaItem.RecordActionItems.Add(new RecordActionItem());
             reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.ReportActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
+            reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
             reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
             // Act.
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             // Arrange.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItem.ReportActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
+            reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;

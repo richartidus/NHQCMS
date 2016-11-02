@@ -27,9 +27,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportAgendaItem"/> the item was raised against.
+        /// Gets or sets the <see cref="RecordAgendaItem"/> the item was raised against.
         /// </summary>
-        public virtual RecordAgendaItem ReportAgendaItem { get; set; }
+        public virtual RecordAgendaItem RecordAgendaItem { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="RecordAction"/> the item was raised against.
@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
-        public override Meeting Meeting => ReportAgendaItem.RecordSectionHeader.Record.Meeting;
+        public override Meeting Meeting => RecordAgendaItem.RecordSectionHeader.Record.Meeting;
 
         /// <summary>
         /// Gets a value indicating whether the action item can have responses added to it.

@@ -105,11 +105,11 @@
 
                 @PopulateComment(recordAgendaItem.FreeText)
 
-                if (recordAgendaItem.ReportReferences.Any())
+                if (recordAgendaItem.RecordReferences.Any())
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in recordAgendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
+                        @foreach (var reference in recordAgendaItem.RecordReferences.OrderBy(reportReference => reportReference.Position))
                         {
                             var referenceClasses = "";
                             if (reference.State == AgendaItemElementState.Closed)
@@ -130,11 +130,11 @@
                     </ol>
                 }
 
-                if (recordAgendaItem.ReportActions.Any() || recordAgendaItem.RecordActionItems.Any())
+                if (recordAgendaItem.RecordActions.Any() || recordAgendaItem.RecordActionItems.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in recordAgendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
+                        @foreach (var action in recordAgendaItem.RecordActions.OrderBy(recordAction => recordAction.Position))
                         {
                             var actionClasses = BoldCssClass;
                             if (action.Discussed)

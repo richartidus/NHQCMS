@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
         /// </summary>
-        public override Meeting Meeting => ReportAgendaItem.RecordSectionHeader.Record.Meeting;
+        public override Meeting Meeting => RecordAgendaItem.RecordSectionHeader.Record.Meeting;
 
         /// <summary>
         /// Gets or sets the status of the action.
@@ -76,9 +76,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = AgendaItemElementState.Open;
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportAgendaItem"/> the action was raised against.
+        /// Gets or sets the <see cref="RecordAgendaItem"/> the action was raised against.
         /// </summary>
-        public virtual RecordAgendaItem ReportAgendaItem { get; set; }
+        public virtual RecordAgendaItem RecordAgendaItem { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="RecordActionItem"/> the action was raised against.

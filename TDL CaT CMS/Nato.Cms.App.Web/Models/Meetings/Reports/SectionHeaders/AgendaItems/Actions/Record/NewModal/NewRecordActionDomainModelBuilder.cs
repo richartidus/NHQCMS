@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             return new RecordAction
             {
-                ReportAgendaItem = recordAgendaItemRaisingAgainst,
+                RecordAgendaItem = recordAgendaItemRaisingAgainst,
                 Position = recordAgendaItemRaisingAgainst.GetNextActionPosition(),
                 Description = _viewModel.Description
             };

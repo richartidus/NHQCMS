@@ -527,7 +527,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             _recordActionService.SwapPositions(actionA, actionB);
 
-            return RecordActionPanel(actionA.ReportAgendaItem.Id);
+            return RecordActionPanel(actionA.RecordAgendaItem.Id);
         }
 
         /// <summary>
@@ -1123,7 +1123,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private static RecordAgendaItem MarkActionsAsDeleted(RecordAgendaItem agendaItem)
         {
-            foreach (var action in agendaItem.ReportActions)
+            foreach (var action in agendaItem.RecordActions)
             {
                 action.Status = DiscussionStatus.Discussed;
             }

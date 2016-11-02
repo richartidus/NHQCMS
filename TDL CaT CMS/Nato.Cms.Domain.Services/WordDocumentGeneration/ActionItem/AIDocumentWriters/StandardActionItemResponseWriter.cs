@@ -126,12 +126,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             var recordActionItem = actionItemResponse.ActionItem as RecordActionItem;
             if (recordActionItem != null)
             {
-                referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.RecordSectionHeader.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+                referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.RecordAgendaItem.RecordSectionHeader.Position}_{recordActionItem.RecordAgendaItem.Position} {recordActionItem.RecordAgendaItem.Name}";
             }
             else
             {
                 var agendaActionItem = actionItemResponse.ActionItem as AgendaActionItem;
-                referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaAgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaAgendaItem.Position} {agendaActionItem.AgendaAgendaItem.Name}";
             }
 
             var fileLocationRelativeToDocument = string.Format(

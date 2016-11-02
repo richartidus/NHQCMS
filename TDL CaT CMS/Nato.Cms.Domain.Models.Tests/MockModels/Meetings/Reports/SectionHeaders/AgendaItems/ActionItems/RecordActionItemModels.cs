@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
                 Number = 1,
                 Deadline = DateTimeOffset.UtcNow.AddDays(7),
                 Status = DiscussionStatus.NotDiscussed,
-                ReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
+                RecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
                 IncludeAllActionees = true
             };
         }

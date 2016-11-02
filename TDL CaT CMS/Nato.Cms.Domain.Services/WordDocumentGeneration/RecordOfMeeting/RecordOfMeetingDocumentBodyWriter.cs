@@ -113,21 +113,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             }
 
             // Write the references if available.
-            if (recordAgendaItem.ReportReferences.Any())
+            if (recordAgendaItem.RecordReferences.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("References:", StandardDocumentStyleInformation.ReferenceTitleStyleId));
 
-                WriteReferences(recordAgendaItem.ReportReferences);
+                WriteReferences(recordAgendaItem.RecordReferences);
             }
 
             // Write the action/action items if available.
-            if (recordAgendaItem.ReportActions.Any() || recordAgendaItem.RecordActionItems.Any())
+            if (recordAgendaItem.RecordActions.Any() || recordAgendaItem.RecordActionItems.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actions:", StandardDocumentStyleInformation.ActionTitleStyleId));
 
-                if (recordAgendaItem.ReportActions.Any())
+                if (recordAgendaItem.RecordActions.Any())
                 {
-                    WriteActions(recordAgendaItem.ReportActions);
+                    WriteActions(recordAgendaItem.RecordActions);
                 }
 
                 if (recordAgendaItem.RecordActionItems.Any())

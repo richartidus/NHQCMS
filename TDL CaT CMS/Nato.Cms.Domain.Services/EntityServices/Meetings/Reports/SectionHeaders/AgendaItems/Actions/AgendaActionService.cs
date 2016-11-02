@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
             }
 
             // Ensure actions are part of the same agenda item.
-            if (actionA.AgendaItem.Id != actionB.AgendaItem.Id)
+            if (actionA.AgendaAgendaItem.Id != actionB.AgendaAgendaItem.Id)
             {
                 throw new DifferentAgendaItemException<BaseAction>(actionA, actionB);
             }
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         private void ReduceHigherPositions(AgendaAction actionBeingRemoved)
         {
             // Get all agenda actions in the same agenda item which have a higher position than the one passed in.
-            var higherActions = actionBeingRemoved.AgendaItem.AgendaActions.Where(agendaAction =>
+            var higherActions = actionBeingRemoved.AgendaAgendaItem.AgendaActions.Where(agendaAction =>
                 agendaAction.Position > actionBeingRemoved.Position);
 
             // Reduce the position of each higher action by one and save.
