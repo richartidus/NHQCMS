@@ -55,9 +55,14 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public DateTimeOffset EndTime { get; set; }
 
         /// <summary>
-        /// Gets or sets the event type of the Calendar Event.
+        /// Gets or sets the display value event type of the Calendar Event.
         /// </summary>
-        public string EventType { get; protected set; }
+        public string EventTypeDisplay { get; set; }
+
+        /// <summary>
+        /// Gets or sets the value of the event type for the Calendar Event.
+        /// </summary>
+        public CalendarEventType EventType { get; set; }
 
         /// <summary>
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
@@ -71,7 +76,8 @@ namespace Nato.Cms.App.Web.Models.Calendar
             Description = calendarEvent.Description;
             StartTime = calendarEvent.StartTime;
             EndTime = calendarEvent.EndTime;
-            EventType = calendarEvent.EventType.ToString();
+            EventType = calendarEvent.EventType;
+            EventTypeDisplay = calendarEvent.EventType.ToString();
         }
     }
 }
