@@ -227,6 +227,7 @@
     <Compile Include="Models\Calendar\CalendarEventJsonModel.cs" />
     <Compile Include="Models\Calendar\CalendarViewModel.cs" />
     <Compile Include="Models\Calendar\NewCalendarEventViewModel.cs" />
+    <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\ViewDto.cs" />
