@@ -8,6 +8,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
     public interface ICalendarEvent
     {
         /// <summary>
+        /// Gets or sets the Id of the calendar event.
+        /// </summary>
+        int Id { get; set; }
+
+        /// <summary>
         /// Gets or sets the title of the calendar event.
         /// </summary>
         string Title { get; set; }
