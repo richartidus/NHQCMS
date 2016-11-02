@@ -35,7 +35,11 @@ var ajaxModalHelpers = {
     onFailure: function (responseDetails) {
         /// <summary>Adds the response from the server to the modal-body element on failure.</summary>
 
-        $('#ajaxModal').find('.modal-body').html(responseDetails.responseText);
+        ajaxModalHelpers.replaceResponse(responseDetails.responseText);
+    },
+
+    replaceResponse: function (response) {
+        $('#ajaxModal').find('.modal-body').html(response);
     },
 
     abortLastRequest: function() {
