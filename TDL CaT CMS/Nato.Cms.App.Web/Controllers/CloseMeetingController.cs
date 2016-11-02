@@ -211,16 +211,16 @@ namespace Nato.Cms.App.Web.Controllers
                     .Where(recordAgendaItem => recordAgendaItem.AddToNextAgenda == true))
                 {
                     // Create the agenda agenda item (that carries out the record agenda item).
-                    var agendaAgendaItem = new AgendaItem
+                    var agendaAgendaItem = new AgendaAgendaItem
                     {
                         SectionHeaderId = agendaSectionHeader.Id,
                         Name = recordAgendaItem.Name,
                         Position = recordAgendaItem.Position
                     };
-                    GetRepository<AgendaItem>().Save(agendaAgendaItem);
+                    GetRepository<AgendaAgendaItem>().Save(agendaAgendaItem);
 
                     // For each record reference that is still open...
-                    var nextPosition = AgendaItem.StartingActionReferencePosition;
+                    var nextPosition = AgendaAgendaItem.StartingActionReferencePosition;
                     foreach (var recordReference in recordAgendaItem.ReportReferences
                         .Where(recordReference => recordReference.State == AgendaItemElementState.Open)
                         .OrderBy(recordReference => recordReference.Position))
@@ -237,7 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // For each record action that is still open...
-                    nextPosition = AgendaItem.StartingActionReferencePosition;
+                    nextPosition = AgendaAgendaItem.StartingActionReferencePosition;
                     foreach (var recordAction in recordAgendaItem.ReportActions
                         .Where(recordAction => recordAction.State == AgendaItemElementState.Open)
                         .OrderBy(recordAction => recordAction.Position))
@@ -286,10 +286,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a <see cref="AgendaActionItem"/> for the <see cref="AgendaAction"/>.
         /// </summary>
-        /// <param name="agendaAgendaItem">The <see cref="AgendaItem"/> to associate the item to.</param>
+        /// <param name="agendaAgendaItem">The <see cref="AgendaAgendaItem"/> to associate the item to.</param>
         /// <param name="agendaAction">The <see cref="AgendaAction"/> to associate the item to.</param>
         /// <param name="recordActionItem">The <see cref="RecordActionItem"/> to use.</param>
-        private void CreateAgendaActionItem(AgendaItem agendaAgendaItem, AgendaAction agendaAction, RecordActionItem recordActionItem)
+        private void CreateAgendaActionItem(AgendaAgendaItem agendaAgendaItem, AgendaAction agendaAction, RecordActionItem recordActionItem)
         {
             // Create the base item and set properties.
             var agendaActionItem = new AgendaActionItem

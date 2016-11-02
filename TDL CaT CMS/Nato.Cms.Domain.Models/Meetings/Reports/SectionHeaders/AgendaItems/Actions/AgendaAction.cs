@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the <see cref="AgendaItem"/> the action was raised against.
         /// </summary>
-        public virtual AgendaItem AgendaItem { get; set; }
+        public virtual AgendaAgendaItem AgendaItem { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaActionItem"/> the action was raised against.

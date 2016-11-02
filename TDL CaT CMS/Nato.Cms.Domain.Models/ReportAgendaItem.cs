@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -116,7 +117,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// When converting from an Agenda to a Meeting, this is populated to keep track.
         /// </summary>
-        public AgendaItem AgendaItem { get; set; }
+        public AgendaAgendaItem AgendaItem { get; set; }
 
         /// <summary>
         /// Gets or sets the list of <see cref="RecordActionItem"/> that belong to this agenda item.

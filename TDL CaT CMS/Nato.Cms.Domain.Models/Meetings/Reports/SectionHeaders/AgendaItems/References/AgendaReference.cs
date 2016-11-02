@@ -28,8 +28,8 @@
         public override Meeting Meeting => AgendaAgendaItem.Section_Header.Agenda.Meeting;
 
         /// <summary>
-        /// Gets or sets the <see cref="AgendaItem"/> the reference was added to.
+        /// Gets or sets the <see cref="AgendaItems.AgendaAgendaItem"/> the reference was added to.
         /// </summary>
-        public virtual AgendaItem AgendaAgendaItem { get; set; }
+        public virtual AgendaAgendaItem AgendaAgendaItem { get; set; }
     }
 }

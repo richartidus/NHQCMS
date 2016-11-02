@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -21,7 +22,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void When_Setting_Null_Name_Exception_Is_Thrown()
         {
-            var agendaItem = new AgendaItem();
+            var agendaItem = new AgendaAgendaItem();
 
             try
             {
@@ -41,7 +42,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void When_Setting_String_To_Empty_Exception_Is_Thown()
         {
-            var agendaItem = new AgendaItem();
+            var agendaItem = new AgendaAgendaItem();
 
             try
             {
@@ -60,7 +61,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void When_Setting_Name_Ensure_That_Result_Is_Trimmed()
         {
-            var agendaItem = new AgendaItem();
+            var agendaItem = new AgendaAgendaItem();
             var expected = "Some Agenda Name";
 
             agendaItem.Name = "  Some Agenda Name  "; // This is trimmed in the property when set.
@@ -69,8 +70,8 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="AgendaItem.GetNextActionPosition"/> returns 1 if there are no actions in
-        /// <see cref="AgendaItem.MeetingActions"/> yet.
+        /// Ensures <see cref="AgendaAgendaItem.GetNextActionPosition"/> returns 1 if there are no actions in
+        /// <see cref="AgendaAgendaItem.MeetingActions"/> yet.
         /// </summary>
         [TestMethod]
         public void GetNextActionPosition_NoActions_One()
@@ -85,8 +86,8 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="AgendaItem.GetNextActionPosition"/> returns the next number if there are existing
-        /// actions in <see cref="AgendaItem.MeetingActions"/>.
+        /// Ensures <see cref="AgendaAgendaItem.GetNextActionPosition"/> returns the next number if there are existing
+        /// actions in <see cref="AgendaAgendaItem.MeetingActions"/>.
         /// </summary>
         [TestMethod]
         public void GetNextActionPosition_ExistingActions_NextNumber()

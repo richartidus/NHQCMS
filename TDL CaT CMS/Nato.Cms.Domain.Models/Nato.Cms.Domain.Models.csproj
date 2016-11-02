@@ -96,7 +96,7 @@
     <Compile Include="ActionItemResponse.cs" />
     <Compile Include="Meetings\Reports\Agenda.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
-    <Compile Include="AgendaItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReference.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />

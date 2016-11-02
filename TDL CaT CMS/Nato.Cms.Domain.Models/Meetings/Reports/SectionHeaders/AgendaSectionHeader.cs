@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
@@ -91,8 +92,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         public virtual Agenda Agenda { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="AgendaItem"/>s associated to the <see cref="AgendaSectionHeader"/>.
+        /// Gets or sets the <see cref="AgendaAgendaItem"/>s associated to the <see cref="AgendaSectionHeader"/>.
         /// </summary>
-        public virtual ICollection<AgendaItem> AgendaAgendaItems { get; set; }
+        public virtual ICollection<AgendaAgendaItem> AgendaAgendaItems { get; set; }
     }
 }

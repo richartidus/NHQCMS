@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.PanelPartial
@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// Initializes a new instance of the <see cref="AgendaReferencePartialViewModel"/> class.
         /// </summary>
         /// <param name="agendaAgendaItem">The parent item that the <see cref="AgendaReference"/>s belong to.</param>
-        public AgendaReferencePartialViewModel(AgendaItem agendaAgendaItem)
+        public AgendaReferencePartialViewModel(AgendaAgendaItem agendaAgendaItem)
         {
             if (agendaAgendaItem == null)
             {
@@ -33,13 +33,13 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         }
 
         /// <summary>
-        /// Gets the database ID of the parent <see cref="AgendaItem"/>.
+        /// Gets the database ID of the parent <see cref="AgendaAgendaItem"/>.
         /// </summary>
         public int AgendaAgendaItemId { get; private set; }
 
         /// <summary>
         /// Gets the list of view models that represent the list of <see cref="AgendaReferences"/> that belong to the
-        /// <see cref="AgendaItem"/>.
+        /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
         public IEnumerable<BaseReferencePartialItemViewModel> AgendaReferences { get; private set; }
     }

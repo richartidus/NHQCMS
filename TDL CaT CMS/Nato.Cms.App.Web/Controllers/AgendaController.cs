@@ -22,6 +22,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -42,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
     public class AgendaController : CmsController
     {
         /// <summary>
-        /// Service to use when working with <see cref="AgendaItem"/> entities.
+        /// Service to use when working with <see cref="AgendaAgendaItem"/> entities.
         /// </summary>
         private readonly AgendaAgendaItemService _agendaAgendaItemService;
 
@@ -232,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.SectionHeaderId)]
         public JsonResult GetAgendaItems(int Id)
         {
-            var agendaItems = GetRepository<AgendaItem>().Get()
+            var agendaItems = GetRepository<AgendaAgendaItem>().Get()
                 .Where(agendas => agendas.SectionHeaderId == Id);
             var FormattedAgendaItems = new List<GetAgendaItemsViewModel>();
 
@@ -271,7 +272,7 @@ namespace Nato.Cms.App.Web.Controllers
             var success = default(bool);
             var exception = default(string);
 
-            var agendaItem = new AgendaItem
+            var agendaAgendaItem = new AgendaAgendaItem
             {
                 SectionHeaderId = newAgendaItem.SectionHeaderId,
                 Name = newAgendaItem.Name,
@@ -280,7 +281,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                GetRepository<AgendaItem>().Save(agendaItem);
+                GetRepository<AgendaAgendaItem>().Save(agendaAgendaItem);
                 success = true;
             }
             catch (Exception ex)
@@ -289,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(
-                new { Success = success, Exception = exception, Id = agendaItem.Id },
+                new { Success = success, Exception = exception, Id = agendaAgendaItem.Id },
                 JsonRequestBehavior.AllowGet);
         }
 
@@ -321,7 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.SectionHeaderId)]
         public JsonResult GetNextAgendaItemPosition(int id)
         {
-            var model = GetRepository<AgendaItem>().Get(ai => ai.SectionHeaderId == id);
+            var model = GetRepository<AgendaAgendaItem>().Get(ai => ai.SectionHeaderId == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -337,11 +338,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the partial panel used to display <see cref="AgendaReference"/> entities associated with a
-        /// <see cref="AgendaItem"/>.
+        /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
         /// <returns>
-        /// Populated partial view of <see cref="AgendaReference"/> for the <see cref="AgendaItem"/>.
+        /// Populated partial view of <see cref="AgendaReference"/> for the <see cref="AgendaAgendaItem"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
@@ -374,7 +375,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the modal contents for creating a new <see cref="AgendaReference"/>.
         /// </summary>
         /// <param name="agendaAgendaItemId">
-        /// ID of the <see cref="AgendaItem"/> to raise the <see cref="AgendaReference"/> against.
+        /// ID of the <see cref="AgendaAgendaItem"/> to raise the <see cref="AgendaReference"/> against.
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="AgendaReference"/>.</returns>
         [HttpGet]
@@ -489,11 +490,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the partial panel used to display <see cref="AgendaActionItem"/> entities associated with a
-        /// <see cref="AgendaItem"/>.
+        /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
         /// <returns>
-        /// Populated partial view of <see cref="AgendaActionItem"/> for the <see cref="AgendaItem"/>.
+        /// Populated partial view of <see cref="AgendaActionItem"/> for the <see cref="AgendaAgendaItem"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
@@ -582,11 +583,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the partial panel used to display <see cref="AgendaAction"/> entities associated with a
-        /// <see cref="AgendaItem"/>.
+        /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaItem"/>.</param>
+        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
         /// <returns>
-        /// Populated partial view of <see cref="AgendaAction"/> for the <see cref="AgendaItem"/>.
+        /// Populated partial view of <see cref="AgendaAction"/> for the <see cref="AgendaAgendaItem"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
@@ -619,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the modal contents for creating a new <see cref="AgendaAction"/>.
         /// </summary>
         /// <param name="agendaItemId">
-        /// ID of the <see cref="AgendaItem"/> to raise the <see cref="AgendaAction"/> against.
+        /// ID of the <see cref="AgendaAgendaItem"/> to raise the <see cref="AgendaAction"/> against.
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="AgendaAction"/>.</returns>
         [HttpGet]
@@ -743,18 +744,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var success = default(bool);
             var exception = default(string);
-            var newSectionHeader = default(AgendaItem);
+            var newSectionHeader = default(AgendaAgendaItem);
 
             try
             {
-                newSectionHeader = new AgendaItem(updatedAgendaItem.AgendaItemId)
+                newSectionHeader = new AgendaAgendaItem(updatedAgendaItem.AgendaItemId)
                 {
                     Name = updatedAgendaItem.Name,
                     Position = updatedAgendaItem.Position,
                     SectionHeaderId = updatedAgendaItem.SectionHeaderId
                 };
 
-                GetRepository<AgendaItem>().Save(newSectionHeader);
+                GetRepository<AgendaAgendaItem>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex)
@@ -813,7 +814,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                GetRepository<AgendaItem>().Delete(Id);
+                GetRepository<AgendaAgendaItem>().Delete(Id);
                 success = true;
             }
             catch (Exception ex)

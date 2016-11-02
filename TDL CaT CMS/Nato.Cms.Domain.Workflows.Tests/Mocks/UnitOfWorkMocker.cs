@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -61,7 +62,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingHistory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<File>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaSectionHeader>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaItem>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaAgendaItem>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaAction>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaReference>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordSectionHeader>>().Object);
@@ -499,10 +500,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         /// Creates a mock <see cref="GenericRepository{AgendaItem}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<AgendaItem>> MockAgendaItemSetup()
+        public static Mock<GenericRepository<AgendaAgendaItem>> MockAgendaItemSetup()
         {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaItem>, AgendaItem>(
-                new List<AgendaItem> { AgendaItemModels.GetValidAgendaItem() });
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaAgendaItem>, AgendaAgendaItem>(
+                new List<AgendaAgendaItem> { AgendaItemModels.GetValidAgendaItem() });
         }
 
         /// <summary>

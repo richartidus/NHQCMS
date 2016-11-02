@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
@@ -132,17 +133,17 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var json = new JavaScriptSerializer();
 
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
-            var testInputData = new List<AgendaItem>
+            var testInputData = new List<AgendaAgendaItem>
             {
-                new AgendaItem { Position = 1, SectionHeaderId = 8, Name = "a" },
-                new AgendaItem { Position = 3, SectionHeaderId = 8, Name = "a" },
-                new AgendaItem { Position = 2, SectionHeaderId = 8, Name = "a" }
+                new AgendaAgendaItem { Position = 1, SectionHeaderId = 8, Name = "a" },
+                new AgendaAgendaItem { Position = 3, SectionHeaderId = 8, Name = "a" },
+                new AgendaAgendaItem { Position = 2, SectionHeaderId = 8, Name = "a" }
             };
 
             var expected =
                 "[{\"Id\":0,\"Name\":\"a\",\"Position\":1,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":2,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":3,\"Use_Next_Agenda\":false}]";
 
-            var mockRepository = new Mock<GenericRepository<AgendaItem>>();
+            var mockRepository = new Mock<GenericRepository<AgendaAgendaItem>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockRepository.Setup(context => context.Get(false)).Returns(() => testInputData);
 
@@ -320,8 +321,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Saving_New_Invalid_Agenda_Item_Throws_Exception()
         {
             var newAgendaItem = new AgendaItemSaveViewModel();
-            var agendaItem = new AgendaItem();
-            var mockContext = new Mock<GenericRepository<AgendaItem>>();
+            var agendaItem = new AgendaAgendaItem();
+            var mockContext = new Mock<GenericRepository<AgendaAgendaItem>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
 
             mockContext.Setup(context => context.Save(agendaItem))
@@ -354,8 +355,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Saving_New_Invalid_Agenda_Returns_Correct_Json()
         {
-            var newAgendaItem = new AgendaItem();
-            var mockRepository = new Mock<GenericRepository<AgendaItem>>();
+            var newAgendaItem = new AgendaAgendaItem();
+            var mockRepository = new Mock<GenericRepository<AgendaAgendaItem>>();
             var agendaItem = new AgendaItemSaveViewModel { Name = "George", Position = 5, SectionHeaderId = 1 };
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var result = default(JsonResult);
@@ -497,7 +498,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Deleting_Invalid_Agenda_Item_Results_In_Exception_Thrown()
         {
-            var mockRepository = new Mock<GenericRepository<AgendaItem>>();
+            var mockRepository = new Mock<GenericRepository<AgendaAgendaItem>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
             mockRepository.Setup(context => context.Delete(8))
@@ -527,7 +528,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Deleting_Invalid_Agenda_Item_Results_In_Correct_Json()
         {
-            var mockContext = new Mock<GenericRepository<AgendaItem>>();
+            var mockContext = new Mock<GenericRepository<AgendaAgendaItem>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var result = default(JsonResult);
 

@@ -1,10 +1,11 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Filters.GroupResolver
 {
     /// <summary>
-    /// Gets the <see cref="Group"/> from an <see cref="AgendaItem"/>.
+    /// Gets the <see cref="Group"/> from an <see cref="AgendaAgendaItem"/>.
     /// </summary>
     internal class AgendaItemResolver : BaseGroupResolver
     {
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var agendaItem = UnitOfWork.GetRepository<AgendaItem>().Get(sourceObjectId);
+            var agendaItem = UnitOfWork.GetRepository<AgendaAgendaItem>().Get(sourceObjectId);
             return agendaItem.Section_Header.Agenda.Meeting.Group;
         }
     }
