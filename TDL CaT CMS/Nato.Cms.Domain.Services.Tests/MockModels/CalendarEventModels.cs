@@ -12,10 +12,12 @@ namespace Nato.Cms.Domain.Services.Tests.MockModels
         /// <summary>
         /// Constructs and returns a mock <see cref="ICalendarEvent"/> for use in tests.
         /// </summary>
+        /// <param name="id">The id of the event.</param>
         /// <returns>Mock <see cref="ICalendarEvent"/>.</returns>
-        public static Mock<ICalendarEvent> GetMockValidCalendarEvent()
+        public static Mock<ICalendarEvent> GetMockValidCalendarEvent(int id = 1)
         {
             var calendarEvent = new Mock<ICalendarEvent>();
+            calendarEvent.Setup(mockEVent => mockEVent.Id).Returns(id);
             calendarEvent.Setup(mockEvent => mockEvent.Title).Returns("Example Calendar Event");
             calendarEvent.Setup(mockEvent => mockEvent.Description).Returns("Calendar Event Description");
             calendarEvent.Setup(mockEvent => mockEvent.EventType).Returns(CalendarEventType.Leave);
