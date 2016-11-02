@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
@@ -40,7 +41,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         public IEnumerable<ICalendarEvent> GetCalendarEvents(User user)
         {
             var events = GetMeetingEvents(user).ToList();
-            var sharePointEvents = GetNatoUserEvents(user);
+            var sharePointEvents = GetCalendarHandlerEvents(user);
             events.AddRange(sharePointEvents);
 
             return events;
