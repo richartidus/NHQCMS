@@ -132,6 +132,7 @@
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
     <Compile Include="Controllers\NotificationControllerTests.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensionsTests.cs" />
+    <Compile Include="Extensions\ICalendarEventExtensionsTests.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensionsTests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
