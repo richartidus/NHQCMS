@@ -771,5 +771,16 @@ namespace Nato.Cms.Domain.Models
         {
             return GetParticipatingEntity() is SupportStaff;
         }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>
+        /// </summary>
+        /// <returns>
+        /// Boolean value indicating whether the <see cref="Status"/> for the user is set to <see cref="Statuses.National"/>
+        /// </returns>
+        public bool IsNato()
+        {
+            return Status == Statuses.NATO;
+        }
     }
 }
