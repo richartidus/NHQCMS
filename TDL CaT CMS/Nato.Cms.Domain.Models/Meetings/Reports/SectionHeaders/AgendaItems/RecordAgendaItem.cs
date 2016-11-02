@@ -111,6 +111,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         public bool AddToNextAgenda { get; set; }
 
         /// <summary>
+        /// When converting from an Agenda to a Meeting, this is populated to keep track.
+        /// </summary>
+        public AgendaAgendaItem AgendaItem { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="RecordSectionHeader"/> the <see cref="RecordAgendaItem"/> was raised against.
         /// </summary>
         public virtual RecordSectionHeader RecordSectionHeader { get; set; }

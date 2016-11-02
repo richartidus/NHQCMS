@@ -201,10 +201,6 @@
     <Compile Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.Designer.cs">
       <DependentUpon>201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611021129231_RemoveUnusedAgendaItem.cs" />
-    <Compile Include="Migrations\201611021129231_RemoveUnusedAgendaItem.Designer.cs">
-      <DependentUpon>201611021129231_RemoveUnusedAgendaItem.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -393,9 +389,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.resx">
       <DependentUpon>201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611021129231_RemoveUnusedAgendaItem.resx">
-      <DependentUpon>201611021129231_RemoveUnusedAgendaItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
