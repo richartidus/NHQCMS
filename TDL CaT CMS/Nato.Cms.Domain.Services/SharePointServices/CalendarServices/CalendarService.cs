@@ -33,11 +33,42 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Retrieve the <see cref="BaseCalendarEvent"/> events for a <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">User to retrieve <see cref="BaseCalendarEvent"/> for.</param>
+        /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
+        public IEnumerable<ICalendarEvent> GetCalendarEvents(User user)
+        {
+            var events = GetMeetingEvents(user).ToList();
+            var sharePointEvents = GetNatoUserEvents(user);
+            events.AddRange(sharePointEvents);
+
+            return events;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        /// <remarks></remarks>
+        private IEnumerable<ICalendarEvent> GetNatoUserEvents(User user)
+        {
+            var events = new List<ICalendarEvent>();
+            if (user.IsNato())
+            {
+                events.AddRange(_calendarHandler.GetEvents());
+            }
+
+            return events;
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
         /// <returns>Meeting Calendar Events for the provided <see cref="User"/>.</returns>
-        public IEnumerable<MeetingCalendarEvent> GetMeetingEvents(User user)
+        private IEnumerable<ICalendarEvent> GetMeetingEvents(User user)
         {
             var groups = user.GetActiveGroups();
             var meetings = groups.SelectMany(group => group.Meetings

@@ -10,11 +10,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
     public interface ICalendarService
     {
         /// <summary>
-        /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
+        /// Retrieve the <see cref="BaseCalendarEvent"/> events for a <see cref="User"/>.
         /// </summary>
-        /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
-        /// <returns>Meeting Calendar Events for the provided <see cref="User"/>.</returns>
-        IEnumerable<MeetingCalendarEvent> GetMeetingEvents(User user);
+        /// <param name="user">User to retrieve <see cref="BaseCalendarEvent"/> for.</param>
+        /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
+        IEnumerable<ICalendarEvent> GetCalendarEvents(User user);
 
         /// <summary>
         /// Creates the calendar event.
