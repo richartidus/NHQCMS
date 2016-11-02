@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Initializes a new instance of the <see cref="CalendarEventJsonModel"/> class.
         /// </summary>
         /// <param name="calendarEvent">Calendar event to construct the view model from.</param>
-        public CalendarEventJsonModel(BaseCalendarEvent calendarEvent)
+        public CalendarEventJsonModel(ICalendarEvent calendarEvent)
         {
             if (calendarEvent == null)
             {
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <param name="calendarEvent">The <see cref="BaseCalendarEvent"/> to construct the model from.</param>
-        private void ConstructSelf(BaseCalendarEvent calendarEvent)
+        private void ConstructSelf(ICalendarEvent calendarEvent)
         {
             Id = calendarEvent.Id;
             Title = calendarEvent.Title;
