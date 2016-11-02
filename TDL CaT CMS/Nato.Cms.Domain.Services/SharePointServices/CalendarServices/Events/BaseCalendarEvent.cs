@@ -10,6 +10,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
     public abstract class BaseCalendarEvent : ICalendarEvent
     {
         /// <summary>
+        /// Gets or sets the Id of the event.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
         public string Title { get; set; }
