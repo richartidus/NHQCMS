@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
                 {
                     Value = group.Id.ToString(),
                     Text = group.Name,
-                    Selected = group.Id == _agendaAgendaItem.Section_Header.Agenda.Meeting.Group.Id
+                    Selected = group.Id == _agendaAgendaItem.AgendaSectionHeader.Agenda.Meeting.Group.Id
                 });
 
             _viewModel.DocumentTypes = _unitOfWork.GetRepository<DocumentType>().Get()

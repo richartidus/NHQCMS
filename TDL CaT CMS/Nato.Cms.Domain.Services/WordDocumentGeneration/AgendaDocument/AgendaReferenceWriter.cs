@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 // Generate hyperlink if published file is available.
                 if (agendaReference.Revision.PublishedFile != null)
                 {
-                    var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{agendaReference.AgendaAgendaItem.Section_Header.Position}_{agendaReference.AgendaAgendaItem.Position} {agendaReference.AgendaAgendaItem.Name}";
+                    var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{agendaReference.AgendaAgendaItem.AgendaSectionHeader.Position}_{agendaReference.AgendaAgendaItem.Position} {agendaReference.AgendaAgendaItem.Name}";
 
                     var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{agendaReference.Revision.PublishedFile.FullFileName}";
                     var fileUri = new Uri($"{fileLocationRelativeToDocument}#{agendaReference.Id}", UriKind.RelativeOrAbsolute);

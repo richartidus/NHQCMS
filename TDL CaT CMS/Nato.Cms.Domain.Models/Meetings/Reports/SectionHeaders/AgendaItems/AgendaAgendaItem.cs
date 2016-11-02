@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Interfaces;
@@ -11,7 +10,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
-    /// A <see cref="AgendaAgendaItem"/> that has been raised within an <see cref="AgendaSectionHeader"/>.
+    /// A <see cref="AgendaAgendaItem"/> that has been raised within an <see cref="SectionHeaders.AgendaSectionHeader"/>.
     /// </summary>
     public class AgendaAgendaItem : DataStoreEntityBase, IAgendaModel
     {
@@ -49,7 +48,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="AgendaAgendaItem"/> within the <see cref="AgendaSectionHeader"/>.
+        /// Gets or sets the position of the <see cref="AgendaAgendaItem"/> within the <see cref="SectionHeaders.AgendaSectionHeader"/>.
         /// </summary>
         public int Position
         {
@@ -97,26 +96,20 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Allows us to access the Section Headers Foreign Key.
+        /// Gets or sets the <see cref="SectionHeaders.AgendaSectionHeader"/> the <see cref="AgendaAgendaItem"/> was raised against.
         /// </summary>
-        [ForeignKey("Section_Header")]
-        public int SectionHeaderId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="AgendaSectionHeader"/> the <see cref="AgendaAgendaItem"/> was raised against.
-        /// </summary>
-        public virtual AgendaSectionHeader Section_Header { get; set; }
+        public virtual AgendaSectionHeader AgendaSectionHeader { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaReference"/>s associated to the <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        public virtual ICollection<AgendaReference> References { get; set; }
+        public virtual ICollection<AgendaReference> AgendaReferences { get; set; }
             = new List<AgendaReference>();
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaAction"/>s associated to the <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        public virtual ICollection<AgendaAction> MeetingActions { get; set; }
+        public virtual ICollection<AgendaAction> AgendaActions { get; set; }
             = new List<AgendaAction>();
 
         /// <summary>
@@ -127,16 +120,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 
         /// <summary>
         /// Gets the next <see cref="BaseAction.Position"/> for a new action being added to
-        /// <see cref="MeetingActions"/>.
+        /// <see cref="AgendaActions"/>.
         /// </summary>
         /// <returns>Number to use for a new <see cref="AgendaAction"/> within this item.</returns>
         public int GetNextActionPosition()
         {
             var nextActionPosition = StartingActionReferencePosition;
 
-            if (MeetingActions.Any())
+            if (AgendaActions.Any())
             {
-                nextActionPosition = MeetingActions.Max(agendaAction => agendaAction.Position) + 1;
+                nextActionPosition = AgendaActions.Max(agendaAction => agendaAction.Position) + 1;
             }
 
             return nextActionPosition;
@@ -144,16 +137,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 
         /// <summary>
         /// Gets the next <see cref="BaseReference.Position"/> for a new reference being added to
-        /// <see cref="References"/>.
+        /// <see cref="AgendaReferences"/>.
         /// </summary>
         /// <returns>Number to use for a new <see cref="AgendaReference"/> within this item.</returns>
         public int GetNextReferencePosition()
         {
             var nextReferencePosition = StartingActionReferencePosition;
 
-            if (References.Any())
+            if (AgendaReferences.Any())
             {
-                nextReferencePosition = References.Max(agendaReference => agendaReference.Position) + 1;
+                nextReferencePosition = AgendaReferences.Max(agendaReference => agendaReference.Position) + 1;
             }
 
             return nextReferencePosition;

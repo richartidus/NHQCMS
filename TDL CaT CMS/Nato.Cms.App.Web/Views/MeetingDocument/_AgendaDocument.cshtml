@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.Common
+﻿@using System.Linq
+@using Nato.Cms.Common
 @using Nato.Cms.Domain.Models
 @model Nato.Cms.Domain.Models.Meetings.Reports.Agenda
 
@@ -48,11 +49,11 @@
                     @agendaAgendaItem.Name
                 </h3>
 
-                if (agendaAgendaItem.References.Any())
+                if (agendaAgendaItem.AgendaReferences.Any())
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in agendaAgendaItem.References.OrderBy(agendaReference => agendaReference.Position))
+                        @foreach (var reference in agendaAgendaItem.AgendaReferences.OrderBy(agendaReference => agendaReference.Position))
                         {
                             var referenceClasses = "";
                             if (reference.IsInitialRaising)
@@ -67,11 +68,11 @@
                     </ol>
                 }
 
-                if (agendaAgendaItem.MeetingActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
+                if (agendaAgendaItem.AgendaActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in agendaAgendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
+                        @foreach (var action in agendaAgendaItem.AgendaActions.OrderBy(agendaAction => agendaAction.Position))
                         {
                             <li>
                                 @action.Description

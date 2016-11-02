@@ -131,7 +131,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             else
             {
                 var agendaActionItem = actionItemResponse.ActionItem as AgendaActionItem;
-                referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
             }
 
             var fileLocationRelativeToDocument = string.Format(

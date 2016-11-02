@@ -138,7 +138,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         private void ReduceHigherPositions(AgendaReference referenceBeingRemoved)
         {
             // Get all agenda references in the same agenda item which have a higher position than the one passed in.
-            var higherReferences = referenceBeingRemoved.AgendaAgendaItem.References.Where(agendaReference =>
+            var higherReferences = referenceBeingRemoved.AgendaAgendaItem.AgendaReferences.Where(agendaReference =>
                 agendaReference.Position > referenceBeingRemoved.Position);
 
             // Reduce the position of each higher reference by one and save.

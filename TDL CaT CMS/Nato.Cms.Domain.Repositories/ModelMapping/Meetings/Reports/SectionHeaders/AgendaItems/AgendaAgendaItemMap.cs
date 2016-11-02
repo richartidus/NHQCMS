@@ -1,6 +1,5 @@
 ﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
-using Nato.Cms.Domain.Repositories.Constants;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems
 {
@@ -14,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public AgendaAgendaItemMap()
         {
-            ToTable("AgendaItem");
+            ToTable("AgendaAgendaItem");
 
             HasKey(agendaAgendaItem => agendaAgendaItem.Id);
 
@@ -22,10 +21,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
                 .IsRequired();
 
             Property(agendaAgendaItem => agendaAgendaItem.Name)
-                .IsRequired()
-                .HasMaxLength(MeetingManagementConstants.MaximumLength);
+                .IsRequired();
 
-            HasRequired(agendaAgendaItem => agendaAgendaItem.Section_Header);
+            HasRequired(agendaAgendaItem => agendaAgendaItem.AgendaSectionHeader);
         }
     }
 }

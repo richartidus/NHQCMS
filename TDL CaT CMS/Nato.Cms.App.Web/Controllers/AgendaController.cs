@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetAgendaItems(int Id)
         {
             var agendaItems = GetRepository<AgendaAgendaItem>().Get()
-                .Where(agendas => agendas.SectionHeaderId == Id);
+                .Where(agendas => agendas.AgendaSectionHeader.Id == Id);
             var FormattedAgendaItems = new List<GetAgendaItemsViewModel>();
 
             foreach (var item in agendaItems)
@@ -271,10 +271,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var success = default(bool);
             var exception = default(string);
+            var agendaSectionHeader = GetRepository<AgendaSectionHeader>().Get(newAgendaItem.SectionHeaderId);
 
             var agendaAgendaItem = new AgendaAgendaItem
             {
-                SectionHeaderId = newAgendaItem.SectionHeaderId,
+                AgendaSectionHeader = agendaSectionHeader,
                 Name = newAgendaItem.Name,
                 Position = newAgendaItem.Position,
             };
@@ -322,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.SectionHeaderId)]
         public JsonResult GetNextAgendaItemPosition(int id)
         {
-            var model = GetRepository<AgendaAgendaItem>().Get(ai => ai.SectionHeaderId == id);
+            var model = GetRepository<AgendaAgendaItem>().Get(ai => ai.AgendaSectionHeader.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -744,18 +745,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var success = default(bool);
             var exception = default(string);
-            var newSectionHeader = default(AgendaAgendaItem);
+            var agendaAgendaItem = default(AgendaAgendaItem);
+            var agendaSectionHeader = GetRepository<AgendaSectionHeader>().Get(updatedAgendaItem.SectionHeaderId);
 
             try
             {
-                newSectionHeader = new AgendaAgendaItem(updatedAgendaItem.AgendaItemId)
+                agendaAgendaItem = new AgendaAgendaItem(updatedAgendaItem.AgendaItemId)
                 {
                     Name = updatedAgendaItem.Name,
                     Position = updatedAgendaItem.Position,
-                    SectionHeaderId = updatedAgendaItem.SectionHeaderId
+                    AgendaSectionHeader = agendaSectionHeader
                 };
 
-                GetRepository<AgendaAgendaItem>().Save(newSectionHeader);
+                GetRepository<AgendaAgendaItem>().Save(agendaAgendaItem);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex)
@@ -911,7 +913,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<ReportAgendaItem>().Save(recordAgendaItem);
 
                     // For each agenda reference...
-                    foreach (var agendaReference in agendaAgendaItem.References
+                    foreach (var agendaReference in agendaAgendaItem.AgendaReferences
                         .OrderBy(agendaReference => agendaReference.Position))
                     {
                         // Create the record reference (that carries out the agenda reference).
@@ -926,7 +928,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // For each agenda action...
-                    foreach (var agendaAction in agendaAgendaItem.MeetingActions
+                    foreach (var agendaAction in agendaAgendaItem.AgendaActions
                         .OrderBy(agendaAction => agendaAction.Position))
                     {
                         // Create the record action (that carries out the agenda action).

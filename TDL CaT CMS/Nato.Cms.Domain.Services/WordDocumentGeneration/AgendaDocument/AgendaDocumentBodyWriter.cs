@@ -113,21 +113,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             }
 
             // Write the references if available.
-            if (agendaAgendaItem.References.Any())
+            if (agendaAgendaItem.AgendaReferences.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("References:", StandardDocumentStyleInformation.ReferenceTitleStyleId));
 
-                WriteReferences(agendaAgendaItem.References);
+                WriteReferences(agendaAgendaItem.AgendaReferences);
             }
 
             // Write the action/action items if available.
-            if (agendaAgendaItem.MeetingActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
+            if (agendaAgendaItem.AgendaActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actions:", StandardDocumentStyleInformation.ActionTitleStyleId));
 
-                if (agendaAgendaItem.MeetingActions.Any())
+                if (agendaAgendaItem.AgendaActions.Any())
                 {
-                    WriteActions(agendaAgendaItem.MeetingActions);
+                    WriteActions(agendaAgendaItem.AgendaActions);
                 }
 
                 if (agendaAgendaItem.AgendaActionItems.Any())

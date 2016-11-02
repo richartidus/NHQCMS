@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
         /// <summary>
         /// Ensures <see cref="AgendaAgendaItem.GetNextActionPosition"/> returns 1 if there are no actions in
-        /// <see cref="AgendaAgendaItem.MeetingActions"/> yet.
+        /// <see cref="AgendaAgendaItem.AgendaActions"/> yet.
         /// </summary>
         [TestMethod]
         public void GetNextActionPosition_NoActions_One()
@@ -80,28 +80,28 @@ namespace Nato.Cms.Domain.Models.Tests
 
             // Get an agenda item and ensure that there are no associated actions.
             var agendaItem = AgendaItemModels.GetValidAgendaItem();
-            agendaItem.MeetingActions = new List<AgendaAction>();
+            agendaItem.AgendaActions = new List<AgendaAction>();
 
             Assert.AreEqual(firstPosition, agendaItem.GetNextActionPosition());
         }
 
         /// <summary>
         /// Ensures <see cref="AgendaAgendaItem.GetNextActionPosition"/> returns the next number if there are existing
-        /// actions in <see cref="AgendaAgendaItem.MeetingActions"/>.
+        /// actions in <see cref="AgendaAgendaItem.AgendaActions"/>.
         /// </summary>
         [TestMethod]
         public void GetNextActionPosition_ExistingActions_NextNumber()
         {
             // Get an agenda item and ensure that there are no associated actions to start with.
             var agendaItem = AgendaItemModels.GetValidAgendaItem();
-            agendaItem.MeetingActions = new List<AgendaAction>();
+            agendaItem.AgendaActions = new List<AgendaAction>();
 
             // Loop over multiple actions to ensure that the next number is always returned.
             for (var actionCount = 1; actionCount < 10; actionCount++)
             {
                 var highestAction = AgendaActionModels.GetValidAgendaAction();
                 highestAction.Position = actionCount;
-                agendaItem.MeetingActions.Add(highestAction);
+                agendaItem.AgendaActions.Add(highestAction);
 
                 var expectedNextActionPosition = actionCount + 1;
                 var nextActionPosition = agendaItem.GetNextActionPosition();

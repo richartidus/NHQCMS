@@ -172,14 +172,14 @@ namespace Nato.Cms.App.Web.Controllers
                     foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
                     {
                         // Do we have any references for the agenda item?
-                        if (agendaItem.References.Any())
+                        if (agendaItem.AgendaReferences.Any())
                         {
                             // Create the reference folder for the agenda item.
                             var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{agendaSectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
                             zipFile.CreateDirectory(referenceFolder);
 
                             // Add each agenda item reference to the zip file.
-                            foreach (var reference in agendaItem.References.OrderBy(r => r.Position))
+                            foreach (var reference in agendaItem.AgendaReferences.OrderBy(r => r.Position))
                             {
                                 if (reference.Revision.PublishedFile != null)
                                 {
@@ -223,7 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
                         else
                         {
                             var agendaActionItem = response.ActionItem as AgendaActionItem;
-                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
                         }
 
                         // Add the response to the reference folder.

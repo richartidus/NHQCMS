@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             // Get an agenda agenda item and ensure it has no actions for the test.
             var validAgendaAgendaItem = AgendaItemModels.GetValidAgendaItem();
-            validAgendaAgendaItem.MeetingActions = new List<AgendaAction>();
+            validAgendaAgendaItem.AgendaActions = new List<AgendaAction>();
 
             // Build the view model.
             var viewModel = new AgendaActionPartialViewModel(validAgendaAgendaItem);
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             const int expectedAgendaActionId = 99999;
 
             var agendaAgendaItemWithActions = AgendaItemModels.GetValidAgendaItem();
-            agendaAgendaItemWithActions.MeetingActions = new List<AgendaAction>
+            agendaAgendaItemWithActions.AgendaActions = new List<AgendaAction>
             {
                 AgendaActionModels.GetValidAgendaAction(expectedAgendaActionId)
             };
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             // Add the actions to the item, ensuring the order is still wrong.
             var agendaAgendaItemWithActions = AgendaItemModels.GetValidAgendaItem();
-            agendaAgendaItemWithActions.MeetingActions = new List<AgendaAction> { actionA, actionB };
+            agendaAgendaItemWithActions.AgendaActions = new List<AgendaAction> { actionA, actionB };
 
             // Create the view model.
             var viewModel = new AgendaActionPartialViewModel(agendaAgendaItemWithActions);

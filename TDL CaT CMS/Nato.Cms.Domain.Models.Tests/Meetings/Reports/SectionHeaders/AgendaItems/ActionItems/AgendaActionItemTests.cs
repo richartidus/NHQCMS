@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
             var expectedString =
-                $"{actionItem.AgendaItem.Section_Header.Agenda.Meeting.Number:D2}/{actionItem.Number:D2}";
+                $"{actionItem.AgendaItem.AgendaSectionHeader.Agenda.Meeting.Number:D2}/{actionItem.Number:D2}";
 
             var formattedNumber = actionItem.FormattedNumber;
 

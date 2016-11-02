@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             agendaActionToUpdate.Position = 2;
 
             // Assign the actions to the agenda item so the navigation properties knows of them.
-            parentAgendaItem.MeetingActions = new List<AgendaAction>
+            parentAgendaItem.AgendaActions = new List<AgendaAction>
             {
                 agendaActionToDelete,
                 agendaActionToUpdate
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
 
             // Create a mock repository using the items above.
             var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
-                GenericRepository<AgendaAction>, AgendaAction>(parentAgendaItem.MeetingActions);
+                GenericRepository<AgendaAction>, AgendaAction>(parentAgendaItem.AgendaActions);
 
             // Create a unit of work using the repository, and create the service with it.
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
@@ -128,7 +128,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             agendaActionToUpdate.Position = 2;
 
             // Assign the actions to the agenda item so the navigation properties knows of them.
-            parentAgendaItem.MeetingActions = new List<AgendaAction>
+            parentAgendaItem.AgendaActions = new List<AgendaAction>
             {
                 agendaActionToDelete,
                 agendaActionToUpdate
@@ -136,7 +136,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
 
             // Create a mock repository using the items above.
             var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
-                GenericRepository<AgendaAction>, AgendaAction>(parentAgendaItem.MeetingActions);
+                GenericRepository<AgendaAction>, AgendaAction>(parentAgendaItem.AgendaActions);
 
             // Create a mock transaction and add it to the repository so we can verify Rollback was called.
             var mockTransaction = new Mock<ITransaction>();

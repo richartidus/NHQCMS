@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         private void ReduceHigherPositions(AgendaAction actionBeingRemoved)
         {
             // Get all agenda actions in the same agenda item which have a higher position than the one passed in.
-            var higherActions = actionBeingRemoved.AgendaItem.MeetingActions.Where(agendaAction =>
+            var higherActions = actionBeingRemoved.AgendaItem.AgendaActions.Where(agendaAction =>
                 agendaAction.Position > actionBeingRemoved.Position);
 
             // Reduce the position of each higher action by one and save.

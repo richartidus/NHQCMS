@@ -133,11 +133,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var json = new JavaScriptSerializer();
 
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
+            var agendaSectionHeader = new AgendaSectionHeader(8);
             var testInputData = new List<AgendaAgendaItem>
             {
-                new AgendaAgendaItem { Position = 1, SectionHeaderId = 8, Name = "a" },
-                new AgendaAgendaItem { Position = 3, SectionHeaderId = 8, Name = "a" },
-                new AgendaAgendaItem { Position = 2, SectionHeaderId = 8, Name = "a" }
+                new AgendaAgendaItem { Position = 1, AgendaSectionHeader = agendaSectionHeader, Name = "a" },
+                new AgendaAgendaItem { Position = 3, AgendaSectionHeader = agendaSectionHeader, Name = "a" },
+                new AgendaAgendaItem { Position = 2, AgendaSectionHeader = agendaSectionHeader, Name = "a" }
             };
 
             var expected =
