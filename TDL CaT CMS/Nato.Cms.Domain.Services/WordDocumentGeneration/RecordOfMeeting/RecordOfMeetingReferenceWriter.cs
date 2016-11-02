@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             if (string.IsNullOrEmpty(reportReference.Comments) == false)
             {
                 // Add the default comment title.
-                referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.Report_Section_Header.Report.Meeting.Group.Name}:"));
+                referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.Report_Section_Header.Record.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
                 var commentParagraphs = reportReference.Comments.Split(new[] { "\n" }, StringSplitOptions.None);

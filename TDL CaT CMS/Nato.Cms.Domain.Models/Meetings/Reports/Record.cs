@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         /// <summary>
         /// Gets or sets the <see cref="RecordSectionHeader"/>s associated to the <see cref="Record"/>.
         /// </summary>
-        public virtual ICollection<RecordSectionHeader> ReportSectionHeaders { get; set; }
+        public virtual ICollection<RecordSectionHeader> RecordSectionHeaders { get; set; }
 
         /// <summary>
         /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to
@@ -53,8 +53,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         {
             var nextActionItemNumber = StartingRecordActionItemNumber;
 
-            var allRecordActionItems = ReportSectionHeaders
-                .SelectMany(reportSectionHeader => reportSectionHeader.ReportAgendaItems
+            var allRecordActionItems = RecordSectionHeaders
+                .SelectMany(reportSectionHeader => reportSectionHeader.RecordAgendaItems
                     .SelectMany(reportAgendaItem => reportAgendaItem.RecordActionItems));
 
             var itemsRaisedAtSameMeeting = allRecordActionItems

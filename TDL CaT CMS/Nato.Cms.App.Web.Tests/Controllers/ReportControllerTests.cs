@@ -31,18 +31,19 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
+            var record = new Record(1)
+            {
+                Meeting = MeetingModels.GetValidMeeting(8)
+            };
             var listOfReports = new List<Record>()
             {
-                new Record(1)
-                {
-                    Meeting = MeetingModels.GetValidMeeting(8)
-                }
+               record
             };
             var listOfReportSectionHeaders = new List<RecordSectionHeader>
             {
                 new RecordSectionHeader(2)
                 {
-                    ReportId = 1,
+                    Record = record,
                     Name = "Section Header",
                     Position = 2
                 }

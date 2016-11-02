@@ -27,32 +27,32 @@
         </div>
 
         var agendaSectionHeaderCount = 0;
-        var agendaItemCount = 0;
+        var agendaAgendaItemCount = 0;
 
         foreach (var agendaSectionHeader in Model.AgendaSectionHeaders.OrderBy(s => s.Position))
         {
             agendaSectionHeaderCount++;
-            agendaItemCount = 0;
+            agendaAgendaItemCount = 0;
 
             <h2>
                 <span class="indent">@agendaSectionHeaderCount</span>
                 @agendaSectionHeader.Name
             </h2>
 
-            foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
+            foreach (var agendaAgendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
             {
-                agendaItemCount++;
+                agendaAgendaItemCount++;
 
                 <h3>
-                    <span class="indent">@agendaSectionHeaderCount.@agendaItemCount</span>
-                    @agendaItem.Name
+                    <span class="indent">@agendaSectionHeaderCount.@agendaAgendaItemCount</span>
+                    @agendaAgendaItem.Name
                 </h3>
 
-                if (agendaItem.References.Any())
+                if (agendaAgendaItem.References.Any())
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in agendaItem.References.OrderBy(agendaReference => agendaReference.Position))
+                        @foreach (var reference in agendaAgendaItem.References.OrderBy(agendaReference => agendaReference.Position))
                         {
                             var referenceClasses = "";
                             if (reference.IsInitialRaising)
@@ -67,20 +67,20 @@
                     </ol>
                 }
 
-                if (agendaItem.MeetingActions.Any() || agendaItem.AgendaActionItems.Any())
+                if (agendaAgendaItem.MeetingActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in agendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
+                        @foreach (var action in agendaAgendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
                         {
                             <li>
                                 @action.Description
                             </li>
                         }
 
-                        @if (agendaItem.AgendaActionItems.Any())
+                        @if (agendaAgendaItem.AgendaActionItems.Any())
                         {
-                            foreach (var actionItem in agendaItem.AgendaActionItems)
+                            foreach (var actionItem in agendaAgendaItem.AgendaActionItems)
                             {
                                 var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
                                 var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";

@@ -29,11 +29,11 @@ namespace Nato.Cms.Domain.Models.Tests
 
             // Create a section header and ensure it has only the agenda item above in it.
             var recordSectionHeader = ReportSectionHeaderModels.GetValidReportSectionHeader();
-            recordSectionHeader.ReportAgendaItems = new [] { recordAgendaItem };
+            recordSectionHeader.RecordAgendaItems = new [] { recordAgendaItem };
 
             // Create the report and assign the only section header to it.
             var report = ReportModels.GetValidReport();
-            report.ReportSectionHeaders = new[] { recordSectionHeader };
+            report.RecordSectionHeaders = new[] { recordSectionHeader };
 
             var nextActionItemNumber = report.GetNextRecordActionItemNumber(report.Meeting);
 
@@ -53,11 +53,11 @@ namespace Nato.Cms.Domain.Models.Tests
 
             // Create a section header and ensure it has only the agenda item above in it.
             var recordSectionHeader = ReportSectionHeaderModels.GetValidReportSectionHeader();
-            recordSectionHeader.ReportAgendaItems = new[] { recordAgendaItem };
+            recordSectionHeader.RecordAgendaItems = new[] { recordAgendaItem };
 
             // Create the report and assign the only section header to it.
             var report = ReportModels.GetValidReport();
-            report.ReportSectionHeaders = new[] { recordSectionHeader };
+            report.RecordSectionHeaders = new[] { recordSectionHeader };
 
             // Loop over multiple action items to ensure that the next number is always returned.
             for (var actionItemCount = 1; actionItemCount < 10; actionItemCount++)

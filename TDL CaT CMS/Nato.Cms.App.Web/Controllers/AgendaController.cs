@@ -889,7 +889,7 @@ namespace Nato.Cms.App.Web.Controllers
                 // Create the record section header (that carries out the agenda section header).
                 var recordSectionHeader = new RecordSectionHeader
                 {
-                    Report = record,
+                    Record = record,
                     Name = agendaSectionHeader.Name,
                     Position = agendaSectionHeader.Position,
                     AddToNextAgenda = true

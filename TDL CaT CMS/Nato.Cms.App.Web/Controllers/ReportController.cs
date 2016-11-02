@@ -790,8 +790,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (report != null)
             {
-                report.ReportSectionHeaders = GetRepository<RecordSectionHeader>()
-                    .Get(sh => sh.ReportId == report.Id)
+                report.RecordSectionHeaders = GetRepository<RecordSectionHeader>()
+                    .Get(sh => sh.Record.Id == report.Id)
                     .ToList();
             }
 
@@ -809,7 +809,7 @@ namespace Nato.Cms.App.Web.Controllers
             var reportSectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
             if (report != null)
             {
-                var sectionHeaders = report.ReportSectionHeaders;
+                var sectionHeaders = report.RecordSectionHeaders;
                 foreach (var sectionheader in sectionHeaders)
                 {
                     reportSectionHeaderViewModel.Add(
@@ -850,11 +850,13 @@ namespace Nato.Cms.App.Web.Controllers
         private RecordSectionHeader ConvertSectionHeaderToDomainModel(
             ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
+            var record = GetRepository<Record>().Get(reportSectionHeaderViewModel.ReportId);
+
             var sectionHeader = new RecordSectionHeader(reportSectionHeaderViewModel.Id)
             {
                 Name = reportSectionHeaderViewModel.Name,
                 Position = reportSectionHeaderViewModel.Position,
-                ReportId = reportSectionHeaderViewModel.ReportId
+                Record = record
             };
             return sectionHeader;
         }
@@ -1173,7 +1175,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (setting)
             {
-                foreach (var agendaItem in sectionHeader.ReportAgendaItems)
+                foreach (var agendaItem in sectionHeader.RecordAgendaItems)
                 {
                     agendaItem.IsDeleted = true;
                     MarkActionsAsDeleted(agendaItem);

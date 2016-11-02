@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
             return new Record(id)
             {
                 Meeting = MeetingModels.GetValidMeeting(),
-                ReportSectionHeaders = new List<RecordSectionHeader>()
+                RecordSectionHeaders = new List<RecordSectionHeader>()
             };
         }
     }

@@ -59,57 +59,57 @@
             <h1>@DateTimeExtensions.FormattedDateRange(Model.Meeting.Start, Model.Meeting.End)</h1>
         </div>
 
-        var sectionHeaderCount = 0;
-        var agendaItemCount = 0;
+        var recordSectionHeaderCount = 0;
+        var recordAgendaItemCount = 0;
 
-        foreach (var sectionHeader in Model.ReportSectionHeaders.OrderBy(s => s.Position))
+        foreach (var recordSectionHeader in Model.RecordSectionHeaders.OrderBy(s => s.Position))
         {
-            sectionHeaderCount++;
-            agendaItemCount = 0;
+            recordSectionHeaderCount++;
+            recordAgendaItemCount = 0;
 
             var sectionHeaderClasses = "";
-            if (sectionHeader.AllDiscussed)
+            if (recordSectionHeader.AllDiscussed)
             {
                 sectionHeaderClasses += $" {DiscussedCssClass}";
             }
-            if (sectionHeader.IsDeleted)
+            if (recordSectionHeader.IsDeleted)
             {
                 sectionHeaderClasses += $" {DeletedCssClass}";
             }
 
             <h2 class="@sectionHeaderClasses">
-                <span class="indent">@sectionHeaderCount</span>
-                @sectionHeader.Name
+                <span class="indent">@recordSectionHeaderCount</span>
+                @recordSectionHeader.Name
             </h2>
 
-            @PopulateComment(sectionHeader.FreeText)
+            @PopulateComment(recordSectionHeader.FreeText)
 
-            foreach (var agendaItem in sectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
+            foreach (var recordAgendaItem in recordSectionHeader.RecordAgendaItems.OrderBy(a => a.Position))
             {
-                agendaItemCount++;
+                recordAgendaItemCount++;
 
                 var agendaItemClasses = "";
-                if (agendaItem.AllDiscussed)
+                if (recordAgendaItem.AllDiscussed)
                 {
                     agendaItemClasses += $" {DiscussedCssClass}";
                 }
-                    if (agendaItem.IsDeleted)
-                    {
-                        agendaItemClasses += $" {DeletedCssClass}";
-                    }
+                if (recordAgendaItem.IsDeleted)
+                {
+                    agendaItemClasses += $" {DeletedCssClass}";
+                }
 
                 <h3 class="@agendaItemClasses">
-                    <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
-                    @agendaItem.Name
+                    <span class="indent">@recordSectionHeaderCount.@recordAgendaItemCount</span>
+                    @recordAgendaItem.Name
                 </h3>
 
-                @PopulateComment(agendaItem.FreeText)
+                @PopulateComment(recordAgendaItem.FreeText)
 
-                if (agendaItem.ReportReferences.Any())
+                if (recordAgendaItem.ReportReferences.Any())
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in agendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
+                        @foreach (var reference in recordAgendaItem.ReportReferences.OrderBy(reportReference => reportReference.Position))
                         {
                             var referenceClasses = "";
                             if (reference.State == AgendaItemElementState.Closed)
@@ -130,11 +130,11 @@
                     </ol>
                 }
 
-                if (agendaItem.ReportActions.Any() || agendaItem.RecordActionItems.Any())
+                if (recordAgendaItem.ReportActions.Any() || recordAgendaItem.RecordActionItems.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in agendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
+                        @foreach (var action in recordAgendaItem.ReportActions.OrderBy(recordAction => recordAction.Position))
                         {
                             var actionClasses = BoldCssClass;
                             if (action.Discussed)
@@ -157,9 +157,9 @@
                             @PopulateComment(action.Comments)
                         }
 
-                        @if (agendaItem.RecordActionItems.Any())
+                        @if (recordAgendaItem.RecordActionItems.Any())
                         {
-                            foreach (var actionItem in agendaItem.RecordActionItems)
+                            foreach (var actionItem in recordAgendaItem.RecordActionItems)
                             {
                                 var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
                                 var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";

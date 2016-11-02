@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the <see cref="Meeting"/> that the <see cref="RecordActionItem"/> will be associated with.
         /// </summary>
-        protected override Meeting Meeting => _reportAgendaItem.Report_Section_Header.Report.Meeting;
+        protected override Meeting Meeting => _reportAgendaItem.Report_Section_Header.Record.Meeting;
 
         /// <summary>
         /// Sets the <see cref="ReportAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.

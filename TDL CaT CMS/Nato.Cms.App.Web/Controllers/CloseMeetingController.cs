@@ -194,7 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Agenda>().Save(agenda);
 
             // For each record section header that is still open...
-            foreach (var recordSectionHeader in recordOfMeeting.ReportSectionHeaders
+            foreach (var recordSectionHeader in recordOfMeeting.RecordSectionHeaders
                 .Where(recordSectionHeader => recordSectionHeader.AddToNextAgenda == true))
             {
                 // Create the agenda section header (that carries out the record section header).
@@ -207,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<AgendaSectionHeader>().Save(agendaSectionHeader);
 
                 // For each record agenda item that is still open...
-                foreach (var recordAgendaItem in recordSectionHeader.ReportAgendaItems
+                foreach (var recordAgendaItem in recordSectionHeader.RecordAgendaItems
                     .Where(recordAgendaItem => recordAgendaItem.AddToNextAgenda == true))
                 {
                     // Create the agenda agenda item (that carries out the record agenda item).
@@ -486,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool AreAllMeetingActionsDiscussed(int meetingId)
         {
             return GetRepository<ReportAgendaItem>()
-                .Get(r => r.Report_Section_Header.Report.Meeting.Id == meetingId)
+                .Get(r => r.Report_Section_Header.Record.Meeting.Id == meetingId)
                 .Any(a => a.AllDiscussed == false) == false;
         }
 

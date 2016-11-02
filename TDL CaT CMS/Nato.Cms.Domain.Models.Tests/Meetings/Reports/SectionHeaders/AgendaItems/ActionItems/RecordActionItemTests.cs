@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
             var expectedString =
-                $"{actionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Number:D2}/{actionItem.Number:D2}";
+                $"{actionItem.ReportAgendaItem.Report_Section_Header.Record.Meeting.Number:D2}/{actionItem.Number:D2}";
 
             var formattedNumber = actionItem.FormattedNumber;
 

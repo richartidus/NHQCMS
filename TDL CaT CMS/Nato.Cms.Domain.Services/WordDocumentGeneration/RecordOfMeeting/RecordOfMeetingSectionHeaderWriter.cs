@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             if (string.IsNullOrEmpty(reportSectionHeader.FreeText) == false)
             {
                 // Add the default comment title.
-                sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportSectionHeader.Report.Meeting.Group.Name}:"));
+                sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportSectionHeader.Record.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
                 var freeTextParagraphs = reportSectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);

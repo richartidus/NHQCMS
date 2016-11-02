@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
     /// <summary>
-    /// A <see cref="RecordSectionHeader"/> that has been raised within an <see cref="Record"/>.
+    /// A <see cref="RecordSectionHeader"/> that has been raised within an <see cref="Reports.Record"/>.
     /// </summary>
     public class RecordSectionHeader : DataStoreEntityBase
     {
@@ -39,7 +38,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="RecordSectionHeader"/> within the <see cref="Record"/>.
+        /// Gets or sets the position of the <see cref="RecordSectionHeader"/> within the <see cref="Reports.Record"/>.
         /// </summary>
         public int Position
         {
@@ -102,24 +101,18 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         public bool AddToNextAgenda { get; set; }
 
         /// <summary>
-        /// The PK of the Report.
-        /// </summary>
-        [ForeignKey("Report")]
-        public int ReportId { get; set; }
-
-        /// <summary>
         /// Gets or sets the <see cref="Record"/> the <see cref="RecordSectionHeader"/> was raised against.
         /// </summary>
-        public virtual Record Report { get; set; }
+        public virtual Record Record { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="ReportAgendaItem"/>s associated to the <see cref="RecordSectionHeader"/>.
         /// </summary>
-        public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
+        public virtual ICollection<ReportAgendaItem> RecordAgendaItems { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether all <see cref="ReportAgendaItem"/>s have been discussed.
         /// </summary>
-        public bool AllDiscussed => ReportAgendaItems.All(reportAgendaItem => reportAgendaItem.AllDiscussed);
+        public bool AllDiscussed => RecordAgendaItems.All(reportAgendaItem => reportAgendaItem.AllDiscussed);
     }
 }

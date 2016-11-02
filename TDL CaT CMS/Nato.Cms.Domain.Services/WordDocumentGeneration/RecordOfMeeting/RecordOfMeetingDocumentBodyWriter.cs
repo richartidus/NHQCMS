@@ -69,9 +69,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             _wordDocument = wordDocument;
 
             // Write each section, ordered by position.
-            foreach (var section in meeting.RecordOfMeeting.ReportSectionHeaders.OrderBy(s => s.Position))
+            foreach (var recordSectionHeader in meeting.RecordOfMeeting.RecordSectionHeaders.OrderBy(s => s.Position))
             {
-                WriteSectionHeaderWithSubContent(section);
+                WriteSectionHeaderWithSubContent(recordSectionHeader);
             }
 
             _wordDocument.SetDocumentPageProperties();
@@ -91,9 +91,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             }
 
             // Write the section agenda items, ordered by position.
-            foreach (var agendaItem in recordSectionHeader.ReportAgendaItems.OrderBy(a => a.Position))
+            foreach (var recordAgendaItem in recordSectionHeader.RecordAgendaItems.OrderBy(a => a.Position))
             {
-                WriteAgendaItemWithSubContent(agendaItem);
+                WriteAgendaItemWithSubContent(recordAgendaItem);
             }
         }
 

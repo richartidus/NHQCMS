@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
         {
             return new RecordSectionHeader(id)
             {
-                Report = ReportModels.GetValidReport()
+                Record = ReportModels.GetValidReport()
             };
         }
     }

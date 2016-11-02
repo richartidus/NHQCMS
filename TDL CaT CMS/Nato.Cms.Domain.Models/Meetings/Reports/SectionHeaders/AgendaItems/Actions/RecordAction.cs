@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
         /// </summary>
-        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
+        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Record.Meeting;
 
         /// <summary>
         /// Gets or sets the status of the action.

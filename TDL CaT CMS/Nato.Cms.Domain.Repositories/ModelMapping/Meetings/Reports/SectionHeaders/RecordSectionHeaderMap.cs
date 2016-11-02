@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
                 .IsRequired()
                 .HasMaxLength(MeetingManagementConstants.MaximumLength);
 
-            HasRequired(recordSectionHeader => recordSectionHeader.Report);
+            HasRequired(recordSectionHeader => recordSectionHeader.Record);
 
             Property(recordSectionHeader => recordSectionHeader.IsDeleted)
                 .IsRequired();
