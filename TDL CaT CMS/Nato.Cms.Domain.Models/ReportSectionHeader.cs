@@ -2,82 +2,90 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// This Model extends the SectionHeader Model as functionality is added to the model in the Report.
+    /// A <see cref="ReportSectionHeader"/> that has been raised within an <see cref="Record"/>.
     /// </summary>
     public class ReportSectionHeader : DataStoreEntityBase
     {
         /// <summary>
-        /// Member variable for <see cref="Name"/>
+        /// Member variable for <see cref="Position"/>.
         /// </summary>
-        private string m_Name = string.Empty;
-
-        protected ReportSectionHeader()
-        {
-        }
+        private int _position;
 
         /// <summary>
-        /// Overloaded when we want to update an existing entity in the database.
+        /// Member variable for <see cref="Name"/>
         /// </summary>
-        /// <param name="Id">The Id of the entity that we want to update within the database.</param>
+        private string _name;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReportSectionHeader"/> class.
+        /// </summary>
+        /// <param name="id">Database ID for the action.</param>
         public ReportSectionHeader(int Id = default(int))
             : base(Id)
         {
         }
 
         /// <summary>
-        /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
-        /// the item will still appear on the view in the Report (but shown as striked through).
+        /// Initializes a new instance of the <see cref="ReportSectionHeader"/> class.
         /// </summary>
-        public bool IsDeleted { get; set; }
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
+        protected ReportSectionHeader()
+        {
+        }
 
         /// <summary>
-        /// The name of the Section Header(s) as visible in the drop down menu on the view.
-        /// Throws:
-        ///         ArgumentNullException on null values of m_Name.
-        ///         ArgumentException on empty string values of m_Name.
+        /// Gets or sets the position of the <see cref="ReportSectionHeader"/> within the <see cref="Record"/>.
+        /// </summary>
+        public int Position
+        {
+            get
+            {
+                return _position;
+            }
+
+            set
+            {
+                if (value <= 0)
+                {
+                    throw new ModelInvalidException(
+                        nameof(Position),
+                        $"{nameof(Position)} must be a positive non-zero number.");
+                }
+
+                _position = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the name of the <see cref="ReportSectionHeader"/>.
         /// </summary>
         public string Name
         {
             get
             {
-                // Fetch the private member and return it.
-                return m_Name;
+                return _name;
             }
 
             set
             {
-                // Make sure that we are actually being passed a value.
-                if (value == null)
-                {
-                    throw new ArgumentNullException("Name");
-                }
-
-                // Check If the string is being accessed without first being set.
+                // Ensure a non-blank value has been provided.
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException("Name");
+                    throw new ArgumentException($"{nameof(Name)} cannot be empty.", nameof(Name));
                 }
 
-                // Get rid of the white space from the start and end of the input data.
+                // Trim any white-space from the value.
                 value = value.Trim();
-                if (value.Count() > 256)
-                {
-                    throw new ArgumentOutOfRangeException("Name");
-                }
 
-                m_Name = value; // If all is good, return the value.
+                _name = value;
             }
         }
-
-        /// <summary>
-        /// The relative position that the <see cref="Name"/> will appear in the drop down list on the view.
-        /// </summary>
-        public int Position { get; set; }
 
         /// <summary>
         /// Free text is for storing notes for a given section.
@@ -85,7 +93,12 @@ namespace Nato.Cms.Domain.Models
         public string FreeText { get; set; }
 
         /// <summary>
-        /// If this is checked, the item will be added to the next meeting agenda.
+        /// Gets or sets a value indicating whether this is to be carried into the next Meeting Agenda.
+        /// </summary>
+        public bool IsDeleted { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the item will be added to the next meeting agenda.
         /// </summary>
         public bool AddToNextAgenda { get; set; }
 
@@ -96,15 +109,12 @@ namespace Nato.Cms.Domain.Models
         public int ReportId { get; set; }
 
         /// <summary>
-        /// A Section Header belongs to a Report. A report can have many Section Headers.
+        /// Gets or sets the <see cref="Record"/> the <see cref="ReportSectionHeader"/> was raised against.
         /// </summary>
         public virtual Record Report { get; set; }
 
-        ///// Methods and members for access data below: /////
-
         /// <summary>
-        /// A Report Agenda Item belongs to a Report Section Header.
-        /// A Section Header can have many Agenda Items.
+        /// Gets or sets the <see cref="ReportAgendaItem"/>s associated to the <see cref="ReportSectionHeader"/>.
         /// </summary>
         public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
 
