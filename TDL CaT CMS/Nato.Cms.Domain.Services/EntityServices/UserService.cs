@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     user.FirstName.Contains(searchTerm) ||
                     user.LastName.Contains(searchTerm) ||
                     user.NatoRankTitle.Name.Contains(searchTerm) ||
-                    user.Nationality.Name.Contains(searchTerm));
+                    user.Nationality.Abbreviation.Contains(searchTerm));
 
                 // Remove the term since it has now been added to the query.
                 searchParts.RemoveAt(0);
