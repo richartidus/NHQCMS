@@ -17,6 +17,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         IEnumerable<ICalendarEvent> GetCalendarEvents(User user);
 
         /// <summary>
+        /// Retrieves the <see cref="ICalendarEvent"/>, using the provided event and type.
+        /// </summary>
+        /// <param name="eventId">Id of the <see cref="ICalendarEvent"/>.</param>
+        /// <param name="eventScope">Event Scope of the <see cref="ICalendarEvent"/>.</param>
+        /// <param name="user">The user attempting to retrieve the event.</param>
+        /// <returns>Retrieved calendar event.</returns>
+        ICalendarEvent GetCalendarEvent(int eventId, CalendarEventScope eventScope, User user);
+
+        /// <summary>
         /// Creates the calendar event.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to create.</param>

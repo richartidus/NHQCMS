@@ -64,6 +64,26 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Retrieve an individual <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="ICalendarEvent"/> to retrieve with.</param>
+        /// <param name="user"><see cref="User"/> that is retrieving the event.</param>
+        /// <returns><see cref="ICalendarEvent"/>, retrieved via its Id.</returns>
+        private ICalendarEvent GetMeetingEvent(int id, User user)
+        {
+            var groupsToSearch = user.GetActiveGroups();
+            var meeting = groupsToSearch.SelectMany(group => group.Meetings)
+                .FirstOrDefault(meetingSearched => meetingSearched.Id == id);
+
+            if (meeting == null)
+            {
+                throw new CalendarEventNotFoundException("Calendar Event not found.");
+            }
+
+            return new MeetingCalendarEvent(meeting);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
