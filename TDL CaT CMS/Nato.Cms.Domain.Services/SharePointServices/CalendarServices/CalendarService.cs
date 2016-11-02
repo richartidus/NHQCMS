@@ -47,6 +47,30 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Retrieve the <see cref="ICalendarEvent"/> from it's <see cref="ICalendarEvent.Id"/> property.
+        /// </summary>
+        /// <param name="eventId">Id of the event to retrieve.</param>
+        /// <param name="eventScope">Scope of the event to retrieve.</param>
+        /// <param name="user">User to retrieve event for.</param>
+        /// <returns>The requested <see cref="ICalendarEvent"/>.</returns>
+        /// <exception cref="CalendarEventNotFoundException">Thrown if the event could not be found.</exception>
+        public ICalendarEvent GetCalendarEvent(int eventId, CalendarEventScope eventScope, User user)
+        {
+            var calendarEvent = default(ICalendarEvent);
+
+            // Figure out if it is a Meeting event or a Calendar event, via its scope.
+            if (eventScope == CalendarEventScope.Nato)
+            {
+                calendarEvent = _calendarHandler.GetEvent(eventId);
+            }
+            else
+            {
+                calendarEvent = GetMeetingEvent(eventId, user);
+            }
+
+            return calendarEvent;
+        }
+
         /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
         /// </summary>
         /// <param name="user"></param>
