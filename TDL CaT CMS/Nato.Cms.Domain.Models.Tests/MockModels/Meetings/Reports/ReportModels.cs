@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
 {
@@ -18,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
             return new Record(id)
             {
                 Meeting = MeetingModels.GetValidMeeting(),
-                ReportSectionHeaders = new List<ReportSectionHeader>()
+                ReportSectionHeaders = new List<RecordSectionHeader>()
             };
         }
     }

@@ -237,7 +237,7 @@
     <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\RecordMap.cs" />
-    <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\RecordSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoBodyMap.cs" />
     <Compile Include="ModelMapping\DocumentOwnerMap.cs" />

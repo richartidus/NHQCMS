@@ -3,14 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Meetings.Reports;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
     /// <summary>
-    /// A <see cref="ReportSectionHeader"/> that has been raised within an <see cref="Record"/>.
+    /// A <see cref="RecordSectionHeader"/> that has been raised within an <see cref="Record"/>.
     /// </summary>
-    public class ReportSectionHeader : DataStoreEntityBase
+    public class RecordSectionHeader : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -23,24 +22,24 @@ namespace Nato.Cms.Domain.Models
         private string _name;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportSectionHeader"/> class.
+        /// Initializes a new instance of the <see cref="RecordSectionHeader"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>
-        public ReportSectionHeader(int Id = default(int))
-            : base(Id)
+        public RecordSectionHeader(int id = default(int))
+            : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportSectionHeader"/> class.
+        /// Initializes a new instance of the <see cref="RecordSectionHeader"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected ReportSectionHeader()
+        protected RecordSectionHeader()
         {
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="ReportSectionHeader"/> within the <see cref="Record"/>.
+        /// Gets or sets the position of the <see cref="RecordSectionHeader"/> within the <see cref="Record"/>.
         /// </summary>
         public int Position
         {
@@ -63,7 +62,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the name of the <see cref="ReportSectionHeader"/>.
+        /// Gets or sets the name of the <see cref="RecordSectionHeader"/>.
         /// </summary>
         public string Name
         {
@@ -109,12 +108,12 @@ namespace Nato.Cms.Domain.Models
         public int ReportId { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Record"/> the <see cref="ReportSectionHeader"/> was raised against.
+        /// Gets or sets the <see cref="Record"/> the <see cref="RecordSectionHeader"/> was raised against.
         /// </summary>
         public virtual Record Report { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportAgendaItem"/>s associated to the <see cref="ReportSectionHeader"/>.
+        /// Gets or sets the <see cref="ReportAgendaItem"/>s associated to the <see cref="RecordSectionHeader"/>.
         /// </summary>
         public virtual ICollection<ReportAgendaItem> ReportAgendaItems { get; set; }
 

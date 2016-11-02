@@ -1,10 +1,11 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Filters.GroupResolver
 {
     /// <summary>
-    /// Gets the <see cref="Group"/> from a <see cref="ReportSectionHeader"/>.
+    /// Gets the <see cref="Group"/> from a <see cref="RecordSectionHeader"/>.
     /// </summary>
     internal class ReportSectionHeaderResolver : BaseGroupResolver
     {
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var reportSectionHeader = UnitOfWork.GetRepository<ReportSectionHeader>().Get(sourceObjectId);
+            var reportSectionHeader = UnitOfWork.GetRepository<RecordSectionHeader>().Get(sourceObjectId);
             return reportSectionHeader.Report.Meeting.Group;
         }
     }

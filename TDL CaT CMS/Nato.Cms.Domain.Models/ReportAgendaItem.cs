@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -101,7 +101,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// An Agenda Item has many Section Headers.
         /// </summary>
-        public virtual ReportSectionHeader Report_Section_Header { get; set; }
+        public virtual RecordSectionHeader Report_Section_Header { get; set; }
 
         /// <summary>
         /// An Agenda Item can have many Report References.

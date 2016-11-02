@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports
@@ -38,9 +39,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportSectionHeader"/>s associated to the <see cref="Record"/>.
+        /// Gets or sets the <see cref="RecordSectionHeader"/>s associated to the <see cref="Record"/>.
         /// </summary>
-        public virtual ICollection<ReportSectionHeader> ReportSectionHeaders { get; set; }
+        public virtual ICollection<RecordSectionHeader> ReportSectionHeaders { get; set; }
 
         /// <summary>
         /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to

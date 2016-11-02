@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -14,7 +15,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void Report_Section_Header_Name_Is_Trimmed()
         {
-            var reportSectionHeader = new ReportSectionHeader
+            var reportSectionHeader = new RecordSectionHeader
             {
                 Name = "   Example Name   "
             };

@@ -887,14 +887,14 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var agendaSectionHeader in meeting.Agenda.AgendaSectionHeaders)
             {
                 // Create the record section header (that carries out the agenda section header).
-                var recordSectionHeader = new ReportSectionHeader
+                var recordSectionHeader = new RecordSectionHeader
                 {
                     Report = record,
                     Name = agendaSectionHeader.Name,
                     Position = agendaSectionHeader.Position,
                     AddToNextAgenda = true
                 };
-                GetRepository<ReportSectionHeader>().Save(recordSectionHeader);
+                GetRepository<RecordSectionHeader>().Save(recordSectionHeader);
 
                 // For each agenda agenda item...
                 foreach (var agendaAgendaItem in agendaSectionHeader.AgendaAgendaItems)

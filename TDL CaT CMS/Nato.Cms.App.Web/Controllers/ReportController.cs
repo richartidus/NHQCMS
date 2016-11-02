@@ -25,6 +25,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -712,7 +713,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var sectionHeader = ConvertSectionHeaderToDomainModel(reportSectionHeaderViewModel);
-                GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                GetRepository<RecordSectionHeader>().Save(sectionHeader);
                 AddMeetingSectionHeaderToNextAgenda(sectionHeader.Id, reportSectionHeaderViewModel.NextAgenda);
                 returnable.Id = sectionHeader.Id;
                 returnable.Success = true;
@@ -789,7 +790,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (report != null)
             {
-                report.ReportSectionHeaders = GetRepository<ReportSectionHeader>()
+                report.ReportSectionHeaders = GetRepository<RecordSectionHeader>()
                     .Get(sh => sh.ReportId == report.Id)
                     .ToList();
             }
@@ -846,10 +847,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="reportSectionHeaderViewModel"></param>
         /// <returns></returns>
-        private ReportSectionHeader ConvertSectionHeaderToDomainModel(
+        private RecordSectionHeader ConvertSectionHeaderToDomainModel(
             ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
-            var sectionHeader = new ReportSectionHeader(reportSectionHeaderViewModel.Id)
+            var sectionHeader = new RecordSectionHeader(reportSectionHeaderViewModel.Id)
             {
                 Name = reportSectionHeaderViewModel.Name,
                 Position = reportSectionHeaderViewModel.Position,
@@ -898,7 +899,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var agendaItems = default(IEnumerable<ReportAgendaItemViewModel>);
 
-            var sectionHeader = GetRepository<ReportSectionHeader>()
+            var sectionHeader = GetRepository<RecordSectionHeader>()
                 .Get((reportSectionHeader) => reportSectionHeader.Id == viewModel.Id)
                 .FirstOrDefault();
 
@@ -1046,7 +1047,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var freetext = GetRepository<ReportSectionHeader>()
+                var freetext = GetRepository<RecordSectionHeader>()
                     .Get(ReportSectionHeader => ReportSectionHeader.Id == id)
                     .Select(rsh => rsh.FreeText).FirstOrDefault();
                 if (freetext == null)
@@ -1083,10 +1084,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var item = GetRepository<ReportSectionHeader>()
+                var item = GetRepository<RecordSectionHeader>()
                     .Get(reportSectionHeader => reportSectionHeader.Id == id).FirstOrDefault();
                 item.FreeText = content;
-                GetRepository<ReportSectionHeader>().Save(item);
+                GetRepository<RecordSectionHeader>().Save(item);
             }
         }
 
@@ -1139,7 +1140,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var sectionHeader = MarkSectionHeaderAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                GetRepository<RecordSectionHeader>().Save(sectionHeader);
                 returnable.Success = true;
             }
             catch (EntityNotFoundException ex)
@@ -1162,9 +1163,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <param name="setting"></param>
         /// <returns></returns>
-        private ReportSectionHeader MarkSectionHeaderAsStrikedThrough(int id, bool setting)
+        private RecordSectionHeader MarkSectionHeaderAsStrikedThrough(int id, bool setting)
         {
-            var sectionHeader = GetRepository<ReportSectionHeader>()
+            var sectionHeader = GetRepository<RecordSectionHeader>()
                 .Get(sh => sh.Id == id)
                 .FirstOrDefault();
 
@@ -1193,11 +1194,11 @@ namespace Nato.Cms.App.Web.Controllers
             var saveResult = new SaveResultViewModel();
             try
             {
-                var sectionHeader = GetRepository<ReportSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                var sectionHeader = GetRepository<RecordSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
                 if (sectionHeader != null)
                 {
                     sectionHeader.AddToNextAgenda = set;
-                    GetRepository<ReportSectionHeader>().Save(sectionHeader);
+                    GetRepository<RecordSectionHeader>().Save(sectionHeader);
                     saveResult.Success = true;
                 }
             }

@@ -69,7 +69,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new FileMap());
             modelBuilder.Configurations.Add(new RevisionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
-            modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
             modelBuilder.Configurations.Add(new ReportAgendaItemMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
@@ -111,6 +110,7 @@ namespace Nato.Cms.Domain.Repositories
 
             // Section Headers
             modelBuilder.Configurations.Add(new AgendaSectionHeaderMap());
+            modelBuilder.Configurations.Add(new RecordSectionHeaderMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());

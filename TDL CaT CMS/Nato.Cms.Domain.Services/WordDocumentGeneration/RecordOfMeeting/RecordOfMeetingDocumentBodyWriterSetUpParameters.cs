@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -12,9 +13,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     public class RecordOfMeetingDocumentBodyWriterSetUpParameters
     {
         /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="ReportSectionHeader"/>s.
+        /// Gets or sets the writer to use for writing <see cref="RecordSectionHeader"/>s.
         /// </summary>
-        public IDocumentContentWriter<ReportSectionHeader> RecordOfMeetingSectionHeaderWriter { get; set; }
+        public IDocumentContentWriter<RecordSectionHeader> RecordOfMeetingSectionHeaderWriter { get; set; }
 
         /// <summary>
         /// Gets or sets the writer to use for writing <see cref="ReportAgendaItem"/>s.

@@ -3,6 +3,7 @@ using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -16,9 +17,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     public class RecordOfMeetingDocumentBodyWriter
     {
         /// <summary>
-        /// Writer to use when writing <see cref="ReportSectionHeader"/>s.
+        /// Writer to use when writing <see cref="RecordSectionHeader"/>s.
         /// </summary>
-        private readonly IDocumentContentWriter<ReportSectionHeader> _recordSectionHeaderWriter;
+        private readonly IDocumentContentWriter<RecordSectionHeader> _recordSectionHeaderWriter;
 
         /// <summary>
         /// Writer to use when writing <see cref="ReportAgendaItem"/>s.
@@ -77,10 +78,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         }
 
         /// <summary>
-        /// Writes the <see cref="ReportSectionHeader"/> to the document and then iterates through its sub-content.
+        /// Writes the <see cref="RecordSectionHeader"/> to the document and then iterates through its sub-content.
         /// </summary>
-        /// <param name="recordSectionHeader">The <see cref="ReportSectionHeader"/> to write.</param>
-        private void WriteSectionHeaderWithSubContent(ReportSectionHeader recordSectionHeader)
+        /// <param name="recordSectionHeader">The <see cref="RecordSectionHeader"/> to write.</param>
+        private void WriteSectionHeaderWithSubContent(RecordSectionHeader recordSectionHeader)
         {
             // Write the section header.
             var paragraphs = _recordSectionHeaderWriter.WriteParagraph(recordSectionHeader);

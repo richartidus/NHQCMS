@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -37,9 +38,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                     Meeting = MeetingModels.GetValidMeeting(8)
                 }
             };
-            var listOfReportSectionHeaders = new List<ReportSectionHeader>
+            var listOfReportSectionHeaders = new List<RecordSectionHeader>
             {
-                new ReportSectionHeader(2)
+                new RecordSectionHeader(2)
                 {
                     ReportId = 1,
                     Name = "Section Header",
@@ -56,7 +57,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                     listOfReports);
             var mockReportSectionHeader =
                 RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(
+                    .GetMockedRepositoryWithSamples<GenericRepository<RecordSectionHeader>, RecordSectionHeader>(
                         listOfReportSectionHeaders);
             mockFacade.RegisterMockRepository(mockReportRepository.Object);
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
@@ -250,9 +251,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                     Name = "Agenda Item"
                 }
             };
-            var listOfReportSectionHeaders = new List<ReportSectionHeader>
+            var listOfReportSectionHeaders = new List<RecordSectionHeader>
             {
-                new ReportSectionHeader(2)
+                new RecordSectionHeader(2)
                 {
                     Name = "Section Header",
                     Position = 2,
@@ -265,7 +266,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             // Mock items within the Facade.
             var mockReportSectionHeader =
                 RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(
+                    .GetMockedRepositoryWithSamples<GenericRepository<RecordSectionHeader>, RecordSectionHeader>(
                         listOfReportSectionHeaders);
             var mockReportAgendaItems =
                 RepositoryMockingHelpers
