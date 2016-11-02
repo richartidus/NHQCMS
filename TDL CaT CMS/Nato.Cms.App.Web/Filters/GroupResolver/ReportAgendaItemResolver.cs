@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         public override Group GetGroup(int sourceObjectId)
         {
             var reportAgendaItem = UnitOfWork.GetRepository<RecordAgendaItem>().Get(sourceObjectId);
-            return reportAgendaItem.Report_Section_Header.Record.Meeting.Group;
+            return reportAgendaItem.RecordSectionHeader.Record.Meeting.Group;
         }
     }
 }

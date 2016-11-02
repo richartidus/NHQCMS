@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
@@ -9,7 +8,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
     /// <summary>
     /// A <see cref="AgendaSectionHeader"/> that has been raised within an <see cref="Agenda"/>.
     /// </summary>
-    public class AgendaSectionHeader : DataStoreEntityBase, IAgendaModel
+    public class AgendaSectionHeader : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.

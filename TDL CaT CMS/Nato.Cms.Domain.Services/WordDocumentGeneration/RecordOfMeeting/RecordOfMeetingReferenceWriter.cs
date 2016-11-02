@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             if (string.IsNullOrEmpty(reportReference.Comments) == false)
             {
                 // Add the default comment title.
-                referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.Report_Section_Header.Record.Meeting.Group.Name}:"));
+                referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
                 var commentParagraphs = reportReference.Comments.Split(new[] { "\n" }, StringSplitOptions.None);
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 // Generate hyperlink if published file is available.
                 if (reportReference.Revision.PublishedFile != null)
                 {
-                    var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{reportReference.RecordAgendaItem.Report_Section_Header.Position}_{reportReference.RecordAgendaItem.Position} {reportReference.RecordAgendaItem.Name}";
+                    var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{reportReference.RecordAgendaItem.RecordSectionHeader.Position}_{reportReference.RecordAgendaItem.Position} {reportReference.RecordAgendaItem.Name}";
 
                     var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{reportReference.Revision.PublishedFile.FullFileName}";
                     var fileUri = new Uri($"{fileLocationRelativeToDocument}#{reportReference.Id}", UriKind.RelativeOrAbsolute);

@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public RecordAgendaItemMap()
         {
-            ToTable("ReportAgendaItem");
+            ToTable("RecordAgendaItem");
 
             HasKey(recordAgendaItem => recordAgendaItem.Id);
 
@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
                 .IsRequired()
                 .HasMaxLength(MeetingManagementConstants.MaximumLength);
 
-            HasRequired(recordAgendaItem => recordAgendaItem.Report_Section_Header);
+            HasRequired(recordAgendaItem => recordAgendaItem.RecordSectionHeader);
 
             Property(recordAgendaItem => recordAgendaItem.IsDeleted)
                 .IsRequired();

@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             if (string.IsNullOrEmpty(reportAction.Comments) == false)
             {
                 // Add the default comment title.
-                actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportAction.ReportAgendaItem.Report_Section_Header.Record.Meeting.Group.Name}:"));
+                actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportAction.ReportAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
                 var commentParagraphs = reportAction.Comments.Split(new[] { "\n" }, StringSplitOptions.None);

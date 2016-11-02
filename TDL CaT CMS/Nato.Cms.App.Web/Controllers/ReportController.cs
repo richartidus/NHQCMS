@@ -868,11 +868,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Domain Model.</returns>
         private RecordAgendaItem ConvertAgendaItemToDomainModel(ReportAgendaItemViewModel reportAgendaItemViewModel)
         {
+            var recordSectionHeader = GetRepository<RecordSectionHeader>().Get(reportAgendaItemViewModel.SectionHeaderId);
+
             var agendaItem = new RecordAgendaItem(reportAgendaItemViewModel.Id)
             {
                 Name = reportAgendaItemViewModel.Name,
                 Position = reportAgendaItemViewModel.Position,
-                ReportSectionHeaderId = reportAgendaItemViewModel.SectionHeaderId
+                RecordSectionHeader = recordSectionHeader
             };
             return agendaItem;
         }
@@ -908,7 +910,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (sectionHeader != null)
             {
                 var agendaItem = GetRepository<RecordAgendaItem>()
-                    .Get((reportAgendaItem) => reportAgendaItem.ReportSectionHeaderId == sectionHeader.Id);
+                    .Get((reportAgendaItem) => reportAgendaItem.RecordSectionHeader.Id == sectionHeader.Id);
                 agendaItems = convertListOfAgendaItemsToViewModel(agendaItem);
             }
 
@@ -931,7 +933,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = agendaItem.Id,
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
-                    SectionHeaderId = agendaItem.ReportSectionHeaderId,
+                    SectionHeaderId = agendaItem.RecordSectionHeader.Id,
                     IsDeleted = agendaItem.IsDeleted,
                     NextAgenda = agendaItem.AddToNextAgenda
                 };

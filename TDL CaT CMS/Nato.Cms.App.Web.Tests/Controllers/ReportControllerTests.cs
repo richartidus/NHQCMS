@@ -243,21 +243,24 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
+
+            var recordSectionHeader = new RecordSectionHeader(2)
+            {
+                Name = "Section Header",
+                Position = 2,
+            };
+            var listOfReportSectionHeaders = new List<RecordSectionHeader>
+            {
+                recordSectionHeader
+            };
+
             var listOfReportAgendaItems = new List<RecordAgendaItem>
             {
                 new RecordAgendaItem(3)
                 {
-                    ReportSectionHeaderId = 2,
+                    RecordSectionHeader = recordSectionHeader,
                     Position = 1,
                     Name = "Agenda Item"
-                }
-            };
-            var listOfReportSectionHeaders = new List<RecordSectionHeader>
-            {
-                new RecordSectionHeader(2)
-                {
-                    Name = "Section Header",
-                    Position = 2,
                 }
             };
 

@@ -113,8 +113,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             // Create a report agenda item and get the next expected number from it.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            var expectedNumber = reportAgendaItem.Report_Section_Header.Record.GetNextRecordActionItemNumber(
-                reportAgendaItem.Report_Section_Header.Record.Meeting);
+            var expectedNumber = reportAgendaItem.RecordSectionHeader.Record.GetNextRecordActionItemNumber(
+                reportAgendaItem.RecordSectionHeader.Record.Meeting);
 
             // Create the view model and ensure the report agenda item created above is used.
             var viewModel = GetValidViewModel();

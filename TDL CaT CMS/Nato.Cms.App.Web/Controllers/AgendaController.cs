@@ -905,7 +905,7 @@ namespace Nato.Cms.App.Web.Controllers
                     // Create the record agenda item (that carries out the agenda agenda item).
                     var recordAgendaItem = new RecordAgendaItem
                     {
-                        Report_Section_Header = recordSectionHeader,
+                        RecordSectionHeader = recordSectionHeader,
                         Name = agendaAgendaItem.Name,
                         Position = agendaAgendaItem.Position,
                         AddToNextAgenda = true

@@ -151,7 +151,6 @@
     <Compile Include="MilitaryService.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="Paper.cs" />
-    <Compile Include="Interfaces\IAgendaModel.cs" />
     <Compile Include="NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />

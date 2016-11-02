@@ -486,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool AreAllMeetingActionsDiscussed(int meetingId)
         {
             return GetRepository<RecordAgendaItem>()
-                .Get(r => r.Report_Section_Header.Record.Meeting.Id == meetingId)
+                .Get(r => r.RecordSectionHeader.Record.Meeting.Id == meetingId)
                 .Any(a => a.AllDiscussed == false) == false;
         }
 

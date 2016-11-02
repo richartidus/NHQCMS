@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -10,7 +9,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
-    /// A <see cref="RecordAgendaItem"/> that has been raised within an <see cref="RecordSectionHeader"/>.
+    /// A <see cref="RecordAgendaItem"/> that has been raised within an <see cref="SectionHeaders.RecordSectionHeader"/>.
     /// </summary>
     public class RecordAgendaItem : DataStoreEntityBase
     {
@@ -48,7 +47,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="RecordAgendaItem"/> within the <see cref="RecordSectionHeader"/>.
+        /// Gets or sets the position of the <see cref="RecordAgendaItem"/> within the <see cref="SectionHeaders.RecordSectionHeader"/>.
         /// </summary>
         public int Position
         {
@@ -112,23 +111,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         public bool AddToNextAgenda { get; set; }
 
         /// <summary>
-        /// The FK relating to a Section Header.
-        /// </summary>
-        [ForeignKey("Report_Section_Header")]
-        public int ReportSectionHeaderId { get; set; }
-
-        [ForeignKey("AgendaItem")]
-        public int? AgendaItemId { get; set; }
-
-        /// <summary>
-        /// When converting from an Agenda to a Meeting, this is populated to keep track.
-        /// </summary>
-        public AgendaAgendaItem AgendaItem { get; set; }
-
-        /// <summary>
         /// Gets or sets the <see cref="RecordSectionHeader"/> the <see cref="RecordAgendaItem"/> was raised against.
         /// </summary>
-        public virtual RecordSectionHeader Report_Section_Header { get; set; }
+        public virtual RecordSectionHeader RecordSectionHeader { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="RecordReference"/>s associated to the <see cref="RecordAgendaItem"/>.

@@ -218,7 +218,7 @@ namespace Nato.Cms.App.Web.Controllers
                         var recordActionItem = response.ActionItem as RecordActionItem;
                         if (recordActionItem != null)
                         {
-                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.Report_Section_Header.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.RecordSectionHeader.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
                         }
                         else
                         {
