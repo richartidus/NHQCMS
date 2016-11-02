@@ -65,13 +65,13 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public SelectList EventTypes => ConstructEventTypesSelectList();
 
         /// <summary>
-        /// Convert the view model to a <see cref="NatoUserCalendarEvent"/> domain model.
+        /// Convert the view model to a <see cref="SharePointCalendarEvent"/> domain model.
         /// </summary>
         /// <param name="user">User to construct the domain model with.</param>
         /// <returns>Domain model, constructed from the view model.</returns>
-        public NatoUserCalendarEvent ToDomainModel(User user)
+        public SharePointCalendarEvent ToDomainModel(User user)
         {
-            return new NatoUserCalendarEvent(user, EventType.Value)
+            return new SharePointCalendarEvent(user, EventType.Value)
             {
                 StartTime = StartTime,
                 EndTime = EndTime,
