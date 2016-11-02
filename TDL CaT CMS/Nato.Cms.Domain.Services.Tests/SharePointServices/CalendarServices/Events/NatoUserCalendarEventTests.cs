@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Events
 {
     /// <summary>
-    /// Tests for the <see cref="NatoUserCalendarEvent"/> class.
+    /// Tests for the <see cref="SharePointCalendarEvent"/> class.
     /// </summary>
     public class NatoUserCalendarEventTests
     {
@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         {
             try
             {
-                var natoUserCalendarEvent = new NatoUserCalendarEvent(null, CalendarEventType.Sick);
+                var natoUserCalendarEvent = new SharePointCalendarEvent(null, CalendarEventType.Sick);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -30,13 +30,13 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
         /// <summary>
         /// Ensures that providing a <see cref="User"/> as a constructor argument associates it to the
-        /// <see cref="NatoUserCalendarEvent.User"/> property.
+        /// <see cref="SharePointCalendarEvent.User"/> property.
         /// </summary>
         [TestMethod]
         public void NatoUserCalendarEvent_GivenUser_AssociatesUser()
         {
             var user = UserModels.GetValidUser();
-            var natoUserCalendarEvent = new NatoUserCalendarEvent(user, CalendarEventType.Leave);
+            var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Leave);
 
             Assert.AreEqual(user, natoUserCalendarEvent.User);
         }
@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
             var user = UserModels.GetValidUser();
             try
             {
-                var natoUserCalendarEvent = new NatoUserCalendarEvent(user, CalendarEventType.Meeting);
+                var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Meeting);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException exception)
@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         public void NatoUserCalendarEvent_GivenUserAndMeetingType_AssociatesCalendarEventType()
         {
             var user = UserModels.GetValidUser();
-            var natoUserCalendarEvent = new NatoUserCalendarEvent(user, CalendarEventType.Sick);
+            var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
 
             Assert.AreEqual(CalendarEventType.Sick, natoUserCalendarEvent.EventType);
         }
