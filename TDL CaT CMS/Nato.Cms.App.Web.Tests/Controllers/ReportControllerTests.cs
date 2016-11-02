@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
+            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
                 mockFacade,
@@ -164,38 +164,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
                 mockFacade,
-                MockObject.Get<ISharePointWebService>());
-
-            var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
-
-            Assert.AreEqual(expected, actual);
-        }
-
-        /// <summary>
-        /// The system should not save a title that is longer than 256 characters. Instead, it should return an error.
-        /// </summary>
-        [TestMethod]
-        public void Report_Add_Report_Returns_Exception_Message_On_Large_Name()
-        {
-            var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
-            {
-                // There are 257 "i" here...
-                Name =
-                    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
-                Position = 1,
-                ReportId = 2
-            };
-
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            mockFacade.DefaultValue = DefaultValue.Mock;
-            var mockFacadeMocker = mockFacade.Object;
-
-            var expected =
-                "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object,
                 MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);

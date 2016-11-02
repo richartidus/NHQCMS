@@ -96,9 +96,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var testOutputData = new List<GetSectionHeadersViewModel>
             {
-                new GetSectionHeadersViewModel { Position = 1, Section_Header_Name = string.Empty },
-                new GetSectionHeadersViewModel { Position = 3, Section_Header_Name = string.Empty },
-                new GetSectionHeadersViewModel { Position = 2, Section_Header_Name = string.Empty }
+                new GetSectionHeadersViewModel { Position = 1, Section_Header_Name = null },
+                new GetSectionHeadersViewModel { Position = 3, Section_Header_Name = null },
+                new GetSectionHeadersViewModel { Position = 2, Section_Header_Name = null }
             };
 
             // Ascending order.
@@ -188,7 +188,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var newSectionHeader = new AgendaViewModel
             {
                 Section_Header_Name = "Example Name",
-                Section_Header_Meeting_Id = MeetingModels.GetValidMeeting().Id
+                Section_Header_Meeting_Id = MeetingModels.GetValidMeeting().Id,
+                Section_Header_Position = 1
             };
 
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
@@ -307,7 +308,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade,
                 MockObject.Get<ISharePointWebService>());
-            var newAgendaItem = new AgendaItemSaveViewModel { Name = "George" };
+            var newAgendaItem = new AgendaItemSaveViewModel { Name = "George", Position = 1 };
 
             var result = controller.SaveAgendaItem(newAgendaItem).Data; // Grab the json data result.
             var actual = json.Serialize(result);

@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 sectionHeader.Name = null;
                 Assert.Fail(); // We should never get this far, thus we force fail at this point.
             }
-            catch (ArgumentNullException)
+            catch (ArgumentException)
             {
                 // Nothing to do here, expected behavior was observed.
             }
