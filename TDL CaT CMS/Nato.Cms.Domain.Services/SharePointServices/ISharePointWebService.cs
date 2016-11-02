@@ -107,6 +107,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         List GetPublishedRevisionList(Group group);
 
         /// <summary>
+        /// Retrieve all of the <see cref="ListItem"/> entities within a <see cref="List"/>.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="camlQuery">The query to use to retrieve list items.</param>
+        /// <returns>All the <see cref="ListItem"/> entities within a <see cref="List"/>.</returns>
+        ListItemCollection GetListItemsInList(List list, CamlQuery camlQuery);
+
+        /// <summary>
         /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to use.</param>

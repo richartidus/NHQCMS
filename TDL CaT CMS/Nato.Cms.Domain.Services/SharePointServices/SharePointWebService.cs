@@ -110,6 +110,21 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Retrieve all of the <see cref="ListItem"/> entities within a <see cref="List"/>.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="camlQuery">The query to use to retrieve list items.</param>
+        /// <returns>All the <see cref="ListItem"/> entities within a <see cref="List"/>.</returns>
+        public ListItemCollection GetListItemsInList(List list, CamlQuery camlQuery)
+        {
+            var listItems = list.GetItems(camlQuery);
+            _sharePointContext.Load(listItems);
+            _sharePointContext.ExecuteQuery();
+
+            return listItems;
+        }
+
+        /// <summary>
         /// Adds a <see cref="ListItem"/> to the context, and updates the context.
         /// </summary>
         /// <param name="item">Item to add to the context.</param>
