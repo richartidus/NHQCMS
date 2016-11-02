@@ -4,6 +4,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -22,9 +23,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         private readonly IDocumentContentWriter<RecordSectionHeader> _recordSectionHeaderWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="ReportAgendaItem"/>s.
+        /// Writer to use when writing <see cref="RecordAgendaItem"/>s.
         /// </summary>
-        private readonly IDocumentContentWriter<ReportAgendaItem> _recordAgendaItemWriter;
+        private readonly IDocumentContentWriter<RecordAgendaItem> _recordAgendaItemWriter;
 
         /// <summary>
         /// Writer to use when writing <see cref="RecordReference"/>s.
@@ -98,11 +99,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         }
 
         /// <summary>
-        /// Writes the <see cref="ReportAgendaItem"/> to the document along with <see cref="RecordReference"/>s,
+        /// Writes the <see cref="RecordAgendaItem"/> to the document along with <see cref="RecordReference"/>s,
         /// <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s.
         /// </summary>
-        /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to write.</param>
-        private void WriteAgendaItemWithSubContent(ReportAgendaItem recordAgendaItem)
+        /// <param name="recordAgendaItem">The <see cref="RecordAgendaItem"/> to write.</param>
+        private void WriteAgendaItemWithSubContent(RecordAgendaItem recordAgendaItem)
         {
             // Write the agenda item.
             var paragraphs = _recordAgendaItemWriter.WriteParagraph(recordAgendaItem);

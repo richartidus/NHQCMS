@@ -903,14 +903,14 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var agendaAgendaItem in agendaSectionHeader.AgendaAgendaItems)
                 {
                     // Create the record agenda item (that carries out the agenda agenda item).
-                    var recordAgendaItem = new ReportAgendaItem
+                    var recordAgendaItem = new RecordAgendaItem
                     {
                         Report_Section_Header = recordSectionHeader,
                         Name = agendaAgendaItem.Name,
                         Position = agendaAgendaItem.Position,
                         AddToNextAgenda = true
                     };
-                    GetRepository<ReportAgendaItem>().Save(recordAgendaItem);
+                    GetRepository<RecordAgendaItem>().Save(recordAgendaItem);
 
                     // For each agenda reference...
                     foreach (var agendaReference in agendaAgendaItem.AgendaReferences
@@ -954,10 +954,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Creates a <see cref="RecordActionItem"/> for the <see cref="RecordAction"/>.
         /// </summary>
-        /// <param name="recordAgendaItem">The <see cref="ReportAgendaItem"/> to associate the item to.</param>
+        /// <param name="recordAgendaItem">The <see cref="RecordAgendaItem"/> to associate the item to.</param>
         /// <param name="recordAction">The <see cref="RecordAction"/> to associate the item to.</param>
         /// <param name="agendaActionItem">The <see cref="AgendaActionItem"/> to use.</param>
-        private void CreateRecordActionItem(ReportAgendaItem recordAgendaItem, RecordAction recordAction, AgendaActionItem agendaActionItem)
+        private void CreateRecordActionItem(RecordAgendaItem recordAgendaItem, RecordAction recordAction, AgendaActionItem agendaActionItem)
         {
             // Create the base item and set properties.
             var recordActionItem = new RecordActionItem

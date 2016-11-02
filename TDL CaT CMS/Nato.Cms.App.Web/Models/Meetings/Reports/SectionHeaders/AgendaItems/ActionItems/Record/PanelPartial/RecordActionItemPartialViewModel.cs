@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial
@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="RecordActionItemPartialViewModel"/> class.
         /// </summary>
         /// <param name="reportAgendaItem">The parent item that the <see cref="RecordActionItem"/> belong to.</param>
-        public RecordActionItemPartialViewModel(ReportAgendaItem reportAgendaItem)
+        public RecordActionItemPartialViewModel(RecordAgendaItem reportAgendaItem)
         {
             if (reportAgendaItem == null)
             {
@@ -32,13 +32,13 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Gets the database ID of the parent <see cref="ReportAgendaItem"/>.
+        /// Gets the database ID of the parent <see cref="RecordAgendaItem"/>.
         /// </summary>
         public int ReportAgendaItemId { get; private set; }
 
         /// <summary>
         /// Gets the list of view models that represent the list of <see cref="RecordActionItem"/> that belong to the
-        /// <see cref="ReportAgendaItem"/>.
+        /// <see cref="RecordAgendaItem"/>.
         /// </summary>
         public IEnumerable<RecordActionItemPartialItemViewModel> RecordActionItems { get; private set; }
     }

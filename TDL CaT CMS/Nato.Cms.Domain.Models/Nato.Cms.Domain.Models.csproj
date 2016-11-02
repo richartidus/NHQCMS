@@ -186,7 +186,7 @@
     <Compile Include="CommonRegex.cs" />
     <Compile Include="Meetings\Reports\Record.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
-    <Compile Include="ReportAgendaItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReference.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\RecordSectionHeader.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaSectionHeader.cs" />

@@ -4,9 +4,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -243,9 +243,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var listOfReportAgendaItems = new List<ReportAgendaItem>
+            var listOfReportAgendaItems = new List<RecordAgendaItem>
             {
-                new ReportAgendaItem(3)
+                new RecordAgendaItem(3)
                 {
                     ReportSectionHeaderId = 2,
                     Position = 1,
@@ -271,7 +271,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                         listOfReportSectionHeaders);
             var mockReportAgendaItems =
                 RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportAgendaItem>, ReportAgendaItem>(
+                    .GetMockedRepositoryWithSamples<GenericRepository<RecordAgendaItem>, RecordAgendaItem>(
                         listOfReportAgendaItems);
 
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);

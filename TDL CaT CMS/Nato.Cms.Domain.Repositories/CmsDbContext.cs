@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Repositories
     public class CmsDbContext : DbContext
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CmsDbContext"/> class.
         /// </summary>
         /// <param name="connectionName">Name of the connection in the web.config</param>
         public CmsDbContext(string connectionName)
@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Repositories
         /// <summary>
         /// Sets up the database entity mappings.
         /// </summary>
-        /// <param name="modelBuilder"></param>
+        /// <param name="modelBuilder">Model Builder</param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
         {
             modelBuilder.Configurations.Add(new NationMap());
@@ -69,7 +69,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new FileMap());
             modelBuilder.Configurations.Add(new RevisionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
-            modelBuilder.Configurations.Add(new ReportAgendaItemMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
@@ -114,6 +113,7 @@ namespace Nato.Cms.Domain.Repositories
 
             // Agenda Items
             modelBuilder.Configurations.Add(new AgendaAgendaItemMap());
+            modelBuilder.Configurations.Add(new RecordAgendaItemMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());

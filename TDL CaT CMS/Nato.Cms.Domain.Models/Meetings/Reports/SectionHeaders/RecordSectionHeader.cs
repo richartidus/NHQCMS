@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
@@ -106,12 +107,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         public virtual Record Record { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportAgendaItem"/>s associated to the <see cref="RecordSectionHeader"/>.
+        /// Gets or sets the <see cref="RecordAgendaItem"/>s associated to the <see cref="RecordSectionHeader"/>.
         /// </summary>
-        public virtual ICollection<ReportAgendaItem> RecordAgendaItems { get; set; }
+        public virtual ICollection<RecordAgendaItem> RecordAgendaItems { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether all <see cref="ReportAgendaItem"/>s have been discussed.
+        /// Gets a value indicating whether all <see cref="RecordAgendaItem"/>s have been discussed.
         /// </summary>
         public bool AllDiscussed => RecordAgendaItems.All(reportAgendaItem => reportAgendaItem.AllDiscussed);
     }

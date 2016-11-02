@@ -68,8 +68,8 @@
         public override Meeting Meeting => RecordAgendaItem.Report_Section_Header.Record.Meeting;
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportAgendaItem"/> the reference was added to.
+        /// Gets or sets the <see cref="AgendaItems.RecordAgendaItem"/> the reference was added to.
         /// </summary>
-        public virtual ReportAgendaItem RecordAgendaItem { get; set; }
+        public virtual RecordAgendaItem RecordAgendaItem { get; set; }
     }
 }

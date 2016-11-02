@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 {
     /// <summary>
-    /// Writer for <see cref="ReportAgendaItem"/>s.
+    /// Writer for <see cref="RecordAgendaItem"/>s.
     /// </summary>
-    internal class RecordOfMeetingAgendaItemWriter : IDocumentContentWriter<ReportAgendaItem>
+    internal class RecordOfMeetingAgendaItemWriter : IDocumentContentWriter<RecordAgendaItem>
     {
         /// <summary>
-        /// Generate the <see cref="ReportAgendaItem"/> paragraphs.
+        /// Generate the <see cref="RecordAgendaItem"/> paragraphs.
         /// </summary>
-        /// <param name="reportAgendaItem">The <see cref="ReportAgendaItem"/> to use.</param>
-        /// <returns>The <see cref="ReportAgendaItem"/> paragraphs.</returns>
-        public List<Paragraph> WriteParagraph(ReportAgendaItem reportAgendaItem)
+        /// <param name="reportAgendaItem">The <see cref="RecordAgendaItem"/> to use.</param>
+        /// <returns>The <see cref="RecordAgendaItem"/> paragraphs.</returns>
+        public List<Paragraph> WriteParagraph(RecordAgendaItem reportAgendaItem)
         {
             var agendaItemParagraphs = new List<Paragraph>();
 

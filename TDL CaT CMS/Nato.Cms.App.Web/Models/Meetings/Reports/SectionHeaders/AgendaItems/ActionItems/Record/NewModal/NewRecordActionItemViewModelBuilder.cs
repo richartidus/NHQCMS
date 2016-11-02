@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
@@ -19,9 +20,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         private NewRecordActionItemViewModel _viewModel;
 
         /// <summary>
-        /// <see cref="ReportAgendaItem"/> the item is being raised against.
+        /// <see cref="RecordAgendaItem"/> the item is being raised against.
         /// </summary>
-        private ReportAgendaItem _reportAgendaItem;
+        private RecordAgendaItem _reportAgendaItem;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NewRecordActionItemViewModelBuilder"/> class.
@@ -38,15 +39,15 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         protected override Meeting Meeting => _reportAgendaItem.Report_Section_Header.Record.Meeting;
 
         /// <summary>
-        /// Sets the <see cref="ReportAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
+        /// Sets the <see cref="RecordAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
         /// </summary>
-        /// <param name="reportAgendaItem"><see cref="ReportAgendaItem"/> being raised against.</param>
+        /// <param name="reportAgendaItem"><see cref="RecordAgendaItem"/> being raised against.</param>
         /// <returns>This builder.</returns>
         /// <remarks>
         /// Setting the agenda item is optional if using <see cref="SetViewModel"/> (it will be set using the value of
         /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/>).
         /// </remarks>
-        public NewRecordActionItemViewModelBuilder SetReportAgendaItem(ReportAgendaItem reportAgendaItem)
+        public NewRecordActionItemViewModelBuilder SetReportAgendaItem(RecordAgendaItem reportAgendaItem)
         {
             _reportAgendaItem = reportAgendaItem;
             return this;
@@ -61,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public NewRecordActionItemViewModelBuilder SetViewModel(NewRecordActionItemViewModel viewModel)
         {
             _viewModel = viewModel;
-            SetReportAgendaItem(UnitOfWork.GetRepository<ReportAgendaItem>().Get(_viewModel.ReportAgendaItemId));
+            SetReportAgendaItem(UnitOfWork.GetRepository<RecordAgendaItem>().Get(_viewModel.ReportAgendaItemId));
 
             return this;
         }

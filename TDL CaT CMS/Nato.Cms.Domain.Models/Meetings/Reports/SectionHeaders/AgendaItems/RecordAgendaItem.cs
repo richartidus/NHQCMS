@@ -3,22 +3,20 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
-    /// A <see cref="ReportAgendaItem"/> that has been raised within an <see cref="RecordSectionHeader"/>.
+    /// A <see cref="RecordAgendaItem"/> that has been raised within an <see cref="RecordSectionHeader"/>.
     /// </summary>
-    public class ReportAgendaItem : DataStoreEntityBase
+    public class RecordAgendaItem : DataStoreEntityBase
     {
         /// <summary>
         /// <see cref="BaseReference.Position"/>/<see cref="BaseAction.Position"/> to use for the first
-        /// <see cref="RecordReference"/>/<see cref="RecordAction"/> added to <see cref="ReportAgendaItem"/>.
+        /// <see cref="RecordReference"/>/<see cref="RecordAction"/> added to <see cref="RecordAgendaItem"/>.
         /// </summary>
         private const int StartingActionReferencePosition = 1;
 
@@ -33,24 +31,24 @@ namespace Nato.Cms.Domain.Models
         private string _name;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportAgendaItem"/> class.
+        /// Initializes a new instance of the <see cref="RecordAgendaItem"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>
-        public ReportAgendaItem(int id = default(int))
+        public RecordAgendaItem(int id = default(int))
             : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportAgendaItem"/> class.
+        /// Initializes a new instance of the <see cref="RecordAgendaItem"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected ReportAgendaItem()
+        protected RecordAgendaItem()
         {
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="ReportAgendaItem"/> within the <see cref="RecordSectionHeader"/>.
+        /// Gets or sets the position of the <see cref="RecordAgendaItem"/> within the <see cref="RecordSectionHeader"/>.
         /// </summary>
         public int Position
         {
@@ -73,7 +71,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the name of the <see cref="ReportAgendaItem"/>.
+        /// Gets or sets the name of the <see cref="RecordAgendaItem"/>.
         /// </summary>
         public string Name
         {
@@ -128,24 +126,24 @@ namespace Nato.Cms.Domain.Models
         public AgendaAgendaItem AgendaItem { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="RecordSectionHeader"/> the <see cref="ReportAgendaItem"/> was raised against.
+        /// Gets or sets the <see cref="RecordSectionHeader"/> the <see cref="RecordAgendaItem"/> was raised against.
         /// </summary>
         public virtual RecordSectionHeader Report_Section_Header { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="RecordReference"/>s associated to the <see cref="ReportAgendaItem"/>.
+        /// Gets or sets the <see cref="RecordReference"/>s associated to the <see cref="RecordAgendaItem"/>.
         /// </summary>
         public virtual ICollection<RecordReference> ReportReferences { get; set; }
             = new List<RecordReference>();
 
         /// <summary>
-        /// Gets or sets the <see cref="RecordAction"/>s associated to the <see cref="ReportAgendaItem"/>.
+        /// Gets or sets the <see cref="RecordAction"/>s associated to the <see cref="RecordAgendaItem"/>.
         /// </summary>
         public virtual ICollection<RecordAction> ReportActions { get; set; }
             = new List<RecordAction>();
 
         /// <summary>
-        /// Gets or sets the <see cref="RecordActionItem"/>s associated to the <see cref="ReportAgendaItem"/>.
+        /// Gets or sets the <see cref="RecordActionItem"/>s associated to the <see cref="RecordAgendaItem"/>.
         /// </summary>
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
             = new List<RecordActionItem>();

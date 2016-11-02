@@ -1,7 +1,7 @@
 ﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
-    /// Base class for child elements of an <see cref="AgendaAgendaItem"/> or <see cref="ReportAgendaItem"/>.
+    /// Base class for child elements of an <see cref="AgendaAgendaItem"/> or <see cref="RecordAgendaItem"/>.
     /// </summary>
     /// <typeparam name="T">Type of child element.</typeparam>
     public abstract class BaseAgendaItemElement<T> : DataStoreEntityBase

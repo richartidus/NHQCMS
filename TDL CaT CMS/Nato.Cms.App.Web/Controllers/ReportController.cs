@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
     public class ReportController : CmsController
     {
         /// <summary>
-        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
+        /// Service to use when working with <see cref="RecordAgendaItem"/> entities.
         /// </summary>
         private readonly ReportAgendaItemService _reportAgendaItemService;
 
@@ -130,11 +130,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the partial panel used to display <see cref="RecordReference"/> entities associated with a
-        /// <see cref="ReportAgendaItem"/>.
+        /// <see cref="RecordAgendaItem"/>.
         /// </summary>
-        /// <param name="recordAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <param name="recordAgendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
         /// <returns>
-        /// Populated partial view of <see cref="RecordReference"/> for the <see cref="ReportAgendaItem"/>.
+        /// Populated partial view of <see cref="RecordReference"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
@@ -167,7 +167,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the modal contents for creating a new <see cref="RecordReference"/>.
         /// </summary>
         /// <param name="recordAgendaItemId">
-        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordReference"/> against.
+        /// ID of the <see cref="RecordAgendaItem"/> to raise the <see cref="RecordReference"/> against.
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="RecordReference"/>.</returns>
         [HttpGet]
@@ -343,11 +343,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the partial panel used to display <see cref="RecordActionItem"/> entities associated with a
-        /// <see cref="ReportAgendaItem"/>.
+        /// <see cref="RecordAgendaItem"/>.
         /// </summary>
-        /// <param name="reportAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <param name="reportAgendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
         /// <returns>
-        /// Populated partial view of <see cref="RecordActionItem"/> for the <see cref="ReportAgendaItem"/>.
+        /// Populated partial view of <see cref="RecordActionItem"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
@@ -363,7 +363,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the modal contents for creating a new <see cref="RecordActionItem"/>.
         /// </summary>
         /// <param name="reportAgendaItemId">
-        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordActionItem"/> against.
+        /// ID of the <see cref="RecordAgendaItem"/> to raise the <see cref="RecordActionItem"/> against.
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="RecordActionItem"/>.</returns>
         [HttpGet]
@@ -480,11 +480,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Gets the partial panel used to display <see cref="RecordAction"/> entities associated with a
-        /// <see cref="ReportAgendaItem"/>.
+        /// <see cref="RecordAgendaItem"/>.
         /// </summary>
-        /// <param name="recordAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <param name="recordAgendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
         /// <returns>
-        /// Populated partial view of <see cref="RecordAction"/> for the <see cref="ReportAgendaItem"/>.
+        /// Populated partial view of <see cref="RecordAction"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
@@ -622,7 +622,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the modal contents for creating a new <see cref="RecordAction"/>.
         /// </summary>
         /// <param name="recordAgendaItemId">
-        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordAction"/> against.
+        /// ID of the <see cref="RecordAgendaItem"/> to raise the <see cref="RecordAction"/> against.
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="RecordAction"/>.</returns>
         [HttpGet]
@@ -750,7 +750,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var agendaItem = ConvertAgendaItemToDomainModel(reportAgendaItemViewModel);
-                GetRepository<ReportAgendaItem>().Save(agendaItem);
+                GetRepository<RecordAgendaItem>().Save(agendaItem);
                 AddMeetingAgendaItemToNextAgenda(agendaItem.Id, reportAgendaItemViewModel.NextAgenda);
                 returnable.Id = agendaItem.Id;
                 returnable.Success = true;
@@ -866,9 +866,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="reportAgendaItemViewModel">The data from the view.</param>
         /// <returns>Domain Model.</returns>
-        private ReportAgendaItem ConvertAgendaItemToDomainModel(ReportAgendaItemViewModel reportAgendaItemViewModel)
+        private RecordAgendaItem ConvertAgendaItemToDomainModel(ReportAgendaItemViewModel reportAgendaItemViewModel)
         {
-            var agendaItem = new ReportAgendaItem(reportAgendaItemViewModel.Id)
+            var agendaItem = new RecordAgendaItem(reportAgendaItemViewModel.Id)
             {
                 Name = reportAgendaItemViewModel.Name,
                 Position = reportAgendaItemViewModel.Position,
@@ -907,7 +907,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (sectionHeader != null)
             {
-                var agendaItem = GetRepository<ReportAgendaItem>()
+                var agendaItem = GetRepository<RecordAgendaItem>()
                     .Get((reportAgendaItem) => reportAgendaItem.ReportSectionHeaderId == sectionHeader.Id);
                 agendaItems = convertListOfAgendaItemsToViewModel(agendaItem);
             }
@@ -921,7 +921,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="listOfAgendaItems"></param>
         /// <returns></returns>
         private IEnumerable<ReportAgendaItemViewModel> convertListOfAgendaItemsToViewModel(
-            IEnumerable<ReportAgendaItem> listOfAgendaItems)
+            IEnumerable<RecordAgendaItem> listOfAgendaItems)
         {
             var reportAgendaItemViewModel = new List<ReportAgendaItemViewModel>();
             foreach (var agendaItem in listOfAgendaItems)
@@ -954,7 +954,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var agendaItem = MarkAgenaItemAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<ReportAgendaItem>().Save(agendaItem);
+                GetRepository<RecordAgendaItem>().Save(agendaItem);
                 returnable.Success = true;
             }
             catch (EntityNotFoundException ex)
@@ -1025,7 +1025,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
-                var freetext = GetRepository<ReportAgendaItem>()
+                var freetext = GetRepository<RecordAgendaItem>()
                     .Get(reportAgendaItem => reportAgendaItem.Id == id)
                     .Select(rai => rai.FreeText).FirstOrDefault();
                 if (freetext == null)
@@ -1072,10 +1072,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
-                var item = GetRepository<ReportAgendaItem>()
+                var item = GetRepository<RecordAgendaItem>()
                     .Get(reportAgendaItem => reportAgendaItem.Id == id).FirstOrDefault();
                 item.FreeText = content;
-                GetRepository<ReportAgendaItem>().Save(item);
+                GetRepository<RecordAgendaItem>().Save(item);
             }
             else if (reportSectionType == ReportSectionType.Report_Reference)
             {
@@ -1099,9 +1099,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <param name="setting"></param>
         /// <returns></returns>
-        private ReportAgendaItem MarkAgenaItemAsStrikedThrough(int id, bool setting)
+        private RecordAgendaItem MarkAgenaItemAsStrikedThrough(int id, bool setting)
         {
-            var agendaItem = GetRepository<ReportAgendaItem>()
+            var agendaItem = GetRepository<RecordAgendaItem>()
                 .Get(r => r.Id == id)
                 .FirstOrDefault();
             agendaItem.IsDeleted = setting;
@@ -1119,7 +1119,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="agendaItem"></param>
         /// <returns></returns>
-        private static ReportAgendaItem MarkActionsAsDeleted(ReportAgendaItem agendaItem)
+        private static RecordAgendaItem MarkActionsAsDeleted(RecordAgendaItem agendaItem)
         {
             foreach (var action in agendaItem.ReportActions)
             {
@@ -1223,9 +1223,9 @@ namespace Nato.Cms.App.Web.Controllers
             var saveResult = new SaveResultViewModel();
             try
             {
-                var agendaItem = GetRepository<ReportAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                var agendaItem = GetRepository<RecordAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
                 agendaItem.AddToNextAgenda = set;
-                GetRepository<ReportAgendaItem>().Save(agendaItem);
+                GetRepository<RecordAgendaItem>().Save(agendaItem);
                 saveResult.Success = true;
             }
             catch (DbUpdateException ex)

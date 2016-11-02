@@ -485,7 +485,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if all the Report Actions are closed.</returns>
         private bool AreAllMeetingActionsDiscussed(int meetingId)
         {
-            return GetRepository<ReportAgendaItem>()
+            return GetRepository<RecordAgendaItem>()
                 .Get(r => r.Report_Section_Header.Record.Meeting.Id == meetingId)
                 .Any(a => a.AllDiscussed == false) == false;
         }
