@@ -1,4 +1,6 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
@@ -55,6 +57,21 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser()).ToJson();
             return Json(jsonEvents, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Retrieve the details of a <see cref="ICalendarEvent"/> within a modal.
+        /// </summary>
+        /// <param name="eventId">The Id of the <see cref="ICalendarEvent"/> to retrieve.</param>
+        /// <param name="eventScope">The scope of the event to retrieve.</param>
+        /// <returns>The details of a <see cref="ICalendarEvent"/> within a modal.</returns>
+        [HttpGet]
+        public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
+        {
+            var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
+            var viewModel = new ViewCalendarEventViewModel(calendarEvent);
+
+            return PartialView("_ViewCalendarEventModal", viewModel);
         }
 
         /// <summary>
