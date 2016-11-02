@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Builders
         {
             if (_listItem == null)
             {
-                throw new BuilderException($"{nameof(WithListItem)} not called. List Item is null.", nameof(_listItem));
+                throw new BuilderException($"{nameof(WithListItem)} not called. List Item is null.", nameof(WithListItem));
             }
         }
     }

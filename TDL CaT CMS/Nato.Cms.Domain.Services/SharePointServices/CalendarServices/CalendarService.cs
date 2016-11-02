@@ -71,12 +71,30 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             return calendarEvent;
         }
 
+        /// <summary>
+        /// Create a calendar event, using the data structure provided.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar event structure.</param>
+        /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
+        public void CreateEvent(ICalendarEvent calendarEvent)
+        {
+            if (calendarEvent == null)
+            {
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
+            }
+
+            ValidateCalendarEvent(calendarEvent);
+
+            _calendarHandler.CreateEvent(calendarEvent);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
         /// </summary>
-        /// <param name="user"></param>
-        /// <returns></returns>
-        /// <remarks></remarks>
-        private IEnumerable<ICalendarEvent> GetNatoUserEvents(User user)
+        /// <param name="user">The user to retrieve the events for.</param>
+        /// <returns>The <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.</returns>
+        /// <remarks>If the <see cref="User"/> is not a NATO user, no events are returned.</remarks>
+        private IEnumerable<ICalendarEvent> GetCalendarHandlerEvents(User user)
         {
             var events = new List<ICalendarEvent>();
             if (user.IsNato())
@@ -119,23 +137,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
                     .Select(meeting => new MeetingCalendarEvent(meeting)));
 
             return meetings;
-        }
-
-        /// <summary>
-        /// Create a calendar event, using the data structure provided.
-        /// </summary>
-        /// <param name="calendarEvent">Calendar event structure.</param>
-        /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
-        public void CreateEvent(ICalendarEvent calendarEvent)
-        {
-            if (calendarEvent == null)
-            {
-                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
-            }
-
-            ValidateCalendarEvent(calendarEvent);
-
-            _calendarHandler.CreateEvent(calendarEvent);
         }
 
         /// <summary>
