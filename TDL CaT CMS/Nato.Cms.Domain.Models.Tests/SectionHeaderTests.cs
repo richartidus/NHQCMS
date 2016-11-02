@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void When_Setting_Null_Name_Exception_Is_Thrown()
         {
-            var sectionHeader = new SectionHeader();
+            var sectionHeader = new AgendaSectionHeader();
 
             try
             {
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void When_Setting_String_To_Empty_Exception_Is_Thown()
         {
-            var sectionHeader = new SectionHeader();
+            var sectionHeader = new AgendaSectionHeader();
 
             try
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void When_Setting_Name_Ensure_That_Result_Is_Trimmed()
         {
-            var sectionHeader = new SectionHeader();
+            var sectionHeader = new AgendaSectionHeader();
             var expected = "Some Section Header";
 
             sectionHeader.Name = "  Some Section Header  ";

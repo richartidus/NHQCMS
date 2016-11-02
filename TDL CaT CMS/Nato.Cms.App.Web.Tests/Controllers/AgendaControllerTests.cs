@@ -86,11 +86,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             agendaForMeeting.Meeting = MeetingModels.GetValidMeeting(8);
 
             // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
-            var testInputData = new List<SectionHeader>
+            var testInputData = new List<AgendaSectionHeader>
             {
-                new SectionHeader { Position = 1, Agenda = agendaForMeeting },
-                new SectionHeader { Position = 3, Agenda = agendaForMeeting },
-                new SectionHeader { Position = 2, Agenda = agendaForMeeting }
+                new AgendaSectionHeader { Position = 1, Agenda = agendaForMeeting },
+                new AgendaSectionHeader { Position = 3, Agenda = agendaForMeeting },
+                new AgendaSectionHeader { Position = 2, Agenda = agendaForMeeting }
             };
 
             var testOutputData = new List<GetSectionHeadersViewModel>
@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var nonOrdered = json.Serialize(testOutputData);
 
-            var mockRepository = new Mock<GenericRepository<SectionHeader>>();
+            var mockRepository = new Mock<GenericRepository<AgendaSectionHeader>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockRepository.Setup(context => context.Get(false)).Returns(() => testInputData);
 
@@ -208,9 +208,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Saving_New_Invalid_Section_Throws_Exception()
         {
-            var newSectionHeader = new SectionHeader();
+            var newSectionHeader = new AgendaSectionHeader();
             var viewModel = new AgendaViewModel();
-            var mockRepository = new Mock<GenericRepository<SectionHeader>>();
+            var mockRepository = new Mock<GenericRepository<AgendaSectionHeader>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
             mockRepository.Setup(context => context.Save(newSectionHeader))
@@ -243,7 +243,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Saving_New_Null_Section_Returns_Correct_Json()
         {
-            var mockContext = new Mock<GenericRepository<SectionHeader>>();
+            var mockContext = new Mock<GenericRepository<AgendaSectionHeader>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             var viewModel = new AgendaViewModel { };
             var result = default(JsonResult);
@@ -270,7 +270,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Saving_New_Empty_Section_Returns_Correct_Json()
         {
-            var mockContext = new Mock<GenericRepository<SectionHeader>>();
+            var mockContext = new Mock<GenericRepository<AgendaSectionHeader>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
             var viewModel = new AgendaViewModel { Section_Header_Name = string.Empty };
             var result = default(JsonResult);
@@ -411,7 +411,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Deleting_Invalid_Section_Header_Results_In_Exception_Thrown()
         {
-            var mockRepository = new Mock<GenericRepository<SectionHeader>>();
+            var mockRepository = new Mock<GenericRepository<AgendaSectionHeader>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
             mockRepository.Setup(context => context.Delete(8))
@@ -441,7 +441,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void Deleting_Invalid_Section_Header_Results_In_Json()
         {
-            var mockRepository = new Mock<GenericRepository<SectionHeader>>();
+            var mockRepository = new Mock<GenericRepository<AgendaSectionHeader>>();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var result = default(JsonResult);
 

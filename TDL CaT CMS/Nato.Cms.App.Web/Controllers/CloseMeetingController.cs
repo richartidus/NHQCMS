@@ -198,13 +198,13 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(recordSectionHeader => recordSectionHeader.AddToNextAgenda == true))
             {
                 // Create the agenda section header (that carries out the record section header).
-                var agendaSectionHeader = new SectionHeader
+                var agendaSectionHeader = new AgendaSectionHeader
                 {
                     Agenda = agenda,
                     Name = recordSectionHeader.Name,
                     Position = recordSectionHeader.Position
                 };
-                GetRepository<SectionHeader>().Save(agendaSectionHeader);
+                GetRepository<AgendaSectionHeader>().Save(agendaSectionHeader);
 
                 // For each record agenda item that is still open...
                 foreach (var recordAgendaItem in recordSectionHeader.ReportAgendaItems

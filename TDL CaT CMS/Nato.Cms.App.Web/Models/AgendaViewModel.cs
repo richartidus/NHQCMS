@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models
     public class AgendaViewModel
     {
         [Display(Name = "Section")]
-        public IList<SectionHeader> Section_Header_Items { get; set; }
+        public IList<AgendaSectionHeader> Section_Header_Items { get; set; }
 
         // Only required for updating an entity.
         public int Section_Header_Id { get; set; }

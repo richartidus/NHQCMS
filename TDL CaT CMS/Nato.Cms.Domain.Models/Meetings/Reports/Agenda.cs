@@ -36,8 +36,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="SectionHeader"/>s associated to the <see cref="Agenda"/>.
+        /// Gets or sets the <see cref="AgendaSectionHeader"/>s associated to the <see cref="Agenda"/>.
         /// </summary>
-        public virtual ICollection<SectionHeader> SectionHeaders { get; set; }
+        public virtual ICollection<AgendaSectionHeader> AgendaSectionHeaders { get; set; }
     }
 }

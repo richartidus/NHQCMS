@@ -26,25 +26,25 @@
             <h1>@NumberOrdinal.Ordinal(Model.Meeting.Number) @Model.Meeting.Group.Name Meeting Agenda</h1>
         </div>
 
-        var sectionHeaderCount = 0;
+        var agendaSectionHeaderCount = 0;
         var agendaItemCount = 0;
 
-        foreach (var sectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
+        foreach (var agendaSectionHeader in Model.AgendaSectionHeaders.OrderBy(s => s.Position))
         {
-            sectionHeaderCount++;
+            agendaSectionHeaderCount++;
             agendaItemCount = 0;
 
             <h2>
-                <span class="indent">@sectionHeaderCount</span>
-                @sectionHeader.Name
+                <span class="indent">@agendaSectionHeaderCount</span>
+                @agendaSectionHeader.Name
             </h2>
 
-            foreach (var agendaItem in sectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
+            foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
             {
                 agendaItemCount++;
 
                 <h3>
-                    <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
+                    <span class="indent">@agendaSectionHeaderCount.@agendaItemCount</span>
                     @agendaItem.Name
                 </h3>
 

@@ -13,9 +13,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     public class AgendaDocumentBodyWriterSetUpParameters
     {
         /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="SectionHeader"/>s.
+        /// Gets or sets the writer to use for writing <see cref="AgendaSectionHeader"/>s.
         /// </summary>
-        public IDocumentContentWriter<SectionHeader> AgendaSectionHeaderWriter { get; set; }
+        public IDocumentContentWriter<AgendaSectionHeader> AgendaSectionHeaderWriter { get; set; }
 
         /// <summary>
         /// Gets or sets the writer to use for writing <see cref="AgendaItem"/>s.

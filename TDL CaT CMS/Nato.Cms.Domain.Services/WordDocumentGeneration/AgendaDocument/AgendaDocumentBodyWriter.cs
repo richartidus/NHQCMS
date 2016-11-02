@@ -17,9 +17,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     internal class AgendaDocumentBodyWriter
     {
         /// <summary>
-        /// Writer to use when writing <see cref="SectionHeader"/>s.
+        /// Writer to use when writing <see cref="AgendaSectionHeader"/>s.
         /// </summary>
-        private readonly IDocumentContentWriter<SectionHeader> _agendaSectionHeaderWriter;
+        private readonly IDocumentContentWriter<AgendaSectionHeader> _agendaSectionHeaderWriter;
 
         /// <summary>
         /// Writer to use when writing <see cref="AgendaItem"/>s.
@@ -69,19 +69,19 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             _wordDocument = wordDocument;
 
             // Write each section, ordered by position.
-            foreach (var section in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
+            foreach (var agendaSectionHeader in meeting.Agenda.AgendaSectionHeaders.OrderBy(s => s.Position))
             {
-                WriteSectionHeaderWithSubContent(section);
+                WriteSectionHeaderWithSubContent(agendaSectionHeader);
             }
 
             _wordDocument.SetDocumentPageProperties();
         }
 
         /// <summary>
-        /// Writes the <see cref="SectionHeader"/> to the document and then iterates through its sub-content.
+        /// Writes the <see cref="AgendaSectionHeader"/> to the document and then iterates through its sub-content.
         /// </summary>
-        /// <param name="agendaSectionHeader">The <see cref="SectionHeader"/> to write.</param>
-        private void WriteSectionHeaderWithSubContent(SectionHeader agendaSectionHeader)
+        /// <param name="agendaSectionHeader">The <see cref="AgendaSectionHeader"/> to write.</param>
+        private void WriteSectionHeaderWithSubContent(AgendaSectionHeader agendaSectionHeader)
         {
             // Write the section header.
             var paragraphs = _agendaSectionHeaderWriter.WriteParagraph(agendaSectionHeader);

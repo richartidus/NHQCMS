@@ -166,16 +166,16 @@ namespace Nato.Cms.App.Web.Controllers
             if (meeting.Agenda != null)
             {
                 // For each section header...
-                foreach (var sectionHeader in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
+                foreach (var agendaSectionHeader in meeting.Agenda.AgendaSectionHeaders.OrderBy(s => s.Position))
                 {
                     // For each agenda item...
-                    foreach (var agendaItem in sectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
+                    foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
                     {
                         // Do we have any references for the agenda item?
                         if (agendaItem.References.Any())
                         {
                             // Create the reference folder for the agenda item.
-                            var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{sectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
+                            var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{agendaSectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
                             zipFile.CreateDirectory(referenceFolder);
 
                             // Add each agenda item reference to the zip file.

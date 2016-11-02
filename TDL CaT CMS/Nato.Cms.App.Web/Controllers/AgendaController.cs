@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", ResolverIdSource.MeetingId)]
         public JsonResult GetSectionHeaders(int meetingId)
         {
-            var sectionHeaders = GetRepository<SectionHeader>().Get()
+            var sectionHeaders = GetRepository<AgendaSectionHeader>().Get()
                 .Where(headers => headers.Agenda.Meeting.Id == meetingId);
             var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
 
@@ -163,19 +163,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var success = default(bool);
             var exception = default(string);
-            var newSectionHeader = default(SectionHeader);
+            var newSectionHeader = default(AgendaSectionHeader);
             var meeting = GetRepository<Meeting>().Get(saveSectionHeader.Section_Header_Meeting_Id);
 
             try
             {
-                newSectionHeader = new SectionHeader()
+                newSectionHeader = new AgendaSectionHeader()
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
                     Agenda = meeting.Agenda
                 };
 
-                GetRepository<SectionHeader>().Save(newSectionHeader);
+                GetRepository<AgendaSectionHeader>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex)
@@ -196,19 +196,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var success = default(bool);
             var exception = default(string);
-            var newSectionHeader = default(SectionHeader);
+            var newSectionHeader = default(AgendaSectionHeader);
             var meeting = GetRepository<Meeting>().Get(saveSectionHeader.Section_Header_Meeting_Id);
 
             try
             {
-                newSectionHeader = new SectionHeader(saveSectionHeader.Section_Header_Id)
+                newSectionHeader = new AgendaSectionHeader(saveSectionHeader.Section_Header_Id)
                 {
                     Name = saveSectionHeader.Section_Header_Name,
                     Position = saveSectionHeader.Section_Header_Position,
                     Agenda = meeting.Agenda
                 };
 
-                GetRepository<SectionHeader>().Save(newSectionHeader);
+                GetRepository<AgendaSectionHeader>().Save(newSectionHeader);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex)
@@ -300,7 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
-            var model = GetRepository<SectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
+            var model = GetRepository<AgendaSectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -786,7 +786,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                GetRepository<SectionHeader>().Delete(Id);
+                GetRepository<AgendaSectionHeader>().Delete(Id);
                 success = true; // We were able to save, thus we were successful.
             }
             catch (Exception ex)
@@ -884,7 +884,7 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Record>().Save(record);
 
             // For each agenda section header...
-            foreach (var agendaSectionHeader in meeting.Agenda.SectionHeaders)
+            foreach (var agendaSectionHeader in meeting.Agenda.AgendaSectionHeaders)
             {
                 // Create the record section header (that carries out the agenda section header).
                 var recordSectionHeader = new ReportSectionHeader

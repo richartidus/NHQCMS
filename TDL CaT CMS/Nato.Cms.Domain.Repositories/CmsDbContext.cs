@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new RecordMap());
 
             // Section Headers
-            modelBuilder.Configurations.Add(new SectionHeaderMap());
+            modelBuilder.Configurations.Add(new AgendaSectionHeaderMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());

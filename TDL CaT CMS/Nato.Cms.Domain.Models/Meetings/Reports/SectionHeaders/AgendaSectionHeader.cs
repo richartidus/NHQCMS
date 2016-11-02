@@ -6,9 +6,9 @@ using Nato.Cms.Domain.Models.Interfaces;
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
     /// <summary>
-    /// A <see cref="SectionHeader"/> that has been raised within an <see cref="Agenda"/>.
+    /// A <see cref="AgendaSectionHeader"/> that has been raised within an <see cref="Agenda"/>.
     /// </summary>
-    public class SectionHeader : DataStoreEntityBase, IAgendaModel
+    public class AgendaSectionHeader : DataStoreEntityBase, IAgendaModel
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -21,24 +21,24 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         private string _name;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SectionHeader"/> class.
+        /// Initializes a new instance of the <see cref="AgendaSectionHeader"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>
-        public SectionHeader(int id = default(int))
+        public AgendaSectionHeader(int id = default(int))
             : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SectionHeader"/> class.
+        /// Initializes a new instance of the <see cref="AgendaSectionHeader"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected SectionHeader()
+        protected AgendaSectionHeader()
         {
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="SectionHeader"/> within the <see cref="Agenda"/>.
+        /// Gets or sets the position of the <see cref="AgendaSectionHeader"/> within the <see cref="Agenda"/>.
         /// </summary>
         public int Position
         {
@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         }
 
         /// <summary>
-        /// Gets or sets the name of the <see cref="SectionHeader"/>.
+        /// Gets or sets the name of the <see cref="AgendaSectionHeader"/>.
         /// </summary>
         public string Name
         {
@@ -86,12 +86,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="Agenda"/> the <see cref="SectionHeader"/> was raised against.
+        /// Gets or sets the <see cref="Agenda"/> the <see cref="AgendaSectionHeader"/> was raised against.
         /// </summary>
         public virtual Agenda Agenda { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="AgendaItem"/>s associated to the <see cref="SectionHeader"/>.
+        /// Gets or sets the <see cref="AgendaItem"/>s associated to the <see cref="AgendaSectionHeader"/>.
         /// </summary>
         public virtual ICollection<AgendaItem> AgendaAgendaItems { get; set; }
     }

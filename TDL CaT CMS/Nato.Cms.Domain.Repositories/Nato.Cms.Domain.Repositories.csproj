@@ -177,6 +177,10 @@
     <Compile Include="Migrations\201611012321150_RenamedReportRecord.Designer.cs">
       <DependentUpon>201611012321150_RenamedReportRecord.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs" />
+    <Compile Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.Designer.cs">
+      <DependentUpon>201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -239,7 +243,7 @@
     <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
-    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\SectionHeaderMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
@@ -347,6 +351,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611012321150_RenamedReportRecord.resx">
       <DependentUpon>201611012321150_RenamedReportRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.resx">
+      <DependentUpon>201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

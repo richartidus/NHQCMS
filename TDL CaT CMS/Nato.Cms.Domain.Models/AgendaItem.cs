@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Models
         // ToDo:
         // Meeting Actions,
         // ActionItems.
-        public virtual SectionHeader Section_Header { get; set; }
+        public virtual AgendaSectionHeader Section_Header { get; set; }
 
         public virtual ICollection<AgendaReference> References { get; set; }
 

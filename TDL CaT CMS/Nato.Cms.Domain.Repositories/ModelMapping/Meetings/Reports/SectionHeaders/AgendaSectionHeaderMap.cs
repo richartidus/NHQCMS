@@ -5,16 +5,16 @@ using Nato.Cms.Domain.Repositories.Constants;
 namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders
 {
     /// <summary>
-    /// Configures the mapping between the <see cref="SectionHeader"/> domain object and the database.
+    /// Configures the mapping between the <see cref="AgendaSectionHeader"/> domain object and the database.
     /// </summary>
-    public class SectionHeaderMap : EntityTypeConfiguration<SectionHeader>
+    public class AgendaSectionHeaderMap : EntityTypeConfiguration<AgendaSectionHeader>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SectionHeaderMap"/> class.
+        /// Initializes a new instance of the <see cref="AgendaSectionHeaderMap"/> class.
         /// </summary>
-        public SectionHeaderMap()
+        public AgendaSectionHeaderMap()
         {
-            ToTable("SectionHeader");
+            ToTable("AgendaSectionHeader");
 
             HasKey(agendaSectionHeader => agendaSectionHeader.Id);
 
