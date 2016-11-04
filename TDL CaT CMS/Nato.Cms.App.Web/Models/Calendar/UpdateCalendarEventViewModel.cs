@@ -12,6 +12,14 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateCalendarEventViewModel"/> class.
         /// </summary>
+        /// <remarks>Needed by MVC.</remarks>
+        public UpdateCalendarEventViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UpdateCalendarEventViewModel"/> class.
+        /// </summary>
         /// <param name="calendarEvent">The calendar event to create the view model with.</param>
         public UpdateCalendarEventViewModel(ICalendarEvent calendarEvent)
         {
