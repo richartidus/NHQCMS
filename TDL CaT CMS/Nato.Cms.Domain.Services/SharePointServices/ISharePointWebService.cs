@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// Adds a <see cref="ListItem"/> to the context, and updates the context.
         /// </summary>
         /// <param name="item">Item to add to the context.</param>
-        void AddListItem(ListItem item);
+        void UpdateListItem(ListItem item);
 
         /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.

@@ -140,10 +140,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
-        /// Adds a <see cref="ListItem"/> to the context, and updates the context.
+        /// Updates a <see cref="ListItem"/> via the context, and updates the context.
         /// </summary>
         /// <param name="item">Item to add to the context.</param>
-        public void AddListItem(ListItem item)
+        public void UpdateListItem(ListItem item)
         {
             item.Update();
             _sharePointContext.ExecuteQuery();
