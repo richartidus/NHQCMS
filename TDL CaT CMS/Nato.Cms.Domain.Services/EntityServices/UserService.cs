@@ -3,13 +3,14 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Responsible for retrieving <see cref="User"/> entities.
     /// </summary>
-    public class UserService : BaseDbEntityService<User>
+    public class UserService : BaseDbEntityService<User>, IUserService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UserService"/> class.

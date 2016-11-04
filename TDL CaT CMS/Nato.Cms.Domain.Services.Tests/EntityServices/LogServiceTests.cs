@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {

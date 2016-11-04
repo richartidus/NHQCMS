@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Logging;
 
-namespace Nato.Cms.Domain.Services.EntityServices
+namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
 {
     /// <summary>
     /// Represents a query object for retrieving log entries.
