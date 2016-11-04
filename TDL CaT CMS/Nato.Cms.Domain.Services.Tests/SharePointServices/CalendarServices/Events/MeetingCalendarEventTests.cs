@@ -2,9 +2,9 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
-namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
+namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Events
 {
     /// <summary>
     /// Tests for the <see cref="MeetingCalendarEvent"/> class.
@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Ensures that the <see cref="BaseCalendarEvent.Id"/> is set when a <see cref="Meeting"/> is provided.
+        /// Ensures that the <see cref="MeetingCalendarEvent.MeetingId"/> is set when a <see cref="Meeting"/> is provided.
         /// </summary>
         [TestMethod]
         public void MeetingCalendarEvent_GivenMeeting_SetsMeetingIdAsEventId()
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
-            Assert.AreEqual(meetingId, meetingEvent.Id);
+            Assert.AreEqual(meetingId, meetingEvent.MeetingId);
         }
 
         /// <summary>
@@ -93,6 +93,19 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
             Assert.AreEqual(CalendarEventType.Meeting, meetingEvent.EventType);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.EventScope "/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsEventScope()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(CalendarEventScope.Group, meetingEvent.EventScope);
         }
     }
 }

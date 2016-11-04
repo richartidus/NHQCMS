@@ -116,7 +116,6 @@
     <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
     <Compile Include="DocumentService\CollaborationServiceTests.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel_Tests.cs" />
     <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />
@@ -134,7 +133,8 @@
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
     <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />
-    <Compile Include="SharePointServices\CalendarServices\MeetingCalendarEventTests.cs" />
+    <Compile Include="MockModels\CalendarEventModels.cs" />
+    <Compile Include="SharePointServices\CalendarServices\Events\MeetingCalendarEventTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
     <Compile Include="PermissionService\BaseDocumentPermissionServiceTests.cs" />
@@ -144,7 +144,8 @@
     <Compile Include="RequestAccessService\RequestAccessServiceTests.cs" />
     <Compile Include="EntityServices\SupportStaffServiceTests.cs" />
     <Compile Include="EntityServices\OfficeSymbolServiceTests.cs" />
-    <Compile Include="SharePointServices\CalendarServices\SharePointCalendarServiceTests.cs" />
+    <Compile Include="SharePointServices\CalendarServices\Events\NatoUserCalendarEventTests.cs" />
+    <Compile Include="SharePointServices\CalendarServices\CalendarServiceTests.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipServiceTests.cs" />
     <Compile Include="UserService\PasswordValidationServiceTests.cs" />
     <Compile Include="UserService\UserPasswordResetTests.cs" />

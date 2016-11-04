@@ -13,9 +13,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public Group TargetSubstructure { get; set; }
 
         /// <summary>
-        /// The Source group of the document
+        /// Gets or sets the Capability Team the document is part of.
         /// </summary>
-        public Group SourceSubstructure { get; set; }
+        /// <remarks>Used during header generation.</remarks>
+        public Group CapabilityTeam { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Subordinate Group the document is part of.
+        /// </summary>
+        /// <remarks>Used during header generation.</remarks>
+        public Group SubordinateGroup { get; set; }
 
         /// <summary>
         /// Subtype of the document

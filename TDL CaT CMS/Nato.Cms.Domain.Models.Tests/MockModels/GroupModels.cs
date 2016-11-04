@@ -15,6 +15,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         private const int ValidGroupId = 1;
 
         /// <summary>
+        /// The ID of the valid Capability Team group provided.
+        /// </summary>
+        private const int ValidCapabilityTeamGroupId = 2;
+
+        /// <summary>
         /// Gets a group that is considered to be valid for use in tests.
         /// </summary>
         /// <returns>Valid group model.</returns>
@@ -64,6 +69,41 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             {
                 Accounts = new List<Account>()
             };
+        }
+
+        /// <summary>
+        /// Gets a board level group that is considered to be valid for use in tests.
+        /// </summary>
+        /// <returns>Valid board level group.</returns>
+        public static Group GetValidBoardGroup()
+        {
+            var panelGroup = GetValidGroup();
+
+            // Make the group board level.
+            panelGroup.GroupType = GroupType.Board;
+            panelGroup.Name = "Board Group";
+            panelGroup.FullName = "Board Level Group";
+
+            // Add child capability team to the board.
+            panelGroup.Children.Add(GetValidCapabilityTeamGroup());
+
+            return panelGroup;
+        }
+
+        /// <summary>
+        /// Gets a capability team level group that is considered valid for use in tests.
+        /// </summary>
+        /// <returns>Valid capability team level group.</returns>
+        public static Group GetValidCapabilityTeamGroup()
+        {
+            var group = GetValidGroup();
+            group.Name = "Valid Capability Team";
+            group.FullName = "Valid Capability Team Full Name";
+
+            // Add a subordinate group to the capability team.
+            group.Children.Add(GetValidGroup());
+
+            return group;
         }
     }
 }

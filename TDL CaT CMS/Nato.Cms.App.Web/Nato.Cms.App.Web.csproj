@@ -223,6 +223,8 @@
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\Calendar\CalendarViewModel.cs" />
+    <Compile Include="Models\Calendar\NewCalendarEventViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
@@ -360,17 +362,19 @@
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
+    <Compile Include="Ninject\CalendarHandlerResolver.cs" />
     <Compile Include="Ninject\NinjectBindings.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
+    <Compile Include="Ninject\CalendarServiceResolver.cs" />
     <Compile Include="Ninject\UserServiceResolver.cs" />
-    <Compile Include="Ninject\SharePointCalendarServiceResolver.cs" />
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Scripts\AjaxPanel.js" />
     <Content Include="Scripts\Documents\change-proposal-details.js" />
@@ -831,7 +835,6 @@
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
-    <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
@@ -1014,6 +1017,7 @@
     <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
     <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
     <Content Include="Views\Calendar\Index.cshtml" />
+    <Content Include="Views\Calendar\_AddCalendarEventModal.cshtml" />
     <Content Include="Views\DistributionList\Index.cshtml" />
     <Content Include="Views\DistributionList\New.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\PeoplePickerViewModel.cshtml" />

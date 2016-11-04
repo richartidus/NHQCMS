@@ -956,7 +956,17 @@ namespace Nato.Cms.App.Web.Controllers
             var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
 
             details.TargetSubstructure = GetRepository<Group>().Get(model.PanelId.Value);
-            details.SourceSubstructure = GetRepository<Group>().Get(model.SourceSubstructureId);
+
+            if (model.CapabilityTeamId.HasValue)
+            {
+                details.CapabilityTeam = GetRepository<Group>().Get(model.CapabilityTeamId.Value);
+            }
+
+            if (model.SubordinateGroupId.HasValue)
+            {
+                details.SubordinateGroup = GetRepository<Group>().Get(model.SubordinateGroupId.Value);
+            }
+
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
             details.TemplateType = model.TemplateType;
@@ -1012,7 +1022,8 @@ namespace Nato.Cms.App.Web.Controllers
                     model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
                 Title = model.Title,
                 TargetSubstructure = document.TargetSubstructure,
-                SourceSubstructure = document.SourceSubstructure,
+                CapabilityTeam = document.CapabilityTeam,
+                SubordinateGroup = document.SubordinateGroup,
                 SubType = model.SubType.Value,
                 Community = document.Owner,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),

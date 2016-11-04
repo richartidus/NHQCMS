@@ -520,6 +520,15 @@ input[type=file] {
             }
 /* End actionee list styles */
 
+/* Meeting management styles */
+
+#manageWindow, #previewWindow {
+    height: calc(100vh - 230px);
+    overflow-y: scroll;
+}
+
+/* End meeting management styles */
+
 /* People picker styles */
 .people-picker ul {
     padding: 0;

@@ -93,6 +93,33 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Retrieve a <see cref="List"/> by its name, within a <see cref="Web"/>.
+        /// </summary>
+        /// <param name="webToSearch">The <see cref="Web"/> to search <see cref="List"/> for.</param>
+        /// <param name="listName">The name of the list to retrieve.</param>
+        /// <returns>List, retrieved via its name.</returns>
+        public List GetListByName(Web webToSearch, string listName)
+        {
+            _sharePointContext.Load(webToSearch, web => web.Lists);
+            _sharePointContext.ExecuteQuery();
+            var list = webToSearch.Lists.GetByTitle(listName);
+            _sharePointContext.Load(list.Fields);
+            _sharePointContext.ExecuteQuery();
+
+            return list;
+        }
+
+        /// <summary>
+        /// Adds a <see cref="ListItem"/> to the context, and updates the context.
+        /// </summary>
+        /// <param name="item">Item to add to the context.</param>
+        public void AddListItem(ListItem item)
+        {
+            item.Update();
+            _sharePointContext.ExecuteQuery();
+        }
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>

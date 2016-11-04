@@ -771,5 +771,35 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.AreEqual(natoGrade, user.NatoGrade);
         }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User.Status"/> property is not set to <see cref="Statuses.NATO"/>,
+        /// the <see cref="User.IsNato"/> method returns false.
+        /// </summary>
+        [TestMethod]
+        public void IsNato_GivenNonNatoStatus_ReturnsFalse()
+        {
+            var user = new User
+            {
+                Status = Statuses.Industry
+            };
+
+            Assert.IsFalse(user.IsNato());
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User.Status"/> property is set to <see cref="Statuses.NATO"/>,
+        /// the <see cref="User.IsNato"/> method returns true.
+        /// </summary>
+        [TestMethod]
+        public void IsNato_GivenNatoStatus_ReturnsTrue()
+        {
+            var user = new User
+            {
+                Status = Statuses.NATO
+            };
+
+            Assert.IsTrue(user.IsNato());
+        }
     }
 }
