@@ -73,22 +73,29 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// Create a calendar event, using the data structure provided.
         /// </summary>
         /// <param name="calendarEvent">Calendar event structure.</param>
-        /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
         public void CreateEvent(ICalendarEvent calendarEvent)
         {
-            var rootWeb = _sharePointWebService.GetRootWeb();
-            var list = _sharePointWebService.GetListByName(rootWeb, ListName);
+            var list = GetCalendarSharePointList();
             var listCreationInformation = new ListItemCreationInformation() { };
             var listItem = list.AddItem(listCreationInformation);
 
-            listItem["Title"] = calendarEvent.Title;
-            listItem["Location"] = calendarEvent.Location;
-            listItem["EventDate"] = calendarEvent.StartTime.DateTime;
-            listItem["EndDate"] = calendarEvent.EndTime.DateTime;
-            listItem["Category"] = calendarEvent.EventType.ToString();
-            listItem["Description"] = calendarEvent.Description;
+            ModifyCalendarEventListItem(listItem, calendarEvent);
 
-            _sharePointWebService.AddListItem(listItem);
+            _sharePointWebService.UpdateListItem(listItem);
+        }
+
+        /// <summary>
+        /// Update the event provided.
+        /// </summary>
+        /// <param name="calendarEvent">The calendar event to update.</param>
+        public void UpdateEvent(ICalendarEvent calendarEvent)
+        {
+            var list = GetCalendarSharePointList();
+            var listItem = GetListItemById(list, calendarEvent.Id);
+
+            ModifyCalendarEventListItem(listItem, calendarEvent);
+
+            _sharePointWebService.UpdateListItem(listItem);
         }
 
         /// <summary>
@@ -98,8 +105,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         public IEnumerable<ICalendarEvent> GetEvents()
         {
             var events = new List<ICalendarEvent>();
-            var rootWeb = _sharePointWebService.GetRootWeb();
-            var list = _sharePointWebService.GetListByName(rootWeb, ListName);
+            var list = GetCalendarSharePointList();
             var listItems = _sharePointWebService.GetListItemsInList(list, new CamlQuery());
 
             foreach (var item in listItems)
@@ -119,24 +125,26 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         public ICalendarEvent GetEvent(int id)
         {
             var calendarEvent = default(ICalendarEvent);
-            var rootWeb = _sharePointWebService.GetRootWeb();
-            var list = _sharePointWebService.GetListByName(rootWeb, ListName);
-            try
-            {
-                var listItem = _sharePointWebService.GetListItemById(list, id);
-                calendarEvent = _eventBuilder.WithListItem(listItem).Build();
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode == SharePointErrorCode.ItemNotFound)
-                {
-                    throw new CalendarEventNotFoundException("Calendar Event could not be found.", exception);
-                }
-
-                throw;
-            }
+            var list = GetCalendarSharePointList();
+            var listItem = GetListItemById(list, id);
+            calendarEvent = _eventBuilder.WithListItem(listItem).Build();
 
             return calendarEvent;
+        }
+
+        /// <summary>
+        /// Modify the list item provided with properties for a <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="listItem">List item containing calendar event properties.</param>
+        /// <param name="calendarEvent">Calendar event to update list item with.</param>
+        private void ModifyCalendarEventListItem(ListItem listItem, ICalendarEvent calendarEvent)
+        {
+            listItem["Title"] = calendarEvent.Title;
+            listItem["Location"] = calendarEvent.Location;
+            listItem["EventDate"] = calendarEvent.StartTime.DateTime;
+            listItem["EndDate"] = calendarEvent.EndTime.DateTime;
+            listItem["Category"] = calendarEvent.EventType.ToString();
+            listItem["Description"] = calendarEvent.Description;
         }
 
         /// <summary>
@@ -156,6 +164,44 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
                 };
                 _sharePointWebService.CreateList(rootWeb, listCreationInformation);
             }
+        }
+
+        /// <summary>
+        /// Retrieve an item within a list by <see cref="ListItem.Id"/>.
+        /// </summary>
+        /// <param name="list">List to retrieve <see cref="ListItem"/> from.</param>
+        /// <param name="id">Id of the <see cref="ListItem"/> to retrieve.</param>
+        /// <returns>Requested <see cref="ListItem"/>.</returns>
+        /// <exception cref="CalendarEventNotFoundException">Thrown if the list item could not be found.</exception>
+        private ListItem GetListItemById(List list, int id)
+        {
+            var listItem = default(ListItem);
+            try
+            {
+                listItem = _sharePointWebService.GetListItemById(list, id);
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.ItemNotFound)
+                {
+                    throw new CalendarEventNotFoundException("Calendar Event could not be found.", exception);
+                }
+
+                throw;
+            }
+
+            return listItem;
+        }
+
+        /// <summary>
+        /// Gets the SharePoint calendar <see cref="List"/>.
+        /// </summary>
+        /// <returns>SharePoint calendar <see cref="List"/>.</returns>
+        private List GetCalendarSharePointList()
+        {
+            var rootWeb = _sharePointWebService.GetRootWeb();
+
+            return _sharePointWebService.GetListByName(rootWeb, ListName);
         }
     }
 }

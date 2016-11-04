@@ -15,6 +15,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         void CreateEvent(ICalendarEvent calendarEvent);
 
         /// <summary>
+        /// Updates the calendar event.
+        /// </summary>
+        /// <param name="calendarEvent">The calendar event to update.</param>
+        void UpdateEvent(ICalendarEvent calendarEvent);
+
+        /// <summary>
         /// Retrieves all of the events within a calendar.
         /// </summary>
         /// <returns>All of the <see cref="ICalendarEvent"/> entities within a calendar.</returns>
@@ -28,5 +34,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// The <see cref="ICalendarEvent"/>, retrieved via its <see cref="ICalendarEvent.Id"/> property.
         /// </returns>
         ICalendarEvent GetEvent(int id);
+
     }
 }
