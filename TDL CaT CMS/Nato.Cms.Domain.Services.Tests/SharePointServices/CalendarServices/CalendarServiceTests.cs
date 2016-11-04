@@ -140,14 +140,14 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
         /// <summary>
         /// Ensures that a <see cref="ModelInvalidException"/> is thrown if the <see cref="ICalendarEvent.EventScope"/>
-        /// is not <see cref="CalendarEventScope.Nato"/>.
+        /// is not <see cref="CalendarEventScope.Calendar"/>.
         /// </summary>
         [TestMethod]
         public void CreateEvent_GivenInvalidScope_ThrowsModelInvalidException()
         {
             var service = new CalendarService(_calendarHandler.Object);
 
-            _calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Group);
+            _calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
 
             try
             {
@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="CalendarEventScope"/> is <see cref="CalendarEventScope.Nato"/>,
+        /// Ensures that if the <see cref="CalendarEventScope"/> is <see cref="CalendarEventScope.Calendar"/>,
         /// then the <see cref="ICalendarHandler.GetEvent(int)"/> is called.
         /// </summary>
         [TestMethod]
@@ -222,13 +222,13 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
 
-            var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Nato, user);
+            var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Calendar, user);
 
             _calendarHandler.Verify(handler => handler.GetEvent(eventId));
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Group"/>,
+        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Meeting"/>,
         /// and the provided <see cref="User"/> does not have any active <see cref="Group"/> entities with
         /// <see cref="Meeting"/> entities assigned, a <see cref="CalendarEventNotFoundException"/> is thrown.
         /// </summary>
@@ -242,7 +242,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Group, user);
+                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Meeting, user);
                 Assert.Fail($"{nameof(CalendarEventNotFoundException)} not thrown.");
             }
             catch (CalendarEventNotFoundException)
@@ -252,7 +252,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Nato"/>,
+        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Calendar"/>,
         /// but the <see cref="User.Status"/> is not set to <see cref="Statuses.NATO"/>, a
         /// <see cref="CalendarAccessDeniedException"/>.
         /// </summary>
@@ -266,7 +266,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Nato, user);
+                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Calendar, user);
                 Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
             }
             catch (CalendarAccessDeniedException)
