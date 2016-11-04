@@ -1041,6 +1041,8 @@
     <Content Include="Views\Calendar\Index.cshtml" />
     <Content Include="Views\Calendar\_AddCalendarEventModal.cshtml" />
     <Content Include="Views\Calendar\_ViewCalendarEventModal.cshtml" />
+    <Content Include="Views\Calendar\_CalendarEventDetailsModalBody.cshtml" />
+    <Content Include="Views\Calendar\_UpdateCalendarEventModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
