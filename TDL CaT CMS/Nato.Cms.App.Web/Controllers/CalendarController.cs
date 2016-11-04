@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
@@ -69,9 +67,9 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
         {
             var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
-            var viewModel = new ViewCalendarEventViewModel(calendarEvent);
+            var viewModel = ViewCalendarEventPartialViewFactory.GetViewForEvent(calendarEvent, GetCurrentUser());
 
-            return PartialView("_ViewCalendarEventModal", viewModel);
+            return PartialView(viewModel.ViewName, viewModel.Model);
         }
 
         /// <summary>
@@ -88,7 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retrieve the modal contents for creating a new calendar event.
+        /// Processes a request to create a new <see cref="ICalendarEvent"/>.
         /// </summary>
         /// <param name="viewModel">View model containing the data for creating a new calendar event.</param>
         /// <returns>Partial view containing the data for creating a new calendar event.</returns>
@@ -106,6 +104,37 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var natoUserCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
                     _calendarService.CreateEvent(natoUserCalendarEvent);
+                    partialView = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return partialView;
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing the data for updating a calendar event.</param>
+        /// <returns>Partial view result containing the success of the operation.</returns>
+        [HttpPost]
+        [RequireNatoUser]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateCalendarEvent(UpdateCalendarEventViewModel viewModel)
+        {
+            var partialView = PartialView("_UpdateCalendarEventModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    _calendarService.UpdateCalendarEvent(natoCalendarEvent, GetCurrentUser());
                     partialView = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }
