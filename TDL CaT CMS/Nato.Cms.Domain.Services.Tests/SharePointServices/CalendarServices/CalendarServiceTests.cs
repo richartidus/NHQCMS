@@ -285,7 +285,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.UpdateCalendarEvent(null);
+                service.UpdateCalendarEvent(null, MockObject.Get<User>());
                 Assert.Fail($"{nameof(ArgumentNullException)} exception not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -307,7 +307,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.UpdateCalendarEvent(calendarEvent.Object);
+                service.UpdateCalendarEvent(calendarEvent.Object, MockObject.Get<User>());
                 Assert.Fail($"{nameof(CalendarAccessDeniedException)} exception not thrown.");
             }
             catch (CalendarAccessDeniedException)
