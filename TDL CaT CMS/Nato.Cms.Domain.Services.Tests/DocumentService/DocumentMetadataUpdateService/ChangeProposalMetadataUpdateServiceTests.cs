@@ -297,7 +297,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
 
             metadataUpdateService.UpdateMetadata(changeProposal, UserModels.GetValidUser());
 
-            _documentRevisionService.Verify(service => service.DraftCheckOut(It.IsAny<Revision>(), UserModels.GetValidUser()), Times.Once);
+            _documentRevisionService.Verify(service => service.DraftCheckOut(It.IsAny<Revision>(), UserModels.GetValidUser(1)), Times.Once);
             _documentRevisionService.Verify(
                 service => service.DraftCheckIn(
                 It.IsAny<Revision>(),
