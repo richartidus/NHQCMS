@@ -220,6 +220,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             const int eventId = 1;
             var service = new CalendarService(_calendarHandler.Object);
             var user = UserModels.GetValidUser();
+            user.Status = Statuses.NATO;
 
             var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Nato, user);
 
@@ -235,8 +236,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void GetCalendarEvent_GivenEventScopeNotNatoAndUserHasNoMeeting_ThrowsCalendarEventNotFoundException()
         {
             const int eventId = 1;
+            const int userId = 1;
             var service = new CalendarService(_calendarHandler.Object);
-            var user = UserModels.GetValidUser(1, new List<Account>());
+            var user = UserModels.GetValidUser(userId, new List<Account>());
 
             try
             {
@@ -244,6 +246,30 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
                 Assert.Fail($"{nameof(CalendarEventNotFoundException)} not thrown.");
             }
             catch (CalendarEventNotFoundException)
+            {
+                // Test passed.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Nato"/>,
+        /// but the <see cref="User.Status"/> is not set to <see cref="Statuses.NATO"/>, a
+        /// <see cref="CalendarAccessDeniedException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetCalendarEvent_GivenEventScopeNatoAndUserStatusNotNato_ThrowsCalendarAccessDeniedException()
+        {
+            const int eventId = 1;
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            user.Status = Statuses.National;
+
+            try
+            {
+                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Nato, user);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
             {
                 // Test passed.
             }
