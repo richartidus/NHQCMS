@@ -62,6 +62,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             // Figure out if it is a Meeting event or a Calendar event, via its scope.
             if (eventScope == CalendarEventScope.Nato)
             {
+                if (user.IsNato() == false)
+                {
+                    throw new CalendarAccessDeniedException("User is not of a NATO status.");
+                }
+
                 calendarEvent = _calendarHandler.GetEvent(eventId);
             }
             else
