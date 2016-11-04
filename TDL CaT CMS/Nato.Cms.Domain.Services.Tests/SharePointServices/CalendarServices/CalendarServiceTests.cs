@@ -243,7 +243,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
                 var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Group, user);
                 Assert.Fail($"{nameof(CalendarEventNotFoundException)} not thrown.");
             }
-            catch (CalendarEventNotFoundException exception)
+            catch (CalendarEventNotFoundException)
             {
                 // Test passed.
             }
