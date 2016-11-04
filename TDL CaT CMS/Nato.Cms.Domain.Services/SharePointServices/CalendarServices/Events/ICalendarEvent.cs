@@ -1,4 +1,5 @@
 ﻿using System;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
@@ -46,5 +47,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// Gets the event scope for the event.
         /// </summary>
         CalendarEventScope EventScope { get; }
+
+        /// <summary>
+        /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.
+        /// </summary>
+        /// <param name="user">User to determine whether they can edit the event.</param>
+        /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
+        bool UserCanEdit(User user);
     }
 }
