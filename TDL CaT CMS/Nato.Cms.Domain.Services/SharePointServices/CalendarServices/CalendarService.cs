@@ -95,6 +95,34 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Update a calendar event, using the data structure provided.
+        /// </summary>
+        /// <param name="calendarEvent">The calendar event to update.</param>
+        public void UpdateCalendarEvent(ICalendarEvent calendarEvent, User user)
+        {
+            if (calendarEvent == null)
+            {
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
+            }
+
+            if (calendarEvent.EventScope == CalendarEventScope.Meeting)
+            {
+                throw new CalendarAccessDeniedException("Cannot update a meeting event.");
+            }
+
+            // Ensure that the event exists, and that the user can edit it.
+            var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id);
+            if (calendarEventToUpdate.UserCanEdit(user) == false)
+            {
+                throw new CalendarAccessDeniedException("User cannot edit event.");
+            }
+
+            ValidateCalendarEvent(calendarEvent);
+
+            _calendarHandler.UpdateEvent(calendarEvent);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">The user to retrieve the events for.</param>

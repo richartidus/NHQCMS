@@ -274,5 +274,46 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
                 // Test passed.
             }
         }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is provided as a constructor argument.
+        /// </summary>
+        [TestMethod]
+        public void UpdateEvent_GivenNull_ThrowsArgumentNullException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+
+            try
+            {
+                service.UpdateCalendarEvent(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} exception not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("calendarEvent", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="CalendarAccessDeniedException"/> is thrown if the user attempts to update
+        /// a <see cref="ICalendarEvent"/> with the scope set to <see cref="CalendarEventScope.Meeting"/>.
+        /// </summary>
+        [TestMethod]
+        public void UpdateEvent_GivenMeetingScope_ThrowsCalendarAccessDeniedException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
+
+            try
+            {
+                service.UpdateCalendarEvent(calendarEvent.Object);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} exception not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Test passed.
+            }
+        }
     }
 }
