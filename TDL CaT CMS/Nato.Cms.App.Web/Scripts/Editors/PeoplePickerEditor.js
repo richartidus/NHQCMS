@@ -68,6 +68,9 @@ function PeoplePickerEditor(editor) {
         var searchInput = $(_editor).find('.search-input');
         searchInput.val('');
 
+        // Disable the form the editor is in while the user row is being retrieved from the user.
+        inputHelpers.disableForm(_editor.closest('form'));
+
         // Send request to the server to get the row to add to the people picker table.
         $.ajax({
             method: 'GET',
@@ -79,6 +82,9 @@ function PeoplePickerEditor(editor) {
 
             // Append the row from the server to the people picker table.
             $(_editor).find('.people-picker-table-body').append(response);
+
+            // Re-enable the form.
+            inputHelpers.enableForm(_editor.closest('form'));
         });
     }
 
