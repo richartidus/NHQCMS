@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// </summary>
         /// <param name="user">User to construct the domain model with.</param>
         /// <returns>Domain model, constructed from the view model.</returns>
-        public SharePointCalendarEvent ToDomainModel(User user)
+        public virtual SharePointCalendarEvent ToDomainModel(User user)
         {
             return new SharePointCalendarEvent(user, EventType.Value)
             {
