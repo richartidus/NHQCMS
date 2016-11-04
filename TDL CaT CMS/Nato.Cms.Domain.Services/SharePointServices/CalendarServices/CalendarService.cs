@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             var calendarEvent = default(ICalendarEvent);
 
             // Figure out if it is a Meeting event or a Calendar event, via its scope.
-            if (eventScope == CalendarEventScope.Nato)
+            if (eventScope == CalendarEventScope.Calendar)
             {
                 if (user.IsNato() == false)
                 {
@@ -198,7 +198,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <param name="modelErrors">Thrown if the model provided is invalid.</param>
         private void ValidateScope(ICalendarEvent calendarEvent, Dictionary<string, string> modelErrors)
         {
-            if (calendarEvent.EventScope == CalendarEventScope.Group)
+            if (calendarEvent.EventScope == CalendarEventScope.Meeting)
             {
                 modelErrors.Add(nameof(calendarEvent.EventScope), "The Event Type must be of a NATO-permitted event type.");
             }

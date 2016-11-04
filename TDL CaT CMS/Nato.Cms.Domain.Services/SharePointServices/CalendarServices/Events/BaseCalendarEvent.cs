@@ -55,10 +55,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// <returns>The scope of the event.</returns>
         private CalendarEventScope GetEventScope()
         {
-            var scope = CalendarEventScope.Nato;
+            var scope = CalendarEventScope.Calendar;
             if (EventType == CalendarEventType.Meeting)
             {
-                scope = CalendarEventScope.Group;
+                scope = CalendarEventScope.Meeting;
             }
 
             return scope;

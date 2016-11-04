@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
-            Assert.AreEqual(CalendarEventScope.Group, meetingEvent.EventScope);
+            Assert.AreEqual(CalendarEventScope.Meeting, meetingEvent.EventScope);
         }
     }
 }

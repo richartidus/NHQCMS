@@ -6,13 +6,13 @@
     public enum CalendarEventScope
     {
         /// <summary>
-        /// Indicates that the scope of the event is for a group.
+        /// Indicates that the scope of the event is for a meeting.
         /// </summary>
-        Group,
+        Meeting,
 
         /// <summary>
-        /// Indiciates that the scope of a event is for NATO users.
+        /// Indiciates that the scope of a event is a calendar event.
         /// </summary>
-        Nato
+        Calendar
     }
 }
