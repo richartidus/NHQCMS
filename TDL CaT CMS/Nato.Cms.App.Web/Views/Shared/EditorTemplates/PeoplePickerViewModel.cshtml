@@ -1,0 +1,35 @@
+﻿@model Nato.Cms.App.Web.Models.DistributionLists.PeoplePickerViewModel
+
+<div id="@Html.IdForModel()" class="people-picker">
+    <input type="text" class="form-control search-input"/>
+
+    <table class="table table-hover table-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody class="people-picker-table-body">
+        @if (Model.SelectedUsers.Any() == false)
+        {
+            <tr class="no-users">
+                <td colspan="2">No users selected.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var selectedUser in Model.SelectedUsers)
+            {
+                Html.RenderPartial("EditorTemplates/PeoplePickerItemViewModel", selectedUser);
+            }
+        }
+        </tbody>
+    </table>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        PeoplePickerEditor.initialise($("#@Html.IdForModel()"));
+    });
+</script>

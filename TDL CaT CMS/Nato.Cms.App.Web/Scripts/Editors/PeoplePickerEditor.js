@@ -1,0 +1,146 @@
+﻿'use strict';
+function PeoplePickerEditor(editor) {
+	/// <summary>Functions needed for the PeoplePickerViewModel editors.</summary>
+	/// <param name="editor">The editor to enabled JavaScript on.</param>
+
+	/// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
+	var _self = this;
+
+	/// <field name="_editor" type="Object">jQuery object of the editor.</field>
+	var _editor = editor;
+
+    /// <field name="_searchCache" type="Object">
+    /// Object containing completed auto-complete lookups. Used to speed up requests that have already been performed.
+	/// </field>
+    var _searchCache = {};
+
+    this.initialiseEditor = function () {
+		/// <summary>Initialises initial values and adds event handlers.</summary>
+
+		this.addEventHandlers();
+		this.initialiseAutoComplete();
+	}
+
+	this.addEventHandlers = function () {
+		/// <summary>Attaches event handlers to the editor.</summary>
+
+	    $(_editor).on('click', '.remove-user', this.onRemoveUserButtonClick);
+	}
+
+	this.initialiseAutoComplete = function () {
+		/// <summary>Initialises the auto-complete functionality on the search input.</summary>
+
+		var searchInput = $(_editor).find('.search-input');
+
+		searchInput.autocomplete({
+            autoFocus: true,
+	        minLength: 2,
+	        source: this.searchAutoCompleteSource,
+	        select: this.searchAutoCompleteSelect,
+	        focus: this.searchAutoCompleteFocus
+	    });
+	}
+
+	this.searchAutoCompleteFocus = function (event) {
+	    /// <summary>Event handler for when a auto-complete result is highlighted.</summary>
+	    /// <param name="event">jQuery UI auto-complete event that triggered this handler.</param>
+
+	    // Override jQuery UI's auto-complete default event handling.
+        event.preventDefault();
+
+        // Ensure none of the other options have the "Add" text.
+        $('.add-label').remove();
+
+        // Append the word "Add" to the right of the focused option.
+        var focusedListItem = $(event.currentTarget).find('.ui-state-active');
+        focusedListItem.append($('<span/>').addClass('add-label pull-right').html('Add'));
+    }
+
+    this.searchAutoCompleteSelect = function(event, ui) {
+        /// <summary>Event handler for when a auto-complete result is selected (clicked).</summary>
+        /// <param name="event">jQuery UI auto-complete event that triggered this handler.</param>
+        /// <param name="ui">jQuery UI auto-complete object containing state of the auto-complete field.</param>
+
+        // Override jQuery UI's auto-complete default event handling.
+        event.preventDefault();
+
+        // Clear the current search since a user has been selected.
+        var searchInput = $(_editor).find('.search-input');
+        searchInput.val('');
+
+        // Send request to the server to get the row to add to the people picker table.
+        $.ajax({
+            method: 'GET',
+            url: 'http://localhost:50810/NATO%20CMS/DistributionList/GetIncludedUserRow',
+            data: { id: ui.item.value }
+        }).success(function (response) {
+            // Got row to add to people picker. Remove any no users messages since there is now at least one user.
+            $(_editor).find('.no-users').remove();
+
+            // Append the row from the server to the people picker table.
+            $(_editor).find('.people-picker-table-body').append(response);
+        });
+    }
+
+    this.searchAutoCompleteSource = function (request, response) {
+        /// <summary>Source for getting user name auto-complete data.</summary>
+        /// <param name="request">jQuery UI auto-complete request.</param>
+        /// <param name="response">jQuery UI auto-complete callback.</param>
+
+	    var onQuerySuccess = function (queryResponse) {
+	        /// <summary>Event handler for when the auto-complete query is completed successfully.</summary>
+	        /// <param name="queryResponse">Response for the server's search end-point.</param>
+
+            // Create array to hold responses parsed into a jQuery UI auto-complete object.
+	        var autoCompleteData = [];
+
+            // Parse and add each returned user to the auto-complete object.
+	        for (var i = 0; i < queryResponse.length; i++) {
+	            autoCompleteData.push({ value: queryResponse[i].Id, label: queryResponse[i].DisplayName });
+	        }
+
+            // Cache the auto-complete object in case the same query is made again later.
+	        _searchCache[request.term] = autoCompleteData;
+
+            // Pass the auto-complete object to jQuery UI's callback.
+			response(autoCompleteData);
+		}
+
+	    if (request.term in _searchCache) {
+	        // If request has already been made and cached use cached version.
+            response(_searchCache[request.term]);
+	    } else {
+            // Request is not cached, query the server for users.
+            $.ajax({
+                method: 'GET',
+                content: 'application/json',
+                url: 'http://localhost:50810/NATO%20CMS/DistributionList/SearchNatoUsers',
+                data: { 'searchTerm': request.term }
+            }).success(onQuerySuccess);
+        }
+	}
+
+	this.onRemoveUserButtonClick = function () {
+	    /// <summary>Event handler for when the Remove button is clicked.</summary>
+
+        // Remove the user from the table.
+        $(this).closest('.user-row').remove();
+
+        // Check if there any users left in the table. Add a message if there are none.
+        var tableBody = _editor.find('.people-picker-table-body');
+        if (tableBody.children().length === 0) {
+            tableBody.append('<tr class="no-users"><td colspan="2">No users selected.</td></tr>');
+        }
+    }
+}
+
+PeoplePickerEditor.initialise = function (container) {
+	/// <summary>Initialises a PeoplePickerEditor editor.</summary>
+	/// <param name="container" type="Object">jQuery object of the editor container.</param>
+	/// <returns type="Object">The created editor JS object.</returns>
+
+	var editorJsInstance = new PeoplePickerEditor(container);
+	editorJsInstance.initialiseEditor();
+
+	return editorJsInstance;
+}

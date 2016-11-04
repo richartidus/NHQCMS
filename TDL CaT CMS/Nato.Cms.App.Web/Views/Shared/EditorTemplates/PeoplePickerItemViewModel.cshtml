@@ -1,0 +1,15 @@
+﻿@using Nato.Cms.App.Web.Models.DistributionLists
+@model PeoplePickerItemViewModel
+
+<tr class="user-row">
+    @using (Html.BeginCollectionItem(nameof(NewDistributionListViewModel.IncludedUsers)))
+    {
+        <td>
+            @Html.HiddenFor(model => model.Id)
+            @Html.DisplayFor(model => model.DisplayName)
+        </td>
+        <td class="text-right">
+            <button class="btn btn-danger btn-sm remove-user">Remove</button>
+        </td>
+    }
+</tr>

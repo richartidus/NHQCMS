@@ -2,8 +2,11 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.DistributionLists;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DistributionLists;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.DistributionLists;
 using Nato.Cms.Logging;
 
@@ -21,6 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly DistributionListService _distributionListService;
 
         /// <summary>
+        /// Service to work with <see cref="User"/> objects.
+        /// </summary>
+        private readonly UserService _userService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DistributionListController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -29,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _distributionListService = new DistributionListService(unitOfWork);
+            _userService = new UserService(unitOfWork);
         }
 
         /// <summary>
@@ -43,6 +52,60 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(distributionList => new DistributionListViewModel(distributionList));
 
             return View(distributionLists);
+        }
+
+        /// <summary>
+        /// Gets a form to create a new <see cref="DistributionList"/>.
+        /// </summary>
+        /// <returns>View containing form to create a new distribution list.</returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            return View(new NewDistributionListViewModel());
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="DistributionList"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the new <see cref="DistributionList"/> to create.</param>
+        /// <returns>Redirect to <see cref="Index"/> on success. View with errors otherwise.</returns>
+        [HttpPost]
+        public ActionResult New(NewDistributionListViewModel viewModel)
+        {
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the row to append a new user to a <see cref="PeoplePickerViewModel"/>.
+        /// </summary>
+        /// <param name="id">Data store ID of the <see cref="User"/> to add to the list.</param>
+        /// <returns>Partial view containing row to append to people picker.</returns>
+        [HttpGet]
+        public PartialViewResult GetIncludedUserRow(int id)
+        {
+            var viewModel = new PeoplePickerItemViewModel(_userService.Get(id));
+            return PartialView("EditorTemplates/PeoplePickerItemViewModel", viewModel);
+        }
+
+        /// <summary>
+        /// Gets <see cref="User"/>s with <see cref="Statuses.NATO"/> and matching the provided search term.
+        /// </summary>
+        /// <param name="searchTerm">Term to search users display name for.</param>
+        /// <returns>Users matching criteria.</returns>
+        [HttpGet]
+        public JsonResult SearchNatoUsers(string searchTerm)
+        {
+            const int maxSearchResults = 100;
+
+            var userModels = _userService
+                .SearchNatoUsers(searchTerm)
+                .Take(maxSearchResults)
+                .OrderBy(user => user.LastName)
+                .ThenBy(user => user.FirstName)
+                .ToList()
+                .Select(natoUser => new PeoplePickerItemViewModel(natoUser));
+
+            return Json(userModels, JsonRequestBehavior.AllowGet);
         }
     }
 }
