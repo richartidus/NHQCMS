@@ -343,10 +343,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
             }
-            catch (MetadataSyncException exception)
+            catch (MetadataSyncException)
             {
-                // Log that metadata sync failed, but do not stop the process from continuing.
-                _logger.Warn(exception.Message);
+                // Remove the file as we are unable to continue.
+                _sharePointFileHandler.DeleteFile(sharePointFile);
+
+                throw;
             }
 
             // Check in the published file.
