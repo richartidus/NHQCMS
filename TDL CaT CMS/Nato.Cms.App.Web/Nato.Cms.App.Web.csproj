@@ -226,8 +226,11 @@
     <Compile Include="Models\Calendar\CalendarViewModel.cs" />
     <Compile Include="Models\Calendar\NewCalendarEventViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
+    <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListDomainModelBuilder.cs" />
+    <Compile Include="Models\DistributionLists\UpdateDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListViewModel.cs" />
+    <Compile Include="Models\DistributionLists\UpdateDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
@@ -1024,6 +1027,7 @@
     <Content Include="Views\DistributionList\New.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\PeoplePickerViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\PeoplePickerItemViewModel.cshtml" />
+    <Content Include="Views\DistributionList\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

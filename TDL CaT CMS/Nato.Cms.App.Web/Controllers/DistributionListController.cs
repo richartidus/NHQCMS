@@ -115,6 +115,54 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a form to update an existing <see cref="DistributionList"/>.
+        /// </summary>
+        /// <param name="id">Data store ID of the list to update.</param>
+        /// <returns>View containing form to update an existing list.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var listToUpdate = _distributionListService.Get(id);
+            var viewModel = new UpdateDistributionListViewModelBuilder(_userService, _urlService)
+                .SetDomainModel(listToUpdate)
+                .Build();
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="DistributionList"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="DistributionList"/> to update.</param>
+        /// <returns>Redirect to <see cref="Index"/> on success. View with errors otherwise.</returns>
+        [HttpPost]
+        public ActionResult Update(UpdateDistributionListViewModel viewModel)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var domainModel = new UpdateDistributionListDomainModelBuilder(_userService, _distributionListService)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                _distributionListService.Save(domainModel);
+
+                result = RedirectToAction("Index");
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new UpdateDistributionListViewModelBuilder(_userService, _urlService)
+                    .SetViewModel(viewModel)
+                    .Build();
+                result = View(viewModel);
+
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Gets <see cref="User"/>s with <see cref="Statuses.NATO"/> and matching the provided search term.
         /// </summary>
         /// <param name="searchTerm">Term to search users display name for.</param>
