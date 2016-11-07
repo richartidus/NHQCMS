@@ -1030,10 +1030,13 @@
     <Content Include="Views\Report\_NewRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_CommentRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordReferenceModal.cshtml" />
-    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadata.cshtml" />
-    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
-    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
     <Content Include="Views\Calendar\Index.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperFirstRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperExistingRevision.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

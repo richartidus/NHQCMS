@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
             var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
-            return new ViewDto("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+            return new ViewDto("~/Views/DocumentMetadataModification/ChangeProposal/_UpdateChangeProposalMetadata.cshtml", viewModel);
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser);
             var viewModel = builder.WithPaper(paper).Build();
 
-            return new ViewDto("~/Views/DocumentMetadataModification/_UpdatePaperMetadata.cshtml", viewModel);
+            return new ViewDto("~/Views/DocumentMetadataModification/Paper/_UpdatePaperMetadata.cshtml", viewModel);
         }
     }
 }
