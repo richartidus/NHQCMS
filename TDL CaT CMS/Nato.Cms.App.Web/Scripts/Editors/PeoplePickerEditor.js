@@ -108,8 +108,9 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
             // Append the row from the server to the people picker table.
             _editor.find('.people-picker-table-body').append(response);
 
-            // Re-enable the form.
+            // Re-enable the form and place cursor back in the search input.
             inputHelpers.enableForm(_editor.closest('form'));
+            searchInput.focus();
         });
     }
 
