@@ -74,5 +74,6 @@ namespace Nato.Cms.Domain.Models.DistributionLists
         /// Gets or sets a collection of NATO <see cref="User"/>s that are included on the list.
         /// </summary>
         public virtual ICollection<User> Users { get; set; }
+            = new List<User>();
     }
 }
