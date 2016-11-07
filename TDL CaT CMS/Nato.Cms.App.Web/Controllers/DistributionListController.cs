@@ -1,11 +1,12 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.DistributionLists;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DistributionLists;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.DistributionLists;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -92,11 +93,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                if (ModelState.IsValid == false)
-                {
-                    throw new ModelStateException();
-                }
-
                 var domainModel = new NewDistributionListDomainModelBuilder(_userService)
                     .SetViewModel(viewModel)
                     .Build();
@@ -105,13 +101,14 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = RedirectToAction("Index");
             }
-            catch (ModelStateException)
+            catch (ModelInvalidException exception)
             {
                 viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
                     .SetViewModel(viewModel)
                     .Build();
-
                 result = View(viewModel);
+
+                ModelState.AddModelErrors(exception.ModelErrors);
             }
 
             return result;

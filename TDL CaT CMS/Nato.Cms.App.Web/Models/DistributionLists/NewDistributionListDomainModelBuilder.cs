@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DistributionLists;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.DistributionLists
@@ -75,7 +77,14 @@ namespace Nato.Cms.App.Web.Models.DistributionLists
         {
             if (_viewModel == null)
             {
-                throw new ArgumentNullException(nameof(SetViewModel));
+                throw new BuilderException($"{nameof(SetViewModel)} not called or set to null.", nameof(SetViewModel));
+            }
+
+            if (_viewModel.IncludedUsers.SelectedUsers.Any() == false)
+            {
+                throw new ModelInvalidException(
+                    nameof(_viewModel.IncludedUsers),
+                    "At least one user must be included.");
             }
         }
     }
