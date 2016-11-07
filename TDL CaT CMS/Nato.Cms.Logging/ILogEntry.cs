@@ -36,5 +36,10 @@ namespace Nato.Cms.Logging
         /// Gets the Log Type representation of the <see cref="Level"/> property.
         /// </summary>
         LogType LogType { get; }
+
+        /// <summary>
+        /// Gets or sets the username for the event.
+        /// </summary>
+        string Username { get; set; }
     }
 }
