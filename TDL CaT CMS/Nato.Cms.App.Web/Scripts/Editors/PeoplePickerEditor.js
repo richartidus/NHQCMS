@@ -133,13 +133,22 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
             // Cache the auto-complete object in case the same query is made again later.
 	        _searchCache[request.term] = autoCompleteData;
 
-            // Pass the auto-complete object to jQuery UI's callback.
-			response(autoCompleteData);
+            // Remove already selected users from suggestions.
+	        var filteredAutoCompleteData = _self.searchAutoCompleteRemoveSelectedUsers(autoCompleteData);
+
+            // Pass the filtered auto-complete object to jQuery UI's callback.
+	        response(filteredAutoCompleteData);
 		}
 
 	    if (request.term in _searchCache) {
 	        // If request has already been made and cached use cached version.
-            response(_searchCache[request.term]);
+	        var cachedAutoCompleteData = _searchCache[request.term];
+
+	        // Remove already selected users from suggestions.
+	        var filteredAutoCompleteData = _self.searchAutoCompleteRemoveSelectedUsers(cachedAutoCompleteData);
+
+	        // Pass the filtered auto-complete object to jQuery UI's callback.
+	        response(filteredAutoCompleteData);
 	    } else {
             // Request is not cached, query the server for users.
             $.ajax({
@@ -149,7 +158,36 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
                 data: { 'searchTerm': request.term }
             }).success(onQuerySuccess);
         }
-	}
+    }
+
+    this.searchAutoCompleteRemoveSelectedUsers = function (autoCompleteData) {
+        /// <summary>Removes selected users from unfiltered suggestions.</summary>
+        /// <param name="autoCompleteData">Unfiltered auto complete data.</param>
+
+        // Get the IDs of users that have been selected so they can be removed from the suggestions later.
+        var selectedUserIds = this.getSelectedUserIds();
+
+        // Copy the auto-complete data to a new array to be filtered within.
+        var filteredAutoCompleteData = autoCompleteData.filter(function (autoCompleteItem) {
+            return selectedUserIds.indexOf(autoCompleteItem.value) === -1;
+        });
+
+        return filteredAutoCompleteData;
+    }
+
+    this.getSelectedUserIds = function () {
+        /// <summary>Gets an array of IDs of users that have been selected within the people picker.</summary>
+
+        // Create an array to hold the ID values of users that have already been selected.
+        var selectedUserIds = [];
+
+        // Find the hidden inputs that contain the IDs of selected users, and add them to the array.
+        _editor.find('.user-row-id').each(function (index, element) {
+            selectedUserIds.push(inputHelpers.getValueAsInt($(element)));
+        });
+
+        return selectedUserIds;
+    }
 
 	this.onRemoveUserButtonClick = function () {
 	    /// <summary>Event handler for when the Remove button is clicked.</summary>
