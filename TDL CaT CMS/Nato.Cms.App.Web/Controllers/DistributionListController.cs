@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.DistributionLists;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DistributionLists;
@@ -87,10 +88,33 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult New(NewDistributionListViewModel viewModel)
         {
-            viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
-                .SetViewModel(viewModel)
-                .Build();
-            return View(viewModel);
+            var result = default(ActionResult);
+
+            try
+            {
+                if (ModelState.IsValid == false)
+                {
+                    throw new ModelStateException();
+                }
+
+                var domainModel = new NewDistributionListDomainModelBuilder(_userService)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                _distributionListService.Save(domainModel);
+
+                result = RedirectToAction("Index");
+            }
+            catch (ModelStateException)
+            {
+                viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                result = View(viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>

@@ -226,6 +226,7 @@
     <Compile Include="Models\Calendar\CalendarViewModel.cs" />
     <Compile Include="Models\Calendar\NewCalendarEventViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
+    <Compile Include="Models\DistributionLists\NewDistributionListDomainModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
