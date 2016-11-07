@@ -333,6 +333,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Create published file within the list and return it.
             var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
 
+            // Enforce content type is set correctly.
+            EnforceDocumentContentType(revision, sharePointFile);
+
+            // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+            catch (MetadataSyncException exception)
+            {
+                // Log that metadata sync failed, but do not stop the process from continuing.
+                _logger.Warn(exception.Message);
+            }
+
             // Check in the published file.
             _sharePointFileHandler.CheckIn(sharePointFile, "Published.");
 
