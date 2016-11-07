@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.DistributionLists;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -29,16 +30,27 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUserService _userService;
 
         /// <summary>
+        /// Service to use when working with URLs.
+        /// </summary>
+        private readonly IUrlService _urlService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DistributionListController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="userService">Service to use when working with <see cref="User"/> entities.</param>
-        public DistributionListController(ILogger logger, UnitOfWork unitOfWork, IUserService userService)
+        /// <param name="urlService">Service to use when working with URLs.</param>
+        public DistributionListController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IUserService userService,
+            IUrlService urlService)
             : base(logger, unitOfWork)
         {
             _distributionListService = new DistributionListService(unitOfWork);
             _userService = userService;
+            _urlService = urlService;
         }
 
         /// <summary>
@@ -62,7 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View(new NewDistributionListViewModel());
+            var viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
+                .Build();
+            return View(viewModel);
         }
 
         /// <summary>
@@ -73,19 +87,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult New(NewDistributionListViewModel viewModel)
         {
+            viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
+                .SetViewModel(viewModel)
+                .Build();
             return View(viewModel);
-        }
-
-        /// <summary>
-        /// Gets the row to append a new user to a <see cref="PeoplePickerViewModel"/>.
-        /// </summary>
-        /// <param name="id">Data store ID of the <see cref="User"/> to add to the list.</param>
-        /// <returns>Partial view containing row to append to people picker.</returns>
-        [HttpGet]
-        public PartialViewResult GetIncludedUserRow(int id)
-        {
-            var viewModel = new PeoplePickerItemViewModel(_userService.Get(id));
-            return PartialView("EditorTemplates/PeoplePickerItemViewModel", viewModel);
         }
 
         /// <summary>
@@ -107,6 +112,18 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(natoUser => new PeoplePickerItemViewModel(natoUser));
 
             return Json(userModels, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Gets the row to append a new user to a <see cref="PeoplePickerViewModel"/>.
+        /// </summary>
+        /// <param name="id">Data store ID of the <see cref="User"/> to add to the list.</param>
+        /// <returns>Partial view containing row to append to people picker.</returns>
+        [HttpGet]
+        public PartialViewResult GetIncludedUserRow(int id)
+        {
+            var viewModel = new PeoplePickerItemViewModel(_userService.Get(id));
+            return PartialView("EditorTemplates/PeoplePickerItemViewModel", viewModel);
         }
     }
 }
