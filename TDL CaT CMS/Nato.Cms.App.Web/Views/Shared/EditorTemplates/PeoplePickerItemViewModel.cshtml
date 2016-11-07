@@ -2,7 +2,7 @@
 @model PeoplePickerItemViewModel
 
 <tr class="user-row">
-    @using (Html.BeginCollectionItem(nameof(NewDistributionListViewModel.IncludedUsers)))
+    @using (Html.BeginCollectionItem($"{nameof(NewDistributionListViewModel.IncludedUsers)}.{nameof(PeoplePickerViewModel.SelectedUsers)}"))
     {
         <td>
             @Html.HiddenFor(model => model.Id, new { @class = "user-row-id" })
