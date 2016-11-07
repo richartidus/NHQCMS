@@ -379,7 +379,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             if (revision.Releasability.ContainsNation(userPerformingAction.Nationality) == false)
             {
-                throw new ReleasabilityException("File cannot be accessed as user does not meet the security requirements.");
+                throw new ReleasabilityException($"File cannot be accessed as user does not meet the security requirements. ({revision.Releasability.Id}:{userPerformingAction.Nationality.Id})");
             }
         }
 
