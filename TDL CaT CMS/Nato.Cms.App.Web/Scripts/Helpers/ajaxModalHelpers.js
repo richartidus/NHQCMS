@@ -34,11 +34,15 @@ var ajaxModalHelpers = {
 
     onFailure: function (responseDetails) {
         /// <summary>Adds the response from the server to the modal-body element on failure.</summary>
+        /// <param name="responseDetails" type="Object">The response from the server.</param>
 
         $('#ajaxModal').find('.modal-body').html(responseDetails.responseText);
     },
 
     replaceResponse: function (response) {
+        /// <summary>Replace the modal content with a response from the server.</summary>
+        /// <param name="response" type="object">Response from the server.</param>
+
         $('#ajaxModal').find('#ajaxModalContent').html(response);
     },
 
