@@ -49,13 +49,13 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
 	this.addEventHandlers = function () {
 		/// <summary>Attaches event handlers to the editor.</summary>
 
-	    $(_editor).on('click', '.remove-user', this.onRemoveUserButtonClick);
+	    _editor.on('click', '.remove-user', this.onRemoveUserButtonClick);
 	}
 
 	this.initialiseAutoComplete = function () {
 		/// <summary>Initialises the auto-complete functionality on the search input.</summary>
 
-		var searchInput = $(_editor).find('.search-input');
+		var searchInput = _editor.find('.search-input');
 
 		searchInput.autocomplete({
             autoFocus: true,
@@ -90,7 +90,7 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
         event.preventDefault();
 
         // Clear the current search since a user has been selected.
-        var searchInput = $(_editor).find('.search-input');
+        var searchInput = _editor.find('.search-input');
         searchInput.val('');
 
         // Disable the form the editor is in while the user row is being retrieved from the user.
@@ -103,10 +103,10 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
             data: { id: ui.item.value }
         }).success(function (response) {
             // Got row to add to people picker. Remove any no users messages since there is now at least one user.
-            $(_editor).find('.no-users').remove();
+            _editor.find('.no-users').remove();
 
             // Append the row from the server to the people picker table.
-            $(_editor).find('.people-picker-table-body').append(response);
+            _editor.find('.people-picker-table-body').append(response);
 
             // Re-enable the form.
             inputHelpers.enableForm(_editor.closest('form'));
