@@ -1,13 +1,21 @@
 ﻿'use strict';
-function PeoplePickerEditor(editor) {
+function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
 	/// <summary>Functions needed for the PeoplePickerViewModel editors.</summary>
-	/// <param name="editor">The editor to enabled JavaScript on.</param>
+    /// <param name="editor">The editor to enabled JavaScript on.</param>
+    /// <param name="autoCompleteUrl" type="String">URL to get auto-complete suggestions from.</param>
+    /// <param name="newRowUrl" type="String">URL to get new row HTML from.</param>
 
 	/// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
 	var _self = this;
 
 	/// <field name="_editor" type="Object">jQuery object of the editor.</field>
 	var _editor = editor;
+
+    /// <field name="_autoCompleteUrl" type="String">URL to get auto-complete suggestions from.</field>
+	var _autoCompleteUrl = autoCompleteUrl;
+
+    /// <field name="_newRowUrl" type="String">URL to get new row HTML from.</field>
+    var _newRowUrl = newRowUrl;
 
     /// <field name="_searchCache" type="Object">
     /// Object containing completed auto-complete lookups. Used to speed up requests that have already been performed.
@@ -17,9 +25,26 @@ function PeoplePickerEditor(editor) {
     this.initialiseEditor = function () {
 		/// <summary>Initialises initial values and adds event handlers.</summary>
 
+        this.validateParameters();
 		this.addEventHandlers();
 		this.initialiseAutoComplete();
 	}
+
+    this.validateParameters = function () {
+        /// <summary>Ensures values have been passed to the constructor of the object.</summary>
+
+        if (_editor === null) {
+            throw 'editor is required.';
+        }
+
+        if (_autoCompleteUrl === '') {
+            throw 'autoCompleteUrl is required.';
+        }
+
+        if (_newRowUrl === '') {
+            throw 'newRowUrl is required.';
+        }
+    }
 
 	this.addEventHandlers = function () {
 		/// <summary>Attaches event handlers to the editor.</summary>
@@ -74,7 +99,7 @@ function PeoplePickerEditor(editor) {
         // Send request to the server to get the row to add to the people picker table.
         $.ajax({
             method: 'GET',
-            url: 'http://localhost:50810/NATO%20CMS/DistributionList/GetIncludedUserRow',
+            url: _newRowUrl,
             data: { id: ui.item.value }
         }).success(function (response) {
             // Got row to add to people picker. Remove any no users messages since there is now at least one user.
@@ -120,7 +145,7 @@ function PeoplePickerEditor(editor) {
             $.ajax({
                 method: 'GET',
                 content: 'application/json',
-                url: 'http://localhost:50810/NATO%20CMS/DistributionList/SearchNatoUsers',
+                url: _autoCompleteUrl,
                 data: { 'searchTerm': request.term }
             }).success(onQuerySuccess);
         }
@@ -140,12 +165,14 @@ function PeoplePickerEditor(editor) {
     }
 }
 
-PeoplePickerEditor.initialise = function (container) {
+PeoplePickerEditor.initialise = function (container, autoCompleteUrl, newRowUrl) {
 	/// <summary>Initialises a PeoplePickerEditor editor.</summary>
-	/// <param name="container" type="Object">jQuery object of the editor container.</param>
+    /// <param name="container" type="Object">jQuery object of the editor container.</param>
+    /// <param name="autoCompleteUrl" type="String">URL to get auto-complete suggestions from.</param>
+    /// <param name="newRowUrl" type="String">URL to get new row HTML from.</param>
 	/// <returns type="Object">The created editor JS object.</returns>
 
-	var editorJsInstance = new PeoplePickerEditor(container);
+	var editorJsInstance = new PeoplePickerEditor(container, autoCompleteUrl, newRowUrl);
 	editorJsInstance.initialiseEditor();
 
 	return editorJsInstance;
