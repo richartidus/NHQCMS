@@ -18,45 +18,25 @@
         </div>
     }
 </div>
-<table class="dataTable table" id="eventsTable">
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Location</th>
-            <th>Start Time</th>
-            <th>End Time</th>
-            <th>Event Type</th>
-            <th class="dt-no-sort"></th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+<div id="calendar" style="height: 600px;"></div>
+
 @section styles{
-    @Styles.Render("~/Content/DataTables-Bootstrap")
+    @Styles.Render("~/Content/Calendar")
 }
 
 @section scripts {
     @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/Calendar")
 
     <script>
-        /// <field name="table" type="Object">The table containing event data.</field>
-        var table;
+
+        var calendar;
 
         $(function () {
             /// <summary>Method used to instantiate the view for viewing the calendar events.</summary.
-
-            loadEvents();
-            bindEventHandlers();
+            calendar = $("#calendar");
+            loadCalendar();
         });
-
-        function toJavaScriptDate(value) {
-            /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
-            /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
-            /// <returns type="String">Parsed date string.</returns>
-
-            var date = new Date(parseInt(value.substr(6)));
-            return date.toUTCString();
-        }
 
         function viewCalendarDetails(eventId, eventScope) {
             /// <summary>Request the details of a calendar event, and display in a modal.</summary>
@@ -74,45 +54,54 @@
             });
         }
 
-        function bindEventHandlers() {
-            /// <summary>Bind the event handlers for the page.</summary>
+        function loadCalendar() {
+            /// <summary>Initialize the calendar.</summary>
 
-            $('#eventsTable tbody').on('click', '.view-event-details', function () {
-                /// <summary>On clicking of view button, send a request to view the event.</summary>
 
-                var data = table.row($(this).parents('tr')).data();
-                viewCalendarDetails(data["Id"], data["EventScope"]);
+            calendar.fullCalendar({
+                events: '@Url.Action("GetCalendarEvents", "Calendar")',
+                customButtons: {
+                    yearBtn: {
+                        text: "Year",
+                        click: function () {
+                            calendar.fullCalendar('changeView', 'listYear');
+                            addActiveButton(this);
+                        }
+                    },
+                    dayBtn: {
+                        text: "Day",
+                        click: function () {
+                            calendar.fullCalendar('changeView', 'agendaDay');
+                            addActiveButton(this);
+                        }
+                    },
+                    weekBtn: {
+                        text: "Week",
+                        click: function () {
+                            calendar.fullCalendar('changeView', 'agendaWeek');
+                            addActiveButton(this);
+                        }
+                    },
+                    monthBtn: {
+                        text: "Month",
+                        click: function () {
+                            calendar.fullCalendar('changeView', 'month');
+                            addActiveButton(this);
+                        }
+                    }
+                },
+                header: {
+                    left: 'prev,next today previousYear,nextYear',
+                    center: 'title ',
+                    right: 'monthBtn,weekBtn,dayBtn,yearBtn'
+                }
             });
         }
 
-        function loadEvents() {
-            /// <summary>Load the events into the datatable.</summary>
+        function addActiveButton(button) {
 
-            $.ajax('@Url.Action("GetCalendarEvents", "Calendar")')
-                .success(function (data) {
-                    /// <summary> Append the data to the table.</summary>
-                    /// <param name="data" type="Object">The data to append to the table.</param>
-
-                    table = $("#eventsTable").DataTable({
-                        data: data,
-                        searching: false,
-                        columnDefs: [
-                            { "targets": "dt-no-sort", "orderable": false }
-                        ],
-                        columns: [
-                            { data: "Title" },
-                            { data: "Location" },
-                            { data: "StartTime", render: toJavaScriptDate },
-                            { data: "EndTime", render: toJavaScriptDate },
-                            { data: "EventTypeDisplay" },
-                            {
-                                targets: -1,
-                                data: null,
-                                defaultContent: "<button class='btn btn-default view-event-details'>View</button>"
-                            }
-                        ]
-                    });
-                });
+            $('#calendar button').removeClass('fc-state-active');
+            $(button).addClass('fc-state-active');
         }
     </script>
 }
