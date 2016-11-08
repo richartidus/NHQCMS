@@ -7,6 +7,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Logging;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -51,10 +53,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Json data for the Calendar.</returns>
         [HttpGet]
-        public JsonResult GetCalendarEvents()
+        public ContentResult GetCalendarEvents()
         {
             var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser()).ToJson();
-            return Json(jsonEvents, JsonRequestBehavior.AllowGet);
+            var json = JsonConvert.SerializeObject(jsonEvents, new IsoDateTimeConverter());
+            return new ContentResult()
+            {
+                ContentType = "application/json",
+                Content = json
+            };
         }
 
         /// <summary>
