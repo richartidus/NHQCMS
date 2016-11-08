@@ -138,14 +138,11 @@ namespace Nato.Cms.App.Web.Controllers
                     catch (EntityNotFoundException)
                     {
                         // file not found, no need to do anything
+                        Logger.Warn($"Zip generation change proposal - revision {revision.Id} with document number {revision.Document.Id} could not be found.");
                     }
                     catch (RevisionFileNotFoundException exception)
                     {
-                        Logger.Warn(
-                            string.Format(
-                                "Could not open revision {0}. SharePoint server error: {1}",
-                                id,
-                                exception.Message));
+                        Logger.Warn($"Zip generation change proposal - could not open revision {revision.Id} with document number {revision.Document.Id}. SharePoint server error: {exception.Message}");
                     }
                 }
 
@@ -165,14 +162,11 @@ namespace Nato.Cms.App.Web.Controllers
                         catch (EntityNotFoundException)
                         {
                             // file not found, no need to do anything
+                            Logger.Warn($"Zip generation comment sheet - revision {revision.Id} with document number {revision.Document.Id} could not be found.");
                         }
                         catch (RevisionFileNotFoundException exception)
                         {
-                            Logger.Warn(
-                                string.Format(
-                                    "Could not open revision {0}. SharePoint server error: {1}",
-                                    id,
-                                    exception.Message));
+                            Logger.Warn($"Zip generation comment sheet - could not open revision {revision.Id} with document number {revision.Document.Id}. SharePoint server error: {exception.Message}");
                         }
                     }
                 }
@@ -211,14 +205,11 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (EntityNotFoundException)
                 {
                     // do nothing, file was not found.
+                    Logger.Warn($"Zip generation response - revision {response.Revision.Id} with document number {response.Revision.Document.Id} could not be found.");
                 }
                 catch (RevisionFileNotFoundException exception)
                 {
-                    Logger.Warn(
-                        string.Format(
-                            "Could not open revision {0}. SharePoint server error: {1}",
-                            id,
-                            exception.Message));
+                    Logger.Warn($"Zip generation response - could not open revision {response.Revision.Id} with document number {response.Revision.Document.Id}. SharePoint server error: {exception.Message}");
                 }
             }
         }

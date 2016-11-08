@@ -342,18 +342,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"Draft check out - revision with document number {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"Draft check out - could not open revision with document number {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionNotFoundException)
             {
-                result = HttpNotFound("Requested document does not contain a draft revision.");
+                result = HttpNotFound($"Draft check out - revision with document number {id} does not contain a draft revision.");
             }
 
             return result;
@@ -395,12 +394,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"Draft discard check out - revision with document number {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"Draft discard check out - could not open revision with document number {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
@@ -974,12 +972,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"View draft - revision with document number {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"View draft - could not open revision with document number {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
@@ -1023,19 +1020,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"View published - revision {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"View published - could not open revision {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionFileNotFoundException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+                Logger.Warn($"View published - could not open revision {id}. SharePoint server error: {exception.Message}");
 
                 var errorView = new ErrorAlertView
                 {
