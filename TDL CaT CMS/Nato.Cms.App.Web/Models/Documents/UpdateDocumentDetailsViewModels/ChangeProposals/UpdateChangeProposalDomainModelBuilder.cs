@@ -12,18 +12,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     /// <summary>
     /// Builder for a <see cref="ChangeProposal"/> entity, from a <see cref="UpdateChangeProposalDetailsViewModel"/>.
     /// </summary>
-    public class UpdateChangeProposalDomainModelBuilder
+    public class UpdateChangeProposalDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder<UpdateChangeProposalDetailsViewModel, ChangeProposal>
     {
-        /// <summary>
-        /// Unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
-        /// Releasability Members Helper for retrieving the correct <see cref="Releasability"/>.
-        /// </summary>
-        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
-
         /// <summary>
         /// View model to construct the domain model with.
         /// </summary>
@@ -35,19 +25,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="releasabilityHelper">Releasability Helper to retrieve a <see cref="Releasability"/> from the view model.</param>
         public UpdateChangeProposalDomainModelBuilder(UnitOfWork unitOfWork, ReleasabilityMembersHelper releasabilityHelper)
+            : base
+            (unitOfWork, releasabilityHelper)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            }
-
-            if (releasabilityHelper == null)
-            {
-                throw new ArgumentNullException(nameof(releasabilityHelper), "Releasability Helper cannot be null.");
-            }
-
-            _unitOfWork = unitOfWork;
-            _releasabilityMembersHelper = releasabilityHelper;
         }
 
         /// <summary>
@@ -69,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         public ChangeProposal Build()
         {
             Validate();
-            var existingChangeProposal = _unitOfWork.GetRepository<ChangeProposal>()
+            var existingChangeProposal = UnitOfWork.GetRepository<ChangeProposal>()
                 .Get(_changeProposalViewModel.DocumentId);
 
             var constructedChangeProposal = existingChangeProposal;
@@ -85,15 +65,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
 
                 constructedChangeProposal.Title = _changeProposalViewModel.Title;
                 constructedChangeProposal.TargetEdition = GetConfigurationItemEdition(constructedChangeProposal);
-
             }
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
             constructedChangeProposal.NatoEffectiveDate = _changeProposalViewModel.Ned;
 
-            revision.Releasability = _releasabilityMembersHelper
+            revision.Releasability = ReleasabilityMembersHelper
                 .DetermineReleasabilityFromViewModel(_changeProposalViewModel.ReleasabilityId, _changeProposalViewModel.OriginatorsChoice.Members);
-            revision.Classification = _unitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.ClassificationId);
+            revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.ClassificationId);
 
             return constructedChangeProposal;
         }
@@ -119,9 +98,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <returns>A new Change Proposal object, with a new Document Number.</returns>
         private ChangeProposal GetNewChangeProposal(ChangeProposal existingChangeProposal)
         {
-            var documentNumberGenerator = new ChangeProposalNumberGenerator(_unitOfWork);
+            var documentNumberGenerator = new ChangeProposalNumberGenerator(UnitOfWork);
             var proposalType = existingChangeProposal.IsMultiDocumentChangeProposal ? ChangeProposalType.MultiLink : ChangeProposalType.SingleLink;
-            var configurationItem = _unitOfWork.GetRepository<ConfigurationItem>().Get(_changeProposalViewModel.ConfigurationItemId);
+            var configurationItem = UnitOfWork.GetRepository<ConfigurationItem>().Get(_changeProposalViewModel.ConfigurationItemId);
             var changeProposalLongNumber = documentNumberGenerator.SetChangeProposalType(proposalType)
                 .SetConfigurationItem(configurationItem)
                 .SetMultiDocumentGroup(existingChangeProposal.ChangeProposalGroup as MultiDocumentGroup)
@@ -147,7 +126,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             // Required by EF to access the value, otherwise lazy-loading does not assign null values.
             var editionToUpdate = changeProposal.TargetEdition;
             editionToUpdate = editionSelected
-                ? _unitOfWork.GetRepository<ConfigurationItemEdition>()
+                ? UnitOfWork.GetRepository<ConfigurationItemEdition>()
                     .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value)
                 : null;
 
