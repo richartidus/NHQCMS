@@ -70,7 +70,8 @@ namespace Nato.Cms.App.Web.Helpers
                 partialResult.ViewBag.ErrorTitle = Title;
                 partialResult.ViewBag.ErrorMessage = Message;
                 partialResult.ViewBag.ErrorDescription = Description;
-
+                partialResult.ViewBag.ErrorReference = ErrorReference;
+                partialResult.ViewBag.IsSuperUser = IsSuperUser;
                 return partialResult;
             }
         }
@@ -85,7 +86,7 @@ namespace Nato.Cms.App.Web.Helpers
                 var jsonContainer = new JsonContainer
                 {
                     Success = false,
-                    ErrorMessage = string.Format("{0}\n{1}\n{2}", Title, Message, Description)
+                    ErrorMessage = $"{Title}\n{Message}\n{Description}"
                 };
 
                 return new JsonResult { Data = jsonContainer, JsonRequestBehavior = JsonRequestBehavior.AllowGet };

@@ -1,0 +1,50 @@
+﻿@model Nato.Cms.App.Web.Models.Calendar.UpdateCalendarEventViewModel
+@{
+    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+    // event binding.
+    const string formId = "updateCalendarEventModalForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("UpdateCalendarEvent", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Unable to update calendar event.", new { @class = "alert alert-danger" }, "strong")
+
+        @Html.HiddenFor(model => model.Id)
+
+        @{ Html.RenderPartial("_CalendarEventDetailsModalBody");}
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+}
+
+<script>
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        ajaxModalHelpers.onFailure(responseDetails);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $('#ajaxModal').modal('hide');
+    }
+</script>

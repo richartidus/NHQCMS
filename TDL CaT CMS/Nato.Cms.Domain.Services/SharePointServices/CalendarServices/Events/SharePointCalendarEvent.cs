@@ -6,14 +6,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
     /// <summary>
     /// Calendar event for a NATO user.
     /// </summary>
-    public class NatoUserCalendarEvent : BaseCalendarEvent
+    public class SharePointCalendarEvent : BaseCalendarEvent
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoUserCalendarEvent"/> class.
+        /// Initializes a new instance of the <see cref="SharePointCalendarEvent"/> class.
         /// </summary>
         /// <param name="user">User that has created the event.</param>
         /// <param name="eventType">The type of event.</param>
-        public NatoUserCalendarEvent(User user, CalendarEventType eventType)
+        public SharePointCalendarEvent(User user, CalendarEventType eventType)
         {
             if (user == null)
             {
@@ -35,5 +35,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// Gets the user that the event has been raised for.
         /// </summary>
         public User User { get; private set; }
+
+        /// <summary>
+        /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.
+        /// </summary>
+        /// <param name="user">User to determine whether they can edit the event.</param>
+        /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
+        public override bool UserCanEdit(User user)
+        {
+            return user.IsNato() && User.Id == user.Id;
+        }
     }
 }

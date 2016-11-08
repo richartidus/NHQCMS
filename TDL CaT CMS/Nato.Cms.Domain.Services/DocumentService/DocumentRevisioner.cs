@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Fetch the original published version, so that we can create a new revision draft from it.
                     var publishedRevision = document.GetLatestPublishedRevision();
-                    var originalFile = publishedRevision.PublishedOriginalFile;
+                    var originalFile = publishedRevision.PublishedOriginalFile ?? publishedRevision.PublishedFile;
                     var originalFileStream = _documentRevisionService.PublishedFileStream(publishedRevision, originalFile, author);
 
                     // Check in the new version using the original published contents.
