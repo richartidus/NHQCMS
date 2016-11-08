@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.Serialization;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 {
@@ -9,6 +10,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
     [DataContract]
     public abstract class BaseCalendarEvent : ICalendarEvent
     {
+        /// <summary>
+        /// Gets or sets the Id of the event.
+        /// </summary>
+        public int Id { get; set; }
+
         /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
@@ -45,15 +51,22 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         public CalendarEventScope EventScope => GetEventScope();
 
         /// <summary>
+        /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.
+        /// </summary>
+        /// <param name="user">User to determine whether they can edit the event.</param>
+        /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
+        public abstract bool UserCanEdit(User user);
+
+        /// <summary>
         /// Returns the scope of the event.
         /// </summary>
         /// <returns>The scope of the event.</returns>
         private CalendarEventScope GetEventScope()
         {
-            var scope = CalendarEventScope.Nato;
+            var scope = CalendarEventScope.Calendar;
             if (EventType == CalendarEventType.Meeting)
             {
-                scope = CalendarEventScope.Group;
+                scope = CalendarEventScope.Meeting;
             }
 
             return scope;

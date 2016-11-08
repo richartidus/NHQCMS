@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
                 throw new ArgumentNullException(nameof(meeting), "Meeting cannot be null.");
             }
 
-            MeetingId = meeting.Id;
+            Id = meeting.Id;
             Title = $"{meeting.Group.Name} Meeting {meeting.Number}";
             Description = string.Empty;
             Location = meeting.Location;
@@ -29,8 +29,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         }
 
         /// <summary>
-        /// Gets the Id of the <see cref="Meeting"/> that the event is related to.
+        /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.
         /// </summary>
-        public int MeetingId { get; private set; }
+        /// <param name="user">User to determine whether they can edit the event.</param>
+        /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
+        public override bool UserCanEdit(User user)
+        {
+            return false;
+        }
     }
 }

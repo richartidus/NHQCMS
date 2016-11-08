@@ -35,5 +35,10 @@ namespace Nato.Cms.SharePoint
         /// Unable to open requested file.
         /// </summary>
         public const int CouldNotOpenFile = -2130247151;
+
+        /// <summary>
+        /// List Item not found on the server.
+        /// </summary>
+        public const int ItemNotFound = -2147024809;
     }
 }

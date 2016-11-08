@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.Tests.MockModels;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -39,6 +40,12 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             _calendarHandler = new Mock<ICalendarHandler>();
             _calendarEvent = CalendarEventModels.GetMockValidCalendarEvent();
+            _calendarHandler.Setup(handler => handler.GetEvents()).Returns(new List<ICalendarEvent>()
+            {
+               CalendarEventModels.GetMockValidCalendarEvent(2).Object,
+               CalendarEventModels.GetMockValidCalendarEvent(3).Object,
+               CalendarEventModels.GetMockValidCalendarEvent(4).Object
+            });
         }
 
         /// <summary>
@@ -59,7 +66,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Ensures that calling the <see cref="CalendarService.GetMeetingEvents(User)"/> returns the
+        /// Ensures that calling the <see cref="CalendarService.GetCalendarEvents(User)"/> returns the
         /// <see cref="MeetingCalendarEvent"/> models for the <see cref="Meeting"/>.
         /// </summary>
         [TestMethod]
@@ -76,13 +83,13 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var calendarService = new CalendarService(MockObject.Get<ICalendarHandler>());
 
-            var meetingEvents = calendarService.GetMeetingEvents(user);
+            var meetingEvents = calendarService.GetCalendarEvents(user);
 
             var expectedMeetings = accounts.SelectMany(account => account.Group.Meetings);
 
             foreach (var meeting in expectedMeetings)
             {
-                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.MeetingId == meeting.Id
+                Assert.IsTrue(meetingEvents.Any(meetingEvent => meetingEvent.Id == meeting.Id
                     && meetingEvent.StartTime == meeting.Start
                     && meetingEvent.EndTime == meeting.End));
             }
@@ -133,14 +140,14 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
         /// <summary>
         /// Ensures that a <see cref="ModelInvalidException"/> is thrown if the <see cref="ICalendarEvent.EventScope"/>
-        /// is not <see cref="CalendarEventScope.Nato"/>.
+        /// is not <see cref="CalendarEventScope.Calendar"/>.
         /// </summary>
         [TestMethod]
         public void CreateEvent_GivenInvalidScope_ThrowsModelInvalidException()
         {
             var service = new CalendarService(_calendarHandler.Object);
 
-            _calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Group);
+            _calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
 
             try
             {
@@ -165,6 +172,148 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             service.CreateEvent(_calendarEvent.Object);
 
             _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User.Status"/> is set to <see cref="Statuses.NATO"/>,
+        /// the <see cref="ICalendarHandler.GetEvents"/> method is used to retrieve calendar events.
+        /// </summary>
+        [TestMethod]
+        public void GetCalendarEvents_GivenUserIsNato_ReturnsHandlerEvents()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var expectedEvents = _calendarHandler.Object.GetEvents();
+            var user = UserModels.GetValidUser();
+            user.Status = Statuses.NATO;
+
+            var events = service.GetCalendarEvents(user);
+
+            foreach (var handlerEvent in expectedEvents)
+            {
+                Assert.IsTrue(events.Contains(handlerEvent));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User.Status"/> is not set to <see cref="Statuses.NATO"/>,
+        /// the <see cref="ICalendarHandler.GetEvents"/> method is not called.
+        /// </summary>
+        [TestMethod]
+        public void GetCalendarEvents_GivenUserIsNotNato_DoesNotReturnHandlerEvents()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            user.Status = Statuses.National;
+
+            var events = service.GetCalendarEvents(user);
+
+            _calendarHandler.Verify(handler => handler.GetEvents(), Times.Never);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="CalendarEventScope"/> is <see cref="CalendarEventScope.Calendar"/>,
+        /// then the <see cref="ICalendarHandler.GetEvent(int)"/> is called.
+        /// </summary>
+        [TestMethod]
+        public void GetCalendarEvent_GivenEventScopeNato_GetsCalendarEvent()
+        {
+            const int eventId = 1;
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            user.Status = Statuses.NATO;
+
+            var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Calendar, user);
+
+            _calendarHandler.Verify(handler => handler.GetEvent(eventId));
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Meeting"/>,
+        /// and the provided <see cref="User"/> does not have any active <see cref="Group"/> entities with
+        /// <see cref="Meeting"/> entities assigned, a <see cref="CalendarEventNotFoundException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void GetCalendarEvent_GivenEventScopeNotNatoAndUserHasNoMeeting_ThrowsCalendarEventNotFoundException()
+        {
+            const int eventId = 1;
+            const int userId = 1;
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser(userId, new List<Account>());
+
+            try
+            {
+                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Meeting, user);
+                Assert.Fail($"{nameof(CalendarEventNotFoundException)} not thrown.");
+            }
+            catch (CalendarEventNotFoundException)
+            {
+                // Test passed.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Calendar"/>,
+        /// but the <see cref="User.Status"/> is not set to <see cref="Statuses.NATO"/>, a
+        /// <see cref="CalendarAccessDeniedException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetCalendarEvent_GivenEventScopeNatoAndUserStatusNotNato_ThrowsCalendarAccessDeniedException()
+        {
+            const int eventId = 1;
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            user.Status = Statuses.National;
+
+            try
+            {
+                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Calendar, user);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Test passed.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is provided as a constructor argument.
+        /// </summary>
+        [TestMethod]
+        public void UpdateEvent_GivenNull_ThrowsArgumentNullException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+
+            try
+            {
+                service.UpdateCalendarEvent(null, MockObject.Get<User>());
+                Assert.Fail($"{nameof(ArgumentNullException)} exception not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("calendarEvent", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="CalendarAccessDeniedException"/> is thrown if the user attempts to update
+        /// a <see cref="ICalendarEvent"/> with the scope set to <see cref="CalendarEventScope.Meeting"/>.
+        /// </summary>
+        [TestMethod]
+        public void UpdateEvent_GivenMeetingScope_ThrowsCalendarAccessDeniedException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
+
+            try
+            {
+                service.UpdateCalendarEvent(calendarEvent.Object, MockObject.Get<User>());
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} exception not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Test passed.
+            }
         }
     }
 }

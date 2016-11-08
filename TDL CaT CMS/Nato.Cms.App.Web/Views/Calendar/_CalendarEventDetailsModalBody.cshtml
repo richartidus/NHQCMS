@@ -1,0 +1,53 @@
+﻿@model Nato.Cms.App.Web.Models.Calendar.NewCalendarEventViewModel
+
+@Styles.Render("~/Content/Calendar")
+@Styles.Render("~/Content/dateTimePicker")
+@Scripts.Render("~/bundles/dateTimePicker")
+@Scripts.Render("~/bundles/jqueryval")
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Title)
+    @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.Title)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.EventType)
+    @Html.DropDownListFor(model => model.EventType, Model.EventTypes, string.Empty, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.EventType)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Description)
+    @Html.TextAreaFor(model => model.Description, new { @class = "form-control no-resize calendar-event-description" })
+    @Html.ValidationMessageFor(model => model.Description)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Location)
+    @Html.TextBoxFor(model => model.Location, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.Location)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.StartTime)
+    @Html.TextBoxFor(model => model.StartTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control datepicker" })
+    @Html.ValidationMessageFor(model => model.StartTime)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.EndTime)
+    @Html.TextBoxFor(model => model.EndTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control datepicker" })
+    @Html.ValidationMessageFor(model => model.EndTime)
+</div>
+<script>
+    $(document).ready(function(){
+        /// <summary>Initialize the elements within the DOM as required.</summary>
+
+        $(".datepicker").datetimepicker({
+            format: 'DD/MM/YYYY HH:mm[Z]',
+            sideBySide: true,
+            allowInputToggle: true
+        })
+    });
+</script>
