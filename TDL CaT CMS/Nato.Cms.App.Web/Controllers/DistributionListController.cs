@@ -163,6 +163,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Archives an existing list.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the list to archive.</param>
+        /// <returns>Confirmation view to archive list.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedList = _distributionListService.Get(id);
+            return View(new ArchiveDistributionListViewModel(unarchivedList));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="DistributionList"/>.
+        /// </summary>
+        /// <param name="model">Details of the list to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ArchiveDistributionListViewModel model)
+        {
+            var distributionList = _distributionListService.Get(model.Id);
+            _distributionListService.Archive(distributionList);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Gets <see cref="User"/>s with <see cref="Statuses.NATO"/> and matching the provided search term.
         /// </summary>
         /// <param name="searchTerm">Term to search users display name for.</param>
