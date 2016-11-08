@@ -41,14 +41,18 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 
             set
             {
-                // Ensure a non-blank value has been provided.
-                if (string.IsNullOrWhiteSpace(value))
+                // Check whether value is not null.
+                if (value != null)
                 {
-                    throw new ArgumentException($"{nameof(Comment)} cannot be empty.", nameof(Comment));
-                }
+                    // Ensure a non-blank value has been provided.
+                    if (string.IsNullOrWhiteSpace(value))
+                    {
+                        throw new ArgumentException($"{nameof(Comment)} cannot be empty.", nameof(Comment));
+                    }
 
-                // Trim any white-space from the value.
-                value = value.Trim();
+                    // Trim any white-space from the value.
+                    value = value.Trim();
+                }
 
                 _comment = value;
             }
