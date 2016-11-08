@@ -18,7 +18,7 @@
         </div>
     }
 </div>
-<div id="calendar" style="height: 600px;"></div>
+<div id="calendar"></div>
 
 @section styles{
     @Styles.Render("~/Content/Calendar")
@@ -36,6 +36,7 @@
             /// <summary>Method used to instantiate the view for viewing the calendar events.</summary.
             calendar = $("#calendar");
             loadCalendar();
+            bindEventHandlers();
         });
 
         function viewCalendarDetails(eventId, eventScope) {
@@ -57,11 +58,11 @@
         function loadCalendar() {
             /// <summary>Initialize the calendar.</summary>
 
-
             calendar.fullCalendar({
                 events: '@Url.Action("GetCalendarEvents", "Calendar")',
+                eventLimit: true,
                 eventClick: function (event) {
-                    alert("Id: " + event.id + " & Event Type:" + event.eventType);
+                    viewCalendarDetails(event.id, event.eventScope);
                 },
                 defaultView: 'month',
                 customButtons: {
@@ -103,10 +104,21 @@
         }
 
         function addActiveButton(button) {
-            /// <summary
+            /// <summary>Make a button active.</summary>
+            /// <param name="button" type="Object">Button to make active.</summary>
 
             $('#calendar button').removeClass('fc-state-active');
             $(button).addClass('fc-state-active');
+        }
+
+        function bindEventHandlers() {
+            /// <summary>Bind the event handlers for the form.</summary>
+
+            $(document).on('eventUpdated', "#updateCalendarEventModalForm", function () {
+                /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+                calendar.fullCalendar('refetchEvents');
+            });
         }
     </script>
 }
