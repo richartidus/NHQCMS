@@ -1,3 +1,7 @@
 ﻿.calendar-event-description {
     min-height: 100px;
 }
+
+.fc-event{
+    cursor: pointer;
+}
