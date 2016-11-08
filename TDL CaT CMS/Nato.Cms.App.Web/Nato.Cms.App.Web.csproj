@@ -1030,6 +1030,7 @@
     <Content Include="Views\Shared\EditorTemplates\PeoplePickerItemViewModel.cshtml" />
     <Content Include="Views\DistributionList\Update.cshtml" />
     <Content Include="Views\DistributionList\Archive.cshtml" />
+    <Content Include="Views\DistributionList\Archived.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

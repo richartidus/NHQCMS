@@ -190,6 +190,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of all archived lists.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedDistributionLists = _distributionListService
+                .GetArchivedEntities()
+                .Select(archivedList => new DistributionListViewModel(archivedList));
+
+            return View(archivedDistributionLists);
+        }
+
+        /// <summary>
         /// Gets <see cref="User"/>s with <see cref="Statuses.NATO"/> and matching the provided search term.
         /// </summary>
         /// <param name="searchTerm">Term to search users display name for.</param>
