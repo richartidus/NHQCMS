@@ -60,30 +60,34 @@
 
             calendar.fullCalendar({
                 events: '@Url.Action("GetCalendarEvents", "Calendar")',
+                eventClick: function (event) {
+                    alert("Id: " + event.id + " & Event Type:" + event.eventType);
+                },
+                defaultView: 'month',
                 customButtons: {
                     yearBtn: {
-                        text: "Year",
+                        text: 'Year',
                         click: function () {
                             calendar.fullCalendar('changeView', 'listYear');
                             addActiveButton(this);
                         }
                     },
                     dayBtn: {
-                        text: "Day",
+                        text: 'Day',
                         click: function () {
                             calendar.fullCalendar('changeView', 'agendaDay');
                             addActiveButton(this);
                         }
                     },
                     weekBtn: {
-                        text: "Week",
+                        text: 'Week',
                         click: function () {
                             calendar.fullCalendar('changeView', 'agendaWeek');
                             addActiveButton(this);
                         }
                     },
                     monthBtn: {
-                        text: "Month",
+                        text: 'Month',
                         click: function () {
                             calendar.fullCalendar('changeView', 'month');
                             addActiveButton(this);
@@ -92,13 +96,14 @@
                 },
                 header: {
                     left: 'prev,next today previousYear,nextYear',
-                    center: 'title ',
+                    center: 'title',
                     right: 'monthBtn,weekBtn,dayBtn,yearBtn'
                 }
             });
         }
 
         function addActiveButton(button) {
+            /// <summary
 
             $('#calendar button').removeClass('fc-state-active');
             $(button).addClass('fc-state-active');
