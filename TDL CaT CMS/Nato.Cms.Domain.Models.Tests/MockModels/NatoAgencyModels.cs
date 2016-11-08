@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿using Nato.Cms.Domain.Models.NatoOrganisations;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Mock agency models for use in tests.

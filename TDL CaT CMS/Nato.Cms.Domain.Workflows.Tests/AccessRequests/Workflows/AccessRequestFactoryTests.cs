@@ -4,6 +4,7 @@ using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -134,7 +135,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var accessRequest = GetValidAccessRequest(Statuses.NATO);
             accessRequest.UserType = AccountRole.GroupManager;
-            accessRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
+            accessRequest.OrganisationId = (int)NatoOrganisationType.NHQC3S;
 
             // Act.
             var workflow = GetAccessRequestWorkflowWithMockedRepos().GetWorkflowFromAccessRequest(accessRequest);

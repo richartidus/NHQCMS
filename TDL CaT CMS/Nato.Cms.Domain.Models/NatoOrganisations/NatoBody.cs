@@ -1,9 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoOrganisations
 {
     /// <summary>
     /// Represents a contributing entity within the CMS which are part of NATO.

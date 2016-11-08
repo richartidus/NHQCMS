@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
@@ -684,7 +685,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that the <see cref="User.OrganisationId"/> is set to the <see cref="NatoOrganisations.NHQC3S"/>
+        /// Ensures that the <see cref="User.OrganisationId"/> is set to the <see cref="NatoOrganisationType.NHQC3S"/>
         /// if the <see cref="User.AssociatedBody"/> is a <see cref="SupportStaff"/>.
         /// </summary>
         [TestMethod]
@@ -693,7 +694,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var user = UserModels.GetValidUser();
             user.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
 
-            Assert.AreEqual((int)NatoOrganisations.NHQC3S, user.OrganisationId);
+            Assert.AreEqual((int)NatoOrganisationType.NHQC3S, user.OrganisationId);
         }
 
         /// <summary>

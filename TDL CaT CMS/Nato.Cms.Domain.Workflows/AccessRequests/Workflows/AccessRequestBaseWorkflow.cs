@@ -6,6 +6,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
@@ -454,7 +455,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             if (request.OrganisationId.HasValue)
             {
                 // Is the organisation NHQC3S?
-                if (request.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
+                if (request.OrganisationId.Value == (int)NatoOrganisationType.NHQC3S)
                 {
                     // Return the associated body for NHQC3S.
                     associatedBody = UnitOfWork.GetRepository<SupportStaff>().Get(request.AssociatedBodyId.Value);
@@ -488,7 +489,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var natoAgency = default(NatoAgency);
 
-            if (request.OrganisationId.HasValue && request.OrganisationId.Value != (int)NatoOrganisations.NHQC3S)
+            if (request.OrganisationId.HasValue && request.OrganisationId.Value != (int)NatoOrganisationType.NHQC3S)
             {
                 natoAgency = UnitOfWork.GetRepository<NatoAgency>()
                     .Get()
@@ -556,7 +557,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     // Not a NATO organisation, use user input.
                     organisationName = request.Organisation;
                     break;
-                case (int)NatoOrganisations.NHQC3S:
+                case (int)NatoOrganisationType.NHQC3S:
                     // NHQC3S NATO organisation.
                     organisationName = UnitOfWork.GetRepository<SupportStaff>().Get(request.AssociatedBodyId.Value).Name;
                     break;
@@ -651,7 +652,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>True if the request is for a NHQC3S group, false otherwise.</returns>
         private bool RequestIsForNHQC3S(IAccessRequestViewModel request)
         {
-            return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
+            return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisationType.NHQC3S;
         }
 
         /// <summary>

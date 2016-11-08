@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 
 namespace Nato.Cms.Domain.Models
 {

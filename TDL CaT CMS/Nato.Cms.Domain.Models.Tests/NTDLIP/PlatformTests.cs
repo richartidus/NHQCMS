@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.Domain.Models.Tests.NTDLIP

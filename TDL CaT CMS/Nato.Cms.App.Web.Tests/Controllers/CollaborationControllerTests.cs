@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.JsonResultModels;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;

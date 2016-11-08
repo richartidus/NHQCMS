@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoOrganisations
 {
     /// <summary>
     /// Represents a NATO agency.
     /// </summary>
-    public class NatoAgency : DataStoreEntityBase
+    public class NatoAgency : NatoOrganisation
     {
         /// <summary>
         /// Maximum length allowed for <see cref="Name"/>.

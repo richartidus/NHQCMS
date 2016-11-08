@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 
 namespace Nato.Cms.App.Web.Tests
 {

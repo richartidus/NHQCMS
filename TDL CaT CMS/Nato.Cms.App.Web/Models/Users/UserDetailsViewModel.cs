@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users

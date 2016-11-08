@@ -2,6 +2,7 @@
 using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Services.SharePointServices.Exceptions;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;

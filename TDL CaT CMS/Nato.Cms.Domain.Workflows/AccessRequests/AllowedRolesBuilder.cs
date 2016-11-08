@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
@@ -84,7 +85,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (_accessRequest.OrganisationId.HasValue)
             {
-                if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
+                if (_accessRequest.OrganisationId == (int)NatoOrganisationType.NHQC3S)
                 {
                     allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
                 }

@@ -308,7 +308,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 // An office symbol cannot be selected if an agency has not been chosen.
                 if (_viewModel.OrganisationId.HasValue == false
-                    || _viewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
+                    || _viewModel.OrganisationId.Value == (int)NatoOrganisationType.NHQC3S)
                 {
                     Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
                 }

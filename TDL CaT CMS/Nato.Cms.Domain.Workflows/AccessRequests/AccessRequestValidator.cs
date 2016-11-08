@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.SharePointServices;
@@ -115,7 +116,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case null:
                     Result.AddFieldError(nameof(IAccessRequestViewModel.OrganisationId), ErrorNatoOrganisationRequired);
                     break;
-                case (int)NatoOrganisations.NHQC3S:
+                case (int)NatoOrganisationType.NHQC3S:
                     ValidateSupportStaffField();
                     ValidateUserTypeField();
                     break;

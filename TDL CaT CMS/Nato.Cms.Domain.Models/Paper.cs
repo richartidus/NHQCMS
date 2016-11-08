@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 
 namespace Nato.Cms.Domain.Models
 {

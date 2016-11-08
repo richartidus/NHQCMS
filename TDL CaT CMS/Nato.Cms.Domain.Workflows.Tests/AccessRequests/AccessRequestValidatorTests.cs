@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -109,7 +110,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
-            invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
+            invalidModel.OrganisationId = (int)NatoOrganisationType.NHQC3S;
             invalidModel.AssociatedBodyId = null;
             var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
 

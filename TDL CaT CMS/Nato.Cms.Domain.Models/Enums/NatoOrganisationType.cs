@@ -3,7 +3,7 @@
     /// <summary>
     /// The types of NATO organisations.
     /// </summary>
-    public enum NatoOrganisations
+    public enum NatoOrganisationType
     {
         /// <summary>
         /// A NATO organisation that is part of the NHQC3S.

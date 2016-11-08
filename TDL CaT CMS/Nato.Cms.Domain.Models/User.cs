@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -158,7 +159,7 @@ namespace Nato.Cms.Domain.Models
                 }
                 else if (AssociatedBody != null && AssociatedBody is SupportStaff)
                 {
-                    natoOrganisationId = (int)NatoOrganisations.NHQC3S;
+                    natoOrganisationId = (int)NatoOrganisationType.NHQC3S;
                 }
                 else if (AssociatedBody != null)
                 {

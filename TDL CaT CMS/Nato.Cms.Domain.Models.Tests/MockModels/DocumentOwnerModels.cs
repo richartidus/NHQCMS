@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿using Nato.Cms.Domain.Models.NatoOrganisations;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Test class for classes that derive from the <see cref="DocumentOwner"/> class.

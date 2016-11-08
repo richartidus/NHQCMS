@@ -1,15 +1,14 @@
-﻿using System.Collections.Generic;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoOrganisations
 {
     /// <summary>
     /// Document owners are entities who can produce documents within the CMS.
     /// </summary>
-    public abstract class DocumentOwner : DataStoreEntityBase
+    public abstract class DocumentOwner : NatoOrganisation
     {
         /// <summary>
         /// Maximum length allowed for <see cref="Name"/>.

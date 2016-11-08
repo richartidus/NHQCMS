@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoOrganisations;
 
 namespace Nato.Cms.App.Web.Models.Editors.ActioneeList
 {
