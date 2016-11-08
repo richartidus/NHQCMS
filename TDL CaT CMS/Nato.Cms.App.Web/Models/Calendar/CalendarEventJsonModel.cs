@@ -27,6 +27,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets the Id of the event.
         /// </summary>
+        [DataMember(Name = "id")]
         public int Id { get; set; }
 
         /// <summary>
@@ -34,16 +35,6 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// </summary>
         [DataMember(Name = "title")]
         public string Title { get; set; }
-
-        /// <summary>
-        /// Gets or sets the location of the Calendar Event.
-        /// </summary>
-        public string Location { get; set; }
-
-        /// <summary>
-        /// Gets or sets the description of the Calendar Event.
-        /// </summary>
-        public string Description { get; set; }
 
         /// <summary>
         /// Gets or sets the start time of the Calendar Event.
@@ -58,13 +49,9 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public DateTimeOffset EndTime { get; set; }
 
         /// <summary>
-        /// Gets or sets the display value event type of the Calendar Event.
-        /// </summary>
-        public string EventTypeDisplay { get; set; }
-
-        /// <summary>
         /// Gets or sets the value of the event scope for the Calendar Event.
         /// </summary>
+        [DataMember(Name = "eventType")]
         public CalendarEventScope EventScope { get; set; }
 
         /// <summary>
@@ -75,12 +62,9 @@ namespace Nato.Cms.App.Web.Models.Calendar
         {
             Id = calendarEvent.Id;
             Title = calendarEvent.Title;
-            Location = calendarEvent.Location;
-            Description = calendarEvent.Description;
+            EventScope = calendarEvent.EventScope;
             StartTime = calendarEvent.StartTime;
             EndTime = calendarEvent.EndTime;
-            EventScope = calendarEvent.EventScope;
-            EventTypeDisplay = calendarEvent.EventType.ToString();
         }
     }
 }
