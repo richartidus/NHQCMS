@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Models.Tests
             const int firstPosition = 1;
 
             // Get an agenda item and ensure that there are no associated actions.
-            var agendaItem = AgendaItemModels.GetValidAgendaItem();
+            var agendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
             agendaItem.AgendaActions = new List<AgendaAction>();
 
             Assert.AreEqual(firstPosition, agendaItem.GetNextActionPosition());
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void GetNextActionPosition_ExistingActions_NextNumber()
         {
             // Get an agenda item and ensure that there are no associated actions to start with.
-            var agendaItem = AgendaItemModels.GetValidAgendaItem();
+            var agendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
             agendaItem.AgendaActions = new List<AgendaAction>();
 
             // Loop over multiple actions to ensure that the next number is always returned.

@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_ExistingViewModel_Updates()
         {
-            var targetReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var targetReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             var existingModel = new NewRecordActionItemViewModel
             {
                 Description = "Test Action",
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_Valid_SetsReportAgendaItemId()
         {
-            var expectedReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var expectedReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
-                .SetReportAgendaItem(ReportAgendaItemModels.GetValidReportAgendaItem())
+                .SetReportAgendaItem(RecordAgendaItemModels.GetValidRecordAgendaItem())
                 .Build();
 
             // Ensure included actionees are set.
@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         private static NewRecordActionItemViewModelBuilder GetBuilderWithMocks()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockReportAgendaItemSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRecordAgendaItemSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
 
             return new NewRecordActionItemViewModelBuilder(mockUnitOfWork.Object);

@@ -61,16 +61,18 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RevisionVotingPeriodLink>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<VotingHistory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<File>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Agenda>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaSectionHeader>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaAgendaItem>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaAction>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaReference>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaAction>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AgendaActionItem>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Record>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordSectionHeader>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordAgendaItem>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordReference>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordAction>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Record>>().Object);
-            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Agenda>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<RecordActionItem>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Nation>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<SupportStaff>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<NatoAgency>>().Object);
@@ -477,36 +479,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         }
 
         /// <summary>
-        /// Creates a mock <see cref="GenericRepository{RecordActionItem}"/> repository with samples.
-        /// </summary>
-        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<RecordActionItem>> MockRecordActionItemSetup()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordActionItem>, RecordActionItem>(
-                new List<RecordActionItem> { RecordActionItemModels.GetValidRecordActionItem() });
-        }
-
-        /// <summary>
-        /// Creates a mock <see cref="GenericRepository{ReportAgendaItem}"/> repository with samples.
-        /// </summary>
-        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<RecordAgendaItem>> MockReportAgendaItemSetup()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordAgendaItem>, RecordAgendaItem>(
-                new List<RecordAgendaItem> { ReportAgendaItemModels.GetValidReportAgendaItem() });
-        }
-
-        /// <summary>
-        /// Creates a mock <see cref="GenericRepository{AgendaItem}"/> repository with samples.
-        /// </summary>
-        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<AgendaAgendaItem>> MockAgendaItemSetup()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaAgendaItem>, AgendaAgendaItem>(
-                new List<AgendaAgendaItem> { AgendaItemModels.GetValidAgendaItem() });
-        }
-
-        /// <summary>
         /// Creates a mock <see cref="GenericRepository{Releasability}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
@@ -518,16 +490,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                     ReleasabilityModels.GetValidReleasability(),
                     ReleasabilityModels.GetOriginatorsChoiceReleasability()
                 });
-        }
-
-        /// <summary>
-        /// Creates a mock <see cref="GenericRepository{AgendaAction}"/> repository with samples.
-        /// </summary>
-        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<AgendaAction>> MockAgendaActionSetup()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaAction>, AgendaAction>(
-                new List<AgendaAction> { AgendaActionModels.GetValidAgendaAction() });
         }
 
         /// <summary>
@@ -547,6 +509,56 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         public static Mock<GenericRepository<Agenda>> MockAgendaSetup()
         {
             return RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Agenda>, Agenda>();
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{AgendaAgendaItem}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<AgendaAgendaItem>> MockAgendaAgendaItemSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaAgendaItem>, AgendaAgendaItem>(
+                new List<AgendaAgendaItem> { AgendaAgendaItemModels.GetValidAgendaAgendaItem() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{AgendaAction}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<AgendaAction>> MockAgendaActionSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AgendaAction>, AgendaAction>(
+                new List<AgendaAction> { AgendaActionModels.GetValidAgendaAction() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{ReportAgendaItem}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<RecordAgendaItem>> MockRecordAgendaItemSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordAgendaItem>, RecordAgendaItem>(
+                new List<RecordAgendaItem> { RecordAgendaItemModels.GetValidRecordAgendaItem() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{RecordAction}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<RecordAction>> MockRecordActionSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordAction>, RecordAction>(
+                new List<RecordAction> { RecordActionModels.GetValidRecordAction() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{RecordActionItem}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<RecordActionItem>> MockRecordActionItemSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordActionItem>, RecordActionItem>(
+                new List<RecordActionItem> { RecordActionItemModels.GetValidRecordActionItem() });
         }
     }
 }

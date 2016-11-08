@@ -9,11 +9,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     public class RecordAction : BaseAction
     {
         /// <summary>
-        /// Member variable for <see cref="Comments"/>.
-        /// </summary>
-        private string _comments;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="RecordAction"/> class.
         /// </summary>
         /// <param name="id">Database ID for the action.</param>

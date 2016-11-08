@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         public void AgendaItem_Valid_Stores()
         {
             var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
-            var expectedAgendaItem = AgendaItemModels.GetValidAgendaItem();
+            var expectedAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
 
             actionItem.AgendaAgendaItem = expectedAgendaItem;
 
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
 
             // Assign the meeting a report so it is in an invalid state.
-            actionItem.Meeting.RecordOfMeeting = ReportModels.GetValidReport();
+            actionItem.Meeting.RecordOfMeeting = RecordModels.GetValidRecord();
 
             Assert.IsFalse(actionItem.AcceptingResponses);
         }

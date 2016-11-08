@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
         public void Delete_RemainingActions_UpdatePositions()
         {
             // Create an agenda item that the actions will belong to.
-            var parentAgendaItem = AgendaItemModels.GetValidAgendaItem();
+            var parentAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
 
             // Create the action that will be deleted with a lower position than an action that will not be deleted.
             var agendaActionToDelete = AgendaActionModels.GetValidAgendaAction(1);
@@ -115,7 +115,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
         public void Delete_Exception_RollsBack()
         {
             // Create an agenda item that the actions will belong to.
-            var parentAgendaItem = AgendaItemModels.GetValidAgendaItem();
+            var parentAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
 
             // Create the action that will be deleted with a lower position than an action that will not be deleted.
             var agendaActionToDelete = AgendaActionModels.GetValidAgendaAction(1);
@@ -282,11 +282,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
         {
             var actionA = AgendaActionModels.GetValidAgendaAction(1);
             actionA.Position = 1;
-            actionA.AgendaAgendaItem = AgendaItemModels.GetValidAgendaItem(1);
+            actionA.AgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(1);
 
             var actionB = AgendaActionModels.GetValidAgendaAction(2);
             actionB.Position = 2;
-            actionB.AgendaAgendaItem = AgendaItemModels.GetValidAgendaItem(2);
+            actionB.AgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(2);
 
             var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
                 GenericRepository<AgendaAction>, AgendaAction>(new[] { actionA, actionB });

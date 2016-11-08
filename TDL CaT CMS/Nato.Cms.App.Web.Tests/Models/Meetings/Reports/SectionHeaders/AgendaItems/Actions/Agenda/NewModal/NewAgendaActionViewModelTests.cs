@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_Valid_SetsAgendaItemId()
         {
             const int expectedId = 99999;
-            var agendaItem = AgendaItemModels.GetValidAgendaItem(expectedId);
+            var agendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(expectedId);
 
             var viewModel = new NewAgendaActionViewModel(agendaItem);
 

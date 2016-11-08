@@ -110,6 +110,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         /// Gets or sets the <see cref="RecordAgendaItem"/>s associated to the <see cref="RecordSectionHeader"/>.
         /// </summary>
         public virtual ICollection<RecordAgendaItem> RecordAgendaItems { get; set; }
+            = new List<RecordAgendaItem>();
 
         /// <summary>
         /// Gets a value indicating whether all <see cref="RecordAgendaItem"/>s have been discussed.

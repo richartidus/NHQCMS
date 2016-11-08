@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Build_Valid_SetsPosition()
         {
             // Create a agenda item and get the next expected position from it.
-            var agendaItem = AgendaItemModels.GetValidAgendaItem();
+            var agendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
             var expectedPosition = agendaItem.GetNextActionPosition();
 
             // Create the view model and ensure the agenda item created above is used.
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_Valid_SetsAgendaItem()
         {
-            var expectedAgendaItem = AgendaItemModels.GetValidAgendaItem();
+            var expectedAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
 
             var viewModel = GetValidViewModel();
             viewModel.AgendaItemId = expectedAgendaItem.Id;
@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             return new NewAgendaActionViewModel
             {
-                AgendaItemId = AgendaItemModels.GetValidAgendaItem().Id,
+                AgendaItemId = AgendaAgendaItemModels.GetValidAgendaAgendaItem().Id,
                 Description = "Test Action"
             };
         }
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         private static NewAgendaActionDomainModelBuilder GetBuilderWithMocks()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAgendaItemSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAgendaAgendaItemSetup().Object);
 
             return new NewAgendaActionDomainModelBuilder(mockUnitOfWork.Object);
         }

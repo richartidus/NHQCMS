@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_Valid_SetsRecordAgendaItemId()
         {
             const int expectedId = 99999;
-            var validRecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(expectedId);
+            var validRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem(expectedId);
 
             var viewModel = new RecordActionPartialViewModel(validRecordAgendaItem);
 
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_NoRecordActions_SetsEmptyList()
         {
             // Get a record agenda item and ensure it has no actions for the test.
-            var validRecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var validRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             validRecordAgendaItem.RecordActions = new List<RecordAction>();
 
             // Build the view model.
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             const int expectedRecordActionId = 99999;
 
-            var recordAgendaItemWithActions = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var recordAgendaItemWithActions = RecordAgendaItemModels.GetValidRecordAgendaItem();
             recordAgendaItemWithActions.RecordActions = new List<RecordAction>
             {
                 RecordActionModels.GetValidRecordAction(expectedRecordActionId)
@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             actionB.Position = 1;
 
             // Add the actions to the item, ensuring the order is still wrong.
-            var recordAgendaItemWithActions = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var recordAgendaItemWithActions = RecordAgendaItemModels.GetValidRecordAgendaItem();
             recordAgendaItemWithActions.RecordActions = new List<RecordAction> { actionA, actionB };
 
             // Create the view model.

@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         public void ReportAgendaItem_Valid_Stores()
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var expectedAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
 
             actionItem.RecordAgendaItem = expectedAgendaItem;
 

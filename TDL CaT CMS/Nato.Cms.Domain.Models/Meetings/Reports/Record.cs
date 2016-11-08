@@ -42,6 +42,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         /// Gets or sets the <see cref="RecordSectionHeader"/>s associated to the <see cref="Record"/>.
         /// </summary>
         public virtual ICollection<RecordSectionHeader> RecordSectionHeaders { get; set; }
+            = new List<RecordSectionHeader>();
 
         /// <summary>
         /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to

@@ -5,18 +5,18 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
     /// <summary>
     /// Sample <see cref="AgendaAgendaItem"/> models for use in tests.
     /// </summary>
-    public static class AgendaItemModels
+    public static class AgendaAgendaItemModels
     {
         /// <summary>
         /// Gets a <see cref="AgendaAgendaItem"/> considered valid in tests.
         /// </summary>
         /// <param name="id">Unique identifier for the entity.</param>
         /// <returns>Valid entity.</returns>
-        public static AgendaAgendaItem GetValidAgendaItem(int id = 0)
+        public static AgendaAgendaItem GetValidAgendaAgendaItem(int id = 0)
         {
             return new AgendaAgendaItem(id)
             {
-                AgendaSectionHeader = SectionHeaderModels.GetValidSectionHeader()
+                AgendaSectionHeader = AgendaSectionHeaderModels.GetValidAgendaSectionHeader()
             };
         }
     }

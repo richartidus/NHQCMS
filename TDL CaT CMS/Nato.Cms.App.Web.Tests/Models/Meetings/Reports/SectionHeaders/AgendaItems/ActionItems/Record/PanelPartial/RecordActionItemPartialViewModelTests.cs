@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_ValidReportAgendaItem_SetsId()
         {
             const int expectedId = 99999;
-            var validReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(expectedId);
+            var validReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem(expectedId);
 
             var viewModel = new RecordActionItemPartialViewModel(validReportAgendaItem);
 
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_NoRecordActionItems_SetsEmptyList()
         {
             // Get a report agenda item and ensure it has no record actions for the test.
-            var validReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var validReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             validReportAgendaItem.RecordActionItems = new List<RecordActionItem>();
 
             // Build the view model.
@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             const int expectedRecordActionItemId = 99999;
 
-            var reportAgendaItemWithActionItems = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var reportAgendaItemWithActionItems = RecordAgendaItemModels.GetValidRecordAgendaItem();
             reportAgendaItemWithActionItems.RecordActionItems = new List<RecordActionItem>
             {
                 RecordActionItemModels.GetValidRecordActionItem(expectedRecordActionItemId)

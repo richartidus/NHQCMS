@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -112,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Build_Valid_SetsNumber()
         {
             // Create a report agenda item and get the next expected number from it.
-            var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             var expectedNumber = reportAgendaItem.RecordSectionHeader.Record.GetNextRecordActionItemNumber(
                 reportAgendaItem.RecordSectionHeader.Record.Meeting);
 
@@ -137,7 +138,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_Valid_SetsReportAgendaItem()
         {
-            var expectedReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var expectedReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
 
             var viewModel = GetValidViewModel();
             viewModel.ReportAgendaItemId = expectedReportAgendaItem.Id;
@@ -262,7 +263,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             return new NewRecordActionItemViewModel
             {
-                ReportAgendaItemId = ReportAgendaItemModels.GetValidReportAgendaItem().Id,
+                ReportAgendaItemId = RecordAgendaItemModels.GetValidRecordAgendaItem().Id,
+                RecordActionId = RecordActionModels.GetValidRecordAction().Id,
                 Description = "Test Action",
                 Deadline = DateTimeOffset.UtcNow.AddDays(1),
                 Actionees = actioneesModel,
@@ -277,7 +279,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         private static NewRecordActionItemDomainModelBuilder GetBuilderWithMocks()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockReportAgendaItemSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRecordActionSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRecordAgendaItemSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
 
             return new NewRecordActionItemDomainModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
