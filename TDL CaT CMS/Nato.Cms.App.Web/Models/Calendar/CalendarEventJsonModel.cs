@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets the value of the event scope for the Calendar Event.
         /// </summary>
-        [DataMember(Name = "eventType")]
+        [DataMember(Name = "eventScope")]
         public CalendarEventScope EventScope { get; set; }
 
         /// <summary>
