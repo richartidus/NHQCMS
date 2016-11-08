@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -485,6 +486,35 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(viewDto.ViewName, viewDto.Model);
         }
 
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
+        {
+            var result = PartialView("~/Views/DocumentMetadataModification/Paper/_UpdatePaperMetadata.cshtml");
+            var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
+            var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(viewModel.DocumentId);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var paperUpdateService = new PaperMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                }
+                else
+                {
+                    viewModel = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(viewModel).Build();
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(viewModel).Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// Processes a request to update a document's details.
         /// </summary>
@@ -494,7 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
-            var result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+            var result = PartialView("~/Views/DocumentMetadataModification/ChangeProposal/_UpdateChangeProposalMetadata.cshtml", viewModel);
             var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.DocumentId);
             Response.StatusCode = 400;
