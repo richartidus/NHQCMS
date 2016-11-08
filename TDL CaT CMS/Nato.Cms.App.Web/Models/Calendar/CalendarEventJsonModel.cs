@@ -32,6 +32,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
+        [DataMember(Name = "title")]
         public string Title { get; set; }
 
         /// <summary>
@@ -47,11 +48,13 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets the start time of the Calendar Event.
         /// </summary>
+        [DataMember(Name = "start")]
         public DateTimeOffset StartTime { get; set; }
 
         /// <summary>
         /// Gets or sets the end time of the Calendar Event.
         /// </summary>
+        [DataMember(Name = "end")]
         public DateTimeOffset EndTime { get; set; }
 
         /// <summary>
