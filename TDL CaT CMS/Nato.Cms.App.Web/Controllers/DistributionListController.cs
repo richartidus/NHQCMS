@@ -204,6 +204,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reinstate an existing list.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the list to reinstate.</param>
+        /// <returns>Confirmation view to reinstate list.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedDistributionList = _distributionListService.Get(id, true);
+            return View(new ArchiveDistributionListViewModel(archivedDistributionList));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a list.
+        /// </summary>
+        /// <param name="model">Details of the list to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ArchiveDistributionListViewModel model)
+        {
+            var archivedDistributionList = _distributionListService.Get(model.Id, true);
+            _distributionListService.Archive(archivedDistributionList, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Gets <see cref="User"/>s with <see cref="Statuses.NATO"/> and matching the provided search term.
         /// </summary>
         /// <param name="searchTerm">Term to search users display name for.</param>

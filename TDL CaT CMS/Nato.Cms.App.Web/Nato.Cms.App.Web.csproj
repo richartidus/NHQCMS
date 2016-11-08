@@ -1031,6 +1031,7 @@
     <Content Include="Views\DistributionList\Update.cshtml" />
     <Content Include="Views\DistributionList\Archive.cshtml" />
     <Content Include="Views\DistributionList\Archived.cshtml" />
+    <Content Include="Views\DistributionList\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
