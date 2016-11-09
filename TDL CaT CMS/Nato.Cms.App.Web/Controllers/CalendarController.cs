@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ContentResult GetCalendarEvents(DateTime start, DateTime end)
         {
-            var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser()).ToJson();
+            var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser(), start, end).ToJson();
             var json = JsonConvert.SerializeObject(jsonEvents, new IsoDateTimeConverter());
             return new ContentResult()
             {

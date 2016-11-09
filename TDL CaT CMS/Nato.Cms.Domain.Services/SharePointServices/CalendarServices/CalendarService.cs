@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
         public IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate)
         {
-            var events = GetMeetingEvents(user).ToList();
+            var events = GetMeetingEvents(user, fromDate, toDate).ToList();
             var sharePointEvents = GetCalendarHandlerEvents(user);
             events.AddRange(sharePointEvents);
 
@@ -166,12 +166,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>Meeting Calendar Events for the provided <see cref="User"/>.</returns>
-        private IEnumerable<ICalendarEvent> GetMeetingEvents(User user)
+        private IEnumerable<ICalendarEvent> GetMeetingEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var groups = user.GetActiveGroups();
             var meetings = groups.SelectMany(group => group.Meetings
-                    .Select(meeting => new MeetingCalendarEvent(meeting)));
+                .Where(meeting => meeting.Start >= fromDate && meeting.End <= toDate)
+                .Select(meeting => new MeetingCalendarEvent(meeting)));
 
             return meetings;
         }

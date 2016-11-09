@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var calendarService = new CalendarService(MockObject.Get<ICalendarHandler>());
 
-            var meetingEvents = calendarService.GetCalendarEvents(user);
+            var meetingEvents = calendarService.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-10), DateTime.UtcNow.AddYears(10));
 
             var expectedMeetings = accounts.SelectMany(account => account.Group.Meetings);
 
@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
 
-            var events = service.GetCalendarEvents(user);
+            var events = service.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1));
 
             foreach (var handlerEvent in expectedEvents)
             {
@@ -205,7 +205,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             var user = UserModels.GetValidUser();
             user.Status = Statuses.National;
 
-            var events = service.GetCalendarEvents(user);
+            var events = service.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1));
 
             _calendarHandler.Verify(handler => handler.GetEvents(), Times.Never);
         }
