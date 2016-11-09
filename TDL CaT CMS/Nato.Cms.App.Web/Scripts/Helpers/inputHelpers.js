@@ -133,6 +133,18 @@ var inputHelpers = {
         }
     },
 
+    setElementProcessing: function (element, isProcessing) {
+        /// <summary>Changes the content of an element to show a processing message and spinner.</summary>
+        /// <param name="element" type="Object">jQuery object of the element to have the processing text inserted into.</summary>
+        /// <param name="isProcessing" type="boolean">Indicates whether the element is processing.</param>
+
+        if (isProcessing) {
+            element.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+        } else {
+            element.removeAttr("disabled", "disabled").empty();
+        }
+    },
+
     setDropDownProcessingState: function(dropDown) {
         /// <summary>Replaces options in a select to show a processing message, and disabled the field.</summary>
         /// <param name="dropDown" type="Object">jQuery object of the drop-down to change.</param>
