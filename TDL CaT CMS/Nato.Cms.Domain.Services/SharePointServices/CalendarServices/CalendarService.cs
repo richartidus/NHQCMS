@@ -37,8 +37,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Retrieve the <see cref="BaseCalendarEvent"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="BaseCalendarEvent"/> for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
-        public IEnumerable<ICalendarEvent> GetCalendarEvents(User user)
+        public IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var events = GetMeetingEvents(user).ToList();
             var sharePointEvents = GetCalendarHandlerEvents(user);
@@ -98,6 +100,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Update a calendar event, using the data structure provided.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to update.</param>
+        /// <param name="user">User that is updating the event.</param>
         public void UpdateCalendarEvent(ICalendarEvent calendarEvent, User user)
         {
             if (calendarEvent == null)

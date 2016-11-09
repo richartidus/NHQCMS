@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
@@ -51,9 +52,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Retrieve the data for the Calendar.
         /// </summary>
+        /// <param name="start">The start date parameter for the calendar events.</param>
+        /// <param name="end">The end date parameter for the calendar events.</param>
         /// <returns>Json data for the Calendar.</returns>
         [HttpGet]
-        public ContentResult GetCalendarEvents()
+        public ContentResult GetCalendarEvents(DateTime start, DateTime end)
         {
             var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser()).ToJson();
             var json = JsonConvert.SerializeObject(jsonEvents, new IsoDateTimeConverter());

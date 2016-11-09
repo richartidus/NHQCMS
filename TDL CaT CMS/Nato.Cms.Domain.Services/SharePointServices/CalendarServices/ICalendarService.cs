@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
@@ -13,8 +14,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Retrieve the <see cref="BaseCalendarEvent"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="BaseCalendarEvent"/> for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
-        IEnumerable<ICalendarEvent> GetCalendarEvents(User user);
+        IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate);
 
         /// <summary>
         /// Retrieves the <see cref="ICalendarEvent"/>, using the provided event and type.
