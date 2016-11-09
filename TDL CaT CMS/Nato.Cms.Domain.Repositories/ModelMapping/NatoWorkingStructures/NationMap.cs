@@ -1,10 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
-namespace Nato.Cms.Domain.Repositories.ModelMapping
+namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
 {
     /// <summary>
     /// Responsible for containing mapping infomration between Nation entity type and database

@@ -223,13 +223,13 @@
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionMap.cs" />
-    <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoAgencyModelMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ReportMap.cs" />
     <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
-    <Compile Include="ModelMapping\SupportStaffMap.cs" />
-    <Compile Include="ModelMapping\NatoBodyMap.cs" />
-    <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\SupportStaffMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoBodyMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\SectionHeaderMap.cs" />
@@ -241,7 +241,7 @@
     <Compile Include="ModelMapping\ConfigurationItemEditionMap.cs" />
     <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
-    <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
