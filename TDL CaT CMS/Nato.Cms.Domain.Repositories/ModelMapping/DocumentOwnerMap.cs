@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
@@ -17,13 +16,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         public DocumentOwnerMap()
         {
             ToTable("DocumentOwner");
-
-            Property(entity => entity.Name)
-                .IsRequired()
-                .HasColumnAnnotation(
-                    "Index",
-                    new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
-                .HasMaxLength(DocumentOwner.NameMaxLength);
 
             Property(entity => entity.Abbreviation)
                 .IsRequired()

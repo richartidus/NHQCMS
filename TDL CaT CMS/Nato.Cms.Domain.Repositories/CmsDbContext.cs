@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
@@ -39,6 +40,7 @@ namespace Nato.Cms.Domain.Repositories
         /// <param name="modelBuilder"></param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
         {
+            modelBuilder.Configurations.Add(new NatoWorkingStructureMap());
             modelBuilder.Configurations.Add(new NationMap());
             modelBuilder.Configurations.Add(new CommunityMap());
             modelBuilder.Configurations.Add(new ClassificationMap());

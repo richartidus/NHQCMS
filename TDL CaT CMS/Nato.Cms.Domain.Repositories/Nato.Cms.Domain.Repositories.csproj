@@ -165,6 +165,10 @@
     <Compile Include="Migrations\201611071615074_AddUserToLog.Designer.cs">
       <DependentUpon>201611071615074_AddUserToLog.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611091145288_AddNatoWorkingStructure.cs" />
+    <Compile Include="Migrations\201611091145288_AddNatoWorkingStructure.Designer.cs">
+      <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -197,6 +201,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
     <Compile Include="ModelMapping\McmDocumentMap.cs" />
@@ -326,6 +331,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611071615074_AddUserToLog.resx">
       <DependentUpon>201611071615074_AddUserToLog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611091145288_AddNatoWorkingStructure.resx">
+      <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.Data.Entity.Infrastructure.Annotations;
-using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Domain.Models;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
@@ -19,12 +16,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             ToTable("NatoAgency");
 
             HasRequired(agency => agency.SeniorNatoBody);
-            Property(agency => agency.Name)
-                .IsRequired()
-                .HasMaxLength(NatoAgency.NameMaxLength)
-                .HasColumnAnnotation(
-                    "Index",
-                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));
         }
     }
 }
