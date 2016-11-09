@@ -4,9 +4,9 @@ using Nato.Cms.Domain.Models.Exceptions;
 namespace Nato.Cms.Domain.Models.NatoOrganisations
 {
     /// <summary>
-    /// Represents an organisation that operates within NATO.
+    /// Represents a structure that operates within NATO.
     /// </summary>
-    public abstract class NatoOrganisation : DataStoreEntityBase
+    public abstract class NatoWorkingStructure : DataStoreEntityBase
     {
         /// <summary>
         /// Maximum length allowed for <see cref="Name"/>.
@@ -19,26 +19,24 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
         private string _name = string.Empty;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoOrganisation"/> class.
+        /// Initializes a new instance of the <see cref="NatoWorkingStructure"/> class.
         /// </summary>
         /// <param name="id">Data store ID for the entity.</param>
-        protected NatoOrganisation(int id)
+        protected NatoWorkingStructure(int id)
             : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoOrganisation"/> class.
+        /// Initializes a new instance of the <see cref="NatoWorkingStructure"/> class.
         /// </summary>
-        /// <remarks>
-        /// Constructor used for lazy loading from EF.
-        /// </remarks>
-        protected NatoOrganisation()
+        /// <remarks>Constructor used for lazy loading from EF.</remarks>
+        protected NatoWorkingStructure()
         {
         }
 
         /// <summary>
-        /// Gets or sets the full name of the entity.
+        /// Gets or sets the name of the entity.
         /// </summary>
         public string Name
         {
@@ -61,6 +59,11 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
         }
 
         /// <summary>
+        /// Gets the regular expression to validate <see cref="Name"/>.
+        /// </summary>
+        protected abstract string NameValidRegex { get; }
+
+        /// <summary>
         /// Gets the <see cref="Name"/> of the entity.
         /// </summary>
         /// <returns><see cref="Name"/> of the structure entity.</returns>
@@ -68,11 +71,6 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
         {
             return Name;
         }
-
-        /// <summary>
-        /// Gets the regular expression to validate <see cref="Name"/>.
-        /// </summary>
-        protected abstract string NameValidRegex { get; }
 
         /// <summary>
         /// Checks that <see cref="Name"/> doesn't contain invalid characters.

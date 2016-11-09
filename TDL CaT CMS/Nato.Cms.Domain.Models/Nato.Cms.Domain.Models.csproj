@@ -85,7 +85,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseAction.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElement.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReference.cs" />
-    <Compile Include="NatoOrganisations\NatoOrganisation.cs" />
+    <Compile Include="NatoOrganisations\NatoWorkingStructure.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />

@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
     /// <summary>
     /// Document owners are entities who can produce documents within the CMS.
     /// </summary>
-    public abstract class DocumentOwner : NatoOrganisation
+    public abstract class DocumentOwner : NatoWorkingStructure
     {
         /// <summary>
         /// Member variable for <see cref="Abbreviation"/> property.

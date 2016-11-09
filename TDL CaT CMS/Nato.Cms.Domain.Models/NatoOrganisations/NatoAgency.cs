@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
     /// <summary>
     /// Represents a NATO agency.
     /// </summary>
-    public class NatoAgency : NatoOrganisation
+    public class NatoAgency : NatoWorkingStructure
     {
         /// <summary>
         /// Variable behind <see cref="SeniorNatoBody"/> property.
@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
         public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
 
         /// <summary>
-        /// Gets the regular expression to validate <see cref="NatoOrganisation.Name"/>.
+        /// Gets the regular expression to validate <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => "^[a-zA-Z1-9-& ]+$";
     }

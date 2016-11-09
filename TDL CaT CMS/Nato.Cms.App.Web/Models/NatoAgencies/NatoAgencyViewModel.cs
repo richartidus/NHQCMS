@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// Gets or sets the name of the view model.
         /// </summary>
         [Required]
-        [MaxLength(NatoOrganisation.NameMaxLength)]
+        [MaxLength(NatoWorkingStructure.NameMaxLength)]
         public string Name { get; set; }
 
         /// <summary>
