@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
             {
                 value = value.Trim();
 
-                if (NameContainsIllegalCharacters(value, NameValidRegex))
+                if (NameContainsIllegalCharacters(value))
                 {
                     throw new ModelInvalidException(nameof(Name), $"{nameof(Name)} cannot contain illegal characters.");
                 }
@@ -76,11 +76,10 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
         /// Checks that <see cref="Name"/> doesn't contain invalid characters.
         /// </summary>
         /// <param name="name">Name to check.</param>
-        /// <param name="nameRegex">Regex to use to validate the name.</param>
         /// <returns>Result of test.</returns>
-        private static bool NameContainsIllegalCharacters(string name, string nameRegex)
+        private bool NameContainsIllegalCharacters(string name)
         {
-            var regEx = new Regex(nameRegex);
+            var regEx = new Regex(NameValidRegex);
             return regEx.IsMatch(name) == false;
         }
     }
