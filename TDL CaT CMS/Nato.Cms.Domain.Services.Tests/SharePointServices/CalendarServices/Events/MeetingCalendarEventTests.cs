@@ -107,5 +107,18 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             Assert.AreEqual(CalendarEventScope.Meeting, meetingEvent.EventScope);
         }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.Author"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsAuthor()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meeting.Group.Name, meetingEvent.Author);
+        }
     }
 }

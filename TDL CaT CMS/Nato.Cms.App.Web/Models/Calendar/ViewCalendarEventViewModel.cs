@@ -39,6 +39,11 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public string Description { get; set; }
 
         /// <summary>
+        /// Gets or sets the author of the event.
+        /// </summary>
+        public string Author { get; set; }
+
+        /// <summary>
         /// Gets or sets the start time for the event.
         /// </summary>
         [Display(Name = "Start Time")]
@@ -68,6 +73,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             StartTime = calendarEvent.StartTime;
             Description = calendarEvent.Description;
             Location = calendarEvent.Location;
+            Author = calendarEvent.Author;
         }
     }
 }

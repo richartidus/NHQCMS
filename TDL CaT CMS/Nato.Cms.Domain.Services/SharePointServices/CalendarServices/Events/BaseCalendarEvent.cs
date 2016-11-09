@@ -26,6 +26,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         public string Location { get; set; }
 
         /// <summary>
+        /// Gets or sets the author of the Calendar Event.
+        /// </summary>
+        public string Author { get; set; }
+
+        /// <summary>
         /// Gets or sets the description of the Calendar Event.
         /// </summary>
         public string Description { get; set; }

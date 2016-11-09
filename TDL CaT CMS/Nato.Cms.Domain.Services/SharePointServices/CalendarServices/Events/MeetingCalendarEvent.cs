@@ -25,6 +25,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
             Location = meeting.Location;
             StartTime = meeting.Start;
             EndTime = meeting.End;
+            Author = meeting.Group.Name;
             EventType = CalendarEventType.Meeting;
         }
 
