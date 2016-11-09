@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models.Tests
 {

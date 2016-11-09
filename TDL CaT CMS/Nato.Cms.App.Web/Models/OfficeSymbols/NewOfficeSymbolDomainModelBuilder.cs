@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols

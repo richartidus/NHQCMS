@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {
