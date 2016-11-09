@@ -20,89 +20,18 @@
     @Scripts.Render("~/bundles/Calendar")
 
     <script>
-        /// <field name="calendar" type="Object">The calendar object showing events.</field>
-        var calendar;
-
-        /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
-        var calendarOptions;
-
         $(function () {
             /// <summary>Method used to instantiate the view for viewing the calendar events.</summary.
-            calendar = $("#calendar");
-            constructCalendarOptions();
-            loadCalendar();
+
+            $("#calendar").NatoCalendar({
+                    eventClickCallback: calendarEventDetailsModal,
+                    newEventClickCallback: newEventModal,
+                    eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
+                    isNato: '@Model.IsNato'
+                });
+
             bindEventHandlers();
         });
-
-        function constructCalendarOptions() {
-            /// <summary>Construct the options for the calendar.</summary.
-
-            calendarOptions = {
-                events: '@Url.Action("GetCalendarEvents", "Calendar")',
-                eventLimit: true,
-                eventClick: function (event) {
-                    calendarEventDetailsModal(event.id, event.eventScope);
-                },
-                defaultView: 'month',
-                customButtons: {
-                    todayBtn: {
-                        text: 'Today',
-                        click: function () {
-                            calendar.fullCalendar('today');
-                        }
-                    },
-                    yearBtn: {
-                        text: 'Year',
-                        click: function () {
-                            calendar.fullCalendar('changeView', 'listYear');
-                            addActiveButton(this);
-                        }
-                    },
-                    dayBtn: {
-                        text: 'Day',
-                        click: function () {
-                            calendar.fullCalendar('changeView', 'agendaDay');
-                            addActiveButton(this);
-                        }
-                    },
-                    weekBtn: {
-                        text: 'Week',
-                        click: function () {
-                            calendar.fullCalendar('changeView', 'agendaWeek');
-                            addActiveButton(this);
-                        }
-                    },
-                    monthBtn: {
-                        text: 'Month',
-                        click: function () {
-                            calendar.fullCalendar('changeView', 'month');
-                            addActiveButton(this);
-                        }
-                    }
-                },
-                header: {
-                    left: 'prev,todayBtn,next  createEventBtn',
-                    center: 'title',
-                    right: 'monthBtn,weekBtn,dayBtn,yearBtn'
-                }
-            };
-
-            @if (Model.IsNato)
-            {
-                @: addNewEventButton();
-            }
-        }
-
-        function addNewEventButton() {
-            /// <summary>Adds the New Event button to the calendar.</summary>
-
-            calendarOptions.customButtons.createEventBtn = {
-                text: 'New Event',
-                click: function () {
-                    newEventModal();
-                }
-            }
-        }
 
         function newEventModal() {
             /// <summary>Show the New Event modal.</summary>
@@ -123,7 +52,7 @@
             /// <param name="eventScope" type="Object">The scope of the event to view.</param>
 
             $.ajax({
-                beforeSend: function () {ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Event Details", "");},
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Event Details", ""); },
                 url: '@Url.Action("CalendarEventDetailsModal", "Calendar")',
                 data: { eventId: eventId, eventScope: eventScope }
             }).error(function (data) {
@@ -131,20 +60,6 @@
             }).success(function (data) {
                 ajaxModalHelpers.replaceResponse(data);
             });
-        }
-
-        function loadCalendar() {
-            /// <summary>Initialize the calendar.</summary>
-
-            calendar.fullCalendar(calendarOptions);
-        }
-
-        function addActiveButton(button) {
-            /// <summary>Make a button active.</summary>
-            /// <param name="button" type="Object">Button to make active.</summary>
-
-            $('#calendar button').removeClass('fc-state-active');
-            $(button).addClass('fc-state-active');
         }
 
         function bindEventHandlers() {
