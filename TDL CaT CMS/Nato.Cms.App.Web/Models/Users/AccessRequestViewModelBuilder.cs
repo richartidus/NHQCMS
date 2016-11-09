@@ -193,8 +193,8 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             var organisations = _unitOfWork.GetRepository<NatoAgency>().Get().ToList();
 
-            var nhqc3sBody = new NatoBody("NHQC3S", (int)NatoOrganisationType.NHQC3S);
-            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)NatoOrganisationType.NHQC3S));
+            var nhqc3sBody = new NatoBody("NHQC3S", (int)NatoOrganisations.NHQC3S);
+            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)NatoOrganisations.NHQC3S));
 
             var natoBodies = _unitOfWork.GetRepository<NatoBody>().Get();
             foreach (var body in natoBodies)

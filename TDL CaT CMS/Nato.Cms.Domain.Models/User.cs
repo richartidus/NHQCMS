@@ -159,7 +159,7 @@ namespace Nato.Cms.Domain.Models
                 }
                 else if (AssociatedBody != null && AssociatedBody is SupportStaff)
                 {
-                    natoOrganisationId = (int)NatoOrganisationType.NHQC3S;
+                    natoOrganisationId = (int)NatoOrganisations.NHQC3S;
                 }
                 else if (AssociatedBody != null)
                 {

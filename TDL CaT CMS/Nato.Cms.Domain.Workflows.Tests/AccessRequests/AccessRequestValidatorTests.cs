@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
-            invalidModel.OrganisationId = (int)NatoOrganisationType.NHQC3S;
+            invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
             var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
 

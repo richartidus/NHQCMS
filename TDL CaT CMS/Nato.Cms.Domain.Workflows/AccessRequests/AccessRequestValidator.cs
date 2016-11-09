@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case null:
                     Result.AddFieldError(nameof(IAccessRequestViewModel.OrganisationId), ErrorNatoOrganisationRequired);
                     break;
-                case (int)NatoOrganisationType.NHQC3S:
+                case (int)NatoOrganisations.NHQC3S:
                     ValidateSupportStaffField();
                     ValidateUserTypeField();
                     break;

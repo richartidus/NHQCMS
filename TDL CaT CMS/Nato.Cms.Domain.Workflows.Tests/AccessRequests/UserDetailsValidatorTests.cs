@@ -256,7 +256,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Civilian;
-            accessRequest.OrganisationId = (int)NatoOrganisationType.Other;
+            accessRequest.OrganisationId = (int)NatoOrganisations.Other;
             accessRequest.OfficeSymbolId = 99999; // This ID should not exist.
 
             var validator = new UserDetailsValidator(accessRequest, MockUnitOfWorkObject);

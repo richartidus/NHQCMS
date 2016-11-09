@@ -208,10 +208,10 @@ namespace Nato.Cms.App.Web.Tests.Models
             // Builder should also add NHQC3S agency to list, assert it's there.
             CollectionAssert.Contains(
                 viewModel.Organisations.Select(item => item.Value).ToList(),
-                ((int)NatoOrganisationType.NHQC3S).ToString());
+                ((int)NatoOrganisations.NHQC3S).ToString());
             CollectionAssert.Contains(
                 viewModel.Organisations.Select(selectListItem => selectListItem.Text).ToList(),
-                NatoOrganisationType.NHQC3S.ToString());
+                NatoOrganisations.NHQC3S.ToString());
         }
 
         /// <summary>

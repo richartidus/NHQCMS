@@ -135,7 +135,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var accessRequest = GetValidAccessRequest(Statuses.NATO);
             accessRequest.UserType = AccountRole.GroupManager;
-            accessRequest.OrganisationId = (int)NatoOrganisationType.NHQC3S;
+            accessRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
 
             // Act.
             var workflow = GetAccessRequestWorkflowWithMockedRepos().GetWorkflowFromAccessRequest(accessRequest);

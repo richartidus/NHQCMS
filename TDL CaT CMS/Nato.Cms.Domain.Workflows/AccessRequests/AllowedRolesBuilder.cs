@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (_accessRequest.OrganisationId.HasValue)
             {
-                if (_accessRequest.OrganisationId == (int)NatoOrganisationType.NHQC3S)
+                if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
                 {
                     allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
                 }

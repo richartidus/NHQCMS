@@ -998,7 +998,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO, accountRole, mockWorkflow.Group.Id);
-            accessRequest.OrganisationId = (int)NatoOrganisationType.NHQC3S;
+            accessRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
             accessRequest.AssociatedBodyId = mockWorkflow.SupportStaff.Id;
 
             return accessRequest;
