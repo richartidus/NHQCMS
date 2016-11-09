@@ -184,7 +184,8 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new ScriptBundle("~/bundles/Calendar").Include(
-                    "~/Scripts/FullCalendar/fullcalendar.min.js"));
+                    "~/Scripts/FullCalendar/fullcalendar.min.js",
+                    "~/Scripts/NatoCalendar/natoCalendar.js"));
         }
     }
 }
