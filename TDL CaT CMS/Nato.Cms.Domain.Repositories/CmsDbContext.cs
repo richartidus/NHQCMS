@@ -40,6 +40,31 @@ namespace Nato.Cms.Domain.Repositories
         /// <param name="modelBuilder"></param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
         {
+            // NATO Working Structure entity configurations
+            modelBuilder.Configurations.Add(new NatoWorkingStructureMap());
+            modelBuilder.Configurations.Add(new NatoAgencyMap());
+            modelBuilder.Configurations.Add(new DocumentOwnerMap());
+            modelBuilder.Configurations.Add(new NationMap());
+            modelBuilder.Configurations.Add(new NatoBodyMap());
+            modelBuilder.Configurations.Add(new SupportStaffMap());
+
+            // Meeting entity configurations
+            // References
+            modelBuilder.Configurations.Add(new BaseReferenceMap());
+            modelBuilder.Configurations.Add(new AgendaReferenceMap());
+            modelBuilder.Configurations.Add(new RecordReferenceMap());
+
+            // Actions
+            modelBuilder.Configurations.Add(new BaseActionMap());
+            modelBuilder.Configurations.Add(new AgendaActionMap());
+            modelBuilder.Configurations.Add(new RecordActionMap());
+
+            // Action Items
+            modelBuilder.Configurations.Add(new BaseActionItemMap());
+            modelBuilder.Configurations.Add(new AgendaActionItemMap());
+            modelBuilder.Configurations.Add(new RecordActionItemMap());
+
+            // Other mappings
             modelBuilder.Configurations.Add(new CommunityMap());
             modelBuilder.Configurations.Add(new ClassificationMap());
             modelBuilder.Configurations.Add(new GroupMapping());
@@ -101,30 +126,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new MilitaryServiceMap());
             modelBuilder.Configurations.Add(new CollaborationMessageMap());
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
-
-            // NATO Working Structure entity configurations
-            modelBuilder.Configurations.Add(new NatoWorkingStructureMap());
-            modelBuilder.Configurations.Add(new NatoAgencyMap());
-            modelBuilder.Configurations.Add(new DocumentOwnerMap());
-            modelBuilder.Configurations.Add(new NationMap());
-            modelBuilder.Configurations.Add(new NatoBodyMap());
-            modelBuilder.Configurations.Add(new SupportStaffMap());
-
-            // Meeting entity configurations
-            // References
-            modelBuilder.Configurations.Add(new BaseReferenceMap());
-            modelBuilder.Configurations.Add(new AgendaReferenceMap());
-            modelBuilder.Configurations.Add(new RecordReferenceMap());
-
-            // Actions
-            modelBuilder.Configurations.Add(new BaseActionMap());
-            modelBuilder.Configurations.Add(new AgendaActionMap());
-            modelBuilder.Configurations.Add(new RecordActionMap());
-
-            // Action Items
-            modelBuilder.Configurations.Add(new BaseActionItemMap());
-            modelBuilder.Configurations.Add(new AgendaActionItemMap());
-            modelBuilder.Configurations.Add(new RecordActionItemMap());
         }
 
         /// <summary>
