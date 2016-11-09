@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.NatoOrganisations;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models.Interfaces
 {

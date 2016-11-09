@@ -1,7 +1,7 @@
 ﻿using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Exceptions;
 
-namespace Nato.Cms.Domain.Models.NatoOrganisations
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents a structure that operates within NATO.

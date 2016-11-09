@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Domain.Models.NatoOrganisations
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents a Nation within the domain model.

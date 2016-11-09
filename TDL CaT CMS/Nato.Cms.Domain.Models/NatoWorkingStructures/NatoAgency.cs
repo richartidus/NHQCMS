@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Nato.Cms.Domain.Models.NatoOrganisations
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents a NATO agency.

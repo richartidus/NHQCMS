@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.NatoOrganisations;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {

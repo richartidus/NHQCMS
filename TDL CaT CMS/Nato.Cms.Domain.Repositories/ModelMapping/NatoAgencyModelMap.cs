@@ -2,7 +2,7 @@
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoOrganisations;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {

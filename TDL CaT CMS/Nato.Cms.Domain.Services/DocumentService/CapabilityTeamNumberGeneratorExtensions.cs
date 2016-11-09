@@ -1,5 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoOrganisations;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

@@ -1,59 +1,58 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Models.NatoOrganisations
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
-    /// Represents a support staff team.
+    /// Represents a contributing entity within the CMS which are part of NATO.
     /// </summary>
-    /// <remarks>
-    /// This entity has a 0:1 relationship with <see cref="Group"/>. This entity should
-    /// contain a navigation property to the associated <see cref="Group"/>, however EF
-    /// migrations break when it is added. To work out the relationship between the two
-    /// entities use the <see cref="Group.SupportStaff"/> property.
-    /// </remarks>
-    public class SupportStaff : DocumentOwner
+    public class NatoBody : DocumentOwner
     {
         /// <summary>
         /// The maximum length for <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
-        public const int AbbreviationLength = 5;
+        public const ushort AbbreviationLength = 3;
 
         /// <summary>
         /// Regular expression to validate <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
-        public const string AbbreviationCharactersRegex = "^[A-Z0-9]+$";
+        public const string AbbreviationCharactersRegex = "^[A-Z]+$";
 
         /// <summary>
         /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
         /// </summary>
-        public const string NameCharactersRegex = "^[-a-zA-Z0-9/& ]+$";
+        public const string NameCharactersRegex = "^[a-zA-Z0-9 ]+$";
 
         /// <summary>
         /// The type of <see cref="AbbreviationLengthType"/> to use.
         /// </summary>
-        private const AbbreviationLengthType LengthType = AbbreviationLengthType.Max;
+        private const AbbreviationLengthType LengthType = AbbreviationLengthType.Required;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SupportStaff"/> class.
+        /// Initializes a new instance of the <see cref="NatoBody"/> class.
         /// </summary>
-        /// <param name="name">Name for the support staff team.</param>
-        /// <param name="abbreviation">The abbreviation for the <see cref="SupportStaff"/>.</param>
-        /// <param name="id">Database ID for the support staff team.</param>
-        public SupportStaff(string name, string abbreviation, int id = default(int))
+        /// <param name="name">Name for the body.</param>
+        /// <param name="id">Database ID for the body.</param>
+        public NatoBody(string name, int id = default(int))
             : base(name, id)
         {
-            Abbreviation = abbreviation;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SupportStaff"/> class.
+        /// Initializes a new instance of the <see cref="NatoBody"/> class.
         /// </summary>
         /// <remarks>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks.
         /// </remarks>
-        protected SupportStaff()
+        protected NatoBody()
         {
         }
+
+        /// <summary>
+        /// Gets or sets the associated <see cref="NatoAgency"/> entities.
+        /// </summary>
+        public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
 
         /// <summary>
         /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
@@ -76,12 +75,21 @@ namespace Nato.Cms.Domain.Models.NatoOrganisations
         protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
 
         /// <summary>
-        /// Gets the name of the support staff team.
+        /// Returns the name of the NATO body.
         /// </summary>
-        /// <returns>The name of the support staff team.</returns>
+        /// <returns>The name of the body.</returns>
         public override string ToString()
         {
             return Name;
+        }
+
+        /// <summary>
+        /// Ensures that the NATO Body can be archived.
+        /// </summary>
+        /// <returns>Boolean value indicating whether the NATO Body can be archived.</returns>
+        public bool CanArchive()
+        {
+            return NatoAgencies.All(agency => agency.Archived);
         }
     }
 }

@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Domain.Models.NatoOrganisations
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Document owners are entities who can produce documents within the CMS.
