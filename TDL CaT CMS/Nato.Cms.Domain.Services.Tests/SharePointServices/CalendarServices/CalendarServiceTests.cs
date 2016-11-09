@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             _calendarHandler = new Mock<ICalendarHandler>();
             _calendarEvent = CalendarEventModels.GetMockValidCalendarEvent();
-            _calendarHandler.Setup(handler => handler.GetEvents()).Returns(new List<ICalendarEvent>()
+            _calendarHandler.Setup(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>())).Returns(new List<ICalendarEvent>()
             {
                CalendarEventModels.GetMockValidCalendarEvent(2).Object,
                CalendarEventModels.GetMockValidCalendarEvent(3).Object,
@@ -182,7 +182,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void GetCalendarEvents_GivenUserIsNato_ReturnsHandlerEvents()
         {
             var service = new CalendarService(_calendarHandler.Object);
-            var expectedEvents = _calendarHandler.Object.GetEvents();
+            var expectedEvents = _calendarHandler.Object.GetEvents(DateTime.UtcNow, DateTime.UtcNow);
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
 
@@ -207,7 +207,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var events = service.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1));
 
-            _calendarHandler.Verify(handler => handler.GetEvents(), Times.Never);
+            _calendarHandler.Verify(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Never);
         }
 
         /// <summary>
