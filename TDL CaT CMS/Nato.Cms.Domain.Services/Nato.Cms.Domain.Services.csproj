@@ -245,6 +245,7 @@
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
     <Compile Include="SharePointServices\CalendarServices\Builders\SharePointCalendarEventBuilder.cs" />
+    <Compile Include="SharePointServices\CalendarServices\CamlQueries\CalendarCamlQuery.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\BaseCalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventScope.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventType.cs" />
