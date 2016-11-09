@@ -223,7 +223,7 @@
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionMap.cs" />
-    <Compile Include="ModelMapping\NatoWorkingStructures\NatoAgencyModelMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoAgencyMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ReportMap.cs" />
     <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />

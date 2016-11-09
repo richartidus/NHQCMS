@@ -6,12 +6,12 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     /// <summary>
     /// Responsible for database mappings for the <see cref="NatoAgency"/> object.
     /// </summary>
-    public class NatoAgencyModelMap : EntityTypeConfiguration<NatoAgency>
+    public class NatoAgencyMap : EntityTypeConfiguration<NatoAgency>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoAgencyModelMap"/> class.
+        /// Initializes a new instance of the <see cref="NatoAgencyMap"/> class.
         /// </summary>
-        public NatoAgencyModelMap()
+        public NatoAgencyMap()
         {
             ToTable("NatoAgency");
 

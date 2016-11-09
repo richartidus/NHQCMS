@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Repositories
 
             // NATO Working Structure entity configurations
             modelBuilder.Configurations.Add(new NatoWorkingStructureMap());
-            modelBuilder.Configurations.Add(new NatoAgencyModelMap());
+            modelBuilder.Configurations.Add(new NatoAgencyMap());
             modelBuilder.Configurations.Add(new DocumentOwnerMap());
             modelBuilder.Configurations.Add(new NationMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
