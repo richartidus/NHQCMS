@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public const string AbbreviationCharactersRegex = "^[A-Z]+$";
 
         /// <summary>
-        /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
+        /// Regular expression to validate <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         public const string NameCharactersRegex = "^[a-zA-Z0-9 ]+$";
 
@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
+        /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
 
