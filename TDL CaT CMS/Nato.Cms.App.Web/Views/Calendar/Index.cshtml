@@ -5,18 +5,6 @@
 }
 <div class="row-fluid">
     <h2 class="inline-block">@ViewBag.Title</h2>
-    @if (Model.IsNato)
-    {
-        <div class="pull-right btn-toolbar">
-            @Ajax.ModalLink(
-                     "Create Event",
-                     "Create Calendar Event",
-                     "NewCalendarEventModal",
-                     "Calendar",
-                     null,
-                     new { @class = "btn btn-default" })
-        </div>
-    }
 </div>
 <div id="calendar"></div>
 
@@ -29,43 +17,37 @@
     @Scripts.Render("~/bundles/Calendar")
 
     <script>
-
+        /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar;
+
+        /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
+        var calendarOptions;
 
         $(function () {
             /// <summary>Method used to instantiate the view for viewing the calendar events.</summary.
             calendar = $("#calendar");
+            constructCalendarOptions();
             loadCalendar();
             bindEventHandlers();
         });
 
-        function viewCalendarDetails(eventId, eventScope) {
-            /// <summary>Request the details of a calendar event, and display in a modal.</summary>
-            /// <param name="eventId" type="Object">The Id of the event to view.</param>
-            /// <param name="eventScope" type="Object">The scope of the event to view.</param>
+        function constructCalendarOptions() {
+            /// <summary>Construct the options for the calendar.</summary.
 
-            $.ajax({
-                beforeSend: function () {ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Event Details", "");},
-                url: '@Url.Action("CalendarEventDetailsModal", "Calendar")',
-                data: { eventId: eventId, eventScope: eventScope }
-            }).error(function (data) {
-                ajaxModalHelpers.onFailure(data);
-            }).success(function (data) {
-                ajaxModalHelpers.replaceResponse(data);
-            });
-        }
-
-        function loadCalendar() {
-            /// <summary>Initialize the calendar.</summary>
-
-            calendar.fullCalendar({
+            calendarOptions = {
                 events: '@Url.Action("GetCalendarEvents", "Calendar")',
                 eventLimit: true,
                 eventClick: function (event) {
-                    viewCalendarDetails(event.id, event.eventScope);
+                    calendarEventDetailsModal(event.id, event.eventScope);
                 },
                 defaultView: 'month',
                 customButtons: {
+                    todayBtn: {
+                        text: 'Today',
+                        click: function () {
+                            calendar.fullCalendar('today');
+                        }
+                    },
                     yearBtn: {
                         text: 'Year',
                         click: function () {
@@ -96,11 +78,62 @@
                     }
                 },
                 header: {
-                    left: 'prev,next today previousYear,nextYear',
+                    left: 'prev,next todayBtn createEventBtn',
                     center: 'title',
                     right: 'monthBtn,weekBtn,dayBtn,yearBtn'
                 }
+            };
+
+            @if (Model.IsNato)
+            {
+                @: addNewEventButton();
+            }
+        }
+
+        function addNewEventButton() {
+            /// <summary>Adds the New Event button to the calendar.</summary>
+
+            calendarOptions.customButtons.createEventBtn = {
+                text: 'New Event',
+                click: function () {
+                    newEventModal();
+                }
+            }
+        }
+
+        function newEventModal() {
+            /// <summary>Show the New Event modal.</summary>
+
+            $.ajax({
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Create Calendar Event", ""); },
+                url: '@Url.Action("NewCalendarEventModal", "Calendar")'
+            }).error(function (data) {
+                ajaxModalHelpers.onFailure(data);
+            }).success(function (data) {
+                ajaxModalHelpers.replaceResponse(data);
             });
+        }
+
+        function calendarEventDetailsModal(eventId, eventScope) {
+            /// <summary>Request the details of a calendar event, and display in a modal.</summary>
+            /// <param name="eventId" type="Object">The Id of the event to view.</param>
+            /// <param name="eventScope" type="Object">The scope of the event to view.</param>
+
+            $.ajax({
+                beforeSend: function () {ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Event Details", "");},
+                url: '@Url.Action("CalendarEventDetailsModal", "Calendar")',
+                data: { eventId: eventId, eventScope: eventScope }
+            }).error(function (data) {
+                ajaxModalHelpers.onFailure(data);
+            }).success(function (data) {
+                ajaxModalHelpers.replaceResponse(data);
+            });
+        }
+
+        function loadCalendar() {
+            /// <summary>Initialize the calendar.</summary>
+
+            calendar.fullCalendar(calendarOptions);
         }
 
         function addActiveButton(button) {
