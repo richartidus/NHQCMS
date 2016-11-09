@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         public IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var events = GetMeetingEvents(user, fromDate, toDate).ToList();
-            var sharePointEvents = GetCalendarHandlerEvents(user);
+            var sharePointEvents = GetCalendarHandlerEvents(user, fromDate, toDate);
             events.AddRange(sharePointEvents);
 
             return events;
@@ -129,14 +129,16 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">The user to retrieve the events for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>The <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.</returns>
         /// <remarks>If the <see cref="User"/> is not a NATO user, no events are returned.</remarks>
-        private IEnumerable<ICalendarEvent> GetCalendarHandlerEvents(User user)
+        private IEnumerable<ICalendarEvent> GetCalendarHandlerEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var events = new List<ICalendarEvent>();
             if (user.IsNato())
             {
-                events.AddRange(_calendarHandler.GetEvents());
+                events.AddRange(_calendarHandler.GetEvents(fromDate, toDate));
             }
 
             return events;
