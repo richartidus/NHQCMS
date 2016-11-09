@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser(), start, end).ToJson();
             var json = JsonConvert.SerializeObject(jsonEvents, new IsoDateTimeConverter());
-            return new ContentResult()
+            return new ContentResult
             {
                 ContentType = "application/json",
                 Content = json
