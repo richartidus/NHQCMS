@@ -137,14 +137,5 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         {
             return Communities.Any(community => releasability.Communities.Contains(community) || releasability.Nations.Contains(this));
         }
-
-        /// <summary>
-        /// Returns <see cref="DocumentOwner.Name"/>.
-        /// </summary>
-        /// <returns>The name of the <see cref="Nation"/>.</returns>
-        public override string ToString()
-        {
-            return Name;
-        }
     }
 }

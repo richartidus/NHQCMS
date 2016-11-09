@@ -75,15 +75,6 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
 
         /// <summary>
-        /// Returns the name of the NATO body.
-        /// </summary>
-        /// <returns>The name of the body.</returns>
-        public override string ToString()
-        {
-            return Name;
-        }
-
-        /// <summary>
         /// Ensures that the NATO Body can be archived.
         /// </summary>
         /// <returns>Boolean value indicating whether the NATO Body can be archived.</returns>
