@@ -39,7 +39,7 @@
     function onFailureFormAjax(responseDetails) {
         /// <summary>Updates the modal with the response from the server on creation failure.</summary>
 
-        ajaxModalHelpers.onFailure(responseDetails);
+        ajaxModalHelpers.replaceResponse(responseDetails.responseText);
     }
 
     function onSuccessFormAjax() {
