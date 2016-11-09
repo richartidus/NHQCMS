@@ -180,6 +180,7 @@
 /// <reference path="modernizr-2.8.3.js" />
 /// <reference path="moment.min.js" />
 /// <reference path="moment-with-locales.js" />
+/// <reference path="natocalendar/natocalendar.js" />
 /// <reference path="notificationmanager.js" />
 /// <reference path="respond.js" />
 /// <reference path="respond.matchmedia.addlistener.js" />
