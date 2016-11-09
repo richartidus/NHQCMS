@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var invalidNames = _workingStructureSpecification.InvalidNameExamples;
             var particiaptingEntity = _workingStructureSpecification.NatoWorkingStructureExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<NatoAgency, ArgumentException, string>(
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<NatoAgency, ModelInvalidException, string>(
                 particiaptingEntity,
                 invalidNames,
                 x => x.Name);
