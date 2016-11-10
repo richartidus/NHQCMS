@@ -1,7 +1,7 @@
 ﻿'use strict';
 (function ($) {
     $.fn.NatoCalendar = function (options) {
-        /// <summary> Initialize the calendar module. </summary>
+        /// <summary>Initialize the calendar module.</summary>
 
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
@@ -74,7 +74,7 @@
 
         function addActiveButton(button) {
             /// <summary>Make a button active.</summary>
-            /// <param name="button" type="Object">Button to make active.</summary>
+            /// <param name="button" type="Object">Button to make active.</param>
 
             $('#calendar button').removeClass('fc-state-active');
             $(button).addClass('fc-state-active');

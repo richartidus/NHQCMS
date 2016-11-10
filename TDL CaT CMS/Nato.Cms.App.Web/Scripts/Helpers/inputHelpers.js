@@ -135,7 +135,7 @@ var inputHelpers = {
 
     setElementProcessing: function (element, isProcessing) {
         /// <summary>Changes the content of an element to show a processing message and spinner.</summary>
-        /// <param name="element" type="Object">jQuery object of the element to have the processing text inserted into.</summary>
+        /// <param name="element" type="Object">jQuery object of the element to have the processing text inserted into.</param>
         /// <param name="isProcessing" type="boolean">Indicates whether the element is processing.</param>
 
         if (isProcessing) {
