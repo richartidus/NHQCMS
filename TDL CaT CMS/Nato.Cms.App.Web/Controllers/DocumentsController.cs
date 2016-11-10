@@ -493,7 +493,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
         {
-            var result = PartialView("~/Views/DocumentMetadataModification/Paper/_UpdatePaperMetadata.cshtml");
+            var result = PartialView("~/Views/DocumentMetadataModification/Paper/_UpdatePaperMetadata.cshtml", viewModel);
             var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(viewModel.DocumentId);
             Response.StatusCode = 400;
