@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     /// <summary>
     /// Builder for a <see cref="ChangeProposal"/> entity, from a <see cref="UpdateChangeProposalDetailsViewModel"/>.
     /// </summary>
-    public class UpdateChangeProposalDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder<UpdateChangeProposalDetailsViewModel, ChangeProposal>
+    public class UpdateChangeProposalDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder
     {
         /// <summary>
         /// View model to construct the domain model with.

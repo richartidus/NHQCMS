@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     /// <summary>
     /// Base class for constructing a <see cref="CapabilityTeamDocument"/>.
     /// </summary>
-    public abstract class BaseUpdateCapabilityDocumentDomainModelBuilder<ViewModel, DomainModel>
+    public abstract class BaseUpdateCapabilityDocumentDomainModelBuilder
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseUpdateCapabilityDocumentDomainModelBuilder"/> class.
