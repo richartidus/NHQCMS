@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DistributionLists;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -85,10 +86,8 @@ namespace Nato.Cms.App.Web.Models.DistributionLists
             // Get selected users from the data store and add them to the list.
             var selectedUsers = _viewModel.IncludedUsers.SelectedUsers
                 .Select(selectedUser => _userService.Get(selectedUser.Id));
-            foreach (var selectedUser in selectedUsers)
-            {
-                distributionList.Users.Add(selectedUser);
-            }
+
+            distributionList.Users.AddRange(selectedUsers);
 
             return distributionList;
         }
