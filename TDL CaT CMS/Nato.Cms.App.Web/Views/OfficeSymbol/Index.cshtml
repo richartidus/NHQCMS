@@ -42,9 +42,9 @@
                         <td>@Html.ActionLink(officeSymbol.Name, "Update", new { id = officeSymbol.Id })</td>
                         <td>
                             <ul class="list-unstyled">
-                                @foreach (var natoAgency in officeSymbol.NatoOrganisations)
+                                @foreach (var natoOrganisation in officeSymbol.NatoOrganisations)
                                 {
-                                    <li>@natoAgency</li>
+                                    <li>@natoOrganisation</li>
                                 }
                             </ul>
                         </td>

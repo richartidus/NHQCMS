@@ -109,11 +109,10 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         }
 
         /// <summary>
-        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> updates the
-        /// <see cref="OfficeSymbol.NatoAgencies"/> property.
+        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> updates the organisation properties.
         /// </summary>
         [TestMethod]
-        public void Build_ValidViewModel_UpdatesAgencies()
+        public void Build_ValidViewModel_UpdatesOrganisations()
         {
             // Create a new agency that the symbol will be updated to use.
             var newNatoAgency = NatoAgencyModels.GetValidNatoAgency(2);

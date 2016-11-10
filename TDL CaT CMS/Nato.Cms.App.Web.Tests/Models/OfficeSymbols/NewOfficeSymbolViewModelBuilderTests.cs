@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         /// populates <see cref="NewOfficeSymbolViewModel.NatoOrganisations"/>.
         /// </summary>
         [TestMethod]
-        public void Build_PopulatedUnitOfWork_SetsNatoAgencies()
+        public void Build_PopulatedUnitOfWork_SetsNatoOrganisations()
         {
             var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
             builder.SetViewModel(new NewOfficeSymbolViewModel());
