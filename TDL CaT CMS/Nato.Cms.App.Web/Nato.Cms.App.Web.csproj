@@ -201,6 +201,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\DocumentUpdateController.cs" />
     <Compile Include="Controllers\LogsController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\OfficeSymbolController.cs" />
