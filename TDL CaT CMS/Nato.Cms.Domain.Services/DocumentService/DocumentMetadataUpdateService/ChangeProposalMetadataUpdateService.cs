@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <exception cref="ModelInvalidException">Exception thrown when provided model is invalid.</exception>
         protected override void Validate(ChangeProposal changeProposal, User user)
         {
-            Validate(changeProposal, user);
+            base.Validate(changeProposal, user);
 
             var modelErrors = new Dictionary<string, string>();
 
