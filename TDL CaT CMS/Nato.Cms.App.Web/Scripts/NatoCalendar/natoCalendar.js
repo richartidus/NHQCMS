@@ -56,7 +56,7 @@
             header: {
                 left: 'prev,todayBtn,next createEventBtn',
                 center: 'title',
-                right: 'monthBtn,weekBtn,dayBtn,yearBtn'
+                right: 'dayBtn,weekBtn,monthBtn,yearBtn'
             }
         };
 
