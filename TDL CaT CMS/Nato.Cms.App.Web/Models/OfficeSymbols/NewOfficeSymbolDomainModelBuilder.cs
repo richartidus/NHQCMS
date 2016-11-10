@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
     /// <summary>
-    /// Builder to create <see cref="OfficeSymbol"/> from <see cref="UpdateOfficeSymbolViewModel"/>.
+    /// Builder to create <see cref="OfficeSymbol"/> from <see cref="NewOfficeSymbolViewModel"/>.
     /// </summary>
     public class NewOfficeSymbolDomainModelBuilder
     {
