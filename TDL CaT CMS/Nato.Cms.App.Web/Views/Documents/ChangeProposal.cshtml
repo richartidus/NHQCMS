@@ -418,7 +418,7 @@
         $(".link-download").DownloadPrompt();
     });
 
-    $(document).on('updateSuccess', "#updateChangeProposalDetailsModalForm", function () {
+    $(document).on('updateSuccess', "form", function () {
         /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
 
         inputHelpers.setButtonProcessingState($("#updateMetadata"), true);
