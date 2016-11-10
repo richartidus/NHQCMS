@@ -32,9 +32,9 @@ namespace Nato.Cms.App.Web.Models.DistributionLists
         }
 
         /// <summary>
-        /// Gets or sets the ID of the list to archive.
+        /// Gets the ID of the list to archive.
         /// </summary>
-        public int Id { get; set; }
+        public int Id { get; private set; }
 
         /// <summary>
         /// Gets the name of the list to archive.
