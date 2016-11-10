@@ -169,6 +169,10 @@
     <Compile Include="Migrations\201611091145288_AddNatoWorkingStructure.Designer.cs">
       <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611101248435_AddDistributionList.cs" />
+    <Compile Include="Migrations\201611101248435_AddDistributionList.Designer.cs">
+      <DependentUpon>201611101248435_AddDistributionList.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -177,6 +181,7 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
+    <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
@@ -334,6 +339,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611091145288_AddNatoWorkingStructure.resx">
       <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611101248435_AddDistributionList.resx">
+      <DependentUpon>201611101248435_AddDistributionList.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
