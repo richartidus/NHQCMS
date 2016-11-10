@@ -1,33 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents a NATO agency.
     /// </summary>
-    public class NatoAgency : DataStoreEntityBase
+    public class NatoAgency : NatoWorkingStructure
     {
-        /// <summary>
-        /// Maximum length allowed for <see cref="Name"/>.
-        /// </summary>
-        public const int NameMaxLength = 60;
-
-        /// <summary>
-        /// Regular expression to validate <see cref="Name"/>.
-        /// </summary>
-        public const string NameCharactersRegex = "^[a-zA-Z1-9-& ]+$";
-
         /// <summary>
         /// Variable behind <see cref="SeniorNatoBody"/> property.
         /// </summary>
         private NatoBody _seniorNatoBody;
-
-        /// <summary>
-        /// Member variable for the <see cref="Name"/> property.
-        /// </summary>
-        private string _name;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoAgency"/> class.
@@ -53,29 +37,6 @@ namespace Nato.Cms.Domain.Models
         /// </remarks>
         protected NatoAgency()
         {
-        }
-
-        /// <summary>
-        /// Gets or sets the full name of the entity.
-        /// </summary>
-        public string Name
-        {
-            get
-            {
-                return _name;
-            }
-
-            set
-            {
-                value = value.Trim();
-
-                if (NameContainsIllegalCharacters(value, NameCharactersRegex))
-                {
-                    throw new ArgumentException(nameof(Name));
-                }
-
-                _name = value;
-            }
         }
 
         /// <summary>
@@ -108,24 +69,8 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
 
         /// <summary>
-        /// Gets the <see cref="Name"/> of the entity.
+        /// Gets the regular expression to validate <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
-        /// <returns><see cref="Name"/> of the structure entity.</returns>
-        public override string ToString()
-        {
-            return Name;
-        }
-
-        /// <summary>
-        /// Checks that <see cref="Name"/> doesn't contain invalid characters.
-        /// </summary>
-        /// <param name="name">Name to check.</param>
-        /// <param name="nameRegex">Regex to use to validate the name.</param>
-        /// <returns>Result of test.</returns>
-        private static bool NameContainsIllegalCharacters(string name, string nameRegex)
-        {
-            var regEx = new Regex(nameRegex);
-            return regEx.IsMatch(name) == false;
-        }
+        protected override string NameValidRegex => "^[a-zA-Z1-9-& ]+$";
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.NatoAgencies
 {
@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// Gets or sets the name of the view model.
         /// </summary>
         [Required]
-        [MaxLength(NatoAgency.NameMaxLength)]
+        [MaxLength(NatoWorkingStructure.NameMaxLength)]
         public string Name { get; set; }
 
         /// <summary>

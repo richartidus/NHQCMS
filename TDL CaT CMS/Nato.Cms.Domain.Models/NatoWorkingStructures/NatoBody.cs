@@ -1,9 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents a contributing entity within the CMS which are part of NATO.
@@ -21,7 +20,7 @@ namespace Nato.Cms.Domain.Models
         public const string AbbreviationCharactersRegex = "^[A-Z]+$";
 
         /// <summary>
-        /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
+        /// Regular expression to validate <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         public const string NameCharactersRegex = "^[a-zA-Z0-9 ]+$";
 
@@ -56,7 +55,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
+        /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
 
@@ -74,15 +73,6 @@ namespace Nato.Cms.Domain.Models
         /// Gets the regex to check for a valid <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
         protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
-
-        /// <summary>
-        /// Returns the name of the NATO body.
-        /// </summary>
-        /// <returns>The name of the body.</returns>
-        public override string ToString()
-        {
-            return Name;
-        }
 
         /// <summary>
         /// Ensures that the NATO Body can be archived.

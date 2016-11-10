@@ -2,6 +2,7 @@
 using Moq;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests

@@ -21,14 +21,16 @@ END
 BEGIN
     
     --Create a support staff for NHQ Support Staff
+    SET IDENTITY_INSERT [cms].[dbo].[NatoWorkingStructure] ON;
+    INSERT INTO [cms].[dbo].[NatoWorkingStructure] ("Id", "Name", "Archived") VALUES
+        (344, N'NHQ Support Staff', 0);
+    SET IDENTITY_INSERT [cms].[dbo].[NatoWorkingStructure] OFF;
+
     SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
-    
-        INSERT INTO [cms].[dbo].[DocumentOwner] ("Id", "Name", "Abbreviation","Archived") VALUES
-            (344, N'NHQ Support Staff', N'NHQSS',0);
-    
+    INSERT INTO [cms].[dbo].[DocumentOwner] ("Id", "Abbreviation") VALUES
+        (344, N'NHQSS');
     SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] OFF;
 
-    --Add it to support staff
     INSERT INTO [cms].[dbo].[SupportStaff]("Id") VALUES(344);
     
     --Create the NHQ group  

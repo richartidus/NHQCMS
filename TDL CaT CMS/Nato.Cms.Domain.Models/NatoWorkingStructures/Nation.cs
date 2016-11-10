@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents a Nation within the domain model.
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models
         public const ushort ShortAbbreviationLength = 2;
 
         /// <summary>
-        /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
+        /// Regular expression to validate <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         private const string NameCharactersRegex = "^[a-zA-Z ]+$";
 
@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Models
         public bool IsNatoNation => Communities.Any(community => community.IsNatoCommunity);
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
+        /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
 
@@ -136,15 +136,6 @@ namespace Nato.Cms.Domain.Models
         public bool IsInReleasability(Releasability releasability)
         {
             return Communities.Any(community => releasability.Communities.Contains(community) || releasability.Nations.Contains(this));
-        }
-
-        /// <summary>
-        /// Returns <see cref="DocumentOwner.Name"/>.
-        /// </summary>
-        /// <returns>The name of the <see cref="Nation"/>.</returns>
-        public override string ToString()
-        {
-            return Name;
         }
     }
 }
