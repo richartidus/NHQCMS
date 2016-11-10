@@ -529,13 +529,6 @@ input[type=file] {
 
 /* End meeting management styles */
 
-/* People picker styles */
-.people-picker ul {
-    padding: 0;
-    list-style-type: none;
-}
-/* End people picker styles */
-
 /* jQuery UI auto-complete styles */
 .ui-autocomplete {
     /* Make the auto-complete suggestions scroll instead of going off the page. */

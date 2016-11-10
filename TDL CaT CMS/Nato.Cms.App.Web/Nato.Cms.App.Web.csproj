@@ -396,6 +396,7 @@
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\MeetingDocument.css" />
+    <Content Include="Content\PeoplePicker\people-picker.css" />
     <Content Include="Scripts\AjaxPanel.js" />
     <Content Include="Scripts\Documents\change-proposal-details.js" />
     <Content Include="Scripts\Editors\PeoplePickerEditor.js" />
