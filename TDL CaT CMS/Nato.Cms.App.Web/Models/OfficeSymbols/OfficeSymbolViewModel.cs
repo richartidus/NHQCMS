@@ -18,10 +18,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         {
             Id = officeSymbol.Id;
             Name = officeSymbol.Name;
-            NatoAgencies = officeSymbol
-                .NatoAgencies
-                .Select(agency => agency.Name)
-                .OrderBy(agency => agency);
+            NatoOrganisations = PopulateNatoOrganisations(officeSymbol);
         }
 
         /// <summary>
@@ -38,6 +35,29 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// Gets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
         /// </summary>
         [DisplayName("Associated NATO Organisations")]
-        public IEnumerable<string> NatoAgencies { get; }
+        public IEnumerable<string> NatoOrganisations { get; }
+
+        /// <summary>
+        /// Populates <see cref="NatoOrganisations"/>.
+        /// </summary>
+        /// <param name="officeSymbol">Symbol to populate from.</param>
+        /// <returns>List of names to populate <see cref="NatoOrganisations"/> with.</returns>
+        private static IEnumerable<string> PopulateNatoOrganisations(OfficeSymbol officeSymbol)
+        {
+            var natoOrganisations = new List<string>();
+
+            natoOrganisations.AddRange(officeSymbol
+                .NatoAgencies
+                .Select(agency => agency.Name));
+            natoOrganisations.AddRange(officeSymbol
+                .NatoBodies
+                .Select(agency => agency.Name));
+            if (officeSymbol.IncludesNhqc3s)
+            {
+                natoOrganisations.Add(Domain.Models.Enums.NatoOrganisations.NHQC3S.ToString());
+            }
+
+            return natoOrganisations.OrderBy(natoOrganisation => natoOrganisation);
+        }
     }
 }

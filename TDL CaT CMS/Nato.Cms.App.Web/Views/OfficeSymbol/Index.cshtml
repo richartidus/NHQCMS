@@ -31,7 +31,7 @@
             <thead>
             <tr>
                 <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th>@Html.DisplayNameFor(model => model.NatoAgencies)</th>
+                <th>@Html.DisplayNameFor(model => model.NatoOrganisations)</th>
                 <th class="dt-no-sort"></th>
             </tr>
             </thead>
@@ -42,7 +42,7 @@
                         <td>@Html.ActionLink(officeSymbol.Name, "Update", new { id = officeSymbol.Id })</td>
                         <td>
                             <ul class="list-unstyled">
-                                @foreach (var natoAgency in officeSymbol.NatoAgencies)
+                                @foreach (var natoAgency in officeSymbol.NatoOrganisations)
                                 {
                                     <li>@natoAgency</li>
                                 }
