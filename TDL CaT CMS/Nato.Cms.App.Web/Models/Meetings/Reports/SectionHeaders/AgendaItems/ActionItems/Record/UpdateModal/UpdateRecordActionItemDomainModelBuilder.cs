@@ -2,7 +2,6 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
@@ -102,8 +101,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         private void PopulateProperties()
         {
-            // Add comment to record action for closed action item, if state is changes to closed.
-            if (_recordActionItem.State != _viewModel.State && _viewModel.State == AgendaItemElementState.Closed)
+            // Add comment to record action if state is changed.
+            if (_recordActionItem.State != _viewModel.State)
             {
                 _recordActionItem.RecordAction.Comments.Add(new RecordActionComment { RecordActionItem = _recordActionItem, RecordActionItemState = _viewModel.State });
             }

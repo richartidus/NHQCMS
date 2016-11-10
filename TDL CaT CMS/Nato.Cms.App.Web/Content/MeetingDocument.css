@@ -72,10 +72,6 @@
     margin-top: 8px;
 }
 
-#meeting-document .actions li.action-item:before {
-    font-weight: bold;
-}
-
 #meeting-document .bold {
     font-weight: bold;
 }

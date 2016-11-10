@@ -3,6 +3,7 @@
 @using Nato.Cms.Domain.Models
 @using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 @using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 @model Nato.Cms.Domain.Models.Meetings.Reports.Record
 
 @helper PopulateGroupHeader(Group group)
@@ -23,6 +24,42 @@
     const string RevisitedCssClass = "revisited";
 }
 
+@helper WriteActionItemLink(RecordActionItem recordActionItem)
+{
+    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{recordActionItem.FormattedNumber}\">{recordActionItem.FormattedNumber}</a>";
+
+    <span>@Html.Raw($"{Model.Meeting.Group.Name} Action Item {actionItemLink}")</span>
+}
+
+@helper WriteActionItemActionees(RecordActionItem recordActionItem)
+{
+    var actionees = "Nations and SCs";
+    if (recordActionItem.IncludeAllActionees == false)
+    {
+        actionees = string.Join(", ", recordActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+    }
+
+    <span>@actionees</span>
+}
+
+@helper WriteComments(IEnumerable<BaseComment> comments)
+{
+    if (comments.Any())
+    {
+            <p>The @Model.Meeting.Group.Name:</p>
+
+        foreach (var comment in comments)
+        {
+            commentCount++;
+
+                <p>
+                    <span class="indent">(@commentCount)</span>
+                    @comment.Comment
+                </p>
+        }
+    }
+}
+
 @helper PopulateComment(string comments)
 {
     if (string.IsNullOrEmpty(comments) == false)
@@ -40,24 +77,6 @@
                     @Html.Raw(commentParagraph)
                 </p>
             }
-        }
-    }
-}
-
-@helper PopulateComment(IEnumerable<BaseComment> comments)
-{
-    if (comments.Any())
-    {
-        <p>The @Model.Meeting.Group.Name:</p>
-
-        foreach (var comment in comments)
-        {
-            commentCount++;
-
-            <p>
-                <span class="indent">(@commentCount)</span>
-                @comment.Comment
-            </p>
         }
     }
 }
@@ -145,12 +164,12 @@
                                 @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
                             </li>
 
-                            @PopulateComment(reference.Comments)
+                            @WriteComments(reference.Comments)
                         }
                     </ol>
                 }
 
-                if (recordAgendaItem.RecordActions.Any() || recordAgendaItem.RecordActionItems.Any())
+                if (recordAgendaItem.RecordActions.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
@@ -170,12 +189,35 @@
                                 actionClasses += " deleted";
                             }
 
-                            //// TODO: If action is related to action item, format description with actionees/deadline instead!
                             <li class="@actionClasses">
-                                @action.Description
+
+                                @if (action.RecordActionItem == null)
+                                {
+                                    @action.Description
+                                }
+                                else
+                                {
+                                    <p id="@action.RecordActionItem.FormattedNumber">
+                                        <span class="indent">(@commentCount)</span>
+                                        <span>Note the status of @WriteActionItemLink(action.RecordActionItem)</span>
+                                    </p>
+                                    <p>
+                                        <span class="indent">&nbsp;</span>@action.RecordActionItem.Description
+                                    </p>
+                                    <p>
+                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(action.RecordActionItem)
+                                        <br />
+                                        <span class="indent">&nbsp;</span>- @action.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                    </p>
+                                }
+
                             </li>
 
-                            if (action.Comments.Any())
+                            // Has the action been discussed and has an associated to action item that is still open? If so then this action item is being retained.
+                            var actionItemRetained = action.Discussed && action.RecordActionItem != null && action.RecordActionItem.State == AgendaItemElementState.Open;
+
+                            // Do we have any comments, or has the action been discussed, is associated to action item, and it is still open after being discussed.
+                            if (action.Comments.Any() || actionItemRetained)
                             {
                                 <p>The @Model.Meeting.Group.Name:</p>
 
@@ -186,11 +228,25 @@
                                     // Is the comment related to an action item?
                                     if (actionComment.RecordActionItem != null)
                                     {
-                                        // TODO: Format as Action Item
-                                        <p>
+                                        var actionItemPrefix = actionComment.RecordActionItemState == AgendaItemElementState.Open ? "new " : "";
+                                        var actionItemStatus = actionComment.RecordActionItemState == AgendaItemElementState.Open ? "ESTABLISHED" : "CLOSED";
+
+                                        <p id="@actionComment.RecordActionItem.FormattedNumber">
                                             <span class="indent">(@commentCount)</span>
-                                            @actionComment.Comment
+                                            <span>agreed <b>@actionItemPrefix @WriteActionItemLink(actionComment.RecordActionItem)</b> to be <b>@actionItemStatus</b></span>
                                         </p>
+
+                                        if (actionComment.RecordActionItemState == AgendaItemElementState.Open)
+                                        {
+                                            <p>
+                                                <span class="indent">&nbsp;</span>@actionComment.RecordActionItem.Description
+                                            </p>
+                                            <p>
+                                                <span class="indent">&nbsp;</span>- @WriteActionItemActionees(actionComment.RecordActionItem)
+                                                <br />
+                                                <span class="indent">&nbsp;</span>- @actionComment.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                            </p>
+                                        }
                                     }
                                     else
                                     {
@@ -200,60 +256,16 @@
                                         </p>
                                     }
                                 }
-                            }
 
-                            //// TODO: If action is associated to action item, and it is still open after being discussed then add line here to be RETAIN!
-                        }
-
-                        @if (recordAgendaItem.RecordActionItems.Any())
-                        {
-                            foreach (var actionItem in recordAgendaItem.RecordActionItems)
-                            {
-                                var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
-                                var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";
-
-                                var actionItemTitleClasses = "";
-                                var actionItemClasses = BoldCssClass;
-                                var actionItemPrefix = "Note the status of";
-                                var actionItemPostfix = "";
-
-                                if (actionItem.IsInitialRaising)
+                                if (actionItemRetained)
                                 {
-                                    actionItemClasses = "";
-                                    actionItemPrefix = "agreed <b>new</b>";
-                                    actionItemPostfix = "to be <b>ESTABLISHED</b>";
-                                }
+                                    commentCount++;
 
-                                if (actionItem.Discussed)
-                                {
-                                    actionItemTitleClasses += $" {DiscussedCssClass}";
-                                }
-                                if (actionItem.Status == DiscussionStatus.ToBeRevisited)
-                                {
-                                    actionItemTitleClasses += $" {RevisitedCssClass}";
-                                }
-                                if (actionItem.State == AgendaItemElementState.Closed)
-                                {
-                                    actionItemTitleClasses += $" {DeletedCssClass}";
-                                }
-
-                                var actionees = "Nations and SCs";
-                                if (actionItem.IncludeAllActionees == false)
-                                {
-                                    actionees = string.Join(", ", actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
-                                }
-
-                                <li class="action-item @actionItemClasses" id="@actionItem.FormattedNumber">
-                                    <span class="@actionItemTitleClasses">@Html.Raw(actionItemPrefix) @Html.Raw(actionItemName) @Html.Raw(actionItemPostfix)</span>
                                     <p>
-                                        <span class="indent">&nbsp;</span>@actionItem.Description
+                                        <span class="indent">(@commentCount)</span>
+                                        <span>agreed <b>@WriteActionItemLink(action.RecordActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")</span>
                                     </p>
-                                    <p>
-                                        <span class="indent">&nbsp;</span>- @actionees
-                                        <br />
-                                        <span class="indent">&nbsp;</span>- @actionItem.Deadline.Date.ToString("dd-MMM-yyyy")
-                                    </p>
-                                </li>
+                                }
                             }
                         }
                     </ol>
