@@ -87,6 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the new <see cref="DistributionList"/> to create.</param>
         /// <returns>Redirect to <see cref="Index"/> on success. View with errors otherwise.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult New(NewDistributionListViewModel viewModel)
         {
             var result = default(ActionResult);
@@ -135,6 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="DistributionList"/> to update.</param>
         /// <returns>Redirect to <see cref="Index"/> on success. View with errors otherwise.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Update(UpdateDistributionListViewModel viewModel)
         {
             var result = default(ActionResult);
