@@ -5,6 +5,7 @@ using System.Web.Security;
 using DocumentMigrationTool.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace DocumentMigrationTool.Migration
 {

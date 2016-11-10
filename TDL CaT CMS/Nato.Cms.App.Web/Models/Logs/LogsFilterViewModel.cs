@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Models.Logs

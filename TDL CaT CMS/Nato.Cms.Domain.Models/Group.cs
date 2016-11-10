@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {

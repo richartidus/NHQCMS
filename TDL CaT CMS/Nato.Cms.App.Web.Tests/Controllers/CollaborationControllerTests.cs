@@ -12,11 +12,13 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.JsonResultModels;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -97,13 +99,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// Builds a <see cref="CollaborationController"/> with a mocked context
         /// </summary>
         /// <param name="mockContext">Mocked Unit of Work</param>
+        /// <param name="mockUserService">Optional <see cref="IUserService"/> to use in the controller.</param>
         /// <returns>Returns a mocked Collaboration Controller</returns>
-        private CollaborationController GetCollaborationController(Mock<UnitOfWork> mockContext)
+        private CollaborationController GetCollaborationController(
+            Mock<UnitOfWork> mockContext,
+            Mock<IUserService> mockUserService = null)
         {
+            if (mockUserService == null)
+            {
+                // A mock user service has not been provided, use a default one.
+                mockUserService = new Mock<IUserService>();
+            }
+
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
                 MockObject.Get<IDocumentRevisionService>(),
+                mockUserService.Object,
                 MockObject.Get<INotificationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
@@ -222,17 +234,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             // Declare objects required for testing.
             const int documentId = 123;
-            const string userName = "Foo Bar";
-            var accounts = new List<Account>
-            {
-                AccountModels.GetValidAccount()
-            };
-
-            var account = new Account(1)
-            {
-                Status = AccountStatus.Activated,
-                Group = new Group("Test Capability Team")
-            };
+            var expectedUser = UserModels.GetValidUser();
 
             var nation = NationModels.GetValidNation();
             var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, documentId);
@@ -240,30 +242,34 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             revision.Meeting = MeetingModels.GetValidMeeting();
             var community = CommunityModels.GetValidCommunity();
             community.IsNatoCommunity = true;
-            revision.Releasability.Communities = new List<Community>() { community };
-            revision.Releasability.Nations = new List<Nation>() { new Nation("Test Nation", 6666) };
+            revision.Releasability.Communities = new List<Community> { community };
+            revision.Releasability.Nations = new List<Nation> { new Nation("Test Nation", 6666) };
             revision.SetToDraft();
             document.Revisions.Add(revision);
 
             // Setup mock repositories and controller.
             var mockRepositories = UnitOfWorkMocker.MockUnitOfWork();
-            var mockAccountRepository = new Mock<GenericRepository<Account>>(MockBehavior.Loose);
             var mockDocumentRepository = new Mock<GenericRepository<Document>>();
             mockDocumentRepository.Setup(repository => repository.Get(documentId))
                 .Returns(document);
             mockRepositories.RegisterMockRepository(mockDocumentRepository.Object);
-            mockRepositories.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
-            mockAccountRepository.Setup(repository => repository.Get(It.IsAny<bool>()))
-                .Returns(accounts);
-            mockRepositories.RegisterMockRepository(mockAccountRepository.Object);
-            var collaborationController = GetCollaborationController(mockRepositories);
+            mockRepositories.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+
+            // Setup mock user service for querying users.
+            var mockUserService = new Mock<IUserService>();
+            mockUserService
+                .Setup(userService => userService.SearchUsers(expectedUser.FullName))
+                .Returns(new List<User> { expectedUser }.AsQueryable());
+
+            // Create controller using mock objects.
+            var collaborationController = GetCollaborationController(mockRepositories, mockUserService);
 
             // Retrieve JSON from controller action.
-            var json = collaborationController.SearchForCollaborator(123, userName);
+            var json = collaborationController.SearchForCollaborator(123, expectedUser.FullName);
 
             // Deserialize JSON result and Assert.
             var results = new JavaScriptSerializer().Deserialize<CollaboratorsJsonResult[]>(Json.Encode(json.Data));
-            Assert.AreEqual(userName, results.First().Name);
+            Assert.AreEqual(expectedUser.FullName, results.First().Name);
         }
     }
 }

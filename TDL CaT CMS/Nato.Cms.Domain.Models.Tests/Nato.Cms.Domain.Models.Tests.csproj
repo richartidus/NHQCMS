@@ -83,6 +83,7 @@
     <Compile Include="ChangeProposal_Tests.cs" />
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
+    <Compile Include="DistributionLists\DistributionListTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\ConfigurationItemModels.cs" />
+    <Compile Include="MockModels\DistributionLists\DistributionListModels.cs" />
     <Compile Include="MockModels\FileModels.cs" />
     <Compile Include="MockModels\ImsHeaderLogoModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\AgendaModels.cs" />
@@ -131,7 +133,7 @@
     <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="MockModels\VotingPeriodModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
-    <Compile Include="NatoAgencySpecification.cs" />
+    <Compile Include="NatoWorkingStructures\NatoAgencySpecification.cs" />
     <Compile Include="NTDLIP\CategoryTests.cs" />
     <Compile Include="NTDLIP\DataLinkTests.cs" />
     <Compile Include="NTDLIP\PlatformDataLinkPriorityTests.cs" />
@@ -139,13 +141,13 @@
     <Compile Include="NTDLIP\PlatformTests.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationPriorityTests.cs" />
     <Compile Include="NTDLIP\ServiceTests.cs" />
-    <Compile Include="NatoAgency_Tests.cs" />
-    <Compile Include="NatoBody_Tests.cs" />
-    <Compile Include="DocumentOwnerSpecification.cs" />
-    <Compile Include="DocumentOwner_TestsBase.cs" />
+    <Compile Include="NatoWorkingStructures\NatoAgency_Tests.cs" />
+    <Compile Include="NatoWorkingStructures\NatoBody_Tests.cs" />
+    <Compile Include="NatoWorkingStructures\DocumentOwnerSpecification.cs" />
+    <Compile Include="NatoWorkingStructures\DocumentOwner_TestsBase.cs" />
     <Compile Include="OfficeSymbolTests.cs" />
-    <Compile Include="SupportStaff_Tests.cs" />
-    <Compile Include="Nation_Tests.cs" />
+    <Compile Include="NatoWorkingStructures\SupportStaff_Tests.cs" />
+    <Compile Include="NatoWorkingStructures\Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />
     <Compile Include="Notification_Tests.cs" />
     <Compile Include="AgendaItemTests.cs" />

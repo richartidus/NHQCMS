@@ -1,6 +1,5 @@
 ﻿using System;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -61,6 +60,11 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the optional reference number for the error.
         /// </summary>
         public string ErrorReference { get; set; }
+
+        /// <summary>
+        /// Gets or sets the username for the event.
+        /// </summary>
+        public string Username { get; set; }
 
         /// <summary>
         /// Retrieve the <see cref="LogType"/> for the entity's <see cref="Level"/> property.

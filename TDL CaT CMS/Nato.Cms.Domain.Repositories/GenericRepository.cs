@@ -48,6 +48,11 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
+        /// Gets the underlying <see cref="IDbSet{TEntity}"/> that the repository uses.
+        /// </summary>
+        public IDbSet<TEntity> UnderlyingDbSet => entities;
+
+        /// <summary>
         /// Returns the entity that matches the supplied Id
         /// </summary>
         /// <param name="id">Id of the entity</param>
