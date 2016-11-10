@@ -484,6 +484,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(viewDto.ViewName, viewDto.Model);
         }
 
+        /// <summary>
+        /// Processes a request to update a <see cref="Paper"/>'s details.
+        /// </summary>
+        /// <param name="viewModel">View model containing post data for the request.</param>
+        /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
