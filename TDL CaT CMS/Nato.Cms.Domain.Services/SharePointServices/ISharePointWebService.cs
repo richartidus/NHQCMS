@@ -1,5 +1,6 @@
 ﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.Domain.Services.SharePointServices
@@ -78,6 +79,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         Web GetRootWeb();
 
         /// <summary>
+        /// Retrieve a <see cref="List"/> by its name.
+        /// </summary>
+        /// <param name="web">Web to search list in.</param>
+        /// <param name="listName">The name of the list to retrieve.</param>
+        /// <returns>List, retrieved via its name.</returns>
+        List GetListByName(Web web, string listName);
+
+        /// <summary>
+        /// Adds a <see cref="ListItem"/> to the context, and updates the context.
+        /// </summary>
+        /// <param name="item">Item to add to the context.</param>
+        void UpdateListItem(ListItem item);
+
+        /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
         /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
@@ -91,6 +106,22 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <param name="group">The <see cref="Group"/> to use.</param>
         /// <returns>The <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
         List GetPublishedRevisionList(Group group);
+
+        /// <summary>
+        /// Retrieve all of the <see cref="ListItem"/> entities within a <see cref="List"/>.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="camlQuery">The query to use to retrieve list items.</param>
+        /// <returns>All the <see cref="ListItem"/> entities within a <see cref="List"/>.</returns>
+        ListItemCollection GetListItemsInList(List list, CamlQuery camlQuery);
+
+        /// <summary>
+        /// Retrieve a <see cref="ListItem"/> via its <see cref="ListItem.Id"/> property.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="id">The <see cref="ListItem.Id"/> to use to retrieve.</param>
+        /// <returns>A <see cref="ListItem"/> entity, retrieved using its <see cref="ListItem.Id"/>.</returns>
+        ListItem GetListItemById(List list, int id);
 
         /// <summary>
         /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.

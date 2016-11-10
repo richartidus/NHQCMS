@@ -161,6 +161,14 @@
     <Compile Include="Migrations\201610261509252_AddAc322HeaderFields.Designer.cs">
       <DependentUpon>201610261509252_AddAc322HeaderFields.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611071615074_AddUserToLog.cs" />
+    <Compile Include="Migrations\201611071615074_AddUserToLog.Designer.cs">
+      <DependentUpon>201611071615074_AddUserToLog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201611091145288_AddNatoWorkingStructure.cs" />
+    <Compile Include="Migrations\201611091145288_AddNatoWorkingStructure.Designer.cs">
+      <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -193,6 +201,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
     <Compile Include="ModelMapping\McmDocumentMap.cs" />
@@ -214,13 +223,13 @@
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionMap.cs" />
-    <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoAgencyMap.cs" />
     <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ReportMap.cs" />
     <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
-    <Compile Include="ModelMapping\SupportStaffMap.cs" />
-    <Compile Include="ModelMapping\NatoBodyMap.cs" />
-    <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\SupportStaffMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NatoBodyMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
     <Compile Include="ModelMapping\SectionHeaderMap.cs" />
@@ -232,7 +241,7 @@
     <Compile Include="ModelMapping\ConfigurationItemEditionMap.cs" />
     <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
     <Compile Include="ModelMapping\GroupMapping.cs" />
-    <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\NationMap.cs" />
     <Compile Include="ModelMapping\VotingHistoyMap.cs" />
     <Compile Include="ModelMapping\VotingPeriodMap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -319,6 +328,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201610261509252_AddAc322HeaderFields.resx">
       <DependentUpon>201610261509252_AddAc322HeaderFields.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611071615074_AddUserToLog.resx">
+      <DependentUpon>201611071615074_AddUserToLog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611091145288_AddNatoWorkingStructure.resx">
+      <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

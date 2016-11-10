@@ -98,6 +98,14 @@
     <Reference Include="Ninject.Web.Mvc">
       <HintPath>..\packages\Ninject.MVC5.3.2.1.0\lib\net45-full\Ninject.Web.Mvc.dll</HintPath>
     </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.3.6\lib\net45\NLog.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="NLog.Web, Version=0.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.Web.4.2.1\lib\net35\NLog.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="RazorGenerator.Mvc, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
       <HintPath>..\packages\RazorGenerator.Mvc.2.4.7\lib\net40\RazorGenerator.Mvc.dll</HintPath>
       <Private>True</Private>
@@ -106,6 +114,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -199,6 +208,7 @@
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
+    <Compile Include="Extensions\ICalendarEventExtensions.cs" />
     <Compile Include="Extensions\HtmlHelperExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
@@ -222,6 +232,12 @@
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\Calendar\CalendarEventJsonModel.cs" />
+    <Compile Include="Models\Calendar\CalendarViewModel.cs" />
+    <Compile Include="Models\Calendar\NewCalendarEventViewModel.cs" />
+    <Compile Include="Models\Calendar\UpdateCalendarEventViewModel.cs" />
+    <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
+    <Compile Include="Models\Calendar\ViewCalendarEventPartialViewFactory.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
@@ -361,16 +377,18 @@
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
+    <Compile Include="Ninject\CalendarHandlerResolver.cs" />
     <Compile Include="Ninject\NinjectBindings.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
-    <Compile Include="Ninject\SharePointCalendarServiceResolver.cs" />
+    <Compile Include="Ninject\CalendarServiceResolver.cs" />
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Scripts\AjaxPanel.js" />
     <Content Include="Scripts\Documents\change-proposal-details.js" />
@@ -1036,6 +1054,10 @@
     <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
     <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
     <Content Include="Views\Calendar\Index.cshtml" />
+    <Content Include="Views\Calendar\_AddCalendarEventModal.cshtml" />
+    <Content Include="Views\Calendar\_ViewCalendarEventModal.cshtml" />
+    <Content Include="Views\Calendar\_CalendarEventDetailsModalBody.cshtml" />
+    <Content Include="Views\Calendar\_UpdateCalendarEventModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperFirstRevision.cshtml" />
     <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperExistingRevision.cshtml" />

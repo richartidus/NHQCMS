@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿using Nato.Cms.Domain.Models.NatoWorkingStructures;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Mock body models for use in tests.

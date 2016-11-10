@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
@@ -39,7 +40,31 @@ namespace Nato.Cms.Domain.Repositories
         /// <param name="modelBuilder"></param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
         {
+            // NATO Working Structure entity configurations
+            modelBuilder.Configurations.Add(new NatoWorkingStructureMap());
+            modelBuilder.Configurations.Add(new NatoAgencyMap());
+            modelBuilder.Configurations.Add(new DocumentOwnerMap());
             modelBuilder.Configurations.Add(new NationMap());
+            modelBuilder.Configurations.Add(new NatoBodyMap());
+            modelBuilder.Configurations.Add(new SupportStaffMap());
+
+            // Meeting entity configurations
+            // References
+            modelBuilder.Configurations.Add(new BaseReferenceMap());
+            modelBuilder.Configurations.Add(new AgendaReferenceMap());
+            modelBuilder.Configurations.Add(new RecordReferenceMap());
+
+            // Actions
+            modelBuilder.Configurations.Add(new BaseActionMap());
+            modelBuilder.Configurations.Add(new AgendaActionMap());
+            modelBuilder.Configurations.Add(new RecordActionMap());
+
+            // Action Items
+            modelBuilder.Configurations.Add(new BaseActionItemMap());
+            modelBuilder.Configurations.Add(new AgendaActionItemMap());
+            modelBuilder.Configurations.Add(new RecordActionItemMap());
+
+            // Other mappings
             modelBuilder.Configurations.Add(new CommunityMap());
             modelBuilder.Configurations.Add(new ClassificationMap());
             modelBuilder.Configurations.Add(new GroupMapping());
@@ -60,14 +85,11 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new VotingPeriodMap());
             modelBuilder.Configurations.Add(new RevisionVotingPeriodLinkMap());
             modelBuilder.Configurations.Add(new VotingHistoyMap());
-            modelBuilder.Configurations.Add(new DocumentOwnerMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
             modelBuilder.Configurations.Add(new AgendaItemMap());
             modelBuilder.Configurations.Add(new SectionHeaderMap());
-            modelBuilder.Configurations.Add(new NatoBodyMap());
             modelBuilder.Configurations.Add(new FileMap());
             modelBuilder.Configurations.Add(new RevisionMap());
-            modelBuilder.Configurations.Add(new SupportStaffMap());
             modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
             modelBuilder.Configurations.Add(new ReportAgendaItemMap());
             modelBuilder.Configurations.Add(new ReportMap());
@@ -78,7 +100,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new ServiceMap());
             modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
-            modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
@@ -105,22 +126,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new MilitaryServiceMap());
             modelBuilder.Configurations.Add(new CollaborationMessageMap());
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
-
-            // Meeting entity configurations
-            // References
-            modelBuilder.Configurations.Add(new BaseReferenceMap());
-            modelBuilder.Configurations.Add(new AgendaReferenceMap());
-            modelBuilder.Configurations.Add(new RecordReferenceMap());
-
-            // Actions
-            modelBuilder.Configurations.Add(new BaseActionMap());
-            modelBuilder.Configurations.Add(new AgendaActionMap());
-            modelBuilder.Configurations.Add(new RecordActionMap());
-
-            // Action Items
-            modelBuilder.Configurations.Add(new BaseActionItemMap());
-            modelBuilder.Configurations.Add(new AgendaActionItemMap());
-            modelBuilder.Configurations.Add(new RecordActionItemMap());
         }
 
         /// <summary>

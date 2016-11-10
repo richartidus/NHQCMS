@@ -132,6 +132,7 @@
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
     <Compile Include="Controllers\NotificationControllerTests.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensionsTests.cs" />
+    <Compile Include="Extensions\ICalendarEventExtensionsTests.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensionsTests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
@@ -144,6 +145,7 @@
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
     <Compile Include="Models\AccessRequestViewModelBuilderTests.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilderTests.cs" />
+    <Compile Include="Models\Calendar\UpdateCalendarEventViewModelTests.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModelTests.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelsBuilderTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemDomainModelBuilderTests.cs" />

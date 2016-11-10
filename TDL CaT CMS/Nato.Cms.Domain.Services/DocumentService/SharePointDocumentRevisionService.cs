@@ -334,6 +334,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Create published file within the list and return it.
             var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
 
+            // Enforce content type is set correctly.
+            EnforceDocumentContentType(revision, sharePointFile);
+
+            // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+            catch (MetadataSyncException)
+            {
+                // Remove the file as we are unable to continue.
+                _sharePointFileHandler.DeleteFile(sharePointFile);
+
+                throw;
+            }
+
             // Check in the published file.
             _sharePointFileHandler.CheckIn(sharePointFile, "Published.");
 
@@ -400,7 +418,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             if (revision.Releasability.ContainsNation(userPerformingAction.Nationality) == false)
             {
-                throw new ReleasabilityException("File cannot be accessed as user does not meet the security requirements.");
+                throw new ReleasabilityException($"File cannot be accessed as user does not meet the security requirements. ({revision.Releasability.Id}:{userPerformingAction.Nationality.Id})");
             }
         }
 

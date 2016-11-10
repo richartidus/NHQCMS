@@ -96,6 +96,16 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
+        /// Deletes a <see cref="SharePointFile"/>.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to delete.</param>
+        public void DeleteFile(SharePointFile file)
+        {
+            file.DeleteObject();
+            file.Context.ExecuteQuery();
+        }
+
+        /// <summary>
         /// Gets the <see cref="SharePointFile"/> details.
         /// </summary>
         /// <param name="ownerWeb">The site <see cref="Web"/> that the <see cref="SharePointFile"/> is located within.</param>

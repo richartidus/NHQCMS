@@ -2,6 +2,7 @@
 using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices.Exceptions;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
@@ -90,6 +91,63 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.ExecuteQuery();
 
             return createdList;
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="List"/> by its name, within a <see cref="Web"/>.
+        /// </summary>
+        /// <param name="webToSearch">The <see cref="Web"/> to search <see cref="List"/> for.</param>
+        /// <param name="listName">The name of the list to retrieve.</param>
+        /// <returns>List, retrieved via its name.</returns>
+        public List GetListByName(Web webToSearch, string listName)
+        {
+            _sharePointContext.Load(webToSearch, web => web.Lists);
+            _sharePointContext.ExecuteQuery();
+            var list = webToSearch.Lists.GetByTitle(listName);
+            _sharePointContext.Load(list.Fields);
+            _sharePointContext.ExecuteQuery();
+
+            return list;
+        }
+
+        /// <summary>
+        /// Retrieve all of the <see cref="ListItem"/> entities within a <see cref="List"/>.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="camlQuery">The query to use to retrieve list items.</param>
+        /// <returns>All the <see cref="ListItem"/> entities within a <see cref="List"/>.</returns>
+        public ListItemCollection GetListItemsInList(List list, CamlQuery camlQuery)
+        {
+            var listItems = list.GetItems(camlQuery);
+            _sharePointContext.Load(listItems);
+            _sharePointContext.ExecuteQuery();
+
+            return listItems;
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="ListItem"/> via its <see cref="ListItem.Id"/> property.
+        /// </summary>
+        /// <param name="list">The <see cref="List"/> to retrieve items from.</param>
+        /// <param name="id">The <see cref="ListItem.Id"/> to use to retrieve.</param>
+        /// <returns>A <see cref="ListItem"/> entity, retrieved using its <see cref="ListItem.Id"/>.</returns>
+        public ListItem GetListItemById(List list, int id)
+        {
+            var item = list.GetItemById(id);
+            _sharePointContext.Load(item);
+            _sharePointContext.ExecuteQuery();
+
+            return item;
+        }
+
+        /// <summary>
+        /// Updates a <see cref="ListItem"/> via the context, and updates the context.
+        /// </summary>
+        /// <param name="item">Item to add to the context.</param>
+        public void UpdateListItem(ListItem item)
+        {
+            item.Update();
+            _sharePointContext.ExecuteQuery();
         }
 
         /// <summary>

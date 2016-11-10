@@ -1,6 +1,11 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.Calendar;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -13,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with a SharePoint calendar.
         /// </summary>
-        private readonly ISharePointCalendarService _calendarService;
+        private readonly ICalendarService _calendarService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CalendarController"/> class.
@@ -22,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public CalendarController(
-            ISharePointCalendarService calendarService,
+            ICalendarService calendarService,
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
@@ -37,9 +42,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            _calendarService.CreateCalendar();
-
-            return View();
+            var viewModel = new CalendarViewModel(GetCurrentUser());
+            return View(viewModel);
         }
 
         /// <summary>
@@ -49,9 +53,98 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public JsonResult GetCalendarEvents()
         {
-            var meetingEvents = _calendarService.GetMeetingEvents(GetCurrentUser());
+            var jsonEvents = _calendarService.GetCalendarEvents(GetCurrentUser()).ToJson();
+            return Json(jsonEvents, JsonRequestBehavior.AllowGet);
+        }
 
-            return Json(meetingEvents, JsonRequestBehavior.AllowGet);
+        /// <summary>
+        /// Retrieve the details of a <see cref="ICalendarEvent"/> within a modal.
+        /// </summary>
+        /// <param name="eventId">The Id of the <see cref="ICalendarEvent"/> to retrieve.</param>
+        /// <param name="eventScope">The scope of the event to retrieve.</param>
+        /// <returns>The details of a <see cref="ICalendarEvent"/> within a modal.</returns>
+        [HttpGet]
+        public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
+        {
+            var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
+            var viewModel = ViewCalendarEventPartialViewFactory.GetViewForEvent(calendarEvent, GetCurrentUser());
+
+            return PartialView(viewModel.ViewName, viewModel.Model);
+        }
+
+        /// <summary>
+        /// Retreives the modal contents for creating a <see cref="BaseCalendarEvent"/>.
+        /// </summary>
+        /// <returns>Modal for creating a calendar event.</returns>
+        [HttpGet]
+        [RequireNatoUser]
+        public PartialViewResult NewCalendarEventModal()
+        {
+            var viewModel = new NewCalendarEventViewModel();
+
+            return PartialView("_AddCalendarEventModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing the data for creating a new calendar event.</param>
+        /// <returns>Partial view containing the data for creating a new calendar event.</returns>
+        [HttpPost]
+        [RequireNatoUser]
+        [ValidateAntiForgeryToken]
+        public PartialViewResult NewCalendarEventModal(NewCalendarEventViewModel viewModel)
+        {
+            var partialView = PartialView("_AddCalendarEventModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoUserCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    _calendarService.CreateEvent(natoUserCalendarEvent);
+                    partialView = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return partialView;
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing the data for updating a calendar event.</param>
+        /// <returns>Partial view result containing the success of the operation.</returns>
+        [HttpPost]
+        [RequireNatoUser]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateCalendarEvent(UpdateCalendarEventViewModel viewModel)
+        {
+            var partialView = PartialView("_UpdateCalendarEventModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var natoCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    _calendarService.UpdateCalendarEvent(natoCalendarEvent, GetCurrentUser());
+                    partialView = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return partialView;
         }
     }
 }

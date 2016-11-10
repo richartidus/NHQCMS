@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -770,6 +771,17 @@ namespace Nato.Cms.Domain.Models
         public bool IsNatoSupportStaff()
         {
             return GetParticipatingEntity() is SupportStaff;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>
+        /// </summary>
+        /// <returns>
+        /// Boolean value indicating whether the <see cref="Status"/> for the user is set to <see cref="Statuses.National"/>
+        /// </returns>
+        public bool IsNato()
+        {
+            return Status == Statuses.NATO;
         }
     }
 }

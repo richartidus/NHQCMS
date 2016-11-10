@@ -5,6 +5,7 @@ using System.Web;
 using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.SharePoint.Exceptions;
 
 namespace DocumentMigrationTool.Migration
