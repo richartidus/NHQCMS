@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
             var officeSymbol = new OfficeSymbol(_viewModel.Name);
 
             var natoAgencies = new List<NatoAgency>();
-            foreach (var agencyId in _viewModel.NatoAgencies.SelectedValues)
+            foreach (var agencyId in _viewModel.NatoOrganisations.SelectedValues)
             {
                 natoAgencies.Add(_unitOfWork.GetRepository<NatoAgency>().Get(agencyId));
             }
