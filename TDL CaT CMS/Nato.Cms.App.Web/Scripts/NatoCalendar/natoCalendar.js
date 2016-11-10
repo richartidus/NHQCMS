@@ -14,7 +14,6 @@
             },
             eventLimit: true,
             eventClick: function (event) {
-                calendarEventDetailsModal(event.id, event.eventScope);
                 options.eventClickCallback(event.id, event.eventScope);
             },
             defaultView: 'month',
