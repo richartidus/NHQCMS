@@ -1,6 +1,7 @@
 ﻿@using System.Linq
 @using Nato.Cms.Common
 @using Nato.Cms.Domain.Models
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 @model Nato.Cms.Domain.Models.Meetings.Reports.Agenda
 
 @helper PopulateGroupHeader(Group group)
@@ -10,6 +11,24 @@
         @PopulateGroupHeader(group.Parent);
     }
     <h1>@(group.FullName ?? group.Name)</h1>
+}
+
+@helper WriteActionItemLink(AgendaActionItem agendaActionItem)
+{
+    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{agendaActionItem.FormattedNumber}\">{agendaActionItem.FormattedNumber}</a>";
+
+    <span>@Html.Raw($"{Model.Meeting.Group.Name} Action Item {actionItemLink}")</span>
+}
+
+@helper WriteActionItemActionees(AgendaActionItem agendaActionItem)
+{
+    var actionees = "Nations and SCs";
+    if (agendaActionItem.IncludeAllActionees == false)
+    {
+        actionees = string.Join(", ", agendaActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+    }
+
+    <span>@actionees</span>
 }
 
 <div id="meeting-document" class="agenda">
@@ -68,42 +87,29 @@
                     </ol>
                 }
 
-                if (agendaAgendaItem.AgendaActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
+                if (agendaAgendaItem.AgendaActions.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
                         @foreach (var action in agendaAgendaItem.AgendaActions.OrderBy(agendaAction => agendaAction.Position))
                         {
-                            <li>
-                                @action.Description
-                            </li>
-                        }
-
-                        @if (agendaAgendaItem.AgendaActionItems.Any())
-                        {
-                            foreach (var actionItem in agendaAgendaItem.AgendaActionItems)
+                            if (action.AgendaActionItem == null)
                             {
-                                var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
-                                var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";
+                                <li>
+                                    @action.Description
+                                </li>
+                            }
+                            else
+                            {
+                                <li id="@action.AgendaActionItem.FormattedNumber">
+                                    Note the status of @WriteActionItemLink(action.AgendaActionItem)
 
-                                var actionItemPrefix = "Note the status of";
-                                var actionItemPostfix = "";
-
-                                var actionees = "Nations and SCs";
-                                if (actionItem.IncludeAllActionees == false)
-                                {
-                                    actionees = string.Join(", ", actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
-                                }
-
-                                <li class="action-item" id="@actionItem.FormattedNumber">
-                                    <span>@Html.Raw(actionItemPrefix) @Html.Raw(actionItemName) @Html.Raw(actionItemPostfix)</span>
                                     <p>
-                                        <span class="indent">&nbsp;</span>@actionItem.Description
-                                    </p>
-                                    <p>
-                                        <span class="indent">&nbsp;</span>- @actionees
+                                        <span class="indent">&nbsp;</span>@action.AgendaActionItem.Description
                                         <br />
-                                        <span class="indent">&nbsp;</span>- @actionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(action.AgendaActionItem)
+                                        <br />
+                                        <span class="indent">&nbsp;</span>- @action.AgendaActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
                                     </p>
                                 </li>
                             }
