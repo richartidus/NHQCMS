@@ -34,9 +34,9 @@ namespace Nato.Cms.App.Web.Models.DistributionLists
         }
 
         /// <summary>
-        /// Gets the ID of the <see cref="User"/>.
+        /// Gets or sets the ID of the <see cref="User"/>.
         /// </summary>
-        public int Id { get; private set; }
+        public int Id { get; set; }
 
         /// <summary>
         /// Gets the display name of the <see cref="User"/>.
