@@ -12,6 +12,9 @@ namespace Nato.Cms.App.Web.Models.DistributionLists
     /// </summary>
     public class NewDistributionListViewModelBuilder
     {
+        /// <summary>
+        /// The url for the retrieval of the controller url.
+        /// </summary>
         private const string DistributionListControllerUrl = "DistributionList";
 
         /// <summary>
