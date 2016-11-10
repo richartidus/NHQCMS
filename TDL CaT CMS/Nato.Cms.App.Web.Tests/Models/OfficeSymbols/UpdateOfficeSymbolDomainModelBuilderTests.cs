@@ -120,10 +120,10 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             newNatoAgency.Name = "New Agency";
 
             // Create repository with new agency and add update mock unit of work to use it.
-            var newNatoAgencyRepository = RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new[] { newNatoAgency });
+            var newNatoWorkingStructureRepository = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<NatoWorkingStructure>, NatoWorkingStructure>(new[] { newNatoAgency });
             var unitOfWorkMock = OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkMock();
-            unitOfWorkMock.RegisterMockRepository(newNatoAgencyRepository.Object);
+            unitOfWorkMock.RegisterMockRepository(newNatoWorkingStructureRepository.Object);
 
             // Update the view model to use the agency created above.
             var viewModel = GetValidViewModel();
