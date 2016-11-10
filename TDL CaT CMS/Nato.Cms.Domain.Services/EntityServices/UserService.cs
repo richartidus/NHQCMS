@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="searchTerms">Search terms to look for (space delimited).</param>
         /// <param name="usersQuery">Query to apply filter to.</param>
         /// <returns>List of found <see cref="User"/>s.</returns>
-        private static IQueryable<User> FilterUsersQueryByTerms(string searchTerms, IQueryable<User> usersQuery)
+        private IQueryable<User> FilterUsersQueryByTerms(string searchTerms, IQueryable<User> usersQuery)
         {
             var searchParts = searchTerms.Split(' ');
             return FilterUsersQueryByTerms(searchParts.ToList(), usersQuery);
@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="searchParts">Search part(s) to look for.</param>
         /// <param name="usersQuery">Query to apply filter to.</param>
         /// <returns>Updated query that filters by terms.</returns>
-        private static IQueryable<User> FilterUsersQueryByTerms(List<string> searchParts, IQueryable<User> usersQuery)
+        private IQueryable<User> FilterUsersQueryByTerms(List<string> searchParts, IQueryable<User> usersQuery)
         {
             // Get the next term to search for.
             var searchTerm = searchParts.FirstOrDefault();
