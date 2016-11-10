@@ -500,6 +500,13 @@ namespace Nato.Cms.App.Web.Controllers
                 if (ModelState.IsValid)
                 {
                     var paperUpdateService = new PaperMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newPaper = new UpdatePaperDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+                        .WithViewModel(viewModel)
+                        .Build();
+
+                    paperUpdateService.UpdateMetadata(newPaper, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
                 }
                 else
                 {
