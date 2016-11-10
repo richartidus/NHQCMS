@@ -185,29 +185,26 @@
                                 actionClasses += " deleted";
                             }
 
-                            <li class="@actionClasses">
-
-                                @if (action.RecordActionItem == null)
-                                {
+                            if (action.RecordActionItem == null)
+                            {
+                                <li class="@actionClasses">
                                     @action.Description
-                                }
-                                else
-                                {
-                                    <p id="@action.RecordActionItem.FormattedNumber">
-                                        <span class="indent">(@commentCount)</span>
-                                        <span>Note the status of @WriteActionItemLink(action.RecordActionItem)</span>
-                                    </p>
+                                </li>
+                            }
+                            else
+                            {
+                                <li id="@action.RecordActionItem.FormattedNumber" class="@actionClasses">
+                                    Note the status of @WriteActionItemLink(action.RecordActionItem)
+
                                     <p>
                                         <span class="indent">&nbsp;</span>@action.RecordActionItem.Description
-                                    </p>
-                                    <p>
+                                        <br />
                                         <span class="indent">&nbsp;</span>- @WriteActionItemActionees(action.RecordActionItem)
                                         <br />
                                         <span class="indent">&nbsp;</span>- @action.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
                                     </p>
-                                }
-
-                            </li>
+                                </li>
+                            }
 
                             // Has the action been discussed and has an associated to action item that is still open? If so then this action item is being retained.
                             var actionItemRetained = action.Discussed && action.RecordActionItem != null && action.RecordActionItem.State == AgendaItemElementState.Open;
@@ -222,20 +219,25 @@
                                     // Is the comment related to an action item?
                                     if (actionComment.RecordActionItem != null)
                                     {
-                                        var actionItemPrefix = actionComment.RecordActionItemState == AgendaItemElementState.Open ? "new " : "";
-                                        var actionItemStatus = actionComment.RecordActionItemState == AgendaItemElementState.Open ? "ESTABLISHED" : "CLOSED";
+                                        var isNewActionItem = actionComment.RecordActionItemState == AgendaItemElementState.Open && actionComment.RecordActionItem.IsInitialRaising;
+
+                                        var actionItemPrefix = isNewActionItem ? "new " : "";
+                                        var actionItemStatus = "CLOSED";
+                                        if (actionComment.RecordActionItemState == AgendaItemElementState.Open)
+                                        {
+                                            actionItemStatus = isNewActionItem ? "ESTABLISHED" : "REOPENED";
+                                        }
 
                                         <p id="@actionComment.RecordActionItem.FormattedNumber">
                                             <span class="indent">(@(commentCount++))</span>
                                             <span>agreed <b>@actionItemPrefix @WriteActionItemLink(actionComment.RecordActionItem)</b> to be <b>@actionItemStatus</b></span>
                                         </p>
 
-                                        if (actionComment.RecordActionItemState == AgendaItemElementState.Open)
+                                        if (isNewActionItem)
                                         {
                                             <p>
                                                 <span class="indent">&nbsp;</span>@actionComment.RecordActionItem.Description
-                                            </p>
-                                            <p>
+                                                <br />
                                                 <span class="indent">&nbsp;</span>- @WriteActionItemActionees(actionComment.RecordActionItem)
                                                 <br />
                                                 <span class="indent">&nbsp;</span>- @actionComment.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
