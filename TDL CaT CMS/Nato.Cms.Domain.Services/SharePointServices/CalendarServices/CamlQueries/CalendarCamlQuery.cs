@@ -13,15 +13,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.CamlQueri
         public const string GetEvents = @"
 <View>
 	<Query>
-		<Where >
+		<Where>
 			<And>
 				<Geq>
 					<FieldRef Name='EndDate'/>
-					<Value Type = 'DateTime' >{0}</Value>
+					<Value Type='DateTime'>{0}</Value>
 				</Geq>
 				<Leq>
-					<FieldRef Name = 'EventDate' />
-					<Value Type = 'DateTime'>{1}</Value>
+					<FieldRef Name='EventDate'/>
+					<Value Type='DateTime'>{1}</Value>
 				</Leq>
 			</And>
 		</Where>
