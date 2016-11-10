@@ -304,6 +304,7 @@
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\UpdateImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\PanelPartial\RecordActionPartialItemViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\NonNatoOrganisationException.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
