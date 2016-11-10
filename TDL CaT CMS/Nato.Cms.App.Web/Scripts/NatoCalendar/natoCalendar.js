@@ -71,6 +71,12 @@
 
         calendar.fullCalendar(calendarOptions);
 
+        calendar.update = function () {
+            /// <summary>Update the calendar, by re-fetching the events.</summary>
+
+            calendar.fullCalendar('refetchEvents');
+        };
+
         function addActiveButton(button) {
             /// <summary>Make a button active.</summary>
             /// <param name="button" type="Object">Button to make active.</param>
@@ -78,6 +84,8 @@
             $('#calendar button').removeClass('fc-state-active');
             $(button).addClass('fc-state-active');
         }
+
+        return calendar;
     }
 })(jQuery);
 

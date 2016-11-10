@@ -19,10 +19,13 @@
     @Scripts.Render("~/bundles/Calendar")
 
     <script>
+        /// <field name="natoCalendar" type="Object">The calendar for showing events.</field>
+        var natoCalendar;
+
         $(function () {
             /// <summary>Method used to instantiate the view for viewing the calendar events.</summary>
 
-            $("#calendar").NatoCalendar({
+            natoCalendar = $("#calendar").NatoCalendar({
                     eventClickCallback: calendarEventDetailsModal,
                     newEventClickCallback: newEventModal,
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
@@ -67,7 +70,7 @@
             $(document).on('eventUpdated calendarEventCreated', "form", function () {
                 /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
 
-                calendar.fullCalendar('refetchEvents');
+                natoCalendar.update();
             });
         }
     </script>
