@@ -83,6 +83,17 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="NatoBody"/> associated with the <see cref="OfficeSymbol"/>.
+        /// </summary>
+        public virtual ICollection<NatoBody> NatoBodies { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether or not NHQC3S is associated with the <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <remarks>Uses a boolean value since NHQC3S is not an actual domain object that can be referenced.</remarks>
+        public bool IncludesNhqc3s { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="User"/> associated with this <see cref="OfficeSymbol"/>.
         /// </summary>
         public virtual ICollection<User> Users { get; set; }
