@@ -17,7 +17,7 @@
 
 @functions
 {
-    int commentCount = 0;
+    int commentCount = 1;
     const string DiscussedCssClass = "discussed";
     const string DeletedCssClass = "deleted";
     const string BoldCssClass = "bold";
@@ -46,16 +46,14 @@
 {
     if (comments.Any())
     {
-            <p>The @Model.Meeting.Group.Name:</p>
+        <p>The @Model.Meeting.Group.Name:</p>
 
         foreach (var comment in comments)
         {
-            commentCount++;
-
-                <p>
-                    <span class="indent">(@commentCount)</span>
-                    @comment.Comment
-                </p>
+            <p>
+                <span class="indent">(@(commentCount++))</span>
+                @comment.Comment
+            </p>
         }
     }
 }
@@ -70,10 +68,8 @@
         {
             if (string.IsNullOrWhiteSpace(commentParagraph) == false)
             {
-                commentCount++;
-
                 <p>
-                    <span class="indent">(@commentCount)</span>
+                    <span class="indent">(@(commentCount++))</span>
                     @Html.Raw(commentParagraph)
                 </p>
             }
@@ -223,8 +219,6 @@
 
                                 foreach (var actionComment in action.Comments)
                                 {
-                                    commentCount++;
-
                                     // Is the comment related to an action item?
                                     if (actionComment.RecordActionItem != null)
                                     {
@@ -232,7 +226,7 @@
                                         var actionItemStatus = actionComment.RecordActionItemState == AgendaItemElementState.Open ? "ESTABLISHED" : "CLOSED";
 
                                         <p id="@actionComment.RecordActionItem.FormattedNumber">
-                                            <span class="indent">(@commentCount)</span>
+                                            <span class="indent">(@(commentCount++))</span>
                                             <span>agreed <b>@actionItemPrefix @WriteActionItemLink(actionComment.RecordActionItem)</b> to be <b>@actionItemStatus</b></span>
                                         </p>
 
@@ -251,7 +245,7 @@
                                     else
                                     {
                                         <p>
-                                            <span class="indent">(@commentCount)</span>
+                                            <span class="indent">(@(commentCount++))</span>
                                             @actionComment.Comment
                                         </p>
                                     }
@@ -259,10 +253,8 @@
 
                                 if (actionItemRetained)
                                 {
-                                    commentCount++;
-
                                     <p>
-                                        <span class="indent">(@commentCount)</span>
+                                        <span class="indent">(@(commentCount++))</span>
                                         <span>agreed <b>@WriteActionItemLink(action.RecordActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")</span>
                                     </p>
                                 }
