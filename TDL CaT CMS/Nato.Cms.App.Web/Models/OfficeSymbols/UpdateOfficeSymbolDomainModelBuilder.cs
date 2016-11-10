@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
 
             // Replace all existing agencies.
             officeSymbol.NatoAgencies.Clear();
-            foreach (var agencyId in _viewModel.NatoAgencies.SelectedValues)
+            foreach (var agencyId in _viewModel.NatoOrganisations.SelectedValues)
             {
                 officeSymbol.NatoAgencies.Add(_unitOfWork.GetRepository<NatoAgency>().Get(agencyId));
             }

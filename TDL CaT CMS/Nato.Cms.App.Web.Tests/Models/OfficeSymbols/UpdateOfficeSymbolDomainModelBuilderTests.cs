@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
 
             // Update the view model to use the agency created above.
             var viewModel = GetValidViewModel();
-            viewModel.NatoAgencies.SelectedValuesString = $"{newNatoAgency.Id}";
+            viewModel.NatoOrganisations.SelectedValuesString = $"{newNatoAgency.Id}";
 
             // Build the updated domain model.
             var builder = new UpdateOfficeSymbolDomainModelBuilder(unitOfWorkMock.Object);
@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             {
                 Id = OfficeSymbolModels.GetValidOfficeSymbol().Id,
                 Name = OfficeSymbolModels.GetValidOfficeSymbol().Name,
-                NatoAgencies =
+                NatoOrganisations =
                 {
                     SelectedValuesString = $"{NatoAgencyModels.GetValidNatoAgency().Id}"
                 }
