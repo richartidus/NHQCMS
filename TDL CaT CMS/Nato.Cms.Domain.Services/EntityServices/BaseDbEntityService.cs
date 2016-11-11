@@ -4,6 +4,7 @@ using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -11,7 +12,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// Base service for <see cref="DataStoreEntityBase"/> entities.
     /// </summary>
     /// <typeparam name="T">Type of <see cref="DataStoreEntityBase"/> that the service is interacting with.</typeparam>
-    public abstract class BaseDbEntityService<T>
+    public abstract class BaseDbEntityService<T> : IBaseDbEntityService<T>
         where T : DataStoreEntityBase
     {
         /// <summary>
