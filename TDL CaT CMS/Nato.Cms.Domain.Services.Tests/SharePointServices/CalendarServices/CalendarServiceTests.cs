@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -172,6 +173,50 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             service.CreateEvent(_calendarEvent.Object);
 
             _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that if a <see cref="ICalendarEvent.IsAllDay"/> property is set to true, the validation
+        /// permits the <see cref="ICalendarEvent.StartTime"/> and <see cref="ICalendarEvent.EndTime"/> being
+        /// on the same day.
+        /// </summary>
+        [TestMethod]
+        public void CreateEvent_GivenAllDay_AllowsStartAndEndTimeSame()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+
+            _calendarEvent.Setup(mockEvent => mockEvent.IsAllDay).Returns(true);
+            _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.Date);
+            _calendarEvent.Setup(mockEvent => mockEvent.EndTime).Returns(DateTime.UtcNow.Date);
+
+            service.CreateEvent(_calendarEvent.Object);
+
+            _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that if a <see cref="ICalendarEvent.IsAllDay"/> property is set to true, the validation
+        /// will throw a <see cref="ModelInvalidException"/> if the <see cref="ICalendarEvent.StartTime"/> date
+        /// is set to after the <see cref="ICalendarEvent.EndTime"/> date.
+        /// </summary>
+        [TestMethod]
+        public void CreateEvent_GivenAllDayAndStartDateAfterEndDate_ThrowsModelInvalidException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+
+            _calendarEvent.Setup(mockEvent => mockEvent.IsAllDay).Returns(true);
+            _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.AddDays(1).Date);
+            _calendarEvent.Setup(mockEvent => mockEvent.EndTime).Returns(DateTime.UtcNow.Date);
+
+            try
+            {
+                service.CreateEvent(_calendarEvent.Object);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException modelInvalidException)
+            {
+                Assert.IsTrue(modelInvalidException.ModelErrors.ContainsKey(nameof(_calendarEvent.Object.StartTime)));
+            }
         }
 
         /// <summary>

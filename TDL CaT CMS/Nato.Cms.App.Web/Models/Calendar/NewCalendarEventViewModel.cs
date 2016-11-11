@@ -83,7 +83,8 @@ namespace Nato.Cms.App.Web.Models.Calendar
                 EndTime = EndTime,
                 Description = Description,
                 Location = Location,
-                Title = Title
+                Title = Title,
+                IsAllDay = IsAllDay
             };
         }
 

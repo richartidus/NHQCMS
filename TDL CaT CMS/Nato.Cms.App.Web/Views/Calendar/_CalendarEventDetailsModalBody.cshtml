@@ -55,14 +55,20 @@
             allowInputToggle: true
         });
 
-        $('#@Html.IdFor(model => model.IsAllDay)').on('change', function () {
-            if (this.checked) {
-                $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY");
-                $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY");
-            } else {
-                $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
-                $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
-            }
-        });
+        $('#@Html.IdFor(model => model.IsAllDay)').on('change', function () { applyDateTimeFormat(); });
+        applyDateTimeFormat();
     });
+
+    function applyDateTimeFormat() {
+
+        var isChecked = $("#@Html.IdFor(model => model.IsAllDay)").is(":checked");
+
+        if (isChecked) {
+            $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY");
+            $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY");
+        } else {
+            $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
+            $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
+        }
+    }
 </script>

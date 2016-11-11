@@ -58,12 +58,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Builders
             var userLookupValue = _listItem["Author"] as FieldUserValue;
             var user = _unitOfWork.GetRepository<CmsUser>().GetByUsername(userLookupValue.LookupValue);
             var eventType = (CalendarEventType)Enum.Parse(typeof(CalendarEventType), _listItem["Category"]?.ToString(), true);
+            bool isAllday = bool.TryParse(_listItem["fAllDayEvent"]?.ToString(), out isAllday);
             var sharePointEvent = new SharePointCalendarEvent(user, eventType)
             {
                 Description = _listItem["Description"]?.ToString(),
                 EndTime = DateTimeOffset.Parse(_listItem["EndDate"]?.ToString()),
                 StartTime = DateTimeOffset.Parse(_listItem["EventDate"]?.ToString()),
                 Location = _listItem["Location"]?.ToString(),
+                IsAllDay = isAllday,
                 Title = _listItem["Title"]?.ToString(),
                 Id = _listItem.Id
             };

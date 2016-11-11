@@ -35,6 +35,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             Description = calendarEvent.Description;
             Location = calendarEvent.Location;
             Title = calendarEvent.Title;
+            IsAllDay = calendarEvent.IsAllDay;
         }
 
         /// <summary>
@@ -61,7 +62,8 @@ namespace Nato.Cms.App.Web.Models.Calendar
                 EndTime = EndTime,
                 Description = Description,
                 Location = Location,
-                Title = Title
+                Title = Title,
+                IsAllDay = IsAllDay
             };
         }
     }

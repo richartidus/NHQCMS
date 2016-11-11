@@ -57,7 +57,14 @@
             @Html.LabelFor(model => model.StartTime, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
                 <p class="form-control-static">
-                    @Model.StartTime.ToString("dd/MM/yyyy HH:mmZ")
+                    @if (Model.IsAllDay)
+                    {
+                        @Model.StartTime.ToString("dd/MM/yyyy")
+                    }
+                    else
+                    {
+                        @Model.StartTime.ToString("dd/MM/yyyy HH:mmZ")
+                    }
                 </p>
             </div>
         </div>
@@ -67,7 +74,14 @@
             @Html.LabelFor(model => model.EndTime, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
                 <p class="form-control-static">
-                    @Model.EndTime.ToString("dd/MM/yyyy HH:mmZ")
+                    @if (Model.IsAllDay)
+                    {
+                        @Model.EndTime.ToString("dd/MM/yyyy")
+                    }
+                    else
+                    {
+                        @Model.EndTime.ToString("dd/MM/yyyy HH:mmZ")
+                    }
                 </p>
             </div>
         </div>

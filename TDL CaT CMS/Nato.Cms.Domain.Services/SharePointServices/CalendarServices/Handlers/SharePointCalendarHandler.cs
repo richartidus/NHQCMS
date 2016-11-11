@@ -154,6 +154,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
             listItem["EndDate"] = calendarEvent.EndTime.DateTime;
             listItem["Category"] = calendarEvent.EventType.ToString();
             listItem["Description"] = calendarEvent.Description;
+            listItem["fAllDayEvent"] = calendarEvent.IsAllDay;
         }
 
         /// <summary>

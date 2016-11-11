@@ -62,6 +62,11 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public string EventType { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the event is all day.
+        /// </summary>
+        public bool IsAllDay { get; set; }
+
+        /// <summary>
         /// Construct the view model from the calendar event provided.
         /// </summary>
         /// <param name="calendarEvent">Calendar event to construct the view model from.</param>
@@ -74,6 +79,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             Description = calendarEvent.Description;
             Location = calendarEvent.Location;
             Author = calendarEvent.Author;
+            IsAllDay = calendarEvent.IsAllDay;
         }
     }
 }

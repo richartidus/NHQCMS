@@ -220,9 +220,19 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <param name="modelErrors">Model errors to add to.</param>
         private void ValidateEventTime(ICalendarEvent calendarEvent, Dictionary<string, string> modelErrors)
         {
-            if (calendarEvent.StartTime >= calendarEvent.EndTime)
+            if (calendarEvent.IsAllDay)
             {
-                modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be at or after the End Time.");
+                if (calendarEvent.StartTime.Date > calendarEvent.EndTime.Date)
+                {
+                    modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be after the End Time for All Day events.");
+                }
+            }
+            else
+            {
+                if (calendarEvent.StartTime >= calendarEvent.EndTime)
+                {
+                    modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be at or after the End Time.");
+                }
             }
         }
     }
