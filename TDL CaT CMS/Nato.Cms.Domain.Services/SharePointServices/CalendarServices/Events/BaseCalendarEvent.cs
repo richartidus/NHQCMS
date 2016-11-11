@@ -46,6 +46,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         public DateTimeOffset EndTime { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the event is an all-day event.
+        /// </summary>
+        public bool IsAllDay { get; set; }
+
+        /// <summary>
         /// Gets or sets the event type of the Calendar Event.
         /// </summary>
         public CalendarEventType EventType { get; protected set; }

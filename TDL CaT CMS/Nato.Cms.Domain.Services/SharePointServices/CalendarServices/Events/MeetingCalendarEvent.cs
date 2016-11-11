@@ -27,6 +27,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
             EndTime = meeting.End;
             Author = meeting.Group.Name;
             EventType = CalendarEventType.Meeting;
+            IsAllDay = true;
         }
 
         /// <summary>

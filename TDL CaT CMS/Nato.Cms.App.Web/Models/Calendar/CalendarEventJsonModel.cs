@@ -55,6 +55,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public CalendarEventScope EventScope { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the event is an all day event.
+        /// </summary>
+        [DataMember(Name = "allDay")]
+        public bool IsAllDay { get; set; }
+
+        /// <summary>
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <param name="calendarEvent">The <see cref="BaseCalendarEvent"/> to construct the model from.</param>
@@ -65,6 +71,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             EventScope = calendarEvent.EventScope;
             StartTime = calendarEvent.StartTime;
             EndTime = calendarEvent.EndTime;
+            IsAllDay = calendarEvent.IsAllDay;
         }
     }
 }
