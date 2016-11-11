@@ -42,16 +42,15 @@
         var changeProposalDetailsHelper;
 
         $(function () {
+            /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
 
-        /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
+            $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
 
-        $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
+            // Disables client-side validation because our jquery.validate.js only supports US date formats.
+            $(".datepicker").rules("remove", "date");
 
-        // Disables client-side validation because our jquery.validate.js only supports US date formats.
-        $(".datepicker").rules("remove", "date");
-
-        $(releasabilityInput).change(onReleasabilityChange);
-        onReleasabilityChange();
+            $(releasabilityInput).change(onReleasabilityChange);
+            onReleasabilityChange();
         });
 
         function onReleasabilityChange() {

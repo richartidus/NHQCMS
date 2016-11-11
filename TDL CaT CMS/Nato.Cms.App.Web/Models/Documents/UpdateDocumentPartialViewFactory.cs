@@ -102,12 +102,12 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 case PaperType.ChangeProposal:
                     partialViewToReturn = GetChangeProposalPartialView(document as ChangeProposal);
-                break;
+                    break;
                 case PaperType.WorkingPaper:
                 case PaperType.InformationPaper:
                 case PaperType.Presentation:
                     partialViewToReturn = GetPaperPartialView(document as Paper);
-                break;
+                    break;
             }
 
             return partialViewToReturn;

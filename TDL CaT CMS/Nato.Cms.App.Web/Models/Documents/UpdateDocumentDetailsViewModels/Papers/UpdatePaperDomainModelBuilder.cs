@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// <summary>
         /// Validate that the builder is in a state to build.
         /// </summary>
-        /// <exception cref="BuilderException">Thrown if the builder is not in a st</exception>
+        /// <exception cref="BuilderException">Thrown if the builder is not in a state to call <see cref="Build"/>.</exception>
         private void Validate()
         {
             if (_paperViewModel == null)
