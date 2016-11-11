@@ -179,9 +179,17 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <returns>Populated dictionary to be assigned to property.</returns>
         private Dictionary<string, string> GetOfficeSymbolDataAttributes(OfficeSymbol officeSymbol)
         {
+            var associatedOrganisationIds = new List<int>();
+            associatedOrganisationIds.AddRange(officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id));
+            associatedOrganisationIds.AddRange(officeSymbol.NatoBodies.Select(natoBody => natoBody.Id));
+            if (officeSymbol.IncludesNhqc3s)
+            {
+                associatedOrganisationIds.Add((int)NatoOrganisations.NHQC3S);
+            }
+
             return new Dictionary<string, string>
             {
-                { "Nato-Agencies", string.Join(";", officeSymbol.NatoAgencies.Select(agency => agency.Id)) }
+                { "Nato-Organisations", string.Join(";", associatedOrganisationIds) }
             };
         }
 

@@ -86,6 +86,7 @@
             @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
             {
                 <div class="form-group">
+                    @Html.HiddenFor(model => model.OrganisationId)
                     @Html.LabelFor(model => model.NatoOrganisationName)
                     @Html.TextBoxFor(model => model.NatoOrganisationName, new
                     {
