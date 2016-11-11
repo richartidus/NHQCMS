@@ -6,11 +6,11 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Logging;
 using User = Nato.Cms.Domain.Models.User;
@@ -33,21 +33,29 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly CollaborationService _collaborationService;
 
         /// <summary>
+        /// Service to work with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CollaborationController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="userService">Service to work with <see cref="User"/> entities.</param>
         /// <param name="notificationService">Service to use for creating notifications.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
+            IUserService userService,
             INotificationService notificationService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
             _collaborationService = new CollaborationService(unitOfWork, new CollaborationMailSender(notificationService), logger);
+            _userService = userService;
         }
 
         /// <summary>
@@ -233,23 +241,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of matching users.</returns>
         private IEnumerable<User> GetEligibleUsersForCapabilityTeamDocument(Revision revision, string searchText)
         {
-            var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
-                .Where(
-                    u =>
-                        string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower()))
+            // Get users whose name matches the search text.
+            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
 
-                // filter out users whose name don't match
-                .Where(
-                    u => revision.Releasability.Communities.Any(community => u.Nationality.Communities.Contains(community)) ||
-                         revision.Releasability.Nations.Contains(u.Nationality))
+            // Filter out users whose nations community prevents them from seeing the document based on releasability.
+            eligibleUsers = eligibleUsers.Where(user =>
+                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.Nationality));
 
-                // filter out users whose nations community prevents them from seeing the document based on releasability
-                .Where(
-                    u => !u.GetParticipatingEntity().Equals(revision.Document.Originator)
-                         || u.Accounts.Count(a => a.Group.Id == revision.Meeting.Group.Id) == 0);
-
-            // filter out users who would already be able to collaborate (they are from same nation and in the group)
-            return elgiblieUsers;
+            // Filter out users who would already be able to collaborate (they are from same nation and in the group).
+            return eligibleUsers.Where(user =>
+                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                || user.Accounts.Count(account => account.Group.Id == revision.Meeting.Group.Id) == 0);
         }
 
         /// <summary>
@@ -260,25 +263,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of matching users.</returns>
         private IEnumerable<User> GetEligibleUsersForImsDocument(Revision revision, string searchText)
         {
-            var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
-                .Where(
-                    user =>
+            // Get users whose name matches the search text.
+            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
 
-                        // Filter out users whose name don't match.
-                        string.Format("{0} {1}", user.FirstName, user.LastName).ToLower().Contains(searchText.ToLower()))
-                .Where(
-                    user =>
+            // Filter out users whose nations community prevents them from seeing the document based on releasability.
+            eligibleUsers = eligibleUsers.Where(user =>
+                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.Nationality));
 
-                        // Filter out users whose nations community prevents them from seeing the document based on releasability.
-                        revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                        revision.Releasability.Nations.Contains(user.Nationality))
-                .Where(
-                    user =>
-
-                        // Filter out the current user.
-                        user.Id != GetCurrentUser().Id);
-
-            return elgiblieUsers;
+            // Filter out the current user.
+            return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);
         }
 
         /// <summary>

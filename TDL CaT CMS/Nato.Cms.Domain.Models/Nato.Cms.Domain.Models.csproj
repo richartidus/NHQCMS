@@ -63,6 +63,7 @@
     </Compile>
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
+    <Compile Include="DistributionLists\DistributionList.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
     <Compile Include="Exceptions\MissingCapabilityTeamException.cs" />
