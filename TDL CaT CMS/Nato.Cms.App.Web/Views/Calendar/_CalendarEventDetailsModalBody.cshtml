@@ -30,6 +30,11 @@
 </div>
 
 <div class="form-group">
+    @Html.CheckBoxFor(model => model.IsAllDay)
+    @Html.DisplayNameFor(model => model.IsAllDay)
+</div>
+
+<div class="form-group">
     @Html.LabelFor(model => model.StartTime)
     @Html.TextBoxFor(model => model.StartTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control datepicker" })
     @Html.ValidationMessageFor(model => model.StartTime)
@@ -48,6 +53,16 @@
             format: 'DD/MM/YYYY HH:mm[Z]',
             sideBySide: true,
             allowInputToggle: true
-        })
+        });
+
+        $('#@Html.IdFor(model => model.IsAllDay)').on('change', function () {
+            if (this.checked) {
+                $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY");
+                $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY");
+            } else {
+                $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
+                $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
+            }
+        });
     });
 </script>

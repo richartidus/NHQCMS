@@ -41,6 +41,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public string Description { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the event is an all-day event.
+        /// </summary>
+        [Display(Name = "All Day Event")]
+        public bool IsAllDay { get; set; }
+
+        /// <summary>
         /// Gets or sets the start time for the event.
         /// </summary>
         [Display(Name = "Start Time")]
