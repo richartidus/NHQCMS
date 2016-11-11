@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService)
-            : base (logger, unitOfWork)
+            : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
