@@ -1,70 +1,60 @@
-﻿@using Nato.Cms.App.Web.Extensions
-@model Nato.Cms.App.Web.Models.Calendar.CalendarViewModel
+﻿@model Nato.Cms.App.Web.Models.Calendar.CalendarViewModel
 @{
     ViewBag.Title = "NHQC3S Calendar";
 }
 <div class="row-fluid">
     <h2 class="inline-block">@ViewBag.Title</h2>
-    @if (Model.IsNato)
-    {
-        <div class="pull-right btn-toolbar">
-            @Ajax.ModalLink(
-                     "Create Event",
-                     "Create Calendar Event",
-                     "NewCalendarEventModal",
-                     "Calendar",
-                     null,
-                     new { @class = "btn btn-default" })
-        </div>
-    }
+    <div class="pull-right">
+        <span id="processing" style="font-size: 16px" class="text-center"></span>
+    </div>
 </div>
-<table class="dataTable table" id="eventsTable">
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Location</th>
-            <th>Start Time</th>
-            <th>End Time</th>
-            <th>Event Type</th>
-            <th class="dt-no-sort"></th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+<div id="calendar"></div>
+
 @section styles{
-    @Styles.Render("~/Content/DataTables-Bootstrap")
+    @Styles.Render("~/Content/Calendar")
 }
 
 @section scripts {
     @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/Calendar")
 
     <script>
-        /// <field name="table" type="Object">The table containing event data.</field>
-        var table;
+        /// <field name="natoCalendar" type="Object">The calendar for showing events.</field>
+        var natoCalendar;
 
         $(function () {
-            /// <summary>Method used to instantiate the view for viewing the calendar events.</summary.
+            /// <summary>Method used to instantiate the view for viewing the calendar events.</summary>
 
-            loadEvents();
+            natoCalendar = $("#calendar").NatoCalendar({
+                    eventClickCallback: calendarEventDetailsModal,
+                    newEventClickCallback: newEventModal,
+                    eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
+                    isNato: '@Model.IsNato'
+                });
+
             bindEventHandlers();
         });
 
-        function toJavaScriptDate(value) {
-            /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
-            /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
-            /// <returns type="String">Parsed date string.</returns>
+        function newEventModal() {
+            /// <summary>Show the New Event modal.</summary>
 
-            var date = new Date(parseInt(value.substr(6)));
-            return date.toUTCString();
+            $.ajax({
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Create Calendar Event", ""); },
+                url: '@Url.Action("NewCalendarEventModal", "Calendar")'
+            }).error(function (data) {
+                ajaxModalHelpers.onFailure(data);
+            }).success(function (data) {
+                ajaxModalHelpers.replaceResponse(data);
+            });
         }
 
-        function viewCalendarDetails(eventId, eventScope) {
+        function calendarEventDetailsModal(eventId, eventScope) {
             /// <summary>Request the details of a calendar event, and display in a modal.</summary>
             /// <param name="eventId" type="Object">The Id of the event to view.</param>
             /// <param name="eventScope" type="Object">The scope of the event to view.</param>
 
             $.ajax({
-                beforeSend: function () {ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Event Details", "");},
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Event Details", ""); },
                 url: '@Url.Action("CalendarEventDetailsModal", "Calendar")',
                 data: { eventId: eventId, eventScope: eventScope }
             }).error(function (data) {
@@ -75,44 +65,13 @@
         }
 
         function bindEventHandlers() {
-            /// <summary>Bind the event handlers for the page.</summary>
+            /// <summary>Bind the event handlers for the form.</summary>
 
-            $('#eventsTable tbody').on('click', '.view-event-details', function () {
-                /// <summary>On clicking of view button, send a request to view the event.</summary>
+            $(document).on('eventUpdated calendarEventCreated', "form", function () {
+                /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
 
-                var data = table.row($(this).parents('tr')).data();
-                viewCalendarDetails(data["Id"], data["EventScope"]);
+                natoCalendar.update();
             });
-        }
-
-        function loadEvents() {
-            /// <summary>Load the events into the datatable.</summary>
-
-            $.ajax('@Url.Action("GetCalendarEvents", "Calendar")')
-                .success(function (data) {
-                    /// <summary> Append the data to the table.</summary>
-                    /// <param name="data" type="Object">The data to append to the table.</param>
-
-                    table = $("#eventsTable").DataTable({
-                        data: data,
-                        searching: false,
-                        columnDefs: [
-                            { "targets": "dt-no-sort", "orderable": false }
-                        ],
-                        columns: [
-                            { data: "Title" },
-                            { data: "Location" },
-                            { data: "StartTime", render: toJavaScriptDate },
-                            { data: "EndTime", render: toJavaScriptDate },
-                            { data: "EventTypeDisplay" },
-                            {
-                                targets: -1,
-                                data: null,
-                                defaultContent: "<button class='btn btn-default view-event-details'>View</button>"
-                            }
-                        ]
-                    });
-                });
         }
     </script>
 }

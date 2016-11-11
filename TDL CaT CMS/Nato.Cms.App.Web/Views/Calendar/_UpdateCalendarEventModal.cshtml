@@ -39,12 +39,13 @@
     function onFailureFormAjax(responseDetails) {
         /// <summary>Updates the modal with the response from the server on creation failure.</summary>
 
-        ajaxModalHelpers.onFailure(responseDetails);
+        $("#@formId").replaceWith(responseDetails.responseText);
     }
 
     function onSuccessFormAjax() {
         /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
 
         $('#ajaxModal').modal('hide');
+        $("#@formId").trigger('eventUpdated');
     }
 </script>

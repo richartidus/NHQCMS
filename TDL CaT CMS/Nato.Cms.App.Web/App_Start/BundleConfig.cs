@@ -157,11 +157,18 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new StyleBundle("~/Content/Calendar").IncludeWithCssRewriteUrlTransform(
-                    "~/Content/Calendar/calendar-events.css"));
+                    "~/Content/Calendar/calendar-events.css",
+                    "~/Scripts/FullCalendar/fullcalendar.min.css",
+                    "~/Scripts/FullCalendar/lib/cupertino/jquery-ui.min.css"));
 
             bundles.Add(
                 new ScriptBundle("~/bundles/ChangeProposalDetails").Include(
                     "~/Scripts/Documents/change-proposal-details.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/Calendar").Include(
+                    "~/Scripts/FullCalendar/fullcalendar.min.js",
+                    "~/Scripts/NatoCalendar/natoCalendar.js"));
 
             bundles.Add(
                 new StyleBundle("~/bundles/PeoplePicker").IncludeWithCssRewriteUrlTransform(

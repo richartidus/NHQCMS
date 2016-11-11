@@ -26,6 +26,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         public string Location { get; set; }
 
         /// <summary>
+        /// Gets or sets the author of the Calendar Event.
+        /// </summary>
+        public string Author { get; set; }
+
+        /// <summary>
         /// Gets or sets the description of the Calendar Event.
         /// </summary>
         public string Description { get; set; }
@@ -39,6 +44,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// Gets or sets the end time of the Calendar Event.
         /// </summary>
         public DateTimeOffset EndTime { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the event is an all-day event.
+        /// </summary>
+        public bool IsAllDay { get; set; }
 
         /// <summary>
         /// Gets or sets the event type of the Calendar Event.

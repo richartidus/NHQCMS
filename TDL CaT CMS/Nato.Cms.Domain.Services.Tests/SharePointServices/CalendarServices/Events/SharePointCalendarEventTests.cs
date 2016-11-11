@@ -76,6 +76,18 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         }
 
         /// <summary>
+        /// Ensures that the <see cref="ICalendarEvent.Author"/> is set from the <see cref="User.FullName"/> property.
+        /// </summary>
+        [TestMethod]
+        public void NatoUserCalendarEvent_GivenUser_AssociatesAuthorName()
+        {
+            var user = UserModels.GetValidUser();
+            var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Leave);
+
+            Assert.AreEqual(user.FullName, natoUserCalendarEvent.Author);
+        }
+
+        /// <summary>
         /// Ensures that the <see cref="SharePointCalendarEvent.UserCanEdit(User)"/> returns false
         /// if the provided <see cref="User"/> is not of the status <see cref="Statuses.NATO"/>.
         /// </summary>
