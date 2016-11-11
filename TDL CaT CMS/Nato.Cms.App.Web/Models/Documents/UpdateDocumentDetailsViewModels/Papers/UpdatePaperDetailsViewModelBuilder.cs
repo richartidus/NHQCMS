@@ -12,11 +12,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
     public class UpdatePaperDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
     {
         /// <summary>
-        /// Existing view model to construct with.
-        /// </summary>
-        private UpdatePaperDetailsViewModel _viewModel;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="UpdatePaperDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -32,13 +27,18 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         private Paper Paper => Document as Paper;
 
         /// <summary>
+        /// Gets the existing view model to construct with.
+        /// </summary>
+        private UpdatePaperDetailsViewModel ViewModel => BaseViewModel as UpdatePaperDetailsViewModel;
+
+        /// <summary>
         /// Set the <see cref="UpdatePaperDetailsViewModel"/> to construct the view model from.
         /// </summary>
         /// <param name="viewModel">View model to construct the view model form.</param>
         /// <returns>Builder with the <see cref="UpdatePaperDetailsViewModel"/> set to construct from. </returns>
         public UpdatePaperDetailsViewModelBuilder WithViewModel(UpdatePaperDetailsViewModel viewModel)
         {
-            _viewModel = viewModel;
+            BaseViewModel = viewModel;
             return this;
         }
 
@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// <returns>Constructed view model.</returns>
         private UpdatePaperDetailsViewModel ConstructViewModel()
         {
-            var viewModel = (_viewModel == null) ? new UpdatePaperDetailsViewModel() : _viewModel;
+            var viewModel = (ViewModel == null) ? new UpdatePaperDetailsViewModel() : ViewModel;
             ConstructViewModel(viewModel);
 
             return viewModel;
