@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             Title = calendarEvent.Title;
             EventScope = calendarEvent.EventScope;
             StartTime = calendarEvent.StartTime;
-            EndTime = calendarEvent.EndTime;
+            EndTime = calendarEvent.IsAllDay ? calendarEvent.EndTime.AddDays(1) : calendarEvent.EndTime;
             IsAllDay = calendarEvent.IsAllDay;
         }
     }
