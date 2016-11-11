@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
@@ -70,9 +71,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var userRepository = new Mock<GenericRepository<User>>();
             userRepository.Setup(a => a.Get(It.IsAny<int>()))
-                .Returns(new Mock<User> { DefaultValue = DefaultValue.Mock }.Object);
+                .Returns(UserModels.GetValidUser());
             var mock = UnitOfWorkMocker.MockUnitOfWork();
             mock.RegisterMockRepository(userRepository.Object);
+            mock.RegisterMockRepository(UnitOfWorkMocker.MockNatoWorkingStructureSetup().Object);
 
             var militaryRepository = new Mock<GenericRepository<MilitaryService>>();
             militaryRepository.Setup(repo => repo.Get(false))
