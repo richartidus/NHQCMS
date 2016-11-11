@@ -70,6 +70,8 @@ namespace Nato.Cms.App.Web.Models.Calendar
             Title = calendarEvent.Title;
             EventScope = calendarEvent.EventScope;
             StartTime = calendarEvent.StartTime;
+
+            // A day is added in the case of all day events. See https://fullcalendar.io/docs/event_data/Event_Object/.
             EndTime = calendarEvent.IsAllDay ? calendarEvent.EndTime.AddDays(1) : calendarEvent.EndTime;
             IsAllDay = calendarEvent.IsAllDay;
         }
