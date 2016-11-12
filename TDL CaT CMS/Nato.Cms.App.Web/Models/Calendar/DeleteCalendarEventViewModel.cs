@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
 namespace Nato.Cms.App.Web.Models.Calendar
@@ -33,11 +34,13 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets the start time of the <see cref="ICalendarEvent"/>.
         /// </summary>
+        [Display(Name = "Start Time")]
         public DateTimeOffset StartTime { get; set; }
 
         /// <summary>
         /// Gets or sets the end time of the <see cref="ICalendarEvent"/>.
         /// </summary>
+        [Display(Name = "End Time")]
         public DateTimeOffset EndTime { get; set; }
 
     }
