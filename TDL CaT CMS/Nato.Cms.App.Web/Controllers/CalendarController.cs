@@ -89,6 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The id of the <see cref="ICalendarEvent"/> to delete.</param>
         /// <returns>View containing the details of the <see cref="ICalendarEvent"/> to delete.</returns>
         [HttpGet]
+        [RequireNatoUser]
         public PartialViewResult DeleteCalendarEventModal(int id)
         {
             var currentUser = GetCurrentUser();
