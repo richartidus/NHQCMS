@@ -1138,6 +1138,7 @@
     <Content Include="Views\DistributionList\Archive.cshtml" />
     <Content Include="Views\DistributionList\Archived.cshtml" />
     <Content Include="Views\DistributionList\Reinstate.cshtml" />
+    <Content Include="Views\Calendar\_DeleteCalendarEventModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
