@@ -115,7 +115,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 
             // Ensure that the event exists, and that the user can edit it.
             var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id);
-            if (calendarEventToUpdate.UserCanEdit(user) == false)
+            if (calendarEventToUpdate.UserCanModify(user) == false)
             {
                 throw new CalendarAccessDeniedException("User cannot edit event.");
             }
