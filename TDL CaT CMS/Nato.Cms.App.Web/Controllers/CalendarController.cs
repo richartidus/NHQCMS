@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Logging;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -77,9 +78,24 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
         {
             var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
-            var viewModel = ViewCalendarEventPartialViewFactory.GetViewForEvent(calendarEvent, GetCurrentUser());
+            var viewModel = CalendarEventPartialViewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
 
             return PartialView(viewModel.ViewName, viewModel.Model);
+        }
+
+        /// <summary>
+        /// Retrieve the modal body containing details of deleting a <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="eventId">The id of the <see cref="ICalendarEvent"/> to delete.</param>
+        /// <returns>View containing the details of the <see cref="ICalendarEvent"/> to delete.</returns>
+        [HttpGet]
+        public PartialViewResult DeleteCalendarEventModal(int eventId)
+        {
+            var currentUser = GetCurrentUser();
+            var calendarEvent = _calendarService.GetCalendarEvent(eventId, CalendarEventScope.Calendar, currentUser);
+            var viewDto = CalendarEventPartialViewFactory.GetDeleteEventView(calendarEvent, GetCurrentUser());
+
+            return PartialView(viewDto.ViewName, viewDto.Model);
         }
 
         /// <summary>
