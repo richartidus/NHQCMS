@@ -100,6 +100,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to delete a <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="id">Id of the event to be deleted.</param>
+        /// <returns>Partial view containing the result of the delete operation.</returns>
+        [HttpPost]
+        [RequireNatoUser]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult DeleteCalendarEvent(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Retreives the modal contents for creating a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <returns>Modal for creating a calendar event.</returns>
