@@ -86,13 +86,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Retrieve the modal body containing details of deleting a <see cref="ICalendarEvent"/>.
         /// </summary>
-        /// <param name="eventId">The id of the <see cref="ICalendarEvent"/> to delete.</param>
+        /// <param name="id">The id of the <see cref="ICalendarEvent"/> to delete.</param>
         /// <returns>View containing the details of the <see cref="ICalendarEvent"/> to delete.</returns>
         [HttpGet]
-        public PartialViewResult DeleteCalendarEventModal(int eventId)
+        public PartialViewResult DeleteCalendarEventModal(int id)
         {
             var currentUser = GetCurrentUser();
-            var calendarEvent = _calendarService.GetCalendarEvent(eventId, CalendarEventScope.Calendar, currentUser);
+            var calendarEvent = _calendarService.GetCalendarEvent(id, CalendarEventScope.Calendar, currentUser);
             var viewDto = CalendarEventPartialViewFactory.GetDeleteEventView(calendarEvent, GetCurrentUser());
 
             return PartialView(viewDto.ViewName, viewDto.Model);
