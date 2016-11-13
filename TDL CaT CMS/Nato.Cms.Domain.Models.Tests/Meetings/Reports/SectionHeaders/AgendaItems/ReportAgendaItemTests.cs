@@ -1,6 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 
@@ -13,7 +12,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
     public class ReportAgendaItemTests
     {
         /// <summary>
-        /// Ensures that when no <see cref="RecordAction"/>s or <see cref="RecordActionItem"/>s have been discussed,
+        /// Ensures that when no <see cref="RecordAction"/>s have been discussed,
         /// <see cref="RecordAgendaItem.AllDiscussed"/> return false.
         /// </summary>
         [TestMethod]
@@ -22,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Arrange.
             var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             reportAgendaItem.RecordActions.Add(new RecordAction());
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem());
+            reportAgendaItem.RecordActions.Add(new RecordAction());
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;
@@ -32,7 +31,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that when only some <see cref="RecordAction"/>s or <see cref="RecordActionItem"/>s have been discussed,
+        /// Ensures that when only some <see cref="RecordAction"/>s have been discussed,
         /// <see cref="RecordAgendaItem.AllDiscussed"/> return false.
         /// </summary>
         [TestMethod]
@@ -41,8 +40,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Arrange.
             var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             reportAgendaItem.RecordActions.Add(new RecordAction());
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem());
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
+            reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;
@@ -52,7 +50,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that when all <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s have been discussed,
+        /// Ensures that when all <see cref="RecordAction"/>s have been discussed,
         /// <see cref="RecordAgendaItem.AllDiscussed"/> return true.
         /// </summary>
         [TestMethod]
@@ -61,24 +59,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Arrange.
             var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
-
-            // Act.
-            var actual = reportAgendaItem.AllDiscussed;
-
-            // Assert.
-            Assert.IsTrue(actual);
-        }
-
-        /// <summary>
-        /// Ensures that when only <see cref="RecordAction"/>s have been discussed and no <see cref="RecordActionItem"/>,
-        /// are available then <see cref="RecordAgendaItem.AllDiscussed"/> return true.
-        /// </summary>
-        [TestMethod]
-        public void AllDiscussed_OnlyHasReportActionsButAllDiscussed_True()
-        {
-            // Arrange.
-            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
 
             // Act.
@@ -89,15 +69,14 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that when only <see cref="RecordActionItem"/>s have been discussed and no <see cref="RecordAction"/>,
-        /// are available then <see cref="RecordAgendaItem.AllDiscussed"/> return true.
+        /// Ensures that when no <see cref="RecordAction"/>s are available then <see cref="RecordAgendaItem.AllDiscussed"/>
+        /// returns true.
         /// </summary>
         [TestMethod]
-        public void AllDiscussed_OnlyHasRecordActionItemsButAllDiscussed_True()
+        public void AllDiscussed_NoRecordActions_True()
         {
             // Arrange.
             var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
-            reportAgendaItem.RecordActionItems.Add(new RecordActionItem { Status = DiscussionStatus.Discussed });
 
             // Act.
             var actual = reportAgendaItem.AllDiscussed;

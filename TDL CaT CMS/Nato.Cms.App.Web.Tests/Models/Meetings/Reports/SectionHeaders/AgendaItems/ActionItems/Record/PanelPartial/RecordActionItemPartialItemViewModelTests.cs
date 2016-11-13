@@ -104,20 +104,5 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             Assert.AreEqual(expectedSilentProcedure, viewModel.SilentProcedure);
         }
-
-        /// <summary>
-        /// Ensures the constructor of <see cref="RecordActionItemPartialItemViewModel"/> correctly sets the
-        /// <see cref="RecordActionItemPartialItemViewModel.Status"/> property.
-        /// </summary>
-        [TestMethod]
-        public void Constructor_ValidRecordActionItem_SetsStatus()
-        {
-            var validRecordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedStatus = validRecordActionItem.Status;
-
-            var viewModel = new RecordActionItemPartialItemViewModel(validRecordActionItem);
-
-            Assert.AreEqual(expectedStatus, viewModel.Status);
-        }
     }
 }

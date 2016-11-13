@@ -241,7 +241,6 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemDomainModelBuilder.cs" />
-    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateRecordActionItemStatusViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModel.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
@@ -1491,7 +1490,7 @@
     <Error Condition="!Exists('..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets'))" />
   </Target>
   <Import Project="..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets" Condition="Exists('..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets')" />
-  <Target Name="CleanupRazorGenerator"  AfterTargets="Clean">
+  <Target Name="CleanupRazorGenerator" AfterTargets="Clean">
     <!-- Remove obj folder -->
     <RemoveDir Directories="obj\CodeGen" />
   </Target>

@@ -139,12 +139,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
             = new List<RecordActionItem>();
 
         /// <summary>
-        /// Gets a value indicating whether all <see cref="RecordAction"/>s and <see cref="RecordActionItem"/>s have
-        /// been discussed.
+        /// Gets a value indicating whether all <see cref="RecordAction"/>s have been discussed.
         /// </summary>
-        public bool AllDiscussed =>
-            (RecordActions.Any(reportAction => reportAction.Discussed == false) ||
-             RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
+        public bool AllDiscussed => RecordActions.All(reportAction => reportAction.Discussed);
 
         /// <summary>
         /// Gets the next <see cref="BaseAction.Position"/> for a new action being added to

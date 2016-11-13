@@ -28,7 +28,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             Description = recordActionItem.Description;
             Deadline = recordActionItem.Deadline;
             SilentProcedure = recordActionItem.SilentProcedure;
-            Status = recordActionItem.Status;
             State = recordActionItem.State;
         }
 
@@ -60,11 +59,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         [DisplayName("Silent Procedure")]
         public bool SilentProcedure { get; private set; }
-
-        /// <summary>
-        /// Gets the current status of the item.
-        /// </summary>
-        public DiscussionStatus Status { get; private set; }
 
         /// <summary>
         /// Gets the current state of the item.

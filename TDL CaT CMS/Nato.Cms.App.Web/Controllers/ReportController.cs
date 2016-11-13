@@ -7,7 +7,6 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
@@ -459,23 +458,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Processes a request to update the <see cref="RecordActionItem.Status"/> of an existing
-        /// <see cref="RecordActionItem"/>.
-        /// </summary>
-        /// <param name="viewModel">Details of the item and status to update.</param>
-        /// <returns>Empty view with 200 status code on success.</returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
-        public EmptyResult UpdateRecordActionItemStatus(UpdateRecordActionItemStatusViewModel viewModel)
-        {
-            var recordActionItem = _recordActionItemService.Get(viewModel.Id);
-            _recordActionItemService.UpdateStatus(recordActionItem, viewModel.Status);
-
-            return new EmptyResult();
         }
 
         /// <summary>

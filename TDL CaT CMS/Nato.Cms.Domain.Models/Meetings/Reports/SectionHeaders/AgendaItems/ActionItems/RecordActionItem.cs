@@ -37,12 +37,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public virtual RecordAction RecordAction { get; set; }
 
         /// <summary>
-        /// Gets or sets the status of the item.
-        /// </summary>
-        public DiscussionStatus Status { get; set; }
-            = DiscussionStatus.NotDiscussed;
-
-        /// <summary>
         /// Gets or sets the <see cref="AgendaItemElementState"/> of the item.
         /// </summary>
         public AgendaItemElementState State { get; set; }
@@ -68,10 +62,5 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             State == AgendaItemElementState.Open
             && Deadline >= DateTimeOffset.UtcNow
             && Meeting.Status == MeetingStatus.Open;
-
-        /// <summary>
-        /// Gets a value indicating whether item has been discussed.
-        /// </summary>
-        public bool Discussed => Status == DiscussionStatus.Discussed;
     }
 }
