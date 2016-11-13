@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(null);
+                service.CreateCalendarEvent(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(_calendarEvent.Object);
+                service.CreateCalendarEvent(_calendarEvent.Object);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(_calendarEvent.Object);
+                service.CreateCalendarEvent(_calendarEvent.Object);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -170,7 +170,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             var service = new CalendarService(_calendarHandler.Object);
 
-            service.CreateEvent(_calendarEvent.Object);
+            service.CreateCalendarEvent(_calendarEvent.Object);
 
             _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
         }
@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.Date);
             _calendarEvent.Setup(mockEvent => mockEvent.EndTime).Returns(DateTime.UtcNow.Date);
 
-            service.CreateEvent(_calendarEvent.Object);
+            service.CreateCalendarEvent(_calendarEvent.Object);
 
             _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
         }
@@ -210,7 +210,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(_calendarEvent.Object);
+                service.CreateCalendarEvent(_calendarEvent.Object);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException modelInvalidException)

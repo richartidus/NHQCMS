@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Creates the calendar event.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to create.</param>
-        void CreateEvent(ICalendarEvent calendarEvent);
+        void CreateCalendarEvent(ICalendarEvent calendarEvent);
 
         /// <summary>
         /// Updates a calendar event.

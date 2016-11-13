@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// </summary>
         /// <param name="calendarEvent">Calendar event structure.</param>
         /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
-        public void CreateEvent(ICalendarEvent calendarEvent)
+        public void CreateCalendarEvent(ICalendarEvent calendarEvent)
         {
             if (calendarEvent == null)
             {
