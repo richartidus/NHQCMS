@@ -2,7 +2,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 {
     using System;
     using System.Data.Entity.Migrations;
-
+    
     public partial class AddDistributionList : DbMigration
     {
         public override void Up()
@@ -17,7 +17,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                     })
                 .PrimaryKey(t => t.Id)
                 .Index(t => t.Name, unique: true, name: "unique_Name");
-
+            
             CreateTable(
                 "dbo.DistributionListUsers",
                 c => new
@@ -30,9 +30,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.User", t => t.User_Id, cascadeDelete: true)
                 .Index(t => t.DistributionList_Id)
                 .Index(t => t.User_Id);
-
+            
         }
-
+        
         public override void Down()
         {
             DropForeignKey("dbo.DistributionListUsers", "User_Id", "dbo.User");
