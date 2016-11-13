@@ -67,7 +67,7 @@
         function bindEventHandlers() {
             /// <summary>Bind the event handlers for the form.</summary>
 
-            $(document).on('eventUpdated calendarEventCreated', "form", function () {
+            $(document).on('calendarEventUpdated calendarEventCreated calendarEventDeleted', "form", function () {
                 /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
 
                 natoCalendar.update();
