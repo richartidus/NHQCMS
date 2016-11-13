@@ -151,6 +151,16 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Deletes a <see cref="ListItem"/> from the SharePoint.
+        /// </summary>
+        /// <param name="item">Item to delete.</param>
+        public void DeleteListItem(ListItem item)
+        {
+            item.DeleteObject();
+            _sharePointContext.ExecuteQuery();
+        }
+
+        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
