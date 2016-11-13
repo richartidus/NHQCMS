@@ -169,13 +169,13 @@
     <Compile Include="Migrations\201611091145288_AddNatoWorkingStructure.Designer.cs">
       <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611100934343_AddOrganisationsToOfficeSymbol.cs" />
-    <Compile Include="Migrations\201611100934343_AddOrganisationsToOfficeSymbol.Designer.cs">
-      <DependentUpon>201611100934343_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201611101248435_AddDistributionList.cs" />
     <Compile Include="Migrations\201611101248435_AddDistributionList.Designer.cs">
       <DependentUpon>201611101248435_AddDistributionList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.cs" />
+    <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.Designer.cs">
+      <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -344,11 +344,11 @@
     <EmbeddedResource Include="Migrations\201611091145288_AddNatoWorkingStructure.resx">
       <DependentUpon>201611091145288_AddNatoWorkingStructure.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611100934343_AddOrganisationsToOfficeSymbol.resx">
-      <DependentUpon>201611100934343_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611101248435_AddDistributionList.resx">
       <DependentUpon>201611101248435_AddDistributionList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.resx">
+      <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

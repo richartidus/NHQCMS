@@ -2,7 +2,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 {
     using System;
     using System.Data.Entity.Migrations;
-
+    
     public partial class AddOrganisationsToOfficeSymbol : DbMigration
     {
         public override void Up()
@@ -19,10 +19,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.NatoBody", t => t.NatoBody_Id, cascadeDelete: true)
                 .Index(t => t.OfficeSymbol_Id)
                 .Index(t => t.NatoBody_Id);
-
+            
             AddColumn("dbo.OfficeSymbol", "IncludesNhqc3s", c => c.Boolean(nullable: false));
         }
-
+        
         public override void Down()
         {
             DropForeignKey("dbo.OfficeSymbolNatoBodies", "NatoBody_Id", "dbo.NatoBody");

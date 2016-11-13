@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201611100934343_AddOrganisationsToOfficeSymbol"; }
+            get { return "201611131542426_AddOrganisationsToOfficeSymbol"; }
         }
         
         string IMigrationMetadata.Source
