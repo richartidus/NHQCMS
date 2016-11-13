@@ -72,16 +72,16 @@
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in agendaAgendaItem.AgendaReferences.OrderBy(agendaReference => agendaReference.Position))
+                        @foreach (var agendaReference in agendaAgendaItem.AgendaReferences.OrderBy(agendaReference => agendaReference.Position))
                         {
                             var referenceClasses = "";
-                            if (reference.IsInitialRaising)
+                            if (agendaReference.IsInitialRaising)
                             {
                                 referenceClasses += " bold";
                             }
 
                             <li class="@referenceClasses">
-                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                @Html.ActionLink(agendaReference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = agendaReference.Revision.Id, original = false }, null)
                             </li>
                         }
                     </ol>
@@ -91,25 +91,25 @@
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in agendaAgendaItem.AgendaActions.OrderBy(agendaAction => agendaAction.Position))
+                        @foreach (var agendaAction in agendaAgendaItem.AgendaActions.OrderBy(agendaAction => agendaAction.Position))
                         {
-                            if (action.AgendaActionItem == null)
+                            if (agendaAction.AgendaActionItem == null)
                             {
                                 <li>
-                                    @action.Description
+                                    @agendaAction.Description
                                 </li>
                             }
                             else
                             {
-                                <li id="@action.AgendaActionItem.FormattedNumber">
-                                    Note the status of @WriteActionItemLink(action.AgendaActionItem)
+                                <li id="@agendaAction.AgendaActionItem.FormattedNumber">
+                                    Note the status of @WriteActionItemLink(agendaAction.AgendaActionItem)
 
                                     <p>
-                                        <span class="indent">&nbsp;</span>@action.AgendaActionItem.Description
+                                        <span class="indent">&nbsp;</span>@agendaAction.AgendaActionItem.Description
                                         <br />
-                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(action.AgendaActionItem)
+                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(agendaAction.AgendaActionItem)
                                         <br />
-                                        <span class="indent">&nbsp;</span>- @action.AgendaActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                        <span class="indent">&nbsp;</span>- @agendaAction.AgendaActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
                                     </p>
                                 </li>
                             }

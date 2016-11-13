@@ -289,7 +289,6 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriterSetUpParameters.cs" />
     <Compile Include="WordDocumentGeneration\Interfaces\IDocumentContentWriter.cs" />
     <Compile Include="WordDocumentGeneration\Interfaces\IDocumentStyler.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaReferenceWriter.cs" />

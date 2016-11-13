@@ -28,8 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     AgendaSectionHeaderWriter = new AgendaSectionHeaderWriter(),
                     AgendaAgendaItemWriter = new AgendaAgendaItemWriter(),
                     AgendaReferenceWriter = new AgendaReferenceWriter(wordDocument, withHyperlinks),
-                    AgendaActionWriter = new AgendaActionWriter(),
-                    AgendaActionItemWriter = new AgendaActionItemWriter(wordDocument, withHyperlinks)
+                    AgendaActionWriter = new AgendaActionWriter(wordDocument, withHyperlinks)
                 });
 
             var standardDocument = new AgendaWordDocument(documentName, wordDocument, styler, documentBodyWriter);

@@ -1,6 +1,5 @@
 ﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
@@ -31,10 +30,5 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// Gets or sets the writer to use for writing <see cref="AgendaAction"/>s.
         /// </summary>
         public IDocumentContentWriter<AgendaAction> AgendaActionWriter { get; set; }
-
-        /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="AgendaActionItem"/>s.
-        /// </summary>
-        public IDocumentContentWriter<AgendaActionItem> AgendaActionItemWriter { get; set; }
     }
 }

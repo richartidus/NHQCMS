@@ -38,11 +38,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         private readonly IDocumentContentWriter<AgendaAction> _agendaActionWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="AgendaActionItem"/>s.
-        /// </summary>
-        private readonly IDocumentContentWriter<AgendaActionItem> _agendaActionItemWriter;
-
-        /// <summary>
         /// Document that the Agenda will be written to.
         /// </summary>
         private WordprocessingDocumentFacade _wordDocument;
@@ -57,7 +52,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             _agendaAgendaItemWriter = setUpParameters.AgendaAgendaItemWriter;
             _agendaReferenceWriter = setUpParameters.AgendaReferenceWriter;
             _agendaActionWriter = setUpParameters.AgendaActionWriter;
-            _agendaActionItemWriter = setUpParameters.AgendaActionItemWriter;
         }
 
         /// <summary>
@@ -120,20 +114,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 WriteReferences(agendaAgendaItem.AgendaReferences);
             }
 
-            // Write the action/action items if available.
-            if (agendaAgendaItem.AgendaActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
+            // Write the actions if available.
+            if (agendaAgendaItem.AgendaActions.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actions:", StandardDocumentStyleInformation.ActionTitleStyleId));
 
-                if (agendaAgendaItem.AgendaActions.Any())
-                {
-                    WriteActions(agendaAgendaItem.AgendaActions);
-                }
-
-                if (agendaAgendaItem.AgendaActionItems.Any())
-                {
-                    WriteActionItems(agendaAgendaItem.AgendaActionItems);
-                }
+                WriteActions(agendaAgendaItem.AgendaActions);
             }
         }
 
@@ -164,23 +150,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             {
                 // Write the action.
                 var paragraphs = _agendaActionWriter.WriteParagraph(action);
-                foreach (var paragraph in paragraphs)
-                {
-                    _wordDocument.AppendParagraph(paragraph);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Writes the <see cref="AgendaActionItem"/>s to the document.
-        /// </summary>
-        /// <param name="agendaActionItems">The <see cref="AgendaActionItem"/> to write.</param>
-        private void WriteActionItems(IEnumerable<AgendaActionItem> agendaActionItems)
-        {
-            foreach (var agendaActionItem in agendaActionItems)
-            {
-                // Write the action item.
-                var paragraphs = _agendaActionItemWriter.WriteParagraph(agendaActionItem);
                 foreach (var paragraph in paragraphs)
                 {
                     _wordDocument.AppendParagraph(paragraph);
