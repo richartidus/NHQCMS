@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
 
             _viewModel = new UpdateChangeProposalDetailsViewModel()
             {
-                ChangeProposalId = 1,
+                DocumentId = 1,
                 Cir = true,
                 Ned = DateTime.UtcNow,
                 ClassificationId = 1,
@@ -130,10 +130,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
                 RevisionModels.GetValidRevision()
             };
 
-            _unitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<ChangeProposal>().Get(_viewModel.ChangeProposalId).Revisions)
+            _unitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<ChangeProposal>().Get(_viewModel.DocumentId).Revisions)
                 .Returns(revisions);
 
-            var updatedChangeProposal = _unitOfWork.Object.GetRepository<ChangeProposal>().Get(_viewModel.ChangeProposalId);
+            var updatedChangeProposal = _unitOfWork.Object.GetRepository<ChangeProposal>().Get(_viewModel.DocumentId);
             var expectedReleasability = _unitOfWork.Object.GetRepository<Releasability>().Get(_viewModel.ReleasabilityId);
             var expectedClassification = _unitOfWork.Object.GetRepository<Classification>().Get(_viewModel.ClassificationId);
             var domainModelBuilder = new UpdateChangeProposalDomainModelBuilder(_unitOfWork.Object, _releasabilityHelper);

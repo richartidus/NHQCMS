@@ -202,6 +202,7 @@
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DistributionListController.cs" />
+    <Compile Include="Controllers\DocumentUpdateController.cs" />
     <Compile Include="Controllers\LogsController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\OfficeSymbolController.cs" />
@@ -250,7 +251,13 @@
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Papers\UpdatePaperDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Papers\UpdatePaperDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Papers\UpdatePaperDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\ViewDto.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModelBuilder.cs" />
@@ -1121,9 +1128,9 @@
     <Content Include="Views\Report\_NewRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_CommentRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordReferenceModal.cshtml" />
-    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadata.cshtml" />
-    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
-    <Content Include="Views\DocumentMetadataModification\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataExistingRevision.cshtml" />
     <Content Include="Views\Calendar\Index.cshtml" />
     <Content Include="Views\Calendar\_AddCalendarEventModal.cshtml" />
     <Content Include="Views\Calendar\_ViewCalendarEventModal.cshtml" />
@@ -1132,6 +1139,9 @@
     <Content Include="Views\DistributionList\Index.cshtml" />
     <Content Include="Views\DistributionList\New.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\PeoplePickerViewModel.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperFirstRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Paper\_UpdatePaperExistingRevision.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\PeoplePickerItemViewModel.cshtml" />
     <Content Include="Views\DistributionList\Update.cshtml" />
     <Content Include="Views\DistributionList\Archive.cshtml" />

@@ -1,7 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals.UpdateChangeProposalDetailsViewModel
+﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers.UpdatePaperDetailsViewModel
 @{
     // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event binding.
-    const string formId = "updateChangeProposalDetailsModalForm";
+    const string formId = "updatePaperDetailsModalForm";
 
     var ajaxOptions = new AjaxOptions
     {
@@ -11,21 +11,21 @@
     };
 }
 
-@using (Ajax.BeginForm("UpdateChangeProposalDetails", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("UpdatePaperDetails", null, ajaxOptions, new { id = formId }))
 {
     @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.ChangeProposalId)
+    @Html.HiddenFor(model => model.DocumentId)
     @Html.HiddenFor(model => model.RevisionId)
 
     <div class="modal-body">
-        @Html.ValidationSummary(false, "Error updating Change Proposal details.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Error updating document details.", new { @class = "alert alert-danger" }, "strong")
         @if (Model.IsFirstRevision)
         {
-            { Html.RenderPartial("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadataFirstRevision.cshtml", Model);}
+            { Html.RenderPartial("~/Views/DocumentMetadataModification/Paper/_UpdatePaperFirstRevision.cshtml", Model); }
         }
         else
         {
-            { Html.RenderPartial("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadataExistingRevision.cshtml", Model); }
+            { Html.RenderPartial("~/Views/DocumentMetadataModification/Paper/_UpdatePaperExistingRevision.cshtml", Model); }
         }
     </div>
     <div class="modal-footer">
@@ -42,14 +42,6 @@
         var changeProposalDetailsHelper;
 
         $(function () {
-            changeProposalDetailsHelper = changeProposalDetails({
-                cirInput: $("#@Html.IdFor(model => model.Cir)"),
-                nedInput: $("#@Html.IdFor(model => model.Ned)"),
-                configurationItemInput: $("#@Html.IdFor(model => model.ConfigurationItemId)"),
-                configurationItemEditionInput: $("#@Html.IdFor(model => model.ConfigurationItemEditionId)"),
-                configurationItemEditionUrl: "@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")"
-            });
-
             /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
 
             $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
@@ -59,7 +51,6 @@
 
             $(releasabilityInput).change(onReleasabilityChange);
             onReleasabilityChange();
-            changeProposalDetailsHelper.onCirChange();
         });
 
         function onReleasabilityChange() {
