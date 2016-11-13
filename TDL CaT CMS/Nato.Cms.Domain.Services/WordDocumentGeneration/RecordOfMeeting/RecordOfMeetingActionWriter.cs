@@ -15,24 +15,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         /// <summary>
         /// Generate the <see cref="RecordAction"/> paragraphs.
         /// </summary>
-        /// <param name="reportAction">The <see cref="RecordAction"/> to use.</param>
+        /// <param name="recordAction">The <see cref="RecordAction"/> to use.</param>
         /// <returns>The <see cref="RecordAction"/> paragraphs.</returns>
-        public List<Paragraph> WriteParagraph(RecordAction reportAction)
+        public List<Paragraph> WriteParagraph(RecordAction recordAction)
         {
             var actionParagraphs = new List<Paragraph>();
 
             //// TODO: If action is related to action item, format description with actionees/deadline instead!
             // Add the action paragraph.
-            actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAction.Description, StandardDocumentStyleInformation.ActionBoldStyleId));
+            actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(recordAction.Description, StandardDocumentStyleInformation.ActionBoldStyleId));
 
             // Are there any comments for the action?
-            if (reportAction.Comments.Any())
+            if (recordAction.Comments.Any())
             {
                 // Add the default comment title.
-                actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportAction.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
+                actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {recordAction.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
 
                 // Add each comment paragraph.
-                foreach (var actionComment in reportAction.Comments)
+                foreach (var actionComment in recordAction.Comments)
                 {
                     // Is the comment related to an action item?
                     if (actionComment.RecordActionItem != null)

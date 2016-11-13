@@ -15,23 +15,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         /// <summary>
         /// Generate the <see cref="RecordAgendaItem"/> paragraphs.
         /// </summary>
-        /// <param name="reportAgendaItem">The <see cref="RecordAgendaItem"/> to use.</param>
+        /// <param name="recordAgendaItem">The <see cref="RecordAgendaItem"/> to use.</param>
         /// <returns>The <see cref="RecordAgendaItem"/> paragraphs.</returns>
-        public List<Paragraph> WriteParagraph(RecordAgendaItem reportAgendaItem)
+        public List<Paragraph> WriteParagraph(RecordAgendaItem recordAgendaItem)
         {
             var agendaItemParagraphs = new List<Paragraph>();
 
             // Add the agenda item paragraph.
-            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportAgendaItem.Name, StandardDocumentStyleInformation.AgendaItemStyleId));
+            agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(recordAgendaItem.Name, StandardDocumentStyleInformation.AgendaItemStyleId));
 
             // Are there any comments for the agenda item?
-            if (string.IsNullOrEmpty(reportAgendaItem.FreeText) == false)
+            if (string.IsNullOrEmpty(recordAgendaItem.FreeText) == false)
             {
                 // Add the default comment title.
-                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
+                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {recordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
 
                 // Split each comment paragraph, as these are numbered individually.
-                var freeTextParagraphs = reportAgendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
+                var freeTextParagraphs = recordAgendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
                 foreach (var paragraph in freeTextParagraphs)
                 {
                     // Add each comment paragaph, if its not empty.

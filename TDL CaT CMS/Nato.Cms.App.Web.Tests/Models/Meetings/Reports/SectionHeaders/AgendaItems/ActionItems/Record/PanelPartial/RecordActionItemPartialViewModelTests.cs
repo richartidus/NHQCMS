@@ -78,13 +78,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             const int expectedRecordActionItemId = 99999;
 
-            var reportAgendaItemWithActionItems = RecordAgendaItemModels.GetValidRecordAgendaItem();
-            reportAgendaItemWithActionItems.RecordActionItems = new List<RecordActionItem>
+            var recordAgendaItemWithActionItems = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItemWithActionItems.RecordActionItems = new List<RecordActionItem>
             {
                 RecordActionItemModels.GetValidRecordActionItem(expectedRecordActionItemId)
             };
 
-            var viewModel = new RecordActionItemPartialViewModel(reportAgendaItemWithActionItems);
+            var viewModel = new RecordActionItemPartialViewModel(recordAgendaItemWithActionItems);
 
             Assert.IsTrue(viewModel.RecordActionItems.Any(recordActionItemPartialItemViewModel =>
                 recordActionItemPartialItemViewModel.Id == expectedRecordActionItemId));

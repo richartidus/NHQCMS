@@ -141,7 +141,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         /// <summary>
         /// Gets a value indicating whether all <see cref="RecordAction"/>s have been discussed.
         /// </summary>
-        public bool AllDiscussed => RecordActions.All(reportAction => reportAction.Discussed);
+        public bool AllDiscussed => RecordActions.All(recordAction => recordAction.Discussed);
 
         /// <summary>
         /// Gets the next <see cref="BaseAction.Position"/> for a new action being added to

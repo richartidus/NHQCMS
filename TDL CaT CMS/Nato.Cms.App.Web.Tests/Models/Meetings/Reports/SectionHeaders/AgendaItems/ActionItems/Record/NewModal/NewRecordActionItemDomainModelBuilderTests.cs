@@ -113,13 +113,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Build_Valid_SetsNumber()
         {
             // Create a report agenda item and get the next expected number from it.
-            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
-            var expectedNumber = reportAgendaItem.RecordSectionHeader.Record.GetNextRecordActionItemNumber(
-                reportAgendaItem.RecordSectionHeader.Record.Meeting);
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            var expectedNumber = recordAgendaItem.RecordSectionHeader.Record.GetNextRecordActionItemNumber(
+                recordAgendaItem.RecordSectionHeader.Record.Meeting);
 
             // Create the view model and ensure the report agenda item created above is used.
             var viewModel = GetValidViewModel();
-            viewModel.RecordAgendaItemId = reportAgendaItem.Id;
+            viewModel.RecordAgendaItemId = recordAgendaItem.Id;
 
             // Build the domain model.
             var builder = GetBuilderWithMocks();

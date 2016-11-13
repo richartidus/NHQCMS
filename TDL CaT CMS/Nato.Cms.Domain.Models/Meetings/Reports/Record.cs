@@ -55,8 +55,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
             var nextActionItemNumber = StartingRecordActionItemNumber;
 
             var allRecordActionItems = RecordSectionHeaders
-                .SelectMany(reportSectionHeader => reportSectionHeader.RecordAgendaItems
-                    .SelectMany(reportAgendaItem => reportAgendaItem.RecordActionItems));
+                .SelectMany(recordSectionHeader => recordSectionHeader.RecordAgendaItems
+                    .SelectMany(recordAgendaItem => recordAgendaItem.RecordActionItems));
 
             var itemsRaisedAtSameMeeting = allRecordActionItems
                 .Where(recordActionItem => recordActionItem.GetMeetingRaisedAt().Id == meetingRaisingAt.Id)

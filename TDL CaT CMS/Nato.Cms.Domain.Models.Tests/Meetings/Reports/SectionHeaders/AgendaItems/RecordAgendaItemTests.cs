@@ -19,12 +19,12 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         public void AllDiscussed_NoneDiscussed_False()
         {
             // Arrange.
-            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
-            reportAgendaItem.RecordActions.Add(new RecordAction());
-            reportAgendaItem.RecordActions.Add(new RecordAction());
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItem.RecordActions.Add(new RecordAction());
+            recordAgendaItem.RecordActions.Add(new RecordAction());
 
             // Act.
-            var actual = reportAgendaItem.AllDiscussed;
+            var actual = recordAgendaItem.AllDiscussed;
 
             // Assert.
             Assert.IsFalse(actual);
@@ -38,12 +38,12 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         public void AllDiscussed_SomeDiscussed_False()
         {
             // Arrange.
-            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
-            reportAgendaItem.RecordActions.Add(new RecordAction());
-            reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItem.RecordActions.Add(new RecordAction());
+            recordAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
 
             // Act.
-            var actual = reportAgendaItem.AllDiscussed;
+            var actual = recordAgendaItem.AllDiscussed;
 
             // Assert.
             Assert.IsFalse(actual);
@@ -57,12 +57,12 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         public void AllDiscussed_AllDiscussed_True()
         {
             // Arrange.
-            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
-            reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
-            reportAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
+            recordAgendaItem.RecordActions.Add(new RecordAction { Status = DiscussionStatus.Discussed });
 
             // Act.
-            var actual = reportAgendaItem.AllDiscussed;
+            var actual = recordAgendaItem.AllDiscussed;
 
             // Assert.
             Assert.IsTrue(actual);
@@ -76,10 +76,10 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         public void AllDiscussed_NoRecordActions_True()
         {
             // Arrange.
-            var reportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
 
             // Act.
-            var actual = reportAgendaItem.AllDiscussed;
+            var actual = recordAgendaItem.AllDiscussed;
 
             // Assert.
             Assert.IsTrue(actual);

@@ -115,6 +115,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         /// <summary>
         /// Gets a value indicating whether all <see cref="RecordAgendaItem"/>s have been discussed.
         /// </summary>
-        public bool AllDiscussed => RecordAgendaItems.All(reportAgendaItem => reportAgendaItem.AllDiscussed);
+        public bool AllDiscussed => RecordAgendaItems.All(recordAgendaItem => recordAgendaItem.AllDiscussed);
     }
 }

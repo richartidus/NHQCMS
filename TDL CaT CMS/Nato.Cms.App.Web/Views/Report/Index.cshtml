@@ -89,10 +89,10 @@
 </script>
 <!--End templates for the Section Header-->
 <!--Template for the Agenda Item-->
-<script id="reportAgendaItemTemplate" type="application/html-template">
+<script id="recordAgendaItemTemplate" type="application/html-template">
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
 </script>
-<script id="reportAgendaItemMessageTemplate" type="application/html-template">
+<script id="recordAgendaItemMessageTemplate" type="application/html-template">
     <p class="text-warning">{{report-agenda-item-message}}</p>
 </script>
 <!--End Template for the Agenda Item-->
@@ -230,26 +230,26 @@
         <!--======================================================================================-->
         <!--             Contains all the DOM elements to do with the Agenda Item.                -->
         <!------------------------------------------------------------------------------------------>
-        <div id="reportAgendaItem" class="panel panel-default panel-warning">
+        <div id="recordAgendaItem" class="panel panel-default panel-warning">
             <div class="panel-heading">
                 <h3 class="panel-title">Agenda Item</h3>
             </div>
             <div class="panel-body">
 
-                <div id="reportAgendaItemTitle">
-                    <!--{Populated by the reportAgendaItemTemplate}-->
+                <div id="recordAgendaItemTitle">
+                    <!--{Populated by the recordAgendaItemTemplate}-->
                 </div>
-                <div id="reportAgendaItemDropDown" class="pull-left" hidden>
+                <div id="recordAgendaItemDropDown" class="pull-left" hidden>
                     <form class="form-inline">
                         <select id="dropDownAgenda" class="form-control ">
-                            <!--{Populated by the reportAgendaItemDropDownTemplate}-->
+                            <!--{Populated by the recordAgendaItemDropDownTemplate}-->
                         </select>
                         <button id="agendaItemUnDeleteButton" class="btn btn-danger btn-xs">Un-Delete</button>
                     </form>
                 </div>
-                <div id="reportAgendaItemButtons" class="pull-right">
-                    <button id="reportAgendaItemEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
-                    <button id="reportAgendaItemAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
+                <div id="recordAgendaItemButtons" class="pull-right">
+                    <button id="recordAgendaItemEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
+                    <button id="recordAgendaItemAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </div>
             </div>
 
@@ -386,7 +386,7 @@
 
         // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
-        $("#reportAgendaItem").hide();
+        $("#recordAgendaItem").hide();
         $("#agendaItemUnDeleteButton").hide();
         $("#sectionHeaderUnDeleteButton").hide();
 
@@ -598,7 +598,7 @@
         // [Edit pop-up Agenda Item Show]
         // When the "Edit" button for Agenda Item is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
-        $("#reportAgendaItemEditButton").on('click', function () {
+        $("#recordAgendaItemEditButton").on('click', function () {
             $("#agendaItemAddAgenda").hide();
             $("#agendaItemEditAgenda").show();
             UpdateEditAgendaItemData();
@@ -686,7 +686,7 @@
         // When the Section Header "Add" button is clicked, the "Edit" Section should be hidden and the
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
-        $("#reportAgendaItemAddButton").on('click', function () {
+        $("#recordAgendaItemAddButton").on('click', function () {
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").show();
             $("#newAgendaItem").focus();
@@ -854,7 +854,7 @@
             var sectionHeaderMessage = templateMessage
                 .replace("{{report-section-header-message}}", message);
             $("#reportSectionHeaderTitle").append(sectionHeaderMessage);
-            $("#reportAgendaItem").attr("hidden", "hidden");
+            $("#recordAgendaItem").attr("hidden", "hidden");
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
@@ -866,38 +866,38 @@
             $("#reportSectionHeaderDropDown").removeAttr("hidden");
             $("#reportSectionHeaderTitle").empty();
             $("#dropDownHeader").empty();
-            $("#reportAgendaItem").removeAttr("hidden");
+            $("#recordAgendaItem").removeAttr("hidden");
 
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers exist, then run this method to format the Section Header Section view.
         function AgendaItemsNonexistent(message) {
-            $("#reportAgendaItem").show();
-            $("#reportAgendaItemTitle").empty();
+            $("#recordAgendaItem").show();
+            $("#recordAgendaItemTitle").empty();
             $("#dropDownAgenda").empty();
-            $("#reportAgendaItem").removeClass("panel-success");
-            $("#reportAgendaItem").addClass("panel-warning");
-            $("#reportAgendaItemEditButton").attr("disabled", "disabled");
-            $("#reportAgendaItemDropDown").attr("hidden");
-            var templateMessage = $("#reportAgendaItemMessageTemplate").clone().html();
+            $("#recordAgendaItem").removeClass("panel-success");
+            $("#recordAgendaItem").addClass("panel-warning");
+            $("#recordAgendaItemEditButton").attr("disabled", "disabled");
+            $("#recordAgendaItemDropDown").attr("hidden");
+            var templateMessage = $("#recordAgendaItemMessageTemplate").clone().html();
             var sectionHeaderMessage = templateMessage
                 .replace("{{report-agenda-item-message}}", message);
-            $("#reportAgendaItemTitle").append(sectionHeaderMessage);
-            $("#reportAgendaItem").attr("hidden", "hidden");
+            $("#recordAgendaItemTitle").append(sectionHeaderMessage);
+            $("#recordAgendaItem").attr("hidden", "hidden");
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers DO NOT exist, then run this method to format the Section Header Section view.
         function AgendaItemsExist() {
-            $("#reportAgendaItem").show();
-            $("#reportAgendaItem").removeClass("panel-warning");
-            $("#reportAgendaItem").addClass("panel-success");
-            $("#reportAgendaItemEditButton").removeAttr("disabled");
-            $("#reportAgendaItemDropDown").removeAttr("hidden");
-            $("#reportAgendaItemTitle").empty();
+            $("#recordAgendaItem").show();
+            $("#recordAgendaItem").removeClass("panel-warning");
+            $("#recordAgendaItem").addClass("panel-success");
+            $("#recordAgendaItemEditButton").removeAttr("disabled");
+            $("#recordAgendaItemDropDown").removeAttr("hidden");
+            $("#recordAgendaItemTitle").empty();
             $("#dropDownAgenda").empty();
-            $("#reportAgendaItem").removeAttr("hidden");
+            $("#recordAgendaItem").removeAttr("hidden");
         };
 
         // [Save Section Header]
@@ -1058,7 +1058,7 @@
             StrikeSectionHeader(data);
         });
 
-        $("#reportAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
+        $("#recordAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
             event.preventDefault();
             var data = {
                 Id: $("#dropDownAgenda :selected").val(),
@@ -1223,7 +1223,7 @@
 
             var requestData = {
                 // Get the currently selected Agenda Item ID from the dropdown.
-                reportAgendaItemId: $('#dropDownAgenda').val()
+                recordAgendaItemId: $('#dropDownAgenda').val()
             }
 
             // Start the AJAX request to update the panel.
