@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             // Create the view model and ensure the report agenda item created above is used.
             var viewModel = GetValidViewModel();
-            viewModel.ReportAgendaItemId = reportAgendaItem.Id;
+            viewModel.RecordAgendaItemId = reportAgendaItem.Id;
 
             // Build the domain model.
             var builder = GetBuilderWithMocks();
@@ -136,12 +136,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="RecordActionItem.RecordAgendaItem"/> property.
         /// </summary>
         [TestMethod]
-        public void Build_Valid_SetsReportAgendaItem()
+        public void Build_Valid_SetsRecordAgendaItem()
         {
-            var expectedReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            var expectedRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
 
             var viewModel = GetValidViewModel();
-            viewModel.ReportAgendaItemId = expectedReportAgendaItem.Id;
+            viewModel.RecordAgendaItemId = expectedRecordAgendaItem.Id;
 
             var builder = GetBuilderWithMocks();
 
@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 .SetViewModel(viewModel)
                 .Build();
 
-            Assert.AreEqual(expectedReportAgendaItem, recordActionItem.RecordAgendaItem);
+            Assert.AreEqual(expectedRecordAgendaItem, recordActionItem.RecordAgendaItem);
         }
 
         /// <summary>
@@ -263,7 +263,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             return new NewRecordActionItemViewModel
             {
-                ReportAgendaItemId = RecordAgendaItemModels.GetValidRecordAgendaItem().Id,
+                RecordAgendaItemId = RecordAgendaItemModels.GetValidRecordAgendaItem().Id,
                 RecordActionId = RecordActionModels.GetValidRecordAction().Id,
                 Description = "Test Action",
                 Deadline = DateTimeOffset.UtcNow.AddDays(1),

@@ -1,19 +1,19 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Filters.GroupResolver
 {
     /// <summary>
-    /// Gets the <see cref="Group"/> from a <see cref="RecordAgendaItem"/>.
+    /// Gets the <see cref="Group"/> from a <see cref="RecordReference"/>.
     /// </summary>
-    internal class ReportAgendaItemResolver : BaseGroupResolver
+    internal class RecordReferenceResolver : BaseGroupResolver
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportAgendaItemResolver"/> class.
+        /// Initializes a new instance of the <see cref="RecordReferenceResolver"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use when resolving <see cref="Group"/> from database.</param>
-        public ReportAgendaItemResolver(UnitOfWork unitOfWork)
+        public RecordReferenceResolver(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }
@@ -25,8 +25,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var reportAgendaItem = UnitOfWork.GetRepository<RecordAgendaItem>().Get(sourceObjectId);
-            return reportAgendaItem.RecordSectionHeader.Record.Meeting.Group;
+            var reportReference = UnitOfWork.GetRepository<RecordReference>().Get(sourceObjectId);
+            return reportReference.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Group;
         }
     }
 }

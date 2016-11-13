@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// Ensures that <see cref="RecordActionItem.RecordAgendaItem"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
-        public void ReportAgendaItem_Valid_Stores()
+        public void RecordAgendaItem_Valid_Stores()
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
             var expectedAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();

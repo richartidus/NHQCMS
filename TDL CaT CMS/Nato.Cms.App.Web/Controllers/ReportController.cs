@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with <see cref="RecordAgendaItem"/> entities.
         /// </summary>
-        private readonly ReportAgendaItemService _reportAgendaItemService;
+        private readonly RecordAgendaItemService _reportAgendaItemService;
 
         /// <summary>
         /// Service to use when working with <see cref="RecordReference"/> entities.
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _reportAgendaItemService = new RecordAgendaItemService(unitOfWork);
             _recordReferenceService = new RecordReferenceService(unitOfWork);
             _recordActionService = new RecordActionService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
@@ -136,7 +136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populated partial view of <see cref="RecordReference"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult RecordReferencePanel(int recordAgendaItemId)
         {
             var viewModel = new RecordReferencePartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns><see cref="RecordReferencePanel"/> with updated positions.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.ReportReferenceId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.RecordReferenceId)]
         public PartialViewResult SwapRecordReferencePositions(int referenceAId, int referenceBId)
         {
             var referenceA = _recordReferenceService.Get(referenceAId);
@@ -170,7 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="RecordReference"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult NewRecordReferenceModal(int recordAgendaItemId)
         {
             var viewModel = new NewRecordReferenceViewModelBuilder(UnitOfWork)
@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult NewRecordReferenceModal(NewRecordReferenceViewModel viewModel)
         {
             var result = default(PartialViewResult);
@@ -220,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
         {
             var result = default(ActionResult);
@@ -258,7 +258,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="RecordReference"/> to comment on.</param>
         /// <returns>Modal contents with form to comment on a <see cref="RecordReference"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportReferenceId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordReferenceId)]
         public PartialViewResult CommentRecordReferenceModal(int id)
         {
             var viewModel = new CommentRecordReferenceViewModel(_recordReferenceService.Get(id));
@@ -272,7 +272,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordReferenceId)]
         public PartialViewResult CommentRecordReferenceModal(CommentRecordReferenceViewModel viewModel)
         {
             var result = default(PartialViewResult);
@@ -302,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="RecordReference"/> to update.</param>
         /// <returns>Modal contents with form to update a <see cref="RecordReference"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportReferenceId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordReferenceId)]
         public PartialViewResult UpdateRecordReferenceModal(int id)
         {
             var viewModel = new UpdateRecordReferenceViewModel(_recordReferenceService.Get(id));
@@ -316,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportReferenceId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordReferenceId)]
         public PartialViewResult UpdateRecordReferenceModal(UpdateRecordReferenceViewModel viewModel)
         {
             var result = default(PartialViewResult);
@@ -349,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populated partial view of <see cref="RecordActionItem"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult RecordActionItemPanel(int reportAgendaItemId)
         {
             var viewModel = new RecordActionItemPartialViewModel(
@@ -366,11 +366,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="RecordActionItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult NewRecordActionItemModal(int reportAgendaItemId)
         {
             var viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
-                .SetReportAgendaItem(_reportAgendaItemService.Get(reportAgendaItemId))
+                .SetRecordAgendaItem(_reportAgendaItemService.Get(reportAgendaItemId))
                 .Build();
 
             return PartialView("_NewRecordActionItemModal", viewModel);
@@ -383,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult NewRecordActionItemModal(NewRecordActionItemViewModel viewModel)
         {
             var result = default(PartialViewResult);
@@ -469,7 +469,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populated partial view of <see cref="RecordAction"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult RecordActionPanel(int recordAgendaItemId)
         {
             var viewModel = new RecordActionPartialViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
@@ -608,7 +608,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="RecordAction"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult NewRecordActionModal(int recordAgendaItemId)
         {
             var viewModel = new NewRecordActionViewModel(_reportAgendaItemService.Get(recordAgendaItemId));
@@ -622,7 +622,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "RecordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
         public PartialViewResult NewRecordActionModal(NewRecordActionViewModel viewModel)
         {
             var result = default(PartialViewResult);
@@ -677,7 +677,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportAgendaItemViewModel">Data from the view, this is converted to a Domain Model.</param>
         /// <returns>Returns a JSON result containing the successfulness of the transaction</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", ResolverIdSource.ReportSectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", ResolverIdSource.RecordSectionHeaderId)]
         public JsonResult SaveReportAgendaItem(ReportAgendaItemViewModel reportAgendaItemViewModel)
         {
             return SaveAgendaItem(reportAgendaItemViewModel);
@@ -880,7 +880,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Id of the Section Header from the view.</param>
         /// <returns>List of View Model Agenda Items.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportSectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordSectionHeaderId)]
         public JsonResult GetAgendaItems(ReportSectionHeaderViewModel viewModel)
         {
             var agendaItems = default(IEnumerable<ReportAgendaItemViewModel>);
@@ -931,7 +931,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordAgendaItemId)]
         public JsonResult StrikeAgendaItem(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -1081,7 +1081,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"></param>
         /// <returns></returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportSectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordSectionHeaderId)]
         public JsonResult StrikeSectionHeader(StrikeThroughViewModel viewModel)
         {
             var returnable = new SaveResultViewModel();
@@ -1136,7 +1136,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportSectionHeaderId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordSectionHeaderId)]
         public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();
@@ -1163,7 +1163,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
         /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordAgendaItemId)]
         public JsonResult AddMeetingAgendaItemToNextAgenda(int id, bool set)
         {
             var saveResult = new SaveResultViewModel();

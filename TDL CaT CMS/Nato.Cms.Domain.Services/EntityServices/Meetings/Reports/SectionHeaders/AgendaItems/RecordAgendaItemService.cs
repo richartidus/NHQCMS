@@ -6,13 +6,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="RecordAgendaItem"/> entities.
     /// </summary>
-    public class ReportAgendaItemService : BaseDbEntityService<RecordAgendaItem>
+    public class RecordAgendaItemService : BaseDbEntityService<RecordAgendaItem>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportAgendaItemService"/> class.
+        /// Initializes a new instance of the <see cref="RecordAgendaItemService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public ReportAgendaItemService(UnitOfWork unitOfWork)
+        public RecordAgendaItemService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }

@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="RecordActionItem"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullReportAgendaItem_Throws()
+        public void Constructor_NullRecordAgendaItem_Throws()
         {
             try
             {

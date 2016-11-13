@@ -34,8 +34,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
             {
                 case ResolverIdSource.AccountId:
                     return new AccountResolver(_unitOfWork);
-                case ResolverIdSource.AgendaItemId:
-                    return new AgendaItemResolver(_unitOfWork);
+                case ResolverIdSource.AgendaAgendaItemId:
+                    return new AgendaAgendaItemResolver(_unitOfWork);
                 case ResolverIdSource.AgendaReferenceId:
                     return new AgendaReferenceResolver(_unitOfWork);
                 case ResolverIdSource.BaseActionId:
@@ -59,17 +59,17 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                 case ResolverIdSource.MovementId:
                     return new MovementResolver(_unitOfWork);
                 case ResolverIdSource.ReportId:
-                    return new ReportResolver(_unitOfWork);
-                case ResolverIdSource.ReportAgendaItemId:
-                    return new ReportAgendaItemResolver(_unitOfWork);
-                case ResolverIdSource.ReportReferenceId:
-                    return new ReportReferenceResolver(_unitOfWork);
-                case ResolverIdSource.ReportSectionHeaderId:
-                    return new ReportSectionHeaderResolver(_unitOfWork);
+                    return new RecordResolver(_unitOfWork);
+                case ResolverIdSource.RecordAgendaItemId:
+                    return new RecordAgendaItemResolver(_unitOfWork);
+                case ResolverIdSource.RecordReferenceId:
+                    return new RecordReferenceResolver(_unitOfWork);
+                case ResolverIdSource.RecordSectionHeaderId:
+                    return new RecordSectionHeaderResolver(_unitOfWork);
                 case ResolverIdSource.RevisionId:
                     return new RevisionResolver(_unitOfWork);
-                case ResolverIdSource.SectionHeaderId:
-                    return new SectionHeaderResolver(_unitOfWork);
+                case ResolverIdSource.AgendaSectionHeaderId:
+                    return new AgendaSectionHeaderResolver(_unitOfWork);
                 case ResolverIdSource.VotingPeriodId:
                     return new VotingPeriodResolver(_unitOfWork);
 

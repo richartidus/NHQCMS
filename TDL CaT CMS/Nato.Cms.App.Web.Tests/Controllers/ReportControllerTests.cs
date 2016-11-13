@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
             var expected =
-                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportId\":0,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportAgendaItem\":null}]";
+                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportId\":0,\"IsDeleted\":false,\"NextAgenda\":false}]";
 
             Assert.AreEqual(expected, actual);
         }
@@ -222,7 +222,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 recordSectionHeader
             };
 
-            var listOfReportAgendaItems = new List<RecordAgendaItem>
+            var listOfRecordAgendaItems = new List<RecordAgendaItem>
             {
                 new RecordAgendaItem(3)
                 {
@@ -240,13 +240,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 RepositoryMockingHelpers
                     .GetMockedRepositoryWithSamples<GenericRepository<RecordSectionHeader>, RecordSectionHeader>(
                         listOfReportSectionHeaders);
-            var mockReportAgendaItems =
+            var mockRecordAgendaItems =
                 RepositoryMockingHelpers
                     .GetMockedRepositoryWithSamples<GenericRepository<RecordAgendaItem>, RecordAgendaItem>(
-                        listOfReportAgendaItems);
+                        listOfRecordAgendaItems);
 
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
-            mockFacade.RegisterMockRepository(mockReportAgendaItems.Object);
+            mockFacade.RegisterMockRepository(mockRecordAgendaItems.Object);
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
                 mockFacade.Object,
@@ -254,7 +254,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var actual = json.Serialize(controller.GetAgendaItems(reportSectionHeaderViewModel).Data);
             var expected =
-                "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"SectionHeaderId\":2,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportReference\":null,\"ReportActions\":null}]";
+                "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"SectionHeaderId\":2,\"IsDeleted\":false,\"NextAgenda\":false}]";
 
             Assert.AreEqual(expected, actual);
         }

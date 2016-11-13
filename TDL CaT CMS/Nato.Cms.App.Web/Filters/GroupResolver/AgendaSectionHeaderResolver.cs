@@ -7,13 +7,13 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
     /// <summary>
     /// Gets the <see cref="Group"/> from a <see cref="AgendaSectionHeader"/>.
     /// </summary>
-    internal class SectionHeaderResolver : BaseGroupResolver
+    internal class AgendaSectionHeaderResolver : BaseGroupResolver
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SectionHeaderResolver"/> class.
+        /// Initializes a new instance of the <see cref="AgendaSectionHeaderResolver"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use when resolving <see cref="Group"/> from database.</param>
-        public SectionHeaderResolver(UnitOfWork unitOfWork)
+        public AgendaSectionHeaderResolver(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }

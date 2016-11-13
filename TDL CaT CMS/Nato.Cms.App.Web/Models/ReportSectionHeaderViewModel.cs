@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// This View-Model is used when transferring data from one model to another.
@@ -41,10 +39,5 @@ namespace Nato.Cms.App.Web.Models
         /// Whether or not the Agenda Item should be added to the next agenda.
         /// </summary>
         public bool NextAgenda { get; set; }
-
-        /// <summary>
-        /// A list of all the Agenda Items that belong to this given Section Header.
-        /// </summary>
-        public IEnumerable<ReportAgendaItemViewModel> ReportAgendaItem { get; set; }
     }
 }

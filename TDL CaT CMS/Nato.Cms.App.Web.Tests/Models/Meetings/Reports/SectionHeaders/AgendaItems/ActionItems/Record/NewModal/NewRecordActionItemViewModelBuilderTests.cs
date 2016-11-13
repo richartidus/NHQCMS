@@ -4,7 +4,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories;
@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             }
             catch (BuilderException exception)
             {
-                Assert.AreEqual(nameof(NewRecordActionItemViewModelBuilder.SetReportAgendaItem), exception.ParamName);
+                Assert.AreEqual(nameof(NewRecordActionItemViewModelBuilder.SetRecordAgendaItem), exception.ParamName);
             }
         }
 
@@ -63,11 +63,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_ExistingViewModel_Updates()
         {
-            var targetReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            var targetRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             var existingModel = new NewRecordActionItemViewModel
             {
                 Description = "Test Action",
-                ReportAgendaItemId = targetReportAgendaItem.Id
+                RecordAgendaItemId = targetRecordAgendaItem.Id
             };
 
             var returnedModel = GetBuilderWithMocks()
@@ -79,20 +79,20 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> returns a view model with the
-        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/> property set to the Id of the provided
-        /// <see cref="ReportAgendaItem"/>.
+        /// <see cref="NewRecordActionItemViewModel.RecordAgendaItemId"/> property set to the Id of the provided
+        /// <see cref="RecordAgendaItem"/>.
         /// </summary>
         [TestMethod]
-        public void Build_Valid_SetsReportAgendaItemId()
+        public void Build_Valid_SetsRecordAgendaItemId()
         {
-            var expectedReportAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            var expectedRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
-                .SetReportAgendaItem(expectedReportAgendaItem)
+                .SetRecordAgendaItem(expectedRecordAgendaItem)
                 .Build();
 
-            Assert.AreEqual(expectedReportAgendaItem.Id, returnedModel.ReportAgendaItemId);
+            Assert.AreEqual(expectedRecordAgendaItem.Id, returnedModel.RecordAgendaItemId);
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
-                .SetReportAgendaItem(RecordAgendaItemModels.GetValidRecordAgendaItem())
+                .SetRecordAgendaItem(RecordAgendaItemModels.GetValidRecordAgendaItem())
                 .Build();
 
             // Ensure included actionees are set.

@@ -7,26 +7,26 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial
 {
     /// <summary>
-    /// View model for the partial to manage <see cref="RecordActionItem"/> within a <see cref="Report"/>.
+    /// View model for the partial to manage <see cref="RecordActionItem"/> within a <see cref="Record"/>.
     /// </summary>
     public class RecordActionItemPartialViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordActionItemPartialViewModel"/> class.
         /// </summary>
-        /// <param name="reportAgendaItem">The parent item that the <see cref="RecordActionItem"/> belong to.</param>
-        public RecordActionItemPartialViewModel(RecordAgendaItem reportAgendaItem)
+        /// <param name="recordAgendaItem">The parent item that the <see cref="RecordActionItem"/> belong to.</param>
+        public RecordActionItemPartialViewModel(RecordAgendaItem recordAgendaItem)
         {
-            if (reportAgendaItem == null)
+            if (recordAgendaItem == null)
             {
-                throw new ArgumentNullException(nameof(reportAgendaItem));
+                throw new ArgumentNullException(nameof(recordAgendaItem));
             }
 
-            ReportAgendaItemId = reportAgendaItem.Id;
+            RecordAgendaItemId = recordAgendaItem.Id;
 
-            if (reportAgendaItem.RecordActionItems != null)
+            if (recordAgendaItem.RecordActionItems != null)
             {
-                RecordActionItems = reportAgendaItem.RecordActionItems
+                RecordActionItems = recordAgendaItem.RecordActionItems
                     .Select(recordActionItem => new RecordActionItemPartialItemViewModel(recordActionItem));
             }
         }
@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the database ID of the parent <see cref="RecordAgendaItem"/>.
         /// </summary>
-        public int ReportAgendaItemId { get; private set; }
+        public int RecordAgendaItemId { get; private set; }
 
         /// <summary>
         /// Gets the list of view models that represent the list of <see cref="RecordActionItem"/> that belong to the

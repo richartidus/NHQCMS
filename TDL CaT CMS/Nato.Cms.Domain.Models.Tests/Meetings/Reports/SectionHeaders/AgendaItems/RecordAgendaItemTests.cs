@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
     /// Unit tests for the <see cref="RecordAgendaItem"/> domain model.
     /// </summary>
     [TestClass]
-    public class ReportAgendaItemTests
+    public class RecordAgendaItemTests
     {
         /// <summary>
         /// Ensures that when no <see cref="RecordAction"/>s have been discussed,

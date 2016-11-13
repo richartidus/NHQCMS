@@ -1,19 +1,19 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Filters.GroupResolver
 {
     /// <summary>
-    /// Gets the <see cref="Group"/> from a <see cref="RecordSectionHeader"/>.
+    /// Gets the <see cref="Group"/> from a <see cref="Record"/>.
     /// </summary>
-    internal class ReportSectionHeaderResolver : BaseGroupResolver
+    internal class RecordResolver : BaseGroupResolver
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportSectionHeaderResolver"/> class.
+        /// Initializes a new instance of the <see cref="RecordResolver"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use when resolving <see cref="Group"/> from database.</param>
-        public ReportSectionHeaderResolver(UnitOfWork unitOfWork)
+        public RecordResolver(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }
@@ -25,8 +25,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var reportSectionHeader = UnitOfWork.GetRepository<RecordSectionHeader>().Get(sourceObjectId);
-            return reportSectionHeader.Record.Meeting.Group;
+            var report = UnitOfWork.GetRepository<Record>().Get(sourceObjectId);
+            return report.Meeting.Group;
         }
     }
 }

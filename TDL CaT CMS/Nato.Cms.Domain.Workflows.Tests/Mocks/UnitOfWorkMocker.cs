@@ -532,7 +532,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         }
 
         /// <summary>
-        /// Creates a mock <see cref="GenericRepository{ReportAgendaItem}"/> repository with samples.
+        /// Creates a mock <see cref="GenericRepository{RecordAgendaItem}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
         public static Mock<GenericRepository<RecordAgendaItem>> MockRecordAgendaItemSetup()

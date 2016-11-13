@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// <see cref="RecordAgendaItem"/> the item is being raised against.
         /// </summary>
-        private RecordAgendaItem _reportAgendaItem;
+        private RecordAgendaItem _recordAgendaItem;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NewRecordActionItemViewModelBuilder"/> class.
@@ -36,20 +36,20 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the <see cref="Meeting"/> that the <see cref="RecordActionItem"/> will be associated with.
         /// </summary>
-        protected override Meeting Meeting => _reportAgendaItem.RecordSectionHeader.Record.Meeting;
+        protected override Meeting Meeting => _recordAgendaItem.RecordSectionHeader.Record.Meeting;
 
         /// <summary>
         /// Sets the <see cref="RecordAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
         /// </summary>
-        /// <param name="reportAgendaItem"><see cref="RecordAgendaItem"/> being raised against.</param>
+        /// <param name="recordAgendaItem"><see cref="RecordAgendaItem"/> being raised against.</param>
         /// <returns>This builder.</returns>
         /// <remarks>
         /// Setting the agenda item is optional if using <see cref="SetViewModel"/> (it will be set using the value of
-        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/>).
+        /// <see cref="NewRecordActionItemViewModel.RecordAgendaItemId"/>).
         /// </remarks>
-        public NewRecordActionItemViewModelBuilder SetReportAgendaItem(RecordAgendaItem reportAgendaItem)
+        public NewRecordActionItemViewModelBuilder SetRecordAgendaItem(RecordAgendaItem recordAgendaItem)
         {
-            _reportAgendaItem = reportAgendaItem;
+            _recordAgendaItem = recordAgendaItem;
             return this;
         }
 
@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public NewRecordActionItemViewModelBuilder SetViewModel(NewRecordActionItemViewModel viewModel)
         {
             _viewModel = viewModel;
-            SetReportAgendaItem(UnitOfWork.GetRepository<RecordAgendaItem>().Get(_viewModel.ReportAgendaItemId));
+            SetRecordAgendaItem(UnitOfWork.GetRepository<RecordAgendaItem>().Get(_viewModel.RecordAgendaItemId));
 
             return this;
         }
@@ -81,8 +81,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 _viewModel = new NewRecordActionItemViewModel();
             }
 
-            _viewModel.ReportAgendaItemId = _reportAgendaItem.Id;
-            _viewModel.AvailableRecordActions = new SelectList(_reportAgendaItem.RecordActions, "Id", "Description");
+            _viewModel.RecordAgendaItemId = _recordAgendaItem.Id;
+            _viewModel.AvailableRecordActions = new SelectList(_recordAgendaItem.RecordActions, "Id", "Description");
             PopulateActionees();
 
             return _viewModel;
@@ -111,11 +111,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         private void Validate()
         {
-            if (_reportAgendaItem == null)
+            if (_recordAgendaItem == null)
             {
                 throw new BuilderException(
-                    $"{nameof(SetReportAgendaItem)} not called or set to null.",
-                    nameof(SetReportAgendaItem));
+                    $"{nameof(SetRecordAgendaItem)} not called or set to null.",
+                    nameof(SetRecordAgendaItem));
             }
         }
     }
