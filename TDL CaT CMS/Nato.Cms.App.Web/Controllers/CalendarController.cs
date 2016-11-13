@@ -109,7 +109,11 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult DeleteCalendarEvent(int id)
         {
-            throw new NotImplementedException();
+            var calendarEvent = _calendarService.GetCalendarEvent(id, CalendarEventScope.Calendar, GetCurrentUser());
+
+            _calendarService.DeleteCalendarEvent(calendarEvent, GetCurrentUser());
+
+            return default(PartialViewResult);
         }
 
         /// <summary>
