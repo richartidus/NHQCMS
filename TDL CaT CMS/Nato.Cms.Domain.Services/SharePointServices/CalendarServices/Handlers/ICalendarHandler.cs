@@ -22,8 +22,16 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         void UpdateEvent(ICalendarEvent calendarEvent);
 
         /// <summary>
+        /// Deletes the calendar event.
+        /// </summary>
+        /// <param name="calendarEvent">The calendar event to delete.</param>
+        void DeleteEvent(ICalendarEvent calendarEvent);
+
+        /// <summary>
         /// Retrieves all of the events within a calendar.
         /// </summary>
+        /// <param name="fromDate">The from date to retrieve the events from.</param>
+        /// <param name="toDate">The to date to retrive the events to.</param>
         /// <returns>All of the <see cref="ICalendarEvent"/> entities within a calendar.</returns>
         IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate);
 
