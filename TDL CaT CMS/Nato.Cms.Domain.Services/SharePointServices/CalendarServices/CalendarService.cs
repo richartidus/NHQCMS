@@ -134,7 +134,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         {
             if (calendarEvent == null)
             {
-                throw new ArgumentNullException(nameof(calendarEvent), "Calendar EVent cannot be null.");
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
+            }
+
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
             }
 
             if (calendarEvent.UserCanModify(user) == false)
