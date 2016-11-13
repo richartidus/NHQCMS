@@ -126,6 +126,31 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Deletes the provided <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar Event to delete.</param>
+        /// <param name="user">User performing the delete action.</param>
+        public void DeleteCalendarEvent(ICalendarEvent calendarEvent, User user)
+        {
+            if (calendarEvent == null)
+            {
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar EVent cannot be null.");
+            }
+
+            if (calendarEvent.UserCanModify(user) == false)
+            {
+                throw new CalendarAccessDeniedException("User cannot delete event.");
+            }
+
+            if (calendarEvent.EventScope == CalendarEventScope.Meeting)
+            {
+                throw new CalendarAccessDeniedException("Cannot delete a meeting event.");
+            }
+
+            _calendarHandler.DeleteEvent(calendarEvent);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">The user to retrieve the events for.</param>
