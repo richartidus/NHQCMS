@@ -54,8 +54,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     RecordOfMeetingSectionHeaderWriter = new RecordOfMeetingSectionHeaderWriter(),
                     RecordOfMeetingAgendaItemWriter = new RecordOfMeetingAgendaItemWriter(),
                     RecordOfMeetingReferenceWriter = new RecordOfMeetingReferenceWriter(wordDocument, withHyperlinks),
-                    RecordOfMeetingActionWriter = new RecordOfMeetingActionWriter(),
-                    RecordOfMeetingActionItemWriter = new RecordOfMeetingActionItemWriter(wordDocument, withHyperlinks)
+                    RecordOfMeetingActionWriter = new RecordOfMeetingActionWriter(wordDocument, withHyperlinks)
                 });
 
             var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, styler, documentBodyWriter);

@@ -303,7 +303,6 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingReferenceWriter.cs" />

@@ -31,7 +31,7 @@
     <span>@Html.Raw($"{Model.Meeting.Group.Name} Action Item {actionItemLink}")</span>
 }
 
-@helper WriteActionItemActionees(RecordActionItem recordActionItem)
+@helper WriteActionItemActionees(BaseActionItem recordActionItem)
 {
     var actionees = "Nations and SCs";
     if (recordActionItem.IncludeAllActionees == false)
@@ -144,23 +144,23 @@
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in recordAgendaItem.RecordReferences.OrderBy(reportReference => reportReference.Position))
+                        @foreach (var recordReference in recordAgendaItem.RecordReferences.OrderBy(recordReference => recordReference.Position))
                         {
                             var referenceClasses = "";
-                            if (reference.State == AgendaItemElementState.Closed)
+                            if (recordReference.State == AgendaItemElementState.Closed)
                             {
                                 referenceClasses += $" {DiscussedCssClass}";
                             }
-                            if (reference.IsInitialRaising)
+                            if (recordReference.IsInitialRaising)
                             {
                                 referenceClasses += $" {BoldCssClass}";
                             }
 
                             <li class="@referenceClasses">
-                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                @Html.ActionLink(recordReference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = recordReference.Revision.Id, original = false }, null)
                             </li>
 
-                            @WriteComments(reference.Comments)
+                            @WriteComments(recordReference.Comments)
                         }
                     </ol>
                 }
@@ -169,58 +169,58 @@
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in recordAgendaItem.RecordActions.OrderBy(recordAction => recordAction.Position))
+                        @foreach (var recordAction in recordAgendaItem.RecordActions.OrderBy(recordAction => recordAction.Position))
                         {
                             var actionClasses = BoldCssClass;
-                            if (action.Discussed)
+                            if (recordAction.Discussed)
                             {
                                 actionClasses += $" {DiscussedCssClass}";
                             }
-                            if (action.Status == DiscussionStatus.ToBeRevisited)
+                            if (recordAction.Status == DiscussionStatus.ToBeRevisited)
                             {
                                 actionClasses += $" {RevisitedCssClass}";
                             }
-                            if (action.State == AgendaItemElementState.Closed)
+                            if (recordAction.State == AgendaItemElementState.Closed)
                             {
-                                actionClasses += " deleted";
+                                actionClasses += $" {DeletedCssClass}";
                             }
 
-                            if (action.RecordActionItem == null)
+                            if (recordAction.RecordActionItem == null)
                             {
                                 <li class="@actionClasses">
-                                    @action.Description
+                                    @recordAction.Description
                                 </li>
                             }
                             else
                             {
-                                <li id="@action.RecordActionItem.FormattedNumber" class="@actionClasses">
-                                    Note the status of @WriteActionItemLink(action.RecordActionItem)
+                                <li id="@recordAction.RecordActionItem.FormattedNumber" class="@actionClasses">
+                                    Note the status of @WriteActionItemLink(recordAction.RecordActionItem)
 
                                     <p>
-                                        <span class="indent">&nbsp;</span>@action.RecordActionItem.Description
+                                        <span class="indent">&nbsp;</span>@recordAction.RecordActionItem.CarriedOverFrom.Description
                                         <br />
-                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(action.RecordActionItem)
+                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(recordAction.RecordActionItem.CarriedOverFrom)
                                         <br />
-                                        <span class="indent">&nbsp;</span>- @action.RecordActionItem.CarriedOverFrom.Deadline.Date.ToString("dd-MMM-yyyy")
+                                        <span class="indent">&nbsp;</span>- @recordAction.RecordActionItem.CarriedOverFrom.Deadline.Date.ToString("dd-MMM-yyyy")
                                     </p>
                                 </li>
                             }
 
                             // Has the action been discussed and has an associated to action item that is still open? If so then this action item is being retained.
-                            var actionItemRetained = action.Discussed && action.RecordActionItem != null && action.RecordActionItem.State == AgendaItemElementState.Open;
+                            var actionItemRetained = recordAction.Discussed && recordAction.RecordActionItem != null && recordAction.RecordActionItem.State == AgendaItemElementState.Open;
 
                             // Do we have any comments, or has the action been discussed, is associated to action item, and it is still open after being discussed.
-                            if (action.Comments.Any() || actionItemRetained)
+                            if (recordAction.Comments.Any() || actionItemRetained)
                             {
                                 <p>The @Model.Meeting.Group.Name:</p>
 
-                                foreach (var actionComment in action.Comments)
+                                foreach (var actionComment in recordAction.Comments)
                                 {
                                     // Is the comment related to an action item?
                                     if (actionComment.RecordActionItem != null)
                                     {
+                                        // Generate pre and post fixes for the action item title.
                                         var isNewActionItem = actionComment.RecordActionItemState == AgendaItemElementState.Open && actionComment.RecordActionItem.IsInitialRaising;
-
                                         var actionItemPrefix = isNewActionItem ? "new " : "";
                                         var actionItemStatus = "CLOSED";
                                         if (actionComment.RecordActionItemState == AgendaItemElementState.Open)
@@ -257,7 +257,7 @@
                                 {
                                     <p>
                                         <span class="indent">(@(commentCount++))</span>
-                                        <span>agreed <b>@WriteActionItemLink(action.RecordActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")</span>
+                                        <span>agreed <b>@WriteActionItemLink(recordAction.RecordActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @recordAction.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")</span>
                                     </p>
                                 }
                             }

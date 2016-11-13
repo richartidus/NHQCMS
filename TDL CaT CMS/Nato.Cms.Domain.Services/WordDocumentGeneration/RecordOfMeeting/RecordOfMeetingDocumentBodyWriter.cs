@@ -38,11 +38,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         private readonly IDocumentContentWriter<RecordAction> _recordActionWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="RecordActionItem"/>s.
-        /// </summary>
-        private readonly IDocumentContentWriter<RecordActionItem> _recordActionItemWriter;
-
-        /// <summary>
         /// Document that the Record of Meeting will be written to.
         /// </summary>
         private WordprocessingDocumentFacade _wordDocument;
@@ -57,7 +52,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             _recordAgendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
             _recordReferenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
             _recordActionWriter = setUpParameters.RecordOfMeetingActionWriter;
-            _recordActionItemWriter = setUpParameters.RecordOfMeetingActionItemWriter;
         }
 
         /// <summary>
@@ -121,19 +115,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             }
 
             // Write the action/action items if available.
-            if (recordAgendaItem.RecordActions.Any() || recordAgendaItem.RecordActionItems.Any())
+            if (recordAgendaItem.RecordActions.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actions:", StandardDocumentStyleInformation.ActionTitleStyleId));
 
-                if (recordAgendaItem.RecordActions.Any())
-                {
-                    WriteActions(recordAgendaItem.RecordActions);
-                }
-
-                if (recordAgendaItem.RecordActionItems.Any())
-                {
-                    WriteActionItems(recordAgendaItem.RecordActionItems);
-                }
+                WriteActions(recordAgendaItem.RecordActions);
             }
         }
 
@@ -164,23 +150,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             {
                 // Write the action.
                 var paragraphs = _recordActionWriter.WriteParagraph(action);
-                foreach (var paragraph in paragraphs)
-                {
-                    _wordDocument.AppendParagraph(paragraph);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Writes the <see cref="RecordActionItem"/>s to the document.
-        /// </summary>
-        /// <param name="recordActionItems">The <see cref="RecordActionItem"/> to write.</param>
-        private void WriteActionItems(IEnumerable<RecordActionItem> recordActionItems)
-        {
-            foreach (var recordActionItem in recordActionItems)
-            {
-                // Write the action item.
-                var paragraphs = _recordActionItemWriter.WriteParagraph(recordActionItem);
                 foreach (var paragraph in paragraphs)
                 {
                     _wordDocument.AppendParagraph(paragraph);
