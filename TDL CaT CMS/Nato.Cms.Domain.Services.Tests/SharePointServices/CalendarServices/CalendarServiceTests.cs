@@ -360,5 +360,109 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
                 // Test passed.
             }
         }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if the <see cref="ICalendarEvent"/>
+        /// parameter is null.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenNullEvent_ThrowsArgumentNullException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+
+            try
+            {
+                service.DeleteCalendarEvent(null, user);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("calendarEvent", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if the parameter is null.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenNullUser_ThrowsArgumentNullException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+
+            try
+            {
+                service.DeleteCalendarEvent(calendarEvent.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("user", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User"/> cannot edit the <see cref="ICalendarEvent"/>,
+        /// a <see cref="CalendarAccessDeniedException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenUserCannotEdit_ThrowsCalendarAccessDeniedException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(false);
+
+            try
+            {
+                service.DeleteCalendarEvent(calendarEvent.Object, user);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="ICalendarEvent.EventScope"/> is not <see cref="CalendarEventScope.Calendar"/>,
+        /// a <see cref="CalendarAccessDeniedException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenUserCanEditAndMeetingScope_ThrowsCalendarAccessDeniedException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(true);
+            calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
+
+            try
+            {
+                service.DeleteCalendarEvent(calendarEvent.Object, user);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="ICalendarEvent"/> is valid, the event is deleted successfully.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenValidEvent_DeleteEventCalled()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(true);
+
+            service.DeleteCalendarEvent(calendarEvent.Object, user);
+
+            _calendarHandler.Verify(handler => handler.DeleteEvent(calendarEvent.Object), Times.Once);
+        }
     }
 }
