@@ -19,7 +19,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         public AgendaReferenceService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
+            PositionalEntityService = new PositionalEntityService<AgendaReference>(unitOfWork);
         }
+
+        /// <summary>
+        /// Gets the service for manipulating the positions of <see cref="AgendaReference"/> entities.
+        /// </summary>
+        public PositionalEntityService<AgendaReference> PositionalEntityService { get; private set; }
 
         /// <summary>
         /// Deletes an <see cref="AgendaReference"/> from the data store.
@@ -49,41 +55,6 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                     throw;
                 }
             }
-        }
-
-        /// <summary>
-        /// Swaps the <see cref="BaseReference.Position"/> values of two <see cref="AgendaReference"/> entities.
-        /// </summary>
-        /// <param name="referenceA">First <see cref="AgendaReference"/> to swap.</param>
-        /// <param name="referenceB">Second <see cref="AgendaReference"/> to swap.</param>
-        public void SwapPositions(AgendaReference referenceA, AgendaReference referenceB)
-        {
-            if (referenceA == null)
-            {
-                throw new ArgumentNullException(nameof(referenceA));
-            }
-
-            if (referenceB == null)
-            {
-                throw new ArgumentNullException(nameof(referenceB));
-            }
-
-            // Ensure references are part of the same agenda item.
-            if (referenceA.AgendaAgendaItem.Id != referenceB.AgendaAgendaItem.Id)
-            {
-                throw new DifferentAgendaItemException<BaseReference>(referenceA, referenceB);
-            }
-
-            // Store the reference A position since it will be overwritten with the position of reference B.
-            var initialPositionA = referenceA.Position;
-
-            // Swap the positions.
-            referenceA.Position = referenceB.Position;
-            referenceB.Position = initialPositionA;
-
-            // Save the changes to the data store.
-            Save(referenceA);
-            Save(referenceB);
         }
 
         /// <summary>

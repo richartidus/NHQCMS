@@ -1,12 +1,13 @@
 ﻿using System;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a reference between an <see cref="Ac322Document"/> and a <see cref="Document"/>.
     /// </summary>
-    public class Ac322DocumentReference : DataStoreEntityBase
+    public class Ac322DocumentReference : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -66,6 +67,11 @@ namespace Nato.Cms.Domain.Models
                 _position = value;
             }
         }
+
+        /// <summary>
+        /// Gets the positional context (<see cref="Ac322Document"/>) that the reference is within.
+        /// </summary>
+        public IDataStoreEntity PositionContext => Ac322Document;
 
         public int Ac322DocumentId { get; protected set; }
 

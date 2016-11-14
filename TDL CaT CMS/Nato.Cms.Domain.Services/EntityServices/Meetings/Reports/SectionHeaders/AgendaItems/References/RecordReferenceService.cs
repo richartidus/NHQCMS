@@ -19,42 +19,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         public RecordReferenceService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
+            PositionalEntityService = new PositionalEntityService<RecordReference>(unitOfWork);
         }
 
         /// <summary>
-        /// Swaps the <see cref="BaseReference.Position"/> values of two <see cref="RecordReference"/> entities.
+        /// Gets the service for manipulating the positions of <see cref="RecordReference"/> entities.
         /// </summary>
-        /// <param name="referenceA">First <see cref="RecordReference"/> to swap.</param>
-        /// <param name="referenceB">Second <see cref="RecordReference"/> to swap.</param>
-        public void SwapPositions(RecordReference referenceA, RecordReference referenceB)
-        {
-            if (referenceA == null)
-            {
-                throw new ArgumentNullException(nameof(referenceA));
-            }
-
-            if (referenceB == null)
-            {
-                throw new ArgumentNullException(nameof(referenceB));
-            }
-
-            // Ensure references are part of the same agenda item.
-            if (referenceA.RecordAgendaItem.Id != referenceB.RecordAgendaItem.Id)
-            {
-                throw new DifferentAgendaItemException<BaseReference>(referenceA, referenceB);
-            }
-
-            // Store the reference A position since it will be overwritten with the position of reference B.
-            var initialPositionA = referenceA.Position;
-
-            // Swap the positions.
-            referenceA.Position = referenceB.Position;
-            referenceB.Position = initialPositionA;
-
-            // Save the changes to the data store.
-            Save(referenceA);
-            Save(referenceB);
-        }
+        public PositionalEntityService<RecordReference> PositionalEntityService { get; private set; }
 
         /// <summary>
         /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="RecordReference"/>.
@@ -85,7 +56,6 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                     meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting.PreviousMeeting);
                 }
             }
-
 
             // @todo: Disable 2 previous meeting filtering for now, remove this line below once go-live.
             meetingsToFilterBy = group.Meetings.ToList();

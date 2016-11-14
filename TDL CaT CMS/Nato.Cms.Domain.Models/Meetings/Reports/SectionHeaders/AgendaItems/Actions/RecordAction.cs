@@ -78,6 +78,11 @@
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
 
         /// <summary>
+        /// Gets the positional context (<see cref="ReportAgendaItem"/>) the action belongs to.
+        /// </summary>
+        public override IDataStoreEntity PositionContext => ReportAgendaItem;
+
+        /// <summary>
         /// Gets a value indicating whether item has been discussed.
         /// </summary>
         public bool Discussed => Status == DiscussionStatus.Discussed;
