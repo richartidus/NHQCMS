@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.MeetingAttendance;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
@@ -30,10 +32,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the <see cref="Group"/> that the <see cref="Meeting"/> is for.</param>
         /// <returns>View for viewing the attendance list of a <see cref="Meeting"/>.</returns>
-        [RequireInGroup("id", Filters.ResolverIdSource.GroupId)]
+        [RequireInGroup("id", ResolverIdSource.GroupId)]
+        [GroupSideBar("id", ResolverIdSource.GroupId)]
         public ActionResult Index(int id)
         {
-            return View();
+            var group = GetRepository<Group>().Get(id);
+            var viewModel = group.HasCurrentMeeting
+                ? new MeetingAttendanceIndexViewModel(group.CurrentMeeting)
+                : new MeetingAttendanceIndexViewModel();
+
+            return View(viewModel);
         }
     }
 }
