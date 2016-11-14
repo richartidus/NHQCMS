@@ -8,10 +8,7 @@
 <div class="row-fluid">
     @if (Model.HasMeeting)
     {
-        <div class="well">
-            <div class="form-group">
-            </div>
-        </div>
+        Html.RenderPartial("_MeetingDetails", Model.MeetingDetails);
     }
     else
     {
