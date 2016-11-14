@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.MeetingAttendance;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -16,6 +17,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingAttendanceController : CmsController
     {
         /// <summary>
+        /// Service for interaction with a <see cref="Meeting"/>'s attendees.
+        /// </summary>
+        private IMeetingAttendanceService _meetingAttendanceService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendanceController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -25,6 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _meetingAttendanceService = new MeetingAttendanceService(unitOfWork);
         }
 
         /// <summary>
