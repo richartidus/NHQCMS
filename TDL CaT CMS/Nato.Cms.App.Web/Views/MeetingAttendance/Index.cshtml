@@ -1,0 +1,23 @@
+﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingAttendanceIndexViewModel
+@{
+    ViewBag.Title = "Meeting Attendance List";
+}
+<div class="row-fluid">
+    <h2 class="inline-block">@ViewBag.Title</h2>
+</div>
+<div class="row-fluid">
+    @if (Model.HasMeeting)
+    {
+        <div class="well">
+            <div class="form-group">
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info" role="alert">
+            <span class="glyphicon glyphicon-exclamation-sign"></span>
+            There are no open meetings associated with this group.
+        </div>
+    }
+</div>
