@@ -8,6 +8,35 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
     public class MeetingAttendanceIndexViewModel
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingAttendanceIndexViewModel"/> class.
+        /// </summary>
+        /// <remarks>This will ensure the <see cref="HasMeeting"/> property is set to false.</remarks>
+        public MeetingAttendanceIndexViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingAttendanceIndexViewModel"/> class.
+        /// </summary>
+        /// <param name="meeting">Meeting to construct the view model with.</param>
+        public MeetingAttendanceIndexViewModel(Meeting meeting)
+        {
+            MeetingDetails = new MeetingDetailsViewModel(meeting);
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether a <see cref="Meeting"/>
+        /// has been used to create the view model.
+        /// </summary>
+        public bool HasMeeting
+        {
+            get
+            {
+                return MeetingDetails != null;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the details of the <see cref="Meeting"/>.
         /// </summary>
         public MeetingDetailsViewModel MeetingDetails { get; set; }
