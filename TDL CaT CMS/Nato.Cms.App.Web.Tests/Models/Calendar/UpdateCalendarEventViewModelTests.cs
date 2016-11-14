@@ -92,6 +92,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Calendar
             Assert.AreEqual(viewModel.Description, domainModel.Description);
             Assert.AreEqual(viewModel.Location, domainModel.Location);
             Assert.AreEqual(viewModel.Title, domainModel.Title);
+            Assert.AreEqual(viewModel.IsAllDay, domainModel.IsAllDay);
         }
     }
 }

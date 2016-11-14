@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             _calendarHandler = new Mock<ICalendarHandler>();
             _calendarEvent = CalendarEventModels.GetMockValidCalendarEvent();
-            _calendarHandler.Setup(handler => handler.GetEvents()).Returns(new List<ICalendarEvent>()
+            _calendarHandler.Setup(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>())).Returns(new List<ICalendarEvent>()
             {
                CalendarEventModels.GetMockValidCalendarEvent(2).Object,
                CalendarEventModels.GetMockValidCalendarEvent(3).Object,
@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var calendarService = new CalendarService(MockObject.Get<ICalendarHandler>());
 
-            var meetingEvents = calendarService.GetCalendarEvents(user);
+            var meetingEvents = calendarService.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-10), DateTime.UtcNow.AddYears(10));
 
             var expectedMeetings = accounts.SelectMany(account => account.Group.Meetings);
 
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(null);
+                service.CreateCalendarEvent(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -129,7 +129,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(_calendarEvent.Object);
+                service.CreateCalendarEvent(_calendarEvent.Object);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -151,7 +151,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             try
             {
-                service.CreateEvent(_calendarEvent.Object);
+                service.CreateCalendarEvent(_calendarEvent.Object);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -169,9 +169,53 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             var service = new CalendarService(_calendarHandler.Object);
 
-            service.CreateEvent(_calendarEvent.Object);
+            service.CreateCalendarEvent(_calendarEvent.Object);
 
             _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that if a <see cref="ICalendarEvent.IsAllDay"/> property is set to true, the validation
+        /// permits the <see cref="ICalendarEvent.StartTime"/> and <see cref="ICalendarEvent.EndTime"/> being
+        /// on the same day.
+        /// </summary>
+        [TestMethod]
+        public void CreateEvent_GivenAllDay_AllowsStartAndEndTimeSame()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+
+            _calendarEvent.Setup(mockEvent => mockEvent.IsAllDay).Returns(true);
+            _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.Date);
+            _calendarEvent.Setup(mockEvent => mockEvent.EndTime).Returns(DateTime.UtcNow.Date);
+
+            service.CreateCalendarEvent(_calendarEvent.Object);
+
+            _calendarHandler.Verify(handler => handler.CreateEvent(_calendarEvent.Object), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures that if a <see cref="ICalendarEvent.IsAllDay"/> property is set to true, the validation
+        /// will throw a <see cref="ModelInvalidException"/> if the <see cref="ICalendarEvent.StartTime"/> date
+        /// is set to after the <see cref="ICalendarEvent.EndTime"/> date.
+        /// </summary>
+        [TestMethod]
+        public void CreateEvent_GivenAllDayAndStartDateAfterEndDate_ThrowsModelInvalidException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+
+            _calendarEvent.Setup(mockEvent => mockEvent.IsAllDay).Returns(true);
+            _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.AddDays(1).Date);
+            _calendarEvent.Setup(mockEvent => mockEvent.EndTime).Returns(DateTime.UtcNow.Date);
+
+            try
+            {
+                service.CreateCalendarEvent(_calendarEvent.Object);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException modelInvalidException)
+            {
+                Assert.IsTrue(modelInvalidException.ModelErrors.ContainsKey(nameof(_calendarEvent.Object.StartTime)));
+            }
         }
 
         /// <summary>
@@ -182,11 +226,11 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void GetCalendarEvents_GivenUserIsNato_ReturnsHandlerEvents()
         {
             var service = new CalendarService(_calendarHandler.Object);
-            var expectedEvents = _calendarHandler.Object.GetEvents();
+            var expectedEvents = _calendarHandler.Object.GetEvents(DateTime.UtcNow, DateTime.UtcNow);
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
 
-            var events = service.GetCalendarEvents(user);
+            var events = service.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1));
 
             foreach (var handlerEvent in expectedEvents)
             {
@@ -205,9 +249,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             var user = UserModels.GetValidUser();
             user.Status = Statuses.National;
 
-            var events = service.GetCalendarEvents(user);
+            var events = service.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1));
 
-            _calendarHandler.Verify(handler => handler.GetEvents(), Times.Never);
+            _calendarHandler.Verify(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Never);
         }
 
         /// <summary>
@@ -314,6 +358,110 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             {
                 // Test passed.
             }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if the <see cref="ICalendarEvent"/>
+        /// parameter is null.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenNullEvent_ThrowsArgumentNullException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+
+            try
+            {
+                service.DeleteCalendarEvent(null, user);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("calendarEvent", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if the parameter is null.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenNullUser_ThrowsArgumentNullException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+
+            try
+            {
+                service.DeleteCalendarEvent(calendarEvent.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("user", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User"/> cannot edit the <see cref="ICalendarEvent"/>,
+        /// a <see cref="CalendarAccessDeniedException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenUserCannotEdit_ThrowsCalendarAccessDeniedException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(false);
+
+            try
+            {
+                service.DeleteCalendarEvent(calendarEvent.Object, user);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="ICalendarEvent.EventScope"/> is not <see cref="CalendarEventScope.Calendar"/>,
+        /// a <see cref="CalendarAccessDeniedException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenUserCanEditAndMeetingScope_ThrowsCalendarAccessDeniedException()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(true);
+            calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
+
+            try
+            {
+                service.DeleteCalendarEvent(calendarEvent.Object, user);
+                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
+            }
+            catch (CalendarAccessDeniedException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="ICalendarEvent"/> is valid, the event is deleted successfully.
+        /// </summary>
+        [TestMethod]
+        public void DeleteCalendarEvent_GivenValidEvent_DeleteEventCalled()
+        {
+            var service = new CalendarService(_calendarHandler.Object);
+            var user = UserModels.GetValidUser();
+            var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
+            calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(true);
+
+            service.DeleteCalendarEvent(calendarEvent.Object, user);
+
+            _calendarHandler.Verify(handler => handler.DeleteEvent(calendarEvent.Object), Times.Once);
         }
     }
 }

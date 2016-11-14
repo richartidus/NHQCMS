@@ -214,7 +214,8 @@ namespace Nato.Cms.SharePoint
             _context.Load(file.ListItemAllFields);
             _context.ExecuteQuery();
 
-            file.MoveTo($"{file.ListItemAllFields["FileDirRef"]}/{fileName}", MoveOperations.Overwrite);
+            var validFileName = SharePointFilenameValidator.GetValidSharePointFilename(fileName);
+            file.MoveTo($"{file.ListItemAllFields["FileDirRef"]}/{validFileName}", MoveOperations.Overwrite);
             _context.ExecuteQuery();
         }
     }

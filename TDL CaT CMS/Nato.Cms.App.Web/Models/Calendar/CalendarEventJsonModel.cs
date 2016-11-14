@@ -27,42 +27,38 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets the Id of the event.
         /// </summary>
+        [DataMember(Name = "id")]
         public int Id { get; set; }
 
         /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
+        [DataMember(Name = "title")]
         public string Title { get; set; }
-
-        /// <summary>
-        /// Gets or sets the location of the Calendar Event.
-        /// </summary>
-        public string Location { get; set; }
-
-        /// <summary>
-        /// Gets or sets the description of the Calendar Event.
-        /// </summary>
-        public string Description { get; set; }
 
         /// <summary>
         /// Gets or sets the start time of the Calendar Event.
         /// </summary>
+        [DataMember(Name = "start")]
         public DateTimeOffset StartTime { get; set; }
 
         /// <summary>
         /// Gets or sets the end time of the Calendar Event.
         /// </summary>
+        [DataMember(Name = "end")]
         public DateTimeOffset EndTime { get; set; }
-
-        /// <summary>
-        /// Gets or sets the display value event type of the Calendar Event.
-        /// </summary>
-        public string EventTypeDisplay { get; set; }
 
         /// <summary>
         /// Gets or sets the value of the event scope for the Calendar Event.
         /// </summary>
+        [DataMember(Name = "eventScope")]
         public CalendarEventScope EventScope { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the event is an all day event.
+        /// </summary>
+        [DataMember(Name = "allDay")]
+        public bool IsAllDay { get; set; }
 
         /// <summary>
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
@@ -72,12 +68,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         {
             Id = calendarEvent.Id;
             Title = calendarEvent.Title;
-            Location = calendarEvent.Location;
-            Description = calendarEvent.Description;
-            StartTime = calendarEvent.StartTime;
-            EndTime = calendarEvent.EndTime;
             EventScope = calendarEvent.EventScope;
-            EventTypeDisplay = calendarEvent.EventType.ToString();
+            StartTime = calendarEvent.StartTime;
+
+            // A day is added in the case of all day events. See https://fullcalendar.io/docs/event_data/Event_Object/.
+            EndTime = calendarEvent.IsAllDay ? calendarEvent.EndTime.AddDays(1) : calendarEvent.EndTime;
+            IsAllDay = calendarEvent.IsAllDay;
         }
     }
 }

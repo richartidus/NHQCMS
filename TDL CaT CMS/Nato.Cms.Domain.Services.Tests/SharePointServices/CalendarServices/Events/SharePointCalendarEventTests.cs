@@ -76,7 +76,19 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         }
 
         /// <summary>
-        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanEdit(User)"/> returns false
+        /// Ensures that the <see cref="ICalendarEvent.Author"/> is set from the <see cref="User.FullName"/> property.
+        /// </summary>
+        [TestMethod]
+        public void NatoUserCalendarEvent_GivenUser_AssociatesAuthorName()
+        {
+            var user = UserModels.GetValidUser();
+            var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Leave);
+
+            Assert.AreEqual(user.FullName, natoUserCalendarEvent.Author);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanModify(User)"/> returns false
         /// if the provided <see cref="User"/> is not of the status <see cref="Statuses.NATO"/>.
         /// </summary>
         [TestMethod]
@@ -87,11 +99,11 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
 
-            Assert.IsFalse(natoUserCalendarEvent.UserCanEdit(user));
+            Assert.IsFalse(natoUserCalendarEvent.UserCanModify(user));
         }
 
         /// <summary>
-        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanEdit(User)"/> returns false
+        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanModify(User)"/> returns false
         /// if the provided <see cref="User"/> is not the same user that created the event.
         /// </summary>
         [TestMethod]
@@ -103,11 +115,11 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
 
-            Assert.IsFalse(natoUserCalendarEvent.UserCanEdit(user));
+            Assert.IsFalse(natoUserCalendarEvent.UserCanModify(user));
         }
 
         /// <summary>
-        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanEdit(User)"/> returns true
+        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanModify(User)"/> returns true
         /// if the provided <see cref="User"/> is in a valid state.
         /// </summary>
         [TestMethod]
@@ -118,7 +130,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
 
-            Assert.IsTrue(natoUserCalendarEvent.UserCanEdit(user));
+            Assert.IsTrue(natoUserCalendarEvent.UserCanModify(user));
         }
     }
 }

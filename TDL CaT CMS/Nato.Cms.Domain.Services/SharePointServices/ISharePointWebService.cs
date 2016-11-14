@@ -93,6 +93,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         void UpdateListItem(ListItem item);
 
         /// <summary>
+        /// Deletes a <see cref="ListItem"/> from the SharePoint.
+        /// </summary>
+        /// <param name="item">Item to delete.</param>
+        void DeleteListItem(ListItem item);
+
+        /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
         /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>

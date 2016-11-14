@@ -54,12 +54,7 @@ namespace Nato.Cms.App.Web.Tests.Extensions
             {
                 Assert.AreEqual(mockEvent.Title, model.Title);
                 Assert.AreEqual(mockEvent.Id, model.Id);
-                Assert.AreEqual(mockEvent.Location, model.Location);
-                Assert.AreEqual(mockEvent.StartTime, model.StartTime);
-                Assert.AreEqual(mockEvent.EndTime, model.EndTime);
-                Assert.AreEqual(mockEvent.Description, model.Description);
                 Assert.AreEqual(mockEvent.EventScope, model.EventScope);
-                Assert.AreEqual(mockEvent.EventType.ToString(), model.EventTypeDisplay);
             }
         }
     }

@@ -1,3 +1,11 @@
 ﻿.calendar-event-description {
     min-height: 100px;
 }
+
+.fc-event, .fc-list-item {
+    cursor: pointer;
+}
+
+.fc-content {
+   font-size: 13px;
+}

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Builders;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.CamlQueries;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.SharePoint;
@@ -99,14 +99,35 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         }
 
         /// <summary>
+        /// Delete the <see cref="ICalendarEvent"/> provided.
+        /// </summary>
+        /// <param name="calendarEvent">The calendar event to delete.</param>
+        public void DeleteEvent(ICalendarEvent calendarEvent)
+        {
+            var list = GetCalendarSharePointList();
+            var listItem = GetListItemById(list, calendarEvent.Id);
+
+            _sharePointWebService.DeleteListItem(listItem);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="ICalendarEvent"/> contained within the SharePoint.
         /// </summary>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>The <see cref="ICalendarEvent"/>s contained within the SharePoint.</returns>
-        public IEnumerable<ICalendarEvent> GetEvents()
+        public IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate)
         {
             var events = new List<ICalendarEvent>();
             var list = GetCalendarSharePointList();
-            var listItems = _sharePointWebService.GetListItemsInList(list, new CamlQuery());
+
+            var camlQueryString = string.Format(
+                CalendarCamlQuery.GetEvents,
+                fromDate.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+                toDate.ToString("yyyy-MM-ddTHH:mm:ssZ"));
+
+            var camlQuery = new CamlQuery() { ViewXml = camlQueryString };
+            var listItems = _sharePointWebService.GetListItemsInList(list, camlQuery);
 
             foreach (var item in listItems)
             {
@@ -145,6 +166,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
             listItem["EndDate"] = calendarEvent.EndTime.DateTime;
             listItem["Category"] = calendarEvent.EventType.ToString();
             listItem["Description"] = calendarEvent.Description;
+            listItem["fAllDayEvent"] = calendarEvent.IsAllDay;
         }
 
         /// <summary>

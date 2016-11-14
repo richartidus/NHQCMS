@@ -37,11 +37,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Retrieve the <see cref="BaseCalendarEvent"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="BaseCalendarEvent"/> for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
-        public IEnumerable<ICalendarEvent> GetCalendarEvents(User user)
+        public IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate)
         {
-            var events = GetMeetingEvents(user).ToList();
-            var sharePointEvents = GetCalendarHandlerEvents(user);
+            var events = GetMeetingEvents(user, fromDate, toDate).ToList();
+            var sharePointEvents = GetCalendarHandlerEvents(user, fromDate, toDate);
             events.AddRange(sharePointEvents);
 
             return events;
@@ -82,7 +84,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// </summary>
         /// <param name="calendarEvent">Calendar event structure.</param>
         /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
-        public void CreateEvent(ICalendarEvent calendarEvent)
+        public void CreateCalendarEvent(ICalendarEvent calendarEvent)
         {
             if (calendarEvent == null)
             {
@@ -98,6 +100,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Update a calendar event, using the data structure provided.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to update.</param>
+        /// <param name="user">User that is updating the event.</param>
         public void UpdateCalendarEvent(ICalendarEvent calendarEvent, User user)
         {
             if (calendarEvent == null)
@@ -112,7 +115,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 
             // Ensure that the event exists, and that the user can edit it.
             var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id);
-            if (calendarEventToUpdate.UserCanEdit(user) == false)
+            if (calendarEventToUpdate.UserCanModify(user) == false)
             {
                 throw new CalendarAccessDeniedException("User cannot edit event.");
             }
@@ -123,17 +126,49 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Deletes the provided <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar Event to delete.</param>
+        /// <param name="user">User performing the delete action.</param>
+        public void DeleteCalendarEvent(ICalendarEvent calendarEvent, User user)
+        {
+            if (calendarEvent == null)
+            {
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
+            }
+
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
+            }
+
+            if (calendarEvent.UserCanModify(user) == false)
+            {
+                throw new CalendarAccessDeniedException("User cannot delete event.");
+            }
+
+            if (calendarEvent.EventScope == CalendarEventScope.Meeting)
+            {
+                throw new CalendarAccessDeniedException("Cannot delete a meeting event.");
+            }
+
+            _calendarHandler.DeleteEvent(calendarEvent);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">The user to retrieve the events for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>The <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.</returns>
         /// <remarks>If the <see cref="User"/> is not a NATO user, no events are returned.</remarks>
-        private IEnumerable<ICalendarEvent> GetCalendarHandlerEvents(User user)
+        private IEnumerable<ICalendarEvent> GetCalendarHandlerEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var events = new List<ICalendarEvent>();
             if (user.IsNato())
             {
-                events.AddRange(_calendarHandler.GetEvents());
+                events.AddRange(_calendarHandler.GetEvents(fromDate, toDate));
             }
 
             return events;
@@ -163,12 +198,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
         /// </summary>
         /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
         /// <returns>Meeting Calendar Events for the provided <see cref="User"/>.</returns>
-        private IEnumerable<ICalendarEvent> GetMeetingEvents(User user)
+        private IEnumerable<ICalendarEvent> GetMeetingEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var groups = user.GetActiveGroups();
             var meetings = groups.SelectMany(group => group.Meetings
-                    .Select(meeting => new MeetingCalendarEvent(meeting)));
+                .Where(meeting => meeting.Start >= fromDate && meeting.End <= toDate)
+                .Select(meeting => new MeetingCalendarEvent(meeting)));
 
             return meetings;
         }
@@ -212,9 +250,19 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <param name="modelErrors">Model errors to add to.</param>
         private void ValidateEventTime(ICalendarEvent calendarEvent, Dictionary<string, string> modelErrors)
         {
-            if (calendarEvent.StartTime >= calendarEvent.EndTime)
+            if (calendarEvent.IsAllDay)
             {
-                modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be at or after the End Time.");
+                if (calendarEvent.StartTime.Date > calendarEvent.EndTime.Date)
+                {
+                    modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be after the End Time for All Day events.");
+                }
+            }
+            else
+            {
+                if (calendarEvent.StartTime >= calendarEvent.EndTime)
+                {
+                    modelErrors.Add(nameof(calendarEvent.StartTime), "Event Start Time cannot be at or after the End Time.");
+                }
             }
         }
     }

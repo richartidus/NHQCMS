@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
@@ -78,29 +80,77 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
                 {
                     Id = _domainModel.Id,
                     Name = _domainModel.Name,
-                    NatoAgencies =
+                    NatoOrganisations =
                     {
-                        SelectedValuesString = string.Join(";", _domainModel.NatoAgencies.Select(user => user.Id))
+                        SelectedValuesString = GetNatoOrganisationsSelectedValuesString()
                     }
                 };
             }
 
-            _viewModel.NatoAgencies.AvailableChoices = PopulateNatoAgenciesSelectList();
+            PopulateNatoOrganisations();
 
             return _viewModel;
         }
 
         /// <summary>
-        /// Gets the values for the <see cref="UpdateOfficeSymbolViewModel.NatoAgencies"/> property.
+        /// Converts a <see cref="NatoWorkingStructure"/> to a <see cref="SelectListItem"/>.
         /// </summary>
-        /// <returns>Values for the property.</returns>
-        private SelectList PopulateNatoAgenciesSelectList()
+        /// <param name="workingStructure">Structure to convert from.</param>
+        /// <returns><see cref="SelectListItem"/> representation of provided structure.</returns>
+        private static SelectListItem ConvertWorkingStructureToSelectListItem(NatoWorkingStructure workingStructure)
         {
-            var natoAgencies = _unitOfWork.GetRepository<NatoAgency>()
-                .Get()
-                .OrderBy(natoAgency => natoAgency.Name);
+            return new SelectListItem { Value = workingStructure.Id.ToString(), Text = workingStructure.Name };
+        }
 
-            return new SelectList(natoAgencies, "Id", "Name");
+        /// <summary>
+        /// Gets the string to use when populating <see cref="UpdateOfficeSymbolViewModel.NatoOrganisations"/>.
+        /// </summary>
+        /// <returns>String populated with IDs.</returns>
+        private string GetNatoOrganisationsSelectedValuesString()
+        {
+            var allIds = new List<int>();
+
+            allIds.AddRange(_domainModel.NatoBodies.Select(natoBody => natoBody.Id));
+            allIds.AddRange(_domainModel.NatoAgencies.Select(natoAgency => natoAgency.Id));
+            if (_domainModel.IncludesNhqc3s)
+            {
+                allIds.Add((int)NatoOrganisations.NHQC3S);
+            }
+
+            return string.Join(";", allIds);
+        }
+
+        /// <summary>
+        /// Populates the <see cref="NewOfficeSymbolViewModel.NatoOrganisations"/> property.
+        /// </summary>
+        private void PopulateNatoOrganisations()
+        {
+            var natoOrganisations = new List<SelectListItem>();
+
+            // Add agencies to the list.
+            natoOrganisations.AddRange(_unitOfWork
+                .GetRepository<NatoAgency>()
+                .Get()
+                .Select(ConvertWorkingStructureToSelectListItem));
+
+            // Add bodies to the list.
+            natoOrganisations.AddRange(_unitOfWork
+                .GetRepository<NatoBody>()
+                .Get()
+                .Select(ConvertWorkingStructureToSelectListItem));
+
+            // Add NHQC3S to the list.
+            natoOrganisations.Add(new SelectListItem
+            {
+                Value = ((int)NatoOrganisations.NHQC3S).ToString(),
+                Text = NatoOrganisations.NHQC3S.ToString()
+            });
+
+            // Add list to view model after sorting.
+            _viewModel.NatoOrganisations.AvailableChoices = new SelectList(
+                natoOrganisations.OrderBy(natoOrganisation => natoOrganisation.Text),
+                    nameof(SelectListItem.Value),
+                    nameof(SelectListItem.Text));
         }
 
         /// <summary>

@@ -29,6 +29,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         string Description { get; set; }
 
         /// <summary>
+        /// Gets or sets the author of the event.
+        /// </summary>
+        string Author { get; set; }
+
+        /// <summary>
         /// Gets or sets the start time of the event.
         /// </summary>
         DateTimeOffset StartTime { get; set; }
@@ -37,6 +42,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// Gets or sets the end time of the event.
         /// </summary>
         DateTimeOffset EndTime { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the event is an all-day event.
+        /// </summary>
+        bool IsAllDay { get; set; }
 
         /// <summary>
         /// Gets the event type for the event.
@@ -53,6 +63,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// </summary>
         /// <param name="user">User to determine whether they can edit the event.</param>
         /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
-        bool UserCanEdit(User user);
+        bool UserCanModify(User user);
     }
 }

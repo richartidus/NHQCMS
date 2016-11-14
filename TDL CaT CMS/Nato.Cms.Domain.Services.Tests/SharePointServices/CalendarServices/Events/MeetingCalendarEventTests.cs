@@ -107,5 +107,31 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             Assert.AreEqual(CalendarEventScope.Meeting, meetingEvent.EventScope);
         }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.Author"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsAuthor()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meeting.Group.Name, meetingEvent.Author);
+        }
+
+        /// <summary>
+        /// Ensures that constructing the object sets the <see cref="ICalendarEvent.IsAllDay"/> property to true.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsAllDayToTrue()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.IsTrue(meetingEvent.IsAllDay);
+        }
     }
 }

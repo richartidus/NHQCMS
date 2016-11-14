@@ -98,9 +98,9 @@ RequestAccessDetailsFormHandler.prototype.updateNationalityDropdown = function (
     }
 }
 
-RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function (selectedAgencyId) {
-    /// <summary>Restores the initial state of the Office Symbol input and then removes symbols depending on selected agency.</summary>
-    /// <param name="selectedAgencyId" type="Number">The ID of the selected NATO agency.</param>
+RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function (selectedOrganisationId) {
+    /// <summary>Restores the initial state of the Office Symbol input and then removes symbols depending on selected organisation.</summary>
+    /// <param name="selectedOrganisationId" type="Number">The ID of the selected NATO organisation.</param>
 
     this.inputFields.officeSymbol.html(this.initialOfficeSymbols);
 
@@ -108,14 +108,14 @@ RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function 
         .children('option')
         .not('option[value=""]') // To keep blank first option.
         .not(function () {
-            // To keep options associated with the selected agency.
-            var natoAgencyIds = [];
-            var natoAgenciesData = $(this).data('nato-agencies');
-            if (natoAgenciesData) {
-                natoAgencyIds = String(natoAgenciesData).split(';');
+            // To keep options associated with the selected organisation.
+            var natoOrganisationIds = [];
+            var natoOrganisationsData = $(this).data('nato-organisations');
+            if (natoOrganisationsData) {
+                natoOrganisationIds = String(natoOrganisationsData).split(';');
             }
 
-            return $.inArray(selectedAgencyId.toString(), natoAgencyIds) !== -1;
+            return $.inArray(selectedOrganisationId.toString(), natoOrganisationIds) !== -1;
         })
         .remove();
 
@@ -185,9 +185,9 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
     var inputsToHide = [];
     if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
         inputsToHide = [
-            this.inputFields.officeSymbol,
             this.inputFields.group
         ];
+        inputHelpers.showInput(this.inputFields.officeSymbol, false);
         inputHelpers.showAndRequireInput(this.inputFields.associatedBody);
         inputHelpers.showAndRequireInput(this.inputFields.position);
     } else if (!isNaN(selectedOrganisation)) {

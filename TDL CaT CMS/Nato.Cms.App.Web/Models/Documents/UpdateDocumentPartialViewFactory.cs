@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -12,6 +13,16 @@ namespace Nato.Cms.App.Web.Models.Documents
     /// </summary>
     public class UpdateDocumentPartialViewFactory
     {
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="ChangeProposal"/>.
+        /// </summary>
+        private const string ChangeProposalUpdateViewName = "~/Views/DocumentMetadataModification/ChangeProposal/_UpdateChangeProposalMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="ChangeProposal"/>.
+        /// </summary>
+        private const string PaperUpdateViewName = "~/Views/DocumentMetadataModification/Paper/_UpdatePaperMetadata.cshtml";
+
         /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
@@ -44,6 +55,35 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
+        /// Retrieve the view name for updating the metadata of a document.
+        /// </summary>
+        /// <param name="document">The document to retrieve the view name for.</param>
+        /// <returns>View name for the provided <see cref="Document"/>.</returns>
+        public static string GetViewNameForDocument(Document document)
+        {
+            if (document == null)
+            {
+                throw new ArgumentNullException(nameof(document), "Document cannot be null.");
+            }
+
+            var viewName = string.Empty;
+
+            switch (document.PaperType)
+            {
+                case PaperType.ChangeProposal:
+                    viewName = ChangeProposalUpdateViewName;
+                    break;
+                case PaperType.WorkingPaper:
+                case PaperType.InformationPaper:
+                case PaperType.Presentation:
+                    viewName = PaperUpdateViewName;
+                    break;
+            }
+
+            return viewName;
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="PartialViewResult"/> for a <see cref="Document"/>, based on its
         /// <see cref="Document.PaperType"/>.
         /// </summary>
@@ -62,7 +102,12 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 case PaperType.ChangeProposal:
                     partialViewToReturn = GetChangeProposalPartialView(document as ChangeProposal);
-                break;
+                    break;
+                case PaperType.WorkingPaper:
+                case PaperType.InformationPaper:
+                case PaperType.Presentation:
+                    partialViewToReturn = GetPaperPartialView(document as Paper);
+                    break;
             }
 
             return partialViewToReturn;
@@ -71,14 +116,27 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Retrieve the partial view result for a <see cref="ChangeProposal"/>.
         /// </summary>
-        /// <param name="changeProposal">Revision to retrieve partial view for.</param>
+        /// <param name="changeProposal">Change Proposal to retrieve partial view for.</param>
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
         private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
         {
             var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
             var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
-            return new ViewDto("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
+            return new ViewDto(ChangeProposalUpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieve the partial view result for a <see cref="Paper"/>.
+        /// </summary>
+        /// <param name="paper">Paper to retrieve partial view for.</param>
+        /// <returns>Partial View result for a <see cref="Paper"/>.</returns>
+        private ViewDto GetPaperPartialView(Paper paper)
+        {
+            var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var viewModel = builder.WithPaper(paper).Build();
+
+            return new ViewDto(PaperUpdateViewName, viewModel);
         }
     }
 }

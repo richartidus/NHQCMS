@@ -102,7 +102,9 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="DocumentService\DocumentMetadataUpdateService\CapabilityTeamMetadataUpdateService.cs" />
     <Compile Include="DocumentService\DocumentMetadataUpdateService\ChangeProposalMetadataUpdateService.cs" />
+    <Compile Include="DocumentService\DocumentMetadataUpdateService\PaperMetadataUpdateService.cs" />
     <Compile Include="DocumentService\DocumentMetadataUpdateService\UpdateMetadataPermissionException.cs" />
     <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
@@ -256,6 +258,7 @@
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
     <Compile Include="SharePointServices\CalendarServices\Builders\SharePointCalendarEventBuilder.cs" />
+    <Compile Include="SharePointServices\CalendarServices\CamlQueries\CalendarCamlQuery.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\BaseCalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventScope.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventType.cs" />

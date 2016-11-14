@@ -55,6 +55,12 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
 
         /// <summary>
+        /// Gets or sets the associated <see cref="OfficeSymbol"/> entities.
+        /// </summary>
+        /// <remarks>Required for EF to solve the many to many to <see cref="OfficeSymbol"/> entities.</remarks>
+        public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
+
+        /// <summary>
         /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
