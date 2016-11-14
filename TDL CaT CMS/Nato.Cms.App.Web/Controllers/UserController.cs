@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -871,12 +872,55 @@ namespace Nato.Cms.App.Web.Controllers
 
             var user = GetRepository<User>().Get(model.Id);
 
-            if (user.NatoAgency != null)
+            if (user.OrganisationId != null)
             {
-                model.OfficeSymbols = new SelectList(user.NatoAgency.OfficeSymbols, "Id", "Name");
+                model.OfficeSymbols = GetOfficeSymbolSelectListForOrganisation(user.OrganisationId.Value);
             }
 
             return model;
+        }
+
+        /// <summary>
+        /// Gets the list of symbols to use for an organisation.
+        /// </summary>
+        /// <param name="organisationId">ID of the NATO organisation the user is a part of.</param>
+        /// <returns>List of symbols associated with the users organisation.</returns>
+        private SelectList GetOfficeSymbolSelectListForOrganisation(int organisationId)
+        {
+            // User is part of a NATO organisation, populate office symbols.
+            var officeSymbols = new List<OfficeSymbol>();
+
+            if (organisationId == (int)NatoOrganisations.NHQC3S)
+            {
+                // User is part of NHQC3S, get office symbols that are assigned to NHQC3S.
+                officeSymbols.AddRange(UnitOfWork.GetRepository<OfficeSymbol>()
+                    .Get(officeSymbol => officeSymbol.IncludesNhqc3s));
+            }
+            else
+            {
+                // User is part of a non-NHQC3S NATO organisation, get the organisation from the data store.
+                var associatedOrganisation = GetRepository<NatoWorkingStructure>().Get(organisationId);
+
+                if (associatedOrganisation is NatoBody)
+                {
+                    // User is part of a NATO body, get office symbols associated with the body.
+                    var natoBody = associatedOrganisation as NatoBody;
+                    officeSymbols = natoBody.OfficeSymbols.ToList();
+                }
+                else if (associatedOrganisation is NatoAgency)
+                {
+                    // User is part of a NATO agency, get office symbols associated with the agency.
+                    var natoAgency = associatedOrganisation as NatoAgency;
+                    officeSymbols = natoAgency.OfficeSymbols.ToList();
+                }
+                else
+                {
+                    // User's organisation is not a NATO organisation. This shouldn't happen so throw.
+                    throw new NonNatoOrganisationException(associatedOrganisation);
+                }
+            }
+
+            return new SelectList(officeSymbols, "Id", "Name");
         }
 
         /// <summary>
@@ -964,12 +1008,13 @@ namespace Nato.Cms.App.Web.Controllers
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
 
-            if (user.Status == Statuses.NATO)
+            if (user.OrganisationId != null)
             {
                 user.Organisation = user.AssociatedBody.Name;
 
-                // Set to null due to EF lazy-loading.
-                user.OfficeSymbol = null;
+                // Assign current office symbol to a variable to force EF to lazy load the object.
+                // If this is not done the navigation property doesn't actually update when saved.
+                var currentOfficeSymbol = user.OfficeSymbol;
                 user.OfficeSymbol = (model.OfficeSymbolId.HasValue)
                     ? UnitOfWork.GetRepository<OfficeSymbol>().Get(model.OfficeSymbolId.Value)
                     : null;

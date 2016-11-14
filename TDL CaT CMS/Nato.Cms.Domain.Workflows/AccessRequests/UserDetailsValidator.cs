@@ -306,9 +306,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (_viewModel.OfficeSymbolId.HasValue)
             {
-                // An office symbol cannot be selected if an agency has not been chosen.
-                if (_viewModel.OrganisationId.HasValue == false
-                    || _viewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
+                // An office symbol cannot be selected if an organisation has not been chosen.
+                if (_viewModel.OrganisationId.HasValue == false)
                 {
                     Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
                 }
@@ -320,7 +319,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         .SingleOrDefault(symbol => symbol.Id == _viewModel.OfficeSymbolId.Value);
 
                     if (officeSymbol == null
-                        || officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_viewModel.OrganisationId.Value) == false)
+                        || (officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_viewModel.OrganisationId.Value) == false
+                            && officeSymbol.NatoBodies.Select(natoBody => natoBody.Id).Contains(_viewModel.OrganisationId.Value) == false
+                            && (officeSymbol.IncludesNhqc3s && _viewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S) == false))
                     {
                         Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
                     }

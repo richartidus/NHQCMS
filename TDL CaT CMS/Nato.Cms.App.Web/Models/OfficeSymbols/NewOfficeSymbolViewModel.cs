@@ -23,10 +23,10 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
+        /// Gets or sets the organisations associated with the symbol.
         /// </summary>
         [DisplayName("Associated NATO Organisations")]
-        public MultipleChoiceSelectListModel NatoAgencies { get; set; }
+        public MultipleChoiceSelectListModel NatoOrganisations { get; set; }
             = new MultipleChoiceSelectListModel();
     }
 }

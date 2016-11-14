@@ -24,12 +24,12 @@
                 <td>@Html.DisplayFor(item => item.Name)</td>
             </tr>
             <tr>
-                <td>@Html.DisplayNameFor(item => item.NatoAgencies)</td>
+                <td>@Html.DisplayNameFor(item => item.NatoOrganisations)</td>
                 <td>
                     <ul class="list-unstyled">
-                        @foreach (var natoAgency in Model.NatoAgencies)
+                        @foreach (var natoOrganisation in Model.NatoOrganisations)
                         {
-                            <li>@natoAgency</li>
+                            <li>@natoOrganisation</li>
                         }
                     </ul>
                 </td>
