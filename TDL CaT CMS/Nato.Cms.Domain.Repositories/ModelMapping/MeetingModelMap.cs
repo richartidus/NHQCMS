@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     public class MeetingModelMap : EntityTypeConfiguration<Meeting>
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="MeetingModelMap"/> class.
         /// </summary>
         public MeetingModelMap()
         {
