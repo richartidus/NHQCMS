@@ -20,6 +20,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
 
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoWorkingStructureSetup().Object);
 
             return mockUnitOfWork;
         }

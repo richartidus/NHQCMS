@@ -109,25 +109,24 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         }
 
         /// <summary>
-        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> updates the
-        /// <see cref="OfficeSymbol.NatoAgencies"/> property.
+        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> updates the organisation properties.
         /// </summary>
         [TestMethod]
-        public void Build_ValidViewModel_UpdatesAgencies()
+        public void Build_ValidViewModel_UpdatesOrganisations()
         {
             // Create a new agency that the symbol will be updated to use.
             var newNatoAgency = NatoAgencyModels.GetValidNatoAgency(2);
             newNatoAgency.Name = "New Agency";
 
             // Create repository with new agency and add update mock unit of work to use it.
-            var newNatoAgencyRepository = RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new[] { newNatoAgency });
+            var newNatoWorkingStructureRepository = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<NatoWorkingStructure>, NatoWorkingStructure>(new[] { newNatoAgency });
             var unitOfWorkMock = OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkMock();
-            unitOfWorkMock.RegisterMockRepository(newNatoAgencyRepository.Object);
+            unitOfWorkMock.RegisterMockRepository(newNatoWorkingStructureRepository.Object);
 
             // Update the view model to use the agency created above.
             var viewModel = GetValidViewModel();
-            viewModel.NatoAgencies.SelectedValuesString = $"{newNatoAgency.Id}";
+            viewModel.NatoOrganisations.SelectedValuesString = $"{newNatoAgency.Id}";
 
             // Build the updated domain model.
             var builder = new UpdateOfficeSymbolDomainModelBuilder(unitOfWorkMock.Object);
@@ -149,7 +148,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             {
                 Id = OfficeSymbolModels.GetValidOfficeSymbol().Id,
                 Name = OfficeSymbolModels.GetValidOfficeSymbol().Name,
-                NatoAgencies =
+                NatoOrganisations =
                 {
                     SelectedValuesString = $"{NatoAgencyModels.GetValidNatoAgency().Id}"
                 }

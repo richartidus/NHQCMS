@@ -508,16 +508,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var officeSymbol = default(OfficeSymbol);
 
-            // Do we have a NATO agency?
-            var natoAgency = GetNatoAgency(request);
-            if (natoAgency != null && request.OfficeSymbolId.HasValue)
+            if (request.OrganisationId.HasValue && request.OfficeSymbolId.HasValue)
             {
-                // Fetch the Office Symbol and check that it is assigned to the NATO agency.
+                // Fetch the Office Symbol and check that it is assigned to the NATO organisation.
                 officeSymbol = UnitOfWork.GetRepository<OfficeSymbol>().Get(request.OfficeSymbolId.Value);
-                if (officeSymbol.NatoAgencies.Contains(natoAgency) == false)
+                var associatedOrganisationIds = new List<int>();
+                associatedOrganisationIds.AddRange(officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id));
+                associatedOrganisationIds.AddRange(officeSymbol.NatoBodies.Select(natoBody => natoBody.Id));
+                if (officeSymbol.IncludesNhqc3s)
+                {
+                    associatedOrganisationIds.Add((int)NatoOrganisations.NHQC3S);
+                }
+
+                if (associatedOrganisationIds.Contains(request.OrganisationId.Value) == false)
                 {
                     throw new ArgumentException(
-                        $"The {nameof(OfficeSymbol)} {officeSymbol.Name} ({officeSymbol.Id}) is not assigned to the {nameof(NatoAgency)} {natoAgency.Name} ({natoAgency.Id}).",
+                        $"The {nameof(OfficeSymbol)} {officeSymbol.Name} ({officeSymbol.Id}) is not assigned to organisation ID ({request.OrganisationId}).",
                         nameof(request.OfficeSymbolId));
                 }
             }

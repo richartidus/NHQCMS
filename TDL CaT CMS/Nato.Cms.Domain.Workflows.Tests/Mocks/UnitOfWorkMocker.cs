@@ -546,5 +546,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             return RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Agenda>, Agenda>();
         }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{NatoWorkingStructure}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<NatoWorkingStructure>> MockNatoWorkingStructureSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoWorkingStructure>, NatoWorkingStructure>(
+                new List<NatoWorkingStructure>
+                {
+                    NatoAgencyModels.GetValidNatoAgency(),
+                    NatoBodyModels.GetValidNatoBody(),
+                    NationModels.GetValidNation(),
+                    DocumentOwnerModels.GetValidSupportStaff()
+                });
+        }
     }
 }

@@ -183,7 +183,7 @@ namespace Nato.Cms.App.Web.Tests.Models
 
             // Ensure HTML data attributes contains a list of associated agency IDs.
             var expectedDataAttribute = string.Join(";", OfficeSymbolModels.GetValidOfficeSymbol().NatoAgencies.Select(agency => agency.Id));
-            Assert.IsTrue(viewModel.OfficeSymbols.Any(dataSelectListItem => dataSelectListItem.DataAttributes.ContainsKey("Nato-Agencies")));
+            Assert.IsTrue(viewModel.OfficeSymbols.Any(dataSelectListItem => dataSelectListItem.DataAttributes.ContainsKey("Nato-Organisations")));
             Assert.IsTrue(viewModel.OfficeSymbols.Any(dataSelectListItem => dataSelectListItem.DataAttributes.Values.Contains(expectedDataAttribute)));
         }
 

@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddDistrubtionListAndNatoWorkingStructure : IMigrationMetadata
+    public sealed partial class AddOrganisationsToOfficeSymbol : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddDistrubtionListAndNatoWorkingStructure));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddOrganisationsToOfficeSymbol));
         
         string IMigrationMetadata.Id
         {
-            get { return "201611101239329_AddDistrubtionListAndNatoWorkingStructure"; }
+            get { return "201611131542426_AddOrganisationsToOfficeSymbol"; }
         }
         
         string IMigrationMetadata.Source
