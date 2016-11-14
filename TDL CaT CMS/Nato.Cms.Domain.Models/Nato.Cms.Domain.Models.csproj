@@ -61,6 +61,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Ac322DocumentReference.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="DistributionLists\DistributionList.cs" />

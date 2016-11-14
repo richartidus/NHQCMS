@@ -3,6 +3,7 @@ using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists;
+using Nato.Cms.Domain.Repositories.ModelMapping.Documents;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -115,6 +116,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
             modelBuilder.Configurations.Add(new ImsDocumentMap());
             modelBuilder.Configurations.Add(new Ac322DocumentMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
             modelBuilder.Configurations.Add(new DgwmWorfklowMap());
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
             modelBuilder.Configurations.Add(new ImstamDocumentMap());

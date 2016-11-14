@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddReferencesToAc322 : IMigrationMetadata
+    public sealed partial class AddAc322DocumentReference : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddReferencesToAc322));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddAc322DocumentReference));
         
         string IMigrationMetadata.Id
         {
-            get { return "201611141041489_AddReferencesToAc322"; }
+            get { return "201611141334401_AddAc322DocumentReference"; }
         }
         
         string IMigrationMetadata.Source

@@ -138,10 +138,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets <see cref="Document"/> entities that are referenced by this document.
+        /// Gets or sets <see cref="Ac322DocumentReference"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Document> References { get; set; }
-            = new List<Document>();
+        public virtual ICollection<Ac322DocumentReference> References { get; set; }
+            = new List<Ac322DocumentReference>();
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
