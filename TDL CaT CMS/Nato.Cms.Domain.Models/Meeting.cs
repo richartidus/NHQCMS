@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
@@ -49,6 +50,11 @@ namespace Nato.Cms.Domain.Models
         /// Contains the status used to determine whether a meeting is open, closed or pending.
         /// </summary>
         public MeetingStatus Status { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="User"/> entities attending the meeting.
+        /// </summary>
+        public virtual ICollection<User> Attendees { get; set; }
 
         /// <summary>
         /// Gets or sets the planned start date for the meeting.
