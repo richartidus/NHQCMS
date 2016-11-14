@@ -19,12 +19,18 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
                 throw new ArgumentNullException(nameof(meeting), "Meeting cannot be null.");
             }
 
+            MeetingId = meeting.Id;
             MeetingName = $"{meeting.Group.Name} {meeting.Number}";
             MeetingLocation = meeting.Location;
             Host = meeting.Host.Name;
             MeetingStartTime = meeting.Start;
             MeetingEndTime = meeting.End;
         }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Meeting"/>.
+        /// </summary>
+        public int MeetingId { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the <see cref="Meeting"/>.
