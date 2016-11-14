@@ -242,6 +242,7 @@
     <Compile Include="EntityServices\Interfaces\ILogEntryQuery.cs" />
     <Compile Include="EntityServices\LogService.cs" />
     <Compile Include="EntityServices\MilitaryServiceService.cs" />
+    <Compile Include="MeetingServices\MeetingAttendanceResponse.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />
