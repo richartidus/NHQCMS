@@ -22,6 +22,11 @@ namespace Nato.Cms.App.Web.Controllers
         private IMeetingAttendanceService _meetingAttendanceService;
 
         /// <summary>
+        /// Builder for creating a <see cref="MeetingAttendanceIndexViewModel"/>.
+        /// </summary>
+        private MeetingAttendanceIndexViewModelBuilder _indexViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendanceController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -32,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _meetingAttendanceService = new MeetingAttendanceService(unitOfWork);
+            _indexViewModelBuilder = new MeetingAttendanceIndexViewModelBuilder(_meetingAttendanceService);
         }
 
         /// <summary>
@@ -44,9 +50,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(int id)
         {
             var group = GetRepository<Group>().Get(id);
-            var viewModel = group.HasCurrentMeeting
-                ? new MeetingAttendanceIndexViewModel(group.CurrentMeeting)
-                : new MeetingAttendanceIndexViewModel();
+            var meeting = group.HasCurrentMeeting ? group.CurrentMeeting : null;
+
+            var viewModel = _indexViewModelBuilder.WithMeeting(meeting).Build();
 
             return View(viewModel);
         }
