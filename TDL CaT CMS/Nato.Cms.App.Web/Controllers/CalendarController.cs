@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retreives the modal contents for creating a <see cref="BaseCalendarEvent"/>.
+        /// Retrieves the modal contents for creating a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <returns>Modal for creating a calendar event.</returns>
         [HttpGet]

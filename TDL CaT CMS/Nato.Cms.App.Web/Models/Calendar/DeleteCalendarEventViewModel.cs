@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 namespace Nato.Cms.App.Web.Models.Calendar
 {
     /// <summary>
-    /// View model for deleteing a <see cref="ICalendarEvent"/>.
+    /// View model for deleting a <see cref="ICalendarEvent"/>.
     /// </summary>
     public class DeleteCalendarEventViewModel
     {

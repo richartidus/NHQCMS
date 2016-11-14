@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         }
 
         /// <summary>
-        /// Retrieve the paritla view for deleting a <see cref="ICalendarEvent"/>.
+        /// Retrieve the partial view for deleting a <see cref="ICalendarEvent"/>.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to view.</param>
         /// <param name="currentUser">The user viewing the event.</param>
