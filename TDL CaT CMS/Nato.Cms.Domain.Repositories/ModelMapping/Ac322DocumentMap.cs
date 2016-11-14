@@ -14,6 +14,11 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         public Ac322DocumentMap()
         {
             ToTable("AC322");
+
+            HasMany(ac322Document => ac322Document.References)
+                .WithMany()
+                .Map(mappingConfiguration => mappingConfiguration
+                    .ToTable("AC322References"));
         }
     }
 }

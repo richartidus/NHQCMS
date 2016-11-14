@@ -173,6 +173,10 @@
     <Compile Include="Migrations\201611101248435_AddDistributionList.Designer.cs">
       <DependentUpon>201611101248435_AddDistributionList.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611141041489_AddReferencesToAc322.cs" />
+    <Compile Include="Migrations\201611141041489_AddReferencesToAc322.Designer.cs">
+      <DependentUpon>201611141041489_AddReferencesToAc322.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -342,6 +346,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611101248435_AddDistributionList.resx">
       <DependentUpon>201611101248435_AddDistributionList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611141041489_AddReferencesToAc322.resx">
+      <DependentUpon>201611141041489_AddReferencesToAc322.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Text;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -135,6 +136,12 @@ namespace Nato.Cms.Domain.Models
                 return documentHeaderBuilder.ToString();
             }
         }
+
+        /// <summary>
+        /// Gets or sets <see cref="Document"/> entities that are referenced by this document.
+        /// </summary>
+        public virtual ICollection<Document> References { get; set; }
+            = new List<Document>();
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
