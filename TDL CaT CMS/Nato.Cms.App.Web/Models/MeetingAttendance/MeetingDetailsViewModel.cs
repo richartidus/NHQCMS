@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
@@ -35,11 +36,13 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// <summary>
         /// Gets or sets the name of the <see cref="Meeting"/>.
         /// </summary>
+        [Display(Name = "Meeting")]
         public string MeetingName { get; set; }
 
         /// <summary>
         /// Gets or sets the location of the <see cref="Meeting"/>.
         /// </summary>
+        [Display(Name = "Location")]
         public string MeetingLocation { get; set; }
 
         /// <summary>
