@@ -73,14 +73,22 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public IDataStoreEntity PositionContext => Ac322Document;
 
-        public int Ac322DocumentId { get; protected set; }
+        /// <summary>
+        /// Gets the ID of <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <remarks>Should not be used, required for EF index annotations.</remarks>
+        public int Ac322DocumentId { get; private set; }
 
         /// <summary>
         /// Gets the <see cref="Ac322Document"/> containing the reference.
         /// </summary>
         public virtual Ac322Document Ac322Document { get; private set; }
 
-        public int ReferencedDocumentId { get; protected set; }
+        /// <summary>
+        /// Gets the ID of <see cref="ReferencedDocument"/>.
+        /// </summary>
+        /// <remarks>Should not be used, required for EF index annotations.</remarks>
+        public int ReferencedDocumentId { get; private set; }
 
         /// <summary>
         /// Gets the <see cref="Document"/> that is being referenced.
