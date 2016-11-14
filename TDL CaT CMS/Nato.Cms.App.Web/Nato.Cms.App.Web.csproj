@@ -1155,6 +1155,7 @@
     <Content Include="Views\Calendar\_DeleteCalendarEventModal.cshtml" />
     <Content Include="Views\MeetingAttendance\Index.cshtml" />
     <Content Include="Views\MeetingAttendance\_MeetingDetails.cshtml" />
+    <Content Include="Views\MeetingAttendance\_AttendanceList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
