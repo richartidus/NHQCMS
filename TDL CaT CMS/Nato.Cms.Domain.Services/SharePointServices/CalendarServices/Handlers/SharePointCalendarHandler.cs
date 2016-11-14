@@ -99,6 +99,18 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         }
 
         /// <summary>
+        /// Delete the <see cref="ICalendarEvent"/> provided.
+        /// </summary>
+        /// <param name="calendarEvent">The calendar event to delete.</param>
+        public void DeleteEvent(ICalendarEvent calendarEvent)
+        {
+            var list = GetCalendarSharePointList();
+            var listItem = GetListItemById(list, calendarEvent.Id);
+
+            _sharePointWebService.DeleteListItem(listItem);
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="ICalendarEvent"/> contained within the SharePoint.
         /// </summary>
         /// <param name="fromDate">The date from which to query the events.</param>

@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// </summary>
         /// <param name="calendarEvent">Calendar event structure.</param>
         /// <exception cref="ModelInvalidException">Thrown if the model provided is invalid.</exception>
-        public void CreateEvent(ICalendarEvent calendarEvent)
+        public void CreateCalendarEvent(ICalendarEvent calendarEvent)
         {
             if (calendarEvent == null)
             {
@@ -115,7 +115,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 
             // Ensure that the event exists, and that the user can edit it.
             var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id);
-            if (calendarEventToUpdate.UserCanEdit(user) == false)
+            if (calendarEventToUpdate.UserCanModify(user) == false)
             {
                 throw new CalendarAccessDeniedException("User cannot edit event.");
             }
@@ -123,6 +123,36 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             ValidateCalendarEvent(calendarEvent);
 
             _calendarHandler.UpdateEvent(calendarEvent);
+        }
+
+        /// <summary>
+        /// Deletes the provided <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar Event to delete.</param>
+        /// <param name="user">User performing the delete action.</param>
+        public void DeleteCalendarEvent(ICalendarEvent calendarEvent, User user)
+        {
+            if (calendarEvent == null)
+            {
+                throw new ArgumentNullException(nameof(calendarEvent), "Calendar Event cannot be null.");
+            }
+
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
+            }
+
+            if (calendarEvent.UserCanModify(user) == false)
+            {
+                throw new CalendarAccessDeniedException("User cannot delete event.");
+            }
+
+            if (calendarEvent.EventScope == CalendarEventScope.Meeting)
+            {
+                throw new CalendarAccessDeniedException("Cannot delete a meeting event.");
+            }
+
+            _calendarHandler.DeleteEvent(calendarEvent);
         }
 
         /// <summary>

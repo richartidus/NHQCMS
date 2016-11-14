@@ -77,13 +77,46 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
         {
             var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
-            var viewModel = ViewCalendarEventPartialViewFactory.GetViewForEvent(calendarEvent, GetCurrentUser());
+            var viewModel = CalendarEventPartialViewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
 
             return PartialView(viewModel.ViewName, viewModel.Model);
         }
 
         /// <summary>
-        /// Retreives the modal contents for creating a <see cref="BaseCalendarEvent"/>.
+        /// Retrieve the modal body containing details of deleting a <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="ICalendarEvent"/> to delete.</param>
+        /// <returns>View containing the details of the <see cref="ICalendarEvent"/> to delete.</returns>
+        [HttpGet]
+        [RequireNatoUser]
+        public PartialViewResult DeleteCalendarEventModal(int id)
+        {
+            var currentUser = GetCurrentUser();
+            var calendarEvent = _calendarService.GetCalendarEvent(id, CalendarEventScope.Calendar, currentUser);
+            var viewDto = CalendarEventPartialViewFactory.GetDeleteEventView(calendarEvent, currentUser);
+
+            return PartialView(viewDto.ViewName, viewDto.Model);
+        }
+
+        /// <summary>
+        /// Processes a request to delete a <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="id">Id of the event to be deleted.</param>
+        /// <returns>Partial view containing the result of the delete operation.</returns>
+        [HttpPost]
+        [RequireNatoUser]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult DeleteCalendarEvent(int id)
+        {
+            var calendarEvent = _calendarService.GetCalendarEvent(id, CalendarEventScope.Calendar, GetCurrentUser());
+
+            _calendarService.DeleteCalendarEvent(calendarEvent, GetCurrentUser());
+
+            return default(PartialViewResult);
+        }
+
+        /// <summary>
+        /// Retrieves the modal contents for creating a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <returns>Modal for creating a calendar event.</returns>
         [HttpGet]
@@ -113,7 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoUserCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
-                    _calendarService.CreateEvent(natoUserCalendarEvent);
+                    _calendarService.CreateCalendarEvent(natoUserCalendarEvent);
                     partialView = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }

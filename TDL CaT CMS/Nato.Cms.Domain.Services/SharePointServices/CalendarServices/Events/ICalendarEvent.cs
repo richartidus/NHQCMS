@@ -63,6 +63,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// </summary>
         /// <param name="user">User to determine whether they can edit the event.</param>
         /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
-        bool UserCanEdit(User user);
+        bool UserCanModify(User user);
     }
 }

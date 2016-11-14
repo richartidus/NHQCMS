@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// Creates the calendar event.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to create.</param>
-        void CreateEvent(ICalendarEvent calendarEvent);
+        void CreateCalendarEvent(ICalendarEvent calendarEvent);
 
         /// <summary>
         /// Updates a calendar event.
@@ -40,5 +40,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <param name="calendarEvent">The calendar event to update.</param>
         /// <param name="user">The user updating the calendar event.</param>
         void UpdateCalendarEvent(ICalendarEvent calendarEvent, User user);
+
+        /// <summary>
+        /// Deletes the provided <see cref="ICalendarEvent"/>.
+        /// </summary>
+        /// <param name="calendarEvent">Calendar Event to delete.</param>
+        /// <param name="user">User performing the delete action.</param>
+        void DeleteCalendarEvent(ICalendarEvent calendarEvent, User user);
     }
 }
