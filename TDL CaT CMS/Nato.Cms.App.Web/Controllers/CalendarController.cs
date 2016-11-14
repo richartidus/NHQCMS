@@ -7,7 +7,6 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Logging;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -94,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
             var calendarEvent = _calendarService.GetCalendarEvent(id, CalendarEventScope.Calendar, currentUser);
-            var viewDto = CalendarEventPartialViewFactory.GetDeleteEventView(calendarEvent, GetCurrentUser());
+            var viewDto = CalendarEventPartialViewFactory.GetDeleteEventView(calendarEvent, currentUser);
 
             return PartialView(viewDto.ViewName, viewDto.Model);
         }
