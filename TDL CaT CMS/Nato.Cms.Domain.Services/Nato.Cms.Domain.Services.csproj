@@ -244,6 +244,7 @@
     <Compile Include="EntityServices\MilitaryServiceService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\IMeetingAttendanceService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceResponse.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />
