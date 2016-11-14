@@ -125,6 +125,10 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
+<div id="ac322ReferencePanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322ReferencePanel", new { ac322DocumentId = Model.Id }); }
+</div>
+
 @if (Model.CollaborationSummary != null)
 {
     Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);

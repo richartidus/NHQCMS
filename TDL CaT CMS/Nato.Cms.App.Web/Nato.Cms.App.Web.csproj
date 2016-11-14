@@ -251,6 +251,8 @@
     <Compile Include="Models\DistributionLists\NewDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
+    <Compile Include="Models\Documents\Ac322ReferencePartialViewModel.cs" />
+    <Compile Include="Models\Documents\Ac322ReferencePartialItemViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
@@ -1150,6 +1152,7 @@
     <Content Include="Views\DistributionList\Archived.cshtml" />
     <Content Include="Views\DistributionList\Reinstate.cshtml" />
     <Content Include="Views\Calendar\_DeleteCalendarEventModal.cshtml" />
+    <Content Include="Views\Documents\_Ac322ReferencePanelPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

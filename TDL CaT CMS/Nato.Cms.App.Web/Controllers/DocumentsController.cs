@@ -1051,6 +1051,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the partial panel used to display <see cref="Ac322DocumentReference"/> entities associated with an
+        /// <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="ac322DocumentId">Data store ID of the <see cref="Ac322Document"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="Ac322DocumentReference"/> for the <see cref="Ac322Document"/>.
+        /// </returns>
+        [HttpGet]
+        public PartialViewResult Ac322ReferencePanel(int ac322DocumentId)
+        {
+            var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
+            var viewModel = new Ac322ReferencePartialViewModel(ac322Document);
+            return PartialView("_Ac322ReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
         /// Builds the model used by the releasability view model editor for.
         /// </summary>
         /// <param name="document">Document to build the releasability model for.</param>
