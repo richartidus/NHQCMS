@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup("id", Filters.ResolverIdSource.GroupId)]
         public ActionResult Index(int id)
         {
-            throw new NotImplementedException();
+            return View();
         }
     }
 }
