@@ -190,7 +190,7 @@
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
-    <Compile Include="ModelMapping\Documents\Ac322DocumentReferenceMap.cs" />
+    <Compile Include="ModelMapping\Ac322DocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />

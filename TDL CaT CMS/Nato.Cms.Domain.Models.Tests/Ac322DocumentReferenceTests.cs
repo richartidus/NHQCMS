@@ -2,7 +2,6 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Models.Tests.MockModels.Documents;
 
 namespace Nato.Cms.Domain.Models.Tests
 {

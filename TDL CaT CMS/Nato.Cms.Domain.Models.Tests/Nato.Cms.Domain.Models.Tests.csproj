@@ -101,7 +101,7 @@
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\ConfigurationItemModels.cs" />
     <Compile Include="MockModels\DistributionLists\DistributionListModels.cs" />
-    <Compile Include="MockModels\Documents\Ac322DocumentReferenceModels.cs" />
+    <Compile Include="MockModels\Ac322DocumentReferenceModels.cs" />
     <Compile Include="MockModels\FileModels.cs" />
     <Compile Include="MockModels\ImsHeaderLogoModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\AgendaModels.cs" />

@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels.Documents
+﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Sample <see cref="Ac322DocumentReference"/> models for use in tests.

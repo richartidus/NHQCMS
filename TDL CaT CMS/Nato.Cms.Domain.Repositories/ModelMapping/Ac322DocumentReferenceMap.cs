@@ -3,7 +3,7 @@ using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Repositories.ModelMapping.Documents
+namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
     /// Configures the mapping between the <see cref="Ac322DocumentReference"/> domain object and the database.
