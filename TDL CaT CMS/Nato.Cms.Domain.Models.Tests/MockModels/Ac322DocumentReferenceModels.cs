@@ -13,7 +13,7 @@
         {
             return new Ac322DocumentReference(
                 DocumentModels.GetValidAc322DocumentModel(),
-                DocumentModels.GetValidChangeProposal(),
+                RevisionModels.GetValidRevision(),
                 1);
         }
     }

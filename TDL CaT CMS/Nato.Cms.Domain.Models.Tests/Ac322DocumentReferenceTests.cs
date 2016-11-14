@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             try
             {
-                new Ac322DocumentReference(null, DocumentModels.GetValidChangeProposal(), 1);
+                new Ac322DocumentReference(null, RevisionModels.GetValidRevision(), 1);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -31,10 +31,10 @@ namespace Nato.Cms.Domain.Models.Tests
 
         /// <summary>
         /// Ensures the constructor of <see cref="Ac322DocumentReference"/> throws if a null reference
-        /// <see cref="Document"/> is provided.
+        /// <see cref="Revision"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullReferencedDocument_Throws()
+        public void Constructor_NullReferencedRevision_Throws()
         {
             try
             {
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("referencedDocument", exception.ParamName);
+                Assert.AreEqual("referencedRevision", exception.ParamName);
             }
         }
 
@@ -54,16 +54,16 @@ namespace Nato.Cms.Domain.Models.Tests
         public void Constructor_Valid_SetsProperties()
         {
             var expectedAc322Document = DocumentModels.GetValidAc322DocumentModel();
-            var expectedReferencedDocument = DocumentModels.GetValidChangeProposal();
+            var expectedReferencedRevision = RevisionModels.GetValidRevision();
             const int expectedPosition = 1;
 
             var ac322DocumentReference = new Ac322DocumentReference(
                 expectedAc322Document,
-                expectedReferencedDocument,
+                expectedReferencedRevision,
                 expectedPosition);
 
             Assert.AreEqual(expectedAc322Document, ac322DocumentReference.Ac322Document);
-            Assert.AreEqual(expectedReferencedDocument, ac322DocumentReference.ReferencedDocument);
+            Assert.AreEqual(expectedReferencedRevision, ac322DocumentReference.ReferencedRevision);
             Assert.AreEqual(expectedPosition, ac322DocumentReference.Position);
         }
 

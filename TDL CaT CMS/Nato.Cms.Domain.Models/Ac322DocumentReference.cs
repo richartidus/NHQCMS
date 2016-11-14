@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.Interfaces;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents a reference between an <see cref="Ac322Document"/> and a <see cref="Document"/>.
+    /// Represents a reference between an <see cref="Ac322Document"/> and a <see cref="Revision"/>.
     /// </summary>
     public class Ac322DocumentReference : DataStoreEntityBase, IPositionalEntity
     {
@@ -18,22 +18,22 @@ namespace Nato.Cms.Domain.Models
         /// Initializes a new instance of the <see cref="Ac322DocumentReference"/> class.
         /// </summary>
         /// <param name="ac322Document"><see cref="Ac322Document"/> containing the reference.</param>
-        /// <param name="referencedDocument"><see cref="Document"/> that is being referenced.</param>
+        /// <param name="referencedRevision"><see cref="Revision"/> that is being referenced.</param>
         /// <param name="position">Position of the reference within the <see cref="Ac322Document"/>.</param>
-        public Ac322DocumentReference(Ac322Document ac322Document, Document referencedDocument, int position)
+        public Ac322DocumentReference(Ac322Document ac322Document, Revision referencedRevision, int position)
         {
             if (ac322Document == null)
             {
                 throw new ArgumentNullException(nameof(ac322Document));
             }
 
-            if (referencedDocument == null)
+            if (referencedRevision == null)
             {
-                throw new ArgumentNullException(nameof(referencedDocument));
+                throw new ArgumentNullException(nameof(referencedRevision));
             }
 
             Ac322Document = ac322Document;
-            ReferencedDocument = referencedDocument;
+            ReferencedRevision = referencedRevision;
             Position = position;
         }
 
@@ -85,14 +85,14 @@ namespace Nato.Cms.Domain.Models
         public virtual Ac322Document Ac322Document { get; private set; }
 
         /// <summary>
-        /// Gets the ID of <see cref="ReferencedDocument"/>.
+        /// Gets the ID of <see cref="ReferencedRevision"/>.
         /// </summary>
         /// <remarks>Should not be used, required for EF index annotations.</remarks>
-        public int ReferencedDocumentId { get; private set; }
+        public int ReferencedRevisionId { get; private set; }
 
         /// <summary>
-        /// Gets the <see cref="Document"/> that is being referenced.
+        /// Gets the <see cref="Revision"/> that is being referenced.
         /// </summary>
-        public virtual Document ReferencedDocument { get; private set; }
+        public virtual Revision ReferencedRevision { get; private set; }
     }
 }
