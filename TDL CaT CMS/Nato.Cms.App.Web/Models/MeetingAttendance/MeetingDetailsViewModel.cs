@@ -1,0 +1,54 @@
+﻿using System;
+using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Models.MeetingAttendance
+{
+    /// <summary>
+    /// Represents the details of a <see cref="Meeting"/> for a Meeting Attendance.
+    /// </summary>
+    public class MeetingDetailsViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingDetailsViewModel"/> class.
+        /// </summary>
+        /// <param name="meeting">The meeting that the attendance list is for.</param>
+        public MeetingDetailsViewModel(Meeting meeting)
+        {
+            if (meeting == null)
+            {
+                throw new ArgumentNullException(nameof(meeting), "Meeting cannot be null.");
+            }
+
+            MeetingName = $"{meeting.Group.Name} {meeting.Number}";
+            MeetingLocation = meeting.Location;
+            Host = meeting.Host.Name;
+            MeetingStartTime = meeting.Start;
+            MeetingEndTime = meeting.End;
+        }
+
+        /// <summary>
+        /// Gets or sets the name of the <see cref="Meeting"/>.
+        /// </summary>
+        public string MeetingName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the location of the <see cref="Meeting"/>.
+        /// </summary>
+        public string MeetingLocation { get; set; }
+
+        /// <summary>
+        /// Gets or sets the host of the <see cref="Meeting"/>.
+        /// </summary>
+        public string Host { get; set; }
+
+        /// <summary>
+        /// Gets or sets the start time of the <see cref="Meeting"/>.
+        /// </summary>
+        public DateTime MeetingStartTime { get; set; }
+
+        /// <summary>
+        /// Gets or sets the end time of the <see cref="Meeting"/>.
+        /// </summary>
+        public DateTime MeetingEndTime { get; set; }
+    }
+}
