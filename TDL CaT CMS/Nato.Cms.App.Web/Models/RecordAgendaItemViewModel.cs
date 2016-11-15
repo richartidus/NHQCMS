@@ -6,7 +6,7 @@
     ///
     /// This View-Model is contained within the <see cref="ReportSectionHeaderViewModel"/>.
     /// </summary>
-    public class RecordAgendaViewModel
+    public class RecordAgendaItemViewModel
     {
         /// <summary>
         /// The Id of the Report Agenda Item.

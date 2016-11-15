@@ -678,7 +678,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns a JSON result containing the successfulness of the transaction</returns>
         [HttpPost]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult SaveReportAgendaItem(RecordAgendaViewModel recordAgendaItemViewModel)
+        public JsonResult SaveReportAgendaItem(RecordAgendaItemViewModel recordAgendaItemViewModel)
         {
             return SaveAgendaItem(recordAgendaItemViewModel);
         }
@@ -726,7 +726,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="recordAgendaItemViewModel"></param>
         /// <returns></returns>
-        private JsonResult SaveAgendaItem(RecordAgendaViewModel recordAgendaItemViewModel)
+        private JsonResult SaveAgendaItem(RecordAgendaItemViewModel recordAgendaItemViewModel)
         {
             var returnable = new SaveResultViewModel();
             try
@@ -849,7 +849,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="recordAgendaItemViewModel">The data from the view.</param>
         /// <returns>Domain Model.</returns>
-        private RecordAgendaItem ConvertAgendaItemToDomainModel(RecordAgendaViewModel recordAgendaItemViewModel)
+        private RecordAgendaItem ConvertAgendaItemToDomainModel(RecordAgendaItemViewModel recordAgendaItemViewModel)
         {
             var recordSectionHeader = GetRepository<RecordSectionHeader>().Get(recordAgendaItemViewModel.SectionHeaderId);
 
@@ -867,8 +867,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="unorderedAgendaItems"></param>
         /// <returns></returns>
-        private List<RecordAgendaViewModel> OrderAgendaItems(
-            IEnumerable<RecordAgendaViewModel> unorderedAgendaItems)
+        private List<RecordAgendaItemViewModel> OrderAgendaItems(
+            IEnumerable<RecordAgendaItemViewModel> unorderedAgendaItems)
         {
             var orderedAgendaItems = unorderedAgendaItems
                 .OrderBy(sh => sh.Position);
@@ -884,7 +884,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordSectionHeaderId)]
         public JsonResult GetAgendaItems(ReportSectionHeaderViewModel viewModel)
         {
-            var agendaItems = default(IEnumerable<RecordAgendaViewModel>);
+            var agendaItems = default(IEnumerable<RecordAgendaItemViewModel>);
 
             var sectionHeader = GetRepository<RecordSectionHeader>()
                 .Get((reportSectionHeader) => reportSectionHeader.Id == viewModel.Id)
@@ -905,13 +905,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="listOfAgendaItems"></param>
         /// <returns></returns>
-        private IEnumerable<RecordAgendaViewModel> convertListOfAgendaItemsToViewModel(
+        private IEnumerable<RecordAgendaItemViewModel> convertListOfAgendaItemsToViewModel(
             IEnumerable<RecordAgendaItem> listOfAgendaItems)
         {
-            var recordAgendaItemViewModel = new List<RecordAgendaViewModel>();
+            var recordAgendaItemViewModel = new List<RecordAgendaItemViewModel>();
             foreach (var agendaItem in listOfAgendaItems)
             {
-                var viewModel = new RecordAgendaViewModel
+                var viewModel = new RecordAgendaItemViewModel
                 {
                     Id = agendaItem.Id,
                     Name = agendaItem.Name,
