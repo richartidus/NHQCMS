@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Models
                     actionOfficer.NatoRankTitle.Name,
                     actionOfficer.FirstName[0],
                     actionOfficer.LastName,
-                    actionOfficer.GetParticipatingEntity().Abbreviation,
+                    actionOfficer.Nationality.Abbreviation,
                     actionOfficer.MilitaryService.Abbreviation,
                     actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
             }
@@ -222,7 +222,7 @@ namespace Nato.Cms.Domain.Models
                     "{0}. {1}, {2} CIV (ext {3})",
                     actionOfficer.FirstName[0],
                     actionOfficer.LastName,
-                    actionOfficer.GetParticipatingEntity().Abbreviation,
+                    actionOfficer.Nationality.Abbreviation,
                     actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
             }
         }
