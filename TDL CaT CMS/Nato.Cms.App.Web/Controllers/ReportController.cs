@@ -156,7 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
             var referenceA = _recordReferenceService.Get(referenceAId);
             var referenceB = _recordReferenceService.Get(referenceBId);
 
-            _recordReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
+            _recordReferenceService.SwapPositions(referenceA, referenceB);
 
             return RecordReferencePanel(referenceA.RecordAgendaItem.Id);
         }
@@ -523,7 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionA = _recordActionService.Get(actionAId);
             var actionB = _recordActionService.Get(actionBId);
 
-            _recordActionService.PositionalEntityService.SwapPositions(actionA, actionB);
+            _recordActionService.SwapPositions(actionA, actionB);
 
             return RecordActionPanel(actionA.ReportAgendaItem.Id);
         }

@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="RecordReference"/>.
     /// </summary>
-    public class RecordReferenceService : BaseDbEntityService<RecordReference>
+    public class RecordReferenceService : PositionalEntityService<RecordReference>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordReferenceService"/> class.
@@ -19,13 +19,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         public RecordReferenceService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
-            PositionalEntityService = new PositionalEntityService<RecordReference>(unitOfWork);
         }
-
-        /// <summary>
-        /// Gets the service for manipulating the positions of <see cref="RecordReference"/> entities.
-        /// </summary>
-        public PositionalEntityService<RecordReference> PositionalEntityService { get; private set; }
 
         /// <summary>
         /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="RecordReference"/>.

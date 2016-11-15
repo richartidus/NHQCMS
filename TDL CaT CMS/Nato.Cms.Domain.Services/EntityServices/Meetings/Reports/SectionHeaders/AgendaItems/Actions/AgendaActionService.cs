@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="AgendaAction"/>.
     /// </summary>
-    public class AgendaActionService : BaseDbEntityService<AgendaAction>
+    public class AgendaActionService : PositionalEntityService<AgendaAction>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="AgendaActionService"/> class.
@@ -17,13 +17,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         public AgendaActionService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
-            PositionalEntityService = new PositionalEntityService<AgendaAction>(unitOfWork);
         }
-
-        /// <summary>
-        /// Gets the service for manipulating the positions of <see cref="AgendaAction"/> entities.
-        /// </summary>
-        public PositionalEntityService<AgendaAction> PositionalEntityService { get; private set; }
 
         /// <summary>
         /// Deletes an <see cref="AgendaAction"/> from the data store.

@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + referenceA.Ac322Document.Id);
             }
 
-            _ac322DocumentReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
+            _ac322DocumentReferenceService.SwapPositions(referenceA, referenceB);
 
             return Ac322ReferencePanel(referenceA.Ac322Document.Id);
         }

@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
     /// <summary>
     /// Service for working with <see cref="Ac322DocumentReference"/>.
     /// </summary>
-    public class Ac322DocumentReferenceService : BaseDbEntityService<Ac322DocumentReference>
+    public class Ac322DocumentReferenceService : PositionalEntityService<Ac322DocumentReference>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322DocumentReferenceService"/> class.
@@ -18,13 +18,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         public Ac322DocumentReferenceService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
-            PositionalEntityService = new PositionalEntityService<Ac322DocumentReference>(unitOfWork);
         }
-
-        /// <summary>
-        /// Gets the service for manipulating the positions of <see cref="Ac322DocumentReference"/> entities.
-        /// </summary>
-        public PositionalEntityService<Ac322DocumentReference> PositionalEntityService { get; private set; }
 
         /// <summary>
         /// Deletes an <see cref="Ac322DocumentReference"/> from the data store.

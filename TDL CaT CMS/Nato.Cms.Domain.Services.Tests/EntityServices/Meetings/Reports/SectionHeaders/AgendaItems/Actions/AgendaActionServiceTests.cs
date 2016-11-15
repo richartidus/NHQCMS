@@ -20,17 +20,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
     public class AgendaActionServiceTests
     {
         /// <summary>
-        /// Ensures the constructor of <see cref="AgendaActionService"/> sets
-        /// <see cref="AgendaActionService.PositionalEntityService"/>.
-        /// </summary>
-        [TestMethod]
-        public void Constructor_Valid_SetsPositionalEntityService()
-        {
-            var agendaActionService = new AgendaActionService(UnitOfWorkMocker.MockUnitOfWork().Object);
-            Assert.IsNotNull(agendaActionService.PositionalEntityService);
-        }
-
-        /// <summary>
         /// Ensures <see cref="AgendaActionService.Delete"/> correctly calls delete on the underlying repository.
         /// </summary>
         [TestMethod]

@@ -384,7 +384,7 @@ namespace Nato.Cms.App.Web.Controllers
             var referenceA = _agendaReferenceService.Get(referenceAId);
             var referenceB = _agendaReferenceService.Get(referenceBId);
 
-            _agendaReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
+            _agendaReferenceService.SwapPositions(referenceA, referenceB);
 
             return AgendaReferencePanel(referenceA.AgendaAgendaItem.Id);
         }
@@ -629,7 +629,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionA = _agendaActionService.Get(actionAId);
             var actionB = _agendaActionService.Get(actionBId);
 
-            _agendaActionService.PositionalEntityService.SwapPositions(actionA, actionB);
+            _agendaActionService.SwapPositions(actionA, actionB);
 
             return AgendaActionPanel(actionA.AgendaItem.Id);
         }
