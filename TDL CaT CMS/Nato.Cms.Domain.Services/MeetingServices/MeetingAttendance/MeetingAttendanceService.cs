@@ -1,11 +1,13 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Exceptions;
 
 namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
 {
     /// <summary>
-    /// Service for interaction with attendance of a <see cref=""/>
+    /// Service for interaction with attendance of a <see cref="User"/> for a <see cref="Meeting"/>.
     /// </summary>
     public class MeetingAttendanceService : IMeetingAttendanceService
     {
@@ -37,7 +39,18 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="status">Status that the <see cref="User"/> is changing to.</param>
         public void ChangeAttendanceStatus(User user, Meeting meeting, MeetingAttendanceStatus status)
         {
-            throw new NotImplementedException();
+            ValidateUserIsInGroup(user, meeting.Group);
+
+            if (status == MeetingAttendanceStatus.Going && meeting.Attendees.Contains(user) == false)
+            {
+                meeting.Attendees.Add(user);
+            }
+            else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(user))
+            {
+                meeting.Attendees.Remove(user);
+            }
+
+            _unitOfwork.GetRepository<Meeting>().Save(meeting);
         }
 
         /// <summary>
@@ -56,6 +69,21 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             }
 
             return attendanceStatus;
+        }
+
+        /// <summary>
+        /// Validates that the <see cref="User"/> is in the <see cref="Group"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to validate.</param>
+        /// <param name="group"><see cref="Group"/> to validate.</param>
+        private void ValidateUserIsInGroup(User user, Group group)
+        {
+            if (group.IsActive(user) == false)
+            {
+                throw new UserCannotAttendMeetingException(
+                    $@"User '{user.FullName}' with an ID of '{user.Id}' does not have an account with group
+                    '{group.FullName}' with an ID of '{group.Id}'");
+            }
         }
     }
 }
