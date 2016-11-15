@@ -38,6 +38,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                     return new AgendaAgendaItemResolver(_unitOfWork);
                 case ResolverIdSource.AgendaReferenceId:
                     return new AgendaReferenceResolver(_unitOfWork);
+                case ResolverIdSource.AgendaSectionHeaderId:
+                    return new AgendaSectionHeaderResolver(_unitOfWork);
                 case ResolverIdSource.BaseActionId:
                     return new BaseActionResolver(_unitOfWork);
                 case ResolverIdSource.BaseActionItemId:
@@ -68,8 +70,6 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                     return new RecordSectionHeaderResolver(_unitOfWork);
                 case ResolverIdSource.RevisionId:
                     return new RevisionResolver(_unitOfWork);
-                case ResolverIdSource.AgendaSectionHeaderId:
-                    return new AgendaSectionHeaderResolver(_unitOfWork);
                 case ResolverIdSource.VotingPeriodId:
                     return new VotingPeriodResolver(_unitOfWork);
 
