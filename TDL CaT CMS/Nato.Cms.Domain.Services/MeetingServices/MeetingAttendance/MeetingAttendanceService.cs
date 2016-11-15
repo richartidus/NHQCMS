@@ -49,7 +49,13 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <returns>Status of the <see cref="User"/>'s attendance at a <see cref="Meeting"/>.</returns>
         public MeetingAttendanceStatus GetAttendanceStatus(User user, Meeting meeting)
         {
-            throw new NotImplementedException();
+            var attendanceStatus = MeetingAttendanceStatus.NotGoing;
+            if (meeting.Attendees.Contains(user))
+            {
+                attendanceStatus = MeetingAttendanceStatus.Going;
+            }
+
+            return attendanceStatus;
         }
     }
 }
