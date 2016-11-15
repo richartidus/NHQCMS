@@ -1,5 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingDetailsViewModel
 @using Nato.Cms.Common
+@using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">
@@ -43,12 +44,26 @@
             @Html.Label("Attendance", "Attendance", new { @class = "col-md-1 control-label" })
             <div class="col-md-11">
                 <p class="form-control-static">
-                 Going
+                    @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                    {
+                        @:Attending
+                    }
+                    else
+                    {
+                        @:Not Attending
+                    }
                 </p>
             </div>
         </div>
     </div>
     <div class="panel-footer">
-        <button class="btn btn-danger" value="">Not Going</button>
+        @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+        {
+            <button class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
+        }
+        else
+        {
+            <button class="btn btn-primary" value="@MeetingAttendanceStatus.NotGoing">Attending</button>
+        }
     </div>
 </div>
