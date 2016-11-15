@@ -59,5 +59,26 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(viewModel);
         }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="User"/>s attendance to a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing request.</param>
+        /// <returns>View of the result of the request to update the <see cref="User"/>s attendance to a <see cref="Meeting"/>.</returns>
+        [HttpPost]
+        [RequireInGroup(nameof(MeetingAttendanceStatusResponseViewModel.MeetingId), ResolverIdSource.MeetingId)]
+        public PartialViewResult UpdateAttendanceStatus(MeetingAttendanceStatusResponseViewModel viewModel)
+        {
+            var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
+
+            _meetingAttendanceService.ChangeAttendanceStatus(GetCurrentUser(), meeting, viewModel.AttendanceStatus);
+
+            var indexViewModel = _indexViewModelBuilder
+                .WithMeeting(meeting)
+                .WithUser(GetCurrentUser())
+                .Build();
+
+            return PartialView("_MeetingDetailsPanel", indexViewModel.MeetingDetails);
+        }
     }
 }
