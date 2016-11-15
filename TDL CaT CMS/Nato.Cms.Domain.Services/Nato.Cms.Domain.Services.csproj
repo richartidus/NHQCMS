@@ -242,6 +242,7 @@
     <Compile Include="EntityServices\Interfaces\ILogEntryQuery.cs" />
     <Compile Include="EntityServices\LogService.cs" />
     <Compile Include="EntityServices\MilitaryServiceService.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\Exceptions\UserCannotAttendMeetingException.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\IMeetingAttendanceService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceStatus.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceService.cs" />
