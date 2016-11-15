@@ -97,7 +97,7 @@
             /// <returns type="Object">JSON object containing query data.</returns>
 
             return {
-                @nameof(ReferenceableRevisionQueryModel.AgendaItemId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.RecordAgendaItemId)')),
+                @nameof(ReferenceableRevisionQueryModel.ContainingEntityId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.RecordAgendaItemId)')),
                 @nameof(ReferenceableRevisionQueryModel.GroupId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.GroupId)')),
                 @nameof(ReferenceableRevisionQueryModel.DocumentTypeId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.DocumentTypeId)'))
             };

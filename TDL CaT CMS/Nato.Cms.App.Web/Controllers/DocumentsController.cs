@@ -5,17 +5,22 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.NewAc322ReferenceModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -1090,6 +1095,96 @@ namespace Nato.Cms.App.Web.Controllers
             _ac322DocumentReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
 
             return Ac322ReferencePanel(referenceA.Ac322Document.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="ac322DocumentId">
+        /// ID of the <see cref="Ac322Document"/> to raise the <see cref="Ac322DocumentReference"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="Ac322DocumentReference"/>.</returns>
+        [HttpGet]
+        //[RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAc322ReferenceModal(int ac322DocumentId)
+        {
+            var viewModel = new NewAc322ReferenceViewModelBuilder(UnitOfWork)
+                .SetAc322Document(UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId))
+                .Build();
+            return PartialView("_NewAc322ReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        //[RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaAgendaItemId", ResolverIdSource.AgendaItemId)]
+        public PartialViewResult NewAc322ReferenceModal(NewAc322ReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newAc322DocumentReference = new NewAc322ReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _ac322DocumentReferenceService.Save(newAc322DocumentReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewAc322ReferenceViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAc322ReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        //[RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
+        public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_ac322DocumentReferenceService.GetReferenceableRevisions(group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
         }
 
         /// <summary>

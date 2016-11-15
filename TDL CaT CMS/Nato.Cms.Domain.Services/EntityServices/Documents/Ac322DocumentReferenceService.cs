@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -53,6 +54,51 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                     throw;
                 }
             }
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="group">Group to filter by.</param>
+        /// <param name="documentType">Document type to filter by.</param>
+        /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
+        public IEnumerable<Revision> GetReferenceableRevisions(Group group, DocumentType documentType)
+        {
+            if (group == null)
+            {
+                throw new ArgumentNullException(nameof(group));
+            }
+
+            if (documentType == null)
+            {
+                throw new ArgumentNullException(nameof(documentType));
+            }
+
+            var meetingsToFilterBy = new List<Meeting>();
+            meetingsToFilterBy.Add(group.CurrentMeeting);
+            if (group.CurrentMeeting.PreviousMeeting != null)
+            {
+                meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting);
+
+                if (group.CurrentMeeting.PreviousMeeting.PreviousMeeting != null)
+                {
+                    meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting.PreviousMeeting);
+                }
+            }
+
+            // @todo: Disable 2 previous meeting filtering for now, remove this line below once go-live.
+            meetingsToFilterBy = group.Meetings.ToList();
+
+            var filteredRevisions = new List<Revision>();
+            foreach (var meetingToFilterBy in meetingsToFilterBy)
+            {
+                filteredRevisions.AddRange(UnitOfWork.GetRepository<Revision>().Get(revision =>
+                    revision.Meeting.Id == meetingToFilterBy.Id
+                    && revision.Status == RevisionStatus.Approved
+                    && revision.Document.Type.Id == documentType.Id));
+            }
+
+            return filteredRevisions;
         }
 
         /// <summary>

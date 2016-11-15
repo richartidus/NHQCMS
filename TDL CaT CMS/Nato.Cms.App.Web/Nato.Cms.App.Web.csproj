@@ -255,6 +255,9 @@
     <Compile Include="Models\Documents\Ac322ReferencePartialItemViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Documents\DeleteAc322ReferenceViewModel.cs" />
+    <Compile Include="Models\Documents\NewAc322ReferenceModal\NewAc322ReferenceDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\NewAc322ReferenceModal\NewAc322ReferenceViewModel.cs" />
+    <Compile Include="Models\Documents\NewAc322ReferenceModal\NewAc322ReferenceViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
@@ -1155,6 +1158,7 @@
     <Content Include="Views\Calendar\_DeleteCalendarEventModal.cshtml" />
     <Content Include="Views\Documents\_Ac322ReferencePanelPartial.cshtml" />
     <Content Include="Views\Documents\_DeleteAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Documents\_NewAc322ReferenceModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

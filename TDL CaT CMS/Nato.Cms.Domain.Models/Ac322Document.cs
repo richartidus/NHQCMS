@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -12,6 +13,12 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public class Ac322Document : ImsDocument
     {
+        /// <summary>
+        /// <see cref="Ac322DocumentReference.Position"/> to use for the first <see cref="Ac322DocumentReference"/>
+        /// added to <see cref="References"/>.
+        /// </summary>
+        public const int StartingReferencePosition = 1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322Document"/> class.
         /// </summary>
@@ -201,6 +208,23 @@ namespace Nato.Cms.Domain.Models
             }
 
             SubordinateGroup = newSubordinateGroup;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="Ac322DocumentReference.Position"/> for a new reference being added to
+        /// <see cref="References"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentReference"/> within this document.</returns>
+        public int GetNextReferencePosition()
+        {
+            var nextReferencePosition = StartingReferencePosition;
+
+            if (References.Any())
+            {
+                nextReferencePosition = References.Max(ac322DocumentReference => ac322DocumentReference.Position) + 1;
+            }
+
+            return nextReferencePosition;
         }
 
         /// <summary>
