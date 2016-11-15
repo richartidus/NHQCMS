@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
 {
@@ -13,7 +14,8 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Initializes a new instance of the <see cref="MeetingDetailsViewModel"/> class.
         /// </summary>
         /// <param name="meeting">The meeting that the attendance list is for.</param>
-        public MeetingDetailsViewModel(Meeting meeting)
+        /// <param name="attendanceStatus">Value indicating whether the <see cref="User"/> is attending the meeting.</param>
+        public MeetingDetailsViewModel(Meeting meeting, MeetingAttendanceStatus attendanceStatus)
         {
             if (meeting == null)
             {
@@ -26,6 +28,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             Host = meeting.Host.Name;
             MeetingStartTime = meeting.Start;
             MeetingEndTime = meeting.End;
+            AttendanceStatus = attendanceStatus;
         }
 
         /// <summary>
@@ -59,5 +62,10 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Gets or sets the end time of the <see cref="Meeting"/>.
         /// </summary>
         public DateTime MeetingEndTime { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="User"/> is attending the meeting.
+        /// </summary>
+        public MeetingAttendanceStatus AttendanceStatus { get; set; }
     }
 }
