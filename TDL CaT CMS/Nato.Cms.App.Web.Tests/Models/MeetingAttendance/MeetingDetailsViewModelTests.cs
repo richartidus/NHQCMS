@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.MeetingAttendance;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 {
@@ -20,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         {
             try
             {
-                var viewModel = new MeetingDetailsViewModel(null);
+                var viewModel = new MeetingDetailsViewModel(null, MeetingAttendanceStatus.Going);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -38,7 +39,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         {
             var meeting = MeetingModels.GetValidMeeting(2);
 
-            var meetingViewModel = new MeetingDetailsViewModel(meeting);
+            var meetingViewModel = new MeetingDetailsViewModel(meeting, MeetingAttendanceStatus.Going);
 
             Assert.AreEqual(meeting.Id, meetingViewModel.MeetingId);
             Assert.AreEqual($"{meeting.Group.Name} {meeting.Number}", meetingViewModel.MeetingName);
@@ -46,6 +47,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
             Assert.AreEqual(meeting.Host.Name, meetingViewModel.Host);
             Assert.AreEqual(meeting.Start, meetingViewModel.MeetingStartTime);
             Assert.AreEqual(meeting.End, meetingViewModel.MeetingEndTime);
+            Assert.AreEqual(MeetingAttendanceStatus.Going, meetingViewModel.AttendanceStatus);
         }
     }
 }

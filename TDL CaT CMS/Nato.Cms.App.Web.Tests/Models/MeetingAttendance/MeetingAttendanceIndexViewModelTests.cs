@@ -2,6 +2,7 @@
 using Nato.Cms.App.Web.Models.MeetingAttendance;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 {
@@ -33,7 +34,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         {
             var meeting = MeetingModels.GetValidMeeting(1);
 
-            var viewModel = new MeetingAttendanceIndexViewModel(meeting);
+            var viewModel = new MeetingAttendanceIndexViewModel(meeting, MeetingAttendanceStatus.NotGoing);
 
             Assert.IsTrue(viewModel.HasMeeting);
             Assert.IsNotNull(viewModel.MeetingDetails);
