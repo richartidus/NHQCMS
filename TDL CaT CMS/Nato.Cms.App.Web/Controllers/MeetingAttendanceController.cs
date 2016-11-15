@@ -52,7 +52,10 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(id);
             var meeting = group.HasCurrentMeeting ? group.CurrentMeeting : null;
 
-            var viewModel = _indexViewModelBuilder.WithMeeting(meeting).Build();
+            var viewModel = _indexViewModelBuilder
+                .WithMeeting(meeting)
+                .WithUser(GetCurrentUser())
+                .Build();
 
             return View(viewModel);
         }
