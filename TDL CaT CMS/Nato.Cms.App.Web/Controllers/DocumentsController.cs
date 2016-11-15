@@ -1093,6 +1093,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for deleting an <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="Ac322DocumentReference"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="Ac322DocumentReference"/>.</returns>
+        [HttpGet]
+        //[RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult DeleteAc322ReferenceModal(int id)
+        {
+            var viewModel = new DeleteAc322ReferenceViewModel(_ac322DocumentReferenceService.Get(id));
+            return PartialView("_DeleteAc322ReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        //[RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult DeleteAc322ReferenceModal(DeleteAc322ReferenceViewModel viewModel)
+        {
+            _ac322DocumentReferenceService.Delete(_ac322DocumentReferenceService.Get(viewModel.Id));
+            return default(PartialViewResult);
+        }
+
+        /// <summary>
         /// Builds the model used by the releasability view model editor for.
         /// </summary>
         /// <param name="document">Document to build the releasability model for.</param>

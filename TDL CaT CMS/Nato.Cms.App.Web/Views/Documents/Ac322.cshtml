@@ -135,3 +135,41 @@
 }
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
+
+@section Scripts {
+    @Scripts.Render("~/bundles/AjaxPanel")
+
+    <script type="text/javascript">
+        /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
+        var ac322ReferenceAjaxPanel;
+
+        $(document).ready(function () {
+            // Initialise AjaxPanels.
+            ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References');
+        });
+
+        function loadAc322ReferencePanel() {
+            /// <summary>Populates the Record References partial panel.</summary>
+
+            // Display the panel and show a processing indicator for the user.
+            ac322ReferenceAjaxPanel.showPanel();
+            ac322ReferenceAjaxPanel.setProcessingState();
+
+            var requestData = {
+                ac322DocumentId: @Model.Id
+            };
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("Ac322ReferencePanel")', requestData, onLoadAc322ReferencePanelAjaxSuccess);
+        }
+
+        function onLoadAc322ReferencePanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the AC/322 References panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            ac322ReferenceAjaxPanel.setPanelHtml(response);
+        }
+    </script>
+}
