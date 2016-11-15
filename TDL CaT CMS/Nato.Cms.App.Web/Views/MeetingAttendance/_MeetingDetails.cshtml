@@ -7,7 +7,10 @@
             Meeting Details
         </h3>
     </div>
+@using (Html.BeginForm("UpdateAttendanceStatus", "MeetingAttendance", FormMethod.Post))
+{
     <div class="panel-body form-horizontal">
+            @Html.HiddenFor(model => model.MeetingId)
         <div class="form-group">
             @Html.LabelFor(model => model.MeetingName, new { @class = "col-md-1 control-label" })
             <div class="col-md-11">
@@ -59,11 +62,12 @@
     <div class="panel-footer">
         @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
         {
-            <button class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
+            <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
         }
         else
         {
-            <button class="btn btn-primary" value="@MeetingAttendanceStatus.NotGoing">Attending</button>
+            <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
         }
     </div>
+}
 </div>
