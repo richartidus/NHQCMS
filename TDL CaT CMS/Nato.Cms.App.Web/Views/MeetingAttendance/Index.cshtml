@@ -7,8 +7,8 @@
 </div>
 @if (Model.HasMeeting)
 {
-    <div class="row-fluid">
-        @{Html.RenderPartial("_MeetingDetails", Model.MeetingDetails);}
+    <div id="meeting-details-panel" class="row-fluid">
+        @{Html.RenderPartial("_MeetingDetailsPanel", Model.MeetingDetails);}
     </div>
     <div class="row-fluid">
         @{Html.RenderPartial("_AttendanceList");}
