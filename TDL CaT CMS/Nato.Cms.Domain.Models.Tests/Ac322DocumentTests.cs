@@ -296,6 +296,69 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
+        /// Ensures <see cref="ImsDocument.FormattedActionOfficers"/> returns a correctly formatted name for a military
+        /// user.
+        /// </summary>
+        /// <remarks>
+        /// Format is: {Rank} {Initial}. {Surname}, {NATION-ABREV} {SERVICE-ABREV} (ext {last 4 of phone number})
+        /// </remarks>
+        [TestMethod]
+        public void FormattedActionOfficers_ValidMilitaryUser_CorrectFormat()
+        {
+            // Create a military user.
+            var militaryUser = UserModels.GetValidUser();
+            militaryUser.SubStatus = SubStatuses.Military;
+            militaryUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+
+            // Create the correctly formatted Action Officer string.
+            var expectedFormattedString = string.Format(
+                "{0} {1}. {2}, {3} {4} (ext {5})",
+                militaryUser.NatoRankTitle.Name,
+                militaryUser.FirstName[0],
+                militaryUser.LastName,
+                militaryUser.Nationality.Abbreviation,
+                militaryUser.MilitaryService.Abbreviation,
+                militaryUser.Phone.Substring(Math.Max(0, militaryUser.Phone.Length - 4)));
+
+            // Create the AC/322 document and add the above user as an Action Officer.
+            var ac322Document = DocumentModels.GetValidAc322DocumentModel();
+            ac322Document.ActionOfficers = new List<User> { militaryUser };
+
+            // Assert name is correctly formatted.
+            Assert.AreEqual(expectedFormattedString, ac322Document.FormattedActionOfficers());
+        }
+
+        /// <summary>
+        /// Ensures <see cref="ImsDocument.FormattedActionOfficers"/> returns a correctly formatted name for a
+        /// non-military user.
+        /// </summary>
+        /// <remarks>
+        /// Format is: {Initial}. {Surname}, {NATION-ABREV} CIV (ext {last 4 of phone number})
+        /// </remarks>
+        [TestMethod]
+        public void FormattedActionOfficers_ValidNonMilitaryUser_CorrectFormat()
+        {
+            // Create a non-military user.
+            var nonMilitaryUser = UserModels.GetValidUser();
+            nonMilitaryUser.SubStatus = SubStatuses.Civilian;
+
+            // Create the correctly formatted Action Officer string.
+            var expectedFormattedString = string.Format(
+                "{0}. {1}, {2} CIV (ext {3})",
+                nonMilitaryUser.FirstName[0],
+                nonMilitaryUser.LastName,
+                nonMilitaryUser.Nationality.Abbreviation,
+                nonMilitaryUser.Phone.Substring(Math.Max(0, nonMilitaryUser.Phone.Length - 4)));
+
+            // Create the AC/322 document and add the above user as an Action Officer.
+            var ac322Document = DocumentModels.GetValidAc322DocumentModel();
+            ac322Document.ActionOfficers = new List<User> { nonMilitaryUser };
+
+            // Assert name is correctly formatted.
+            Assert.AreEqual(expectedFormattedString, ac322Document.FormattedActionOfficers());
+        }
+
+        /// <summary>
         /// Gets <see cref="DocumentModels.GetValidAc322DocumentModel"/> but for the provided target substructure.
         /// </summary>
         /// <param name="targetSubstructure">Target substructure the document should have.</param>
