@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// View model for querying a list of <see cref="Revision"/>s that can be used as a reference.

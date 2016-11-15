@@ -315,7 +315,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
-    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionQueryModel.cs" />
+    <Compile Include="Models\ReferenceableRevisionQueryModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModelBuilder.cs" />
