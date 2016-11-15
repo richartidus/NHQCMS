@@ -25,6 +25,11 @@
         public int Position { get; set; }
 
         /// <summary>
+        /// Indicates whether all sub-items has been discussed.
+        /// </summary>
+        public bool AllDiscussed { get; set; }
+
+        /// <summary>
         /// The Id that the Agenda Item belongs to.
         /// </summary>
         public int SectionHeaderId { get; set; }

@@ -107,7 +107,7 @@
             {
                 sectionHeaderClasses += $" {DiscussedCssClass}";
             }
-            if (recordSectionHeader.IsDeleted)
+            if (recordSectionHeader.AddToNextAgenda == false)
             {
                 sectionHeaderClasses += $" {DeletedCssClass}";
             }
@@ -128,7 +128,7 @@
                 {
                     agendaItemClasses += $" {DiscussedCssClass}";
                 }
-                if (recordAgendaItem.IsDeleted)
+                if (recordAgendaItem.AddToNextAgenda == false)
                 {
                     agendaItemClasses += $" {DeletedCssClass}";
                 }

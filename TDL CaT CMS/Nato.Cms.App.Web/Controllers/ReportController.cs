@@ -800,6 +800,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Id = sectionheader.Id,
                             Name = sectionheader.Name,
                             Position = sectionheader.Position,
+                            AllDiscussed = sectionheader.AllDiscussed,
                             IsDeleted = sectionheader.IsDeleted,
                             NextAgenda = sectionheader.AddToNextAgenda
                         });
@@ -915,6 +916,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = agendaItem.Id,
                     Name = agendaItem.Name,
                     Position = agendaItem.Position,
+                    AllDiscussed = agendaItem.AllDiscussed,
                     SectionHeaderId = agendaItem.RecordSectionHeader.Id,
                     IsDeleted = agendaItem.IsDeleted,
                     NextAgenda = agendaItem.AddToNextAgenda

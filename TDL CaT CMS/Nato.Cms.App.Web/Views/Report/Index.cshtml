@@ -742,6 +742,8 @@
                             }
                             if (value.IsDeleted) {
                                 var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
+                            } else if (value.AllDiscussed) {
+                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
                                 var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
@@ -789,6 +791,8 @@
                             }
                             if (value.IsDeleted) {
                                 var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
+                            } else if (value.AllDiscussed) {
+                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
                                 var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
