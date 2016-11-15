@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -559,6 +560,22 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordActionItem>, RecordActionItem>(
                 new List<RecordActionItem> { RecordActionItemModels.GetValidRecordActionItem() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{NatoWorkingStructure}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<NatoWorkingStructure>> MockNatoWorkingStructureSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoWorkingStructure>, NatoWorkingStructure>(
+                new List<NatoWorkingStructure>
+                {
+                    NatoAgencyModels.GetValidNatoAgency(),
+                    NatoBodyModels.GetValidNatoBody(),
+                    NationModels.GetValidNation(),
+                    DocumentOwnerModels.GetValidSupportStaff()
+                });
         }
     }
 }

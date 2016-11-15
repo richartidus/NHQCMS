@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.Domain.Models.Enums
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.Domain.Models.Enums
 @model Nato.Cms.App.Web.Models.PaperViewModel
 @{
     ViewBag.Title = string.Format("Document Details - {0}", Model.Title);
@@ -87,6 +88,19 @@
 
         </div>
     </div>
+    <div class="panel-footer">
+        @if (Model.CanEditMetaData)
+        {
+            @Ajax.ModalLink(
+                "Update Metadata",
+                "Update Metadata",
+                "UpdateDocumentDetailsModal",
+                "DocumentUpdate",
+                new { id = Model.Id },
+                new { @class = "btn btn-default", id = "updateMetadata" },
+                AjaxModalSize.Large)
+        }
+    </div>
 </div>
 
 @if (Model.Draft != null)
@@ -101,3 +115,12 @@
 
 
 @{ Html.RenderPartial("_RevisionPartial", Model); }
+
+<script>
+    $(document).on('updateSuccess', 'form', function () {
+        /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+        inputHelpers.setButtonProcessingState($('#updateMetadata'), true);
+        window.location.reload();
+    })
+</script>

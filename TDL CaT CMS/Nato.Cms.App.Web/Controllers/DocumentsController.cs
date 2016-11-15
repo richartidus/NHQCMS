@@ -5,13 +5,11 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
-using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -22,7 +20,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
@@ -352,18 +349,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"Draft check out - revision with document number {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"Draft check out - could not open revision with document number {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionNotFoundException)
             {
-                result = HttpNotFound("Requested document does not contain a draft revision.");
+                result = HttpNotFound($"Draft check out - revision with document number {id} does not contain a draft revision.");
             }
 
             return result;
@@ -405,12 +401,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"Draft discard check out - revision with document number {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"Draft discard check out - could not open revision with document number {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
@@ -467,62 +462,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
-        }
-
-        /// <summary>
-        /// Retrieve the modal for updating a <see cref="Revision"/>'s details.
-        /// </summary>
-        /// <param name="id">Id of the revision to update details for.</param>
-        /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update.</returns>
-        [HttpGet]
-        [RequireInGroup("id", ResolverIdSource.RevisionId)]
-        public PartialViewResult UpdateDocumentDetailsModal(int id)
-        {
-            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser());
-            var changeProposal = UnitOfWork.GetRepository<ChangeProposal>().Get(id);
-            var viewDto = viewDtoFactory.GetViewForDocument(changeProposal);
-
-            return PartialView(viewDto.ViewName, viewDto.Model);
-        }
-
-        /// <summary>
-        /// Processes a request to update a document's details.
-        /// </summary>
-        /// <param name="viewModel">View model containing post data for the request.</param>
-        /// <returns>View containing the success of the operation.</returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
-        {
-            var result = PartialView("~/Views/DocumentMetadataModification/_UpdateChangeProposalMetadata.cshtml", viewModel);
-            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
-            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.ChangeProposalId);
-            Response.StatusCode = 400;
-
-            try
-            {
-                if (ModelState.IsValid)
-                {
-                    var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
-                    var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
-                        .WithViewModel(viewModel)
-                        .Build();
-                    changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
-                    result = default(PartialViewResult);
-                    Response.StatusCode = 200;
-                }
-                else
-                {
-                    viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
-                }
-            }
-            catch (ModelInvalidException exception)
-            {
-                viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
-
-            return result;
         }
 
         /// <summary>
@@ -1040,12 +979,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"View draft - revision with document number {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"View draft - could not open revision with document number {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
@@ -1089,19 +1027,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("Requested item could not be found.");
+                result = HttpNotFound($"View published - revision {id} could not be found.");
             }
             catch (ReleasabilityException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+                Logger.Warn($"View published - could not open revision {id}. Releasability server error: {exception.Message}");
 
                 result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionFileNotFoundException exception)
             {
-                Logger.Warn(
-                    string.Format("Could not open revision {0}. SharePoint server error: {1}", id, exception.Message));
+                Logger.Warn($"View published - could not open revision {id}. SharePoint server error: {exception.Message}");
 
                 var errorView = new ErrorAlertView
                 {

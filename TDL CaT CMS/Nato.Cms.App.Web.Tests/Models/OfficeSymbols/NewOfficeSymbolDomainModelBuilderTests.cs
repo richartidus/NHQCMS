@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             return new NewOfficeSymbolViewModel
             {
                 Name = OfficeSymbolModels.GetValidOfficeSymbol().Name,
-                NatoAgencies =
+                NatoOrganisations =
                 {
                     SelectedValuesString = $"{NatoAgencyModels.GetValidNatoAgency().Id}"
                 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -80,6 +81,19 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the <see cref="NatoAgency"/> associated with the <see cref="OfficeSymbol"/>.
         /// </summary>
         public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
+            = new List<NatoAgency>();
+
+        /// <summary>
+        /// Gets or sets the <see cref="NatoBody"/> associated with the <see cref="OfficeSymbol"/>.
+        /// </summary>
+        public virtual ICollection<NatoBody> NatoBodies { get; set; }
+            = new List<NatoBody>();
+
+        /// <summary>
+        /// Gets or sets a value indicating whether or not NHQC3S is associated with the <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <remarks>Uses a boolean value since NHQC3S is not an actual domain object that can be referenced.</remarks>
+        public bool IncludesNhqc3s { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="User"/> associated with this <see cref="OfficeSymbol"/>.

@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         }
 
         /// <summary>
-        /// Ensures that the <see cref="MeetingCalendarEvent.MeetingId"/> is set when a <see cref="Meeting"/> is provided.
+        /// Ensures that the <see cref="BaseCalendarEvent.Id"/> is set when a <see cref="Meeting"/> is provided.
         /// </summary>
         [TestMethod]
         public void MeetingCalendarEvent_GivenMeeting_SetsMeetingIdAsEventId()
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
-            Assert.AreEqual(meetingId, meetingEvent.MeetingId);
+            Assert.AreEqual(meetingId, meetingEvent.Id);
         }
 
         /// <summary>
@@ -105,7 +105,33 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
             var meetingEvent = new MeetingCalendarEvent(meeting);
 
-            Assert.AreEqual(CalendarEventScope.Group, meetingEvent.EventScope);
+            Assert.AreEqual(CalendarEventScope.Meeting, meetingEvent.EventScope);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="BaseCalendarEvent.Author"/> is set correctly.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsAuthor()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.AreEqual(meeting.Group.Name, meetingEvent.Author);
+        }
+
+        /// <summary>
+        /// Ensures that constructing the object sets the <see cref="ICalendarEvent.IsAllDay"/> property to true.
+        /// </summary>
+        [TestMethod]
+        public void MeetingCalendarEvent_GivenMeeting_SetsAllDayToTrue()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+
+            var meetingEvent = new MeetingCalendarEvent(meeting);
+
+            Assert.IsTrue(meetingEvent.IsAllDay);
         }
     }
 }

@@ -1,0 +1,36 @@
+﻿using System;
+using Nato.Cms.Domain.Models.DistributionLists;
+
+namespace Nato.Cms.App.Web.Models.DistributionLists
+{
+    /// <summary>
+    /// View model for <see cref="DistributionList"/>.
+    /// </summary>
+    public class DistributionListViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DistributionListViewModel"/> class.
+        /// </summary>
+        /// <param name="distributionList">List view model is for.</param>
+        public DistributionListViewModel(DistributionList distributionList)
+        {
+            if (distributionList == null)
+            {
+                throw new ArgumentNullException(nameof(distributionList));
+            }
+
+            Id = distributionList.Id;
+            Name = distributionList.Name;
+        }
+
+        /// <summary>
+        /// Gets the database ID of the list.
+        /// </summary>
+        public int Id { get; }
+
+        /// <summary>
+        /// Gets the name of the list.
+        /// </summary>
+        public string Name { get; }
+    }
+}

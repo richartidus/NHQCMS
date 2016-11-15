@@ -41,6 +41,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public string Description { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the event is an all-day event.
+        /// </summary>
+        [Display(Name = "All Day Event")]
+        public bool IsAllDay { get; set; }
+
+        /// <summary>
         /// Gets or sets the start time for the event.
         /// </summary>
         [Display(Name = "Start Time")]
@@ -65,19 +71,20 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public SelectList EventTypes => ConstructEventTypesSelectList();
 
         /// <summary>
-        /// Convert the view model to a <see cref="NatoUserCalendarEvent"/> domain model.
+        /// Convert the view model to a <see cref="SharePointCalendarEvent"/> domain model.
         /// </summary>
         /// <param name="user">User to construct the domain model with.</param>
         /// <returns>Domain model, constructed from the view model.</returns>
-        public NatoUserCalendarEvent ToDomainModel(User user)
+        public virtual SharePointCalendarEvent ToDomainModel(User user)
         {
-            return new NatoUserCalendarEvent(user, EventType.Value)
+            return new SharePointCalendarEvent(user, EventType.Value)
             {
                 StartTime = StartTime,
                 EndTime = EndTime,
                 Description = Description,
                 Location = Location,
-                Title = Title
+                Title = Title,
+                IsAllDay = IsAllDay
             };
         }
 

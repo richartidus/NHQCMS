@@ -1,6 +1,9 @@
 ﻿using System;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
@@ -19,6 +22,11 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// View model being populated from.
         /// </summary>
         private UpdateOfficeSymbolViewModel _viewModel;
+
+        /// <summary>
+        /// <see cref="OfficeSymbol"/> being updated.
+        /// </summary>
+        private OfficeSymbol _officeSymbol;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateOfficeSymbolDomainModelBuilder"/> class.
@@ -53,17 +61,52 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         {
             Validate();
 
-            var officeSymbol = _unitOfWork.GetRepository<OfficeSymbol>().Get(_viewModel.Id);
-            officeSymbol.Name = _viewModel.Name;
+            _officeSymbol = _unitOfWork.GetRepository<OfficeSymbol>().Get(_viewModel.Id);
+            _officeSymbol.Name = _viewModel.Name;
 
-            // Replace all existing agencies.
-            officeSymbol.NatoAgencies.Clear();
-            foreach (var agencyId in _viewModel.NatoAgencies.SelectedValues)
+            // Replace all existing organisations.
+            _officeSymbol.NatoAgencies.Clear();
+            _officeSymbol.NatoBodies.Clear();
+            _officeSymbol.IncludesNhqc3s = false;
+
+            PopulateAssociatedOrganisations();
+
+            return _officeSymbol;
+        }
+
+        /// <summary>
+        /// Populates <see cref="OfficeSymbol.IncludesNhqc3s"/>, <see cref="OfficeSymbol.NatoBodies"/> and
+        /// <see cref="OfficeSymbol.NatoAgencies"/>.
+        /// </summary>
+        private void PopulateAssociatedOrganisations()
+        {
+            var selectedOrganisationIds = _viewModel.NatoOrganisations.SelectedValues.ToList();
+
+            if (selectedOrganisationIds.Contains((int)NatoOrganisations.NHQC3S))
             {
-                officeSymbol.NatoAgencies.Add(_unitOfWork.GetRepository<NatoAgency>().Get(agencyId));
+                // NHQC3S has been selected. Add it to the symbol and then remove it from the list of IDs,
+                // since it doesn't exist in the database and will cause issues when querying.
+                _officeSymbol.IncludesNhqc3s = true;
+                selectedOrganisationIds.Remove((int)NatoOrganisations.NHQC3S);
             }
 
-            return officeSymbol;
+            foreach (var selectedOrganisationId in selectedOrganisationIds)
+            {
+                var natoOrganisation = _unitOfWork.GetRepository<NatoWorkingStructure>().Get(selectedOrganisationId);
+
+                if (natoOrganisation is NatoBody)
+                {
+                    _officeSymbol.NatoBodies.Add(natoOrganisation as NatoBody);
+                }
+                else if (natoOrganisation is NatoAgency)
+                {
+                    _officeSymbol.NatoAgencies.Add(natoOrganisation as NatoAgency);
+                }
+                else
+                {
+                    throw new NonNatoOrganisationException(natoOrganisation);
+                }
+            }
         }
 
         /// <summary>

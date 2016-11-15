@@ -133,6 +133,7 @@
     <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />
     <Compile Include="MockModels\CalendarEventModels.cs" />
+    <Compile Include="SharePointServices\CalendarServices\Builders\SharePointCalendarEventBuilderTests.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\MeetingCalendarEventTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
@@ -143,7 +144,7 @@
     <Compile Include="RequestAccessService\RequestAccessServiceTests.cs" />
     <Compile Include="EntityServices\SupportStaffServiceTests.cs" />
     <Compile Include="EntityServices\OfficeSymbolServiceTests.cs" />
-    <Compile Include="SharePointServices\CalendarServices\Events\NatoUserCalendarEventTests.cs" />
+    <Compile Include="SharePointServices\CalendarServices\Events\SharePointCalendarEventTests.cs" />
     <Compile Include="SharePointServices\CalendarServices\CalendarServiceTests.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipServiceTests.cs" />
     <Compile Include="UserService\PasswordValidationServiceTests.cs" />

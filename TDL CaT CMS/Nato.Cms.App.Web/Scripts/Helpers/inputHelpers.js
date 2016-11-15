@@ -133,6 +133,18 @@ var inputHelpers = {
         }
     },
 
+    setElementProcessing: function (element, isProcessing) {
+        /// <summary>Changes the content of an element to show a processing message and spinner.</summary>
+        /// <param name="element" type="Object">jQuery object of the element to have the processing text inserted into.</param>
+        /// <param name="isProcessing" type="boolean">Indicates whether the element is processing.</param>
+
+        if (isProcessing) {
+            element.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+        } else {
+            element.removeAttr("disabled", "disabled").empty();
+        }
+    },
+
     setDropDownProcessingState: function(dropDown) {
         /// <summary>Replaces options in a select to show a processing message, and disabled the field.</summary>
         /// <param name="dropDown" type="Object">jQuery object of the drop-down to change.</param>
@@ -158,14 +170,16 @@ var inputHelpers = {
         /// <param name="form" type="object">jQuery object of the form to disable.</param>
 
         form.find(":input").attr("readonly", "readonly");
+        form.find(":input").attr("disabled", "disabled");
         form.find("select").attr("disabled", "disabled");
     },
 
     enableForm: function (form) {
         /// <summary>Sets all input elements in a form to remove read-only.</summary>
-        /// <param name="form" type="object">jQuery object of the form to disable.</param>
+        /// <param name="form" type="object">jQuery object of the form to enable.</param>
 
         form.find(":input").removeAttr("readonly");
+        form.find(":input").removeAttr("disabled");
         form.find("select").removeAttr("disabled");
         form.find("select").removeAttr("readonly");
     },

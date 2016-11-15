@@ -532,3 +532,12 @@ input[type=file] {
 }
 
 /* End meeting management styles */
+
+/* jQuery UI auto-complete styles */
+.ui-autocomplete {
+    /* Make the auto-complete suggestions scroll instead of going off the page. */
+    max-height: 275px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+/* End jQuery UI auto-complete styles */

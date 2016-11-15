@@ -52,8 +52,7 @@ namespace Nato.Cms.App.Web.Filters
                     Title = "Permission Denied",
                     Message = "You do not have the correct permission(s) to perform this action.",
                     Description =
-                        "If you believe this to be an error contact system support with the following: " +
-                        assignedErrorId,
+                        "If you believe this to be an error contact system support with the following information:",
                     ErrorReference = assignedErrorId,
                     IsSuperUser = UserIsSuperUser(filterContext)
                 };

@@ -2,12 +2,14 @@
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
+using Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
@@ -42,66 +44,13 @@ namespace Nato.Cms.Domain.Repositories
         /// <param name="modelBuilder">Model Builder</param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
         {
-            modelBuilder.Configurations.Add(new NationMap());
-            modelBuilder.Configurations.Add(new CommunityMap());
-            modelBuilder.Configurations.Add(new ClassificationMap());
-            modelBuilder.Configurations.Add(new GroupMapping());
-            modelBuilder.Configurations.Add(new ReleasabilityMap());
-            modelBuilder.Configurations.Add(new ConfigurationItemMap());
-            modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
-            modelBuilder.Configurations.Add(new MeetingModelMap());
-            modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
-            modelBuilder.Configurations.Add(new DocumentMap());
-            modelBuilder.Configurations.Add(new NatoRankTitleMap());
-            modelBuilder.Configurations.Add(new UserMap());
-            modelBuilder.Configurations.Add(new SectionMap());
-            modelBuilder.Configurations.Add(new ChangeProposalMap());
-            modelBuilder.Configurations.Add(new MovementMap());
-            modelBuilder.Configurations.Add(new CommentSheetMap());
-            modelBuilder.Configurations.Add(new AccountMap());
-            modelBuilder.Configurations.Add(new NotificationMap());
-            modelBuilder.Configurations.Add(new VotingPeriodMap());
-            modelBuilder.Configurations.Add(new RevisionVotingPeriodLinkMap());
-            modelBuilder.Configurations.Add(new VotingHistoyMap());
+            // NATO Working Structure entity configurations
+            modelBuilder.Configurations.Add(new NatoWorkingStructureMap());
+            modelBuilder.Configurations.Add(new NatoAgencyMap());
             modelBuilder.Configurations.Add(new DocumentOwnerMap());
-            modelBuilder.Configurations.Add(new LogEntryMap());
+            modelBuilder.Configurations.Add(new NationMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
-            modelBuilder.Configurations.Add(new FileMap());
-            modelBuilder.Configurations.Add(new RevisionMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
-            modelBuilder.Configurations.Add(new DataLinkCategoryMap());
-            modelBuilder.Configurations.Add(new DataLinkMap());
-            modelBuilder.Configurations.Add(new PlatformMap());
-            modelBuilder.Configurations.Add(new DataLinkImplementationMap());
-            modelBuilder.Configurations.Add(new ServiceMap());
-            modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
-            modelBuilder.Configurations.Add(new PlatformRoleMap());
-            modelBuilder.Configurations.Add(new NatoAgencyModelMap());
-            modelBuilder.Configurations.Add(new PaperMap());
-            modelBuilder.Configurations.Add(new HomeGroupModelMap());
-            modelBuilder.Configurations.Add(new HomePageLinklMap());
-            modelBuilder.Configurations.Add(new DocumentTypeMap());
-            modelBuilder.Configurations.Add(new ActionItemResponseMap());
-            modelBuilder.Configurations.Add(new FileTypeMap());
-            modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
-            modelBuilder.Configurations.Add(new DocumentCollaborationMap());
-            modelBuilder.Configurations.Add(new GlobalPermissionMap());
-            modelBuilder.Configurations.Add(new AccountPermissionMap());
-            modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
-            modelBuilder.Configurations.Add(new ImsDocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentMap());
-            modelBuilder.Configurations.Add(new DgwmWorfklowMap());
-            modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
-            modelBuilder.Configurations.Add(new ImstamDocumentMap());
-            modelBuilder.Configurations.Add(new BranchModelMap());
-            modelBuilder.Configurations.Add(new Nhqc3sDocumentModelMap());
-            modelBuilder.Configurations.Add(new McmDocumentMap());
-            modelBuilder.Configurations.Add(new ImsmDocumentMap());
-            modelBuilder.Configurations.Add(new ImswmDocumentMap());
-            modelBuilder.Configurations.Add(new PasswordResetMap());
-            modelBuilder.Configurations.Add(new MilitaryServiceMap());
-            modelBuilder.Configurations.Add(new CollaborationMessageMap());
-            modelBuilder.Configurations.Add(new OfficeSymbolMap());
 
             // Meeting entity configurations
             modelBuilder.Configurations.Add(new AgendaMap());
@@ -131,6 +80,73 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new BaseActionItemMap());
             modelBuilder.Configurations.Add(new AgendaActionItemMap());
             modelBuilder.Configurations.Add(new RecordActionItemMap());
+
+            // Other mappings
+            modelBuilder.Configurations.Add(new CommunityMap());
+            modelBuilder.Configurations.Add(new ClassificationMap());
+            modelBuilder.Configurations.Add(new GroupMapping());
+            modelBuilder.Configurations.Add(new ReleasabilityMap());
+            modelBuilder.Configurations.Add(new ConfigurationItemMap());
+            modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
+            modelBuilder.Configurations.Add(new MeetingModelMap());
+            modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
+            modelBuilder.Configurations.Add(new DocumentMap());
+            modelBuilder.Configurations.Add(new NatoRankTitleMap());
+            modelBuilder.Configurations.Add(new UserMap());
+            modelBuilder.Configurations.Add(new SectionMap());
+            modelBuilder.Configurations.Add(new ChangeProposalMap());
+            modelBuilder.Configurations.Add(new MovementMap());
+            modelBuilder.Configurations.Add(new CommentSheetMap());
+            modelBuilder.Configurations.Add(new AccountMap());
+            modelBuilder.Configurations.Add(new NotificationMap());
+            modelBuilder.Configurations.Add(new VotingPeriodMap());
+            modelBuilder.Configurations.Add(new RevisionVotingPeriodLinkMap());
+            modelBuilder.Configurations.Add(new VotingHistoyMap());
+            modelBuilder.Configurations.Add(new LogEntryMap());
+            modelBuilder.Configurations.Add(new AgendaItemMap());
+            modelBuilder.Configurations.Add(new SectionHeaderMap());
+            modelBuilder.Configurations.Add(new NatoBodyMap());
+            modelBuilder.Configurations.Add(new FileMap());
+            modelBuilder.Configurations.Add(new RevisionMap());
+            modelBuilder.Configurations.Add(new SupportStaffMap());
+            modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
+            modelBuilder.Configurations.Add(new ReportAgendaItemMap());
+            modelBuilder.Configurations.Add(new ReportMap());
+            modelBuilder.Configurations.Add(new DataLinkCategoryMap());
+            modelBuilder.Configurations.Add(new DataLinkMap());
+            modelBuilder.Configurations.Add(new PlatformMap());
+            modelBuilder.Configurations.Add(new DataLinkImplementationMap());
+            modelBuilder.Configurations.Add(new ServiceMap());
+            modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
+            modelBuilder.Configurations.Add(new PlatformRoleMap());
+            modelBuilder.Configurations.Add(new PaperMap());
+            modelBuilder.Configurations.Add(new HomeGroupModelMap());
+            modelBuilder.Configurations.Add(new HomePageLinklMap());
+            modelBuilder.Configurations.Add(new DocumentTypeMap());
+            modelBuilder.Configurations.Add(new ActionItemResponseMap());
+            modelBuilder.Configurations.Add(new FileTypeMap());
+            modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
+            modelBuilder.Configurations.Add(new DocumentCollaborationMap());
+            modelBuilder.Configurations.Add(new GlobalPermissionMap());
+            modelBuilder.Configurations.Add(new AccountPermissionMap());
+            modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
+            modelBuilder.Configurations.Add(new ImsDocumentMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentMap());
+            modelBuilder.Configurations.Add(new DgwmWorfklowMap());
+            modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
+            modelBuilder.Configurations.Add(new ImstamDocumentMap());
+            modelBuilder.Configurations.Add(new BranchModelMap());
+            modelBuilder.Configurations.Add(new Nhqc3sDocumentModelMap());
+            modelBuilder.Configurations.Add(new McmDocumentMap());
+            modelBuilder.Configurations.Add(new ImsmDocumentMap());
+            modelBuilder.Configurations.Add(new ImswmDocumentMap());
+            modelBuilder.Configurations.Add(new PasswordResetMap());
+            modelBuilder.Configurations.Add(new MilitaryServiceMap());
+            modelBuilder.Configurations.Add(new CollaborationMessageMap());
+            modelBuilder.Configurations.Add(new OfficeSymbolMap());
+
+            // DistributionList entity configuration
+            modelBuilder.Configurations.Add(new DistributionListMap());
         }
 
         /// <summary>

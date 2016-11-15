@@ -92,22 +92,22 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
 
             Assert.AreEqual(domainModel.Id, populatedViewModel.Id);
             Assert.AreEqual(domainModel.Name, populatedViewModel.Name);
-            CollectionAssert.Contains(populatedViewModel.NatoAgencies.SelectedValues.ToList(), domainModel.NatoAgencies.First().Id);
+            CollectionAssert.Contains(populatedViewModel.NatoOrganisations.SelectedValues.ToList(), domainModel.NatoAgencies.First().Id);
         }
 
         /// <summary>
         /// Ensures that <see cref="UpdateOfficeSymbolViewModelBuilder.Build"/> correctly
-        /// populates <see cref="UpdateOfficeSymbolViewModel.NatoAgencies"/>.
+        /// populates <see cref="UpdateOfficeSymbolViewModel.NatoOrganisations"/>.
         /// </summary>
         [TestMethod]
-        public void Build_PopulatedUnitOfWork_SetsNatoAgencies()
+        public void Build_PopulatedUnitOfWork_SetsNatoOrganisations()
         {
             var builder = new UpdateOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
             builder.SetViewModel(new UpdateOfficeSymbolViewModel());
 
             var populatedViewModel = builder.Build();
 
-            var listItems = populatedViewModel.NatoAgencies.AvailableChoices.Select(selectListItem => selectListItem.Text).ToList();
+            var listItems = populatedViewModel.NatoOrganisations.AvailableChoices.Select(selectListItem => selectListItem.Text).ToList();
             CollectionAssert.Contains(listItems, NatoAgencyModels.GetValidNatoAgency().Name);
         }
     }

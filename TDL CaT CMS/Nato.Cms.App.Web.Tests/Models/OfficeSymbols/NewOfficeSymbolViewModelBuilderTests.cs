@@ -75,17 +75,17 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
 
         /// <summary>
         /// Ensures that <see cref="NewOfficeSymbolViewModelBuilder.Build"/> correctly
-        /// populates <see cref="NewOfficeSymbolViewModel.NatoAgencies"/>.
+        /// populates <see cref="NewOfficeSymbolViewModel.NatoOrganisations"/>.
         /// </summary>
         [TestMethod]
-        public void Build_PopulatedUnitOfWork_SetsNatoAgencies()
+        public void Build_PopulatedUnitOfWork_SetsNatoOrganisations()
         {
             var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
             builder.SetViewModel(new NewOfficeSymbolViewModel());
 
             var populatedViewModel = builder.Build();
 
-            var listItems = populatedViewModel.NatoAgencies.AvailableChoices.Select(selectListItem => selectListItem.Text).ToList();
+            var listItems = populatedViewModel.NatoOrganisations.AvailableChoices.Select(selectListItem => selectListItem.Text).ToList();
             CollectionAssert.Contains(listItems, NatoAgencyModels.GetValidNatoAgency().Name);
         }
     }

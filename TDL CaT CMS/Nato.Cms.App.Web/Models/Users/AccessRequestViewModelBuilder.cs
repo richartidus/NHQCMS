@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -178,9 +179,17 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <returns>Populated dictionary to be assigned to property.</returns>
         private Dictionary<string, string> GetOfficeSymbolDataAttributes(OfficeSymbol officeSymbol)
         {
+            var associatedOrganisationIds = new List<int>();
+            associatedOrganisationIds.AddRange(officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id));
+            associatedOrganisationIds.AddRange(officeSymbol.NatoBodies.Select(natoBody => natoBody.Id));
+            if (officeSymbol.IncludesNhqc3s)
+            {
+                associatedOrganisationIds.Add((int)NatoOrganisations.NHQC3S);
+            }
+
             return new Dictionary<string, string>
             {
-                { "Nato-Agencies", string.Join(";", officeSymbol.NatoAgencies.Select(agency => agency.Id)) }
+                { "Nato-Organisations", string.Join(";", associatedOrganisationIds) }
             };
         }
 

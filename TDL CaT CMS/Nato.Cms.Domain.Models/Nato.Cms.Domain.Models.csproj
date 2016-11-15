@@ -63,6 +63,7 @@
     </Compile>
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
+    <Compile Include="DistributionLists\DistributionList.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
     <Compile Include="Exceptions\MissingCapabilityTeamException.cs" />
@@ -88,6 +89,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReference.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceComment.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\BaseComment.cs" />
+    <Compile Include="NatoWorkingStructures\NatoWorkingStructure.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -154,7 +156,7 @@
     <Compile Include="MilitaryService.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="Paper.cs" />
-    <Compile Include="NatoAgency.cs" />
+    <Compile Include="NatoWorkingStructures\NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
     <Compile Include="AccountPermission.cs" />
@@ -162,7 +164,7 @@
     <Compile Include="Revision.cs" />
     <Compile Include="HomeGroupLinkModel.cs" />
     <Compile Include="HomeGroupModel.cs" />
-    <Compile Include="NatoBody.cs" />
+    <Compile Include="NatoWorkingStructures\NatoBody.cs" />
     <Compile Include="NTDLIP\DataLinkCategory.cs" />
     <Compile Include="NTDLIP\DataLink.cs" />
     <Compile Include="NTDLIP\Platform.cs" />
@@ -171,7 +173,7 @@
     <Compile Include="NTDLIP\DataLinkImplementationPriority.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationStatus.cs" />
     <Compile Include="NTDLIP\Service.cs" />
-    <Compile Include="DocumentOwner.cs" />
+    <Compile Include="NatoWorkingStructures\DocumentOwner.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
     <Compile Include="RevisionStatus.cs" />
@@ -184,7 +186,7 @@
     <Compile Include="Section.cs" />
     <Compile Include="Movement.cs" />
     <Compile Include="MultiDocumentGroup.cs" />
-    <Compile Include="Nation.cs" />
+    <Compile Include="NatoWorkingStructures\Nation.cs" />
     <Compile Include="CommonRegex.cs" />
     <Compile Include="Meetings\Reports\Record.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
@@ -197,7 +199,7 @@
     <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
     <Compile Include="SharepointActionEnum.cs" />
-    <Compile Include="SupportStaff.cs" />
+    <Compile Include="NatoWorkingStructures\SupportStaff.cs" />
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
     <Compile Include="Account.cs" />
