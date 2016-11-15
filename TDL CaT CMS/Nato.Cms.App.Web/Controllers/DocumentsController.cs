@@ -22,6 +22,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Documents;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -80,6 +81,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service to use when working with <see cref="Ac322DocumentReference"/> entities.
+        /// </summary>
+        private readonly Ac322DocumentReferenceService _ac322DocumentReferenceService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -117,6 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _ac322DocumentReferenceService = new Ac322DocumentReferenceService(unitOfWork);
         }
 
         /// <summary>
@@ -1064,6 +1071,25 @@ namespace Nato.Cms.App.Web.Controllers
             var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
             var viewModel = new Ac322ReferencePartialViewModel(ac322Document);
             return PartialView("_Ac322ReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="Ac322DocumentReference"/> entities.
+        /// </summary>
+        /// <param name="referenceAId">Id of the first <see cref="Ac322DocumentReference"/> to swap.</param>
+        /// <param name="referenceBId">Id of the second <see cref="Ac322DocumentReference"/> to swap.</param>
+        /// <returns><see cref="Ac322ReferencePanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        //[RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.AgendaReferenceId)]
+        public PartialViewResult SwapAc322ReferencePositions(int referenceAId, int referenceBId)
+        {
+            var referenceA = _ac322DocumentReferenceService.Get(referenceAId);
+            var referenceB = _ac322DocumentReferenceService.Get(referenceBId);
+
+            _ac322DocumentReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
+
+            return Ac322ReferencePanel(referenceA.Ac322Document.Id);
         }
 
         /// <summary>

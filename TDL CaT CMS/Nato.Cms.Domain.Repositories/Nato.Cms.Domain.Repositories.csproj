@@ -177,9 +177,9 @@
     <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.Designer.cs">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611141652295_AddAc322DocumentReference.cs" />
-    <Compile Include="Migrations\201611141652295_AddAc322DocumentReference.Designer.cs">
-      <DependentUpon>201611141652295_AddAc322DocumentReference.cs</DependentUpon>
+    <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.cs" />
+    <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.Designer.cs">
+      <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -355,8 +355,8 @@
     <EmbeddedResource Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.resx">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611141652295_AddAc322DocumentReference.resx">
-      <DependentUpon>201611141652295_AddAc322DocumentReference.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611150935061_AddAc322DocumentReference.resx">
+      <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

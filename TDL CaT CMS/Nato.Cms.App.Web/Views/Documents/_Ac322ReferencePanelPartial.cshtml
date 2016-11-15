@@ -129,7 +129,6 @@ else
         // Begin the request to swap the actions. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapAc322ReferencePositions")", postData, function(response) {
             $("#ac322ReferencePanel").html(response);
-            getPreview();
         });
     }
 </script>

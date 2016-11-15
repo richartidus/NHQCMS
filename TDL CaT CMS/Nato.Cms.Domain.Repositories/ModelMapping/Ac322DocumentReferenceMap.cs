@@ -24,34 +24,15 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 $"_{nameof(Ac322DocumentReference.ReferencedRevision)}" +
                 "_unique";
 
-            // Create the name for the unique index on Ac322Document and Position.
-            var ac322DocumentPositionUniqueIndexName =
-                $"ix_{nameof(Ac322DocumentReference)}" +
-                $"_{nameof(Ac322DocumentReference.Ac322Document)}" +
-                $"_{nameof(Ac322DocumentReference.Position)}" +
-                "_unique";
-
+            // Unique index to ensure Ac322Document cannot have the same ReferencedRevision more than once.
             Property(ac322DocumentReferenceMap => ac322DocumentReferenceMap.Ac322DocumentId).HasColumnAnnotation(
                 "Index",
-                new IndexAnnotation(
-                    new[]
-                    {
-                        // Unique index to ensure Ac322Document cannot have the same ReferencedRevision more than once.
-                        new IndexAttribute(ac322DocumentReferencedRevisionUniqueIndexName, 1) { IsUnique = true },
-
-                        // Unique index to ensure Ac322Document cannot have Positions with the same value.
-                        new IndexAttribute(ac322DocumentPositionUniqueIndexName, 1) { IsUnique = true }
-                    }));
+                new IndexAnnotation(new IndexAttribute(ac322DocumentReferencedRevisionUniqueIndexName, 1) { IsUnique = true }));
 
             // Unique index to ensure ReferencedRevision cannot be added multiple times to an Ac322Document.
             Property(ac322DocumentReferenceMap => ac322DocumentReferenceMap.ReferencedRevisionId).HasColumnAnnotation(
                 "Index",
                 new IndexAnnotation(new IndexAttribute(ac322DocumentReferencedRevisionUniqueIndexName, 2) { IsUnique = true }));
-
-            // Unique index to ensure Position cannot occur multiple times on the same Ac322Document.
-            Property(ac322DocumentReferenceMap => ac322DocumentReferenceMap.Position).HasColumnAnnotation(
-                "Index",
-                new IndexAnnotation(new IndexAttribute(ac322DocumentPositionUniqueIndexName, 2) { IsUnique = true }));
         }
     }
 }

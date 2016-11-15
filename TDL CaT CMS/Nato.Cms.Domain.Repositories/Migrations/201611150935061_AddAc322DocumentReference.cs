@@ -20,7 +20,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.AC322", t => t.Ac322DocumentId)
                 .ForeignKey("dbo.Revision", t => t.ReferencedRevisionId, cascadeDelete: true)
-                .Index(t => new { t.Ac322DocumentId, t.Position }, unique: true, name: "ix_Ac322DocumentReference_Ac322Document_Position_unique")
                 .Index(t => new { t.Ac322DocumentId, t.ReferencedRevisionId }, unique: true, name: "ix_Ac322DocumentReference_Ac322Document_ReferencedRevision_unique");
             
         }
@@ -30,7 +29,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.Ac322DocumentReference", "ReferencedRevisionId", "dbo.Revision");
             DropForeignKey("dbo.Ac322DocumentReference", "Ac322DocumentId", "dbo.AC322");
             DropIndex("dbo.Ac322DocumentReference", "ix_Ac322DocumentReference_Ac322Document_ReferencedRevision_unique");
-            DropIndex("dbo.Ac322DocumentReference", "ix_Ac322DocumentReference_Ac322Document_Position_unique");
             DropTable("dbo.Ac322DocumentReference");
         }
     }
