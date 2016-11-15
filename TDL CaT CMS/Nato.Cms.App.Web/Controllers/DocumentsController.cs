@@ -1074,6 +1074,15 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult Ac322ReferencePanel(int ac322DocumentId)
         {
             var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+            }
+
             var viewModel = new Ac322ReferencePartialViewModel(ac322Document);
             return PartialView("_Ac322ReferencePanelPartial", viewModel);
         }
@@ -1086,11 +1095,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns><see cref="Ac322ReferencePanel"/> with updated positions.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        //[RequireInGroupWithPermission(Permission.MeetingsManage, "referenceAId", ResolverIdSource.AgendaReferenceId)]
         public PartialViewResult SwapAc322ReferencePositions(int referenceAId, int referenceBId)
         {
             var referenceA = _ac322DocumentReferenceService.Get(referenceAId);
             var referenceB = _ac322DocumentReferenceService.Get(referenceBId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(referenceA.Ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(referenceA.Ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + referenceA.Ac322Document.Id);
+            }
 
             _ac322DocumentReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
 
@@ -1105,11 +1121,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </param>
         /// <returns>Modal contents with form to create new <see cref="Ac322DocumentReference"/>.</returns>
         [HttpGet]
-        //[RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaItemId)]
         public PartialViewResult NewAc322ReferenceModal(int ac322DocumentId)
         {
+            var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+            }
+
             var viewModel = new NewAc322ReferenceViewModelBuilder(UnitOfWork)
-                .SetAc322Document(UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId))
+                .SetAc322Document(ac322Document)
                 .Build();
             return PartialView("_NewAc322ReferenceModal", viewModel);
         }
@@ -1121,13 +1146,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        //[RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaAgendaItemId", ResolverIdSource.AgendaItemId)]
         public PartialViewResult NewAc322ReferenceModal(NewAc322ReferenceViewModel viewModel)
         {
             var result = default(PartialViewResult);
 
             try
             {
+                var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+                if (!documentPermissionService.CanEditDraft(ac322Document))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+                }
+
                 var newAc322DocumentReference = new NewAc322ReferenceDomainModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
@@ -1155,7 +1189,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        //[RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaItemId)]
         public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
         {
             var result = default(ActionResult);
@@ -1193,10 +1226,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="Ac322DocumentReference"/> to delete.</param>
         /// <returns>Modal contents with form to delete an <see cref="Ac322DocumentReference"/>.</returns>
         [HttpGet]
-        //[RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaReferenceId)]
         public PartialViewResult DeleteAc322ReferenceModal(int id)
         {
-            var viewModel = new DeleteAc322ReferenceViewModel(_ac322DocumentReferenceService.Get(id));
+            var ac322DocumentReference = _ac322DocumentReferenceService.Get(id);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.Ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.Ac322Document.Id);
+            }
+
+            var viewModel = new DeleteAc322ReferenceViewModel(ac322DocumentReference);
             return PartialView("_DeleteAc322ReferenceModal", viewModel);
         }
 
@@ -1207,10 +1249,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        //[RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaReferenceId)]
         public PartialViewResult DeleteAc322ReferenceModal(DeleteAc322ReferenceViewModel viewModel)
         {
-            _ac322DocumentReferenceService.Delete(_ac322DocumentReferenceService.Get(viewModel.Id));
+            var ac322DocumentReference = _ac322DocumentReferenceService.Get(viewModel.Id);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.Ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.Ac322Document.Id);
+            }
+
+            _ac322DocumentReferenceService.Delete(ac322DocumentReference);
             return default(PartialViewResult);
         }
 
