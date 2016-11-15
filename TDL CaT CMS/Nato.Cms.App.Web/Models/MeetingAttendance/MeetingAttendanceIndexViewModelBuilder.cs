@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         {
             Validate();
 
-            return _meeting == null
+            return _meeting != null
                 ? new MeetingAttendanceIndexViewModel(_meeting, _meetingAttendanceService.GetAttendanceStatus(_user, _meeting))
                 : new MeetingAttendanceIndexViewModel();
         }
