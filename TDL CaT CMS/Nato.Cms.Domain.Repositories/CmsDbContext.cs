@@ -103,10 +103,8 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new RevisionVotingPeriodLinkMap());
             modelBuilder.Configurations.Add(new VotingHistoyMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
-            modelBuilder.Configurations.Add(new NatoBodyMap());
             modelBuilder.Configurations.Add(new FileMap());
             modelBuilder.Configurations.Add(new RevisionMap());
-            modelBuilder.Configurations.Add(new SupportStaffMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
