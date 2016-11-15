@@ -666,7 +666,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON success/fail.</returns>
         [HttpPost]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportId", ResolverIdSource.RecordId)]
-        public JsonResult SaveReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        public JsonResult SaveReportSectionHeader(RecordSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             return SaveSectionHeader(reportSectionHeaderViewModel);
         }
@@ -689,7 +689,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="reportSectionHeaderViewModel">The data from the view model.</param>
         /// <returns>JSON result returns whether the process was successful or not.</returns>
-        private JsonResult SaveSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+        private JsonResult SaveSectionHeader(RecordSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             var returnable = new SaveResultViewModel();
             try
@@ -786,16 +786,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="report">A Report with the Section Header property populated.</param>
         /// <returns>The Report Section Headers in View Model format (containing Id, Name and Position).</returns>
-        private IEnumerable<ReportSectionHeaderViewModel> ConvertReportSectionHeadersToViewModel(Record report)
+        private IEnumerable<RecordSectionHeaderViewModel> ConvertReportSectionHeadersToViewModel(Record report)
         {
-            var reportSectionHeaderViewModel = new List<ReportSectionHeaderViewModel>();
+            var reportSectionHeaderViewModel = new List<RecordSectionHeaderViewModel>();
             if (report != null)
             {
                 var sectionHeaders = report.RecordSectionHeaders;
                 foreach (var sectionheader in sectionHeaders)
                 {
                     reportSectionHeaderViewModel.Add(
-                        new ReportSectionHeaderViewModel
+                        new RecordSectionHeaderViewModel
                         {
                             Id = sectionheader.Id,
                             Name = sectionheader.Name,
@@ -817,8 +817,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="unorderedSectionHeaders"></param>
         /// <returns></returns>
-        private List<ReportSectionHeaderViewModel> OrderSectionHeaders(
-            IEnumerable<ReportSectionHeaderViewModel> unorderedSectionHeaders)
+        private List<RecordSectionHeaderViewModel> OrderSectionHeaders(
+            IEnumerable<RecordSectionHeaderViewModel> unorderedSectionHeaders)
         {
             var orderedSectionHeaders = unorderedSectionHeaders
                 .OrderBy(sh => sh.Position);
@@ -831,7 +831,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaderViewModel"></param>
         /// <returns></returns>
         private RecordSectionHeader ConvertSectionHeaderToDomainModel(
-            ReportSectionHeaderViewModel reportSectionHeaderViewModel)
+            RecordSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             var record = GetRepository<Record>().Get(reportSectionHeaderViewModel.ReportId);
 
@@ -882,7 +882,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of View Model Agenda Items.</returns>
         [HttpPost]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult GetAgendaItems(ReportSectionHeaderViewModel viewModel)
+        public JsonResult GetAgendaItems(RecordSectionHeaderViewModel viewModel)
         {
             var agendaItems = default(IEnumerable<RecordAgendaItemViewModel>);
 

@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Is_Able_To_Add_Report_Section_Header()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 Name = "Example View Model",
                 Position = 1,
@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Add_Report_Returns_Exception_Message_On_Null_Name()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 Position = 1,
                 ReportId = 2
@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Add_Report_Returns_Exception_Message_On_Blank_Name()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 Name = " ",
                 Position = 1,
@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Add_Report_Trims_String_Before_Trying_To_Save()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 // There are 255 i's here but with 3 spaces at the start and end.
                 Name =
@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
 
             // This must be the same as the id within the mockReportRepository.
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel { Id = 2 };
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel { Id = 2 };
 
             // Mock items within the Facade.
             var mockReportSectionHeader =

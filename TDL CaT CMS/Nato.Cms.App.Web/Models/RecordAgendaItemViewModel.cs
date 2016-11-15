@@ -4,7 +4,7 @@
     /// This View-Model is used when transferring data from one model to another.
     /// Specifically, An Agenda Meeting to a Meeting Report.
     ///
-    /// This View-Model is contained within the <see cref="ReportSectionHeaderViewModel"/>.
+    /// This View-Model is contained within the <see cref="RecordSectionHeaderViewModel"/>.
     /// </summary>
     public class RecordAgendaItemViewModel
     {

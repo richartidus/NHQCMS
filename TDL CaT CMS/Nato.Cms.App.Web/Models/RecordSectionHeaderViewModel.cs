@@ -6,7 +6,7 @@
     ///
     /// This View-Model is contained within the <see cref="ReportViewModel"/>.
     /// </summary>
-    public class ReportSectionHeaderViewModel
+    public class RecordSectionHeaderViewModel
     {
         /// <summary>
         /// The Id of a given Section Header.

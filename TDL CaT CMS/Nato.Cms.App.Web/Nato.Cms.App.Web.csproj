@@ -953,7 +953,7 @@
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />
-    <Compile Include="Models\ReportSectionHeaderViewModel.cs" />
+    <Compile Include="Models\RecordSectionHeaderViewModel.cs" />
     <Compile Include="Models\ReportViewModel.cs" />
     <Compile Include="Models\SaveResultViewModel.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
