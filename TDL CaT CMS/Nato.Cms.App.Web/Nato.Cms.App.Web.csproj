@@ -266,6 +266,7 @@
     <Compile Include="Models\Documents\UpdateDocumentPartialViewFactory.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\DeleteModal\DeleteAgendaActionItemViewModel.cs" />
