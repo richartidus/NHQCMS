@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Documents.NewAc322ReferenceModal
+namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
 {
     /// <summary>
     /// View model for creating new <see cref="Ac322DocumentReference"/>.

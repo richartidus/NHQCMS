@@ -193,6 +193,7 @@
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
+    <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
@@ -251,13 +252,13 @@
     <Compile Include="Models\DistributionLists\NewDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
-    <Compile Include="Models\Documents\Ac322ReferencePartialViewModel.cs" />
-    <Compile Include="Models\Documents\Ac322ReferencePartialItemViewModel.cs" />
+    <Compile Include="Models\Ac322\Ac322ReferencePartialViewModel.cs" />
+    <Compile Include="Models\Ac322\Ac322ReferencePartialItemViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
-    <Compile Include="Models\Documents\DeleteAc322ReferenceViewModel.cs" />
-    <Compile Include="Models\Documents\NewAc322ReferenceModal\NewAc322ReferenceDomainModelBuilder.cs" />
-    <Compile Include="Models\Documents\NewAc322ReferenceModal\NewAc322ReferenceViewModel.cs" />
-    <Compile Include="Models\Documents\NewAc322ReferenceModal\NewAc322ReferenceViewModelBuilder.cs" />
+    <Compile Include="Models\Ac322\DeleteAc322ReferenceViewModel.cs" />
+    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceDomainModelBuilder.cs" />
+    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceViewModel.cs" />
+    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
@@ -1156,9 +1157,9 @@
     <Content Include="Views\DistributionList\Archived.cshtml" />
     <Content Include="Views\DistributionList\Reinstate.cshtml" />
     <Content Include="Views\Calendar\_DeleteCalendarEventModal.cshtml" />
-    <Content Include="Views\Documents\_Ac322ReferencePanelPartial.cshtml" />
-    <Content Include="Views\Documents\_DeleteAc322ReferenceModal.cshtml" />
-    <Content Include="Views\Documents\_NewAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Ac322\_Ac322ReferencePanelPartial.cshtml" />
+    <Content Include="Views\Ac322\_DeleteAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Ac322\_NewAc322ReferenceModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

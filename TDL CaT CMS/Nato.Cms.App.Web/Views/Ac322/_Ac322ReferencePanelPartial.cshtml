@@ -1,5 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@model Nato.Cms.App.Web.Models.Documents.Ac322ReferencePartialViewModel
+@model Nato.Cms.App.Web.Models.Ac322.Ac322ReferencePartialViewModel
 
 <div class="panel-heading">
     <h3 class="panel-title">References</h3>
@@ -64,7 +64,7 @@ else
                             "Delete",
                             "Delete Reference",
                             "DeleteAc322ReferenceModal",
-                            "Documents",
+                            "Ac322",
                             new { id = ac322Reference.Id },
                             new { @class = "btn btn-danger" })
                     </td>
@@ -79,7 +79,7 @@ else
         "Add",
         "Add Reference",
         "NewAc322ReferenceModal",
-        "Documents",
+        "Ac322",
         new { ac322DocumentId = Model.Ac322DocumentId },
         new { @class = "btn btn-primary" })
 </div>

@@ -3,7 +3,7 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.App.Web.Models.Documents.NewAc322ReferenceModal
+namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
 {
     /// <summary>
     /// Builder to populate a <see cref="Ac322DocumentReference"/> from a <see cref="NewAc322ReferenceViewModel"/>.

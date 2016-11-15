@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Documents
+namespace Nato.Cms.App.Web.Models.Ac322
 {
     /// <summary>
     /// View model for an individual <see cref="Ac322DocumentReference"/> within a panel partial.

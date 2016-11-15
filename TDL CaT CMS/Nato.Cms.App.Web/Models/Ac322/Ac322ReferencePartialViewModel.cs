@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Documents
+namespace Nato.Cms.App.Web.Models.Ac322
 {
     /// <summary>
     /// View model for the partial to manage <see cref="Ac322DocumentReference"/>s within an

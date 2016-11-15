@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Documents
+namespace Nato.Cms.App.Web.Models.Ac322
 {
     /// <summary>
     /// View model for deleting an <see cref="Ac322DocumentReference"/>.

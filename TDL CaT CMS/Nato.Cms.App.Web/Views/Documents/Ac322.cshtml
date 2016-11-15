@@ -125,7 +125,7 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 
     <div id="ac322ReferencePanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322ReferencePanel", new { ac322DocumentId = Model.Id }); }
+        @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
     </div>
 }
 
@@ -160,7 +160,7 @@
             };
 
             // Start the AJAX request to update the panel.
-            $.get('@Url.Action("Ac322ReferencePanel")', requestData, onLoadAc322ReferencePanelAjaxSuccess);
+            $.get('@Url.Action("Ac322ReferencePanel", "Ac322")', requestData, onLoadAc322ReferencePanelAjaxSuccess);
         }
 
         function onLoadAc322ReferencePanelAjaxSuccess(response) {

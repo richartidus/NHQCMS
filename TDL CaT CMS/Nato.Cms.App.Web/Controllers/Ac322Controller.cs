@@ -1,0 +1,254 @@
+﻿using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.Ac322;
+using Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal;
+using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Documents;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Logging;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for working with <see cref="Ac322Document"/> entities.
+    /// </summary>
+    public class Ac322Controller : CmsController
+    {
+        /// <summary>
+        /// Service to check the permissions between the current user and a document.
+        /// </summary>
+        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
+
+        /// <summary>
+        /// Service to use when working with <see cref="Ac322DocumentReference"/> entities.
+        /// </summary>
+        private readonly Ac322DocumentReferenceService _ac322DocumentReferenceService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Ac322Controller"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
+        public Ac322Controller(ILogger logger, UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
+            : base(logger, unitOfWork)
+        {
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
+                unitOfWork,
+                PermissionChecker,
+                documentRevisionService);
+            _ac322DocumentReferenceService = new Ac322DocumentReferenceService(unitOfWork);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="Ac322DocumentReference"/> entities associated with an
+        /// <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="ac322DocumentId">Data store ID of the <see cref="Ac322Document"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="Ac322DocumentReference"/> for the <see cref="Ac322Document"/>.
+        /// </returns>
+        [HttpGet]
+        public PartialViewResult Ac322ReferencePanel(int ac322DocumentId)
+        {
+            var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+            }
+
+            var viewModel = new Ac322ReferencePartialViewModel(ac322Document);
+            return PartialView("_Ac322ReferencePanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="Ac322DocumentReference"/> entities.
+        /// </summary>
+        /// <param name="referenceAId">Id of the first <see cref="Ac322DocumentReference"/> to swap.</param>
+        /// <param name="referenceBId">Id of the second <see cref="Ac322DocumentReference"/> to swap.</param>
+        /// <returns><see cref="Ac322ReferencePanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult SwapAc322ReferencePositions(int referenceAId, int referenceBId)
+        {
+            var referenceA = _ac322DocumentReferenceService.Get(referenceAId);
+            var referenceB = _ac322DocumentReferenceService.Get(referenceBId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(referenceA.Ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(referenceA.Ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + referenceA.Ac322Document.Id);
+            }
+
+            _ac322DocumentReferenceService.PositionalEntityService.SwapPositions(referenceA, referenceB);
+
+            return Ac322ReferencePanel(referenceA.Ac322Document.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="ac322DocumentId">
+        /// ID of the <see cref="Ac322Document"/> to raise the <see cref="Ac322DocumentReference"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="Ac322DocumentReference"/>.</returns>
+        [HttpGet]
+        public PartialViewResult NewAc322ReferenceModal(int ac322DocumentId)
+        {
+            var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+            }
+
+            var viewModel = new NewAc322ReferenceViewModelBuilder(UnitOfWork)
+                .SetAc322Document(ac322Document)
+                .Build();
+            return PartialView("_NewAc322ReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public PartialViewResult NewAc322ReferenceModal(NewAc322ReferenceViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+                if (!documentPermissionService.CanEditDraft(ac322Document))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+                }
+
+                var newAc322DocumentReference = new NewAc322ReferenceDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _ac322DocumentReferenceService.Save(newAc322DocumentReference);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewAc322ReferenceViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAc322ReferenceModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_ac322DocumentReferenceService.GetReferenceableRevisions(group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting an <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="Ac322DocumentReference"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="Ac322DocumentReference"/>.</returns>
+        [HttpGet]
+        public PartialViewResult DeleteAc322ReferenceModal(int id)
+        {
+            var ac322DocumentReference = _ac322DocumentReferenceService.Get(id);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.Ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.Ac322Document.Id);
+            }
+
+            var viewModel = new DeleteAc322ReferenceViewModel(ac322DocumentReference);
+            return PartialView("_DeleteAc322ReferenceModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public PartialViewResult DeleteAc322ReferenceModal(DeleteAc322ReferenceViewModel viewModel)
+        {
+            var ac322DocumentReference = _ac322DocumentReferenceService.Get(viewModel.Id);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.Ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.Ac322Document.Id);
+            }
+
+            _ac322DocumentReferenceService.Delete(ac322DocumentReference);
+            return default(PartialViewResult);
+        }
+    }
+}
