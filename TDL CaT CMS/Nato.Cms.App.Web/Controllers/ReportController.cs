@@ -110,9 +110,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Navigate to /Report to get the default Index result.
         /// </summary>
         /// <returns> Returns the Report's Index.cshtml view.</returns>
-        [GroupSideBar("id", ResolverIdSource.ReportId)]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.ReportId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.ReportId)]
+        [GroupSideBar("id", ResolverIdSource.RecordId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.RecordId)]
         public ActionResult Index(int id)
         {
             var report = GetRepository<Record>().Get(id);
@@ -651,7 +651,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.ReportId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordId)]
         public JsonResult GetReportSectionHeaders(ReportViewModel reportViewModel)
         {
             var report = GetReportWithSectionHeaders(reportViewModel.Id);
@@ -665,7 +665,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="reportSectionHeaderViewModel">Data from the view containing the new Section Header</param>
         /// <returns>JSON success/fail.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportId", ResolverIdSource.ReportId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportId", ResolverIdSource.RecordId)]
         public JsonResult SaveReportSectionHeader(ReportSectionHeaderViewModel reportSectionHeaderViewModel)
         {
             return SaveSectionHeader(reportSectionHeaderViewModel);

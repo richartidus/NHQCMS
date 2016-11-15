@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 case ResolverIdSource.MeetingId:
                     meeting = unitOfWork.GetRepository<Meeting>().Get(meetingIdToResolve);
                     break;
-                case ResolverIdSource.ReportId:
+                case ResolverIdSource.RecordId:
                     meeting = unitOfWork.GetRepository<Record>().Get(meetingIdToResolve).Meeting;
                     break;
                 default:

@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                     return new MeetingResolver(_unitOfWork);
                 case ResolverIdSource.MovementId:
                     return new MovementResolver(_unitOfWork);
-                case ResolverIdSource.ReportId:
+                case ResolverIdSource.RecordId:
                     return new RecordResolver(_unitOfWork);
                 case ResolverIdSource.RecordAgendaItemId:
                     return new RecordAgendaItemResolver(_unitOfWork);

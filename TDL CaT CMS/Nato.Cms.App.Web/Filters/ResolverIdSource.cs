@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Filters
         /// <summary>
         /// Resolves from a <see cref="Record"/> ID.
         /// </summary>
-        ReportId,
+        RecordId,
 
         /// <summary>
         /// Resolves from a <see cref="RecordAgendaItem"/> ID.
