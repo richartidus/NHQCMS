@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
 {
@@ -19,9 +20,10 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Initializes a new instance of the <see cref="MeetingAttendanceIndexViewModel"/> class.
         /// </summary>
         /// <param name="meeting">Meeting to construct the view model with.</param>
-        public MeetingAttendanceIndexViewModel(Meeting meeting)
+        /// <param name="status">The status of the attendance of the <see cref="User"/>.</param>
+        public MeetingAttendanceIndexViewModel(Meeting meeting, MeetingAttendanceStatus status)
         {
-            MeetingDetails = new MeetingDetailsViewModel(meeting);
+            MeetingDetails = new MeetingDetailsViewModel(meeting, status);
         }
 
         /// <summary>
