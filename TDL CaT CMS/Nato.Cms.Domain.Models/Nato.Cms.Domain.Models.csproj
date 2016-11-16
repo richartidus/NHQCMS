@@ -86,9 +86,11 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseAction.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElement.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemComment.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReference.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceComment.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\BaseComment.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\RecordSectionHeaderComment.cs" />
     <Compile Include="NatoWorkingStructures\NatoWorkingStructure.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />

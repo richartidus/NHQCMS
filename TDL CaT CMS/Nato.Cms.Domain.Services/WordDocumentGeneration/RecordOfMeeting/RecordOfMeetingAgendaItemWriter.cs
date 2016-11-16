@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -25,20 +25,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(recordAgendaItem.Name, StandardDocumentStyleInformation.AgendaItemStyleId));
 
             // Are there any comments for the agenda item?
-            if (string.IsNullOrEmpty(recordAgendaItem.FreeText) == false)
+            if (recordAgendaItem.Comments.Any())
             {
                 // Add the default comment title.
                 agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {recordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
 
-                // Split each comment paragraph, as these are numbered individually.
-                var freeTextParagraphs = recordAgendaItem.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
-                foreach (var paragraph in freeTextParagraphs)
+                // Add each comment paragraph.
+                foreach (var agendaItemComment in recordAgendaItem.Comments)
                 {
-                    // Add each comment paragaph, if its not empty.
-                    if (string.IsNullOrWhiteSpace(paragraph) == false)
-                    {
-                        agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, StandardDocumentStyleInformation.CommentStyleId));
-                    }
+                    agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(agendaItemComment.Comment, StandardDocumentStyleInformation.CommentStyleId));
                 }
             }
 

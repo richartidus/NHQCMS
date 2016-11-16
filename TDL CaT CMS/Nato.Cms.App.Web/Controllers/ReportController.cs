@@ -926,18 +926,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns the Free Text for a given section of a Record of Meeting.
-        /// </summary>
-        /// <param name="viewModel">Section Id and Section enum.</param>
-        /// <returns>String.Empty if null, otherwise returns the FreeText for that element.</returns>
-        [HttpPost]
-        public JsonResult GetMeetingComments(FreeTextViewModel viewModel)
-        {
-            var repository = GetFreeText(viewModel.ReportSectionType, viewModel.Id);
-            return Json(repository, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Saves Free Text for a section on the Record of Meeting. A section could be:
         /// A Section Header, Agenda Item, Reference, Action or Action Item.
         /// </summary>
@@ -965,48 +953,20 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        private string GetFreeText(ReportSectionType reportSectionType, int id)
-        {
-            if (reportSectionType == ReportSectionType.Report_Agenda_Item)
-            {
-                var freetext = GetRepository<RecordAgendaItem>()
-                    .Get(recordAgendaItem => recordAgendaItem.Id == id)
-                    .Select(rai => rai.FreeText).FirstOrDefault();
-                if (freetext == null)
-                {
-                    freetext = string.Empty;
-                }
-
-                return freetext;
-            }
-            else
-            {
-                var freetext = GetRepository<RecordSectionHeader>()
-                    .Get(ReportSectionHeader => ReportSectionHeader.Id == id)
-                    .Select(rsh => rsh.FreeText).FirstOrDefault();
-                if (freetext == null)
-                {
-                    freetext = string.Empty;
-                }
-
-                return freetext;
-            }
-        }
-
         private void SaveFreeText(ReportSectionType reportSectionType, int id, string content)
         {
             if (reportSectionType == ReportSectionType.Report_Agenda_Item)
             {
                 var item = GetRepository<RecordAgendaItem>()
                     .Get(recordAgendaItem => recordAgendaItem.Id == id).FirstOrDefault();
-                item.FreeText = content;
+                item.Comments.Add(new RecordAgendaItemComment { Comment = content });
                 GetRepository<RecordAgendaItem>().Save(item);
             }
             else
             {
                 var item = GetRepository<RecordSectionHeader>()
                     .Get(reportSectionHeader => reportSectionHeader.Id == id).FirstOrDefault();
-                item.FreeText = content;
+                item.Comments.Add(new RecordSectionHeaderComment { Comment = content });
                 GetRepository<RecordSectionHeader>().Save(item);
             }
         }

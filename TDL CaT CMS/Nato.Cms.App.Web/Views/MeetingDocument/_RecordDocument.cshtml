@@ -58,25 +58,6 @@
     }
 }
 
-@helper PopulateComment(string comments)
-{
-    if (string.IsNullOrEmpty(comments) == false)
-    {
-        <p>The @Model.Meeting.Group.Name:</p>
-
-        foreach (var commentParagraph in comments.Split(new[] { "\n" }, StringSplitOptions.None))
-        {
-            if (string.IsNullOrWhiteSpace(commentParagraph) == false)
-            {
-                <p>
-                    <span class="indent">(@(commentCount++))</span>
-                    @Html.Raw(commentParagraph)
-                </p>
-            }
-        }
-    }
-}
-
 <div id="meeting-document" class="record">
 
     @if (Model == null)
@@ -117,7 +98,7 @@
                 @recordSectionHeader.Name
             </h2>
 
-            @PopulateComment(recordSectionHeader.FreeText)
+            @WriteComments(recordSectionHeader.Comments)
 
             foreach (var recordAgendaItem in recordSectionHeader.RecordAgendaItems.OrderBy(a => a.Position))
             {
@@ -138,7 +119,7 @@
                     @recordAgendaItem.Name
                 </h3>
 
-                @PopulateComment(recordAgendaItem.FreeText)
+                @WriteComments(recordAgendaItem.Comments)
 
                 if (recordAgendaItem.RecordReferences.Any())
                 {

@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
 
@@ -16,30 +15,25 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         /// <summary>
         /// Generate the <see cref="RecordSectionHeader"/> paragraphs.
         /// </summary>
-        /// <param name="reportSectionHeader">The <see cref="RecordSectionHeader"/> to use.</param>
+        /// <param name="recordSectionHeader">The <see cref="RecordSectionHeader"/> to use.</param>
         /// <returns>The <see cref="RecordSectionHeader"/> paragraphs.</returns>
-        public List<Paragraph> WriteParagraph(RecordSectionHeader reportSectionHeader)
+        public List<Paragraph> WriteParagraph(RecordSectionHeader recordSectionHeader)
         {
             var sectionHeadeParagraphs = new List<Paragraph>();
 
             // Add the section header paragraph.
-            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(reportSectionHeader.Name.ToUpper(), StandardDocumentStyleInformation.SectionHeaderStyleId));
+            sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(recordSectionHeader.Name.ToUpper(), StandardDocumentStyleInformation.SectionHeaderStyleId));
 
             // Are there any comments for the section header?
-            if (string.IsNullOrEmpty(reportSectionHeader.FreeText) == false)
+            if (recordSectionHeader.Comments.Any())
             {
                 // Add the default comment title.
-                sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportSectionHeader.Record.Meeting.Group.Name}:"));
+                sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {recordSectionHeader.Record.Meeting.Group.Name}:"));
 
-                // Split each comment paragraph, as these are numbered individually.
-                var freeTextParagraphs = reportSectionHeader.FreeText.Split(new[] { "\n" }, StringSplitOptions.None);
-                foreach (var paragraph in freeTextParagraphs)
+                // Add each comment paragraph.
+                foreach (var sectionHeaderComment in recordSectionHeader.Comments)
                 {
-                    // Add each comment paragaph, if its not empty.
-                    if (string.IsNullOrWhiteSpace(paragraph) == false)
-                    {
-                        sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(paragraph, StandardDocumentStyleInformation.CommentStyleId));
-                    }
+                    sectionHeadeParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(sectionHeaderComment.Comment, StandardDocumentStyleInformation.CommentStyleId));
                 }
             }
 

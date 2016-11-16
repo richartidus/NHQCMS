@@ -95,11 +95,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Free text is for storing notes for a given section.
-        /// </summary>
-        public string FreeText { get; set; }
-
-        /// <summary>
         /// Gets or sets the <see cref="AgendaItemElementState"/> of the <see cref="RecordActionItem"/>.
         /// </summary>
         public AgendaItemElementState State { get; set; }
@@ -132,6 +127,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         /// </summary>
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
             = new List<RecordActionItem>();
+
+        /// <summary>
+        /// Gets or sets the <see cref="RecordAgendaItemComment"/>s associated to the <see cref="RecordAgendaItem"/>.
+        /// </summary>
+        public virtual ICollection<RecordAgendaItemComment> Comments { get; set; }
+            = new List<RecordAgendaItemComment>();
 
         /// <summary>
         /// Gets a value indicating whether all <see cref="RecordAction"/>s have been discussed.

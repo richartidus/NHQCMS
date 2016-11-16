@@ -13,16 +13,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Free Text</h4>
+                <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body">
                 <span class="editable-wrap"><textarea class="editable-controls" rows="12" id="freeTextArea"></textarea></span>
-
-
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Save</button>
+                <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Add Comment</button>
 
             </div>
         </div><!-- /.modal-content -->
@@ -182,7 +180,7 @@
             </ul>
 
             <div class="panel-footer" id="sectionHeaderFreeText">
-                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
+                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Add Comment</button>
             </div>
         </div>
         <!--End Section Header-->
@@ -292,7 +290,7 @@
                 </li>
             </ul>
             <div class="panel-footer" id="agendaItemFreeText">
-                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
+                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item" data-toggle="modal" data-target="#freeTextModal">Add Comment</button>
             </div>
         </div>
         <!--End Agenda Item-->
@@ -975,13 +973,6 @@
             var reportSectionType = $(this).data('ident');
             freeTextId = id;
             freeTextReportSectonType = reportSectionType;
-            var data = {
-                ReportSectionType: freeTextReportSectonType,
-                Id: freeTextId,
-            };
-            $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
-                $("#freeTextArea").val(response);
-            });
         });
 
         $("#saveFreeTextModal").on("click", function () {
