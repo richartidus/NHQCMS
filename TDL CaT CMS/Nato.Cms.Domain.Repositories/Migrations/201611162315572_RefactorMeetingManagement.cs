@@ -65,9 +65,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Id = c.Int(nullable: false, identity: true),
                         Position = c.Int(nullable: false),
                         Name = c.String(nullable: false, maxLength: 256),
-                        FreeText = c.String(),
-                        IsDeleted = c.Boolean(nullable: false),
-                        AddToNextAgenda = c.Boolean(nullable: false),
+                        State = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
                         AgendaItem_Id = c.Int(),
                         RecordSectionHeader_Id = c.Int(nullable: false),
@@ -77,6 +75,19 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.RecordSectionHeader", t => t.RecordSectionHeader_Id, cascadeDelete: true)
                 .Index(t => t.AgendaItem_Id)
                 .Index(t => t.RecordSectionHeader_Id);
+            
+            CreateTable(
+                "dbo.RecordAgendaItemComment",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Comment = c.String(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        RecordAgendaItem_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.RecordAgendaItem", t => t.RecordAgendaItem_Id, cascadeDelete: true)
+                .Index(t => t.RecordAgendaItem_Id);
             
             CreateTable(
                 "dbo.RecordReferenceComment",
@@ -98,15 +109,26 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Id = c.Int(nullable: false, identity: true),
                         Position = c.Int(nullable: false),
                         Name = c.String(nullable: false, maxLength: 256),
-                        FreeText = c.String(),
-                        IsDeleted = c.Boolean(nullable: false),
-                        AddToNextAgenda = c.Boolean(nullable: false),
+                        State = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
                         Record_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.Record", t => t.Record_Id, cascadeDelete: true)
                 .Index(t => t.Record_Id);
+            
+            CreateTable(
+                "dbo.RecordSectionHeaderComment",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Comment = c.String(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        RecordSectionHeader_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.RecordSectionHeader", t => t.RecordSectionHeader_Id, cascadeDelete: true)
+                .Index(t => t.RecordSectionHeader_Id);
             
             AddColumn("dbo.AgendaActionItem", "AgendaAction_Id", c => c.Int(nullable: false));
             AddColumn("dbo.AgendaActionItem", "AgendaAgendaItem_Id", c => c.Int(nullable: false));
@@ -210,7 +232,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.AgendaAgendaItem", "AgendaSectionHeader_Id", "dbo.AgendaSectionHeader");
             DropForeignKey("dbo.RecordAgendaItem", "RecordSectionHeader_Id", "dbo.RecordSectionHeader");
             DropForeignKey("dbo.RecordSectionHeader", "Record_Id", "dbo.Record");
+            DropForeignKey("dbo.RecordSectionHeaderComment", "RecordSectionHeader_Id", "dbo.RecordSectionHeader");
             DropForeignKey("dbo.RecordReferenceComment", "RecordReference_Id", "dbo.RecordReference");
+            DropForeignKey("dbo.RecordAgendaItemComment", "RecordAgendaItem_Id", "dbo.RecordAgendaItem");
             DropForeignKey("dbo.RecordAgendaItem", "AgendaItem_Id", "dbo.AgendaAgendaItem");
             DropForeignKey("dbo.RecordActionComment", "RecordActionItem_Id", "dbo.RecordActionItem");
             DropForeignKey("dbo.RecordActionComment", "RecordAction_Id", "dbo.RecordAction");
@@ -222,8 +246,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.RecordAction", new[] { "RecordActionItem_Id" });
             DropIndex("dbo.AgendaAction", new[] { "AgendaAgendaItem_Id" });
             DropIndex("dbo.AgendaAction", new[] { "AgendaActionItem_Id" });
+            DropIndex("dbo.RecordSectionHeaderComment", new[] { "RecordSectionHeader_Id" });
             DropIndex("dbo.RecordSectionHeader", new[] { "Record_Id" });
             DropIndex("dbo.RecordReferenceComment", new[] { "RecordReference_Id" });
+            DropIndex("dbo.RecordAgendaItemComment", new[] { "RecordAgendaItem_Id" });
             DropIndex("dbo.RecordAgendaItem", new[] { "RecordSectionHeader_Id" });
             DropIndex("dbo.RecordAgendaItem", new[] { "AgendaItem_Id" });
             DropIndex("dbo.RecordActionComment", new[] { "RecordActionItem_Id" });
@@ -238,8 +264,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropColumn("dbo.BaseActionItem", "Description");
             DropColumn("dbo.AgendaActionItem", "AgendaAgendaItem_Id");
             DropColumn("dbo.AgendaActionItem", "AgendaAction_Id");
+            DropTable("dbo.RecordSectionHeaderComment");
             DropTable("dbo.RecordSectionHeader");
             DropTable("dbo.RecordReferenceComment");
+            DropTable("dbo.RecordAgendaItemComment");
             DropTable("dbo.RecordAgendaItem");
             DropTable("dbo.RecordActionComment");
             DropTable("dbo.AgendaAgendaItem");
