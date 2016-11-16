@@ -1028,6 +1028,7 @@
     <Compile Include="Models\Users\UserDetailsInfoViewModel.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewConfigurationFactories\MeetingDocumentAssociationPartialViewFactory.cs" />
     <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
     <Content Include="Views\DocumentGeneration\_NewAc322Partial.cshtml" />
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
