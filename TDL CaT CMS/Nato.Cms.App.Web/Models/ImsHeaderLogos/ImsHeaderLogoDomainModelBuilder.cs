@@ -85,6 +85,7 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
 
             imsHeaderLogo.DisplayName = _viewModel.DisplayName;
             imsHeaderLogo.ImsDocumentType = associatedImsDocumentType;
+            imsHeaderLogo.DraftHeader = _viewModel.DraftHeader;
 
             return imsHeaderLogo;
         }

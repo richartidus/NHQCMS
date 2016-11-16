@@ -28,6 +28,19 @@
         </div>
 
         <div class="form-group">
+            <div class="col-md-offset-2 col-md-3">
+                <div class="checkbox">
+                    <label>
+                        @Html.CheckBoxFor(model => model.DraftHeader, new { htmlAttributes = new { aria_describedby = "draftHeaderHelpBlock" } })
+                        @Html.DisplayNameFor(model => model.DraftHeader)
+                    </label>
+                    <span id="draftHeaderHelpBlock" class="help-block">Documents that use a draft header cannot be published.</span>
+                    @Html.ValidationMessageFor(model => model.DraftHeader)
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
             @Html.LabelFor(model => model.HeaderLogoFile, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
                 @Html.EditorFor(model => model.HeaderLogoFile, new { htmlAttributes = new { aria_describedby="helpBlock", accept = "image/*" } })

@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New(
-            [Bind(Include = "DisplayName,ImsDocumentTypeId,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
+            [Bind(Include = "DisplayName,ImsDocumentTypeId,DraftHeader,HeaderLogoFile")] ImsHeaderLogoViewModel submittedModel)
         {
             var viewModel = _imsHeaderLogoViewModelBuilder
                 .WithViewModel(submittedModel)
