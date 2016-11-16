@@ -1,6 +1,7 @@
 ﻿var documentGeneration = function() {
     var inputs;
 
+    /// <field name="options" type="Object">The options that allow document generation.</field>
     var options;
 
     return {
