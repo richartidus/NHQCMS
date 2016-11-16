@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class RenamedReportRecord : IMigrationMetadata
+    public sealed partial class RefactorMeetingManagement : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(RenamedReportRecord));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(RefactorMeetingManagement));
         
         string IMigrationMetadata.Id
         {
-            get { return "201611012321150_RenamedReportRecord"; }
+            get { return "201611160005122_RefactorMeetingManagement"; }
         }
         
         string IMigrationMetadata.Source

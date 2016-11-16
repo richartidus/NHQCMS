@@ -177,53 +177,9 @@
     <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.Designer.cs">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201610271953275_RenamedActionItemActionDescription.cs" />
-    <Compile Include="Migrations\201610271953275_RenamedActionItemActionDescription.Designer.cs">
-      <DependentUpon>201610271953275_RenamedActionItemActionDescription.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201610311401508_LinkedRecordActionItemToAction.cs" />
-    <Compile Include="Migrations\201610311401508_LinkedRecordActionItemToAction.Designer.cs">
-      <DependentUpon>201610311401508_LinkedRecordActionItemToAction.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611011136453_LinkedAgendaActionItemToAction.cs" />
-    <Compile Include="Migrations\201611011136453_LinkedAgendaActionItemToAction.Designer.cs">
-      <DependentUpon>201611011136453_LinkedAgendaActionItemToAction.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611012321150_RenamedReportRecord.cs" />
-    <Compile Include="Migrations\201611012321150_RenamedReportRecord.Designer.cs">
-      <DependentUpon>201611012321150_RenamedReportRecord.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs" />
-    <Compile Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.Designer.cs">
-      <DependentUpon>201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.cs" />
-    <Compile Include="Migrations\201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.Designer.cs">
-      <DependentUpon>201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611020041214_RemovedRenamedReportId.cs" />
-    <Compile Include="Migrations\201611020041214_RemovedRenamedReportId.Designer.cs">
-      <DependentUpon>201611020041214_RemovedRenamedReportId.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611020951287_RenamedAgendaItemToAgendaAgendaItem.cs" />
-    <Compile Include="Migrations\201611020951287_RenamedAgendaItemToAgendaAgendaItem.Designer.cs">
-      <DependentUpon>201611020951287_RenamedAgendaItemToAgendaAgendaItem.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611021011290_FixedAgendaAgendaItemNames.cs" />
-    <Compile Include="Migrations\201611021011290_FixedAgendaAgendaItemNames.Designer.cs">
-      <DependentUpon>201611021011290_FixedAgendaAgendaItemNames.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs" />
-    <Compile Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.Designer.cs">
-      <DependentUpon>201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611022245429_AddRecordReferenceComment.cs" />
-    <Compile Include="Migrations\201611022245429_AddRecordReferenceComment.Designer.cs">
-      <DependentUpon>201611022245429_AddRecordReferenceComment.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611022338467_AddRecordActionComment.cs" />
-    <Compile Include="Migrations\201611022338467_AddRecordActionComment.Designer.cs">
-      <DependentUpon>201611022338467_AddRecordActionComment.cs</DependentUpon>
+    <Compile Include="Migrations\201611160005122_RefactorMeetingManagement.cs" />
+    <Compile Include="Migrations\201611160005122_RefactorMeetingManagement.Designer.cs">
+      <DependentUpon>201611160005122_RefactorMeetingManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -400,41 +356,8 @@
     <EmbeddedResource Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.resx">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201610271953275_RenamedActionItemActionDescription.resx">
-      <DependentUpon>201610271953275_RenamedActionItemActionDescription.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201610311401508_LinkedRecordActionItemToAction.resx">
-      <DependentUpon>201610311401508_LinkedRecordActionItemToAction.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611011136453_LinkedAgendaActionItemToAction.resx">
-      <DependentUpon>201611011136453_LinkedAgendaActionItemToAction.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611012321150_RenamedReportRecord.resx">
-      <DependentUpon>201611012321150_RenamedReportRecord.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611012358523_RenamedSectionHeaderToAgendaSectionHeader.resx">
-      <DependentUpon>201611012358523_RenamedSectionHeaderToAgendaSectionHeader.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.resx">
-      <DependentUpon>201611020023339_RenamedReportSectionHeaderToRecordSectionHeader.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611020041214_RemovedRenamedReportId.resx">
-      <DependentUpon>201611020041214_RemovedRenamedReportId.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611020951287_RenamedAgendaItemToAgendaAgendaItem.resx">
-      <DependentUpon>201611020951287_RenamedAgendaItemToAgendaAgendaItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611021011290_FixedAgendaAgendaItemNames.resx">
-      <DependentUpon>201611021011290_FixedAgendaAgendaItemNames.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611021126438_RenamedReportAgendaItemToRecordAgendaItem.resx">
-      <DependentUpon>201611021126438_RenamedReportAgendaItemToRecordAgendaItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611022245429_AddRecordReferenceComment.resx">
-      <DependentUpon>201611022245429_AddRecordReferenceComment.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611022338467_AddRecordActionComment.resx">
-      <DependentUpon>201611022338467_AddRecordActionComment.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611160005122_RefactorMeetingManagement.resx">
+      <DependentUpon>201611160005122_RefactorMeetingManagement.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
