@@ -10,6 +10,17 @@ namespace Nato.Cms.App.Web.Models
     public class DocumentGenerationIndexViewModel
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentGenerationIndexViewModel"/> class.
+        /// </summary>
+        /// <param name="availableGroups">Available <see cref="Group"/> entities within the view model.</param>
+        /// <param name="releasabilityViewModel">View model containing the members for <see cref="Releasability"/>s.</param>
+        public DocumentGenerationIndexViewModel(IEnumerable<Group> availableGroups, ReleasabilityMembersViewModel releasabilityViewModel)
+        {
+            AvailableGroups = availableGroups;
+            ReleasabilityMembersViewModel = releasabilityViewModel;
+        }
+
+        /// <summary>
         /// Gets or sets the available <see cref="Group"/>s for the user.
         /// </summary>
         public IEnumerable<Group> AvailableGroups { get; set; }
