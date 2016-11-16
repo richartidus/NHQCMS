@@ -408,6 +408,8 @@
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Content\PeoplePicker\people-picker.css" />
     <Content Include="Scripts\AjaxPanel.js" />
+    <Content Include="Scripts\DocumentGeneration\document-generation-helpers.js" />
+    <Content Include="Scripts\DocumentGeneration\document-generation-index.js" />
     <Content Include="Scripts\Documents\change-proposal-details.js" />
     <Content Include="Scripts\FullCalendar\CHANGELOG.txt" />
     <Content Include="Scripts\FullCalendar\CONTRIBUTING.txt" />
