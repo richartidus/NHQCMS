@@ -90,14 +90,12 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var model = new DocumentGenerationIndexViewModel()
-            {
-                AvailableGroups = activeGroups,
-                ReleasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
+            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
                     new ReleasabilityMembersViewModel(),
                     GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality)
-            };
+                    GetCurrentUser().Nationality);
+
+            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
 
             return View("Index", model);
         }
