@@ -95,6 +95,12 @@ namespace Nato.Cms.Domain.Models
         public override PaperType PaperType => PaperType.AC322;
 
         /// <summary>
+        /// Gets or sets the <see cref="ImsHeaderLogo"/> used on the document.
+        /// </summary>
+        /// <remarks>Null if the document was not generated from a CMS template.</remarks>
+        public virtual ImsHeaderLogo HeaderLogo { get; set; }
+
+        /// <summary>
         /// Gets the header text to use in <see cref="Ac322Document"/>s.
         /// </summary>
         /// <returns>Formatted header text.</returns>

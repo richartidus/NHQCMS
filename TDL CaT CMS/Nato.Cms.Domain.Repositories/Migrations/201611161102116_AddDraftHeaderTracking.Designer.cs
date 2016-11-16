@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddDraftToImsHeaderLogo : IMigrationMetadata
+    public sealed partial class AddDraftHeaderTracking : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddDraftToImsHeaderLogo));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddDraftHeaderTracking));
         
         string IMigrationMetadata.Id
         {
-            get { return "201611160953448_AddDraftToImsHeaderLogo"; }
+            get { return "201611161102116_AddDraftHeaderTracking"; }
         }
         
         string IMigrationMetadata.Source
