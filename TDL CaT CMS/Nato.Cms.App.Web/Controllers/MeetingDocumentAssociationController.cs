@@ -1,11 +1,20 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
