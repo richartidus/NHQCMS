@@ -77,5 +77,22 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(supportedTypes);
         }
+
+        /// <summary>
+        /// Retrieve the partial view for associating a <see cref="DocumentType"/> to a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="request">The request for associating a <see cref="DocumentType"/>.</param>
+        /// <returns>Partial view for associating a <see cref="DocumentType"/> to a <see cref="Meeting"/>.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "GroupId", ResolverIdSource.GroupId)]
+        public ActionResult AssociateDocumentPartial(NewDocumentPartialViewRequest request)
+        {
+            var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
+            var group = GetRepository<Group>().Get(request.GroupId);
+
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser());
+            var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
+
+            return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
+        }
     }
 }
