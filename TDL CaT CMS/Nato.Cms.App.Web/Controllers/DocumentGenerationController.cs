@@ -893,6 +893,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the document types supported by the supplied group.
+        /// </summary>
+        /// <returns>Document types that are supported by the passed group.</returns>
+        protected IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
+        {
+            return GetRepository<DocumentType>().Get(
+                type =>
+                    type.IsDeprecated == false
+                    && type.CanCreate
+                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
+                .OrderBy(type => type.Name);
+        }
+
+        /// <summary>
         /// Handles exceptions thrown in <see cref="NewMcmDocument"/>.
         /// </summary>
         /// <param name="exceptionThrown">Exception that was thrown.</param>
@@ -931,20 +945,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var repository = GetRepository<ImsDocumentType>();
             return repository.Get(type => type.CanCreate && !type.Archived && !type.IsDeprecated);
-        }
-
-        /// <summary>
-        /// Gets the document types supported by the supplied group.
-        /// </summary>
-        /// <returns>Document types that are supported by the passed group.</returns>
-        private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
-        {
-            return GetRepository<DocumentType>().Get(
-                type =>
-                    type.IsDeprecated == false
-                    && type.CanCreate
-                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
-                .OrderBy(type => type.Name);
         }
 
         /// <summary>
