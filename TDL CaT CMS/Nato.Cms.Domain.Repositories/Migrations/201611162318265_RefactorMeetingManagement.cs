@@ -67,13 +67,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Name = c.String(nullable: false, maxLength: 256),
                         State = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
-                        AgendaItem_Id = c.Int(),
                         RecordSectionHeader_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.AgendaAgendaItem", t => t.AgendaItem_Id)
                 .ForeignKey("dbo.RecordSectionHeader", t => t.RecordSectionHeader_Id, cascadeDelete: true)
-                .Index(t => t.AgendaItem_Id)
                 .Index(t => t.RecordSectionHeader_Id);
             
             CreateTable(
@@ -235,7 +232,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.RecordSectionHeaderComment", "RecordSectionHeader_Id", "dbo.RecordSectionHeader");
             DropForeignKey("dbo.RecordReferenceComment", "RecordReference_Id", "dbo.RecordReference");
             DropForeignKey("dbo.RecordAgendaItemComment", "RecordAgendaItem_Id", "dbo.RecordAgendaItem");
-            DropForeignKey("dbo.RecordAgendaItem", "AgendaItem_Id", "dbo.AgendaAgendaItem");
             DropForeignKey("dbo.RecordActionComment", "RecordActionItem_Id", "dbo.RecordActionItem");
             DropForeignKey("dbo.RecordActionComment", "RecordAction_Id", "dbo.RecordAction");
             DropIndex("dbo.RecordActionItem", new[] { "RecordAgendaItem_Id" });
@@ -251,7 +247,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.RecordReferenceComment", new[] { "RecordReference_Id" });
             DropIndex("dbo.RecordAgendaItemComment", new[] { "RecordAgendaItem_Id" });
             DropIndex("dbo.RecordAgendaItem", new[] { "RecordSectionHeader_Id" });
-            DropIndex("dbo.RecordAgendaItem", new[] { "AgendaItem_Id" });
             DropIndex("dbo.RecordActionComment", new[] { "RecordActionItem_Id" });
             DropIndex("dbo.RecordActionComment", new[] { "RecordAction_Id" });
             DropIndex("dbo.AgendaAgendaItem", new[] { "AgendaSectionHeader_Id" });

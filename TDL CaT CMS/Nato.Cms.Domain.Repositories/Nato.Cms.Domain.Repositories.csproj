@@ -177,9 +177,9 @@
     <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.Designer.cs">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611162315572_RefactorMeetingManagement.cs" />
-    <Compile Include="Migrations\201611162315572_RefactorMeetingManagement.Designer.cs">
-      <DependentUpon>201611162315572_RefactorMeetingManagement.cs</DependentUpon>
+    <Compile Include="Migrations\201611162318265_RefactorMeetingManagement.cs" />
+    <Compile Include="Migrations\201611162318265_RefactorMeetingManagement.Designer.cs">
+      <DependentUpon>201611162318265_RefactorMeetingManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -358,8 +358,8 @@
     <EmbeddedResource Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.resx">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611162315572_RefactorMeetingManagement.resx">
-      <DependentUpon>201611162315572_RefactorMeetingManagement.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611162318265_RefactorMeetingManagement.resx">
+      <DependentUpon>201611162318265_RefactorMeetingManagement.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
