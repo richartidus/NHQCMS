@@ -6,20 +6,14 @@ using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Workflows.Documents
 {
     /// <summary>
     /// Work flow used by change proposal documents.
     /// </summary>
-    internal class ChangeProposalWorkflow : BaseDocumentWorkflow
+    internal class ChangeProposalWorkflow : BaseDocumentWorkflow<ChangeProposal>
     {
-        /// <summary>
-        /// The change proposal the work flow is for.
-        /// </summary>
-        private readonly ChangeProposal _changeProposal;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalWorkflow"/> class.
         /// </summary>
@@ -32,15 +26,14 @@ namespace Nato.Cms.Domain.Workflows.Documents
             IDocumentRevisionService documentRevisionService)
             : base(unitOfWork, changeProposal, documentRevisionService)
         {
-            _changeProposal = changeProposal;
         }
 
         /// <summary>
         /// Publishes the Change Proposal and moves it to section B if it is revision 0.
         /// </summary>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The publish Change Proposal.</returns>
-        public override Revision Publish(CmsUser userPerformingAction)
+        public override Revision Publish(User userPerformingAction)
         {
             var publishedRevision = base.Publish(userPerformingAction);
 
@@ -58,7 +51,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
 
         /// <summary>
         /// If the revision was approved before the Voting Association Date then add the Revision to
-        /// the Active Voting Period for the Meeting <see cref="getVotingPeriod()"/>.
+        /// the Active Voting Period for the Meeting <see cref="GetVotingPeriod"/>.
         /// </summary>
         /// <param name="publishedRevision">The Revision to add or not add to a Meeting's Voting Period.</param>
         private void AddDocumentToVotingPeriod(Revision publishedRevision)
@@ -129,9 +122,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         private void MoveToSectionB(Meeting meeting)
         {
             var sectionB = UnitOfWork.GetRepository<Section>().GetSection(SectionCode.B);
-            _changeProposal.Movements.Add(new Movement(_changeProposal, sectionB, meeting));
+            Document.Movements.Add(new Movement(Document, sectionB, meeting));
 
-            UnitOfWork.GetRepository<ChangeProposal>().Save(_changeProposal);
+            UnitOfWork.GetRepository<ChangeProposal>().Save(Document);
         }
     }
 }
