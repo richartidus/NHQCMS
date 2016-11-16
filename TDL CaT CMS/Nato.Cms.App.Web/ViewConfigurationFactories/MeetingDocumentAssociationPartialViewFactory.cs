@@ -1,18 +1,40 @@
 ﻿using System.Linq;
+using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
     /// <summary>
-    /// Constructs a <see cref="ViewConfiguration"/> object containing information on how to construct a view for
+    /// Constructs a <see cref="ViewDto"/> object containing information on how to construct a view for
     /// associating an existing <see cref="Document"/> to a previous meeting.
     /// </summary>
     public class MeetingDocumentAssociationPartialViewFactory
     {
+        /// <summary>
+        /// Name of the view for associating a Working Paper.
+        /// </summary>
+        private const string WorkingPaperPartial = "_WorkingPaper";
+
+        /// <summary>
+        /// Name of the view for associating a Information Paper.
+        /// </summary>
+        private const string InformationPaperPartial = "_InformationPaper";
+
+        /// <summary>
+        /// Name of the view for associating a Presentation.
+        /// </summary>
+        private const string PresentationPartial = "_Presentation";
+
+        /// <summary>
+        /// Name of the view for associating a <see cref="ChangeProposal"/>.
+        /// </summary>
+        private const string ChangeProposalPartial = "_ChangeProposal";
+
         /// <summary>
         /// User that the view is being built for.
         /// </summary>
@@ -24,43 +46,35 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Group that the <see cref="Document"/> is being associated to a <see cref="Meeting"/> for.
-        /// </summary>
-        private readonly Group _group;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationPartialViewFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The user creating a new document.</param>
-        /// <param name="group">Group document is being generated from.</param>
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
-            User currentUser,
-            Group group)
+            User currentUser)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
-            _group = group;
         }
 
         /// <summary>
         /// Constructs a <see cref="ViewConfiguration"/> from the <see cref="DocumentType"/> provided.
         /// </summary>
         /// <param name="documentType"><see cref="DocumentType"/> to construct <see cref="ViewConfiguration"/> from.</param>
+        /// <param name="group">Group that the view is for.</param>
         /// <returns><see cref="ViewConfiguration"/>, constructed from the <see cref="DocumentType"/> provided.</returns>
-        public ViewConfiguration GetPartialViewForDocumentType(DocumentType documentType)
+        public ViewDto GetPartialViewForDocumentType(DocumentType documentType, Group group)
         {
-            var result = default(ViewConfiguration);
-            Validate();
+            var result = default(ViewDto);
+            Validate(group);
 
             switch (documentType.Name)
             {
-                case "WorkingPaper":
-                    break;
-                case "InformationPaper":
-                    break;
+                case "Working Paper":
+                case "Information Paper":
                 case "Presentation":
+                    result = GetPaperViewConfiguration(documentType, group);
                     break;
                 case "Change Proposal":
                     break;
@@ -73,14 +87,88 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
+        /// Retrieve the <see cref="ViewDto"/> for a <see cref="Paper"/>.
+        /// </summary>
+        /// <param name="documentType">The <see cref="DocumentType"/> of the <see cref="Paper"/>.</param>
+        /// <param name="group">The <see cref="Group"/> to construct the Dto from. </param>
+        /// <returns>The <see cref="ViewDto"/> for a <see cref="Paper"/>.</returns>
+        private ViewDto GetPaperViewConfiguration(DocumentType documentType, Group group)
+        {
+            var paperDocumentType = GetPaperDocumentType(documentType);
+            var viewName = GetPaperViewName(documentType);
+
+            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group)
+                .WithPaperType(paperDocumentType)
+                .Build();
+
+            return new ViewDto(viewName, viewModel);
+        }
+
+        /// <summary>
         /// Validate that the factory is in a state to construct a <see cref="ViewConfiguration"/>.
         /// </summary>
-        private void Validate()
+        /// <param name="group">Group to validate.</param>
+        private void Validate(Group group)
         {
-            if (GroupHasClosedMeetings() == false)
+            if (GroupHasClosedMeetings(group) == false)
             {
-                throw new NoClosedMeetingException($"Group {_group.Name} with an Id of '{_group.Id}' does not contain a closed meeting.");
+                throw new NoClosedMeetingException($"Group {group.Name} with an Id of '{group.Id}' does not contain a closed meeting.");
             }
+        }
+
+        /// <summary>
+        /// Retrieve the name of the <see cref="Paper"/> association view for the provided <see cref="DocumentType"/>.
+        /// </summary>
+        /// <param name="documentType">The <see cref="DocumentType"/> to retrieve the view for.</param>
+        /// <returns>Document type view name.</returns>
+        private string GetPaperViewName(DocumentType documentType)
+        {
+            var viewName = default(string);
+            switch (documentType.Name)
+            {
+                case "Working Paper":
+                    viewName = WorkingPaperPartial;
+                    break;
+                case "Information Paper":
+                    viewName = InformationPaperPartial;
+                    break;
+                case "Presentation":
+                    viewName = PresentationPartial;
+                    break;
+                default:
+                    throw new InvalidDocumentTypeException("Invalid Paper document type.");
+            }
+
+            return viewName;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="PaperDocumentType"/> from the <see cref="DocumentType"/>.
+        /// </summary>
+        /// <param name="documentType">The <see cref="DocumentType"/> to retrieve the <see cref="PaperDocumentType"/> from.</param>
+        /// <returns>The <see cref="PaperDocumentType"/>, derived from the <see cref="DocumentType"/>.</returns>
+        /// <exception cref="InvalidDocumentTypeException">
+        /// Thrown if the name of the type does not match a valid <see cref="PaperDocumentType"/>.
+        /// </exception>
+        private PaperDocumentType GetPaperDocumentType(DocumentType documentType)
+        {
+            var paperDocumentType = default(PaperDocumentType);
+            switch (documentType.Name)
+            {
+                case "Working Paper":
+                    paperDocumentType = _unitOfWork.GetRepository<PaperDocumentType>().GetWorkingPaperType();
+                    break;
+                case "Information Paper":
+                    paperDocumentType = _unitOfWork.GetRepository<PaperDocumentType>().GetInformationPaperType();
+                    break;
+                case "Presentation":
+                    paperDocumentType = _unitOfWork.GetRepository<PaperDocumentType>().GetPresentationType();
+                    break;
+                default:
+                    throw new InvalidDocumentTypeException("Invalid Paper document type.");
+            }
+
+            return paperDocumentType;
         }
 
         /// <summary>
@@ -91,9 +179,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// Boolean value as to whether the <see cref="Group"/> has a <see cref="Meeting"/> that
         /// has a status of <see cref="MeetingStatus.Closed"/>.
         /// </returns>
-        private bool GroupHasClosedMeetings()
+        /// <param name="group">Group to validate.</param>
+        private bool GroupHasClosedMeetings(Group group)
         {
-            return _group.Meetings.Any(meeting => meeting.Status == MeetingStatus.Closed);
+            return group.Meetings.Any(meeting => meeting.Status == MeetingStatus.Closed);
         }
     }
 }
