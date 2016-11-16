@@ -1,4 +1,6 @@
-﻿var documentGeneration = function() {
+﻿var documentGeneration = function () {
+
+    /// <field name="inputs" type="Object">The inputs that are shown within the Meeting Association view.</field>
     var inputs;
 
     /// <field name="options" type="Object">The options that allow document generation.</field>
