@@ -13,6 +13,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.ReportSectionHeader", "ReportId", "dbo.Report");
             DropForeignKey("dbo.ReportAgendaItem", "ReportSectionHeaderId", "dbo.ReportSectionHeader");
             DropForeignKey("dbo.AgendaItem", "SectionHeaderId", "dbo.SectionHeader");
+            DropForeignKey("dbo.AgendaReference", "AgendaAgendaItem_Id", "dbo.AgendaItem");
+            DropForeignKey("dbo.RecordReference", "RecordAgendaItem_Id", "dbo.ReportAgendaItem");
             DropForeignKey("dbo.AgendaAction", "AgendaItem_Id", "dbo.AgendaItem");
             DropForeignKey("dbo.RecordAction", "ReportAgendaItem_Id", "dbo.ReportAgendaItem");
             DropForeignKey("dbo.AgendaActionItem", "AgendaItem_Id", "dbo.AgendaItem");
