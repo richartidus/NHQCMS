@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the group to get document types for.</param>
         /// <returns>JSON of supported document types for a group and user.</returns>
-        [RequireInGroup("id")]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "id", ResolverIdSource.GroupId)]
         public JsonResult GetSupportedDocumentAssociationTypesForGroup(int id)
         {
             var supportedTypes = GetDocumentTypesSupportedByGroup()
