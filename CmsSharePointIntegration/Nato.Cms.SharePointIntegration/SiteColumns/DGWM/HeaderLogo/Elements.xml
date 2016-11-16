@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{92917e65-1972-4d07-bb2b-eaa3e86dfbb8}"
+       Name="HeaderLogo"
+       DisplayName="Header Logo"
+       Type="Text"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>
