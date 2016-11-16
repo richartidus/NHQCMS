@@ -92,9 +92,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         public string FreeText { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the item will be added to the next meeting agenda.
+        /// Gets or sets the <see cref="AgendaItemElementState"/> of the reference.
         /// </summary>
-        public bool AddToNextAgenda { get; set; }
+        public AgendaItemElementState State { get; set; }
+            = AgendaItemElementState.Open;
 
         /// <summary>
         /// Gets or sets the <see cref="Record"/> the <see cref="RecordSectionHeader"/> was raised against.

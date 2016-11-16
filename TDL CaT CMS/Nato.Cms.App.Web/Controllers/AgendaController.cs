@@ -894,8 +894,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Record = record,
                     Name = agendaSectionHeader.Name,
-                    Position = agendaSectionHeader.Position,
-                    AddToNextAgenda = true
+                    Position = agendaSectionHeader.Position
                 };
                 GetRepository<RecordSectionHeader>().Save(recordSectionHeader);
 
@@ -907,8 +906,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         RecordSectionHeader = recordSectionHeader,
                         Name = agendaAgendaItem.Name,
-                        Position = agendaAgendaItem.Position,
-                        AddToNextAgenda = true
+                        Position = agendaAgendaItem.Position
                     };
                     GetRepository<RecordAgendaItem>().Save(recordAgendaItem);
 

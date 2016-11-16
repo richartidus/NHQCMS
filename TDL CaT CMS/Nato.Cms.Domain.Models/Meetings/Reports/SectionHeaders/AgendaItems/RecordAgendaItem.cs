@@ -100,9 +100,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         public string FreeText { get; set; }
 
         /// <summary>
-        /// If this is checked, the item will be added to the next meeting agenda.
+        /// Gets or sets the <see cref="AgendaItemElementState"/> of the <see cref="RecordActionItem"/>.
         /// </summary>
-        public bool AddToNextAgenda { get; set; }
+        public AgendaItemElementState State { get; set; }
+            = AgendaItemElementState.Open;
 
         /// <summary>
         /// When converting from an Agenda to a Meeting, this is populated to keep track.

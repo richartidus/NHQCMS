@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
             var expected =
-                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"AllDiscussed\":true,\"ReportId\":0,\"NextAgenda\":false}]";
+                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"AllDiscussed\":true,\"ReportId\":0,\"NextAgenda\":true}]";
 
             Assert.AreEqual(expected, actual);
         }
@@ -215,7 +215,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var recordSectionHeader = new RecordSectionHeader(2)
             {
                 Name = "Section Header",
-                Position = 2,
+                Position = 2
             };
             var listOfReportSectionHeaders = new List<RecordSectionHeader>
             {
@@ -228,7 +228,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 {
                     RecordSectionHeader = recordSectionHeader,
                     Position = 1,
-                    Name = "Agenda Item"
+                    Name = "Agenda Item",
+                    State = AgendaItemElementState.Closed
                 }
             };
 

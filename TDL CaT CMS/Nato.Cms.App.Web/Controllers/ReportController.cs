@@ -801,7 +801,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Name = sectionheader.Name,
                             Position = sectionheader.Position,
                             AllDiscussed = sectionheader.AllDiscussed,
-                            NextAgenda = sectionheader.AddToNextAgenda
+                            NextAgenda = sectionheader.State == AgendaItemElementState.Open
                         });
                 }
 
@@ -917,7 +917,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     AllDiscussed = agendaItem.AllDiscussed,
                     SectionHeaderId = agendaItem.RecordSectionHeader.Id,
-                    NextAgenda = agendaItem.AddToNextAgenda
+                    NextAgenda = agendaItem.State == AgendaItemElementState.Open
                 };
                 recordAgendaItemViewModel.Add(viewModel);
             }
@@ -1025,7 +1025,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var sectionHeader = GetRepository<RecordSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
                 if (sectionHeader != null)
                 {
-                    sectionHeader.AddToNextAgenda = set;
+                    sectionHeader.State = set ? AgendaItemElementState.Open : AgendaItemElementState.Closed;
                     GetRepository<RecordSectionHeader>().Save(sectionHeader);
                     saveResult.Success = true;
                 }
@@ -1050,7 +1050,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var agendaItem = GetRepository<RecordAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                agendaItem.AddToNextAgenda = set;
+                agendaItem.State = set ? AgendaItemElementState.Open : AgendaItemElementState.Closed;
                 GetRepository<RecordAgendaItem>().Save(agendaItem);
                 saveResult.Success = true;
             }

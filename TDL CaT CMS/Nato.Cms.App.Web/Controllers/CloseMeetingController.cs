@@ -195,7 +195,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // For each record section header that is still open...
             foreach (var recordSectionHeader in recordOfMeeting.RecordSectionHeaders
-                .Where(recordSectionHeader => recordSectionHeader.AddToNextAgenda == true))
+                .Where(recordSectionHeader => recordSectionHeader.State == AgendaItemElementState.Open))
             {
                 // Create the agenda section header (that carries out the record section header).
                 var agendaSectionHeader = new AgendaSectionHeader
@@ -208,7 +208,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 // For each record agenda item that is still open...
                 foreach (var recordAgendaItem in recordSectionHeader.RecordAgendaItems
-                    .Where(recordAgendaItem => recordAgendaItem.AddToNextAgenda == true))
+                    .Where(recordAgendaItem => recordAgendaItem.State == AgendaItemElementState.Open))
                 {
                     // Create the agenda agenda item (that carries out the record agenda item).
                     var agendaAgendaItem = new AgendaAgendaItem
