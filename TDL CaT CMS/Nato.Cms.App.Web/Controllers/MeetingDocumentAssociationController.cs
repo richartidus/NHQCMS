@@ -17,6 +17,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingDocumentAssociationController : DocumentGenerationController
     {
         /// <summary>
+        /// Permission checker for checking permissions.
+        /// </summary>
+        private IPermissionChecker _permissionChecker;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
@@ -32,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
+            _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -41,7 +47,21 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public new ActionResult Index()
         {
-            return base.Index();
+            var currentUser = GetCurrentUser();
+            var activeGroups = currentUser.GetActiveGroups()
+                .Where(group => _permissionChecker.HasPermission(
+                    group.Accounts.FirstOrDefault(account => account.User.Id == currentUser.Id),
+                    Permission.DocumentsUploadLegacyDocuments))
+                .OrderBy(group => group.Name);
+
+            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
+                new ReleasabilityMembersViewModel(),
+                    GetRepository<Community>().GetNatoCommunity(),
+                    GetCurrentUser().Nationality);
+
+            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
+
+            return View("Index", model);
         }
 
         /// <summary>
