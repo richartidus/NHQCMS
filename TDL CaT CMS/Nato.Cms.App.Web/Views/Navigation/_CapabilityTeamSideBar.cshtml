@@ -31,7 +31,7 @@ else
             <li>
                 <a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a>
             </li>
-            @if (Model.CanManage)
+            @if (Model.CanUploadLegacyDocuments)
             {
                 <li>
                     <a href="@Url.Action("Index", "MeetingDocumentAssociation", new { id = Model.GroupId })">Meeting Document Association</a>
