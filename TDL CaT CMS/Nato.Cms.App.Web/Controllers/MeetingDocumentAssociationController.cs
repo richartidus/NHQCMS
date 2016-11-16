@@ -1,11 +1,12 @@
-﻿using Nato.Cms.Common.Mail;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
-using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -14,30 +15,48 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller responsible for the association of <see cref="Document"/> entities that have not been assigned
     /// to previous <see cref="Meeting"/>s.
     /// </summary>
-    public class MeetingDocumentAssociationController : DocumentsController
+    public class MeetingDocumentAssociationController : DocumentGenerationController
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationController"/> class.
         /// </summary>
-        /// <param name="logger">Logger to write log messages to.</param>
-        /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
-        /// <param name="mailHandler">Service to use for sending emails.</param>
-        /// <param name="urlService">Service to use for creating URLs to the system.</param>
-        /// <param name="notificationService">Service to use for creating notifications.</param>
+        /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
+        /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         public MeetingDocumentAssociationController(
-             ILogger logger,
+            ILogger logger,
             UnitOfWork unitOfWork,
-            IMailHandler mailHandler,
-            IUrlService urlService,
-            INotificationService notificationService,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService)
-            : base(logger, unitOfWork, mailHandler, urlService, notificationService, imsHeaderLogoService, groupLogoService, documentRevisionService)
+            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
+        }
+
+        /// <summary>
+        /// Returns the index page for associating a <see cref="Document"/> to a previous <see cref="Meeting"/>.
+        /// </summary>
+        /// <returns>Index page for associating a <see cref="Document"/> to a previous <see cref="Meeting"/>.</returns>
+        [HttpGet]
+        public new ActionResult Index()
+        {
+            return base.Index();
+        }
+
+        /// <summary>
+        /// Document types supported by the group matching the supplied id.
+        /// </summary>
+        /// <param name="id">Database ID of the group to get document types for.</param>
+        /// <returns>JSON of supported document types for a group and user.</returns>
+        [RequireInGroup("id")]
+        public JsonResult GetSupportedDocumentAssociationTypesForGroup(int id)
+        {
+            var supportedTypes = GetDocumentTypesSupportedByGroup()
+                .Select(type => new { typeName = type.Name, id = type.Id });
+
+            return Json(supportedTypes);
         }
     }
 }
