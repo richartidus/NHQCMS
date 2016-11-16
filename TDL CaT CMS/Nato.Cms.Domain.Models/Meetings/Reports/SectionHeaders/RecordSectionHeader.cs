@@ -92,11 +92,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         public string FreeText { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether this is to be carried into the next Meeting Agenda.
-        /// </summary>
-        public bool IsDeleted { get; set; }
-
-        /// <summary>
         /// Gets or sets a value indicating whether the item will be added to the next meeting agenda.
         /// </summary>
         public bool AddToNextAgenda { get; set; }

@@ -36,11 +36,6 @@
         public int ReportId { get; set; }
 
         /// <summary>
-        /// Marks this element and child elements as "Deleted".
-        /// </summary>
-        public bool IsDeleted { get; set; }
-
-        /// <summary>
         /// Whether or not the Agenda Item should be added to the next agenda.
         /// </summary>
         public bool NextAgenda { get; set; }

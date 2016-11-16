@@ -8,45 +8,6 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <!--Modals-->
-<div class="modal fade" id="deleteAgendaItemModal">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Strike Through Action Item</h4>
-            </div>
-            <div class="modal-body">
-                <p><mark>Warning!</mark> Marking an Agenda Item as deleted will also mark all child elements as deleted!</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughAgendaItem">Strike Through</button>
-
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
-
-<div class="modal fade" id="deleteSectionHeaderModal">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Strike Through Section</h4>
-            </div>
-            <div class="modal-body">
-                <p><mark>Warning!</mark> Marking a Section as deleted will also mark all child elements as deleted!</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughSectionHeader">Strike Through</button>
-
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
-<!--End Modlas-->
-
 <div class="modal fade" id="freeTextModal">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -132,7 +93,6 @@
                         <select id="dropDownHeader" class="form-control ">
                             <!--{Populated by the reportSectionHeaderDropDownTemplate}-->
                         </select>
-                        <button id="sectionHeaderUnDeleteButton" class="btn btn-danger btn-xs">Un-Delete</button>
                     </form>
                 </div>
                 <div id="reportSectionHeaderButtons" class="pull-right">
@@ -216,7 +176,6 @@
 
                     </form>
                     <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    @*<button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal">Delete</button>*@
                     <br>
                     <br>
                 </li>
@@ -244,7 +203,6 @@
                         <select id="dropDownAgenda" class="form-control ">
                             <!--{Populated by the recordAgendaItemDropDownTemplate}-->
                         </select>
-                        <button id="agendaItemUnDeleteButton" class="btn btn-danger btn-xs">Un-Delete</button>
                     </form>
                 </div>
                 <div id="recordAgendaItemButtons" class="pull-right">
@@ -329,7 +287,6 @@
 
                     </form>
                     <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    @*<button class="btn btn-danger" id="deleteAgendaItem" data-toggle="modal" data-target="#deleteAgendaItemModal">Delete</button>*@
                     <br>
                     <br>
                 </li>
@@ -387,8 +344,6 @@
         // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
         $("#recordAgendaItem").hide();
-        $("#agendaItemUnDeleteButton").hide();
-        $("#sectionHeaderUnDeleteButton").hide();
 
         // [Generic Exception Message From Ajax]
         // The Response is passed, and the exception is extracted.
@@ -702,7 +657,6 @@
             UpdateAgendaItemDropDown();
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").hide();
-            CheckSectionHeaderForCurrentlySelectedDeleted();
             $("#sectionHeaderFreeText .btn").attr("id", id);
         });
 
@@ -714,7 +668,6 @@
             loadRecordActionPanel();
             loadRecordActionItemPanel();
             UpdateEditAgendaItemData();
-            CheckAgendaForCurrentlySelectedDeleted();
             $("#agendaItemFreeText .btn").attr("id", id);
         });
 
@@ -740,8 +693,8 @@
                                 $("#updateSectionHeader").data("report-section-header-id", id);
                                 firstRun = true;
                             }
-                            if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
+                            if (value.NextAgenda == false) {
+                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else if (value.AllDiscussed) {
                                 var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
@@ -754,7 +707,6 @@
                             $("#dropDownHeader").val(currentlySelectedId);
                         }
                         UpdateAgendaItemDropDown();
-                        CheckSectionHeaderForCurrentlySelectedDeleted();
                     } else {
                         var message = "No Sections Found!";
                         SectionHeadersNonexistent(message);
@@ -789,8 +741,8 @@
                                 $("#updateAgendaItem").data("report-agenda-item-id", id);
                                 firstRun = true;
                             }
-                            if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
+                            if (value.NextAgenda == false) {
+                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else if (value.AllDiscussed) {
                                 var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
@@ -807,7 +759,6 @@
                             $("#dropDownAgenda").val(currentlySelectedId);
 
                         }
-                        CheckAgendaForCurrentlySelectedDeleted();
                         loadRecordReferencePanel();
                         loadRecordActionPanel();
                         loadRecordActionItemPanel();
@@ -825,24 +776,6 @@
                     AgendaItemsNonexistent(message);
                 }
             });
-        };
-
-        function CheckAgendaForCurrentlySelectedDeleted() {
-            if ($("#dropDownAgenda :selected").data("report-agenda-item-status")) {
-                //$("#agendaItemUnDeleteButton").show();
-            }
-            else {
-                $("#agendaItemUnDeleteButton").hide();
-            }
-        };
-
-        function CheckSectionHeaderForCurrentlySelectedDeleted() {
-            if ($("#dropDownHeader :selected").data("report-section-header-status")) {
-                //$("#sectionHeaderUnDeleteButton").show();
-            }
-            else {
-                $("#sectionHeaderUnDeleteButton").hide();
-            }
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
@@ -1024,79 +957,6 @@
                 }
             });
         };
-
-        $("#deleteAgendaItemModal").on("click", "#strikeThroughAgendaItem", function () {
-            var data = {
-                Id: $("#dropDownAgenda :selected").val(),
-                Setting: true
-            };
-            StrikeAgendaItem(data);
-        });
-
-        function StrikeAgendaItem(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("StrikeAgendaItem", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success) {
-                        var id = $("#dropDownAgenda :selected").val();
-                        UpdateAgendaItemDropDown(id);
-                    } else {
-                        ProcessExceptionMessage(response);
-                    }
-                    //CheckIfSectionHeaderShouldBeDeleted();
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response);
-                }
-            })
-        }
-
-        $("#reportSectionHeaders").on("click", "#sectionHeaderUnDeleteButton", function (event) {
-            event.preventDefault();
-            var data = {
-                Id: $("#dropDownHeader :selected").val(),
-                Setting: false
-            };
-            StrikeSectionHeader(data);
-        });
-
-        $("#recordAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
-            event.preventDefault();
-            var data = {
-                Id: $("#dropDownAgenda :selected").val(),
-                Setting: false
-            };
-            StrikeAgendaItem(data);
-        });
-
-        function StrikeSectionHeader(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("StrikeSectionHeader", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success) {
-                        UpdateSectionHeaderDropDown(data.Id);
-                        UpdateAgendaItemDropDown();
-                    } else {
-                        ProcessExceptionMessage(response);
-                    }
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response);
-                }
-            })
-        }
-
-        $("#deleteSectionHeaderModal").on("click", "#strikeThroughSectionHeader", function (event) {
-            var data = {
-                Id: $("#dropDownHeader :selected").val(),
-                Setting: true
-            };
-            StrikeSectionHeader(data);
-        });
 
         $("#sectionHeaderFreeText .btn").on("click", function () {
             $('#dropDownHeader').trigger('change');

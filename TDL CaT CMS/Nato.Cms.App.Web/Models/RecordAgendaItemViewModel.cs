@@ -35,11 +35,6 @@
         public int SectionHeaderId { get; set; }
 
         /// <summary>
-        /// Passes the Deleted item through to the view.
-        /// </summary>
-        public bool IsDeleted { get; set; }
-
-        /// <summary>
         /// A bit to determine whether or not the Section Header is added to the Next Agenda.
         /// </summary>
         public bool NextAgenda { get; set; }

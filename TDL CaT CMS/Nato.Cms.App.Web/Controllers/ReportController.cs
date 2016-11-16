@@ -801,7 +801,6 @@ namespace Nato.Cms.App.Web.Controllers
                             Name = sectionheader.Name,
                             Position = sectionheader.Position,
                             AllDiscussed = sectionheader.AllDiscussed,
-                            IsDeleted = sectionheader.IsDeleted,
                             NextAgenda = sectionheader.AddToNextAgenda
                         });
                 }
@@ -918,41 +917,12 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     AllDiscussed = agendaItem.AllDiscussed,
                     SectionHeaderId = agendaItem.RecordSectionHeader.Id,
-                    IsDeleted = agendaItem.IsDeleted,
                     NextAgenda = agendaItem.AddToNextAgenda
                 };
                 recordAgendaItemViewModel.Add(viewModel);
             }
 
             return OrderAgendaItems(recordAgendaItemViewModel);
-        }
-
-        /// <summary>
-        /// Saves an updated Agenda Item that has had the <see cref="IsDeleted"/> changed.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordAgendaItemId)]
-        public JsonResult StrikeAgendaItem(StrikeThroughViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var agendaItem = MarkAgenaItemAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<RecordAgendaItem>().Save(agendaItem);
-                returnable.Success = true;
-            }
-            catch (EntityNotFoundException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -1039,98 +1009,6 @@ namespace Nato.Cms.App.Web.Controllers
                 item.FreeText = content;
                 GetRepository<RecordSectionHeader>().Save(item);
             }
-        }
-
-        /// <summary>
-        /// Fetches the Agenda Item <see cref="id"/> and changes the <see cref="IsDeleted"/> variable to the value of <see cref="setting"/>.
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="setting"></param>
-        /// <returns></returns>
-        private RecordAgendaItem MarkAgenaItemAsStrikedThrough(int id, bool setting)
-        {
-            var agendaItem = GetRepository<RecordAgendaItem>()
-                .Get(r => r.Id == id)
-                .FirstOrDefault();
-            agendaItem.IsDeleted = setting;
-
-            if (setting)
-            {
-                return MarkActionsAsDeleted(agendaItem);
-            }
-
-            return agendaItem;
-        }
-
-        /// <summary>
-        /// Marks children of Agenda Items as Striked Through.
-        /// </summary>
-        /// <param name="agendaItem"></param>
-        /// <returns></returns>
-        private static RecordAgendaItem MarkActionsAsDeleted(RecordAgendaItem agendaItem)
-        {
-            foreach (var action in agendaItem.RecordActions)
-            {
-                action.Status = DiscussionStatus.Discussed;
-            }
-
-            return agendaItem;
-        }
-
-        /// <summary>
-        /// Saves a section header with a modified IsDeleted value.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult StrikeSectionHeader(StrikeThroughViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var sectionHeader = MarkSectionHeaderAsStrikedThrough(viewModel.Id, viewModel.Setting);
-                GetRepository<RecordSectionHeader>().Save(sectionHeader);
-                returnable.Success = true;
-            }
-            catch (EntityNotFoundException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Ensures that when the Section Header is marked for un-deletion, that the
-        /// child elements are not changed (may not want to change the child elements and
-        /// these can be manually changed anyway).
-        /// </summary>
-        /// <param name="id"></param>
-        /// <param name="setting"></param>
-        /// <returns></returns>
-        private RecordSectionHeader MarkSectionHeaderAsStrikedThrough(int id, bool setting)
-        {
-            var sectionHeader = GetRepository<RecordSectionHeader>()
-                .Get(sh => sh.Id == id)
-                .FirstOrDefault();
-
-            sectionHeader.IsDeleted = setting;
-
-            if (setting)
-            {
-                foreach (var agendaItem in sectionHeader.RecordAgendaItems)
-                {
-                    agendaItem.IsDeleted = true;
-                    MarkActionsAsDeleted(agendaItem);
-                }
-            }
-
-            return sectionHeader;
         }
 
         /// <summary>

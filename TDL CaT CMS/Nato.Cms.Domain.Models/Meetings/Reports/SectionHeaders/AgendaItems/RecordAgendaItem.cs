@@ -100,12 +100,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         public string FreeText { get; set; }
 
         /// <summary>
-        /// This indicates that the item in question is not to be carried into the next Meeting Agenda, though
-        /// the item will still appear on the view in the Report (but shown as striked through).
-        /// </summary>
-        public bool IsDeleted { get; set; }
-
-        /// <summary>
         /// If this is checked, the item will be added to the next meeting agenda.
         /// </summary>
         public bool AddToNextAgenda { get; set; }
