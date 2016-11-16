@@ -35,6 +35,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class DocumentGenerationController : CmsController
     {
         /// <summary>
+        /// Helper to use when resolving <see cref="Releasability"/>'s and originators choice.
+        /// </summary>
+        protected readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
         /// Service to use when working with documents.
         /// </summary>
         private readonly DocumentsService _documentsService;
@@ -48,11 +53,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for accessing IMS header logos.
         /// </summary>
         private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
-
-        /// <summary>
-        /// Helper to use when resolving <see cref="Releasability"/>'s and originators choice.
-        /// </summary>
-        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
