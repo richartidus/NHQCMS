@@ -235,6 +235,12 @@ namespace Nato.Cms.Domain.Models.Enums
         [Display(Name = "Documents: Request Publish")]
         DocumentsRequestPublish = 511,
 
+        /// <summary>
+        /// Documents: Upload Legacy Documents
+        /// </summary>
+        [Display(Name = "Documents: Upload Legacy Documents")]
+        DocumentsUploadLegacyDocuments = 512,
+
         #endregion
 
         #region Voting
