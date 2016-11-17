@@ -73,7 +73,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <returns>Select List containing </returns>
         private SelectList ConstructMeetingSelectList()
         {
-            return new SelectList(SourceGroup.Meetings.Where(meeting => meeting.Status == MeetingStatus.Closed), "Id", "Name");
+            var meetings = SourceGroup.Meetings
+                .Where(meeting => meeting.Status == MeetingStatus.Closed)
+                .OrderByDescending(meeting => meeting.Start)
+                .Select(meeting => new { Id = meeting.Id, Name = meeting.ToString() });
+            return new SelectList(meetings, "Id", "Name");
         }
 
         /// <summary>
