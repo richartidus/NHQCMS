@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
 
@@ -39,23 +40,9 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                 throw new ArgumentNullException(nameof(documentType));
             }
 
-            var meetingsToFilterBy = new List<Meeting>();
-            meetingsToFilterBy.Add(group.CurrentMeeting);
-            if (group.CurrentMeeting.PreviousMeeting != null)
-            {
-                meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting);
-
-                if (group.CurrentMeeting.PreviousMeeting.PreviousMeeting != null)
-                {
-                    meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting.PreviousMeeting);
-                }
-            }
-
-            // @todo: Disable 2 previous meeting filtering for now, remove this line below once go-live.
-            meetingsToFilterBy = group.Meetings.ToList();
-
             var filteredRevisions = new List<Revision>();
-            foreach (var meetingToFilterBy in meetingsToFilterBy)
+            // @todo: Disable 2 previous meeting filtering for now, replace 'in' with commented block below once go-live.
+            foreach (var meetingToFilterBy in group.Meetings.ToList() /*GetMeetingsToFilterBy(group)*/)
             {
                 filteredRevisions.AddRange(UnitOfWork.GetRepository<Revision>().Get(revision =>
                     revision.Meeting.Id == meetingToFilterBy.Id
@@ -64,6 +51,33 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
             }
 
             return filteredRevisions;
+        }
+
+        /// <summary>
+        /// Gets <see cref="Meeting"/>s to filter <see cref="Revision"/>s by for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group"><see cref="Group"/> to filter for.</param>
+        /// <returns>List of <see cref="Meeting"/> to get revisions from.</returns>
+        private IEnumerable<Meeting> GetMeetingsToFilterReferencesBy(Group group)
+        {
+            var meetingsToFilterBy = new List<Meeting>();
+            var latestMeeting = group.GetLatestOpenOrClosedMeeting();
+
+            if (latestMeeting != null)
+            {
+                meetingsToFilterBy.Add(group.CurrentMeeting);
+                if (group.CurrentMeeting.PreviousMeeting != null)
+                {
+                    meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting);
+
+                    if (group.CurrentMeeting.PreviousMeeting.PreviousMeeting != null)
+                    {
+                        meetingsToFilterBy.Add(group.CurrentMeeting.PreviousMeeting.PreviousMeeting);
+                    }
+                }
+            }
+
+            return meetingsToFilterBy;
         }
     }
 }
