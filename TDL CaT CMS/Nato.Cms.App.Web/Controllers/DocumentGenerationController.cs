@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
+using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
@@ -191,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
             ResolverIdSource.ConfigurationItemId)]
-        public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
+        public JsonResult GetNewChangeProposalNumber(NewChangeProposalJsonDocumentNumberRequest request)
         {
             var result = new JsonContainer();
 
