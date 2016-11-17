@@ -90,19 +90,5 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
                 throw new BuilderException("Paper Type cannot be null.", nameof(PaperType));
             }
         }
-
-        /// <summary>
-        /// Gets the document number prefix for the paper
-        /// </summary>
-        /// <returns>Document Number prefix</returns>
-        private string GetDocumentNumberPrefix()
-        {
-            var numberGenerator = new PaperNumberGenerator(UnitOfWork);
-            numberGenerator.SetPaperType(PaperType)
-                .SetOriginator(CurrentUser.GetParticipatingEntity())
-                .SetMeeting(SourceGroup.Meetings.First());
-
-            return string.Format("{0}-", numberGenerator.GetNumber());
-        }
     }
 }
