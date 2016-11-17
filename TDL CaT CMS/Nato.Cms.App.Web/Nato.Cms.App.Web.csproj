@@ -365,9 +365,9 @@
     <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
-    <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewAc322ExtensionNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
-    <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModelFactory.cs" />
@@ -381,7 +381,7 @@
     <Compile Include="Models\NewDocument\NewMcmDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
-    <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Models\Notifications\DeleteNotificationViewModel.cs" />
@@ -923,7 +923,7 @@
     <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
     <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
-    <Compile Include="Models\ChangeProposalJsonDocumentNumberRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewChangeProposalJsonDocumentNumberRequest.cs" />
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
