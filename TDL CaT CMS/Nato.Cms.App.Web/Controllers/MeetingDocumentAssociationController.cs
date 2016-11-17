@@ -5,12 +5,14 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -102,6 +104,33 @@ namespace Nato.Cms.App.Web.Controllers
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Paper"/> number, using the values provided.
+        /// </summary>
+        /// <param name="newNumberRequest">The request for the new <see cref="Paper"/> number.</param>
+        /// <returns>Json result with the success of the request.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        public JsonResult GetPaperNumber(NewPaperNumberJsonRequest newNumberRequest)
+        {
+            var paperType = GetRepository<PaperDocumentType>().Get(newNumberRequest.PaperDocumentTypeId);
+            var meeting = GetRepository<Meeting>().Get(newNumberRequest.MeetingId);
+
+            var paperNumberGenerator = new PaperNumberGenerator(UnitOfWork)
+                .SetPaperType(paperType)
+                .SetOriginator(GetCurrentUser().GetParticipatingEntity()) // Current User's Participating entity.
+                .SetMeeting(meeting);
+
+            var json = new JsonContainer()
+            {
+                Success = true,
+                Values = paperNumberGenerator.GetNumber()
+            };
+
+            return Json(json, JsonRequestBehavior.AllowGet);
         }
     }
 }
