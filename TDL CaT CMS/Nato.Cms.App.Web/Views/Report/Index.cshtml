@@ -605,7 +605,7 @@
         // It also ensures that the cursor is focused on the Section Header's title.
         function UpdateEditSectionHeaderData() {
             $("#editSectionHeaderTitle").empty();
-            var title = $("#dropDownHeader :selected").text();
+            var title = $("#dropDownHeader :selected").data("report-section-header-name");
             $("#editSectionHeaderTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifySectionHeaderTitle").val(title);
             $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
@@ -618,7 +618,7 @@
         // It also ensures that the cursor is focused on the Agenda Item's title.
         function UpdateEditAgendaItemData() {
             $("#editAgendaItemTitle").empty();
-            var title = $("#dropDownAgenda :selected").text();
+            var title = $("#dropDownAgenda :selected").data("report-agenda-item-name");
             $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifyAgendaItemTitle").val(title);
             $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
@@ -714,11 +714,11 @@
                                 firstRun = true;
                             }
                             if (value.NextAgenda == false) {
-                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else if (value.AllDiscussed) {
-                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
 
                             $("#dropDownHeader").append(option);
@@ -762,11 +762,11 @@
                                 firstRun = true;
                             }
                             if (value.NextAgenda == false) {
-                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else if (value.AllDiscussed) {
-                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
                             $("#dropDownAgenda").append(option);
                         });
