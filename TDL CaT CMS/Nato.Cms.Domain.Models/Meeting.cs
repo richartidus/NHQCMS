@@ -179,6 +179,15 @@ namespace Nato.Cms.Domain.Models
             }
         }
 
+        /// <summary>
+        /// Return a string representation of the <see cref="Meeting"/>.
+        /// </summary>
+        /// <returns>String representation of the <see cref="Meeting"/>.</returns>
+        public override string ToString()
+        {
+            return $"{Group} Meeting {Number}";
+        }
+
         public void Close()
         {
             End = DateTime.Now;
