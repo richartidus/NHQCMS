@@ -147,9 +147,9 @@ else
                         <li>
                             @Html.ActionLink(
                                 reference.ReferencedRevision.DocumentNumberForRevision,
-                                "Document",
+                                "ViewRevision",
                                 "Documents",
-                                new { id = reference.ReferencedRevision.Document.Id },
+                                new { id = reference.ReferencedRevision.Id, original = false },
                                 null)
                         </li>
                     }
