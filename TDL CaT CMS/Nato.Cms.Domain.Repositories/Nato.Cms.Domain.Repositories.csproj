@@ -181,9 +181,9 @@
     <Compile Include="Migrations\201611141723417_AddMeetingAttendees.Designer.cs">
       <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611162318265_RefactorMeetingManagement.cs" />
-    <Compile Include="Migrations\201611162318265_RefactorMeetingManagement.Designer.cs">
-      <DependentUpon>201611162318265_RefactorMeetingManagement.cs</DependentUpon>
+    <Compile Include="Migrations\201611172128332_RefactorMeetingManagement.cs" />
+    <Compile Include="Migrations\201611172128332_RefactorMeetingManagement.Designer.cs">
+      <DependentUpon>201611172128332_RefactorMeetingManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -365,8 +365,8 @@
     <EmbeddedResource Include="Migrations\201611141723417_AddMeetingAttendees.resx">
       <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611162318265_RefactorMeetingManagement.resx">
-      <DependentUpon>201611162318265_RefactorMeetingManagement.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611172128332_RefactorMeetingManagement.resx">
+      <DependentUpon>201611172128332_RefactorMeetingManagement.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
