@@ -231,7 +231,7 @@
                         <div class="form-group">
                             <label for="newAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
                             <div class="col-sm-4">
-                                <input class="form-control" id="newAgendaItemPosition" name="newAgendaItemPosition">
+                                <input class="form-control" id="newAgendaItemPosition" name="newAgendaItemPosition" readonly>
                             </div>
                         </div>
 
@@ -273,7 +273,7 @@
                         <div class="form-group">
                             <label for="modifyAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
                             <div class="col-sm-8">
-                                <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" placeholder="Enter Agenda Item Position" />
+                                <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" readonly />
                             </div>
                         </div>
 
@@ -635,6 +635,7 @@
             $("#sectionHeaderEditSection").hide();
             $("#newSectionTitle").focus();
 
+            $("#newSectionTitlePosition").val('');
             $('#saveSectionHeader').prop("disabled", true);
             $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Report", new { id = Model.MeetingId })', function(response) {
                 $("#newSectionTitlePosition").val(response.Position);
@@ -652,6 +653,18 @@
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").show();
             $("#newAgendaItem").focus();
+
+            $("#newAgendaItemPosition").val('');
+            $('#saveAgendaItem').prop("disabled", true);
+            var data = {
+                id: $('#dropDownHeader :selected').val()
+            };
+            $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Report")', data, function(response) {
+                $("#newAgendaItemPosition").val(response.Position);
+                $("#newAgendaItem").focus();
+
+                $('#saveAgendaItem').prop("disabled", false);
+            });
         });
 
         // [Section Header Drop Down Change]
