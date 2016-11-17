@@ -107,7 +107,7 @@
                         <button type="button" class="close" id="addSectionHeaderCloseButton"><strong>×</strong></button>
                     </section>
                     <div id="sectionHeaderTitle">
-                        <h4><u>Add new Section:</u></h4>
+                        <h4><u>Add New Section:</u></h4>
                     </div>
 
                     <form id="addNewSectionHeaderForm" class="form-horizontal" role="form">
@@ -121,7 +121,7 @@
                         <div class="form-group">
                             <label for="newSectionTitlePosition" class="col-sm-2 control-label">Position in Report:</label>
                             <div class="col-sm-4">
-                                <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition">
+                                <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition" readonly>
                             </div>
                         </div>
 
@@ -162,7 +162,7 @@
                         <div class="form-group">
                             <label for="modifySectionHeaderPosition" class="col-sm-2 control-label">Position in Agenda:</label>
                             <div class="col-sm-10">
-                                <input id="modifySectionHeaderPosition" name="modifySectionHeaderPosition" class="form-control" placeholder="Enter Agenda Position" />
+                                <input id="modifySectionHeaderPosition" name="modifySectionHeaderPosition" class="form-control" readonly />
                             </div>
                         </div>
 
@@ -634,6 +634,14 @@
             $("#sectionHeaderAddSection").show();
             $("#sectionHeaderEditSection").hide();
             $("#newSectionTitle").focus();
+
+            $('#saveSectionHeader').prop("disabled", true);
+            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Report", new { id = Model.MeetingId })', function(response) {
+                $("#newSectionTitlePosition").val(response.Position);
+                $("#newSectionTitle").focus();
+
+                $('#saveSectionHeader').prop("disabled", false);
+            });
         });
 
         // [Add Agenda Item Show]

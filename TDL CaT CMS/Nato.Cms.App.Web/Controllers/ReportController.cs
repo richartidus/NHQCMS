@@ -900,6 +900,27 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Get the next position for the Section Headers.
+        /// </summary>
+        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
+        public JsonResult GetNextSectionHeaderPosition(int id)
+        {
+            var model = GetRepository<RecordSectionHeader>().Get(s => s.Record.Meeting.Id == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
+
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Given a list of Report Agenda Items from the database, convert these to the view model.
         /// </summary>
         /// <param name="listOfAgendaItems"></param>
