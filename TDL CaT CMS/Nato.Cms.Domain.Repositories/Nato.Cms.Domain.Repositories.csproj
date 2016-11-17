@@ -177,6 +177,10 @@
     <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.Designer.cs">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611141723417_AddMeetingAttendees.cs" />
+    <Compile Include="Migrations\201611141723417_AddMeetingAttendees.Designer.cs">
+      <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.cs" />
     <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.Designer.cs">
       <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
@@ -354,6 +358,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.resx">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611141723417_AddMeetingAttendees.resx">
+      <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611150935061_AddAc322DocumentReference.resx">
       <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
