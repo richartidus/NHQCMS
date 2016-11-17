@@ -979,13 +979,15 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                if (viewModel.FreeText == null)
+                if (string.IsNullOrWhiteSpace(viewModel.FreeText))
                 {
-                    viewModel.FreeText = string.Empty;
+                    returnable.ExceptionMessage = "Comment cannot be empty";
                 }
-
-                SaveFreeText(viewModel.ReportSectionType, viewModel.Id, viewModel.FreeText);
-                returnable.Success = true;
+                else
+                {
+                    SaveFreeText(viewModel.ReportSectionType, viewModel.Id, viewModel.FreeText);
+                    returnable.Success = true;
+                }
             }
             catch (DbUpdateException ex)
             {
