@@ -12,14 +12,17 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <summary>
         /// Gets a view informing the user that access is denied.
         /// </summary>
+        /// <param name="filterContext">The filter context to retrieve the result from.</param>
         /// <returns>Result containing error message that user does not have permission.</returns>
-        public static ActionResult GetAccessDeniedResult()
+        public static ActionResult GetAccessDeniedResult(ControllerContext filterContext)
         {
             var errorAlert = new ErrorAlertView
             {
                 Title = "Access Denied",
                 Message = "You do not have the required permission(s) to view this page."
             };
+
+            filterContext.HttpContext.Response.StatusCode = 403;
 
             return errorAlert.ErrorViewResult;
         }

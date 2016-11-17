@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             if (currentUser.Id != targetUser.Id
                 && currentUser.SuperUser == false)
             {
-                filterContext.Result = GetAccessDeniedResult();
+                filterContext.Result = GetAccessDeniedResult(filterContext);
             }
         }
     }

@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Check the current user has the NATO status.
             if (currentUser == null || currentUser.Status != Statuses.NATO)
             {
-                filterContext.Result = GetAccessDeniedResult();
+                filterContext.Result = GetAccessDeniedResult(filterContext);
             }
         }
     }

@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Check the current user is associated to the NATO Support Staff.
             if (currentUser == null || currentUser.IsNatoSupportStaff() == false)
             {
-                filterContext.Result = GetAccessDeniedResult();
+                filterContext.Result = GetAccessDeniedResult(filterContext);
             }
         }
     }
