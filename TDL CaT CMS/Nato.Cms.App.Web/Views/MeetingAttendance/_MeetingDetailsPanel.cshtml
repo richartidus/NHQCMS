@@ -1,0 +1,112 @@
+﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingDetailsViewModel
+@using Nato.Cms.Common
+@using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
+
+@{
+    // ID for the Ajax form.
+    const string formId = "meetingDetailsForm";
+
+    // Id of the container to update the returned Html from the AJAX request.
+    const string updateContainerId = "meeting-details-panel";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnFailure = "onFailureFormAjax",
+        UpdateTargetId = updateContainerId,
+        InsertionMode = InsertionMode.Replace
+    };
+}
+
+@using (Ajax.BeginForm("UpdateAttendanceStatus", null, ajaxOptions, new { id = formId }))
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                Meeting Details
+            </h3>
+        </div>
+        <div id="meeting-details-panel-body" class="panel-body form-horizontal">
+            @Html.HiddenFor(model => model.MeetingId)
+            <div class="form-group">
+                @Html.LabelFor(model => model.MeetingName, new { @class = "col-md-1 control-label" })
+                <div class="col-md-11">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(model => model.MeetingName)
+                    </p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.MeetingLocation, new { @class = "col-md-1 control-label" })
+                <div class="col-md-11">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(model => model.MeetingLocation)
+                    </p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Host, new { @class = "col-md-1 control-label" })
+                <div class="col-md-11">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(model => model.Host)
+                    </p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("Dates", "Dates", new { @class = "col-md-1 control-label" })
+                <div class="col-md-11">
+                    <p class="form-control-static">
+                        @DateTimeExtensions.FormattedDateRange(Model.MeetingStartTime, Model.MeetingEndTime)
+                    </p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.Label("Attendance", "Attendance", new { @class = "col-md-1 control-label" })
+                <div class="col-md-11">
+                    <p class="form-control-static">
+                        @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                        {
+                            @:Attending
+                    }
+                        else
+                        {
+                            @:Not Attending
+                    }
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="panel-footer">
+            @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+            {
+                <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
+            }
+            else
+            {
+                <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
+            }
+        </div>
+    </div>
+}
+
+<script>
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#meeting-details-panel-body").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+
+        $('#@formId').trigger('calendarEventCreated');
+    }
+</script>

@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     public class MeetingModelMap : EntityTypeConfiguration<Meeting>
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="MeetingModelMap"/> class.
         /// </summary>
         public MeetingModelMap()
         {
@@ -19,6 +19,10 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Property(meeting => meeting.Start).IsRequired();
             Property(meeting => meeting.End).IsRequired();
             Property(meeting => meeting.Number).IsRequired();
+            HasMany(meeting => meeting.Attendees)
+                .WithMany()
+                .Map(mappingConfiguration => mappingConfiguration
+                    .ToTable("MeetingAttendees"));
             HasRequired(meeting => meeting.Group);
         }
     }
