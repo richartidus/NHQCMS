@@ -12,7 +12,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     /// </summary>
     public class PaperMeetingAssociationViewModel : NewPaperViewModel
     {
-
         /// <summary>
         /// Gets or sets a select list of the available <see cref="Meeting"/>s to associate the document with.
         /// </summary>
@@ -24,6 +23,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         [Required]
         [Display(Name = "Meeting")]
         public int? MeetingId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="PaperDocumentType"/>.
+        /// </summary>
+        public int PaperDocumentTypeId { get; set; }
 
         /// <summary>
         /// Gets or sets the file that the user will upload for association to a <see cref="Meeting"/>.

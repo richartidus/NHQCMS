@@ -61,6 +61,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
             viewModel.Meetings = ConstructMeetingSelectList();
             viewModel.CreateTemplate = false;
+            viewModel.PaperDocumentTypeId = PaperType.Id;
 
             return viewModel;
         }
