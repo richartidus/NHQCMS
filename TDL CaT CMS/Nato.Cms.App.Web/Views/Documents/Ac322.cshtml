@@ -122,11 +122,11 @@
 
 @if (Model.Draft != null)
 {
-    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
-
     <div id="ac322ReferencePanel" class="panel panel-primary">
         @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
     </div>
+
+    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
 @if (Model.CollaborationSummary != null)
