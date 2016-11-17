@@ -1,5 +1,4 @@
 ﻿@using Nato.Cms.App.Web.Models
-@using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
 @model Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal.NewAc322ReferenceViewModel
 @{
     // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
@@ -39,10 +38,6 @@
             @Html.DropDownListFor(model => model.RevisionId, new SelectList(new List<SelectListItem>()), new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.RevisionId)
         </div>
-
-        <div id="no-documents-alert" class="alert alert-info hide" role="alert">
-            <span class="glyphicon glyphicon-info-sign"></span> There are no revisions matching the selected filters.
-        </div>
     </div>
 
     <div class="modal-footer">
@@ -75,16 +70,14 @@
             $('#@formId :submit').attr('disabled', 'disabled');
 
             if (isNaN(selectedGroupId) || isNaN(selectedDocumentTypeId)) {
-                // If all filters have not been selected, hide the revision list and message.
+                // If all filters have not been selected, hide the revision list.
                 inputHelpers.hideInput($('#@Html.IdFor(model => model.RevisionId)'));
-                $('#no-documents-alert').addClass('hide');
             } else {
                 // All filters have been selected, prepare to query the server.
                 inputHelpers.disableForm($('#@formId'));
 
                 // Empty revision input and show processing message.
                 $("#@Html.IdFor(model => model.RevisionId)").html('<option>Processing...</option>');
-                $('#no-documents-alert').addClass('hide');
                 inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.RevisionId)"));
 
                 // Query the server.
@@ -108,9 +101,14 @@
         function onQuerySuccess(response) {
             /// <summary>Event handler for when a query to the server is successful.</summary>
 
+            inputHelpers.enableForm($('#@formId'));
+
             if (response.length === 0) {
-                inputHelpers.hideInput($("#@Html.IdFor(model => model.RevisionId)"));
-                $('#no-documents-alert').removeClass('hide');
+                // There are no revisions, show a message in the drop-down and disable it.
+                var noRevisions = $('<option/>').text('(No options available)');
+                $("#@Html.IdFor(model => model.RevisionId)").html(noRevisions);
+
+                inputHelpers.disableInput($("#@Html.IdFor(model => model.RevisionId)"));
             } else {
                 $("#@Html.IdFor(model => model.RevisionId)").html('<option></option>');
                 $.each(response, function (index, item) {
@@ -121,7 +119,7 @@
                 });
             }
 
-            inputHelpers.enableForm($('#@formId'));
+            $('#@formId :submit').attr('disabled', 'disabled');
         }
 
         function onRevisionChange() {

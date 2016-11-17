@@ -139,6 +139,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
+                if (ModelState.IsValid == false)
+                {
+                    throw new ModelInvalidException();
+                }
+
                 var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
 
                 var documentPermissionService =

@@ -11,6 +11,13 @@ namespace Nato.Cms.Domain.Models.Exceptions
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelInvalidException"/> class.
         /// </summary>
+        public ModelInvalidException()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ModelInvalidException"/> class.
+        /// </summary>
         /// <param name="modelErrors">The model errors that the exception is being raised for.</param>
         public ModelInvalidException(Dictionary<string, string> modelErrors)
         {
