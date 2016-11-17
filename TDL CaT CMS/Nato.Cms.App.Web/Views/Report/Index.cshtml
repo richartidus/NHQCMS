@@ -16,12 +16,13 @@
                 <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body">
-                <span class="editable-wrap"><textarea class="editable-controls" rows="12" id="freeTextArea"></textarea></span>
+                <div class="form-group">
+                    <textarea class="form-control no-resize" rows="10" id="freeTextArea"></textarea>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Add Comment</button>
-
             </div>
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
@@ -968,7 +969,7 @@
         freeTextReportSectonType = null;
 
         $(".page-content").on("click", ".freeText", function () {
-            $("#freeTextArea").empty();
+            $("#freeTextArea").val('');
             var id = $(this).attr("id");
             var reportSectionType = $(this).data('ident');
             freeTextId = id;
