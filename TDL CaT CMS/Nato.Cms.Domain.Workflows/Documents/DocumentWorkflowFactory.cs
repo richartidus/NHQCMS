@@ -28,6 +28,10 @@ namespace Nato.Cms.Domain.Workflows.Documents
             {
                 documentWorkflow = new ChangeProposalWorkflow(unitOfWork, (ChangeProposal)document, documentRevisionService);
             }
+            else if (documentType == typeof(Ac322Document))
+            {
+                documentWorkflow = new Ac322DocumentWorkflow(unitOfWork, (Ac322Document)document, documentRevisionService);
+            }
             else
             {
                 documentWorkflow = new BaseDocumentWorkflow<Document>(unitOfWork, document, documentRevisionService);
