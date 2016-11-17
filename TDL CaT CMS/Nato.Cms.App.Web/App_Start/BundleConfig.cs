@@ -178,6 +178,9 @@ namespace Nato.Cms.App.Web
                 new ScriptBundle("~/bundles/DocumentGeneration").Include(
                     "~/Scripts/DocumentGeneration/document-generation-index.js",
                     "~/Scripts/DocumentGeneration/document-generation-helpers.js"));
+
+            bundles.Add(new ScriptBundle("~/bundles/MeetingDocumentAssociation/PaperAssociation").Include(
+                "~/Scripts/MeetingDocumentAssociation/paper-association.js"));
         }
     }
 }

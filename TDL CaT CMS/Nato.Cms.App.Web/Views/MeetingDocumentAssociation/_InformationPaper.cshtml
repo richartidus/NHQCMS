@@ -75,144 +75,34 @@
     }
 </div>
 @Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/MeetingDocumentAssociation/PaperAssociation")
 
 <script type="text/javascript">
-    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-    var titleInput;
-
-    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-    var releasabilityInput;
-
-    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-    var originatorsChoiceInput;
-
-    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
-    var documentNumberTitleSpan;
-
-    /// <field name="documentPrefixSpan" type="Object">jQuery object of the document prefix span element.</field>
-    var documentPrefixSpan;
-
-    /// <field name="meetingInput" type="Object">jQuery object of the meeting input element.</field>
-    var meetingInput;
-
-    /// <field name="documentNumberInputs" type="Array">
-    /// Collection of jQuery objects for triggering the re-loading of the document number.
-    /// </field>
-    var documentNumberInputs;
-
     function assignInputsToGlobals() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-        titleInput = $("#@Html.IdFor(model => model.Title)");
-        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-        documentPrefixSpan = $("#DocumentNumberPrefix");
-        documentNumberTitleSpan = $("#DocumentNumberTitle");
-        meetingInput = $("#@Html.IdFor(model => model.MeetingId)");
-        documentNumberInputs = [titleInput, meetingInput];
-    }
-
-    function assignEventHandlers() {
-        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
-
-        $(titleInput).bind("propertychange change click keyup input paste", function() {
-            updateTitle();
-        });
-
-        $(meetingInput).bind("change", function() {
-            updateDocumentNumber();
-        });
-
-        releasabilityInput.change(onReleasabilityChange);
-    }
-
-    function onReleasabilityChange() {
-        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
-
-        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            inputHelpers.showInput(originatorsChoiceInput, false);
-            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-        } else {
-            inputHelpers.hideInput(originatorsChoiceInput);
-        }
-    }
-
-    function canCheckForDocumentNumber(){
-        /// <summary>Returns a boolean value as to whether the conditions have been met to request a new document number.</summary>
-        /// <returns type="Boolean">Value as to whether the conditions have been met to request a new document number.</returns>
-
-        return documentNumberInputs.every(function(input){
-            return input.val() !== "";
-        });
-    }
-
-    function updateDocumentNumber() {
-        /// <summary>Updates the document number title.</summary>
-
-        if(canCheckForDocumentNumber())
-        {
-            getDocumentPrefix();
-        }
-        else
-        {
-            documentNumberTitleSpan.empty();
-        }
     }
 
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
-        assignInputsToGlobals();
-        assignEventHandlers();
+        paperAssociation.options = {
+            paperNumberUrl : "@Url.Action("GetPaperNumber", "MeetingDocumentAssociation")"
+        };
 
-        updateDocumentNumber();
-        $(titleInput).focus();
+        paperAssociation.options.inputs = {
+            titleInput: $("#@Html.IdFor(model => model.Title)"),
+            releasabilityInput: $("#@Html.IdFor(model => model.ReleasabilityId)"),
+            originatorsChoiceInput: $("#@Html.IdFor(model => model.OriginatorsChoice)"),
+            documentPrefixSpan: $("#DocumentNumberPrefix"),
+            documentNumberTitleSpan: $("#DocumentNumberTitle"),
+            meetingInput: $("#@Html.IdFor(model => model.MeetingId)"),
+            originatorsChoiceReleasability: @Model.OriginatorsChoiceReleasability.Id,
+            originatorsChoiceModal: $("#@Html.IdFor(model => model.OriginatorsChoice)-modal"),
+            paperDocumentTypeId: '@Model.PaperDocumentTypeId'
+        };
+
+        paperAssociation.init();
     });
 
-    function getDocumentPrefix() {
-        /// <summary>Retrieve and append the document prefix.</summary>
 
-        documentNumberTitleSpan.text("Loading...");
-        documentPrefixSpan.empty();
-
-        var jsonData = {
-            MeetingId : meetingInput.val(),
-            PaperDocumentTypeId : '@Model.PaperDocumentTypeId'
-        }
-
-        $.ajax("@Url.Action("GetPaperNumber", "MeetingDocumentAssociation")",
-            {
-                data: JSON.stringify(jsonData),
-                contentType: "application/json",
-                method: "POST"
-            })
-        .done(function(response) {
-            if (response.Success === true) {
-                documentPrefixSpan.text(response.Values);
-                appendDocumentTitle();
-            }
-        })
-        .fail(function(){
-            documentNumberTitleSpan.text("Error Loading Document Number");
-        });
-    }
-
-    function updateTitle() {
-        /// <summary>Update the document number title element.</summary>
-
-        if(canCheckForDocumentNumber())
-        {
-            appendDocumentTitle();
-        }
-    }
-
-    function appendDocumentTitle(){
-        /// <summary>Append the document title to the document number.</summary>
-
-        documentNumberTitleSpan.text("-" + titleInput.val());
-    }
 </script>

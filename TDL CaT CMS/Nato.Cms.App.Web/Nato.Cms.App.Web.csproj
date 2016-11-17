@@ -506,6 +506,7 @@
     <Content Include="Scripts\FullCalendar\locale\vi.js" />
     <Content Include="Scripts\FullCalendar\locale\zh-cn.js" />
     <Content Include="Scripts\FullCalendar\locale\zh-tw.js" />
+    <Content Include="Scripts\MeetingDocumentAssociation\paper-association.js" />
     <Content Include="Scripts\NatoCalendar\natoCalendar.js" />
     <Content Include="Scripts\Editors\PeoplePickerEditor.js" />
     <Content Include="Scripts\jquery-ui-1.12.1\AUTHORS.txt" />
