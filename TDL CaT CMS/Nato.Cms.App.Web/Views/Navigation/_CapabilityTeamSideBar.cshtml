@@ -109,6 +109,9 @@ else
         <span class="sub-header">Meeting Items</span>
         <ul>
             <li>
+                <a href="@Url.Action("Index", "MeetingAttendance", new { id = Model.GroupId})">Attendance List</a>
+            </li>
+            <li>
                 <a href="@Url.Action("AgendaByGroup", "MeetingDocument", new { id = Model.GroupId })">Meeting Agenda</a>
             </li>
             <li>
