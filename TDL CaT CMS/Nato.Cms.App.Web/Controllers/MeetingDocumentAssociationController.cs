@@ -4,6 +4,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
 using Nato.Cms.App.Web.Models.Releasabilities;
@@ -81,6 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the group to get document types for.</param>
         /// <returns>JSON of supported document types for a group and user.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "id", ResolverIdSource.GroupId)]
+        [HttpGet]
         public JsonResult GetSupportedDocumentAssociationTypesForGroup(int id)
         {
             var supportedTypes = GetDocumentTypesSupportedByGroup()
@@ -95,6 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="request">The request for associating a <see cref="DocumentType"/>.</param>
         /// <returns>Partial view for associating a <see cref="DocumentType"/> to a <see cref="Meeting"/>.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "GroupId", ResolverIdSource.GroupId)]
+        [HttpGet]
         public ActionResult AssociateDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
@@ -131,6 +134,19 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return Json(json, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Processes a request for associating a Information Paper.
+        /// </summary>
+        /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
+        /// <returns>View containing the success of the operation.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        public ActionResult NewPaper(PaperMeetingAssociationViewModel viewModel)
+        {
+            throw new NotImplementedException();
         }
     }
 }
