@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 // Is the user within the group?
                 if (group.IsActive(currentUser) == false)
                 {
-                    filterContext.Result = GetAccessDeniedResult(filterContext);
+                    filterContext.Result = GetAccessDeniedResult();
                 }
             }
             catch (EntityNotFoundException)
