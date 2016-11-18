@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
 
-@using (Html.BeginForm("NewPaper", "MeetingDocumentAssociation", FormMethod.Post, new { enctype= "multipart/form-data", @class = "form-horizontal" }))
+@using (Html.BeginForm("AssociatePaper", "MeetingDocumentAssociation", FormMethod.Post, new { enctype= "multipart/form-data", @class = "form-horizontal" }))
 {
     @Html.ValidationSummary(true, "Unable to associate Information Paper to meeting.", new { @class = "alert alert-danger" }, "strong")
 
