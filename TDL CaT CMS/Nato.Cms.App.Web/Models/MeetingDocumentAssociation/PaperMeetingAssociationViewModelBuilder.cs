@@ -1,13 +1,11 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
