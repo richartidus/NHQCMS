@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
     /// <summary>
-    /// Paper view model for
+    /// Paper view model for associating a <see cref="Paper"/> to a <see cref="Meeting"/>.
     /// </summary>
     public class PaperMeetingAssociationViewModel : NewPaperViewModel
     {
