@@ -74,9 +74,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "Working Paper":
                 case "Information Paper":
                 case "Presentation":
-                    result = GetPaperViewConfiguration(documentType, group);
+                    result = GetPaperView(documentType, group);
                     break;
                 case "Change Proposal":
+                    result = GetChangeProposalView(group);
                     break;
                 default:
                     throw new InvalidDocumentTypeException(
@@ -92,7 +93,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="documentType">The <see cref="DocumentType"/> of the <see cref="Paper"/>.</param>
         /// <param name="group">The <see cref="Group"/> to construct the Dto from. </param>
         /// <returns>The <see cref="ViewDto"/> for a <see cref="Paper"/>.</returns>
-        private ViewDto GetPaperViewConfiguration(DocumentType documentType, Group group)
+        private ViewDto GetPaperView(DocumentType documentType, Group group)
         {
             var paperDocumentType = GetPaperDocumentType(documentType);
             var viewName = GetPaperViewName(documentType);
@@ -102,6 +103,19 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 .Build();
 
             return new ViewDto(viewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="ViewDto"/> for a <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to construct the DTo from.</param>
+        /// <returns>The <see cref="ViewDto"/> for a <see cref="ChangeProposal"/></returns>
+        private ViewDto GetChangeProposalView(Group group)
+        {
+            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group)
+                .Build();
+
+            return new ViewDto(ChangeProposalPartial, viewDto);
         }
 
         /// <summary>
