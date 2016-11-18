@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="groupId">The ID of the group the configuration items belong to.</param>
         /// <returns>SelectList of configuration items ordered by name.</returns>
-        private SelectList GetConfigurationItemsSelectList()
+        protected SelectList GetConfigurationItemsSelectList()
         {
             var configurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
                 .Get(configurationItem => configurationItem.Group.Id == SourceGroup.Id);
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Gets a SelectList of existing multi link numbers ordered by number.
         /// </summary>
         /// <returns>SelectList of existing ML numbers ordered by number.</returns>
-        private SelectList GetExistingMultiLinkNumbersSelectList()
+        protected SelectList GetExistingMultiLinkNumbersSelectList()
         {
             var existingMlList = new SelectList(
                 UnitOfWork.GetRepository<MultiDocumentGroup>().Get()
