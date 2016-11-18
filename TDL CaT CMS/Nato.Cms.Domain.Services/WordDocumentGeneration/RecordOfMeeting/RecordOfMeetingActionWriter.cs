@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 actionParagraphs.Add(actionItemTitleParagraph);
 
                 // Add the action item details.
-                var actionItemActioneeDeadlineParagraph = GenerateActionItemDetails(recordAction.RecordActionItem.CarriedOverFrom);
+                var actionItemActioneeDeadlineParagraph = new Paragraph(GenerateActionItemDetails(recordAction.RecordActionItem.CarriedOverFrom));
                 actionItemActioneeDeadlineParagraph.ParagraphProperties = new ParagraphProperties
                 {
                     ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.ActionItemDetailBoldStyleId }
@@ -97,45 +97,48 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     {
                         // Generate pre and post fixes for the action item title.
                         var isNewActionItem = actionComment.RecordActionItemState == AgendaItemElementState.Open && actionComment.RecordActionItem.IsInitialRaising;
-                        var actionItemPrefix = isNewActionItem ? "new " : string.Empty;
                         var actionItemStatus = "CLOSED";
                         if (actionComment.RecordActionItemState == AgendaItemElementState.Open)
                         {
                             actionItemStatus = isNewActionItem ? "ESTABLISHED" : "REOPENED";
                         }
 
-                        var actionItemPrefixRun = new Run(
-                            new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("agreed")),
-                            CreateTextSpace(),
-                            new Run(new Text(actionItemPrefix)));
+                        var actionItemPrefixRun = new Run(new Text("agreed"));
+                        if (isNewActionItem)
+                        {
+                            actionItemPrefixRun.Append(
+                                new Run(
+                                    CreateTextSpace(),
+                                    new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text("new"))));
+                        }
+
                         var actionItemPostfixRun = new Run(
-                            new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("to be")),
+                            new Run(new Text("to be")),
                             CreateTextSpace(),
-                            new Run(new Text(actionItemStatus)));
+                            new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text(actionItemStatus)));
 
                         // Create the title paragraph.
                         var actionItemTitleParagraph = new Paragraph(
                             actionItemPrefixRun,
                             CreateTextSpace(),
-                            GenerateActionItemTitleLink(actionComment.RecordActionItem),
+                            new Run(new RunProperties() { Bold = new Bold { Val = true } }, GenerateActionItemTitleLink(actionComment.RecordActionItem)),
                             CreateTextSpace(),
                             actionItemPostfixRun);
                         actionItemTitleParagraph.ParagraphProperties = new ParagraphProperties
                         {
                             ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.CommentStyleId }
                         };
-                        actionParagraphs.Add(actionItemTitleParagraph);
 
                         // Also add the action item details if it is new.
                         if (isNewActionItem)
                         {
-                            var actionItemActioneeDeadlineParagraph = GenerateActionItemDetails(actionComment.RecordActionItem);
-                            actionItemActioneeDeadlineParagraph.ParagraphProperties = new ParagraphProperties
-                            {
-                                ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.CommentStyleId }
-                            };
-                            actionParagraphs.Add(actionItemActioneeDeadlineParagraph);
+                            actionItemTitleParagraph.Append(new Break());
+                            actionItemTitleParagraph.Append(new Break());
+                            actionItemTitleParagraph.Append(GenerateActionItemDetails(actionComment.RecordActionItem));
                         }
+
+                        // Add the paragraph.
+                        actionParagraphs.Add(actionItemTitleParagraph);
                     }
                 }
 
@@ -143,18 +146,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 if (actionItemRetained)
                 {
                     var actionItemTitleParagraph = new Paragraph(
-                        new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("agreed")),
+                        new Run(new Text("agreed")),
                         CreateTextSpace(),
-                        GenerateActionItemTitleLink(recordAction.RecordActionItem),
+                        new Run(new RunProperties() { Bold = new Bold { Val = true } }, GenerateActionItemTitleLink(recordAction.RecordActionItem)),
                         CreateTextSpace(),
-                        new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("to be")),
+                        new Run(new Text("to be")),
                         CreateTextSpace(),
-                        new Run(new Text("RETAINED")),
+                        new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text("RETAINED")),
                         CreateTextSpace(),
-                        new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text("as")),
+                        new Run(new Text("as")),
                         CreateTextSpace(),
-                        new Run(new Text("OPEN")),
-                        new Run(new RunProperties() { Bold = new Bold { Val = false } }, new Text($", with a new deadline of {recordAction.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}")));
+                        new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text("OPEN")),
+                        new Run(new Text($", with a new deadline of {recordAction.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}")));
 
                     actionItemTitleParagraph.ParagraphProperties = new ParagraphProperties
                     {
@@ -203,7 +206,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         /// </summary>
         /// <param name="baseActionItem">The <see cref="BaseActionItem"/> to use.</param>
         /// <returns>The generated paragraph.</returns>
-        private Paragraph GenerateActionItemDetails(BaseActionItem baseActionItem)
+        private List<OpenXmlElement> GenerateActionItemDetails(BaseActionItem baseActionItem)
         {
             // Calculate actionees.
             var actionees = "Nations and SCs";
@@ -213,12 +216,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             }
 
             // Add the actionees/deadline.
-            return new Paragraph(
+            return new List<OpenXmlElement>
+            {
                 new Run(new Text(baseActionItem.Description)),
                 new Break(),
                 new Run(new Text($"- {actionees}")),
                 new Break(),
-                new Run(new Text($"- {baseActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}")));
+                new Run(new Text($"- {baseActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}"))
+            };
         }
 
         /// <summary>
