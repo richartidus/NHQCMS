@@ -58,7 +58,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             // Retrieve the base capability team build of the view model.
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
 
-            viewModel.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(typeof(ShowOnNewPartialAttribute));
             viewModel.Meetings = ConstructMeetingSelectList();
             viewModel.CreateTemplate = false;
             viewModel.PaperDocumentTypeId = PaperType.Id;
