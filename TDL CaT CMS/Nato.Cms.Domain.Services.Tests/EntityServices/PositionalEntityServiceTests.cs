@@ -128,11 +128,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var positionalEntityA = AgendaActionModels.GetValidAgendaAction(1);
             positionalEntityA.Position = 1;
-            positionalEntityA.AgendaItem = AgendaItemModels.GetValidAgendaItem(1);
+            positionalEntityA.AgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(1);
 
             var positionalEntityB = AgendaActionModels.GetValidAgendaAction(2);
             positionalEntityB.Position = 2;
-            positionalEntityB.AgendaItem = AgendaItemModels.GetValidAgendaItem(2);
+            positionalEntityB.AgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(2);
 
             var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
                 GenericRepository<AgendaAction>, AgendaAction>(new[] { positionalEntityA, positionalEntityB });

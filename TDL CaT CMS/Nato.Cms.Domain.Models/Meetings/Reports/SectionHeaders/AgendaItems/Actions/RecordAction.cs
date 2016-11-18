@@ -65,9 +65,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = new List<RecordActionComment>();
 
         /// <summary>
-        /// Gets the positional context (<see cref="ReportAgendaItem"/>) the action belongs to.
+        /// Gets the positional context (<see cref="RecordAgendaItem"/>) the action belongs to.
         /// </summary>
-        public override IDataStoreEntity PositionContext => ReportAgendaItem;
+        public override IDataStoreEntity PositionContext => RecordAgendaItem;
 
         /// <summary>
         /// Gets a value indicating whether item has been discussed.

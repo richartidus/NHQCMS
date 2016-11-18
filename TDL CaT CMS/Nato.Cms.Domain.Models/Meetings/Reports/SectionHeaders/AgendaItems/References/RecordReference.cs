@@ -46,10 +46,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ref
         /// </summary>
         public virtual ICollection<RecordReferenceComment> Comments { get; set; }
             = new List<RecordReferenceComment>();
-        public virtual ReportAgendaItem RecordAgendaItem { get; set; }
 
         /// <summary>
-        /// Gets the positional context (<see cref="ReportAgendaItem"/>) the reference belongs to.
+        /// Gets the positional context (<see cref="RecordAgendaItem"/>) the reference belongs to.
         /// </summary>
         public override IDataStoreEntity PositionContext => RecordAgendaItem;
     }
