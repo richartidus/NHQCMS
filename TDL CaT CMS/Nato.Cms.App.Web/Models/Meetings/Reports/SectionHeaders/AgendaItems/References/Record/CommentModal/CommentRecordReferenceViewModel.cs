@@ -48,6 +48,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// <summary>
         /// Gets or sets the comment for the <see cref="RecordReference"/> being commented on.
         /// </summary>
+        [Required]
         public string Comment { get; set; }
     }
 }
