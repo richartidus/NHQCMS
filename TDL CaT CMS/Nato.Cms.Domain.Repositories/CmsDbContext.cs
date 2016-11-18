@@ -127,6 +127,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
             modelBuilder.Configurations.Add(new ImsDocumentMap());
             modelBuilder.Configurations.Add(new Ac322DocumentMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
             modelBuilder.Configurations.Add(new DgwmWorfklowMap());
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
             modelBuilder.Configurations.Add(new ImstamDocumentMap());

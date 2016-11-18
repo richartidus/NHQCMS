@@ -430,7 +430,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaAgendaItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, nameof(ReferenceableRevisionQueryModel.ContainingEntityId), ResolverIdSource.AgendaAgendaItemId)]
         public ActionResult GetReferenceableRevisions(ReferenceableRevisionQueryModel query)
         {
             var result = default(ActionResult);

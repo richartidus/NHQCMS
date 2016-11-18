@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="AgendaAction"/>.
     /// </summary>
-    public class AgendaActionService : BaseDbEntityService<AgendaAction>
+    public class AgendaActionService : PositionalEntityService<AgendaAction>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="AgendaActionService"/> class.
@@ -46,41 +46,6 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                     throw;
                 }
             }
-        }
-
-        /// <summary>
-        /// Swaps the <see cref="BaseAction.Position"/> values of two <see cref="AgendaAction"/> entities.
-        /// </summary>
-        /// <param name="actionA">First <see cref="AgendaAction"/> to swap.</param>
-        /// <param name="actionB">Second <see cref="AgendaAction"/> to swap.</param>
-        public void SwapPositions(AgendaAction actionA, AgendaAction actionB)
-        {
-            if (actionA == null)
-            {
-                throw new ArgumentNullException(nameof(actionA));
-            }
-
-            if (actionB == null)
-            {
-                throw new ArgumentNullException(nameof(actionB));
-            }
-
-            // Ensure actions are part of the same agenda item.
-            if (actionA.AgendaAgendaItem.Id != actionB.AgendaAgendaItem.Id)
-            {
-                throw new DifferentAgendaItemException<BaseAction>(actionA, actionB);
-            }
-
-            // Store the action A position since it will be overwritten with the position of action B.
-            var initialPositionActionA = actionA.Position;
-
-            // Swap the positions.
-            actionA.Position = actionB.Position;
-            actionB.Position = initialPositionActionA;
-
-            // Save the changes to the data store.
-            Save(actionA);
-            Save(actionB);
         }
 
         /// <summary>

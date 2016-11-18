@@ -31,5 +31,10 @@
         /// Gets or sets the <see cref="AgendaItems.AgendaAgendaItem"/> the reference was added to.
         /// </summary>
         public virtual AgendaAgendaItem AgendaAgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets the positional context (<see cref="AgendaAgendaItem"/>) the reference belongs to.
+        /// </summary>
+        public override IDataStoreEntity PositionContext => AgendaAgendaItem;
     }
 }

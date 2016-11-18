@@ -122,7 +122,41 @@
 
 @if (Model.Draft != null)
 {
+    <div id="ac322ReferencePanel" class="panel panel-primary">
+        @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+    </div>
+
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
+}
+else
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">References</h3>
+        </div>
+        <div class="panel-body">
+            @if (Model.References == null || Model.References.Any() == false)
+            {
+                <p>No references have been added to this document.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var reference in Model.References)
+                    {
+                        <li>
+                            @Html.ActionLink(
+                                reference.ReferencedRevision.DocumentNumberForRevision,
+                                "ViewRevision",
+                                "Documents",
+                                new { id = reference.ReferencedRevision.Id, original = false },
+                                null)
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
 }
 
 @if (Model.CollaborationSummary != null)
@@ -131,3 +165,41 @@
 }
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
+
+@section Scripts {
+    @Scripts.Render("~/bundles/AjaxPanel")
+
+    <script type="text/javascript">
+        /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
+        var ac322ReferenceAjaxPanel;
+
+        $(document).ready(function () {
+            // Initialise AjaxPanels.
+            ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References');
+        });
+
+        function loadAc322ReferencePanel() {
+            /// <summary>Populates the Record References partial panel.</summary>
+
+            // Display the panel and show a processing indicator for the user.
+            ac322ReferenceAjaxPanel.showPanel();
+            ac322ReferenceAjaxPanel.setProcessingState();
+
+            var requestData = {
+                ac322DocumentId: @Model.Id
+            };
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("Ac322ReferencePanel", "Ac322")', requestData, onLoadAc322ReferencePanelAjaxSuccess);
+        }
+
+        function onLoadAc322ReferencePanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the AC/322 References panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            ac322ReferenceAjaxPanel.setPanelHtml(response);
+        }
+    </script>
+}
