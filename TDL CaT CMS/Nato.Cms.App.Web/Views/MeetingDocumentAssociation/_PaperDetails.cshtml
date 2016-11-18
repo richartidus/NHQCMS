@@ -3,6 +3,7 @@
 @Html.AntiForgeryToken()
 @Html.HiddenFor(model => model.GroupId)
 @Html.HiddenFor(model => model.CreateTemplate)
+@Html.HiddenFor(model => model.PaperDocumentTypeId)
 
 <div class="form-group">
     @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })

@@ -1,10 +1,8 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
-<div id="createDocument">
-    @using (Ajax.BeginForm("NewWorkingPaper", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
-    {
-        @Html.ValidationSummary(true, "Unable to associate Presentation to meeting.", new { @class = "alert alert-danger" }, "strong")
 
+@using (Html.BeginForm("NewPaper", "MeetingDocumentAssociation", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+{
+    @Html.ValidationSummary(true, "Unable to associate Presentation to meeting.", new { @class = "alert alert-danger" }, "strong")
 
-        { Html.RenderPartial("_PaperDetails", Model); }
-    }
-</div>
+    { Html.RenderPartial("_PaperDetails", Model); }
+}
