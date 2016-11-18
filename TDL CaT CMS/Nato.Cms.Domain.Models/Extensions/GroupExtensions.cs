@@ -112,5 +112,30 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             return group.GetActiveGroupManagers().Any();
         }
+
+        /// <summary>
+        /// Gets the open meeting if one exists. If there is no open meeting, returns the latest closed meeting. If
+        /// there are no open or closed meetings returns null.
+        /// </summary>
+        /// <param name="group">Group to get latest meeting for.</param>
+        /// <returns>Latest meeting for the group.</returns>
+        public static Meeting GetLatestOpenOrClosedMeeting(this Group group)
+        {
+            var latestMeeting = default(Meeting);
+
+            if (group.HasCurrentMeeting)
+            {
+                latestMeeting = group.CurrentMeeting;
+            }
+            else
+            {
+                latestMeeting = group.Meetings
+                    .Where(meeting => meeting.Status == MeetingStatus.Closed)
+                    .OrderByDescending(meeting => meeting.Start)
+                    .FirstOrDefault();
+            }
+
+            return latestMeeting;
+        }
     }
 }
