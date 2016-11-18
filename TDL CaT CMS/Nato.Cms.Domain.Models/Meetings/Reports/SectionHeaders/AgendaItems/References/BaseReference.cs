@@ -1,11 +1,12 @@
 ﻿using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
 {
     /// <summary>
     /// Represents shared properties between all references.
     /// </summary>
-    public abstract class BaseReference : BaseAgendaItemElement<BaseReference>
+    public abstract class BaseReference : BaseAgendaItemElement<BaseReference>, IPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -51,6 +52,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ref
                 _position = value;
             }
         }
+
+        /// <summary>
+        /// Gets the positional context (agenda item) the reference belongs to.
+        /// </summary>
+        public abstract IDataStoreEntity PositionContext { get; }
 
         /// <summary>
         /// Gets or sets the <see cref="Revision"/> being referenced.

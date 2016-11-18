@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Moq;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -33,6 +34,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
             mockMeeting.SetupGet(meeting => meeting.Host).Returns(() => NationModels.GetValidNation());
             mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(() => ReleasabilityModels.GetValidReleasability());
+            mockMeeting.SetupGet(meeting => meeting.Attendees).Returns(() => new List<User>()
+            {
+                UserModels.GetValidUser(1),
+                UserModels.GetValidUser(2),
+                UserModels.GetValidUser(3)
+            });
 
             return mockMeeting.Object;
         }

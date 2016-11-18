@@ -112,12 +112,13 @@
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
+    <Compile Include="EntityServices\Documents\Ac322DocumentReferenceService.cs" />
     <Compile Include="EntityServices\Interfaces\IBaseDbEntityService.cs" />
     <Compile Include="EntityServices\Interfaces\IUserService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionService.cs" />
-    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\DifferentAgendaItemException.cs" />
+    <Compile Include="EntityServices\DifferentPositionContextException.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceService.cs" />
@@ -225,6 +226,7 @@
     <Compile Include="EntityServices\NatoBodyService.cs" />
     <Compile Include="EntityServices\NatoRankTitleService.cs" />
     <Compile Include="EntityServices\OfficeSymbolService.cs" />
+    <Compile Include="EntityServices\PositionalEntityService.cs" />
     <Compile Include="EntityServices\ReleasabilityService.cs" />
     <Compile Include="EntityServices\UserService.cs" />
     <Compile Include="EntityServices\VotingPeriodService.cs" />
@@ -242,6 +244,10 @@
     <Compile Include="EntityServices\Interfaces\ILogEntryQuery.cs" />
     <Compile Include="EntityServices\LogService.cs" />
     <Compile Include="EntityServices\MilitaryServiceService.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\Exceptions\UserCannotAttendMeetingException.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\IMeetingAttendanceService.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceStatus.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />

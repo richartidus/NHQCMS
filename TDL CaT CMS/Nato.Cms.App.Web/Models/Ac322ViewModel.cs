@@ -20,5 +20,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Parent Document")]
         public Ac322Document ParentDocument { get; internal set; }
+
+        /// <summary>
+        /// Gets a list of references assigned to the <see cref="Ac322Document"/>.
+        /// </summary>
+        public IEnumerable<Ac322DocumentReference> References { get; internal set; }
+            = new List<Ac322DocumentReference>();
     }
 }

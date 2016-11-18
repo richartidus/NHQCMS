@@ -50,9 +50,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <param name="id">Id of the user that is being created.</param>
         /// <returns>Valid user.</returns>
-        public static User GetValidUser(int id = 0)
+        public static User GetValidUser(int id = 1)
         {
-            return GetValidUser(ValidUserId, new List<Account>());
+            return GetValidUser(id, new List<Account>());
         }
 
         /// <summary>

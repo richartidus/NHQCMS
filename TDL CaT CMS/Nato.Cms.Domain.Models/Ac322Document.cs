@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -11,6 +13,12 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public class Ac322Document : ImsDocument
     {
+        /// <summary>
+        /// <see cref="Ac322DocumentReference.Position"/> to use for the first <see cref="Ac322DocumentReference"/>
+        /// added to <see cref="References"/>.
+        /// </summary>
+        public const int StartingReferencePosition = 1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322Document"/> class.
         /// </summary>
@@ -143,6 +151,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets or sets <see cref="Ac322DocumentReference"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<Ac322DocumentReference> References { get; set; }
+            = new List<Ac322DocumentReference>();
+
+        /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
         /// <param name="user">User to determine whether can start a collaboration on the document.</param>
@@ -203,6 +217,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the next <see cref="Ac322DocumentReference.Position"/> for a new reference being added to
+        /// <see cref="References"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentReference"/> within this document.</returns>
+        public int GetNextReferencePosition()
+        {
+            var nextReferencePosition = StartingReferencePosition;
+
+            if (References.Any())
+            {
+                nextReferencePosition = References.Max(ac322DocumentReference => ac322DocumentReference.Position) + 1;
+            }
+
+            return nextReferencePosition;
+        }
+
+        /// <summary>
         /// Generates a formatted action officer.
         /// </summary>
         /// <param name="actionOfficer">Action officer to format.</param>
@@ -217,7 +248,7 @@ namespace Nato.Cms.Domain.Models
                     actionOfficer.NatoRankTitle.Name,
                     actionOfficer.FirstName[0],
                     actionOfficer.LastName,
-                    actionOfficer.GetParticipatingEntity().Abbreviation,
+                    actionOfficer.Nationality.Abbreviation,
                     actionOfficer.MilitaryService.Abbreviation,
                     actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
             }
@@ -228,7 +259,7 @@ namespace Nato.Cms.Domain.Models
                     "{0}. {1}, {2} CIV (ext {3})",
                     actionOfficer.FirstName[0],
                     actionOfficer.LastName,
-                    actionOfficer.GetParticipatingEntity().Abbreviation,
+                    actionOfficer.Nationality.Abbreviation,
                     actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
             }
         }

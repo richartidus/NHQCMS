@@ -177,9 +177,17 @@
     <Compile Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.Designer.cs">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611141723417_AddMeetingAttendees.cs" />
+    <Compile Include="Migrations\201611141723417_AddMeetingAttendees.Designer.cs">
+      <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201611161102116_AddDraftHeaderTracking.cs" />
     <Compile Include="Migrations\201611161102116_AddDraftHeaderTracking.Designer.cs">
       <DependentUpon>201611161102116_AddDraftHeaderTracking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.cs" />
+    <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.Designer.cs">
+      <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -190,6 +198,7 @@
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
+    <Compile Include="ModelMapping\Ac322DocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
@@ -354,8 +363,14 @@
     <EmbeddedResource Include="Migrations\201611131542426_AddOrganisationsToOfficeSymbol.resx">
       <DependentUpon>201611131542426_AddOrganisationsToOfficeSymbol.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611141723417_AddMeetingAttendees.resx">
+      <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611161102116_AddDraftHeaderTracking.resx">
       <DependentUpon>201611161102116_AddDraftHeaderTracking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611150935061_AddAc322DocumentReference.resx">
+      <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

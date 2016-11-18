@@ -193,6 +193,7 @@
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
+    <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
@@ -204,6 +205,7 @@
     <Compile Include="Controllers\DistributionListController.cs" />
     <Compile Include="Controllers\DocumentUpdateController.cs" />
     <Compile Include="Controllers\LogsController.cs" />
+    <Compile Include="Controllers\MeetingAttendanceController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\OfficeSymbolController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
@@ -251,7 +253,13 @@
     <Compile Include="Models\DistributionLists\NewDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
+    <Compile Include="Models\Ac322\Ac322ReferencePartialViewModel.cs" />
+    <Compile Include="Models\Ac322\Ac322ReferencePartialItemViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
+    <Compile Include="Models\Ac322\DeleteAc322ReferenceViewModel.cs" />
+    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceDomainModelBuilder.cs" />
+    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceViewModel.cs" />
+    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
@@ -263,6 +271,10 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentPartialViewFactory.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\DeleteModal\DeleteAgendaActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemDomainModelBuilder.cs" />
@@ -308,7 +320,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
-    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionQueryModel.cs" />
+    <Compile Include="Models\ReferenceableRevisionQueryModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModelBuilder.cs" />
@@ -1150,6 +1162,12 @@
     <Content Include="Views\DistributionList\Archived.cshtml" />
     <Content Include="Views\DistributionList\Reinstate.cshtml" />
     <Content Include="Views\Calendar\_DeleteCalendarEventModal.cshtml" />
+    <Content Include="Views\MeetingAttendance\Index.cshtml" />
+    <Content Include="Views\MeetingAttendance\_MeetingDetailsPanel.cshtml" />
+    <Content Include="Views\MeetingAttendance\_AttendanceList.cshtml" />
+    <Content Include="Views\Ac322\_Ac322ReferencePanelPartial.cshtml" />
+    <Content Include="Views\Ac322\_DeleteAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Ac322\_NewAc322ReferenceModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
