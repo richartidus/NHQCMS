@@ -130,6 +130,7 @@
     <Compile Include="EntityServices\NatoAgencyServiceTests.cs" />
     <Compile Include="EntityServices\NatoBodyServiceTests.cs" />
     <Compile Include="EntityServices\NatoRankTitleServiceTests.cs" />
+    <Compile Include="EntityServices\PositionalEntityServiceTests.cs" />
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
     <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />

@@ -1,12 +1,13 @@
 ﻿using System;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 {
     /// <summary>
     /// Represents shared properties between all Actions.
     /// </summary>
-    public abstract class BaseAction : BaseAgendaItemElement<BaseAction>
+    public abstract class BaseAction : BaseAgendaItemElement<BaseAction>, IPositionalEntity
     {
         /// <summary>
         /// Maximum length for the <see cref="Description"/> property.
@@ -62,6 +63,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                 _position = value;
             }
         }
+
+        /// <summary>
+        /// Gets the positional context (agenda item) the action belongs to.
+        /// </summary>
+        public abstract IDataStoreEntity PositionContext { get; }
 
         /// <summary>
         /// Gets or sets the description of the action.
