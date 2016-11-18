@@ -271,6 +271,7 @@
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\ChangeProposalAssociationViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingDocumentAssociation\ChangeProposalMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
