@@ -82,7 +82,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the group to get document types for.</param>
         /// <returns>JSON of supported document types for a group and user.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "id", ResolverIdSource.GroupId)]
-        [HttpGet]
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public JsonResult GetSupportedDocumentAssociationTypesForGroup(int id)
         {
             var supportedTypes = GetDocumentTypesSupportedByGroup()
@@ -97,7 +98,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="request">The request for associating a <see cref="DocumentType"/>.</param>
         /// <returns>Partial view for associating a <see cref="DocumentType"/> to a <see cref="Meeting"/>.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "GroupId", ResolverIdSource.GroupId)]
-        [HttpGet]
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult AssociateDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
@@ -117,6 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
         [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [ValidateAjaxAntiForgeryToken]
         public JsonResult GetPaperNumber(NewPaperNumberJsonRequest newNumberRequest)
         {
             var paperType = GetRepository<PaperDocumentType>().Get(newNumberRequest.PaperDocumentTypeId);
@@ -137,6 +140,42 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieve the <see cref="ChangeProposal"/> number, using the values provided.
+        /// </summary>
+        /// <param name="newNumberRequest">The request for the new <see cref="ChangeProposal"/> number.</param>
+        /// <returns>Json result with the success of the request.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetChangeProposalNumber(NewCpDocumentAssociationJsonRequest newNumberRequest)
+        {
+            var configurationItem = GetRepository<ConfigurationItem>().Get(newNumberRequest.ConfigurationItemId);
+            var meeting = GetRepository<Meeting>().Get(newNumberRequest.MeetingId);
+
+            var existingMultiDocumentGroup = default(MultiDocumentGroup);
+            if (newNumberRequest.MultiLinkId != null)
+            {
+                existingMultiDocumentGroup = GetRepository<MultiDocumentGroup>().Get((int)newNumberRequest.MultiLinkId);
+            }
+
+            var changeProposalGenerator = new ChangeProposalNumberGenerator(UnitOfWork)
+                .SetChangeProposalType(newNumberRequest.Type)
+                .SetConfigurationItem(configurationItem)
+                .SetMeeting(meeting)
+                .SetOriginator(GetCurrentUser().GetParticipatingEntity())
+                .SetMultiDocumentGroup(existingMultiDocumentGroup);
+
+            var result = new JsonContainer()
+            {
+                Success = true,
+                Values = $"{changeProposalGenerator.GetNumber()}-R0"
+            };
+
+            return Json(result);
+        }
+
+        /// <summary>
         /// Processes a request for associating a Information Paper.
         /// </summary>
         /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
@@ -144,7 +183,22 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
         [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
-        public ActionResult NewPaper(PaperMeetingAssociationViewModel viewModel)
+        [ValidateAntiForgeryToken]
+        public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Processes a request for associating a Information Paper.
+        /// </summary>
+        /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
+        /// <returns>View containing the success of the operation.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [ValidateAntiForgeryToken]
+        public ActionResult AssociateChangeProposal(ChangeProposalMeetingAssociationViewModel viewModel)
         {
             throw new NotImplementedException();
         }
