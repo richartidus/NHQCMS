@@ -67,12 +67,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             catch (MissingPermissionException exception)
             {
                 logger.Fatal(exception.Message);
-                filterContext.Result = GetAccessDeniedResult(filterContext);
+                filterContext.Result = GetAccessDeniedResult();
             }
             catch (GroupAccountNotFoundException exception)
             {
                 logger.Fatal(exception.Message);
-                filterContext.Result = GetAccessDeniedResult(filterContext);
+                filterContext.Result = GetAccessDeniedResult();
             }
         }
     }

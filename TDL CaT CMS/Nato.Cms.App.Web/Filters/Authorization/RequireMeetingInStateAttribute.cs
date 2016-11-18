@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private void LogError(ILogger logger, AuthorizationContext filterContext, string message)
         {
             logger.Fatal(message);
-            filterContext.Result = GetAccessDeniedResult(filterContext);
+            filterContext.Result = GetAccessDeniedResult();
         }
     }
 }
