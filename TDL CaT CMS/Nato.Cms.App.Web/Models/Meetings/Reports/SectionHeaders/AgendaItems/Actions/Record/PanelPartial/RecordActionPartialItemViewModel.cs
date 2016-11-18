@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         /// <param name="recordAction">Domain model to be represented.</param>
         public RecordActionPartialItemViewModel(RecordAction recordAction)
-            : base(recordAction)
+            : base(recordAction, recordAction.RecordActionItem != null)
         {
             State = recordAction.State;
             Status = recordAction.Status;

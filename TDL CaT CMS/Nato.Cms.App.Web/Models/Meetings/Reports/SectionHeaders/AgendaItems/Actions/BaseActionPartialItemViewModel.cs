@@ -1,4 +1,5 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
@@ -12,7 +13,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="BaseActionPartialItemViewModel"/> class.
         /// </summary>
         /// <param name="action">Action the view model will represent.</param>
-        public BaseActionPartialItemViewModel(BaseAction action)
+        /// <param name="relatedToActionItem">Whether the <see cref="BaseAction"/> is related to a <see cref="BaseActionItem"/>.</param>
+        public BaseActionPartialItemViewModel(BaseAction action, bool relatedToActionItem)
         {
             if (action == null)
             {
@@ -22,6 +24,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             Id = action.Id;
             Position = action.Position;
             Description = action.Description;
+            RelatedToActionItem = relatedToActionItem;
         }
 
         /// <summary>
@@ -38,5 +41,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets a description of the action.
         /// </summary>
         public string Description { get; private set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the <see cref="BaseAction"/> is related to a <see cref="BaseActionItem"/>.
+        /// </summary>
+        public bool RelatedToActionItem { get; private set; }
     }
 }
