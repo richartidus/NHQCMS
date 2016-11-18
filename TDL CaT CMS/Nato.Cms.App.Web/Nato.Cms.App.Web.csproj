@@ -1175,6 +1175,7 @@
     <Content Include="Views\MeetingDocumentAssociation\_InformationPaper.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_Presentation.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_PaperDetails.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\_ChangeProposal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
