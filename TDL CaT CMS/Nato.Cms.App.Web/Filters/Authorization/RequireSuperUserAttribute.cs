@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Check the current user has SuperUser privileges.
             if (currentUser == null || currentUser.SuperUser == false)
             {
-                filterContext.Result = GetAccessDeniedResult(filterContext);
+                filterContext.Result = GetAccessDeniedResult();
             }
         }
     }

@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Check if current and target user is the same, or if the current user is a super user.
             if (hasPermission == false)
             {
-                filterContext.Result = GetAccessDeniedResult(filterContext);
+                filterContext.Result = GetAccessDeniedResult();
             }
         }
     }
