@@ -89,6 +89,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             logger.Fatal(message);
             filterContext.Result = GetAccessDeniedResult();
+            filterContext.HttpContext.Response.StatusCode = 403;
         }
     }
 }

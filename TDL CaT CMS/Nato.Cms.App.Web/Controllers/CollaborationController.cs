@@ -373,7 +373,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                view = BaseAuthorizeAttribute.GetAccessDeniedResult(ControllerContext);
+                view = BaseAuthorizeAttribute.GetAccessDeniedResult();
             }
 
             return view;
