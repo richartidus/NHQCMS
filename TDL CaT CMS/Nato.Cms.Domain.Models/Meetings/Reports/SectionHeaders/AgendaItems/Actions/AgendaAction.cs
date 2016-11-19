@@ -28,6 +28,11 @@
         public virtual AgendaItem AgendaItem { get; set; }
 
         /// <summary>
+        /// Gets the positional context (<see cref="AgendaItem"/>) the action belongs to.
+        /// </summary>
+        public override IDataStoreEntity PositionContext => AgendaItem;
+
+        /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.
         /// </summary>
         public override Meeting Meeting => AgendaItem.Section_Header.Agenda.Meeting;

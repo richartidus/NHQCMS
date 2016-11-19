@@ -71,5 +71,10 @@
         /// Gets or sets the <see cref="ReportAgendaItem"/> the reference was added to.
         /// </summary>
         public virtual ReportAgendaItem RecordAgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets the positional context (<see cref="ReportAgendaItem"/>) the reference belongs to.
+        /// </summary>
+        public override IDataStoreEntity PositionContext => RecordAgendaItem;
     }
 }

@@ -4,12 +4,12 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
-    /// Maps the AC322 document model to the database structure
+    /// Maps <see cref="Ac322Document"/> to the database structure.
     /// </summary>
     internal class Ac322DocumentMap : EntityTypeConfiguration<Ac322Document>
     {
         /// <summary>
-        /// Maps the AC322 document model to the database structure
+        /// Initializes a new instance of the <see cref="Ac322DocumentMap"/> class.
         /// </summary>
         public Ac322DocumentMap()
         {
