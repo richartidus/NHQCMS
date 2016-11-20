@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -79,6 +80,23 @@ namespace Nato.Cms.App.Web.Controllers
                 .Build();
 
             return PartialView("_MeetingDetailsPanel", indexViewModel.MeetingDetails);
+        }
+
+        /// <summary>
+        /// Retrieve the attendenace list for a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meetingId">The <see cref="Meeting"/> id to retrieve the list for.</param>
+        /// <returns>Attendance list for a <see cref="Meeting"/>.</returns>
+        [HttpGet]
+        [RequireInGroup("meetingId", ResolverIdSource.MeetingId)]
+        public JsonResult GetAttendanceList(int meetingId)
+        {
+            var meeting = GetRepository<Meeting>().Get(meetingId);
+            var attendees = _meetingAttendanceService.GetAttendees(meeting)
+                .OrderByDescending(attendee => attendee.GetParticipatingEntity())
+                .Select(selectedMeeting => new MeetingAttendeeJson(selectedMeeting));
+
+            return Json(attendees, JsonRequestBehavior.AllowGet);
         }
     }
 }
