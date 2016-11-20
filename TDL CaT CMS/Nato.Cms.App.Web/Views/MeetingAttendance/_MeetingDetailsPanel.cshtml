@@ -13,6 +13,7 @@
     {
         OnBegin = "onBeginFormAjax",
         OnFailure = "onFailureFormAjax",
+        OnSuccess = "onSuccessFormAjax",
         UpdateTargetId = updateContainerId,
         InsertionMode = InsertionMode.Replace
     };
@@ -106,7 +107,6 @@
     function onSuccessFormAjax() {
         /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
 
-
-        $('#@formId').trigger('calendarEventCreated');
+        $('#@formId').trigger('attendanceStatusUpdated');
     }
 </script>
