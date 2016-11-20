@@ -152,6 +152,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelsBuilderTests.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelBuilderTests.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelTests.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingAttendeeJsonTests.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModelTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemDomainModelBuilderTests.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModelBuilderTests.cs" />
