@@ -11,14 +11,20 @@
                     <th>
                         Name
                     </th>
+                   <th>
+                        Rank / Title
+                   </th>
                     <th>
                         Nation
+                    </th>
+                    <th>
+                        Service
                     </th>
                     <th>
                         Organisation
                     </th>
                     <th>
-                        Email Address
+                        Email Address(es)
                     </th>
                     <th>
                         Phone / Fax
@@ -49,10 +55,14 @@
         meetingAttendanceTable = $("#attendance-list-table").DataTable({
             columns: [
                     { data: "AttendeeName" },
-                    { data: "Nation" },
-                    { data: "Organisation" },
-                    { data: "EmailAddress" },
-                    { data: "PhoneFax" }
+                    { data: "RankTitle", width: "10%"},
+                    { data: "Nation", width: "5%" },
+                    { data: "MilitaryService", width: "5%"},
+                    {
+                        data: "Organisation", render: renderMultilineData, width: "25%"
+                    },
+                    { data: "EmailAddress", render: renderMultilineData },
+                    { data: "PhoneFax", render: renderMultilineData }
             ]
         });
     }
@@ -85,5 +95,10 @@
         meetingAttendanceTable.clear();
         meetingAttendanceTable.rows.add(data);
         meetingAttendanceTable.draw();
+    }
+
+    function renderMultilineData(data, type, row) {
+
+        return data.split("\r\n").join("<br/>");
     }
 </script>
