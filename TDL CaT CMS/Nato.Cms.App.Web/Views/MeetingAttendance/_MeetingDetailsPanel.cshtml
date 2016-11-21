@@ -70,19 +70,19 @@
                 </div>
             </div>
         </div>
-        <div class="panel-footer">
             @if (Model.MeetingIsOpen)
             {
-                if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
-                {
+                <div class="panel-footer">
+                    @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                    {
                     <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
-                }
-                else
-                {
+                    }
+                    else
+                    {
                     <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
-                }
+                    }
+                </div>
             }
-        </div>
     </div>
 }
 
