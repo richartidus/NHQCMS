@@ -272,7 +272,6 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentPartialViewFactory.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
-    <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelBuilder.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModel.cs" />
