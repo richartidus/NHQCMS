@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -88,6 +89,17 @@ namespace Nato.Cms.Domain.Models.Tests
                     // pass
                 }
             }
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="Meeting.ToString"/> method operates as expected.
+        /// </summary>
+        [TestMethod]
+        public void ToString_GivenMeeting_ReturnsString()
+        {
+            var meeting = new Meeting(1, DateTime.UtcNow, DateTime.UtcNow.AddDays(1), GroupModels.GetValidGroup());
+
+            Assert.AreEqual($"{meeting.Group} Meeting {meeting.Number}", meeting.ToString());
         }
     }
 }

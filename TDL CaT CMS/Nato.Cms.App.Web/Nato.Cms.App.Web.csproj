@@ -205,6 +205,7 @@
     <Compile Include="Controllers\DistributionListController.cs" />
     <Compile Include="Controllers\DocumentUpdateController.cs" />
     <Compile Include="Controllers\LogsController.cs" />
+    <Compile Include="Controllers\MeetingDocumentAssociationController.cs" />
     <Compile Include="Controllers\MeetingAttendanceController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\OfficeSymbolController.cs" />
@@ -219,6 +220,7 @@
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
     <Compile Include="Filters\UserResolver\AccountResolver.cs" />
@@ -276,6 +278,10 @@
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelBuilder.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentAssociation\ChangeProposalAssociationViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingDocumentAssociation\ChangeProposalMeetingAssociationViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\DeleteModal\DeleteAgendaActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemDomainModelBuilder.cs" />
@@ -336,6 +342,8 @@
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\UpdateImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\PanelPartial\RecordActionPartialItemViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewCpDocumentAssociationJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewPaperNumberJsonRequest.cs" />
     <Compile Include="Models\OfficeSymbols\NonNatoOrganisationException.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
@@ -370,9 +378,9 @@
     <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
-    <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewAc322ExtensionNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
-    <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewAc322NumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModelFactory.cs" />
@@ -386,7 +394,7 @@
     <Compile Include="Models\NewDocument\NewMcmDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
-    <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Models\Notifications\DeleteNotificationViewModel.cs" />
@@ -420,6 +428,8 @@
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Content\PeoplePicker\people-picker.css" />
     <Content Include="Scripts\AjaxPanel.js" />
+    <Content Include="Scripts\DocumentGeneration\document-generation-helpers.js" />
+    <Content Include="Scripts\DocumentGeneration\document-generation-index.js" />
     <Content Include="Scripts\Documents\change-proposal-details.js" />
     <Content Include="Scripts\FullCalendar\CHANGELOG.txt" />
     <Content Include="Scripts\FullCalendar\CONTRIBUTING.txt" />
@@ -507,6 +517,7 @@
     <Content Include="Scripts\FullCalendar\locale\vi.js" />
     <Content Include="Scripts\FullCalendar\locale\zh-cn.js" />
     <Content Include="Scripts\FullCalendar\locale\zh-tw.js" />
+    <Content Include="Scripts\MeetingDocumentAssociation\paper-association.js" />
     <Content Include="Scripts\NatoCalendar\natoCalendar.js" />
     <Content Include="Scripts\Editors\PeoplePickerEditor.js" />
     <Content Include="Scripts\jquery-ui-1.12.1\AUTHORS.txt" />
@@ -926,7 +937,7 @@
     <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
     <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
-    <Compile Include="Models\ChangeProposalJsonDocumentNumberRequest.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewChangeProposalJsonDocumentNumberRequest.cs" />
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
@@ -1038,6 +1049,7 @@
     <Compile Include="Models\Users\UserDetailsInfoViewModel.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewConfigurationFactories\MeetingDocumentAssociationPartialViewFactory.cs" />
     <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
     <Content Include="Views\DocumentGeneration\_NewAc322Partial.cshtml" />
     <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
@@ -1172,6 +1184,12 @@
     <Content Include="Views\Ac322\_Ac322AnnexPanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322AnnexModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\Index.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\_WorkingPaper.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\_InformationPaper.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\_Presentation.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\_PaperDetails.cshtml" />
+    <Content Include="Views\MeetingDocumentAssociation\_ChangeProposal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
