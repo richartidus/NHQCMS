@@ -1,15 +1,28 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingAttendanceIndexViewModel
 @{
-    ViewBag.Title = "Meeting Attendance List";
+    ViewBag.Title = "Attendance List";
 }
-Meeting Archive: @Html.DropDownListFor(model => model.MeetingDetails.MeetingId, Model.AvailableMeetings)
-<hr/>
-<div class="row-fluid">
-    <h2 class="inline-block">@ViewBag.Title</h2>
+
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.MeetingDetails.MeetingId, Model.AvailableMeetings)
+    </div>
+
+    <div class="pull-right">
+        @Html.ActionLink("Download As Word Document", "GetMeetingAttendanceDocument", "MeetingAttendance", new { id = @Model.MeetingDetails.MeetingId }, new { @class = "btn btn-primary" })
+    </div>
 </div>
+
+<hr/>
+
+<div class="row-fluid">
+    <h2 class="inline-block">@Model.MeetingDetails.MeetingName @ViewBag.Title</h2>
+</div>
+
 <div id="meeting-details-panel" class="row-fluid">
     @{Html.RenderPartial("_MeetingDetailsPanel", Model.MeetingDetails);}
 </div>
+
 <div class="row-fluid">
     @{Html.RenderPartial("_AttendanceList");}
 </div>

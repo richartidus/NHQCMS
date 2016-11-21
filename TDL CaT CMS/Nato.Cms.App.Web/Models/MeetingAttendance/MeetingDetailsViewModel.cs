@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             }
 
             MeetingId = meeting.Id;
-            MeetingName = $"{meeting.Group.Name} {meeting.Number}";
+            MeetingName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting";
             MeetingLocation = meeting.Location;
             Host = meeting.Host.Name;
             MeetingStartTime = meeting.Start;
