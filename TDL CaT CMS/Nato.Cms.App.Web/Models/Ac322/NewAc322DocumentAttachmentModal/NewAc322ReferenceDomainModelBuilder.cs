@@ -1,12 +1,14 @@
 ﻿using System;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
+namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
 {
     /// <summary>
-    /// Builder to populate a <see cref="Ac322DocumentReference"/> from a <see cref="NewAc322ReferenceViewModel"/>.
+    /// Builder to populate a <see cref="Ac322DocumentReference"/> from a
+    /// <see cref="NewAc322DocumentAttachmentViewModel"/>.
     /// </summary>
     public class NewAc322ReferenceDomainModelBuilder
     {
@@ -18,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
         /// <summary>
         /// View model to populate the domain model from.
         /// </summary>
-        private NewAc322ReferenceViewModel _viewModel;
+        private NewAc322DocumentAttachmentViewModel _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NewAc322ReferenceDomainModelBuilder"/> class.
@@ -37,9 +39,9 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
         /// <summary>
         /// Sets the view model to populate from.
         /// </summary>
-        /// <param name="viewModel"><see cref="NewAc322ReferenceViewModel"/> to populate from.</param>
+        /// <param name="viewModel"><see cref="NewAc322DocumentAttachmentViewModel"/> to populate from.</param>
         /// <returns>This builder.</returns>
-        public NewAc322ReferenceDomainModelBuilder SetViewModel(NewAc322ReferenceViewModel viewModel)
+        public NewAc322ReferenceDomainModelBuilder SetViewModel(NewAc322DocumentAttachmentViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;

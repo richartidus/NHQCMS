@@ -112,6 +112,7 @@
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
+    <Compile Include="EntityServices\Documents\Ac322DocumentAnnexService.cs" />
     <Compile Include="EntityServices\Documents\Ac322DocumentReferenceService.cs" />
     <Compile Include="EntityServices\Interfaces\IBaseDbEntityService.cs" />
     <Compile Include="EntityServices\Interfaces\IUserService.cs" />
