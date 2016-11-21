@@ -30,4 +30,12 @@ else
 }
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Basic")
+    <script>
+        $(function () {
+            $("#@Html.IdFor(model => model.MeetingDetails.MeetingId)").change(function () {
+                var url = '@Url.Action("Index", "MeetingAttendance", new { id = "" })' + '/Index/' + $("#@Html.IdFor(model => model.MeetingDetails.MeetingId)").val();
+                window.location.href = url;
+            })
+        });
+    </script>
 }
