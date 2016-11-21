@@ -74,5 +74,30 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Gets or sets a value indicating whether the <see cref="User"/> is attending the meeting.
         /// </summary>
         public MeetingAttendanceStatus AttendanceStatus { get; set; }
+
+        /// <summary>
+        /// Gets the display value for the attendance status.
+        /// </summary>
+        public string AttendanceStatusDisplay => GetAttendanceStatusDisplayValue();
+
+        /// <summary>
+        /// Retrieve the display value for the attendance status.
+        /// </summary>
+        /// <returns>The display value for the attendance status.</returns>
+        private string GetAttendanceStatusDisplayValue()
+        {
+            var displayValue = string.Empty;
+
+            if (AttendanceStatus == MeetingAttendanceStatus.Going)
+            {
+                displayValue = MeetingIsOpen ? "Attending" : "Attended";
+            }
+            else
+            {
+                displayValue = MeetingIsOpen ? "Not Attending" : "Not Attended";
+            }
+
+            return displayValue;
+        }
     }
 }
