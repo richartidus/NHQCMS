@@ -173,6 +173,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new StyleBundle("~/bundles/PeoplePicker").IncludeWithCssRewriteUrlTransform(
                     "~/Content/PeoplePicker/people-picker.css"));
+
+            bundles.Add(
+                new StyleBundle("~/bundles/MeetingAttendanceList").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/AttendanceList/attendance-list.css"));
         }
     }
 }
