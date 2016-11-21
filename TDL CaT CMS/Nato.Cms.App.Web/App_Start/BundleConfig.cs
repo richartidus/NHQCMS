@@ -175,6 +175,14 @@ namespace Nato.Cms.App.Web
                     "~/Content/PeoplePicker/people-picker.css"));
 
             bundles.Add(
+                new ScriptBundle("~/bundles/DocumentGeneration").Include(
+                    "~/Scripts/DocumentGeneration/document-generation-index.js",
+                    "~/Scripts/DocumentGeneration/document-generation-helpers.js"));
+
+            bundles.Add(new ScriptBundle("~/bundles/MeetingDocumentAssociation/PaperAssociation").Include(
+                "~/Scripts/MeetingDocumentAssociation/paper-association.js"));
+
+            bundles.Add(
                 new StyleBundle("~/bundles/MeetingAttendanceList").IncludeWithCssRewriteUrlTransform(
                     "~/Content/AttendanceList/attendance-list.css"));
         }

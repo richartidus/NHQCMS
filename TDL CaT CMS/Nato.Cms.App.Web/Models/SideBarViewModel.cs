@@ -59,6 +59,12 @@ namespace Nato.Cms.App.Web.Models
         public bool CanManageManageGroups { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user has the <see cref="Permission.DocumentsUploadLegacyDocuments"/>
+        /// permission.
+        /// </summary>
+        public bool CanUploadLegacyDocuments { get; set; }
+
+        /// <summary>
         /// Gets a value indicating whether the user can manage something.
         /// </summary>
         public bool CanManage => CanCastVotes || CanManagePendingAccess || CanManageConfigurationItems || CanManageMeetings || CanManageVotingPeriods || CanManageManageGroups;

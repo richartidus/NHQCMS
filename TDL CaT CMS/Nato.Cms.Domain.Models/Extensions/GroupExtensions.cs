@@ -137,5 +137,15 @@ namespace Nato.Cms.Domain.Models.Extensions
 
             return latestMeeting;
         }
+
+        /// <summary>
+        /// Retrieves the previous <see cref="Meeting"/> entities for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to retrieve <see cref="Meeting"/> entities for.</param>
+        /// <returns>The previous <see cref="Meeting"/> entities for a <see cref="Group"/>.</returns>
+        public static IEnumerable<Meeting> GetPreviousMeetings(this Group group)
+        {
+            return group.Meetings.Where(meeting => meeting.Status == MeetingStatus.Closed);
+        }
     }
 }
