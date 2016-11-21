@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
@@ -29,12 +30,18 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             MeetingStartTime = meeting.Start;
             MeetingEndTime = meeting.End;
             AttendanceStatus = attendanceStatus;
+            MeetingIsOpen = meeting.Status == MeetingStatus.Open;
         }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="Meeting"/>.
         /// </summary>
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="Meeting"/> is current.
+        /// </summary>
+        public bool MeetingIsOpen { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the <see cref="Meeting"/>.
