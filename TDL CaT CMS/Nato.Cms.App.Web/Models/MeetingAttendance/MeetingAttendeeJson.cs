@@ -27,6 +27,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             EmailAddress = GetEmailAddress(user);
             RankTitle = user.NatoRankTitle.Name;
             PhoneFax = GetPhoneFax(user);
+            ParticipatingEntity = user.GetParticipatingEntity().Name;
         }
 
         /// <summary>
@@ -63,6 +64,11 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Gets or sets the phone / fax number for the attendee.
         /// </summary>
         public string PhoneFax { get; set; }
+
+        /// <summary>
+        /// Gets or sets the particpating entity for the attendee.
+        /// </summary>
+        public string ParticipatingEntity { get; set; }
 
         /// <summary>
         /// Gets or sets the Organisation value for the attendee.
