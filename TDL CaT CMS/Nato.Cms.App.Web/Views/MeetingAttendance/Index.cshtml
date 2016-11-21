@@ -2,27 +2,17 @@
 @{
     ViewBag.Title = "Meeting Attendance List";
 }
+Meeting Archive: @Html.DropDownListFor(model => model.MeetingDetails.MeetingId, Model.AvailableMeetings)
+<hr/>
 <div class="row-fluid">
     <h2 class="inline-block">@ViewBag.Title</h2>
 </div>
-@if (Model.HasMeeting)
-{
-    <div id="meeting-details-panel" class="row-fluid">
-        @{Html.RenderPartial("_MeetingDetailsPanel", Model.MeetingDetails);}
-    </div>
-    <div class="row-fluid">
-        @{Html.RenderPartial("_AttendanceList");}
-    </div>
-}
-else
-{
-    <div class="row-fluid">
-        <div class="alert alert-info" role="alert">
-            <span class="glyphicon glyphicon-exclamation-sign"></span>
-            There are no open meetings associated with this group.
-        </div>
-    </div>
-}
+<div id="meeting-details-panel" class="row-fluid">
+    @{Html.RenderPartial("_MeetingDetailsPanel", Model.MeetingDetails);}
+</div>
+<div class="row-fluid">
+    @{Html.RenderPartial("_AttendanceList");}
+</div>
 
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
