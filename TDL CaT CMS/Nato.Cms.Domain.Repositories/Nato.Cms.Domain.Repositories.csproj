@@ -189,9 +189,9 @@
     <Compile Include="Migrations\201611211350047_AddAc322DocumentAnnex.Designer.cs">
       <DependentUpon>201611211350047_AddAc322DocumentAnnex.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611172128332_RefactorMeetingManagement.cs" />
-    <Compile Include="Migrations\201611172128332_RefactorMeetingManagement.Designer.cs">
-      <DependentUpon>201611172128332_RefactorMeetingManagement.cs</DependentUpon>
+    <Compile Include="Migrations\201611211758298_RefactorMeetingManagement.cs" />
+    <Compile Include="Migrations\201611211758298_RefactorMeetingManagement.Designer.cs">
+      <DependentUpon>201611211758298_RefactorMeetingManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -382,8 +382,8 @@
     <EmbeddedResource Include="Migrations\201611211350047_AddAc322DocumentAnnex.resx">
       <DependentUpon>201611211350047_AddAc322DocumentAnnex.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611172128332_RefactorMeetingManagement.resx">
-      <DependentUpon>201611172128332_RefactorMeetingManagement.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611211758298_RefactorMeetingManagement.resx">
+      <DependentUpon>201611211758298_RefactorMeetingManagement.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
