@@ -15,6 +15,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <summary>
         /// Gets or sets the selected <see cref="Meeting"/>.
         /// </summary>
+        [Required]
+        [Display(Name = "Meeting")]
         public int? MeetingId { get; set; }
 
         /// <summary>
