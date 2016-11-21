@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
@@ -43,7 +44,7 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("referencedRevision", exception.ParamName);
+                Assert.AreEqual("attachedRevision", exception.ParamName);
             }
         }
 
@@ -63,7 +64,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 expectedPosition);
 
             Assert.AreEqual(expectedAc322Document, ac322DocumentReference.Ac322Document);
-            Assert.AreEqual(expectedReferencedRevision, ac322DocumentReference.ReferencedRevision);
+            Assert.AreEqual(expectedReferencedRevision, ac322DocumentReference.AttachedRevision);
             Assert.AreEqual(expectedPosition, ac322DocumentReference.Position);
         }
 

@@ -1,11 +1,11 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@model Nato.Cms.App.Web.Models.Ac322.Ac322ReferencePartialViewModel
+@model Nato.Cms.App.Web.Models.Ac322.Ac322DocumentAttachmentPartialViewModel
 
 <div class="panel-heading">
     <h3 class="panel-title">References</h3>
 </div>
 
-@if (Model.References.Any() == false)
+@if (Model.Attachments.Any() == false)
 {
     <div class="panel-body">
         <p>No references have been added to this document.</p>
@@ -16,16 +16,16 @@ else
     <table class="table table-condensed table-hover table-middle">
         <thead>
         <tr>
-            <th>@Html.DisplayNameFor(model => model.References.First().Position)</th>
-            <th>@Html.DisplayNameFor(model => model.References.First().Group)</th>
-            <th>@Html.DisplayNameFor(model => model.References.First().Type)</th>
-            <th>@Html.DisplayNameFor(model => model.References.First().DocumentNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Position)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Group)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Type)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().DocumentNumber)</th>
             <th></th>
         </tr>
         </thead>
 
         <tbody id="ac322ReferenceTableContent">
-            @foreach (var ac322Reference in Model.References)
+            @foreach (var ac322Reference in Model.Attachments)
             {
                 <tr data-reference-id="@ac322Reference.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => ac322Reference.Position)</td>
@@ -34,7 +34,7 @@ else
                     <td>@Html.DisplayFor(model => ac322Reference.DocumentNumber)</td>
                     <td class="text-right" style="width: 275px;">
                         <div class="btn-group reorder-group">
-                            @if (ac322Reference.Id == Model.References.First().Id)
+                            @if (ac322Reference.Id == Model.Attachments.First().Id)
                             {
                                 <button class="btn btn-default" disabled="disabled">
                                     <span class="glyphicon glyphicon-arrow-up"></span>
@@ -47,7 +47,7 @@ else
                                 </button>
                             }
 
-                            @if (ac322Reference.Id == Model.References.Last().Id)
+                            @if (ac322Reference.Id == Model.Attachments.Last().Id)
                             {
                                 <button class="btn btn-default" disabled="disabled">
                                     <span class="glyphicon glyphicon-arrow-down"></span>

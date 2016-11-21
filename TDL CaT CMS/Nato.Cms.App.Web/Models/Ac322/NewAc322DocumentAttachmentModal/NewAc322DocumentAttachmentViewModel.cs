@@ -3,16 +3,17 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
-namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
+namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
 {
     /// <summary>
-    /// View model for creating new <see cref="Ac322DocumentReference"/>.
+    /// View model for creating new <see cref="Ac322DocumentAttachment"/>.
     /// </summary>
-    public class NewAc322ReferenceViewModel
+    public class NewAc322DocumentAttachmentViewModel
     {
         /// <summary>
-        /// Gets or sets the ID of the <see cref="Ac322Document"/> that the reference will be raised against.
+        /// Gets or sets the ID of the <see cref="Ac322Document"/> that the attachment will be raised against.
         /// </summary>
         [Required]
         public int Ac322DocumentId { get; set; }
@@ -40,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
         public IEnumerable<SelectListItem> DocumentTypes { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="Revision"/> that will be referenced.
+        /// Gets or sets the ID of the <see cref="Revision"/> that will be attached.
         /// </summary>
         [Required]
         [DisplayName("Revision")]

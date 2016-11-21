@@ -61,13 +61,17 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="Ac322DocumentReference.cs" />
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentAnnex.cs" />
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentAttachment.cs" />
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentReference.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="DistributionLists\DistributionList.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
+    <Compile Include="Exceptions\InvalidDocumentTypeException.cs" />
     <Compile Include="Exceptions\MissingCapabilityTeamException.cs" />
+    <Compile Include="Exceptions\NoClosedMeetingException.cs" />
     <Compile Include="Exceptions\ParentGroupMismatchException.cs" />
     <Compile Include="Interfaces\IDocument.cs" />
     <Compile Include="Interfaces\IPositionalEntity.cs" />

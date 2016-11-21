@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports;
@@ -16,26 +17,22 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Member variable for property <see cref="End"/>
         /// </summary>
-        private DateTime m_EndDate = default(DateTime);
+        private DateTime _endDate = default(DateTime);
 
         /// <summary>
         /// Member variable for property <see cref="Start"/>
         /// </summary>
-        private DateTime m_StartDate = default(DateTime);
+        private DateTime _startDate = default(DateTime);
 
         /// <summary>
-        /// EF Constructor
+        /// Initializes a new instance of the <see cref="Meeting"/> class.
         /// </summary>
-        protected Meeting()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="number">Meeting number</param>
-        /// <param name="id">Id of the meeting</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage(
+        /// <param name="number">The number of the <see cref="Meeting"/>.</param>
+        /// <param name="start">The start date for the <see cref="Meeting"/>.</param>
+        /// <param name="end">The end date for the <see cref="Meeting"/>.</param>
+        /// <param name="group">The group that the <see cref="Meeting"/> has been raised for.</param>
+        /// <param name="id">Id of the <see cref="Meeting"/>.</param>
+        [SuppressMessage(
             "Microsoft.Usage",
             "CA2214:DoNotCallOverridableMethodsInConstructors",
             Justification = "Supressed warning as property is only virtual due to Entity framework")]
@@ -48,7 +45,15 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Contains the status used to determine whether a meeting is open, closed or pending.
+        /// Initializes a new instance of the <see cref="Meeting"/> class.
+        /// </summary>
+        /// <remarks>Constructor for Entity Framework.</remarks>
+        protected Meeting()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the status used to determine whether a meeting is open, closed or pending.
         /// </summary>
         public MeetingStatus Status { get; set; }
 
@@ -69,7 +74,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                return m_StartDate.Date;
+                return _startDate.Date;
             }
 
             protected set
@@ -81,7 +86,7 @@ namespace Nato.Cms.Domain.Models
                         nameof(Start));
                 }
 
-                m_StartDate = value.Date;
+                _startDate = value.Date;
             }
         }
 
@@ -97,7 +102,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                return m_EndDate.Date.AddDays(1).AddSeconds(-1);
+                return _endDate.Date.AddDays(1).AddSeconds(-1);
             }
 
             protected set
@@ -109,37 +114,37 @@ namespace Nato.Cms.Domain.Models
                         nameof(End));
                 }
 
-                m_EndDate = value.Date;
+                _endDate = value.Date;
             }
         }
 
         /// <summary>
-        /// Meeting number for the application
+        /// Gets or sets the meeting number for the application
         /// </summary>
         public int Number { get; set; }
 
         /// <summary>
-        /// Location of the meeting
+        /// Gets or sets the location of the meeting
         /// </summary>
         public string Location { get; set; }
 
         /// <summary>
-        /// Database id of the host
+        /// Gets or sets the database id of the host
         /// </summary>
         public int? HostId { get; set; }
 
         /// <summary>
-        /// Hosts of the meeting
+        /// Gets or sets the hosts of the meeting
         /// </summary>
         public virtual DocumentOwner Host { get; set; }
 
         /// <summary>
-        /// Database id of the group
+        /// Gets or sets t he database id of the group
         /// </summary>
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Group holding the meeting
+        /// Gets or sets the group holding the meeting
         /// </summary>
         public virtual Group Group { get; protected set; }
 
@@ -171,8 +176,8 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Change meeting dates
         /// </summary>
-        /// <param name="start"></param>
-        /// <param name="end"></param>
+        /// <param name="start">The start date.</param>
+        /// <param name="end">The end date.</param>
         public void ChangesDates(DateTime start, DateTime end)
         {
             if (start < end)
@@ -186,6 +191,18 @@ namespace Nato.Cms.Domain.Models
             }
         }
 
+        /// <summary>
+        /// Return a string representation of the <see cref="Meeting"/>.
+        /// </summary>
+        /// <returns>String representation of the <see cref="Meeting"/>.</returns>
+        public override string ToString()
+        {
+            return $"{Group} Meeting {Number}";
+        }
+
+        /// <summary>
+        /// Close the <see cref="Meeting"/>.
+        /// </summary>
         public void Close()
         {
             End = DateTime.Now;
