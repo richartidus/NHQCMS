@@ -110,10 +110,9 @@
             url: "@Url.Action("GetAttendanceList", "MeetingAttendance")",
             dataType: "json",
             data: { meetingId: '@Model.MeetingDetails.MeetingId' }
-        }).done(updateList)
-        .fail(function (result) {
-            alert("Get failed.");
-        });
+        })
+        .done(updateList)
+        .fail(showErrorMessage);
     }
 
     function updateList(data) {
@@ -131,6 +130,14 @@
 
         meetingAttendanceTable.clear();
         $("#attendance-list-table").find("tbody").html(processingRow);
+    }
+
+    function showErrorMessage() {
+        /// <summary>Show an error message upon not being able to retrieve an entries for the table.</summary>
+
+        meetingAttendanceTable.clear();
+        $("#attendance-list-table").find("tbody")
+            .html("<tr><td style='text-align:center;' colspan='8'>An error occured retrieving entries.</td></tr>");
     }
 
     function renderMultilineData(data, type, row) {
