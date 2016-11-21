@@ -146,7 +146,7 @@ else
             else
             {
                 <ul>
-                    @foreach (var reference in Model.References)
+                    @foreach (var reference in Model.References.OrderBy(reference => reference.Position))
                     {
                         <li>
                             @Html.ActionLink(
@@ -174,7 +174,7 @@ else
             else
             {
                 <ul>
-                    @foreach (var annex in Model.Annexes)
+                    @foreach (var annex in Model.Annexes.OrderBy(annex => annex.Position))
                     {
                         <li>
                             @Html.ActionLink(
