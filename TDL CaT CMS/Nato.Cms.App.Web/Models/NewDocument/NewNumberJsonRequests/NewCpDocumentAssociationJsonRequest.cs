@@ -1,0 +1,16 @@
+﻿using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
+{
+    /// <summary>
+    /// Rerepresents a JSON request for a new <see cref="ChangeProposal"/> document to be associated
+    /// to a <see cref="Meeting"/>.
+    /// </summary>
+    public class NewCpDocumentAssociationJsonRequest : NewChangeProposalJsonDocumentNumberRequest
+    {
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Meeting"/>.
+        /// </summary>
+        public int MeetingId { get; set; }
+    }
+}

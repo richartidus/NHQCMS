@@ -1,0 +1,85 @@
+﻿@model Nato.Cms.App.Web.Models.DocumentGenerationIndexViewModel
+@{
+    ViewBag.Title = "Meeting Document Association";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row">
+    <div class="col-sm-12">
+        <p>Complete the following steps to associate an existing document against a previous meeting.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-6">
+        <div id="group-panel" class="panel panel-primary">
+            <div class="panel-heading">
+                <span class="show heading-select">1) Select Group</span>
+                <span class="hide heading-selected">
+                    Selected Group: <strong class="header-variable"></strong>
+                    <button id="group-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
+            </div>
+            <div class="list-group">
+                @foreach (var group in Model.AvailableGroups)
+                {
+                    <a href="#" class="list-group-item group-item" data-groupid="@group.Id">@group.Name</a>
+                }
+            </div>
+        </div>
+
+        <div id="documentType-panel" class="panel panel-default">
+            <div class="panel-heading">
+                <span class="show heading-select">2) Select Document Type</span>
+                <span class="hide heading-selected">
+                    Selected Document Type: <strong class="header-variable"></strong>
+                    <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
+            </div>
+            <div class="list-group hide">
+            </div>
+            <div class="panel-body">Select a Group first.</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <div id="documentDetails-panel" class="panel panel-default">
+            <div class="panel-heading">3) Document Details</div>
+            <div class="panel-body">Select a Document Type first.</div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/ChangeProposalDetails")
+    @Scripts.Render("~/bundles/DocumentGeneration")
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
+
+            documentGeneration.options = {
+                sideBarUrl: "@Url.Action("SideBarAjax", "Navigation")",
+                documentTypesUrl: "@Url.Action("GetSupportedDocumentAssociationTypesForGroup", "MeetingDocumentAssociation")",
+                newDocumentUrl: "@Url.Action("AssociateDocumentPartial", "MeetingDocumentAssociation")",
+                initialDocumentTypeSelection: true,
+                inputs: {
+                    groupPanelElement: $("#group-panel"),
+                    groupChangeButton: $("#group-change"),
+                    documentTypePanelElement: $("#documentType-panel"),
+                    documentTypeChangeButton: $("#document-type-change"),
+                    documentDetailsPanelElement: $("#documentDetails-panel"),
+                }
+            };
+
+            documentGeneration.init();
+
+            if (!documentGeneration.oneGroupCheck()) {
+                documentGeneration.selectGroupFromUrl();
+            }
+
+        });
+    </script>
+}

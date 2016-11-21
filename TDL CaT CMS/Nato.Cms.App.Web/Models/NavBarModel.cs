@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -9,7 +10,7 @@ namespace Nato.Cms.App.Web.Models
     public class NavBarModel
     {
         /// <summary>
-        /// Constructors
+        /// Initializes a new instance of the <see cref="NavBarModel"/> class.
         /// </summary>
         public NavBarModel()
         {
@@ -19,27 +20,27 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// List of groups to shown in the group management menu drop down
+        /// Gets or sets list of groups to shown in the group management menu drop down
         /// </summary>
         public IEnumerable<NavBarGroupModel> Groups { get; set; }
 
         /// <summary>
         /// Gets or sets the view model for unread notifications for the current user
         /// </summary>
-        public NavBarNotificationsViewModel UnreadNotifications {get; set;}
+        public NavBarNotificationsViewModel UnreadNotifications { get; set; }
 
         /// <summary>
-        /// Whether the current user is a super user or not. Used to show/hide Administration options
+        /// Gets or sets a value indicating whether the current user is a super user or not. Used to show/hide Administration options
         /// </summary>
         public bool CurrentUserIsSuperUser { get; set; }
 
         /// <summary>
-        /// Whether the current user is a NATO HQ user or not. Used to show/hide My Documents drop down
+        /// Gets or sets a value indicating whether the current user is a NATO HQ user or not. Used to show/hide My Documents drop down
         /// </summary>
         public bool CurrentUserIsNatoHqStaff { get; set; }
 
         /// <summary>
-        /// The ID of the current user in the CMS database.
+        /// Gets or sets a value the ID of the current user in the CMS database.
         /// </summary>
         public int CurrentUserId { get; set; }
     }
