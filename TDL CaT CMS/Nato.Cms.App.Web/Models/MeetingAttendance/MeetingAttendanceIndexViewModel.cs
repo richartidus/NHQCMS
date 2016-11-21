@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Web.Mvc;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
