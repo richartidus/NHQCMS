@@ -65,26 +65,22 @@
                 @Html.Label("Attendance", "Attendance", new { @class = "col-md-1 control-label" })
                 <div class="col-md-11">
                     <p class="form-control-static">
-                        @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
-                        {
-                            @:Attending
-                    }
-                        else
-                        {
-                            @:Not Attending
-                    }
+                        @Model.AttendanceStatusDisplay
                     </p>
                 </div>
             </div>
         </div>
         <div class="panel-footer">
-            @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+            @if (Model.MeetingIsOpen)
             {
-                <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
-            }
-            else
-            {
-                <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
+                if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                {
+                    <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
+                }
+                else
+                {
+                    <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
+                }
             }
         </div>
     </div>
