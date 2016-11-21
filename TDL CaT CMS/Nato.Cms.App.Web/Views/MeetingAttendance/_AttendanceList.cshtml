@@ -5,7 +5,7 @@
         </h3>
     </div>
     <div class="panel-body">
-        <table class="dataTable table sortable-table" id="attendance-list-table">
+        <table class="dataTable table sortable-table" id="attendance-list-table" style="width: 100%">
             <thead>
                 <tr>
                     <th>
@@ -28,6 +28,9 @@
                     </th>
                     <th>
                         Phone / Fax
+                    </th>
+                    <th>
+                        Partipating Entity
                     </th>
                 </tr>
             </thead>
@@ -62,8 +65,10 @@
                         data: "Organisation", render: renderMultilineData, width: "25%"
                     },
                     { data: "EmailAddress", render: renderMultilineData },
-                    { data: "PhoneFax", render: renderMultilineData }
-            ]
+                    { data: "PhoneFax", render: renderMultilineData },
+                    { data: "ParticipatingEntity", "visible": false }
+            ],
+            drawCallback: onDrawCallback
         });
     }
 
@@ -73,6 +78,25 @@
             /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
 
             getAttendanceList();
+        });
+    }
+
+    function onDrawCallback(settings) {
+        /// <summary>Callback for whenever the datatable is drawn.</summary>
+        /// <remarks>Adds the 'Partipating Entity' row.</remarks>
+
+        var api = this.api();
+        var rows = api.rows( {page:'current'} ).nodes();
+        var last = null;
+
+        api.column(7, {page:'current'} ).data().each( function ( entity, index ) {
+            if ( last !== entity) {
+                $(rows).eq(index).before(
+                    '<tr class="partipating-entity-group"><td colspan="8">' + entity + '</td></tr>'
+                );
+
+                last = entity;
+            }
         });
     }
 
