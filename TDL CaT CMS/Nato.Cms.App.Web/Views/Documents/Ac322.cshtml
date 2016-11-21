@@ -146,10 +146,10 @@ else
                     {
                         <li>
                             @Html.ActionLink(
-                                reference.ReferencedRevision.DocumentNumberForRevision,
+                                reference.AttachedRevision.DocumentNumberForRevision,
                                 "ViewRevision",
                                 "Documents",
-                                new { id = reference.ReferencedRevision.Id, original = false },
+                                new { id = reference.AttachedRevision.Id, original = false },
                                 null)
                         </li>
                     }

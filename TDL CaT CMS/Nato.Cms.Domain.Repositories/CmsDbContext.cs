@@ -2,6 +2,7 @@
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
+using Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -114,8 +115,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new AccountPermissionMap());
             modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
             modelBuilder.Configurations.Add(new ImsDocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
             modelBuilder.Configurations.Add(new DgwmWorfklowMap());
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
             modelBuilder.Configurations.Add(new ImstamDocumentMap());
@@ -128,6 +127,11 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new MilitaryServiceMap());
             modelBuilder.Configurations.Add(new CollaborationMessageMap());
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
+
+            // AC/322 Document Mappings
+            modelBuilder.Configurations.Add(new Ac322DocumentMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentAnnexMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
 
             // DistributionList entity configuration
             modelBuilder.Configurations.Add(new DistributionListMap());

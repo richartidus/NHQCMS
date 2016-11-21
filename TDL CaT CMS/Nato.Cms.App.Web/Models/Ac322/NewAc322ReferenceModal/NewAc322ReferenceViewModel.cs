@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Ac322.NewAc322ReferenceModal
 {

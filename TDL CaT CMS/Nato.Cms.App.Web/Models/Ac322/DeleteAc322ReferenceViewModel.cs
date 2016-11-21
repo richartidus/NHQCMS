@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Ac322
 {
@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         public DeleteAc322ReferenceViewModel(Ac322DocumentReference ac322Reference)
         {
             Id = ac322Reference.Id;
-            DocumentNumberForRevision = ac322Reference.ReferencedRevision.DocumentNumberForRevision;
+            DocumentNumberForRevision = ac322Reference.AttachedRevision.DocumentNumberForRevision;
         }
 
         /// <summary>

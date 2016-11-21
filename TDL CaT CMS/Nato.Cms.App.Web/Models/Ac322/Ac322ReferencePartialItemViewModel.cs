@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Ac322
 {
@@ -22,9 +23,9 @@ namespace Nato.Cms.App.Web.Models.Ac322
 
             Id = reference.Id;
             Position = reference.Position;
-            Group = reference.ReferencedRevision.Meeting.Group.Name;
-            Type = reference.ReferencedRevision.Document.Type.Name;
-            DocumentNumber = reference.ReferencedRevision.DocumentNumberForRevision;
+            Group = reference.AttachedRevision.Meeting.Group.Name;
+            Type = reference.AttachedRevision.Document.Type.Name;
+            DocumentNumber = reference.AttachedRevision.DocumentNumberForRevision;
         }
 
         /// <summary>
