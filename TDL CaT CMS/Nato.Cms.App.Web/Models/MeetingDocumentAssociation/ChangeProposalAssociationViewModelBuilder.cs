@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         private SelectList ConstructMeetingSelectList()
         {
             var meetings = SourceGroup.GetPreviousMeetings()
+                .OrderByDescending(meeting => meeting.End)
                 .Select(meeting => new { Id = meeting.Id, Name = meeting.ToString() });
             return new SelectList(meetings, "Id", "Name");
         }
