@@ -126,6 +126,10 @@
         @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
     </div>
 
+    <div id="ac322AnnexPanel" class="panel panel-primary">
+        @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+    </div>
+
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 else
@@ -157,6 +161,34 @@ else
             }
         </div>
     </div>
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Annexes</h3>
+        </div>
+        <div class="panel-body">
+            @if (Model.Annexes == null || Model.Annexes.Any() == false)
+            {
+                <p>No annexes have been added to this document.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var annex in Model.Annexes)
+                    {
+                        <li>
+                            @Html.ActionLink(
+                                annex.AttachedRevision.DocumentNumberForRevision,
+                                "ViewRevision",
+                                "Documents",
+                                new { id = annex.AttachedRevision.Id, original = false },
+                                null)
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
 }
 
 @if (Model.CollaborationSummary != null)
@@ -173,9 +205,13 @@ else
         /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
         var ac322ReferenceAjaxPanel;
 
+        /// <field name="ac322AnnexAjaxPanel" type="Object">AjaxPanel for the AC/322 Annexes panel.</field>
+        var ac322AnnexAjaxPanel;
+
         $(document).ready(function () {
             // Initialise AjaxPanels.
             ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References');
+            ac322AnnexAjaxPanel = new AjaxPanel($('#ac322AnnexPanel'), 'Annexes');
         });
 
         function loadAc322ReferencePanel() {
@@ -200,6 +236,30 @@ else
             /// <param name="response" type="String">The data returned from the server.</param>
 
             ac322ReferenceAjaxPanel.setPanelHtml(response);
+        }
+
+        function loadAc322AnnexPanel() {
+            /// <summary>Populates the Annexes partial panel.</summary>
+
+            // Display the panel and show a processing indicator for the user.
+            ac322AnnexAjaxPanel.showPanel();
+            ac322AnnexAjaxPanel.setProcessingState();
+
+            var requestData = {
+                ac322DocumentId: @Model.Id
+            };
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("Ac322AnnexPanel", "Ac322")', requestData, onLoadAc322AnnexPanelAjaxSuccess);
+        }
+
+        function onLoadAc322AnnexPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the AC/322 Annxes panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            ac322AnnexAjaxPanel.setPanelHtml(response);
         }
     </script>
 }

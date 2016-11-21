@@ -27,5 +27,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public IEnumerable<Ac322DocumentReference> References { get; internal set; }
             = new List<Ac322DocumentReference>();
+
+        /// <summary>
+        /// Gets a list of annexes assigned to the <see cref="Ac322Document"/>.
+        /// </summary>
+        public IEnumerable<Ac322DocumentAnnex> Annexes { get; internal set; }
+            = new List<Ac322DocumentAnnex>();
     }
 }

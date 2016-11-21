@@ -232,6 +232,7 @@
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322AnnexDomainModelBuilder.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
@@ -253,13 +254,13 @@
     <Compile Include="Models\DistributionLists\NewDistributionListViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
-    <Compile Include="Models\Ac322\Ac322ReferencePartialViewModel.cs" />
-    <Compile Include="Models\Ac322\Ac322ReferencePartialItemViewModel.cs" />
+    <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialViewModel.cs" />
+    <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialItemViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
-    <Compile Include="Models\Ac322\DeleteAc322ReferenceViewModel.cs" />
-    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceDomainModelBuilder.cs" />
-    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceViewModel.cs" />
-    <Compile Include="Models\Ac322\NewAc322ReferenceModal\NewAc322ReferenceViewModelBuilder.cs" />
+    <Compile Include="Models\Ac322\DeleteAc322DocumentAttachmentViewModel.cs" />
+    <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
+    <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
+    <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
@@ -1168,6 +1169,9 @@
     <Content Include="Views\Ac322\_Ac322ReferencePanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322ReferenceModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Ac322\_Ac322AnnexPanelPartial.cshtml" />
+    <Content Include="Views\Ac322\_DeleteAc322AnnexModal.cshtml" />
+    <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

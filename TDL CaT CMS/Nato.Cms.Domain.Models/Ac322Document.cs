@@ -235,6 +235,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new annex being added to
+        /// <see cref="Annexes"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        public int GetNextAnnexPosition()
+        {
+            var nextAnnexPosition = StartingAttachmentPosition;
+
+            if (Annexes.Any())
+            {
+                nextAnnexPosition = Annexes.Max(ac322DocumentAnnex => ac322DocumentAnnex.Position) + 1;
+            }
+
+            return nextAnnexPosition;
+        }
+
+        /// <summary>
         /// Generates a formatted action officer.
         /// </summary>
         /// <param name="actionOfficer">Action officer to format.</param>
