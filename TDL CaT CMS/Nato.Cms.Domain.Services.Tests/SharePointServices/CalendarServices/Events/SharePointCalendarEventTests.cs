@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
             var user = UserModels.GetValidUser();
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Leave);
 
-            Assert.AreEqual(user.FullName, natoUserCalendarEvent.Author);
+            Assert.AreEqual(user.DisplayName, natoUserCalendarEvent.Author);
         }
 
         /// <summary>

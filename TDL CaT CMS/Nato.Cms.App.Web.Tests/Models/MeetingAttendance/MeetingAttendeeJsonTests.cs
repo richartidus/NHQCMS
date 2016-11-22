@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 
             var json = new MeetingAttendeeJson(user);
 
-            Assert.AreEqual(user.FullName, json.AttendeeName);
+            Assert.AreEqual(user.DisplayName, json.AttendeeName);
         }
 
         /// <summary>

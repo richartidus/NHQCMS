@@ -246,6 +246,7 @@
     <Compile Include="Models\Calendar\UpdateCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
+    <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
@@ -1186,6 +1187,7 @@
     <Content Include="Views\MeetingDocumentAssociation\_Presentation.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_PaperDetails.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_ChangeProposal.cshtml" />
+    <Content Include="Views\Calendar\_ViewMeetingCalendarEventModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

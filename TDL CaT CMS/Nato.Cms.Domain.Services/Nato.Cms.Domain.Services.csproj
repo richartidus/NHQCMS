@@ -271,6 +271,7 @@
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventType.cs" />
     <Compile Include="SharePointServices\CalendarServices\Exceptions\CalendarEventNotFoundException.cs" />
     <Compile Include="SharePointServices\CalendarServices\Exceptions\CalendarAccessDeniedException.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\Extensions\MeetingAttendanceStatusExtensions.cs" />
     <Compile Include="SharePointServices\CalendarServices\Handlers\ICalendarHandler.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\ICalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\ICalendarService.cs" />
