@@ -167,27 +167,58 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireNotAuthenticated]
         public ActionResult CreateFromEmailVerification(string token)
         {
-            if (!CheckCreationTokenFormat(token))
+            var result = default(ActionResult);
+
+            // Check we have a valid token format.
+            if (CheckCreationTokenFormat(token) == false)
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            else
+            {
+                // Check a user exists with the provided token.
+                var creatingUser = GetRepository<User>()
+                    .Get(user => user.CreationToken == token)
+                    .SingleOrDefault();
+                if (creatingUser == null)
+                {
+                    result = HttpNotFound();
+                }
+                else
+                {
+                    // Setup default view.
+                    var model = new CreateAccountViewModel
+                    {
+                        CreationToken = token,
+                        UserName = creatingUser.Email
+                    };
+                    result = View("CreateFromEmailVerification", model);
+
+                    // Does an extranet account already exist for the user?
+                    var existingUser = _membershipService.GetUser(creatingUser.Email);
+                    if (existingUser != null)
+                    {
+                        try
+                        {
+                            var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, creatingUser);
+                            membershipUserHelper.AssociateToExistingUser();
+
+                            // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
+                            SharePointAdmin.AddUserToSiteAsOwner(creatingUser.Email);
+
+                            TempData["CreateAccountSuccess"] = true;
+                            result = RedirectToAction("LogIn", "User");
+                        }
+                        catch (Exception ex)
+                        {
+                            Logger.LogUnhandledException(ex);
+                            ModelState.AddModelError(string.Empty, ex.Message);
+                        }
+                    }
+                }
             }
 
-            var creatingUser = GetRepository<User>()
-                .Get(user => user.CreationToken == token)
-                .SingleOrDefault();
-
-            if (creatingUser == null)
-            {
-                return HttpNotFound();
-            }
-
-            var model = new CreateAccountViewModel
-            {
-                CreationToken = token,
-                UserName = creatingUser.Email
-            };
-
-            return View("CreateFromEmailVerification", model);
+            return result;
         }
 
         /// <summary>
