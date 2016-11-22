@@ -246,6 +246,7 @@
     <Compile Include="Models\Calendar\UpdateCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
+    <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
