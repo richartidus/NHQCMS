@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
                 throw new ArgumentNullException(nameof(user), "Meeting cannot be null.");
             }
 
-            AttendeeName = user.FullName;
+            AttendeeName = user.DisplayName;
             Nation = $"{user.Nationality.Abbreviation}";
             MilitaryService = user.MilitaryService?.Abbreviation ?? "N/A";
             Organisation = GetOrganisation(user);
