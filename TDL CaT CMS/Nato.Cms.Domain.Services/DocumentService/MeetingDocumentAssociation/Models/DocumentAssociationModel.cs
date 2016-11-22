@@ -1,0 +1,22 @@
+﻿using System.Web;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Models;
+
+namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models
+{
+    /// <summary>
+    /// Model for document association.
+    /// </summary>
+    public class DocumentAssociationModel : DocumentModel
+    {
+        /// <summary>
+        /// Gets or sets the File that is being associated.
+        /// </summary>
+        public HttpPostedFileBase File { get; set; }
+
+        /// <summary>
+        /// Gets or sets the type of the file.
+        /// </summary>
+        public DocumentType DocumentType { get; set; }
+    }
+}
