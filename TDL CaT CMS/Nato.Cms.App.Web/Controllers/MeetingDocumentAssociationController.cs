@@ -15,6 +15,9 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation;
+using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
+using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -34,6 +37,21 @@ namespace Nato.Cms.App.Web.Controllers
         private IPermissionChecker _permissionChecker;
 
         /// <summary>
+        /// Service for association of a <see cref="Document"/> with a <see cref="Meeting"/>.
+        /// </summary>
+        private MeetingDocumentAssociationService _meetingDocumentAssociationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Document"/> entities.
+        /// </summary>
+        private DocumentsService _documentService;
+
+        /// <summary>
+        /// Service for interaction with document revisions.
+        /// </summary>
+        private IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
@@ -50,6 +68,8 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
+            _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService);
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -186,7 +206,32 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext(), GetCurrentUser());
+
+            if (ModelState.IsValid)
+            {
+                var targetGroup = GetRepository<Group>().Get(viewModel.GroupId);
+                var targetMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId.Value);
+                var newDocumentId = default(int);
+
+                var paperModel = new DocumentAssociationModel
+                {
+                    Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
+                    Releasability = _releasabilityMembersHelper
+                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
+                    Author = GetCurrentUser(),
+                    Meeting = targetMeeting,
+                    TemplateType = viewModel.TemplateType,
+                    Title = viewModel.Title,
+                    File = viewModel.UploadedFile,
+                    DocumentType = GetRepository<DocumentType>().Get(viewModel.PaperDocumentTypeId)
+                };
+
+                service.AssociatePaperDocument(paperModel);
+            }
+
+            return result;
         }
 
         /// <summary>
