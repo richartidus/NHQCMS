@@ -4,6 +4,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Extensions;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
 {
@@ -32,6 +33,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             MeetingEndTime = meeting.End;
             AttendanceStatus = attendanceStatus;
             MeetingIsOpen = meeting.Status == MeetingStatus.Open;
+            AttendanceStatusDisplay = attendanceStatus.GetAttendanceStatusDisplayValue(meeting);
         }
 
         /// <summary>
@@ -77,28 +79,8 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         public MeetingAttendanceStatus AttendanceStatus { get; set; }
 
         /// <summary>
-        /// Gets the display value for the attendance status.
+        /// Gets or sets the display value for the attendance status.
         /// </summary>
-        public string AttendanceStatusDisplay => GetAttendanceStatusDisplayValue();
-
-        /// <summary>
-        /// Retrieve the display value for the attendance status.
-        /// </summary>
-        /// <returns>The display value for the attendance status.</returns>
-        private string GetAttendanceStatusDisplayValue()
-        {
-            var displayValue = string.Empty;
-
-            if (AttendanceStatus == MeetingAttendanceStatus.Going)
-            {
-                displayValue = MeetingIsOpen ? "Attending" : "Attended";
-            }
-            else
-            {
-                displayValue = MeetingIsOpen ? "Not Attending" : "Not Attended";
-            }
-
-            return displayValue;
-        }
+        public string AttendanceStatusDisplay { get; set; }
     }
 }
