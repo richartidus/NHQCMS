@@ -1,7 +1,9 @@
 ﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
@@ -18,9 +20,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         private NewRecordActionItemViewModel _viewModel;
 
         /// <summary>
-        /// <see cref="ReportAgendaItem"/> the item is being raised against.
+        /// <see cref="RecordAgendaItem"/> the item is being raised against.
         /// </summary>
-        private ReportAgendaItem _reportAgendaItem;
+        private RecordAgendaItem _recordAgendaItem;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NewRecordActionItemViewModelBuilder"/> class.
@@ -34,20 +36,20 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the <see cref="Meeting"/> that the <see cref="RecordActionItem"/> will be associated with.
         /// </summary>
-        protected override Meeting Meeting => _reportAgendaItem.Report_Section_Header.Report.Meeting;
+        protected override Meeting Meeting => _recordAgendaItem.RecordSectionHeader.Record.Meeting;
 
         /// <summary>
-        /// Sets the <see cref="ReportAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
+        /// Sets the <see cref="RecordAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
         /// </summary>
-        /// <param name="reportAgendaItem"><see cref="ReportAgendaItem"/> being raised against.</param>
+        /// <param name="recordAgendaItem"><see cref="RecordAgendaItem"/> being raised against.</param>
         /// <returns>This builder.</returns>
         /// <remarks>
         /// Setting the agenda item is optional if using <see cref="SetViewModel"/> (it will be set using the value of
-        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/>).
+        /// <see cref="NewRecordActionItemViewModel.RecordAgendaItemId"/>).
         /// </remarks>
-        public NewRecordActionItemViewModelBuilder SetReportAgendaItem(ReportAgendaItem reportAgendaItem)
+        public NewRecordActionItemViewModelBuilder SetRecordAgendaItem(RecordAgendaItem recordAgendaItem)
         {
-            _reportAgendaItem = reportAgendaItem;
+            _recordAgendaItem = recordAgendaItem;
             return this;
         }
 
@@ -60,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public NewRecordActionItemViewModelBuilder SetViewModel(NewRecordActionItemViewModel viewModel)
         {
             _viewModel = viewModel;
-            SetReportAgendaItem(UnitOfWork.GetRepository<ReportAgendaItem>().Get(_viewModel.ReportAgendaItemId));
+            SetRecordAgendaItem(UnitOfWork.GetRepository<RecordAgendaItem>().Get(_viewModel.RecordAgendaItemId));
 
             return this;
         }
@@ -79,7 +81,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 _viewModel = new NewRecordActionItemViewModel();
             }
 
-            _viewModel.ReportAgendaItemId = _reportAgendaItem.Id;
+            _viewModel.RecordAgendaItemId = _recordAgendaItem.Id;
+            _viewModel.AvailableRecordActions = new SelectList(_recordAgendaItem.RecordActions, "Id", "Description");
             PopulateActionees();
 
             return _viewModel;
@@ -108,11 +111,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         private void Validate()
         {
-            if (_reportAgendaItem == null)
+            if (_recordAgendaItem == null)
             {
                 throw new BuilderException(
-                    $"{nameof(SetReportAgendaItem)} not called or set to null.",
-                    nameof(SetReportAgendaItem));
+                    $"{nameof(SetRecordAgendaItem)} not called or set to null.",
+                    nameof(SetRecordAgendaItem));
             }
         }
     }

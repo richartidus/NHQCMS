@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
             var expectedString =
-                $"{actionItem.AgendaItem.Section_Header.Agenda.Meeting.Number:D2}/{actionItem.Number:D2}";
+                $"{actionItem.AgendaAgendaItem.AgendaSectionHeader.Agenda.Meeting.Number:D2}/{actionItem.Number:D2}";
 
             var formattedNumber = actionItem.FormattedNumber;
 
@@ -30,17 +30,17 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="AgendaActionItem.AgendaItem"/> stores if a valid value is provided.
+        /// Ensures that <see cref="AgendaActionItem.AgendaAgendaItem"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void AgendaItem_Valid_Stores()
         {
             var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
-            var expectedAgendaItem = AgendaItemModels.GetValidAgendaItem();
+            var expectedAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
 
-            actionItem.AgendaItem = expectedAgendaItem;
+            actionItem.AgendaAgendaItem = expectedAgendaItem;
 
-            Assert.AreEqual(expectedAgendaItem, actionItem.AgendaItem);
+            Assert.AreEqual(expectedAgendaItem, actionItem.AgendaAgendaItem);
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
 
             // Assign the meeting a report so it is in an invalid state.
-            actionItem.Meeting.RecordOfMeeting = ReportModels.GetValidReport();
+            actionItem.Meeting.RecordOfMeeting = RecordModels.GetValidRecord();
 
             Assert.IsFalse(actionItem.AcceptingResponses);
         }

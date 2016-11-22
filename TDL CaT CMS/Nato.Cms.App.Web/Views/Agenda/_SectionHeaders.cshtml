@@ -98,7 +98,7 @@
         <div class="form-group">
             <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
             <div class="col-sm-10">
-                <input class="form-control" id="positionInAgenda" value="{{Old-Agenda-Position}}">
+                <input class="form-control" id="positionInAgenda" value="{{Old-Agenda-Position}}" readonly>
             </div>
         </div>
 
@@ -131,7 +131,7 @@
         <div class="form-group">
             <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
             <div class="col-sm-10">
-                <input class="form-control" id="Add_positionInAgenda" placeholder="Enter Agenda Position Here">
+                <input class="form-control" id="Add_positionInAgenda" readonly>
             </div>
         </div>
     </form>
@@ -170,11 +170,14 @@
             $("#EditSection").hide();
             $('#AddSectionHeader').show();
             DisplayAddSectionElement();
+            $('#SectionHeaderButtonSave').prop("disabled", true);
             $("#Add_sectionTitle").focus();
 
             $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda", new { id = Model.MeetingId })', function(response) {
                 $("#Add_positionInAgenda").val(response.Position);
                 $("#Add_sectionTitle").focus();
+
+                $('#SectionHeaderButtonSave').prop("disabled", false);
             });
         });
 

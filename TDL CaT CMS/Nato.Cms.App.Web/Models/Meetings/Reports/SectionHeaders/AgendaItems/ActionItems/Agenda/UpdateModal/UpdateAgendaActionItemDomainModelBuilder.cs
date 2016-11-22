@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         private void PopulateProperties()
         {
-            _agendaActionItem.Action = _viewModel.Action;
+            _agendaActionItem.Description = _viewModel.Description;
             _agendaActionItem.Deadline = _viewModel.Deadline.Value;
             _agendaActionItem.SilentProcedure = _viewModel.SilentProcedure;
         }

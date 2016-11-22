@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
             Property(actionItem => actionItem.Number)
                 .IsRequired();
 
-            Property(actionItem => actionItem.Action)
+            Property(actionItem => actionItem.Description)
                 .IsRequired();
 
             // Set precision to 0 since milliseconds aren't used.

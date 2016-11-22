@@ -4,7 +4,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -29,18 +31,19 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var listOfReports = new List<Report>()
+            var record = new Record(1)
             {
-                new Report(1)
-                {
-                    Meeting = MeetingModels.GetValidMeeting(8)
-                }
+                Meeting = MeetingModels.GetValidMeeting(8)
             };
-            var listOfReportSectionHeaders = new List<ReportSectionHeader>
+            var listOfReports = new List<Record>()
             {
-                new ReportSectionHeader(2)
+               record
+            };
+            var listOfReportSectionHeaders = new List<RecordSectionHeader>
+            {
+                new RecordSectionHeader(2)
                 {
-                    ReportId = 1,
+                    Record = record,
                     Name = "Section Header",
                     Position = 2
                 }
@@ -51,11 +54,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             // Mock items within the Facade.
             var mockReportRepository =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Report>, Report>(
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Record>, Record>(
                     listOfReports);
             var mockReportSectionHeader =
                 RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(
+                    .GetMockedRepositoryWithSamples<GenericRepository<RecordSectionHeader>, RecordSectionHeader>(
                         listOfReportSectionHeaders);
             mockFacade.RegisterMockRepository(mockReportRepository.Object);
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
@@ -66,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
             var expected =
-                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"ReportId\":0,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportAgendaItem\":null}]";
+                "[{\"Id\":2,\"Name\":\"Section Header\",\"Position\":2,\"AllDiscussed\":true,\"ReportId\":0,\"NextAgenda\":true}]";
 
             Assert.AreEqual(expected, actual);
         }
@@ -100,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Is_Able_To_Add_Report_Section_Header()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 Name = "Example View Model",
                 Position = 1,
@@ -126,13 +129,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Add_Report_Returns_Exception_Message_On_Null_Name()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 Position = 1,
                 ReportId = 2
             };
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
+            var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
                 mockFacade,
@@ -150,7 +153,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Add_Report_Returns_Exception_Message_On_Blank_Name()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 Name = " ",
                 Position = 1,
@@ -169,38 +172,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// The system should not save a title that is longer than 256 characters. Instead, it should return an error.
-        /// </summary>
-        [TestMethod]
-        public void Report_Add_Report_Returns_Exception_Message_On_Large_Name()
-        {
-            var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
-            {
-                // There are 257 "i" here...
-                Name =
-                    "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
-                Position = 1,
-                ReportId = 2
-            };
-
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            mockFacade.DefaultValue = DefaultValue.Mock;
-            var mockFacadeMocker = mockFacade.Object;
-
-            var expected =
-                "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-
-            var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
-
-            Assert.AreEqual(expected, actual);
-        }
-
-        /// <summary>
         /// The system should accept Names that are longer than 256 providing that the extra length
         /// is the white space at the start and end which is trimmed off.
         /// </summary>
@@ -208,7 +179,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Report_Add_Report_Trims_String_Before_Trying_To_Save()
         {
             var json = new JavaScriptSerializer();
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel
             {
                 // There are 255 i's here but with 3 spaces at the start and end.
                 Name =
@@ -240,39 +211,43 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var json = new JavaScriptSerializer();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var listOfReportAgendaItems = new List<ReportAgendaItem>
+
+            var recordSectionHeader = new RecordSectionHeader(2)
             {
-                new ReportAgendaItem(3)
-                {
-                    ReportSectionHeaderId = 2,
-                    Position = 1,
-                    Name = "Agenda Item"
-                }
+                Name = "Section Header",
+                Position = 2
             };
-            var listOfReportSectionHeaders = new List<ReportSectionHeader>
+            var listOfReportSectionHeaders = new List<RecordSectionHeader>
             {
-                new ReportSectionHeader(2)
+                recordSectionHeader
+            };
+
+            var listOfRecordAgendaItems = new List<RecordAgendaItem>
+            {
+                new RecordAgendaItem(3)
                 {
-                    Name = "Section Header",
-                    Position = 2,
+                    RecordSectionHeader = recordSectionHeader,
+                    Position = 1,
+                    Name = "Agenda Item",
+                    State = AgendaItemElementState.Closed
                 }
             };
 
             // This must be the same as the id within the mockReportRepository.
-            var reportSectionHeaderViewModel = new ReportSectionHeaderViewModel { Id = 2 };
+            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel { Id = 2 };
 
             // Mock items within the Facade.
             var mockReportSectionHeader =
                 RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportSectionHeader>, ReportSectionHeader>(
+                    .GetMockedRepositoryWithSamples<GenericRepository<RecordSectionHeader>, RecordSectionHeader>(
                         listOfReportSectionHeaders);
-            var mockReportAgendaItems =
+            var mockRecordAgendaItems =
                 RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<ReportAgendaItem>, ReportAgendaItem>(
-                        listOfReportAgendaItems);
+                    .GetMockedRepositoryWithSamples<GenericRepository<RecordAgendaItem>, RecordAgendaItem>(
+                        listOfRecordAgendaItems);
 
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
-            mockFacade.RegisterMockRepository(mockReportAgendaItems.Object);
+            mockFacade.RegisterMockRepository(mockRecordAgendaItems.Object);
             var controller = new ReportController(
                 MockObject.Get<ILogger>(),
                 mockFacade.Object,
@@ -280,7 +255,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var actual = json.Serialize(controller.GetAgendaItems(reportSectionHeaderViewModel).Data);
             var expected =
-                "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"SectionHeaderId\":2,\"IsDeleted\":false,\"NextAgenda\":false,\"ReportReference\":null,\"ReportActions\":null}]";
+                "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"AllDiscussed\":true,\"SectionHeaderId\":2,\"NextAgenda\":false}]";
 
             Assert.AreEqual(expected, actual);
         }

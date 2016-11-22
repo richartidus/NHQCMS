@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
             var expectedString =
-                $"{actionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Number:D2}/{actionItem.Number:D2}";
+                $"{actionItem.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Number:D2}/{actionItem.Number:D2}";
 
             var formattedNumber = actionItem.FormattedNumber;
 
@@ -29,17 +29,17 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItem.ReportAgendaItem"/> stores if a valid value is provided.
+        /// Ensures that <see cref="RecordActionItem.RecordAgendaItem"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
-        public void ReportAgendaItem_Valid_Stores()
+        public void RecordAgendaItem_Valid_Stores()
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var expectedAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
 
-            actionItem.ReportAgendaItem = expectedAgendaItem;
+            actionItem.RecordAgendaItem = expectedAgendaItem;
 
-            Assert.AreEqual(expectedAgendaItem, actionItem.ReportAgendaItem);
+            Assert.AreEqual(expectedAgendaItem, actionItem.RecordAgendaItem);
         }
 
         /// <summary>
@@ -69,32 +69,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItem.Status"/> defaults to <see cref="DiscussionStatus.NotDiscussed"/>
-        /// for a new item.
-        /// </summary>
-        [TestMethod]
-        public void Status_NewActionItem_NotDiscussed()
-        {
-            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            Assert.AreEqual(DiscussionStatus.NotDiscussed, actionItem.Status);
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="RecordActionItem.Status"/> stores if a valid value is provided.
-        /// </summary>
-        [TestMethod]
-        public void Status_Valid_Stores()
-        {
-            const DiscussionStatus expectedStatus = DiscussionStatus.Discussed;
-            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            actionItem.Status = expectedStatus;
-
-            Assert.AreEqual(expectedStatus, actionItem.Status);
-        }
-
-        /// <summary>
         /// Ensures <see cref="RecordActionItem.AcceptingResponses"/> returns true if the action item is in a state where
         /// it can accept responses.
         /// </summary>
@@ -104,9 +78,8 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Get a mock action item to test against.
             var actionItemMock = RecordActionItemModels.GetValidRecordActionItem();
 
-            // Ensure the action item is in a state where it can accept responses (not discussed, before deadline and
+            // Ensure the action item is in a state where it can accept responses (open, before deadline and
             // has open meeting).
-            actionItemMock.Status = DiscussionStatus.NotDiscussed;
             actionItemMock.Deadline = DateTimeOffset.UtcNow.AddDays(1);
 
             // Assert returns correct value.
@@ -140,60 +113,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             actionItem.Deadline = DateTimeOffset.UtcNow.AddHours(-1);
 
             Assert.IsFalse(actionItem.AcceptingResponses);
-        }
-
-        /// <summary>
-        /// Ensures <see cref="RecordActionItem.Discussed"/> returns true when <see cref="RecordActionItem.Status"/>
-        /// is set to <see cref="DiscussionStatus.Discussed"/>.
-        /// </summary>
-        [TestMethod]
-        public void Discussed_Discussed_True()
-        {
-            // Arrange.
-            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            // Act.
-            recordActionItem.Status = DiscussionStatus.Discussed;
-            var actual = recordActionItem.Discussed;
-
-            // Assert.
-            Assert.IsTrue(actual);
-        }
-
-        /// <summary>
-        /// Ensures <see cref="RecordActionItem.Discussed"/> returns false when <see cref="RecordActionItem.Status"/>
-        /// is set to <see cref="DiscussionStatus.NotDiscussed"/>.
-        /// </summary>
-        [TestMethod]
-        public void Discussed_NotDiscussed_False()
-        {
-            // Arrange.
-            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            // Act.
-            recordActionItem.Status = DiscussionStatus.NotDiscussed;
-            var actual = recordActionItem.Discussed;
-
-            // Assert.
-            Assert.IsFalse(actual);
-        }
-
-        /// <summary>
-        /// Ensures <see cref="RecordActionItem.Discussed"/> returns false when <see cref="RecordActionItem.Status"/>
-        /// is set to <see cref="DiscussionStatus.ToBeRevisited"/>.
-        /// </summary>
-        [TestMethod]
-        public void Discussed_ToBeRevisited_False()
-        {
-            // Arrange.
-            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            // Act.
-            recordActionItem.Status = DiscussionStatus.ToBeRevisited;
-            var actual = recordActionItem.Discussed;
-
-            // Assert.
-            Assert.IsFalse(actual);
         }
     }
 }

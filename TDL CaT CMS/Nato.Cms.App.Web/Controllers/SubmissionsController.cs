@@ -6,9 +6,10 @@ using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Meetings;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -45,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Meetings =
                     meetings.Select(
                         m =>
-                            modelConverter.ConvertToViewModel(m, GetRepository<Report>().Get(r => r.Meeting.Id == m.Id)));
+                            modelConverter.ConvertToViewModel(m, GetRepository<Record>().Get(r => r.Meeting.Id == m.Id)));
                 view = View(model);
             }
             catch (EntityNotFoundException)

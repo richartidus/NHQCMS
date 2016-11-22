@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the position of the Action within the <see cref="AgendaItem"/>.
+        /// Gets or sets the position of the Action within the <see cref="AgendaAgendaItem"/>.
         /// </summary>
         public int Position
         {

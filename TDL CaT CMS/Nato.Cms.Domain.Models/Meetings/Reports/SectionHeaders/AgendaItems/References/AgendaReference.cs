@@ -25,12 +25,12 @@
         /// <summary>
         /// Gets the <see cref="Meeting"/> the reference was added to.
         /// </summary>
-        public override Meeting Meeting => AgendaAgendaItem.Section_Header.Agenda.Meeting;
+        public override Meeting Meeting => AgendaAgendaItem.AgendaSectionHeader.Agenda.Meeting;
 
         /// <summary>
-        /// Gets or sets the <see cref="AgendaItem"/> the reference was added to.
+        /// Gets or sets the <see cref="AgendaItems.AgendaAgendaItem"/> the reference was added to.
         /// </summary>
-        public virtual AgendaItem AgendaAgendaItem { get; set; }
+        public virtual AgendaAgendaItem AgendaAgendaItem { get; set; }
 
         /// <summary>
         /// Gets the positional context (<see cref="AgendaAgendaItem"/>) the reference belongs to.

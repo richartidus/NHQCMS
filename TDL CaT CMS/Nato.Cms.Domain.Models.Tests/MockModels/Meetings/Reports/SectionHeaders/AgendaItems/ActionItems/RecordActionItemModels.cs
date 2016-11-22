@@ -1,5 +1,4 @@
 ﻿using System;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
@@ -20,8 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             {
                 Number = 1,
                 Deadline = DateTimeOffset.UtcNow.AddDays(7),
-                Status = DiscussionStatus.NotDiscussed,
-                ReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
+                RecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem(),
                 IncludeAllActionees = true
             };
         }

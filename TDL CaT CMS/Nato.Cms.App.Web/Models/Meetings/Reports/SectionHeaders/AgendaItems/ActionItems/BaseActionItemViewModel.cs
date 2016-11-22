@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets the description of the action for the item.
         /// </summary>
         [Required]
-        public string Action { get; set; }
+        public string Description { get; set; }
 
         /// <summary>
         /// Gets or sets the date and time the item must be completed by.

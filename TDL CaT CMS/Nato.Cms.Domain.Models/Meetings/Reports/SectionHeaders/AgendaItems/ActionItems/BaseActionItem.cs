@@ -12,9 +12,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     public abstract class BaseActionItem : BaseAgendaItemElement<BaseActionItem>
     {
         /// <summary>
-        /// Member variable for <see cref="Action"/>.
+        /// Member variable for <see cref="Description"/>.
         /// </summary>
-        private string _action;
+        private string _description;
 
         /// <summary>
         /// Member variable for <see cref="Deadline"/>.
@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the number of this item within the <see cref="Report"/> of <see cref="GetMeetingRaisedAt"/>.
+        /// Gets or sets the number of this item within the <see cref="Record"/> of <see cref="GetMeetingRaisedAt"/>.
         /// </summary>
         public int Number { get; set; }
 
@@ -62,11 +62,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the description of the action to be taken.
         /// </summary>
-        public string Action
+        public string Description
         {
             get
             {
-                return _action;
+                return _description;
             }
 
             set
@@ -74,11 +74,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                 // Ensure a non-blank value has been provided.
                 if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentException($"{nameof(Action)} cannot be empty.", nameof(Action));
+                    throw new ArgumentException($"{nameof(Description)} cannot be empty.", nameof(Description));
                 }
 
                 // Trim any white-space and store the value.
-                _action = value.Trim();
+                _description = value.Trim();
             }
         }
 

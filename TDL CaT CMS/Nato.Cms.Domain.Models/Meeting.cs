@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
@@ -158,9 +159,9 @@ namespace Nato.Cms.Domain.Models
         public virtual Agenda Agenda { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Report"/> for the meeting.
+        /// Gets or sets the <see cref="Record"/> for the meeting.
         /// </summary>
-        public virtual Report RecordOfMeeting { get; set; }
+        public virtual Record RecordOfMeeting { get; set; }
 
         /// <summary>
         /// Gets the previous meeting.

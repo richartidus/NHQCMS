@@ -17,7 +17,7 @@ else
         <thead>
         <tr>
             <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().FormattedNumber)</th>
-            <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().Action)</th>
+            <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().Description)</th>
             <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().Deadline)</th>
             <th>@Html.DisplayNameFor(model => model.AgendaActionItems.First().SilentProcedure)</th>
             <th></th>
@@ -29,7 +29,7 @@ else
             {
                 <tr>
                     <td>@Html.DisplayFor(model => agendaActionItem.FormattedNumber)</td>
-                    <td>@Html.DisplayFor(model => agendaActionItem.Action)</td>
+                    <td>@Html.DisplayFor(model => agendaActionItem.Description)</td>
                     <td>@Html.DisplayFor(model => agendaActionItem.Deadline)</td>
                     <td>@Html.DisplayFor(model => agendaActionItem.SilentProcedure)</td>
                     <td class="text-right">
@@ -40,13 +40,6 @@ else
                             "Agenda",
                             new { id = agendaActionItem.Id },
                             new { @class = "btn btn-default" })
-                        @Ajax.ModalLink(
-                            "Delete",
-                            "Delete Action Item",
-                            "DeleteAgendaActionItemModal",
-                            "Agenda",
-                            new { id = agendaActionItem.Id },
-                            new { @class = "btn btn-danger" })
                     </td>
                 </tr>
             }

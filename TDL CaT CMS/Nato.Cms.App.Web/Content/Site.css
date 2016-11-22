@@ -350,6 +350,10 @@ input[type="checkbox"].input-validation-error {
         max-height: 500px;
     }
 
+#ajaxModalContent .modal-body {
+    max-height: calc(100vh - 230px);
+}
+
 .theColourRed {
     color: red;
 }

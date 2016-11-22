@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions
@@ -19,8 +20,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             {
                 Position = 1,
                 Description = "Test Action",
-                Comments = "This is a test action with a meeting comment.",
-                ReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
+                RecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem(),
+                Comments = new List<RecordActionComment> { new RecordActionComment { Comment = "This is a test action with a meeting comment." } },
                 Status = DiscussionStatus.NotDiscussed
             };
         }

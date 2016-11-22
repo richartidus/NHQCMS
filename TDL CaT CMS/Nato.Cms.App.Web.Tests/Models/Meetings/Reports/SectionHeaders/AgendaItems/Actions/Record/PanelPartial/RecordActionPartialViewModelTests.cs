@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
     {
         /// <summary>
         /// Ensures the constructor of <see cref="RecordActionPartialViewModel"/> throws if a null
-        /// <see cref="ReportAgendaItem"/> is provided.
+        /// <see cref="RecordAgendaItem"/> is provided.
         /// </summary>
         [TestMethod]
         public void Constructor_NullRecordAgendaItem_Throws()
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_Valid_SetsRecordAgendaItemId()
         {
             const int expectedId = 99999;
-            var validRecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(expectedId);
+            var validRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem(expectedId);
 
             var viewModel = new RecordActionPartialViewModel(validRecordAgendaItem);
 
@@ -57,8 +57,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_NoRecordActions_SetsEmptyList()
         {
             // Get a record agenda item and ensure it has no actions for the test.
-            var validRecordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            validRecordAgendaItem.ReportActions = new List<RecordAction>();
+            var validRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            validRecordAgendaItem.RecordActions = new List<RecordAction>();
 
             // Build the view model.
             var viewModel = new RecordActionPartialViewModel(validRecordAgendaItem);
@@ -77,8 +77,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             const int expectedRecordActionId = 99999;
 
-            var recordAgendaItemWithActions = ReportAgendaItemModels.GetValidReportAgendaItem();
-            recordAgendaItemWithActions.ReportActions = new List<RecordAction>
+            var recordAgendaItemWithActions = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItemWithActions.RecordActions = new List<RecordAction>
             {
                 RecordActionModels.GetValidRecordAction(expectedRecordActionId)
             };
@@ -103,8 +103,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             actionB.Position = 1;
 
             // Add the actions to the item, ensuring the order is still wrong.
-            var recordAgendaItemWithActions = ReportAgendaItemModels.GetValidReportAgendaItem();
-            recordAgendaItemWithActions.ReportActions = new List<RecordAction> { actionA, actionB };
+            var recordAgendaItemWithActions = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItemWithActions.RecordActions = new List<RecordAction> { actionA, actionB };
 
             // Create the view model.
             var viewModel = new RecordActionPartialViewModel(recordAgendaItemWithActions);

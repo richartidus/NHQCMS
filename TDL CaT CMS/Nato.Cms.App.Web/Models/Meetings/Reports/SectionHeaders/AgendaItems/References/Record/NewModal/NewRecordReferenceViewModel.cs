@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal
@@ -13,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
     public class NewRecordReferenceViewModel
     {
         /// <summary>
-        /// Gets or sets the ID of the <see cref="ReportAgendaItem"/> that the reference will be raised against.
+        /// Gets or sets the ID of the <see cref="RecordAgendaItem"/> that the reference will be raised against.
         /// </summary>
         [Required]
         public int RecordAgendaItemId { get; set; }

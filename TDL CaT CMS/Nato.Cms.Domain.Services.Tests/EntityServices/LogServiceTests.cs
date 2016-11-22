@@ -5,13 +5,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
@@ -131,11 +131,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             var entriesAreCorrectTime = entries.All(entry => entry.Time > query.FromDate
             && entry.Time < query.ToDate);
-            var entriesAreCorrectDate = entries.All(entry => entry.Time.Date == query.FromDate.Date);
             var entriesAreCorrectLogTypes = entries.All(entry => query.LogTypes.Contains(entry.LogType));
 
             Assert.IsTrue(entries.Count() == 4);
-            Assert.IsTrue(entriesAreCorrectDate);
             Assert.IsTrue(entriesAreCorrectTime);
             Assert.IsTrue(entriesAreCorrectLogTypes);
         }

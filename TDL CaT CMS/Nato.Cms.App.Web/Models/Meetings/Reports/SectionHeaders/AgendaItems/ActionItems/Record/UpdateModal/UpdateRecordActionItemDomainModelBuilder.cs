@@ -3,6 +3,7 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -101,7 +102,13 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         private void PopulateProperties()
         {
-            _recordActionItem.Action = _viewModel.Action;
+            // Add comment to record action if state is changed.
+            if (_recordActionItem.State != _viewModel.State)
+            {
+                _recordActionItem.RecordAction.Comments.Add(new RecordActionComment { RecordActionItem = _recordActionItem, RecordActionItemState = _viewModel.State });
+            }
+
+            _recordActionItem.Description = _viewModel.Description;
             _recordActionItem.Deadline = _viewModel.Deadline.Value;
             _recordActionItem.SilentProcedure = _viewModel.SilentProcedure;
             _recordActionItem.State = _viewModel.State;

@@ -8,61 +8,21 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <!--Modals-->
-<div class="modal fade" id="deleteAgendaItemModal">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Strike Through Action Item</h4>
-            </div>
-            <div class="modal-body">
-                <p><mark>Warning!</mark> Marking an Agenda Item as deleted will also mark all child elements as deleted!</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughAgendaItem">Strike Through</button>
-
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
-
-<div class="modal fade" id="deleteSectionHeaderModal">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Strike Through Section</h4>
-            </div>
-            <div class="modal-body">
-                <p><mark>Warning!</mark> Marking a Section as deleted will also mark all child elements as deleted!</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger" data-dismiss="modal" id="strikeThroughSectionHeader">Strike Through</button>
-
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
-<!--End Modlas-->
-
 <div class="modal fade" id="freeTextModal">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Free Text</h4>
+                <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body">
-                <span class="editable-wrap"><textarea class="editable-controls" rows="12" id="freeTextArea"></textarea></span>
-
-
+                <div class="form-group">
+                    <textarea class="form-control no-resize" rows="10" id="freeTextArea"></textarea>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Save</button>
-
+                <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Add Comment</button>
             </div>
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
@@ -89,10 +49,10 @@
 </script>
 <!--End templates for the Section Header-->
 <!--Template for the Agenda Item-->
-<script id="reportAgendaItemTemplate" type="application/html-template">
+<script id="recordAgendaItemTemplate" type="application/html-template">
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
 </script>
-<script id="reportAgendaItemMessageTemplate" type="application/html-template">
+<script id="recordAgendaItemMessageTemplate" type="application/html-template">
     <p class="text-warning">{{report-agenda-item-message}}</p>
 </script>
 <!--End Template for the Agenda Item-->
@@ -132,7 +92,6 @@
                         <select id="dropDownHeader" class="form-control ">
                             <!--{Populated by the reportSectionHeaderDropDownTemplate}-->
                         </select>
-                        <button id="sectionHeaderUnDeleteButton" class="btn btn-danger btn-xs">Un-Delete</button>
                     </form>
                 </div>
                 <div id="reportSectionHeaderButtons" class="pull-right">
@@ -148,7 +107,7 @@
                         <button type="button" class="close" id="addSectionHeaderCloseButton"><strong>×</strong></button>
                     </section>
                     <div id="sectionHeaderTitle">
-                        <h4><u>Add new Section:</u></h4>
+                        <h4><u>Add New Section:</u></h4>
                     </div>
 
                     <form id="addNewSectionHeaderForm" class="form-horizontal" role="form">
@@ -162,7 +121,7 @@
                         <div class="form-group">
                             <label for="newSectionTitlePosition" class="col-sm-2 control-label">Position in Report:</label>
                             <div class="col-sm-4">
-                                <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition">
+                                <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition" readonly>
                             </div>
                         </div>
 
@@ -203,7 +162,7 @@
                         <div class="form-group">
                             <label for="modifySectionHeaderPosition" class="col-sm-2 control-label">Position in Agenda:</label>
                             <div class="col-sm-10">
-                                <input id="modifySectionHeaderPosition" name="modifySectionHeaderPosition" class="form-control" placeholder="Enter Agenda Position" />
+                                <input id="modifySectionHeaderPosition" name="modifySectionHeaderPosition" class="form-control" readonly />
                             </div>
                         </div>
 
@@ -216,40 +175,38 @@
 
                     </form>
                     <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    @*<button class="btn btn-danger" id="deleteSectionHeader" data-toggle="modal" data-target="#deleteSectionHeaderModal">Delete</button>*@
                     <br>
                     <br>
                 </li>
             </ul>
 
             <div class="panel-footer" id="sectionHeaderFreeText">
-                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
+                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Add Comment</button>
             </div>
         </div>
         <!--End Section Header-->
         <!--======================================================================================-->
         <!--             Contains all the DOM elements to do with the Agenda Item.                -->
         <!------------------------------------------------------------------------------------------>
-        <div id="reportAgendaItem" class="panel panel-default panel-warning">
+        <div id="recordAgendaItem" class="panel panel-default panel-warning">
             <div class="panel-heading">
                 <h3 class="panel-title">Agenda Item</h3>
             </div>
             <div class="panel-body">
 
-                <div id="reportAgendaItemTitle">
-                    <!--{Populated by the reportAgendaItemTemplate}-->
+                <div id="recordAgendaItemTitle">
+                    <!--{Populated by the recordAgendaItemTemplate}-->
                 </div>
-                <div id="reportAgendaItemDropDown" class="pull-left" hidden>
+                <div id="recordAgendaItemDropDown" class="pull-left" hidden>
                     <form class="form-inline">
                         <select id="dropDownAgenda" class="form-control ">
-                            <!--{Populated by the reportAgendaItemDropDownTemplate}-->
+                            <!--{Populated by the recordAgendaItemDropDownTemplate}-->
                         </select>
-                        <button id="agendaItemUnDeleteButton" class="btn btn-danger btn-xs">Un-Delete</button>
                     </form>
                 </div>
-                <div id="reportAgendaItemButtons" class="pull-right">
-                    <button id="reportAgendaItemEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
-                    <button id="reportAgendaItemAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
+                <div id="recordAgendaItemButtons" class="pull-right">
+                    <button id="recordAgendaItemEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
+                    <button id="recordAgendaItemAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
                 </div>
             </div>
 
@@ -274,7 +231,7 @@
                         <div class="form-group">
                             <label for="newAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
                             <div class="col-sm-4">
-                                <input class="form-control" id="newAgendaItemPosition" name="newAgendaItemPosition">
+                                <input class="form-control" id="newAgendaItemPosition" name="newAgendaItemPosition" readonly>
                             </div>
                         </div>
 
@@ -316,7 +273,7 @@
                         <div class="form-group">
                             <label for="modifyAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
                             <div class="col-sm-8">
-                                <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" placeholder="Enter Agenda Item Position" />
+                                <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" readonly />
                             </div>
                         </div>
 
@@ -329,13 +286,12 @@
 
                     </form>
                     <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    @*<button class="btn btn-danger" id="deleteAgendaItem" data-toggle="modal" data-target="#deleteAgendaItemModal">Delete</button>*@
                     <br>
                     <br>
                 </li>
             </ul>
             <div class="panel-footer" id="agendaItemFreeText">
-                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item" data-toggle="modal" data-target="#freeTextModal">Insert meeting comments</button>
+                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item" data-toggle="modal" data-target="#freeTextModal">Add Comment</button>
             </div>
         </div>
         <!--End Agenda Item-->
@@ -386,9 +342,7 @@
 
         // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
-        $("#reportAgendaItem").hide();
-        $("#agendaItemUnDeleteButton").hide();
-        $("#sectionHeaderUnDeleteButton").hide();
+        $("#recordAgendaItem").hide();
 
         // [Generic Exception Message From Ajax]
         // The Response is passed, and the exception is extracted.
@@ -598,7 +552,7 @@
         // [Edit pop-up Agenda Item Show]
         // When the "Edit" button for Agenda Item is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
-        $("#reportAgendaItemEditButton").on('click', function () {
+        $("#recordAgendaItemEditButton").on('click', function () {
             $("#agendaItemAddAgenda").hide();
             $("#agendaItemEditAgenda").show();
             UpdateEditAgendaItemData();
@@ -651,7 +605,7 @@
         // It also ensures that the cursor is focused on the Section Header's title.
         function UpdateEditSectionHeaderData() {
             $("#editSectionHeaderTitle").empty();
-            var title = $("#dropDownHeader :selected").text();
+            var title = $("#dropDownHeader :selected").data("report-section-header-name");
             $("#editSectionHeaderTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifySectionHeaderTitle").val(title);
             $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
@@ -664,7 +618,7 @@
         // It also ensures that the cursor is focused on the Agenda Item's title.
         function UpdateEditAgendaItemData() {
             $("#editAgendaItemTitle").empty();
-            var title = $("#dropDownAgenda :selected").text();
+            var title = $("#dropDownAgenda :selected").data("report-agenda-item-name");
             $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
             $("#modifyAgendaItemTitle").val(title);
             $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
@@ -680,16 +634,37 @@
             $("#sectionHeaderAddSection").show();
             $("#sectionHeaderEditSection").hide();
             $("#newSectionTitle").focus();
+
+            $("#newSectionTitlePosition").val('');
+            $('#saveSectionHeader').prop("disabled", true);
+            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Report", new { id = Model.MeetingId })', function(response) {
+                $("#newSectionTitlePosition").val(response.Position);
+                $("#newSectionTitle").focus();
+
+                $('#saveSectionHeader').prop("disabled", false);
+            });
         });
 
         // [Add Agenda Item Show]
         // When the Section Header "Add" button is clicked, the "Edit" Section should be hidden and the
         // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
         // The button click event should be logged in the console window.
-        $("#reportAgendaItemAddButton").on('click', function () {
+        $("#recordAgendaItemAddButton").on('click', function () {
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").show();
             $("#newAgendaItem").focus();
+
+            $("#newAgendaItemPosition").val('');
+            $('#saveAgendaItem').prop("disabled", true);
+            var data = {
+                id: $('#dropDownHeader :selected').val()
+            };
+            $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Report")', data, function(response) {
+                $("#newAgendaItemPosition").val(response.Position);
+                $("#newAgendaItem").focus();
+
+                $('#saveAgendaItem').prop("disabled", false);
+            });
         });
 
         // [Section Header Drop Down Change]
@@ -702,7 +677,6 @@
             UpdateAgendaItemDropDown();
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").hide();
-            CheckSectionHeaderForCurrentlySelectedDeleted();
             $("#sectionHeaderFreeText .btn").attr("id", id);
         });
 
@@ -714,7 +688,6 @@
             loadRecordActionPanel();
             loadRecordActionItemPanel();
             UpdateEditAgendaItemData();
-            CheckAgendaForCurrentlySelectedDeleted();
             $("#agendaItemFreeText .btn").attr("id", id);
         });
 
@@ -740,10 +713,12 @@
                                 $("#updateSectionHeader").data("report-section-header-id", id);
                                 firstRun = true;
                             }
-                            if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-section-header-order', value.Position).data('report-section-header-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
+                            if (value.NextAgenda == false) {
+                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
+                            } else if (value.AllDiscussed) {
+                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
 
                             $("#dropDownHeader").append(option);
@@ -752,7 +727,6 @@
                             $("#dropDownHeader").val(currentlySelectedId);
                         }
                         UpdateAgendaItemDropDown();
-                        CheckSectionHeaderForCurrentlySelectedDeleted();
                     } else {
                         var message = "No Sections Found!";
                         SectionHeadersNonexistent(message);
@@ -787,10 +761,12 @@
                                 $("#updateAgendaItem").data("report-agenda-item-id", id);
                                 firstRun = true;
                             }
-                            if (value.IsDeleted) {
-                                var option = $('<option/>').val(value.Id).text("(Deleted) " + value.Name).data('report-agenda-item-order', value.Position).data('report-agenda-item-status', value.IsDeleted).data('next-agenda', value.NextAgenda);
+                            if (value.NextAgenda == false) {
+                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
+                            } else if (value.AllDiscussed) {
+                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
+                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
                             };
                             $("#dropDownAgenda").append(option);
                         });
@@ -803,7 +779,6 @@
                             $("#dropDownAgenda").val(currentlySelectedId);
 
                         }
-                        CheckAgendaForCurrentlySelectedDeleted();
                         loadRecordReferencePanel();
                         loadRecordActionPanel();
                         loadRecordActionItemPanel();
@@ -823,24 +798,6 @@
             });
         };
 
-        function CheckAgendaForCurrentlySelectedDeleted() {
-            if ($("#dropDownAgenda :selected").data("report-agenda-item-status")) {
-                //$("#agendaItemUnDeleteButton").show();
-            }
-            else {
-                $("#agendaItemUnDeleteButton").hide();
-            }
-        };
-
-        function CheckSectionHeaderForCurrentlySelectedDeleted() {
-            if ($("#dropDownHeader :selected").data("report-section-header-status")) {
-                //$("#sectionHeaderUnDeleteButton").show();
-            }
-            else {
-                $("#sectionHeaderUnDeleteButton").hide();
-            }
-        };
-
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers exist, then run this method to format the Section Header Section view.
         function SectionHeadersNonexistent(message) {
@@ -854,7 +811,7 @@
             var sectionHeaderMessage = templateMessage
                 .replace("{{report-section-header-message}}", message);
             $("#reportSectionHeaderTitle").append(sectionHeaderMessage);
-            $("#reportAgendaItem").attr("hidden", "hidden");
+            $("#recordAgendaItem").attr("hidden", "hidden");
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
@@ -866,38 +823,38 @@
             $("#reportSectionHeaderDropDown").removeAttr("hidden");
             $("#reportSectionHeaderTitle").empty();
             $("#dropDownHeader").empty();
-            $("#reportAgendaItem").removeAttr("hidden");
+            $("#recordAgendaItem").removeAttr("hidden");
 
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers exist, then run this method to format the Section Header Section view.
         function AgendaItemsNonexistent(message) {
-            $("#reportAgendaItem").show();
-            $("#reportAgendaItemTitle").empty();
+            $("#recordAgendaItem").show();
+            $("#recordAgendaItemTitle").empty();
             $("#dropDownAgenda").empty();
-            $("#reportAgendaItem").removeClass("panel-success");
-            $("#reportAgendaItem").addClass("panel-warning");
-            $("#reportAgendaItemEditButton").attr("disabled", "disabled");
-            $("#reportAgendaItemDropDown").attr("hidden");
-            var templateMessage = $("#reportAgendaItemMessageTemplate").clone().html();
+            $("#recordAgendaItem").removeClass("panel-success");
+            $("#recordAgendaItem").addClass("panel-warning");
+            $("#recordAgendaItemEditButton").attr("disabled", "disabled");
+            $("#recordAgendaItemDropDown").attr("hidden");
+            var templateMessage = $("#recordAgendaItemMessageTemplate").clone().html();
             var sectionHeaderMessage = templateMessage
                 .replace("{{report-agenda-item-message}}", message);
-            $("#reportAgendaItemTitle").append(sectionHeaderMessage);
-            $("#reportAgendaItem").attr("hidden", "hidden");
+            $("#recordAgendaItemTitle").append(sectionHeaderMessage);
+            $("#recordAgendaItem").attr("hidden", "hidden");
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
         // if Section Headers DO NOT exist, then run this method to format the Section Header Section view.
         function AgendaItemsExist() {
-            $("#reportAgendaItem").show();
-            $("#reportAgendaItem").removeClass("panel-warning");
-            $("#reportAgendaItem").addClass("panel-success");
-            $("#reportAgendaItemEditButton").removeAttr("disabled");
-            $("#reportAgendaItemDropDown").removeAttr("hidden");
-            $("#reportAgendaItemTitle").empty();
+            $("#recordAgendaItem").show();
+            $("#recordAgendaItem").removeClass("panel-warning");
+            $("#recordAgendaItem").addClass("panel-success");
+            $("#recordAgendaItemEditButton").removeAttr("disabled");
+            $("#recordAgendaItemDropDown").removeAttr("hidden");
+            $("#recordAgendaItemTitle").empty();
             $("#dropDownAgenda").empty();
-            $("#reportAgendaItem").removeAttr("hidden");
+            $("#recordAgendaItem").removeAttr("hidden");
         };
 
         // [Save Section Header]
@@ -1021,79 +978,6 @@
             });
         };
 
-        $("#deleteAgendaItemModal").on("click", "#strikeThroughAgendaItem", function () {
-            var data = {
-                Id: $("#dropDownAgenda :selected").val(),
-                Setting: true
-            };
-            StrikeAgendaItem(data);
-        });
-
-        function StrikeAgendaItem(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("StrikeAgendaItem", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success) {
-                        var id = $("#dropDownAgenda :selected").val();
-                        UpdateAgendaItemDropDown(id);
-                    } else {
-                        ProcessExceptionMessage(response);
-                    }
-                    //CheckIfSectionHeaderShouldBeDeleted();
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response);
-                }
-            })
-        }
-
-        $("#reportSectionHeaders").on("click", "#sectionHeaderUnDeleteButton", function (event) {
-            event.preventDefault();
-            var data = {
-                Id: $("#dropDownHeader :selected").val(),
-                Setting: false
-            };
-            StrikeSectionHeader(data);
-        });
-
-        $("#reportAgendaItem").on("click", "#agendaItemUnDeleteButton", function (event) {
-            event.preventDefault();
-            var data = {
-                Id: $("#dropDownAgenda :selected").val(),
-                Setting: false
-            };
-            StrikeAgendaItem(data);
-        });
-
-        function StrikeSectionHeader(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("StrikeSectionHeader", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success) {
-                        UpdateSectionHeaderDropDown(data.Id);
-                        UpdateAgendaItemDropDown();
-                    } else {
-                        ProcessExceptionMessage(response);
-                    }
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response);
-                }
-            })
-        }
-
-        $("#deleteSectionHeaderModal").on("click", "#strikeThroughSectionHeader", function (event) {
-            var data = {
-                Id: $("#dropDownHeader :selected").val(),
-                Setting: true
-            };
-            StrikeSectionHeader(data);
-        });
-
         $("#sectionHeaderFreeText .btn").on("click", function () {
             $('#dropDownHeader').trigger('change');
         });
@@ -1106,18 +990,11 @@
         freeTextReportSectonType = null;
 
         $(".page-content").on("click", ".freeText", function () {
-            $("#freeTextArea").empty();
+            $("#freeTextArea").val('');
             var id = $(this).attr("id");
             var reportSectionType = $(this).data('ident');
             freeTextId = id;
             freeTextReportSectonType = reportSectionType;
-            var data = {
-                ReportSectionType: freeTextReportSectonType,
-                Id: freeTextId,
-            };
-            $.post('@Url.Action("GetMeetingComments", "Report")', data, function (response) {
-                $("#freeTextArea").val(response);
-            });
         });
 
         $("#saveFreeTextModal").on("click", function () {
@@ -1223,7 +1100,7 @@
 
             var requestData = {
                 // Get the currently selected Agenda Item ID from the dropdown.
-                reportAgendaItemId: $('#dropDownAgenda').val()
+                recordAgendaItemId: $('#dropDownAgenda').val()
             }
 
             // Start the AJAX request to update the panel.

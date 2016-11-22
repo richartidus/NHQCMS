@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="RecordActionItem"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullReportAgendaItem_Throws()
+        public void Constructor_NullRecordAgendaItem_Throws()
         {
             try
             {
@@ -62,17 +62,17 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures the constructor of <see cref="RecordActionItemPartialItemViewModel"/> correctly sets the
-        /// <see cref="RecordActionItemPartialItemViewModel.Action"/> property.
+        /// <see cref="RecordActionItemPartialItemViewModel.Description"/> property.
         /// </summary>
         [TestMethod]
         public void Constructor_ValidRecordActionItem_SetsAction()
         {
             var validRecordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedAction = validRecordActionItem.Action;
+            var expectedDescription = validRecordActionItem.Description;
 
             var viewModel = new RecordActionItemPartialItemViewModel(validRecordActionItem);
 
-            Assert.AreEqual(expectedAction, viewModel.Action);
+            Assert.AreEqual(expectedDescription, viewModel.Description);
         }
 
         /// <summary>
@@ -103,21 +103,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var viewModel = new RecordActionItemPartialItemViewModel(validRecordActionItem);
 
             Assert.AreEqual(expectedSilentProcedure, viewModel.SilentProcedure);
-        }
-
-        /// <summary>
-        /// Ensures the constructor of <see cref="RecordActionItemPartialItemViewModel"/> correctly sets the
-        /// <see cref="RecordActionItemPartialItemViewModel.Status"/> property.
-        /// </summary>
-        [TestMethod]
-        public void Constructor_ValidRecordActionItem_SetsStatus()
-        {
-            var validRecordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedStatus = validRecordActionItem.Status;
-
-            var viewModel = new RecordActionItemPartialItemViewModel(validRecordActionItem);
-
-            Assert.AreEqual(expectedStatus, viewModel.Status);
         }
     }
 }

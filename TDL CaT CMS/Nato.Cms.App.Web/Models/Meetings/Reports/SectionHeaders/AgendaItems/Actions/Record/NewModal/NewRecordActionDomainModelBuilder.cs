@@ -1,6 +1,6 @@
 ﻿using System;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -13,9 +13,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
     public class NewRecordActionDomainModelBuilder
     {
         /// <summary>
-        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
+        /// Service to use when working with <see cref="RecordAgendaItem"/> entities.
         /// </summary>
-        private readonly ReportAgendaItemService _recordAgendaItemService;
+        private readonly RecordAgendaItemService _recordAgendaItemService;
 
         /// <summary>
         /// View model to populate the domain model from.
@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 throw new ArgumentNullException(nameof(unitOfWork));
             }
 
-            _recordAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordAgendaItemService = new RecordAgendaItemService(unitOfWork);
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             return new RecordAction
             {
-                ReportAgendaItem = recordAgendaItemRaisingAgainst,
+                RecordAgendaItem = recordAgendaItemRaisingAgainst,
                 Position = recordAgendaItemRaisingAgainst.GetNextActionPosition(),
                 Description = _viewModel.Description
             };

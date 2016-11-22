@@ -1,6 +1,8 @@
-﻿@using Nato.Cms.Common
+﻿@using System.Linq
+@using Nato.Cms.Common
 @using Nato.Cms.Domain.Models
-@model Nato.Cms.Domain.Models.Agenda
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
+@model Nato.Cms.Domain.Models.Meetings.Reports.Agenda
 
 @helper PopulateGroupHeader(Group group)
 {
@@ -9,6 +11,24 @@
         @PopulateGroupHeader(group.Parent);
     }
     <h1>@(group.FullName ?? group.Name)</h1>
+}
+
+@helper WriteActionItemLink(AgendaActionItem agendaActionItem)
+{
+    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{agendaActionItem.FormattedNumber}\">{agendaActionItem.FormattedNumber}</a>";
+
+    <span>@Html.Raw($"{Model.Meeting.Group.Name} Action Item {actionItemLink}")</span>
+}
+
+@helper WriteActionItemActionees(AgendaActionItem agendaActionItem)
+{
+    var actionees = "Nations and SCs";
+    if (agendaActionItem.IncludeAllActionees == false)
+    {
+        actionees = string.Join(", ", agendaActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+    }
+
+    <span>@actionees</span>
 }
 
 <div id="meeting-document" class="agenda">
@@ -26,83 +46,70 @@
             <h1>@NumberOrdinal.Ordinal(Model.Meeting.Number) @Model.Meeting.Group.Name Meeting Agenda</h1>
         </div>
 
-        var sectionHeaderCount = 0;
-        var agendaItemCount = 0;
+        var agendaSectionHeaderCount = 0;
+        var agendaAgendaItemCount = 0;
 
-        foreach (var sectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
+        foreach (var agendaSectionHeader in Model.AgendaSectionHeaders.OrderBy(s => s.Position))
         {
-            sectionHeaderCount++;
-            agendaItemCount = 0;
+            agendaSectionHeaderCount++;
+            agendaAgendaItemCount = 0;
 
             <h2>
-                <span class="indent">@sectionHeaderCount</span>
-                @sectionHeader.Name
+                <span class="indent">@agendaSectionHeaderCount</span>
+                @agendaSectionHeader.Name
             </h2>
 
-            foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+            foreach (var agendaAgendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
             {
-                agendaItemCount++;
+                agendaAgendaItemCount++;
 
                 <h3>
-                    <span class="indent">@sectionHeaderCount.@agendaItemCount</span>
-                    @agendaItem.Name
+                    <span class="indent">@agendaSectionHeaderCount.@agendaAgendaItemCount</span>
+                    @agendaAgendaItem.Name
                 </h3>
 
-                if (agendaItem.References.Any())
+                if (agendaAgendaItem.AgendaReferences.Any())
                 {
                     <h4>References:</h4>
                     <ol class="references" type="a">
-                        @foreach (var reference in agendaItem.References.OrderBy(agendaReference => agendaReference.Position))
+                        @foreach (var agendaReference in agendaAgendaItem.AgendaReferences.OrderBy(agendaReference => agendaReference.Position))
                         {
                             var referenceClasses = "";
-                            if (reference.IsInitialRaising)
+                            if (agendaReference.IsInitialRaising)
                             {
                                 referenceClasses += " bold";
                             }
 
                             <li class="@referenceClasses">
-                                @Html.ActionLink(reference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = reference.Revision.Id, original = false }, null)
+                                @Html.ActionLink(agendaReference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = agendaReference.Revision.Id, original = false }, null)
                             </li>
                         }
                     </ol>
                 }
 
-                if (agendaItem.MeetingActions.Any() || agendaItem.AgendaActionItems.Any())
+                if (agendaAgendaItem.AgendaActions.Any())
                 {
                     <h4>Actions:</h4>
                     <ol class="actions" type="a">
-                        @foreach (var action in agendaItem.MeetingActions.OrderBy(agendaAction => agendaAction.Position))
+                        @foreach (var agendaAction in agendaAgendaItem.AgendaActions.OrderBy(agendaAction => agendaAction.Position))
                         {
-                            <li>
-                                @action.Description
-                            </li>
-                        }
-
-                        @if (agendaItem.AgendaActionItems.Any())
-                        {
-                            foreach (var actionItem in agendaItem.AgendaActionItems)
+                            if (agendaAction.AgendaActionItem == null)
                             {
-                                var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
-                                var actionItemName = $"<b>{Model.Meeting.Group.Name} Action Item {actionItemLink}</b>";
+                                <li>
+                                    @agendaAction.Description
+                                </li>
+                            }
+                            else
+                            {
+                                <li id="@agendaAction.AgendaActionItem.FormattedNumber">
+                                    Note the status of @WriteActionItemLink(agendaAction.AgendaActionItem)
 
-                                var actionItemPrefix = "Note the status of";
-                                var actionItemPostfix = "";
-
-                                var actionees = "Nations and SCs";
-                                if (actionItem.IncludeAllActionees == false)
-                                {
-                                    actionees = string.Join(", ", actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
-                                }
-
-                                <li class="action-item" id="@actionItem.FormattedNumber">
-                                    <span>@Html.Raw(actionItemPrefix) @Html.Raw(actionItemName) @Html.Raw(actionItemPostfix)</span>
                                     <p>
-                                        <span class="indent">&nbsp;</span>@actionItem.Action
-                                    </p>
-                                    <p>
-                                        <span class="indent">&nbsp;</span>- @actionees
+                                        <span class="indent">&nbsp;</span>@agendaAction.AgendaActionItem.Description
                                         <br />
-                                        <span class="indent">&nbsp;</span>- @actionItem.Deadline.Date.ToString("dd-MMM-yyyy")
+                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(agendaAction.AgendaActionItem)
+                                        <br />
+                                        <span class="indent">&nbsp;</span>- @agendaAction.AgendaActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
                                     </p>
                                 </li>
                             }

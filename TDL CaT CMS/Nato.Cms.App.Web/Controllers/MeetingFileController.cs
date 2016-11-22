@@ -166,20 +166,20 @@ namespace Nato.Cms.App.Web.Controllers
             if (meeting.Agenda != null)
             {
                 // For each section header...
-                foreach (var sectionHeader in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
+                foreach (var agendaSectionHeader in meeting.Agenda.AgendaSectionHeaders.OrderBy(s => s.Position))
                 {
                     // For each agenda item...
-                    foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(a => a.Position))
+                    foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
                     {
                         // Do we have any references for the agenda item?
-                        if (agendaItem.References.Any())
+                        if (agendaItem.AgendaReferences.Any())
                         {
                             // Create the reference folder for the agenda item.
-                            var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{sectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
+                            var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{agendaSectionHeader.Position}_{agendaItem.Position} {agendaItem.Name}";
                             zipFile.CreateDirectory(referenceFolder);
 
                             // Add each agenda item reference to the zip file.
-                            foreach (var reference in agendaItem.References.OrderBy(r => r.Position))
+                            foreach (var reference in agendaItem.AgendaReferences.OrderBy(r => r.Position))
                             {
                                 if (reference.Revision.PublishedFile != null)
                                 {
@@ -218,12 +218,12 @@ namespace Nato.Cms.App.Web.Controllers
                         var recordActionItem = response.ActionItem as RecordActionItem;
                         if (recordActionItem != null)
                         {
-                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.ReportAgendaItem.Report_Section_Header.Position}_{recordActionItem.ReportAgendaItem.Position} {recordActionItem.ReportAgendaItem.Name}";
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.RecordAgendaItem.RecordSectionHeader.Position}_{recordActionItem.RecordAgendaItem.Position} {recordActionItem.RecordAgendaItem.Name}";
                         }
                         else
                         {
                             var agendaActionItem = response.ActionItem as AgendaActionItem;
-                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaItem.Section_Header.Position}_{agendaActionItem.AgendaItem.Position} {agendaActionItem.AgendaItem.Name}";
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaAgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaAgendaItem.Position} {agendaActionItem.AgendaAgendaItem.Name}";
                         }
 
                         // Add the response to the reference folder.
@@ -523,7 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
                 new XElement("Reference", actionItem.FormattedNumber),
                 new XElement("MeetingRaised", actionItem.GetMeetingRaisedAt().Id),
                 new XElement("ActionItemSub", actionItem.Id),
-                new XElement("Description", actionItem.Action),
+                new XElement("Description", actionItem.Description),
                 new XElement("Deadline", actionItem.Deadline.ToString("dd-MMM-yyyy")),
                 new XElement("SilenceProcedure", actionItem.SilentProcedure),
                 new XElement("MeetingRaisedNumber", actionItem.GetMeetingRaisedAt().Number),

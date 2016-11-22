@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// <summary>
         /// Service to use when working with <see cref="AgendaItem"/> entities.
         /// </summary>
-        private readonly ReportAgendaItemService _recordAgendaItemService;
+        private readonly RecordAgendaItemService _recordAgendaItemService;
 
         /// <summary>
         /// View model to populate the domain model from.
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             }
 
             _unitOfWork = unitOfWork;
-            _recordAgendaItemService = new ReportAgendaItemService(_unitOfWork);
+            _recordAgendaItemService = new RecordAgendaItemService(_unitOfWork);
         }
 
         /// <summary>

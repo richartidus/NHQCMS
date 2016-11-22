@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_Valid_SetsAgendaAgendaItemId()
         {
             const int expectedId = 99999;
-            var validAgendaAgendaItem = AgendaItemModels.GetValidAgendaItem(expectedId);
+            var validAgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(expectedId);
 
             var viewModel = new AgendaActionPartialViewModel(validAgendaAgendaItem);
 
@@ -57,8 +57,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_NoAgendaActions_SetsEmptyList()
         {
             // Get an agenda agenda item and ensure it has no actions for the test.
-            var validAgendaAgendaItem = AgendaItemModels.GetValidAgendaItem();
-            validAgendaAgendaItem.MeetingActions = new List<AgendaAction>();
+            var validAgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
+            validAgendaAgendaItem.AgendaActions = new List<AgendaAction>();
 
             // Build the view model.
             var viewModel = new AgendaActionPartialViewModel(validAgendaAgendaItem);
@@ -77,8 +77,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             const int expectedAgendaActionId = 99999;
 
-            var agendaAgendaItemWithActions = AgendaItemModels.GetValidAgendaItem();
-            agendaAgendaItemWithActions.MeetingActions = new List<AgendaAction>
+            var agendaAgendaItemWithActions = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
+            agendaAgendaItemWithActions.AgendaActions = new List<AgendaAction>
             {
                 AgendaActionModels.GetValidAgendaAction(expectedAgendaActionId)
             };
@@ -103,8 +103,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             actionB.Position = 1;
 
             // Add the actions to the item, ensuring the order is still wrong.
-            var agendaAgendaItemWithActions = AgendaItemModels.GetValidAgendaItem();
-            agendaAgendaItemWithActions.MeetingActions = new List<AgendaAction> { actionA, actionB };
+            var agendaAgendaItemWithActions = AgendaAgendaItemModels.GetValidAgendaAgendaItem();
+            agendaAgendaItemWithActions.AgendaActions = new List<AgendaAction> { actionA, actionB };
 
             // Create the view model.
             var viewModel = new AgendaActionPartialViewModel(agendaAgendaItemWithActions);

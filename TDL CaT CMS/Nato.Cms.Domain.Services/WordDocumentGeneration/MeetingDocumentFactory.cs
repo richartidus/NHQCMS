@@ -28,8 +28,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     AgendaSectionHeaderWriter = new AgendaSectionHeaderWriter(),
                     AgendaAgendaItemWriter = new AgendaAgendaItemWriter(),
                     AgendaReferenceWriter = new AgendaReferenceWriter(wordDocument, withHyperlinks),
-                    AgendaActionWriter = new AgendaActionWriter(),
-                    AgendaActionItemWriter = new AgendaActionItemWriter(wordDocument, withHyperlinks)
+                    AgendaActionWriter = new AgendaActionWriter(wordDocument, withHyperlinks)
                 });
 
             var standardDocument = new AgendaWordDocument(documentName, wordDocument, styler, documentBodyWriter);
@@ -55,8 +54,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     RecordOfMeetingSectionHeaderWriter = new RecordOfMeetingSectionHeaderWriter(),
                     RecordOfMeetingAgendaItemWriter = new RecordOfMeetingAgendaItemWriter(),
                     RecordOfMeetingReferenceWriter = new RecordOfMeetingReferenceWriter(wordDocument, withHyperlinks),
-                    RecordOfMeetingActionWriter = new RecordOfMeetingActionWriter(),
-                    RecordOfMeetingActionItemWriter = new RecordOfMeetingActionItemWriter(wordDocument, withHyperlinks)
+                    RecordOfMeetingActionWriter = new RecordOfMeetingActionWriter(wordDocument, withHyperlinks)
                 });
 
             var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, styler, documentBodyWriter);
