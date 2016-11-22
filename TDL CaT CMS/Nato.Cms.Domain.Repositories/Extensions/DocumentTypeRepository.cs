@@ -197,7 +197,5 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         {
             return repository.Get(type => type.Name == MCMDocument).FirstOrDefault();
         }
-
-        public static GetDocumentTypeRepository(this GenericRepository<DocumentType> repository, DocumentType )
     }
 }
