@@ -24,6 +24,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ICalendarService _calendarService;
 
         /// <summary>
+        /// Factory for the construction of partial views for a <see cref="ICalendarEvent"/>.
+        /// </summary>
+        private readonly CalendarEventPartialViewFactory _viewFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CalendarController"/> class.
         /// </summary>
         /// <param name="calendarService">Calendar service for interaction with SharePoint calendars.</param>
@@ -36,6 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _calendarService = calendarService;
+            _viewFactory = new CalendarEventPartialViewFactory(unitOfWork, new MeetingAttendanceService(unitOfWork));
         }
 
         /// <summary>
@@ -76,8 +82,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
         {
+
             var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
-            var viewModel = CalendarEventPartialViewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
+            var viewModel = _viewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
 
             return PartialView(viewModel.ViewName, viewModel.Model);
         }
@@ -93,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
             var calendarEvent = _calendarService.GetCalendarEvent(id, CalendarEventScope.Calendar, currentUser);
-            var viewDto = CalendarEventPartialViewFactory.GetDeleteEventView(calendarEvent, currentUser);
+            var viewDto = _viewFactory.GetDeleteEventView(calendarEvent, currentUser);
 
             return PartialView(viewDto.ViewName, viewDto.Model);
         }
