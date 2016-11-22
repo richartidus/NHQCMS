@@ -213,7 +213,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var targetGroup = GetRepository<Group>().Get(viewModel.GroupId);
                 var targetMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId.Value);
-                var newDocumentId = default(int);
 
                 var paperModel = new DocumentAssociationModel
                 {
@@ -228,7 +227,9 @@ namespace Nato.Cms.App.Web.Controllers
                     DocumentType = GetRepository<DocumentType>().Get(viewModel.PaperDocumentTypeId)
                 };
 
-                service.AssociatePaperDocument(paperModel);
+                var documentId = service.AssociatePaperDocument(paperModel);
+
+                result = RedirectToAction("Document", "Documents", new { id = documentId });
             }
 
             return result;
