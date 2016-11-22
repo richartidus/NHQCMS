@@ -152,10 +152,16 @@ namespace Nato.Cms.Domain.Models
             = new List<Ac322DocumentReference>();
 
         /// <summary>
-        /// Gets or sets <see cref="Ac322DocumentAnnex"/> entities associated with this document as an annex.
+        /// Gets or sets <see cref="Ac322DocumentAnnex"/> entities associated with this document.
         /// </summary>
         public virtual ICollection<Ac322DocumentAnnex> Annexes { get; set; }
             = new List<Ac322DocumentAnnex>();
+
+        /// <summary>
+        /// Gets or sets <see cref="Ac322DocumentEnclosure"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<Ac322DocumentEnclosure> Enclosures { get; set; }
+            = new List<Ac322DocumentEnclosure>();
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.

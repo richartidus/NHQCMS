@@ -61,6 +61,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentEnclosure.cs" />
     <Compile Include="Ac322DocumentAttachments\Ac322DocumentAnnex.cs" />
     <Compile Include="Ac322DocumentAttachments\Ac322DocumentAttachment.cs" />
     <Compile Include="Ac322DocumentAttachments\Ac322DocumentReference.cs" />
