@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models
     {
         /// <summary>
         /// <see cref="Ac322DocumentAttachment.Position"/> to use for the first <see cref="Ac322DocumentAttachment"/>
-        /// added to <see cref="References"/> or <see cref="Annexes"/>.
+        /// added to <see cref="References"/>, <see cref="Annexes"/> or <see cref="Enclosures"/>.
         /// </summary>
         public const int StartingAttachmentPosition = 1;
 
@@ -255,6 +255,23 @@ namespace Nato.Cms.Domain.Models
             }
 
             return nextAnnexPosition;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new enclosure being added to
+        /// <see cref="Enclosures"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        public int GetNextEnclosurePosition()
+        {
+            var nextEnclosurePosition = StartingAttachmentPosition;
+
+            if (Enclosures.Any())
+            {
+                nextEnclosurePosition = Enclosures.Max(ac322DocumentEnclosure => ac322DocumentEnclosure.Position) + 1;
+            }
+
+            return nextEnclosurePosition;
         }
 
         /// <summary>

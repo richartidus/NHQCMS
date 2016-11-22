@@ -39,6 +39,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 .Where(document => document.GetPublishedRevisions().Any());
             viewModel.References = ac322Document.References;
             viewModel.Annexes = ac322Document.Annexes;
+            viewModel.Enclosures = ac322Document.Enclosures;
         }
     }
 }

@@ -33,5 +33,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public IEnumerable<Ac322DocumentAnnex> Annexes { get; internal set; }
             = new List<Ac322DocumentAnnex>();
+
+        /// <summary>
+        /// Gets a list of enclosures assigned to the <see cref="Ac322Document"/>.
+        /// </summary>
+        public IEnumerable<Ac322DocumentEnclosure> Enclosures { get; internal set; }
+            = new List<Ac322DocumentEnclosure>();
     }
 }
