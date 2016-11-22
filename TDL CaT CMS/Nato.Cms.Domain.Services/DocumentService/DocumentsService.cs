@@ -1,10 +1,14 @@
 ﻿using System;
+using System.IO;
+using System.Linq;
+using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
@@ -113,6 +117,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// </summary>
+        /// <param name="file">The uploaded file to verify.</param>
+        public void CheckUploadedFile(HttpPostedFileBase file)
+        {
+            var fileExtension = GetFileExtension(file.FileName);
+            var isValid = GetRepository<FileType>().Get(
+                fileType =>
+                    fileType.ContentType == file.ContentType
+                    && fileType.Extension == fileExtension)
+                .Any();
+
+            if (isValid == false)
+            {
+                throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
+            }
+        }
+
+        /// <summary>
         /// Creates a new working paper and document in SharePoint
         /// </summary>
         /// <param name="newDocumentDetails">Details of the new paper</param>
@@ -146,6 +169,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Paper>().Save(paper);
 
             return paper.Id;
+        }
+
+        /// <summary>
+        /// Gets the file extension from a file name.
+        /// </summary>
+        /// <param name="fileName">File name or path containing the extension to extract.</param>
+        /// <returns>File extension with the dot removed.</returns>
+        private string GetFileExtension(string fileName)
+        {
+            var fileExtension = Path.GetExtension(fileName);
+
+            if (fileExtension == null)
+            {
+                throw new FileExtensionErrorException(
+                    string.Format("Could not get extension from string '{0}'.", fileName));
+            }
+
+            return fileExtension.Replace(".", string.Empty);
         }
 
         /// <summary>

@@ -74,8 +74,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         /// Associate a <see cref="Paper"/> document.
         /// </summary>
         /// <param name="documentDetails">The document details for the Paper.</param>
-        public void AssociatePaperDocument(DocumentAssociationModel documentDetails)
+        /// <returns>Id of the document created.</returns>
+        public int AssociatePaperDocument(DocumentAssociationModel documentDetails)
         {
+            // Validate the file is of the correct extension.
+            _documentService.CheckUploadedFile(documentDetails.File);
+
             // Create non-templated document.
             var documentId = CreatePaper(documentDetails);
 
@@ -95,6 +99,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             _documentRevisionService.DraftPublish(revision, _user);
             document.Draft.SetToApproved(DateTime.Now);
             _unitOfWork.GetRepository<Revision>().Save(revision);
+
+            return document.Id;
         }
 
         /// <summary>
