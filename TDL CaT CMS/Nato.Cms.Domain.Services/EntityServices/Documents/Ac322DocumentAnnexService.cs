@@ -53,11 +53,20 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         /// <summary>
         /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentAnnex"/>.
         /// </summary>
+        /// <param name="documentReferencing">The document the annex will be attached to.</param>
         /// <param name="group">Group to filter by.</param>
         /// <param name="documentType">Document type to filter by.</param>
         /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
-        public IEnumerable<Revision> GetAnnexableRevisions(Group group, DocumentType documentType)
+        public IEnumerable<Revision> GetAnnexableRevisions(
+            Ac322Document documentReferencing,
+            Group group,
+            DocumentType documentType)
         {
+            if (documentReferencing == null)
+            {
+                throw new ArgumentNullException(nameof(documentReferencing));
+            }
+
             if (group == null)
             {
                 throw new ArgumentNullException(nameof(group));
@@ -68,11 +77,20 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                 throw new ArgumentNullException(nameof(documentType));
             }
 
-            return UnitOfWork.GetRepository<Revision>()
-                .Get(revision =>
-                    revision.Status == RevisionStatus.Approved
-                    && revision.Document.Type.Id == documentType.Id)
-                .Where(revision => revision.Document.SubmittedTo().Id == group.Id);
+            // Get approved revisions matching document type.
+            var referencableRevisions = UnitOfWork.GetRepository<Revision>().Get(revision =>
+                revision.Status == RevisionStatus.Approved
+                && revision.Document.Type.Id == documentType.Id);
+
+            // Filter out revisions already annexed.
+            referencableRevisions = referencableRevisions.Where(revision => documentReferencing.Annexes.Any(
+                ac322DocumentAnnex => ac322DocumentAnnex.AttachedRevision.Id == revision.Id) == false);
+
+            // Filter to only the selected group.
+            referencableRevisions = referencableRevisions.Where(revision =>
+                revision.Document.SubmittedTo().Id == group.Id);
+
+            return referencableRevisions;
         }
 
         /// <summary>

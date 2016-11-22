@@ -199,12 +199,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
+                var documentReferencing = GetRepository<Ac322Document>().Get(query.ContainingEntityId.Value);
+
                 try
                 {
                     var group = GetRepository<Group>().Get(query.GroupId.Value);
                     var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
 
-                    result = Json(_ac322DocumentReferenceService.GetReferenceableRevisions(group, documentType)
+                    result = Json(_ac322DocumentReferenceService.GetReferenceableRevisions(documentReferencing, group, documentType)
                         .Select(revision => new ReferenceableRevisionModel(revision))
                         .OrderBy(model => model.DocumentNumberForRevision));
                 }
@@ -395,6 +397,46 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a annex.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be annexed.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetAnnexableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var documentReferencing = GetRepository<Ac322Document>().Get(query.ContainingEntityId.Value);
+
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_ac322DocumentAnnexService.GetAnnexableRevisions(documentReferencing, group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Gets the modal contents for deleting an <see cref="Ac322DocumentAnnex"/>.
         /// </summary>
         /// <param name="id">ID of the <see cref="Ac322DocumentAnnex"/> to delete.</param>
@@ -559,6 +601,46 @@ namespace Nato.Cms.App.Web.Controllers
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
                 result = PartialView("_NewAc322EnclosureModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a enclosure.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be annexed.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetEnclosableRevisions(ReferenceableRevisionQueryModel query)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var documentReferencing = GetRepository<Ac322Document>().Get(query.ContainingEntityId.Value);
+
+                try
+                {
+                    var group = GetRepository<Group>().Get(query.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
+
+                    result = Json(_ac322DocumentEnclosureService.GetEnclosableRevisions(documentReferencing, group, documentType)
+                        .Select(revision => new ReferenceableRevisionModel(revision))
+                        .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
             }
 
             return result;
