@@ -29,6 +29,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 Organisation = "borwell",
                 Position = "test",
                 Email = "foo.bar@borwell.com",
+                AdditionalEmail = "bar.foo@borwell.com",
                 Phone = "54619169615",
                 AddressLine1 = "Malvern Hills Science Park",
                 AddressLine2 = "Unit 32",

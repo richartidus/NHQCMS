@@ -275,7 +275,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentPartialViewFactory.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
-    <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\ChangeProposalAssociationViewModelBuilder.cs" />
@@ -423,6 +423,7 @@
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Content\PeoplePicker\people-picker.css" />

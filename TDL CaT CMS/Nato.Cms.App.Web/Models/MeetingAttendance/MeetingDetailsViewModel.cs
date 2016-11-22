@@ -1,6 +1,8 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
@@ -23,18 +25,24 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             }
 
             MeetingId = meeting.Id;
-            MeetingName = $"{meeting.Group.Name} {meeting.Number}";
+            MeetingName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting";
             MeetingLocation = meeting.Location;
             Host = meeting.Host.Name;
             MeetingStartTime = meeting.Start;
             MeetingEndTime = meeting.End;
             AttendanceStatus = attendanceStatus;
+            MeetingIsOpen = meeting.Status == MeetingStatus.Open;
         }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="Meeting"/>.
         /// </summary>
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="Meeting"/> is current.
+        /// </summary>
+        public bool MeetingIsOpen { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the <see cref="Meeting"/>.
@@ -67,5 +75,30 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Gets or sets a value indicating whether the <see cref="User"/> is attending the meeting.
         /// </summary>
         public MeetingAttendanceStatus AttendanceStatus { get; set; }
+
+        /// <summary>
+        /// Gets the display value for the attendance status.
+        /// </summary>
+        public string AttendanceStatusDisplay => GetAttendanceStatusDisplayValue();
+
+        /// <summary>
+        /// Retrieve the display value for the attendance status.
+        /// </summary>
+        /// <returns>The display value for the attendance status.</returns>
+        private string GetAttendanceStatusDisplayValue()
+        {
+            var displayValue = string.Empty;
+
+            if (AttendanceStatus == MeetingAttendanceStatus.Going)
+            {
+                displayValue = MeetingIsOpen ? "Attending" : "Attended";
+            }
+            else
+            {
+                displayValue = MeetingIsOpen ? "Not Attending" : "Not Attended";
+            }
+
+            return displayValue;
+        }
     }
 }

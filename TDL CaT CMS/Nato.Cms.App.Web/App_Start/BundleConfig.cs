@@ -181,6 +181,10 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(new ScriptBundle("~/bundles/MeetingDocumentAssociation/PaperAssociation").Include(
                 "~/Scripts/MeetingDocumentAssociation/paper-association.js"));
+
+            bundles.Add(
+                new StyleBundle("~/bundles/MeetingAttendanceList").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/AttendanceList/attendance-list.css"));
         }
     }
 }
