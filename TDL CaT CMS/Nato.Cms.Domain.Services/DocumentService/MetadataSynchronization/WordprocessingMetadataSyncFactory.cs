@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
@@ -27,14 +28,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         private readonly Stream m_stream;
 
         /// <summary>
+        /// Service to use when working with files for <see cref="ImsHeaderLogo"/>s.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
+
+        /// <summary>
         /// Creates a new MetadataSync factory using the passed objects.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
-        public WordprocessingMetadataSyncFactory(Revision revision, Stream stream, File sharePointFile)
+        /// <param name="imsHeaderLogoFileService">Service to use when working with files for <see cref="ImsHeaderLogo"/>s.</param>
+        public WordprocessingMetadataSyncFactory(Revision revision, Stream stream, File sharePointFile, IImsHeaderLogoFileService imsHeaderLogoFileService)
         {
             m_revision = revision;
             m_stream = stream;
             m_sharePointFile = sharePointFile;
+            _imsHeaderLogoFileService = imsHeaderLogoFileService;
         }
 
         /// <summary>
@@ -137,8 +145,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 ac322MetadataSync = new Ac322MetadataSync(
                     m_revision,
                     new Ac322OpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile),
-                    null,
-                    null);
+                    _imsHeaderLogoFileService);
             }
 
             return ac322MetadataSync;

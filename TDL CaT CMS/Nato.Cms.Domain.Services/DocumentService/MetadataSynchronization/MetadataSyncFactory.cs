@@ -2,6 +2,7 @@
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
@@ -19,14 +20,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         private readonly File m_sharePointFile;
 
         /// <summary>
+        /// Service to use when working with files for <see cref="ImsHeaderLogo"/>s.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
+
+        /// <summary>
         /// Creates a new MetadataSync factory using the passed objects.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
         /// <param name="sharePointFile">The SharePoint file to updated the metadata of.</param>
-        public MetadataSyncFactory(Revision revision, File sharePointFile)
+        /// <param name="imsHeaderLogoFileService">Service to use when working with files for <see cref="ImsHeaderLogo"/>s.</param>
+        public MetadataSyncFactory(Revision revision, File sharePointFile, IImsHeaderLogoFileService imsHeaderLogoFileService)
         {
             m_revision = revision;
             m_sharePointFile = sharePointFile;
+            _imsHeaderLogoFileService = imsHeaderLogoFileService;
         }
 
         public IMetadataSync GetMetadataSyncForDocumentType()
@@ -50,7 +58,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                 var wordProcessingMetadataSyncFactory = new WordprocessingMetadataSyncFactory(
                     m_revision,
                     localStream,
-                    m_sharePointFile);
+                    m_sharePointFile,
+                    _imsHeaderLogoFileService);
                 metadataSync = wordProcessingMetadataSyncFactory.GetMetadataSyncForDocumentType();
             }
             catch (Exception exception)

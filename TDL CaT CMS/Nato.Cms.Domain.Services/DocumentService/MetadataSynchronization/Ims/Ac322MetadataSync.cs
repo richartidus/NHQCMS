@@ -16,8 +16,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     /// </summary>
     internal class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
     {
-        private readonly ImsHeaderLogo m_headerLogo;
-
         private readonly IImsHeaderLogoFileService m_headerLogoService;
 
         /// <summary>
@@ -28,12 +26,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         public Ac322MetadataSync(
             Revision ac322Revision,
             Ac322OpenXmlWordprocessingMetadataHandler xmlHandler,
-            IImsHeaderLogoFileService headerLogoService,
-            ImsHeaderLogo headerLogo)
+            IImsHeaderLogoFileService headerLogoService)
             : base(ac322Revision, xmlHandler)
         {
             m_headerLogoService = headerLogoService;
-            m_headerLogo = headerLogo;
         }
 
         /// <summary>
@@ -128,12 +124,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
 
-            if (m_headerLogo != null)
+            if (Ac322Document.HeaderLogo != null)
             {
                 SetHeaderLogo(
                     OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
                 SetMetadataProperty(
-                    m_headerLogo.DisplayName,
+                    Ac322Document.HeaderLogo.DisplayName,
                     OpenXmlWordprocessingMetadataHandler,
                     openXml => openXml.HeaderLogo);
             }
@@ -155,7 +151,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 .Descendants<Blip>().Single();
 
             var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-            var logoStream = m_headerLogoService.GetImsHeaderLogoStream(m_headerLogo);
+            var logoStream = m_headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
             imagePart.FeedData(logoStream);
 
             blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
