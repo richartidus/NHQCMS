@@ -87,14 +87,5 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
             get { return ServerProperties["OriginalLanguage"]; }
             set { ServerProperties["OriginalLanguage"] = value; }
         }
-
-        /// <summary>
-        /// The name of the header logo used on the document.
-        /// </summary>
-        public string HeaderLogo
-        {
-            get { return ServerProperties["HeaderLogo"]; }
-            set { ServerProperties["HeaderLogo"] = value; }
-        }
     }
 }

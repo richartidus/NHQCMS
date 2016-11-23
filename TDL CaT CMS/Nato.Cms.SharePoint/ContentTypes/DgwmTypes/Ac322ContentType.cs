@@ -85,13 +85,5 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         {
             set { ListItemAllFields["Ac322DocumentType"] = value; }
         }
-
-        /// <summary>
-        /// The header logo used on the AC/322 document.
-        /// </summary>
-        public string HeaderLogo
-        {
-            set { ListItemAllFields["HeaderLogo"] = value; }
-        }
     }
 }

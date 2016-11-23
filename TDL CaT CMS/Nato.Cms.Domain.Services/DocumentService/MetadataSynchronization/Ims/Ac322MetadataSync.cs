@@ -128,10 +128,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             {
                 SetHeaderLogo(
                     OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
-                SetMetadataProperty(
-                    Ac322Document.HeaderLogo.DisplayName,
-                    OpenXmlWordprocessingMetadataHandler,
-                    openXml => openXml.HeaderLogo);
             }
         }
 
