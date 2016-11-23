@@ -206,6 +206,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
         [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [RequireInGroup("MeetingId", ResolverIdSource.MeetingId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
         {
