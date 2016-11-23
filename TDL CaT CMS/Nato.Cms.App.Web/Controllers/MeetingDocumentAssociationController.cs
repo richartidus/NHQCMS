@@ -14,6 +14,8 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
@@ -22,6 +24,7 @@ using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
+using Newtonsoft.Json;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -120,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "GroupId", ResolverIdSource.GroupId)]
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult AssociateDocumentPartial(NewDocumentPartialViewRequest request)
+        public PartialViewResult AssociateDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
@@ -207,7 +210,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
         {
             var result = default(ActionResult);
-            var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext(), GetCurrentUser());
+            result = AssociateDocumentPartial(new NewDocumentPartialViewRequest()
+            {
+                DocumentTypeId = viewModel.PaperDocumentTypeId,
+                GroupId = viewModel.GroupId
+            });
+            Response.StatusCode = 400;
+
+            var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
 
             if (ModelState.IsValid)
             {
@@ -221,15 +231,22 @@ namespace Nato.Cms.App.Web.Controllers
                         .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
                     Author = GetCurrentUser(),
                     Meeting = targetMeeting,
-                    TemplateType = viewModel.TemplateType,
                     Title = viewModel.Title,
                     File = viewModel.UploadedFile,
                     DocumentType = GetRepository<DocumentType>().Get(viewModel.PaperDocumentTypeId)
                 };
 
-                var documentId = service.AssociatePaperDocument(paperModel);
-
-                result = RedirectToAction("Document", "Documents", new { id = documentId });
+                try
+                {
+                    result = PartialView("_RedirectToDocumentPartial", service.AssociatePaperDocument(paperModel));
+                    Response.StatusCode = 200;
+                }
+                catch (InvalidFileTypeException)
+                {
+                    AddErrorToModelState<PaperMeetingAssociationViewModel>(
+                        model => model.UploadedFile,
+                        "Uploaded file is in an invalid format.");
+                }
             }
 
             return result;
