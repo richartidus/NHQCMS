@@ -13,10 +13,6 @@
     {
         Report_Section_Header,
 
-        Report_Agenda_Item,
-
-        Report_Reference,
-
-        Report_Action
+        Report_Agenda_Item
     }
 }

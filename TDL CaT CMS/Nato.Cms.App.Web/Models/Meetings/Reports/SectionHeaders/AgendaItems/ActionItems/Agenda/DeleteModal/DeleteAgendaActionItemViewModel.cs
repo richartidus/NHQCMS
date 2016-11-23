@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         {
             Id = agendaActionItem.Id;
             FormattedNumber = agendaActionItem.FormattedNumber;
-            Action = agendaActionItem.Action;
+            Description = agendaActionItem.Description;
             Deadline = agendaActionItem.Deadline;
             SilentProcedure = agendaActionItem.SilentProcedure;
         }
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets the description of the action for the item.
         /// </summary>
-        public string Action { get; private set; }
+        public string Description { get; private set; }
 
         /// <summary>
         /// Gets the date and time the item must be completed by.

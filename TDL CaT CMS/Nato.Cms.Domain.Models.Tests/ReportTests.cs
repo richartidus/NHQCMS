@@ -24,16 +24,16 @@ namespace Nato.Cms.Domain.Models.Tests
             const int expectedNextActionItemNumber = 1;
 
             // Create an agenda item and ensure it has no action items.
-            var recordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             recordAgendaItem.RecordActionItems = new List<RecordActionItem>();
 
             // Create a section header and ensure it has only the agenda item above in it.
-            var recordSectionHeader = ReportSectionHeaderModels.GetValidReportSectionHeader();
-            recordSectionHeader.ReportAgendaItems = new [] { recordAgendaItem };
+            var recordSectionHeader = RecordSectionHeaderModels.GetValidRecordSectionHeader();
+            recordSectionHeader.RecordAgendaItems = new [] { recordAgendaItem };
 
             // Create the report and assign the only section header to it.
-            var report = ReportModels.GetValidReport();
-            report.ReportSectionHeaders = new[] { recordSectionHeader };
+            var report = RecordModels.GetValidRecord();
+            report.RecordSectionHeaders = new[] { recordSectionHeader };
 
             var nextActionItemNumber = report.GetNextRecordActionItemNumber(report.Meeting);
 
@@ -48,16 +48,16 @@ namespace Nato.Cms.Domain.Models.Tests
         public void GetNextRecordActionItemNumber_ExistingItems_NextNumber()
         {
             // Create an agenda item and ensure it has no action items.
-            var recordAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
             recordAgendaItem.RecordActionItems = new List<RecordActionItem>();
 
             // Create a section header and ensure it has only the agenda item above in it.
-            var recordSectionHeader = ReportSectionHeaderModels.GetValidReportSectionHeader();
-            recordSectionHeader.ReportAgendaItems = new[] { recordAgendaItem };
+            var recordSectionHeader = RecordSectionHeaderModels.GetValidRecordSectionHeader();
+            recordSectionHeader.RecordAgendaItems = new[] { recordAgendaItem };
 
             // Create the report and assign the only section header to it.
-            var report = ReportModels.GetValidReport();
-            report.ReportSectionHeaders = new[] { recordSectionHeader };
+            var report = RecordModels.GetValidRecord();
+            report.RecordSectionHeaders = new[] { recordSectionHeader };
 
             // Loop over multiple action items to ensure that the next number is always returned.
             for (var actionItemCount = 1; actionItemCount < 10; actionItemCount++)

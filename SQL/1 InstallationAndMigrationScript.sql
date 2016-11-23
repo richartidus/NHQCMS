@@ -919,7 +919,9 @@ BEGIN
         (166, 1, 1102, 0),
         (167, 1, 1103, 0),
         (168, 1, 1104, 0),
-        (169, 1, 1105, 0);
+        (169, 1, 1105, 0),
+        (170, 1, 512, 0);
+
     SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] OFF
 
     Print 'Reference list migration completed'

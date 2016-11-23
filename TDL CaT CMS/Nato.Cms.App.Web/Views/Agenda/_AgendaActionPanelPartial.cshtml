@@ -56,20 +56,26 @@ else
                                 </button>
                             }
                         </div>
-                        @Ajax.ModalLink(
-                            "Update",
-                            "Update Action",
-                            "UpdateAgendaActionModal",
-                            "Agenda",
-                            new { id = agendaAction.Id },
-                            new { @class = "btn btn-default" })
-                        @Ajax.ModalLink(
-                            "Delete",
-                            "Delete Action",
-                            "DeleteAgendaActionModal",
-                            "Agenda",
-                            new { id = agendaAction.Id },
-                            new { @class = "btn btn-danger" })
+
+                        @{
+                            var disabledCss = agendaAction.RelatedToActionItem ? "disabled" : string.Empty;
+
+                            @Ajax.ModalLink(
+                                        "Update",
+                                        "Update Action",
+                                        "UpdateAgendaActionModal",
+                                        "Agenda",
+                                        new { id = agendaAction.Id },
+                                        new { @class = $"btn btn-default {disabledCss}" })
+
+                            @Ajax.ModalLink(
+                                "Delete",
+                                "Delete Action",
+                                "DeleteAgendaActionModal",
+                                "Agenda",
+                                new { id = agendaAction.Id },
+                                new { @class = $"btn btn-danger {disabledCss}" })
+                        }
                     </td>
                 </tr>
             }

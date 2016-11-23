@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 
             User = user;
             EventType = eventType;
-            Author = user.FullName;
+            Author = user.DisplayName;
         }
 
         /// <summary>

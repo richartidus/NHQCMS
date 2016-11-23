@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// Gets or sets the action description for the item.
         /// </summary>
         [DisplayName("Description")]
-        public string Action { get; set; }
+        public string Description { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether all actionees are included.

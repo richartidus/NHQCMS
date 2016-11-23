@@ -181,13 +181,21 @@
     <Compile Include="Migrations\201611141723417_AddMeetingAttendees.Designer.cs">
       <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201611161102116_AddDraftHeaderTracking.cs" />
-    <Compile Include="Migrations\201611161102116_AddDraftHeaderTracking.Designer.cs">
-      <DependentUpon>201611161102116_AddDraftHeaderTracking.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.cs" />
     <Compile Include="Migrations\201611150935061_AddAc322DocumentReference.Designer.cs">
       <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201611211350047_AddAc322DocumentAnnex.cs" />
+    <Compile Include="Migrations\201611211350047_AddAc322DocumentAnnex.Designer.cs">
+      <DependentUpon>201611211350047_AddAc322DocumentAnnex.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201611211758298_RefactorMeetingManagement.cs" />
+    <Compile Include="Migrations\201611211758298_RefactorMeetingManagement.Designer.cs">
+      <DependentUpon>201611211758298_RefactorMeetingManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201611231439317_AddDraftHeaderTracking.cs" />
+    <Compile Include="Migrations\201611231439317_AddDraftHeaderTracking.Designer.cs">
+      <DependentUpon>201611231439317_AddDraftHeaderTracking.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -195,17 +203,19 @@
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
     <Compile Include="Migrations\Operation\MigrationExtensions.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
+    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
-    <Compile Include="ModelMapping\Ac322DocumentReferenceMap.cs" />
+    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseActionMap.cs" />
     <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
-    <Compile Include="ModelMapping\AgendaMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\AgendaMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
@@ -219,9 +229,13 @@
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
     <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionCommentMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemCommentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceCommentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\RecordSectionHeaderCommentMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
@@ -234,7 +248,7 @@
     <Compile Include="ModelMapping\PasswordResetMap.cs" />
     <Compile Include="ModelMapping\RevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
-    <Compile Include="ModelMapping\AgendaItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemMap.cs" />
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentMap.cs" />
@@ -245,16 +259,16 @@
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\RecordMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\RecordSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoAgencyMap.cs" />
-    <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
-    <Compile Include="ModelMapping\ReportMap.cs" />
-    <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\SupportStaffMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoBodyMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\DocumentOwnerMap.cs" />
     <Compile Include="ModelMapping\AccountMap.cs" />
     <Compile Include="ModelMapping\NotificationMap.cs" />
-    <Compile Include="ModelMapping\SectionHeaderMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaSectionHeaderMap.cs" />
     <Compile Include="ModelMapping\UserMap.cs" />
     <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
     <Compile Include="ModelMapping\ReleasabilityMap.cs" />
@@ -366,11 +380,17 @@
     <EmbeddedResource Include="Migrations\201611141723417_AddMeetingAttendees.resx">
       <DependentUpon>201611141723417_AddMeetingAttendees.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611161102116_AddDraftHeaderTracking.resx">
-      <DependentUpon>201611161102116_AddDraftHeaderTracking.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611150935061_AddAc322DocumentReference.resx">
       <DependentUpon>201611150935061_AddAc322DocumentReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611211350047_AddAc322DocumentAnnex.resx">
+      <DependentUpon>201611211350047_AddAc322DocumentAnnex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611211758298_RefactorMeetingManagement.resx">
+      <DependentUpon>201611211758298_RefactorMeetingManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611231439317_AddDraftHeaderTracking.resx">
+      <DependentUpon>201611231439317_AddDraftHeaderTracking.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

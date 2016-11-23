@@ -29,6 +29,6 @@ namespace Nato.Cms.App.Web.Models
         /// The Report Section Headers all belong to a meeting. Thus, all the Section Headers
         /// for a particular Agenda Meeting will end up in here.
         /// </summary>
-        public IEnumerable<ReportSectionHeaderViewModel> ReportSectionHeaders { get; set; }
+        public IEnumerable<RecordSectionHeaderViewModel> ReportSectionHeaders { get; set; }
     }
 }

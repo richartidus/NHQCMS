@@ -2,6 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Ninject;
@@ -76,8 +77,8 @@ namespace Nato.Cms.App.Web.Filters
                     case ResolverIdSource.DocumentId:
                         groupId = GetGroupId_ViaDocumentFileId(m_Id);
                         break;
-                    case ResolverIdSource.ReportId:
-                        groupId = GetGroupId_ViaReportId(m_Id);
+                    case ResolverIdSource.RecordId:
+                        groupId = GetGroupId_ViaRecordId(m_Id);
                         break;
                     case ResolverIdSource.MovementId:
                         groupId = GetGroupId_ViaMovementId(m_Id);
@@ -150,9 +151,9 @@ namespace Nato.Cms.App.Web.Filters
             return documentRepo.Get(documentId).SubmittedTo().Id;
         }
 
-        private int GetGroupId_ViaReportId(int reportId)
+        private int GetGroupId_ViaRecordId(int reportId)
         {
-            var reportRepo = m_kernel.Get<GenericRepository<Report>>();
+            var reportRepo = m_kernel.Get<GenericRepository<Record>>();
             return reportRepo.Get(reportId).Meeting.GroupId;
         }
 

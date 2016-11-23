@@ -123,7 +123,6 @@
     <Compile Include="EntityServices\GroupServiceTests.cs" />
     <Compile Include="EntityServices\ImsHeaderLogoSeviceTests.cs" />
     <Compile Include="EntityServices\LogServiceTests.cs" />
-    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemServiceTests.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionServiceTests.cs" />
     <Compile Include="EntityServices\MilitaryServiceServiceTests.cs" />
     <Compile Include="EntityServices\NationServiceTests.cs" />
@@ -134,6 +133,7 @@
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
     <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\Extensions\MeetingAttendanceStatusExtensionsTests.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceServicesTests.cs" />
     <Compile Include="MockModels\CalendarEventModels.cs" />
     <Compile Include="SharePointServices\CalendarServices\Builders\SharePointCalendarEventBuilderTests.cs" />

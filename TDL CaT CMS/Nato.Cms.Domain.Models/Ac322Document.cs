@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -14,10 +15,10 @@ namespace Nato.Cms.Domain.Models
     public class Ac322Document : ImsDocument
     {
         /// <summary>
-        /// <see cref="Ac322DocumentReference.Position"/> to use for the first <see cref="Ac322DocumentReference"/>
-        /// added to <see cref="References"/>.
+        /// <see cref="Ac322DocumentAttachment.Position"/> to use for the first <see cref="Ac322DocumentAttachment"/>
+        /// added to <see cref="References"/> or <see cref="Annexes"/>.
         /// </summary>
-        public const int StartingReferencePosition = 1;
+        public const int StartingAttachmentPosition = 1;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322Document"/> class.
@@ -157,6 +158,12 @@ namespace Nato.Cms.Domain.Models
             = new List<Ac322DocumentReference>();
 
         /// <summary>
+        /// Gets or sets <see cref="Ac322DocumentAnnex"/> entities associated with this document as an annex.
+        /// </summary>
+        public virtual ICollection<Ac322DocumentAnnex> Annexes { get; set; }
+            = new List<Ac322DocumentAnnex>();
+
+        /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
         /// <param name="user">User to determine whether can start a collaboration on the document.</param>
@@ -217,13 +224,13 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentReference.Position"/> for a new reference being added to
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new reference being added to
         /// <see cref="References"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentReference"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
         public int GetNextReferencePosition()
         {
-            var nextReferencePosition = StartingReferencePosition;
+            var nextReferencePosition = StartingAttachmentPosition;
 
             if (References.Any())
             {
@@ -231,6 +238,23 @@ namespace Nato.Cms.Domain.Models
             }
 
             return nextReferencePosition;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new annex being added to
+        /// <see cref="Annexes"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        public int GetNextAnnexPosition()
+        {
+            var nextAnnexPosition = StartingAttachmentPosition;
+
+            if (Annexes.Any())
+            {
+                nextAnnexPosition = Annexes.Max(ac322DocumentAnnex => ac322DocumentAnnex.Position) + 1;
+            }
+
+            return nextAnnexPosition;
         }
 
         /// <summary>

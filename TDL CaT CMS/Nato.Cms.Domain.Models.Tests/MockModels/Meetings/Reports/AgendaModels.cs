@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
+﻿using Nato.Cms.Domain.Models.Meetings.Reports;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
 {
     /// <summary>
     /// Sample <see cref="Agenda"/> models for use in tests.

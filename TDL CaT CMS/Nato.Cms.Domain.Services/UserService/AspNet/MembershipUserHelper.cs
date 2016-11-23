@@ -60,7 +60,29 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
             else
             {
                 _membershipService.DeleteUser(_cmsUser.Email);
-                throw new MembershipCreateUserException("Provider user key was not set.");
+                throw new MembershipCreateUserException($"Provider user key for new user '{_cmsUser.Email}' was not set.");
+            }
+
+            return membershipUser;
+        }
+
+        /// <summary>
+        /// Assocaites an existing user in ASP.NET Membership (incl. SharePoint and Extranet) to an existing user from the CMS database.
+        /// </summary>
+        /// <returns>MembershipUser object representing the existing user.</returns>
+        public MembershipUser AssociateToExistingUser()
+        {
+            var membershipUser = _membershipService.GetUser(_cmsUser.Email);
+
+            if (membershipUser.ProviderUserKey != null)
+            {
+                _cmsUser.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
+                _userRepository.Save(_cmsUser);
+                ClearCreationToken();
+            }
+            else
+            {
+                throw new MembershipCreateUserException($"Provider user key for existing user '{_cmsUser.Email}' was not set.");
             }
 
             return membershipUser;

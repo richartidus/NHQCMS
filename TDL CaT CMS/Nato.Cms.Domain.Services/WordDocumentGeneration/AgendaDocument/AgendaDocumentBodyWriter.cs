@@ -3,6 +3,8 @@ using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -16,14 +18,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
     internal class AgendaDocumentBodyWriter
     {
         /// <summary>
-        /// Writer to use when writing <see cref="SectionHeader"/>s.
+        /// Writer to use when writing <see cref="AgendaSectionHeader"/>s.
         /// </summary>
-        private readonly IDocumentContentWriter<SectionHeader> _agendaSectionHeaderWriter;
+        private readonly IDocumentContentWriter<AgendaSectionHeader> _agendaSectionHeaderWriter;
 
         /// <summary>
-        /// Writer to use when writing <see cref="AgendaItem"/>s.
+        /// Writer to use when writing <see cref="AgendaAgendaItem"/>s.
         /// </summary>
-        private readonly IDocumentContentWriter<AgendaItem> _agendaAgendaItemWriter;
+        private readonly IDocumentContentWriter<AgendaAgendaItem> _agendaAgendaItemWriter;
 
         /// <summary>
         /// Writer to use when writing <see cref="AgendaReference"/>s.
@@ -34,11 +36,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// Writer to use when writing <see cref="AgendaAction"/>s.
         /// </summary>
         private readonly IDocumentContentWriter<AgendaAction> _agendaActionWriter;
-
-        /// <summary>
-        /// Writer to use when writing <see cref="AgendaActionItem"/>s.
-        /// </summary>
-        private readonly IDocumentContentWriter<AgendaActionItem> _agendaActionItemWriter;
 
         /// <summary>
         /// Document that the Agenda will be written to.
@@ -55,7 +52,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             _agendaAgendaItemWriter = setUpParameters.AgendaAgendaItemWriter;
             _agendaReferenceWriter = setUpParameters.AgendaReferenceWriter;
             _agendaActionWriter = setUpParameters.AgendaActionWriter;
-            _agendaActionItemWriter = setUpParameters.AgendaActionItemWriter;
         }
 
         /// <summary>
@@ -68,19 +64,19 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             _wordDocument = wordDocument;
 
             // Write each section, ordered by position.
-            foreach (var section in meeting.Agenda.SectionHeaders.OrderBy(s => s.Position))
+            foreach (var agendaSectionHeader in meeting.Agenda.AgendaSectionHeaders.OrderBy(s => s.Position))
             {
-                WriteSectionHeaderWithSubContent(section);
+                WriteSectionHeaderWithSubContent(agendaSectionHeader);
             }
 
             _wordDocument.SetDocumentPageProperties();
         }
 
         /// <summary>
-        /// Writes the <see cref="SectionHeader"/> to the document and then iterates through its sub-content.
+        /// Writes the <see cref="AgendaSectionHeader"/> to the document and then iterates through its sub-content.
         /// </summary>
-        /// <param name="agendaSectionHeader">The <see cref="SectionHeader"/> to write.</param>
-        private void WriteSectionHeaderWithSubContent(SectionHeader agendaSectionHeader)
+        /// <param name="agendaSectionHeader">The <see cref="AgendaSectionHeader"/> to write.</param>
+        private void WriteSectionHeaderWithSubContent(AgendaSectionHeader agendaSectionHeader)
         {
             // Write the section header.
             var paragraphs = _agendaSectionHeaderWriter.WriteParagraph(agendaSectionHeader);
@@ -90,18 +86,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             }
 
             // Write the section agenda items, ordered by position.
-            foreach (var agendaItem in agendaSectionHeader.AgendaItems.OrderBy(a => a.Position))
+            foreach (var agendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
             {
                 WriteAgendaItemWithSubContent(agendaItem);
             }
         }
 
         /// <summary>
-        /// Writes the <see cref="AgendaItem"/> to the document along with <see cref="AgendaReference"/>s,
+        /// Writes the <see cref="AgendaAgendaItem"/> to the document along with <see cref="AgendaReference"/>s,
         /// <see cref="AgendaAction"/>s and <see cref="AgendaActionItem"/>s.
         /// </summary>
-        /// <param name="agendaAgendaItem">The <see cref="AgendaItem"/> to write.</param>
-        private void WriteAgendaItemWithSubContent(AgendaItem agendaAgendaItem)
+        /// <param name="agendaAgendaItem">The <see cref="AgendaAgendaItem"/> to write.</param>
+        private void WriteAgendaItemWithSubContent(AgendaAgendaItem agendaAgendaItem)
         {
             // Write the agenda item.
             var paragraphs = _agendaAgendaItemWriter.WriteParagraph(agendaAgendaItem);
@@ -111,27 +107,19 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             }
 
             // Write the references if available.
-            if (agendaAgendaItem.References.Any())
+            if (agendaAgendaItem.AgendaReferences.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("References:", StandardDocumentStyleInformation.ReferenceTitleStyleId));
 
-                WriteReferences(agendaAgendaItem.References);
+                WriteReferences(agendaAgendaItem.AgendaReferences);
             }
 
-            // Write the action/action items if available.
-            if (agendaAgendaItem.MeetingActions.Any() || agendaAgendaItem.AgendaActionItems.Any())
+            // Write the actions if available.
+            if (agendaAgendaItem.AgendaActions.Any())
             {
                 _wordDocument.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actions:", StandardDocumentStyleInformation.ActionTitleStyleId));
 
-                if (agendaAgendaItem.MeetingActions.Any())
-                {
-                    WriteActions(agendaAgendaItem.MeetingActions);
-                }
-
-                if (agendaAgendaItem.AgendaActionItems.Any())
-                {
-                    WriteActionItems(agendaAgendaItem.AgendaActionItems);
-                }
+                WriteActions(agendaAgendaItem.AgendaActions);
             }
         }
 
@@ -162,23 +150,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             {
                 // Write the action.
                 var paragraphs = _agendaActionWriter.WriteParagraph(action);
-                foreach (var paragraph in paragraphs)
-                {
-                    _wordDocument.AppendParagraph(paragraph);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Writes the <see cref="AgendaActionItem"/>s to the document.
-        /// </summary>
-        /// <param name="agendaActionItems">The <see cref="AgendaActionItem"/> to write.</param>
-        private void WriteActionItems(IEnumerable<AgendaActionItem> agendaActionItems)
-        {
-            foreach (var agendaActionItem in agendaActionItems)
-            {
-                // Write the action item.
-                var paragraphs = _agendaActionItemWriter.WriteParagraph(agendaActionItem);
                 foreach (var paragraph in paragraphs)
                 {
                     _wordDocument.AppendParagraph(paragraph);

@@ -61,16 +61,21 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="Ac322DocumentReference.cs" />
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentAnnex.cs" />
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentAttachment.cs" />
+    <Compile Include="Ac322DocumentAttachments\Ac322DocumentReference.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="DistributionLists\DistributionList.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
+    <Compile Include="Exceptions\InvalidDocumentTypeException.cs" />
     <Compile Include="Exceptions\MissingCapabilityTeamException.cs" />
+    <Compile Include="Exceptions\NoClosedMeetingException.cs" />
     <Compile Include="Exceptions\ParentGroupMismatchException.cs" />
     <Compile Include="Interfaces\IDocument.cs" />
     <Compile Include="Interfaces\IPositionalEntity.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionComment.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemElementState.cs" />
     <Compile Include="Enums\DocumentCollaborationStatus.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\DiscussionStatus.cs" />
@@ -87,7 +92,11 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\BaseAction.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\BaseAgendaItemElement.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemComment.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReference.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceComment.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\BaseComment.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\RecordSectionHeaderComment.cs" />
     <Compile Include="NatoWorkingStructures\NatoWorkingStructure.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
@@ -98,9 +107,9 @@
     <Compile Include="Ac322DocumentSubType.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItem.cs" />
     <Compile Include="ActionItemResponse.cs" />
-    <Compile Include="Agenda.cs" />
+    <Compile Include="Meetings\Reports\Agenda.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaAction.cs" />
-    <Compile Include="AgendaItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReference.cs" />
     <Compile Include="CapabilityTeamDocument.cs" />
     <Compile Include="CapabilityTeamDocumentType.cs" />
@@ -155,7 +164,6 @@
     <Compile Include="MilitaryService.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="Paper.cs" />
-    <Compile Include="Interfaces\IAgendaModel.cs" />
     <Compile Include="NatoWorkingStructures\NatoAgency.cs" />
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
@@ -188,12 +196,12 @@
     <Compile Include="MultiDocumentGroup.cs" />
     <Compile Include="NatoWorkingStructures\Nation.cs" />
     <Compile Include="CommonRegex.cs" />
-    <Compile Include="Report.cs" />
+    <Compile Include="Meetings\Reports\Record.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordAction.cs" />
-    <Compile Include="ReportAgendaItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReference.cs" />
-    <Compile Include="ReportSectionHeader.cs" />
-    <Compile Include="SectionHeader.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\RecordSectionHeader.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaSectionHeader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DataStoreEntityBase.cs" />
     <Compile Include="NatoRankTitle.cs" />

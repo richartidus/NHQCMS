@@ -152,5 +152,25 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
 
             Assert.IsFalse(meeting.Object.Attendees.Contains(user));
         }
+
+        /// <summary>
+        /// Ensures that the method returns the attendees for a specific meeting.
+        /// </summary>
+        [TestMethod]
+        public void GetAttendees_GivenMeetingWithAttendees_ReturnsAttendees()
+        {
+            var service = new MeetingAttendanceService(_unitOfWork.Object);
+            var meeting = new Mock<Meeting>(MockBehavior.Loose);
+            meeting.SetupAllProperties();
+            meeting.Object.Attendees = new List<User>()
+            {
+                UserModels.GetValidUser(1),
+                UserModels.GetValidUser(2),
+                UserModels.GetValidUser(3)
+            };
+
+            var attendees = service.GetAttendees(meeting.Object);
+            Assert.AreEqual(meeting.Object.Attendees, attendees);
+        }
     }
 }

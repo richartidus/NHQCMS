@@ -3,7 +3,7 @@
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
-    /// Represents the state of an <see cref="BaseAgendaItemElement{T}"/> within the context of a <see cref="Report"/>.
+    /// Represents the state of an <see cref="BaseAgendaItemElement{T}"/> within the context of a <see cref="Record"/>.
     /// </summary>
     public enum AgendaItemElementState
     {

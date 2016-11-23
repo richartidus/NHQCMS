@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
@@ -12,14 +12,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
     public class RecordOfMeetingDocumentBodyWriterSetUpParameters
     {
         /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="ReportSectionHeader"/>s.
+        /// Gets or sets the writer to use for writing <see cref="RecordSectionHeader"/>s.
         /// </summary>
-        public IDocumentContentWriter<ReportSectionHeader> RecordOfMeetingSectionHeaderWriter { get; set; }
+        public IDocumentContentWriter<RecordSectionHeader> RecordOfMeetingSectionHeaderWriter { get; set; }
 
         /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="ReportAgendaItem"/>s.
+        /// Gets or sets the writer to use for writing <see cref="RecordAgendaItem"/>s.
         /// </summary>
-        public IDocumentContentWriter<ReportAgendaItem> RecordOfMeetingAgendaItemWriter { get; set; }
+        public IDocumentContentWriter<RecordAgendaItem> RecordOfMeetingAgendaItemWriter { get; set; }
 
         /// <summary>
         /// Gets or sets the writer to use for writing <see cref="RecordReference"/>s.
@@ -30,10 +30,5 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
         /// Gets or sets the writer to use for writing <see cref="RecordAction"/>s.
         /// </summary>
         public IDocumentContentWriter<RecordAction> RecordOfMeetingActionWriter { get; set; }
-
-        /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="RecordActionItem"/>s.
-        /// </summary>
-        public IDocumentContentWriter<RecordActionItem> RecordOfMeetingActionItemWriter { get; set; }
     }
 }

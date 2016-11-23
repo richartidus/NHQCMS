@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
@@ -69,6 +72,16 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             }
 
             return attendanceStatus;
+        }
+
+        /// <summary>
+        /// Retrieve the attendees for a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meeting"><see cref="Meeting"/> to retrieve attendees for. </param>
+        /// <returns>The attendees for a <see cref="Meeting"/>.</returns>
+        public IEnumerable<User> GetAttendees(Meeting meeting)
+        {
+            return meeting.Attendees;
         }
 
         /// <summary>

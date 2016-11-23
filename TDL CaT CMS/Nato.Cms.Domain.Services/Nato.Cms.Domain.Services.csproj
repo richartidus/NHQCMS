@@ -112,6 +112,7 @@
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
+    <Compile Include="EntityServices\Documents\Ac322DocumentAnnexService.cs" />
     <Compile Include="EntityServices\Documents\Ac322DocumentReferenceService.cs" />
     <Compile Include="EntityServices\Interfaces\IBaseDbEntityService.cs" />
     <Compile Include="EntityServices\Interfaces\IUserService.cs" />
@@ -122,7 +123,7 @@
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceService.cs" />
-    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemService.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="EntityServices\ClassificationService.cs" />
@@ -270,6 +271,7 @@
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventType.cs" />
     <Compile Include="SharePointServices\CalendarServices\Exceptions\CalendarEventNotFoundException.cs" />
     <Compile Include="SharePointServices\CalendarServices\Exceptions\CalendarAccessDeniedException.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\Extensions\MeetingAttendanceStatusExtensions.cs" />
     <Compile Include="SharePointServices\CalendarServices\Handlers\ICalendarHandler.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\ICalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\ICalendarService.cs" />
@@ -312,7 +314,6 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriterSetUpParameters.cs" />
     <Compile Include="WordDocumentGeneration\Interfaces\IDocumentContentWriter.cs" />
     <Compile Include="WordDocumentGeneration\Interfaces\IDocumentStyler.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaReferenceWriter.cs" />
@@ -327,7 +328,6 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingReferenceWriter.cs" />

@@ -13,6 +13,7 @@
     {
         OnBegin = "onBeginFormAjax",
         OnFailure = "onFailureFormAjax",
+        OnSuccess = "onSuccessFormAjax",
         UpdateTargetId = updateContainerId,
         InsertionMode = InsertionMode.Replace
     };
@@ -28,14 +29,6 @@
         </div>
         <div id="meeting-details-panel-body" class="panel-body form-horizontal">
             @Html.HiddenFor(model => model.MeetingId)
-            <div class="form-group">
-                @Html.LabelFor(model => model.MeetingName, new { @class = "col-md-1 control-label" })
-                <div class="col-md-11">
-                    <p class="form-control-static">
-                        @Html.DisplayFor(model => model.MeetingName)
-                    </p>
-                </div>
-            </div>
             <div class="form-group">
                 @Html.LabelFor(model => model.MeetingLocation, new { @class = "col-md-1 control-label" })
                 <div class="col-md-11">
@@ -56,7 +49,7 @@
                 @Html.Label("Dates", "Dates", new { @class = "col-md-1 control-label" })
                 <div class="col-md-11">
                     <p class="form-control-static">
-                        @DateTimeExtensions.FormattedDateRange(Model.MeetingStartTime, Model.MeetingEndTime)
+                        @Html.ActionLink(DateTimeExtensions.FormattedDateRange(Model.MeetingStartTime, Model.MeetingEndTime), "Index", "Calendar")
                     </p>
                 </div>
             </div>
@@ -64,28 +57,24 @@
                 @Html.Label("Attendance", "Attendance", new { @class = "col-md-1 control-label" })
                 <div class="col-md-11">
                     <p class="form-control-static">
-                        @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
-                        {
-                            @:Attending
-                    }
-                        else
-                        {
-                            @:Not Attending
-                    }
+                        @Model.AttendanceStatusDisplay
                     </p>
                 </div>
             </div>
         </div>
-        <div class="panel-footer">
-            @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+            @if (Model.MeetingIsOpen)
             {
-                <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
+                <div class="panel-footer">
+                    @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                    {
+                    <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
+                    }
+                    else
+                    {
+                    <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
+                    }
+                </div>
             }
-            else
-            {
-                <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
-            }
-        </div>
     </div>
 }
 
@@ -106,7 +95,6 @@
     function onSuccessFormAjax() {
         /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
 
-
-        $('#@formId').trigger('calendarEventCreated');
+        $('#@formId').trigger('attendanceStatusUpdated');
     }
 </script>

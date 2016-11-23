@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             try
             {
-                new BaseActionPartialItemViewModel(null);
+                new BaseActionPartialItemViewModel(null, false);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             const int expectedId = 99999;
             var validAction = AgendaActionModels.GetValidAgendaAction(expectedId);
 
-            var viewModel = new BaseActionPartialItemViewModel(validAction);
+            var viewModel = new BaseActionPartialItemViewModel(validAction, true);
 
             Assert.AreEqual(expectedId, viewModel.Id);
         }
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var validAction = AgendaActionModels.GetValidAgendaAction();
             var expectedPosition = validAction.Position;
 
-            var viewModel = new BaseActionPartialItemViewModel(validAction);
+            var viewModel = new BaseActionPartialItemViewModel(validAction, true);
 
             Assert.AreEqual(expectedPosition, viewModel.Position);
         }
@@ -70,9 +70,24 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var validAction = AgendaActionModels.GetValidAgendaAction();
             var expectedDescription = validAction.Description;
 
-            var viewModel = new BaseActionPartialItemViewModel(validAction);
+            var viewModel = new BaseActionPartialItemViewModel(validAction, true);
 
             Assert.AreEqual(expectedDescription, viewModel.Description);
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="BaseActionPartialItemViewModel"/> correctly sets the
+        /// <see cref="BaseActionPartialItemViewModel.Description"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_Valid_SetsRelatedToActionItem()
+        {
+            var validAction = AgendaActionModels.GetValidAgendaAction();
+            var expectedRelatedToActionItem = false;
+
+            var viewModel = new BaseActionPartialItemViewModel(validAction, false);
+
+            Assert.AreEqual(expectedRelatedToActionItem, viewModel.RelatedToActionItem);
         }
     }
 }

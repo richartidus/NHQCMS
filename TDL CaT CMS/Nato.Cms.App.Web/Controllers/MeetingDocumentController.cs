@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MeetingDocument;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
@@ -201,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingPartial(int id)
         {
-            var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
+            var recordOfMeeting = GetRepository<Record>().Get(r => r.Meeting.Id == id).FirstOrDefault();
             return PartialView("_RecordDocument", recordOfMeeting);
         }
 

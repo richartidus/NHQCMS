@@ -23,7 +23,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
 
             Id = referenceToComment.Id;
             DocumentNumberForRevision = referenceToComment.Revision.DocumentNumberForRevision;
-            Comments = referenceToComment.Comments;
         }
 
         /// <summary>
@@ -47,8 +46,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         public string DocumentNumberForRevision { get; private set; }
 
         /// <summary>
-        /// Gets or sets the comments for the <see cref="RecordReference"/> being commented on.
+        /// Gets or sets the comment for the <see cref="RecordReference"/> being commented on.
         /// </summary>
-        public string Comments { get; set; }
+        [Required]
+        public string Comment { get; set; }
     }
 }

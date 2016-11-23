@@ -13,6 +13,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
@@ -97,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Meeting view model</returns>
         protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
-            var report = GetRepository<Report>().Get(r => r.Meeting.Id == meeting.Id);
+            var report = GetRepository<Record>().Get(r => r.Meeting.Id == meeting.Id);
             return m_meetingModelConverter.ConvertToViewModel(meeting, report);
         }
 
@@ -666,7 +667,7 @@ namespace Nato.Cms.App.Web.Controllers
         private int GetReportIdFromMeetingId(int meetingId)
         {
             var returnable = default(int);
-            returnable = GetRepository<Report>()
+            returnable = GetRepository<Record>()
                 .Get(rr => rr.Meeting.Id == meetingId)
                 .Select(rr => rr.Id)
                 .FirstOrDefault();

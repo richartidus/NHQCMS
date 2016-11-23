@@ -2,7 +2,11 @@
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
+using Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
@@ -17,7 +21,7 @@ namespace Nato.Cms.Domain.Repositories
     public class CmsDbContext : DbContext
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CmsDbContext"/> class.
         /// </summary>
         /// <param name="connectionName">Name of the connection in the web.config</param>
         public CmsDbContext(string connectionName)
@@ -38,7 +42,7 @@ namespace Nato.Cms.Domain.Repositories
         /// <summary>
         /// Sets up the database entity mappings.
         /// </summary>
-        /// <param name="modelBuilder"></param>
+        /// <param name="modelBuilder">Model Builder</param>
         private void SetUpDatabaseEntityMaps(DbModelBuilder modelBuilder)
         {
             // NATO Working Structure entity configurations
@@ -50,15 +54,30 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new SupportStaffMap());
 
             // Meeting entity configurations
+            modelBuilder.Configurations.Add(new AgendaMap());
+            modelBuilder.Configurations.Add(new RecordMap());
+
+            // Section Headers
+            modelBuilder.Configurations.Add(new AgendaSectionHeaderMap());
+            modelBuilder.Configurations.Add(new RecordSectionHeaderMap());
+            modelBuilder.Configurations.Add(new RecordSectionHeaderCommentMap());
+
+            // Agenda Items
+            modelBuilder.Configurations.Add(new AgendaAgendaItemMap());
+            modelBuilder.Configurations.Add(new RecordAgendaItemMap());
+            modelBuilder.Configurations.Add(new RecordAgendaItemCommentMap());
+
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new RecordReferenceMap());
+            modelBuilder.Configurations.Add(new RecordReferenceCommentMap());
 
             // Actions
             modelBuilder.Configurations.Add(new BaseActionMap());
             modelBuilder.Configurations.Add(new AgendaActionMap());
             modelBuilder.Configurations.Add(new RecordActionMap());
+            modelBuilder.Configurations.Add(new RecordActionCommentMap());
 
             // Action Items
             modelBuilder.Configurations.Add(new BaseActionItemMap());
@@ -87,13 +106,8 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new RevisionVotingPeriodLinkMap());
             modelBuilder.Configurations.Add(new VotingHistoyMap());
             modelBuilder.Configurations.Add(new LogEntryMap());
-            modelBuilder.Configurations.Add(new AgendaItemMap());
-            modelBuilder.Configurations.Add(new SectionHeaderMap());
             modelBuilder.Configurations.Add(new FileMap());
             modelBuilder.Configurations.Add(new RevisionMap());
-            modelBuilder.Configurations.Add(new ReportSectionHeaderMap());
-            modelBuilder.Configurations.Add(new ReportAgendaItemMap());
-            modelBuilder.Configurations.Add(new ReportMap());
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
@@ -104,7 +118,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
-            modelBuilder.Configurations.Add(new AgendaMap());
             modelBuilder.Configurations.Add(new DocumentTypeMap());
             modelBuilder.Configurations.Add(new ActionItemResponseMap());
             modelBuilder.Configurations.Add(new FileTypeMap());
@@ -114,8 +127,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new AccountPermissionMap());
             modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
             modelBuilder.Configurations.Add(new ImsDocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
             modelBuilder.Configurations.Add(new DgwmWorfklowMap());
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
             modelBuilder.Configurations.Add(new ImstamDocumentMap());
@@ -128,6 +139,11 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new MilitaryServiceMap());
             modelBuilder.Configurations.Add(new CollaborationMessageMap());
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
+
+            // AC/322 Document Mappings
+            modelBuilder.Configurations.Add(new Ac322DocumentMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentAnnexMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
 
             // DistributionList entity configuration
             modelBuilder.Configurations.Add(new DistributionListMap());

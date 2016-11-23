@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -18,10 +18,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
     {
         /// <summary>
         /// Ensures the constructor of <see cref="RecordActionItemPartialViewModel"/> throws if a null
-        /// <see cref="ReportAgendaItem"/> is provided.
+        /// <see cref="RecordAgendaItem"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullReportAgendaItem_Throws()
+        public void Constructor_NullRecordAgendaItem_Throws()
         {
             try
             {
@@ -30,23 +30,23 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("reportAgendaItem", exception.ParamName);
+                Assert.AreEqual("recordAgendaItem", exception.ParamName);
             }
         }
 
         /// <summary>
         /// Ensures the constructor of <see cref="RecordActionItemPartialViewModel"/> correctly sets the
-        /// <see cref="RecordActionItemPartialViewModel.ReportAgendaItemId"/> property.
+        /// <see cref="RecordActionItemPartialViewModel.RecordAgendaItemId"/> property.
         /// </summary>
         [TestMethod]
-        public void Constructor_ValidReportAgendaItem_SetsId()
+        public void Constructor_ValidRecordAgendaItem_SetsId()
         {
             const int expectedId = 99999;
-            var validReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(expectedId);
+            var validRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem(expectedId);
 
-            var viewModel = new RecordActionItemPartialViewModel(validReportAgendaItem);
+            var viewModel = new RecordActionItemPartialViewModel(validRecordAgendaItem);
 
-            Assert.AreEqual(expectedId, viewModel.ReportAgendaItemId);
+            Assert.AreEqual(expectedId, viewModel.RecordAgendaItemId);
         }
 
         /// <summary>
@@ -58,11 +58,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Constructor_NoRecordActionItems_SetsEmptyList()
         {
             // Get a report agenda item and ensure it has no record actions for the test.
-            var validReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            validReportAgendaItem.RecordActionItems = new List<RecordActionItem>();
+            var validRecordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            validRecordAgendaItem.RecordActionItems = new List<RecordActionItem>();
 
             // Build the view model.
-            var viewModel = new RecordActionItemPartialViewModel(validReportAgendaItem);
+            var viewModel = new RecordActionItemPartialViewModel(validRecordAgendaItem);
 
             // Assert the view model property has been set to an empty list (and is not null).
             Assert.IsNotNull(viewModel.RecordActionItems);
@@ -78,13 +78,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             const int expectedRecordActionItemId = 99999;
 
-            var reportAgendaItemWithActionItems = ReportAgendaItemModels.GetValidReportAgendaItem();
-            reportAgendaItemWithActionItems.RecordActionItems = new List<RecordActionItem>
+            var recordAgendaItemWithActionItems = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            recordAgendaItemWithActionItems.RecordActionItems = new List<RecordActionItem>
             {
                 RecordActionItemModels.GetValidRecordActionItem(expectedRecordActionItemId)
             };
 
-            var viewModel = new RecordActionItemPartialViewModel(reportAgendaItemWithActionItems);
+            var viewModel = new RecordActionItemPartialViewModel(recordAgendaItemWithActionItems);
 
             Assert.IsTrue(viewModel.RecordActionItems.Any(recordActionItemPartialItemViewModel =>
                 recordActionItemPartialItemViewModel.Id == expectedRecordActionItemId));

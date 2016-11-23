@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
+using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
@@ -35,6 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class DocumentGenerationController : CmsController
     {
         /// <summary>
+        /// Helper to use when resolving <see cref="Releasability"/>'s and originators choice.
+        /// </summary>
+        protected readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
         /// Service to use when working with documents.
         /// </summary>
         private readonly DocumentsService _documentsService;
@@ -48,11 +54,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for accessing IMS header logos.
         /// </summary>
         private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
-
-        /// <summary>
-        /// Helper to use when resolving <see cref="Releasability"/>'s and originators choice.
-        /// </summary>
-        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
@@ -90,14 +91,12 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var model = new DocumentGenerationIndexViewModel()
-            {
-                AvailableGroups = activeGroups,
-                ReleasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
+            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
                     new ReleasabilityMembersViewModel(),
                     GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality)
-            };
+                    GetCurrentUser().Nationality);
+
+            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
 
             return View("Index", model);
         }
@@ -193,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
             ResolverIdSource.ConfigurationItemId)]
-        public JsonResult GetNewChangeProposalNumber(ChangeProposalJsonDocumentNumberRequest request)
+        public JsonResult GetNewChangeProposalNumber(NewChangeProposalJsonDocumentNumberRequest request)
         {
             var result = new JsonContainer();
 
@@ -893,6 +892,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the document types supported by the supplied group.
+        /// </summary>
+        /// <returns>Document types that are supported by the passed group.</returns>
+        protected IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
+        {
+            return GetRepository<DocumentType>().Get(
+                type =>
+                    type.IsDeprecated == false
+                    && type.CanCreate
+                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
+                .OrderBy(type => type.Name);
+        }
+
+        /// <summary>
         /// Handles exceptions thrown in <see cref="NewMcmDocument"/>.
         /// </summary>
         /// <param name="exceptionThrown">Exception that was thrown.</param>
@@ -931,20 +944,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var repository = GetRepository<ImsDocumentType>();
             return repository.Get(type => type.CanCreate && !type.Archived && !type.IsDeprecated);
-        }
-
-        /// <summary>
-        /// Gets the document types supported by the supplied group.
-        /// </summary>
-        /// <returns>Document types that are supported by the passed group.</returns>
-        private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
-        {
-            return GetRepository<DocumentType>().Get(
-                type =>
-                    type.IsDeprecated == false
-                    && type.CanCreate
-                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
-                .OrderBy(type => type.Name);
         }
 
         /// <summary>

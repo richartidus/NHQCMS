@@ -63,7 +63,7 @@
             <div class="form-group">
                 <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
                 <div class="col-sm-10">
-                    <input class="form-control" id="agendaPosition" value="{{Old-Position}}" />
+                    <input class="form-control" id="agendaPosition" value="{{Old-Position}}" readonly />
                 </div>
             </div>
         </div>
@@ -100,7 +100,7 @@
         <div class="form-group">
             <label for="positionInAgenda" class="col-sm-2 control-label">Position in Agenda:</label>
             <div class="col-sm-10">
-                <input name="positionInAgenda" class="form-control" id="agendaPosition" placeholder="Enter Agenda Position Here">
+                <input name="positionInAgenda" class="form-control" id="Add_agendaPosition" readonly>
             </div>
         </div>
     </form>
@@ -216,7 +216,7 @@
     function AddNewAgenda() {
         postData = {
             Name: $("#agendaTitle").val(),
-            Position: $("#agendaPosition").val(),
+            Position: $("#Add_agendaPosition").val(),
             SectionHeaderId: $("#dropDownHeader").val()
         }
         console.log(postData);
@@ -322,14 +322,16 @@
         $('#AddAgenda').show();
         $('#EditAgenda').hide();
         ShowAddAgendaDropdownWindow();
+        $("#AgendaItemButtonSave").prop("disabled", true);
         $("#agendaTitle").focus();
         var data = {
             id: $('#dropDownHeader :selected').val()
         };
         $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Agenda")', data, function(response) {
-            console.log(response.Position);
-            $("#agendaPosition").text(response.Position);
+            $("#Add_agendaPosition").val(response.Position);
             $("#agendaTitle").focus();
+
+            $("#AgendaItemButtonSave").prop("disabled", false);
         });
     });
 

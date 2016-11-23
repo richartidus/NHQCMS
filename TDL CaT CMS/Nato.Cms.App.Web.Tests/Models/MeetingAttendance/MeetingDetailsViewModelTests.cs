@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.MeetingAttendance;
+using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
@@ -42,7 +43,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
             var meetingViewModel = new MeetingDetailsViewModel(meeting, MeetingAttendanceStatus.Going);
 
             Assert.AreEqual(meeting.Id, meetingViewModel.MeetingId);
-            Assert.AreEqual($"{meeting.Group.Name} {meeting.Number}", meetingViewModel.MeetingName);
+            Assert.AreEqual($"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting", meetingViewModel.MeetingName);
             Assert.AreEqual(meeting.Location, meetingViewModel.MeetingLocation);
             Assert.AreEqual(meeting.Host.Name, meetingViewModel.Host);
             Assert.AreEqual(meeting.Start, meetingViewModel.MeetingStartTime);

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal
@@ -14,9 +14,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="NewAgendaActionViewModel"/> class.
         /// </summary>
         /// <param name="agendaItemRaisingAgainst">
-        /// <see cref="AgendaItem"/> the new action will be raised against.
+        /// <see cref="AgendaAgendaItem"/> the new action will be raised against.
         /// </param>
-        public NewAgendaActionViewModel(AgendaItem agendaItemRaisingAgainst)
+        public NewAgendaActionViewModel(AgendaAgendaItem agendaItemRaisingAgainst)
         {
             if (agendaItemRaisingAgainst == null)
             {
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="AgendaItem"/> that the action will be raised against.
+        /// Gets or sets the ID of the <see cref="AgendaAgendaItem"/> that the action will be raised against.
         /// </summary>
         [Required]
         public int AgendaItemId { get; set; }

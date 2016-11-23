@@ -1,10 +1,11 @@
 ﻿using System;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
-    /// A <see cref="BaseActionItem"/> that has been raised within an <see cref="Report"/>.
+    /// A <see cref="BaseActionItem"/> that has been raised within an <see cref="Record"/>.
     /// </summary>
     public class RecordActionItem : BaseActionItem
     {
@@ -26,15 +27,14 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="ReportAgendaItem"/> the item was raised against.
+        /// Gets or sets the <see cref="RecordAgendaItem"/> the item was raised against.
         /// </summary>
-        public virtual ReportAgendaItem ReportAgendaItem { get; set; }
+        public virtual RecordAgendaItem RecordAgendaItem { get; set; }
 
         /// <summary>
-        /// Gets or sets the status of the item.
+        /// Gets or sets the <see cref="RecordAction"/> the item was raised against.
         /// </summary>
-        public DiscussionStatus Status { get; set; }
-            = DiscussionStatus.NotDiscussed;
+        public virtual RecordAction RecordAction { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaItemElementState"/> of the item.
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
-        public override Meeting Meeting => ReportAgendaItem.Report_Section_Header.Report.Meeting;
+        public override Meeting Meeting => RecordAgendaItem.RecordSectionHeader.Record.Meeting;
 
         /// <summary>
         /// Gets a value indicating whether the action item can have responses added to it.
@@ -62,10 +62,5 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             State == AgendaItemElementState.Open
             && Deadline >= DateTimeOffset.UtcNow
             && Meeting.Status == MeetingStatus.Open;
-
-        /// <summary>
-        /// Gets a value indicating whether item has been discussed.
-        /// </summary>
-        public bool Discussed => Status == DiscussionStatus.Discussed;
     }
 }

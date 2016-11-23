@@ -1,7 +1,5 @@
 ﻿@model Nato.Cms.App.Web.Models.Calendar.ViewCalendarEventViewModel
 <div class="modal-body">
-    @Html.AntiForgeryToken()
-    @Html.ValidationSummary(true, "Unable to create calendar event.", new { @class = "alert alert-danger" }, "strong")
     <div class="form-horizontal">
         <div class="form-group">
             @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label"})
@@ -14,20 +12,20 @@
     </div>
     <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(model => model.Author, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.EventType, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
                 <p class="form-control-static">
-                    @Html.DisplayFor(model => model.Author)
+                    @Html.DisplayFor(model => model.EventType)
                 </p>
             </div>
         </div>
     </div>
     <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(model => model.EventType, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Author, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
                 <p class="form-control-static">
-                    @Html.DisplayFor(model => model.EventType)
+                    @Html.DisplayFor(model => model.Author)
                 </p>
             </div>
         </div>
