@@ -104,5 +104,11 @@ namespace Nato.Cms.App.Web.Models
         /// User that is currently logged into the system
         /// </summary>
         public User CurrentUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the document is an <see cref="Ac322Document"/> with a draft
+        /// <see cref="ImsHeaderLogo"/>.
+        /// </summary>
+        public bool Ac322HeaderLogoDraft { get; set; }
     }
 }
