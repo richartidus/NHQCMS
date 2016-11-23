@@ -38,36 +38,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// User performing the action.
-        /// </summary>
-        private readonly CmsUser _user;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="documentService">Document service for interaction with documents.</param>
         /// <param name="documentRevisionService">Document revision service for interaction with revisions for a document.</param>
         /// <param name="clientContext">SharePoint context for interaction with SharePoint.</param>
-        /// <param name="user">Current user that is performing the oepration.</param>
         public MeetingDocumentAssociationService(
             UnitOfWork unitOfWork,
             DocumentsService documentService,
             IDocumentRevisionService documentRevisionService,
-            ClientContext clientContext,
-            CmsUser user)
+            ClientContext clientContext)
         {
             unitOfWork.EnsureNotNull(nameof(unitOfWork));
             documentService.EnsureNotNull(nameof(documentService));
             clientContext.EnsureNotNull(nameof(clientContext));
             documentRevisionService.EnsureNotNull(nameof(documentRevisionService));
-            user.EnsureNotNull(nameof(user));
 
             _unitOfWork = unitOfWork;
             _documentService = documentService;
             _sharePointContext = clientContext;
             _documentRevisionService = documentRevisionService;
-            _user = user;
         }
 
         /// <summary>
@@ -90,13 +81,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
                 document.Draft,
                 documentDetails.File.InputStream,
                 fileType,
-                _user,
+                documentDetails.Author,
                 "Association to Meeting");
             _unitOfWork.GetRepository<Revision>().Save(document.Draft);
 
             // Publish document.
             var revision = _unitOfWork.GetRepository<Revision>().Get(document.Draft.Id);
-            _documentRevisionService.DraftPublish(revision, _user);
+            _documentRevisionService.DraftPublish(revision, documentDetails.Author);
             document.Draft.SetToApproved(DateTime.Now);
             _unitOfWork.GetRepository<Revision>().Save(revision);
 
