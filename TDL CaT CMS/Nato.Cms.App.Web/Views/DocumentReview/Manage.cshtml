@@ -192,7 +192,7 @@
         var selectedVal = $(this).val();
         if (selectedVal && selectedVal === "Rejected") {
             $("#rejectedPanel").show();
-        } else if (selectedVal && selectedVal === "Approved") {
+        } else if (selectedVal && (selectedVal === "Approved" || selectedVal === "Published")) {
             $("#rejectedPanel").hide();
         }
     });
