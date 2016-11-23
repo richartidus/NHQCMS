@@ -6,6 +6,9 @@
     /// <field name="options" type="Object">Options provided by the caller.</field>
     var options;
 
+    /// <field name="documentNumberSet" type="Boolean">Boolean indicating whether the document number has been set.</field>
+    var documentNumberSet = false;
+
     return {
         init: function () {
             /// <summary>Initialization method for the page.</summary>
@@ -49,14 +52,21 @@
             /// <summary>Returns a boolean value as to whether the conditions have been met to request a new document number.</summary>
             /// <returns type="Boolean">Value as to whether the conditions have been met to request a new document number.</returns>
 
-            return inputs.documentNumberInputs.every(function (input) {
+            var canCheck = inputs.documentNumberInputs.every(function (input) {
                 return input.val() !== "";
             });
+
+            if (canCheck == false) {
+                documentNumberSet = false;
+            }
+
+            return canCheck;
         },
 
         getDocumentPrefix: function () {
             /// <summary>Retrieve and append the document prefix.</summary>
 
+            documentNumberSet = true;
             inputs.documentNumberTitleSpan.text("Loading...");
             inputs.documentPrefixSpan.empty();
 
@@ -78,6 +88,7 @@
                 }
             })
             .fail(function () {
+                documentNumberSet = false;
                 inputs.documentNumberTitleSpan.text("Error Loading Document Number");
             });
         },
@@ -98,7 +109,10 @@
 
             if (paperAssociation.canCheckForDocumentNumber()) {
                 if ($(inputs.documentPrefixSpan).text() === '') {
-                    paperAssociation.getDocumentPrefix();
+                    if (documentNumberSet == false)
+                    {
+                        paperAssociation.getDocumentPrefix();
+                    }
                 } else {
                     paperAssociation.appendDocumentTitle();
                 }
