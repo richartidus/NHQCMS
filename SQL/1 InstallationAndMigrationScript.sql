@@ -7,7 +7,6 @@ ALTER TABLE [cms].[dbo].[File]
 ALTER TABLE [cms].[dbo].[Document]
     ADD cmdbId INT
 
-
 ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
     ADD cmdbid INT
 
@@ -20,24 +19,23 @@ ALTER TABLE [cms].[dbo].[Revision]
 GO
 BEGIN TRY
 
-
 ---- INSERT standard data INTO the new DB  --------------------------------------------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
 BEGIN
-    Print 'Importing Refernce List Data from CMDB...'
+    Print 'Importing Reference List Data from CMDB...'
     SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
     INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", Archived) VALUES
     (1, 'NATO Unclassified',0),
     (2, 'NATO/EAPC Unclassified', 0),
-    (3, 'NATO RESTRICTED', 1);
+    (3, 'NATO Restricted', 1);
     SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0, 1);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (4, N'Partnership for Peace', N'PfP', 0, 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (5, N'Partners Across the Globe', N'PatG', 0, 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (5, N'Partners Across the Globe', N'PAtG', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (6, N'Mediterranean Dialogue', N'Med D', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (7, N'Contact Countries', N'CC', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0, 0);
     SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
@@ -82,7 +80,7 @@ BEGIN
         (41, N'Finland', 0),
         (43, N'Georgia', 0),
         (44, N'Kazakhstan', 0),
-        (45, N'Kyrgizstan', 0),
+        (45, N'Kyrgyzstan', 0),
         (46, N'Malta', 0),
         (47, N'Moldova', 0),
         (49, N'Montenegro', 0),
@@ -99,7 +97,7 @@ BEGIN
         (67, N'Jordan', 0),
         (69, N'Mauritania', 0),
         (72, N'Morocco', 0),
-        (74, N'Tunesia', 0),
+        (74, N'Tunisia', 0),
         (76, N'Bahrain', 0),
         (77, N'Kuwait', 0),
         (82, N'Qatar', 0),
@@ -108,24 +106,24 @@ BEGIN
         (85, N'Japan', 0),
         (86, N'New Zealand', 0),
         (87, N'South Korea', 0),
-        (90, N'Irak', 0),
+        (90, N'Iraq', 0),
         (91, N'Pakistan', 0),
         (94, N'Mongolia', 0),
         (95, N'South Africa', 0),
         (96, N'Tonga', 0),
-        (97, N'El Salvadore', 0),
+        (97, N'El Salvador', 0),
         (98, N'India', 0),
         (99, N'Brazil', 0),
         (101, N'Taiwan', 0),
         (104, N'Singapore', 0),
         (105, N'China', 0),
-        (106, N'Bosnia Herzigovina', 0),
+        (106, N'Bosnia Herzegovina', 0),
         (107, N'Allied Command Operations', 0),
         (108, N'Allied Command Transformation', 0),
         (300, N'C3S Support Staff', 0),
         (301, N'MC3 Support Staff', 0),
         (302, N'NIMA Support Staff', 0),
-        (303, N'Arcitecture CaT', 0),
+        (303, N'Architecture CaT', 0),
         (304, N'Interop Profiles CaT', 0),
         (306, N'NPMA-NPAG Support Staff', 0),
         (307, N'CaP/1 CIS Support Staff', 0),
@@ -154,14 +152,14 @@ BEGIN
         (331, N'WRC15 CaT Support Staff', 0),
         (332, N'ISTCCT Support Staff', 0),
         (333, N'UHF REORG  CaT Support Staff', 0),
-        (334, N'CaP/4 IA & Cyber Defense Support Staff', 0),
+        (334, N'CaP/4 IA & Cyber Defence Support Staff', 0),
         (335, N'IA CD Workshops Support Staff', 0),
         (336, N'Crypto CaT Support Staff', 0),
         (337, N'Common Criteria CaT Support Staff', 0),
         (338, N'Cyber Defence CaT Support Staff', 0),
         (339, N'CFI Support Staff', 0),
         (340, N'Interop Assessment Staff', 0),
-        (341, N'Meta Data Harminisation Support Staff', 0),
+        (341, N'Meta Data Harmonisation Support Staff', 0),
         (342, N'NCPAC Workshop Support Staff', 0),
         (343, N'SC CI Support Staff', 0),
         (400, N'NATO HQ',0),
@@ -172,7 +170,7 @@ BEGIN
         (405, N'HQ Allied Air Command',0),
         (406, N'HQ Allied Land Command',0),
         (407, N'HQ Allied Maritime Command',0),
-        (408, N'NATO Military Liasion Office Belgrade',0),
+        (408, N'NATO Military Liaison Office Belgrade',0),
         (409, N'NATO HQ Sarajevo',0),
         (410, N'NATO HQ Skopje',0),
         (411, N'HQ ARRC',0),
@@ -189,7 +187,7 @@ BEGIN
         (422, N'STRIKFORNATO',0),
         (423, N'Joint Warfare Centre',0),
         (424, N'NATO Joint Force Training Centre',0),
-        (425, N'NATO Maritime Interdiction Operational Training Center',0),
+        (425, N'NATO Maritime Interdiction Operational Training Centre',0),
         (426, N'NATO School Oberammergau',0),
         (427, N'Joint Analysis and Lessons learned Centre',0),
         (428, N'NATO Support Agency',0),
@@ -724,8 +722,8 @@ BEGIN
     (8,'rtf','Rich Text File','application/rtf', 0),
     (9,'sqm','Unknown','application/octet-stream', 0),
     (10,'txt','Text File','text/plain', 0),
-    (11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel', 0),
-    (12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 0),
+    (11,'xls','Legacy Excel Spreadsheet','application/vnd.ms-excel', 0),
+    (12,'xlsx','Modern Excel Spreadsheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 0),
     (13,'zip','Compressed Archive','application/zip', 0);
     SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
@@ -1006,11 +1004,11 @@ BEGIN
 END
 --------------------------------------------------------------------------------------------------------------------------
 
------ populate the configuaration item edition transfer table AND pass INTO the new DB------------------------------------
+----- populate the configuration item edition transfer table AND pass INTO the new DB------------------------------------
 IF NOT EXISTS (SELECT * FROM [cms].[dbo].[ConfigurationItemEdition])
 BEGIN
 
-    Print 'Inserting configration item and editions'
+    Print 'Inserting configuration item and editions'
 
     INSERT INTO @TempConfigurationItemEdition
     SELECT cie.ConfigurationItemEditionID,cie.CIID,cie.Title,cie.Active,cie.CurrentBaseline,cie.StatusOrder
@@ -1024,7 +1022,7 @@ BEGIN
     FROM @TempConfigurationItemEdition
     SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
 
-    Print 'Configration item and editions inserted'
+    Print 'Configuration item and editions inserted'
 END
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -1159,7 +1157,7 @@ AND r.RevisionNumber = 0
 
 Print cast(@CMDBCPCount as nvarchar(max)) + ' change proposals from CMDB to migrate...'
 
---ensure documents where an originator match hasn't been found is not added to cms
+--ensure documents where an originator match hasn't been found is not added to CMS
 DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
 
 --clear up filenames to remove stringed nulls
@@ -1339,7 +1337,7 @@ BEGIN
             LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
 
 
-    --clean migration columns to prevent collisisons
+    --clean migration columns to prevent collisions
     UPDATE [cms].[dbo].[document]
         SET cmdbid = null
     UPDATE [cms].[dbo].[file]
@@ -1376,7 +1374,7 @@ BEGIN
 
         print cast(@cmdbDocumentCount as nvarchar(max)) + ' papers to insert from the CMDB...'
 
-        --ensure documents where an originator match hasn't been found is not added to cms
+        --ensure documents where an originator match hasn't been found is not added to CMS
     DELETE FROM @CMDBDocuments WHERE originator not in (SELECT oldNationId FROM @TempNationMatching)
     --Insert into file
 
@@ -1466,7 +1464,7 @@ BEGIN
     SET DocumentNumberBase = NULL
     WHERE [Type_Id] = 3; -- 3 = Document
 
-    --clean migration columns to prevent collisisons
+    --clean migration columns to prevent collisions
     UPDATE [cms].[dbo].[document]
         SET cmdbid = null
     UPDATE [cms].[dbo].[file]
