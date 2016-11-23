@@ -34,8 +34,7 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
             "DocumentTo",                "DowngradeInstructions",
             "GroupIdentification",       "OriginalLanguage",
             "SignatureBlock",            "SignatureHeader",
-            "SilenceProcedure",          "Ac322DocumentType",
-            "HeaderLogo"
+            "SilenceProcedure",          "Ac322DocumentType"
         };
 
         /// <summary>

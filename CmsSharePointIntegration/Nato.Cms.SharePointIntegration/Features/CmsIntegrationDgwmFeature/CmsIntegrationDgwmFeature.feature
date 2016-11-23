@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feature xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="23999520-3061-42c7-b1f7-b5a66d7cbfef" description="Adds resources required for the NATO CMS application to integrate the Document Generation Workflow Management (DGWM) with SharePoint sites." featureId="23999520-3061-42c7-b1f7-b5a66d7cbfef" imageUrl="" receiverAssembly="$SharePoint.Project.AssemblyFullName$" receiverClass="$SharePoint.Type.400581e4-aac5-4648-aeac-2fdbf1397fb7.FullName$" scope="Site" solutionId="00000000-0000-0000-0000-000000000000" title="NATO CMS SharePoint DGWM Integration" version="" deploymentPath="$SharePoint.Project.FileNameWithoutExtension$_$SharePoint.Feature.FileNameWithoutExtension$" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/FeatureModel">
+<feature xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="23999520-3061-42c7-b1f7-b5a66d7cbfef" description="Adds resources required for the NATO CMS application to integrate the Document Generation Workflow Management (DGWM) with SharePoint sites." featureId="23999520-3061-42c7-b1f7-b5a66d7cbfef" imageUrl="" scope="Site" solutionId="00000000-0000-0000-0000-000000000000" title="NATO CMS SharePoint DGWM Integration" version="" deploymentPath="$SharePoint.Project.FileNameWithoutExtension$_$SharePoint.Feature.FileNameWithoutExtension$" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/FeatureModel">
   <activationDependencies>
     <referencedFeatureActivationDependency minimumVersion="" itemId="cb204cbc-0f87-499f-a360-da6463421899" />
   </activationDependencies>
@@ -37,6 +37,5 @@
     <projectItemReference itemId="346f38d5-2d21-4aa2-b0cc-f5b62524b199" />
     <projectItemReference itemId="e3748394-9073-438c-ab2a-716caea8599c" />
     <projectItemReference itemId="3ad035fc-50cd-494d-bfeb-60e56ae66783" />
-    <projectItemReference itemId="de0ed2e3-9fba-436c-92c5-67b25a8f88ed" />
   </projectItems>
 </feature>

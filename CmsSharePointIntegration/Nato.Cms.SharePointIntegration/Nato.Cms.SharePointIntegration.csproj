@@ -73,16 +73,12 @@
     </Compile>
     <Compile Include="Exceptions\MissingPropertyException.cs" />
     <Compile Include="Exceptions\UnsupportedFileTypeException.cs" />
-    <Compile Include="Features\CmsIntegrationDgwmFeature\CmsIntegrationDgwmFeature.EventReceiver.cs">
-      <DependentUpon>CmsIntegrationDgwmFeature.feature</DependentUpon>
-    </Compile>
     <Compile Include="Features\CmsIntegrationSiteFeature\CmsIntegrationSiteFeature.EventReceiver.cs">
       <DependentUpon>CmsIntegrationSiteFeature.feature</DependentUpon>
     </Compile>
     <Compile Include="Models\FeatureVersionViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\SpFileDocumentConverter.cs" />
-    <Compile Include="Upgrades\Actions\AddAc322HeaderLogo.cs" />
     <Compile Include="Upgrades\Actions\SetAddresseeOptional.cs" />
     <Compile Include="Upgrades\IUpgradeAction.cs" />
     <Compile Include="Upgrades\UpgradeActionFactory.cs" />
@@ -218,9 +214,6 @@
     </None>
     <None Include="SiteColumns\DGWM\GroupIdentification\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{94493b12-0569-4eb5-8676-5535af9a88f9}</SharePointProjectItemId>
-    </None>
-    <None Include="SiteColumns\DGWM\HeaderLogo\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{de0ed2e3-9fba-436c-92c5-67b25a8f88ed}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DGWM\InputFrom\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{6bccbe23-2687-4586-9e41-9627700f4b20}</SharePointProjectItemId>
@@ -366,7 +359,6 @@
     <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentFrom\Elements.xml" />
     <Content Include="SiteColumns\DGWM\GroupIdentification\Elements.xml" />
-    <Content Include="SiteColumns\DGWM\HeaderLogo\Elements.xml" />
     <Content Include="SiteColumns\DGWM\InputFrom\Elements.xml" />
     <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SeenBy\Elements.xml" />

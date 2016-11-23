@@ -21,8 +21,6 @@ namespace Nato.Cms.SharePointIntegration.Upgrades
             {
                 case "SetAddresseeOptional":
                     return new SetAddresseeOptional();
-                case "AddAc322HeaderLogo":
-                    return new AddAc322HeaderLogo();
                 default:
                     throw new NotImplementedException($"Upgrade action '{upgradeActionName}' not implemented.");
             }
