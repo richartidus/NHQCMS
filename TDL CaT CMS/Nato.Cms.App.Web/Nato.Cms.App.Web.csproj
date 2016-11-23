@@ -232,6 +232,8 @@
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModel.cs" />
+    <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
@@ -1168,6 +1170,7 @@
     <Content Include="Views\Ac322\_Ac322ReferencePanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322ReferenceModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Ac322\_ChangeAc322HeaderLogoModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
