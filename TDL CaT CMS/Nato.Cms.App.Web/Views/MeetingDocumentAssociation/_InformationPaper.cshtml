@@ -1,8 +1,45 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
+<div id="create-document">
+    @{
+        const string formId = "informationPaperForm";
+    }
+    @using (Html.BeginForm("AssociatePaper", "MeetingDocumentAssociation", FormMethod.Post, new { id = formId, enctype = "multipart/form-data", @class = "form-horizontal" }))
+    {
+        @Html.ValidationSummary(true, "Unable to associate Information Paper to meeting.", new { @class = "alert alert-danger" }, "strong")
 
-@using (Html.BeginForm("AssociatePaper", "MeetingDocumentAssociation", FormMethod.Post, new { enctype= "multipart/form-data", @class = "form-horizontal" }))
-{
-    @Html.ValidationSummary(true, "Unable to associate Information Paper to meeting.", new { @class = "alert alert-danger" }, "strong")
+        { Html.RenderPartial("_PaperDetails", Model); }
+    }
 
-    {Html.RenderPartial("_PaperDetails", Model);}
-}
+    <script>
+
+        $(function () {
+            $("#@formId").ajaxForm(
+                {
+                    beforeSubmit: onBeginFormAjax,
+                    success: onSuccessFormAjax,
+                    error: onErrorFormAjax
+                });
+        });
+
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onSuccessFormAjax(data) {
+            /// <summary>On success, redirect to the document details page.</summary>
+
+            $("#create-document").replaceWith(data);
+        }
+
+        function onErrorFormAjax(response) {
+            /// <summary>On failure, replace with the response from the server.</summary.
+
+            $("#create-document").replaceWith(response.responseText);
+
+        }
+
+    </script>
+</div>
