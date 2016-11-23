@@ -58,7 +58,7 @@ namespace DocumentMigrationTool.SharePointHelpers
 
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, null);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
             }
@@ -113,7 +113,7 @@ namespace DocumentMigrationTool.SharePointHelpers
 
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, null);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
                 m_context.ExecuteQuery();
