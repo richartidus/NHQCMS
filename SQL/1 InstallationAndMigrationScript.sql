@@ -38,6 +38,7 @@ BEGIN
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (6, N'Mediterranean Dialogue', N'Med D', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (7, N'Contact Countries', N'CC', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (9, N'Interoperability Platform', N'IP', 0, 0);
     SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[NatoWorkingStructure] ON;
@@ -568,7 +569,32 @@ BEGIN
         (101, 7),
         (104, 7),
         (105, 7),
-        (106, 4);
+        (106, 4),
+        (30, 9),
+        (31, 9),
+        (32, 9),
+        (33, 9),
+        (34, 9),
+        (40, 9),
+        (41, 9),
+        (43, 9),
+        (44, 9),
+        (47, 9),
+        (49, 9),
+        (50, 9),
+        (51, 9),
+        (53, 9),
+        (58, 9),
+        (67, 9),
+        (72, 9),
+        (74, 9),
+        (76, 9),
+        (83, 9),
+        (85, 9),
+        (86, 9),
+        (87, 9),
+        (94, 9),
+        (106, 9);
 
 
     SET IDENTITY_INSERT [cms].[dbo].[NatoAgency] ON;
