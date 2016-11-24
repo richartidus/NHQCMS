@@ -81,7 +81,7 @@
                 inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.RevisionId)"));
 
                 // Query the server.
-                $.post("@Url.Action("GetReferenceableRevisions")", createQueryRequestObject())
+                $.post("@Url.Action("GetAnnexableRevisions")", createQueryRequestObject())
                     .success(onQuerySuccess)
                     .fail(function() { alert('An error has occurred. Please refresh the page and try again.'); });
             }
