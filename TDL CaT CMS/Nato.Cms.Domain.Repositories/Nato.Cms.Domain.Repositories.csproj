@@ -193,6 +193,10 @@
     <Compile Include="Migrations\201611211758298_RefactorMeetingManagement.Designer.cs">
       <DependentUpon>201611211758298_RefactorMeetingManagement.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611221100047_AddAc322DocumentEnclosure.cs" />
+    <Compile Include="Migrations\201611221100047_AddAc322DocumentEnclosure.Designer.cs">
+      <DependentUpon>201611221100047_AddAc322DocumentEnclosure.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -200,6 +204,7 @@
     <Compile Include="Migrations\Operation\MigrationExtensions.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
+    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
@@ -384,6 +389,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611211758298_RefactorMeetingManagement.resx">
       <DependentUpon>201611211758298_RefactorMeetingManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611221100047_AddAc322DocumentEnclosure.resx">
+      <DependentUpon>201611221100047_AddAc322DocumentEnclosure.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

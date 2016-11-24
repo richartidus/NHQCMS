@@ -130,6 +130,10 @@
         @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
     </div>
 
+    <div id="ac322EnclosurePanel" class="panel panel-primary">
+        @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+    </div>
+
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 else
@@ -189,6 +193,34 @@ else
             }
         </div>
     </div>
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Enclosures</h3>
+        </div>
+        <div class="panel-body">
+            @if (Model.Enclosures == null || Model.Enclosures.Any() == false)
+            {
+                <p>No enclosures have been added to this document.</p>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var enclosure in Model.Enclosures.OrderBy(annex => annex.Position))
+                    {
+                        <li>
+                            @Html.ActionLink(
+                                enclosure.AttachedRevision.DocumentNumberForRevision,
+                                "ViewRevision",
+                                "Documents",
+                                new { id = enclosure.AttachedRevision.Id, original = false },
+                                null)
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
 }
 
 @if (Model.CollaborationSummary != null)
@@ -208,10 +240,14 @@ else
         /// <field name="ac322AnnexAjaxPanel" type="Object">AjaxPanel for the AC/322 Annexes panel.</field>
         var ac322AnnexAjaxPanel;
 
+        /// <field name="ac322EnclosureAjaxPanel" type="Object">AjaxPanel for the AC/322 Enclosures panel.</field>
+        var ac322EnclosureAjaxPanel;
+
         $(document).ready(function () {
             // Initialise AjaxPanels.
             ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References');
             ac322AnnexAjaxPanel = new AjaxPanel($('#ac322AnnexPanel'), 'Annexes');
+            ac322EnclosureAjaxPanel = new AjaxPanel($('#ac322EnclosurePanel'), 'Enclosures');
         });
 
         function loadAc322ReferencePanel() {
@@ -260,6 +296,30 @@ else
             /// <param name="response" type="String">The data returned from the server.</param>
 
             ac322AnnexAjaxPanel.setPanelHtml(response);
+        }
+
+        function loadAc322EnclosurePanel() {
+            /// <summary>Populates the Enclosures partial panel.</summary>
+
+            // Display the panel and show a processing indicator for the user.
+            ac322EnclosureAjaxPanel.showPanel();
+            ac322EnclosureAjaxPanel.setProcessingState();
+
+            var requestData = {
+                ac322DocumentId: @Model.Id
+            };
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("Ac322EnclosurePanel", "Ac322")', requestData, onLoadAc322EnclosurePanelAjaxSuccess);
+        }
+
+        function onLoadAc322EnclosurePanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the AC/322 Enclosures panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            ac322EnclosureAjaxPanel.setPanelHtml(response);
         }
     </script>
 }

@@ -143,6 +143,7 @@ namespace Nato.Cms.Domain.Repositories
             // AC/322 Document Mappings
             modelBuilder.Configurations.Add(new Ac322DocumentMap());
             modelBuilder.Configurations.Add(new Ac322DocumentAnnexMap());
+            modelBuilder.Configurations.Add(new Ac322DocumentEnclosureMap());
             modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
 
             // DistributionList entity configuration

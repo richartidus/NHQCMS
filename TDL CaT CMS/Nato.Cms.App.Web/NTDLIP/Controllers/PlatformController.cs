@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 model.Message = new ProcessViewModelMessage(
                     MessageType.Error,
                     string.Format(
-                        "Plaform could not be saved. Please contact your system administrator. Error reference: - {0}",
+                        "Platform could not be saved. Please contact your system administrator. Error reference: - {0}",
                         errorReference));
             }
 
