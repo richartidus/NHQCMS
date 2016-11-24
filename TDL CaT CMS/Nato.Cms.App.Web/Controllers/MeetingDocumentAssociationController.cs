@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -14,17 +13,14 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
-using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
-using Newtonsoft.Json;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -38,11 +34,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Permission checker for checking permissions.
         /// </summary>
         private IPermissionChecker _permissionChecker;
-
-        /// <summary>
-        /// Service for association of a <see cref="Document"/> with a <see cref="Meeting"/>.
-        /// </summary>
-        private MeetingDocumentAssociationService _meetingDocumentAssociationService;
 
         /// <summary>
         /// Service for interaction with <see cref="Document"/> entities.
@@ -222,24 +213,22 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var targetGroup = GetRepository<Group>().Get(viewModel.GroupId);
-                var targetMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId.Value);
-
-                var paperModel = new DocumentAssociationModel
-                {
-                    Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
-                    Releasability = _releasabilityMembersHelper
-                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
-                    Author = GetCurrentUser(),
-                    Meeting = targetMeeting,
-                    Title = viewModel.Title,
-                    File = viewModel.UploadedFile,
-                    DocumentType = GetRepository<DocumentType>().Get(viewModel.PaperDocumentTypeId)
-                };
+                var releasability = _releasabilityMembersHelper
+                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+                var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
+                    .WithClassificationId(viewModel.ClassificationId)
+                    .WithReleasability(releasability)
+                    .WithAuthor(GetCurrentUser())
+                    .WithMeetingId(viewModel.MeetingId.Value)
+                    .WithTitle(viewModel.Title)
+                    .WithFile(viewModel.UploadedFile)
+                    .WithPaperDocumentTypeId(viewModel.PaperDocumentTypeId)
+                    .Build();
 
                 try
                 {
-                    result = PartialView("_RedirectToDocumentPartial", service.AssociatePaperDocument(paperModel));
+                    var paper = service.AssociatePaperDocument(paperModel);
+                    result = PartialView("_RedirectToDocumentPartial", paper.Id);
                     Response.StatusCode = 200;
                 }
                 catch (InvalidFileTypeException)
@@ -261,6 +250,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
         [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [RequireInGroup("ConfigurationItemId", ResolverIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociateChangeProposal(ChangeProposalMeetingAssociationViewModel viewModel)
         {
@@ -272,35 +262,39 @@ namespace Nato.Cms.App.Web.Controllers
             });
             Response.StatusCode = 400;
 
-            var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
-
             if (ModelState.IsValid)
             {
-                var targetGroup = GetRepository<Group>().Get(viewModel.GroupId);
-                var targetMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId.Value);
+                var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
+                var releasability = _releasabilityMembersHelper
+                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
 
-                var paperModel = new DocumentAssociationModel
+                var changeProposalModel = new ChangeProposalDocumentAssociationModelBuilder(UnitOfWork)
+                    .WithClassificationId(viewModel.ClassificationId)
+                    .WithReleasability(releasability)
+                    .WithMeetingId(viewModel.MeetingId.Value)
+                    .WithAuthor(GetCurrentUser())
+                    .WithTitle(viewModel.Title)
+                    .WithConfigurationItemId(viewModel.ConfigurationItemId)
+                    .WithCoordinatedImplementation(viewModel.Cir)
+                    .WithNed(viewModel.Ned)
+                    .WithFile(viewModel.UploadedFile)
+                    .WithMultiLinkId(viewModel.ExistingMultilinkId)
+                    .WithChangeProposalType(viewModel.Type.Value)
+                    .WithTargetEditionId(viewModel.ConfigurationItemEditionId)
+                    .Build();
+
+                try
                 {
-                    Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
-                    Releasability = _releasabilityMembersHelper
-                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
-                    Author = GetCurrentUser(),
-                    Meeting = targetMeeting,
-                    Title = viewModel.Title,
-                    File = viewModel.UploadedFile,
-                    DocumentType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType()
-                };
-            }
-
-            try
-            {
-                result = PartialView("_RedirectToDocumentPartial");
-                Response.StatusCode = 200;
-            }
-            catch (InvalidFileTypeException)
-            {
-                AddErrorToModelState<ChangeProposalMeetingAssociationViewModel>(
-                    model => model.UploadedFile, "Uploaded file is in an invalid format.");
+                    var changeProposalId = service.AssociateChangeProposalDocument(changeProposalModel).Id;
+                    result = PartialView("_RedirectToDocumentPartial", changeProposalId);
+                    Response.StatusCode = 200;
+                }
+                catch (InvalidFileTypeException)
+                {
+                    AddErrorToModelState<PaperMeetingAssociationViewModel>(
+                        model => model.UploadedFile,
+                        "Uploaded file is in an invalid format.");
+                }
             }
 
             return result;
