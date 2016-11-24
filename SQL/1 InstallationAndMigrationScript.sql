@@ -26,7 +26,6 @@ BEGIN
     SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
     INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", Archived) VALUES
     (1, 'NATO Unclassified',0),
-    (2, 'NATO/EAPC Unclassified', 0),
     (3, 'NATO Restricted', 1);
     SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
