@@ -26,7 +26,6 @@ BEGIN
     SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
     INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", Archived) VALUES
     (1, 'NATO Unclassified',0),
-    (2, 'NATO/EAPC Unclassified', 0),
     (3, 'NATO Restricted', 1);
     SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
@@ -38,6 +37,7 @@ BEGIN
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (6, N'Mediterranean Dialogue', N'Med D', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (7, N'Contact Countries', N'CC', 0, 0);
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (9, N'Interoperability Platform', N'IP', 0, 0);
     SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[NatoWorkingStructure] ON;
@@ -80,9 +80,9 @@ BEGIN
         (41, N'Finland', 0),
         (43, N'Georgia', 0),
         (44, N'Kazakhstan', 0),
-        (45, N'Kyrgyzstan', 0),
+        (45, N'Kyrgyz Republic', 0),
         (46, N'Malta', 0),
-        (47, N'Moldova', 0),
+        (47, N'The Republic of Moldova', 0),
         (49, N'Montenegro', 0),
         (50, N'Serbia', 0),
         (51, N'Sweden', 0),
@@ -105,7 +105,7 @@ BEGIN
         (84, N'Afghanistan', 0),
         (85, N'Japan', 0),
         (86, N'New Zealand', 0),
-        (87, N'South Korea', 0),
+        (87, N'Republic of Korea', 0),
         (90, N'Iraq', 0),
         (91, N'Pakistan', 0),
         (94, N'Mongolia', 0),
@@ -117,7 +117,7 @@ BEGIN
         (101, N'Taiwan', 0),
         (104, N'Singapore', 0),
         (105, N'China', 0),
-        (106, N'Bosnia Herzegovina', 0),
+        (106, N'Bosnia and Herzegovina', 0),
         (107, N'Allied Command Operations', 0),
         (108, N'Allied Command Transformation', 0),
         (300, N'C3S Support Staff', 0),
@@ -568,7 +568,32 @@ BEGIN
         (101, 7),
         (104, 7),
         (105, 7),
-        (106, 4);
+        (106, 4),
+        (30, 9),
+        (31, 9),
+        (32, 9),
+        (33, 9),
+        (34, 9),
+        (40, 9),
+        (41, 9),
+        (43, 9),
+        (44, 9),
+        (47, 9),
+        (49, 9),
+        (50, 9),
+        (51, 9),
+        (53, 9),
+        (58, 9),
+        (67, 9),
+        (72, 9),
+        (74, 9),
+        (76, 9),
+        (83, 9),
+        (85, 9),
+        (86, 9),
+        (87, 9),
+        (94, 9),
+        (106, 9);
 
 
     SET IDENTITY_INSERT [cms].[dbo].[NatoAgency] ON;
