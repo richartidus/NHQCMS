@@ -218,6 +218,9 @@
     <None Include="SiteColumns\DGWM\InputFrom\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{6bccbe23-2687-4586-9e41-9627700f4b20}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\InvitedDocumentNumberSuffix\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{da632148-aa0a-45f0-bd5e-7e2a553b0eba}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DGWM\OriginalLanguage\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{32abb7af-e5ba-43c5-a75c-bcec2b12fcd5}</SharePointProjectItemId>
     </None>
@@ -360,6 +363,7 @@
     <Content Include="SiteColumns\DGWM\DocumentFrom\Elements.xml" />
     <Content Include="SiteColumns\DGWM\GroupIdentification\Elements.xml" />
     <Content Include="SiteColumns\DGWM\InputFrom\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\InvitedDocumentNumberSuffix\Elements.xml" />
     <Content Include="SiteColumns\DGWM\OriginalLanguage\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SeenBy\Elements.xml" />
     <Content Include="SiteColumns\DGWM\SignatureHeader\Elements.xml" />
