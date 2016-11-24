@@ -28,6 +28,10 @@
                     <td>@Html.DisplayFor(item => item.ImsDocumentTypeName)</td>
                 </tr>
                 <tr>
+                    <td>@Html.DisplayNameFor(item => item.DraftHeader)</td>
+                    <td>@Html.DisplayFor(item => item.DraftHeader)</td>
+                </tr>
+                <tr>
                     <td>Preview</td>
                     <td>
                         <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + Model.ImageFileName)"

@@ -202,6 +202,14 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (draftRevision.Status != RevisionStatus.ApprovalPending)
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.CheckOut);
+
+                // Checked in AC/322 documents have an option to change the header logo if they have one.
+                var ac322Document = Document as Ac322Document;
+                if (ac322Document?.HeaderLogo != null)
+                {
+                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.ChangeHeaderLogo);
+                }
+
                 buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
             }
             else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
@@ -313,6 +321,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case DocumentDraftButtons.DiscardCheckOut:
                 case DocumentDraftButtons.Edit:
                 case DocumentDraftButtons.StartCollaboration:
+                case DocumentDraftButtons.ChangeHeaderLogo:
                     buttonPermission = Document.CheckOutInDraftPermission;
                     break;
                 case DocumentDraftButtons.Publish:

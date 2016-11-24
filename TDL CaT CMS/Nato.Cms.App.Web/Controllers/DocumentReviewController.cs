@@ -437,13 +437,13 @@ namespace Nato.Cms.App.Web.Controllers
             var contributerUser = GetRepository<User>().Get(contributer.Id);
 
             var contributerMessage = string.Format(
-                "You have been added as a Contributer for document {0} by {1}.",
+                "You have been added as a Contributor for document {0} by {1}.",
                 document.DocumentNumber,
                 UserHelper.GetFullUserName(GetCurrentUser()));
             SendEmailAndNotification(contributerMessage, contributerUser, workflow);
 
             var OriginatorMessage = string.Format(
-                "{0} has been added by {1} as a Contributer for document {2}.",
+                "{0} has been added by {1} as a Contributor for document {2}.",
                 UserHelper.GetFullUserName(contributerUser),
                 UserHelper.GetFullUserName(GetCurrentUser()),
                 document.DocumentNumber);
@@ -1004,7 +1004,7 @@ namespace Nato.Cms.App.Web.Controllers
                     NotifyNewContributerAndOriginator(workflowProcess.Workflow, contributerToAdd);
                     returnMessage = new ProcessViewModelMessage(
                         MessageType.Success,
-                        "Contributer added successfully.");
+                        "Contributor added successfully.");
                 }
             }
             catch (Exception ex)
@@ -1013,7 +1013,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnMessage = new ProcessViewModelMessage(
                     MessageType.Error,
                     string.Format(
-                        "An error occured adding a contributer. Please contact your system admininstrator. Error Reference - {0}",
+                        "An error occurred adding a contributor. Please contact your system administrator. Error Reference - {0}",
                         ex.Message));
             }
 

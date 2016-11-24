@@ -1,0 +1,103 @@
+﻿@model Nato.Cms.App.Web.Models.Calendar.ViewMeetingCalendarEventViewModel
+<div class="modal-body">
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.ActionLink(Model.Title, "Index", "MeetingAttendance", new { id = Model.MeetingId}, null)
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.AttendanceStatus, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.AttendanceStatus)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.EventType, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.EventType)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Author, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Author)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Description)
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Location, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Location)
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.StartTime, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @if (Model.IsAllDay)
+                    {
+                        @Model.StartTime.ToString("dd/MM/yyyy")
+                    }
+                    else
+                    {
+                        @Model.StartTime.ToString("dd/MM/yyyy HH:mmZ")
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.EndTime, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @if (Model.IsAllDay)
+                    {
+                        @Model.EndTime.ToString("dd/MM/yyyy")
+                    }
+                    else
+                    {
+                        @Model.EndTime.ToString("dd/MM/yyyy HH:mmZ")
+                    }
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+</div>

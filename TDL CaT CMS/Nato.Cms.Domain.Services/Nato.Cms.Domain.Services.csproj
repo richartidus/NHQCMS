@@ -119,6 +119,7 @@
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="EntityServices\Documents\Ac322DocumentAnnexService.cs" />
+    <Compile Include="EntityServices\Documents\Ac322DocumentEnclosureService.cs" />
     <Compile Include="EntityServices\Documents\Ac322DocumentReferenceService.cs" />
     <Compile Include="EntityServices\Interfaces\IBaseDbEntityService.cs" />
     <Compile Include="EntityServices\Interfaces\IUserService.cs" />
@@ -277,6 +278,7 @@
     <Compile Include="SharePointServices\CalendarServices\Events\CalendarEventType.cs" />
     <Compile Include="SharePointServices\CalendarServices\Exceptions\CalendarEventNotFoundException.cs" />
     <Compile Include="SharePointServices\CalendarServices\Exceptions\CalendarAccessDeniedException.cs" />
+    <Compile Include="MeetingServices\MeetingAttendance\Extensions\MeetingAttendanceStatusExtensions.cs" />
     <Compile Include="SharePointServices\CalendarServices\Handlers\ICalendarHandler.cs" />
     <Compile Include="SharePointServices\CalendarServices\Events\ICalendarEvent.cs" />
     <Compile Include="SharePointServices\CalendarServices\ICalendarService.cs" />

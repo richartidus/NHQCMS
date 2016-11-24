@@ -52,8 +52,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var openXmlMetadataHandler = new Ac322MetadataSync(
                 m_unpublishedRevision,
                 new Ac322OpenXmlWordprocessingMetadataHandler(templateStream, null),
-                m_imsHeaderLogoService,
-                m_headerLogo);
+                m_imsHeaderLogoService);
             openXmlMetadataHandler.Sync();
 
             templateStream.Position = 0;

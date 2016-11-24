@@ -68,6 +68,14 @@ namespace Nato.Cms.App.Web.Models.Converters
                 }
             }
 
+            // If this is an AC/322 document, set property to see if it has a draft header logo.
+            // AC/322 documents with a draft header logo cannot be published.
+            var ac322Document = domainModel.Workflow.Document as Ac322Document;
+            if (ac322Document?.HeaderLogo != null)
+            {
+                viewModel.Ac322HeaderLogoDraft = ac322Document.HeaderLogo.DraftHeader;
+            }
+
             return viewModel;
         }
 

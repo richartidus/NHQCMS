@@ -235,6 +235,9 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322AnnexDomainModelBuilder.cs" />
+    <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322EnclosureDomainModelBuilder.cs" />
+    <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModel.cs" />
+    <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
@@ -246,6 +249,7 @@
     <Compile Include="Models\Calendar\UpdateCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
+    <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
@@ -1178,6 +1182,7 @@
     <Content Include="Views\Ac322\_Ac322ReferencePanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322ReferenceModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322ReferenceModal.cshtml" />
+    <Content Include="Views\Ac322\_ChangeAc322HeaderLogoModal.cshtml" />
     <Content Include="Views\Ac322\_Ac322AnnexPanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322AnnexModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
@@ -1187,6 +1192,10 @@
     <Content Include="Views\MeetingDocumentAssociation\_Presentation.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_PaperDetails.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_ChangeProposal.cshtml" />
+    <Content Include="Views\Calendar\_ViewMeetingCalendarEventModal.cshtml" />
+    <Content Include="Views\Ac322\_Ac322EnclosurePanelPartial.cshtml" />
+    <Content Include="Views\Ac322\_DeleteAc322EnclosureModal.cshtml" />
+    <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_RedirectToDocumentPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,134 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Ac322.Ac322DocumentAttachmentPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Enclosures</h3>
+</div>
+
+@if (Model.Attachments.Any() == false)
+{
+    <div class="panel-body">
+        <p>No enclosures have been added to this document.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Position)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Group)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Type)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().DocumentNumber)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody id="ac322EnclosureTableContent">
+            @foreach (var ac322Enclosure in Model.Attachments)
+            {
+                <tr data-enclosure-id="@ac322Enclosure.Id">
+                    <td style="width: 80px;">@Html.DisplayFor(model => ac322Enclosure.Position)</td>
+                    <td>@Html.DisplayFor(model => ac322Enclosure.Group)</td>
+                    <td>@Html.DisplayFor(model => ac322Enclosure.Type)</td>
+                    <td>@Html.DisplayFor(model => ac322Enclosure.DocumentNumber)</td>
+                    <td class="text-right" style="width: 275px;">
+                        <div class="btn-group reorder-group">
+                            @if (ac322Enclosure.Id == Model.Attachments.First().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (ac322Enclosure.Id == Model.Attachments.Last().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Enclosure",
+                            "DeleteAc322EnclosureModal",
+                            "Ac322",
+                            new { id = ac322Enclosure.Id },
+                            new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Enclosure",
+        "NewAc322EnclosureModal",
+        "Ac322",
+        new { ac322DocumentId = Model.Ac322DocumentId },
+        new { @class = "btn btn-primary" })
+</div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $("#ac322EnclosurePanel .reorder-btn").click(onAc322EnclosureReorderButtonClick);
+    });
+
+    function disableAc322EnclosurePanelButtons() {
+        /// <summary>Disables all buttons / links within the panel.</summary>
+
+        $("#ac322EnclosurePanel").find('a, :button').attr('disabled', 'disabled');
+    }
+
+    function onAc322EnclosureReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disableAc322EnclosurePanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row being swapped with, based on the arrow that was clicked.
+        var swappingRow;
+        if (direction === 'up') {
+            swappingRow = movingRow.prev();
+        } else {
+            swappingRow = movingRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            enclosureAId: movingRow.data('enclosureId'),
+            enclosureBId: swappingRow.data('enclosureId')
+        };
+
+        // Begin the request to swap the actions. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapAc322EnclosurePositions")", postData, function(response) {
+            $("#ac322EnclosurePanel").html(response);
+        });
+    }
+</script>

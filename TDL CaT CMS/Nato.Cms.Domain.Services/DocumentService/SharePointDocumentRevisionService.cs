@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.SharePointServices;
@@ -56,12 +57,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
 
         /// <summary>
+        /// Service to use when working with files for <see cref="ImsHeaderLogo"/>s.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SharePointDocumentRevisionService"/> class.
         /// </summary>
         /// <param name="sharePointContext">Current SharePoint context.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="logger">Logger for logging information.</param>
-        public SharePointDocumentRevisionService(ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger)
+        /// <param name="imsHeaderLogoFileService">Service to use when working with files for <see cref="ImsHeaderLogo"/>s.</param>
+        public SharePointDocumentRevisionService(ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger, IImsHeaderLogoFileService imsHeaderLogoFileService)
         {
             if (sharePointContext == null)
             {
@@ -78,10 +85,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException(nameof(logger), $"{nameof(logger)} cannot null.");
             }
 
+            if (imsHeaderLogoFileService == null)
+            {
+                throw new ArgumentNullException(nameof(imsHeaderLogoFileService), $"{nameof(imsHeaderLogoFileService)} cannot null.");
+            }
+
             _unitOfWork = unitOfWork;
             _logger = logger;
             _sharePointWebService = new SharePointWebService(sharePointContext);
             _sharePointFileHandler = new SharePointFileHandler(sharePointContext);
+            _imsHeaderLogoFileService = imsHeaderLogoFileService;
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, this);
@@ -151,7 +164,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, _imsHeaderLogoFileService);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync(prioritizeCms);
             }
@@ -340,7 +353,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, _imsHeaderLogoFileService);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
             }
