@@ -22,11 +22,11 @@ namespace Nato.Cms.Domain.Models
                     c =>
                         c.GetLatestPublishedRevision() != null
                             ? c.GetLatestPublishedRevision().Meeting.End
-                            : c.GetUnpublishedRevision().Meeting.End)
+                            : c.GetUnpublishedRevision()?.Meeting.End)
                     .ThenByDescending(
                         c => c.GetLatestPublishedRevision() != null
                             ? c.GetLatestPublishedRevision().ApprovedDate
-                            : c.GetUnpublishedRevision().ApprovedDate)
+                            : c.GetUnpublishedRevision()?.ApprovedDate)
                     .ThenBy(c => c.Originator.Abbreviation);
         }
     }
