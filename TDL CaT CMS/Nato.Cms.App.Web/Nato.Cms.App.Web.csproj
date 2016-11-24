@@ -235,6 +235,7 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322AnnexDomainModelBuilder.cs" />
+    <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322EnclosureDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModel.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
@@ -1191,6 +1192,9 @@
     <Content Include="Views\MeetingDocumentAssociation\_PaperDetails.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_ChangeProposal.cshtml" />
     <Content Include="Views\Calendar\_ViewMeetingCalendarEventModal.cshtml" />
+    <Content Include="Views\Ac322\_Ac322EnclosurePanelPartial.cshtml" />
+    <Content Include="Views\Ac322\_DeleteAc322EnclosureModal.cshtml" />
+    <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
