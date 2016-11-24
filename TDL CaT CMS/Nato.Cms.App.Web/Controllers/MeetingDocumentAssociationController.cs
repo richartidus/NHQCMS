@@ -206,7 +206,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
         [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
-        [RequireInGroup("MeetingId", ResolverIdSource.MeetingId)]
+        [RequireInGroup("GroupId", ResolverIdSource.GroupId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
         {
@@ -264,7 +264,46 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AssociateChangeProposal(ChangeProposalMeetingAssociationViewModel viewModel)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            result = AssociateDocumentPartial(new NewDocumentPartialViewRequest()
+            {
+                DocumentTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id,
+                GroupId = viewModel.GroupId
+            });
+            Response.StatusCode = 400;
+
+            var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
+
+            if (ModelState.IsValid)
+            {
+                var targetGroup = GetRepository<Group>().Get(viewModel.GroupId);
+                var targetMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId.Value);
+
+                var paperModel = new DocumentAssociationModel
+                {
+                    Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
+                    Releasability = _releasabilityMembersHelper
+                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
+                    Author = GetCurrentUser(),
+                    Meeting = targetMeeting,
+                    Title = viewModel.Title,
+                    File = viewModel.UploadedFile,
+                    DocumentType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType()
+                };
+            }
+
+            try
+            {
+                result = PartialView("_RedirectToDocumentPartial");
+                Response.StatusCode = 200;
+            }
+            catch (InvalidFileTypeException)
+            {
+                AddErrorToModelState<ChangeProposalMeetingAssociationViewModel>(
+                    model => model.UploadedFile, "Uploaded file is in an invalid format.");
+            }
+
+            return result;
         }
     }
 }
