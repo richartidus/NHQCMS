@@ -66,20 +66,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         /// </summary>
         /// <param name="documentDetails">The document details for the Paper.</param>
         /// <returns>Id of the document created.</returns>
-        public int AssociatePaperDocument(DocumentAssociationModel documentDetails)
+        public Paper AssociatePaperDocument(PaperDocumentAssociationModel documentDetails)
         {
             // Validate the file is of the correct extension.
-            _documentService.CheckUploadedFile(documentDetails.File);
+            _documentService.CheckUploadedFile(documentDetails.UploadedFile);
 
             // Create non-templated document.
             var documentId = CreatePaper(documentDetails);
 
             // Check-in the document as draft.
-            var document = _unitOfWork.GetRepository<Document>().Get(documentId);
-            var fileType = _unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(documentDetails.File.FileName);
+            var document = _unitOfWork.GetRepository<Paper>().Get(documentId);
+            var fileType = _unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(documentDetails.UploadedFile.FileName);
             _documentRevisionService.DraftCheckIn(
                 document.Draft,
-                documentDetails.File.InputStream,
+                documentDetails.UploadedFile.InputStream,
                 fileType,
                 documentDetails.Author,
                 "Association to Meeting");
@@ -88,10 +88,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             // Publish document.
             var revision = _unitOfWork.GetRepository<Revision>().Get(document.Draft.Id);
             _documentRevisionService.DraftPublish(revision, documentDetails.Author);
-            document.Draft.SetToApproved(DateTime.Now);
+            document.Draft.SetToApproved(DateTime.UtcNow);
             _unitOfWork.GetRepository<Revision>().Save(revision);
 
-            return document.Id;
+            return document;
         }
 
         /// <summary>
@@ -99,14 +99,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         /// </summary>
         /// <param name="documentDetails">The document details for a Change Proposal.</param>
         /// <returns>Id of the document created.</returns>
-        public int AssociateChangeProposalDocument(DocumentAssociationModel documentDetails)
+        public ChangeProposal AssociateChangeProposalDocument(ChangeProposalDocumentAssociationModel documentDetails)
         {
             // Validate the file is of the correct extension.
-            _documentService.CheckUploadedFile(documentDetails.File);
+            _documentService.CheckUploadedFile(documentDetails.UploadedFile);
 
-            _documentService.GenerateChangeProposal(documentDetails)
+            var changeProposal = _documentService.GenerateChangeProposal(documentDetails);
+            var fileType = _unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(documentDetails.UploadedFile.FileName);
 
-            throw new NotImplementedException();
+            // Check In Change Proposal as draft.
+            _documentRevisionService.DraftCheckIn(
+                 changeProposal.Draft,
+                 documentDetails.UploadedFile.InputStream,
+                 fileType,
+                 documentDetails.Author,
+                 "Association to Meeting");
+            _unitOfWork.GetRepository<Revision>().Save(changeProposal.Draft);
+
+            // Publish document.
+            var revision = _unitOfWork.GetRepository<Revision>().Get(changeProposal.Draft.Id);
+            _documentRevisionService.DraftPublish(revision, documentDetails.Author);
+            changeProposal.Draft.SetToApproved(DateTime.UtcNow);
+            _unitOfWork.GetRepository<Revision>().Save(revision);
+
+            return changeProposal;
         }
 
         /// <summary>
@@ -114,10 +130,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         /// </summary>
         /// <param name="documentDetails">Document Details to construct the <see cref="Paper"/> from.</param>
         /// <returns><see cref="Paper"/> document, constructed from its <see cref="DocumentType"/>.</returns>
-        private int CreatePaper(DocumentAssociationModel documentDetails)
+        private int CreatePaper(PaperDocumentAssociationModel documentDetails)
         {
             var id = default(int);
-            switch (documentDetails.DocumentType.Name)
+            switch (documentDetails.PaperDocumentType.Name)
             {
                 case DocumentTypeRepository.WorkingPaper:
                     id = _documentService.CreateNewWorkingPaper(documentDetails);
