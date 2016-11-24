@@ -563,7 +563,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.AC322", t => t.Ac322DocumentId)
                 .ForeignKey("dbo.Revision", t => t.AttachedRevisionId, cascadeDelete: true)
-                .Index(t => new { t.Ac322DocumentId, t.AttachedRevisionId }, unique: true, name: "ix_Nato.Cms.Domain.Models.Ac322DocumentAttachments.Ac322DocumentAttachment_Ac322Document_AttachedRevision_unique");
+                .Index(t => new { t.Ac322DocumentId, t.AttachedRevisionId }, unique: true, name: "ix_Ac322DocumentAnnex_Ac322Document_AttachedRevision_unique");
             
             CreateTable(
                 "dbo.Ac322DocumentEnclosure",
@@ -578,7 +578,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.AC322", t => t.Ac322DocumentId)
                 .ForeignKey("dbo.Revision", t => t.AttachedRevisionId, cascadeDelete: true)
-                .Index(t => new { t.Ac322DocumentId, t.AttachedRevisionId }, unique: true, name: "ix_Nato.Cms.Domain.Models.Ac322DocumentAttachments.Ac322DocumentAttachment_Ac322Document_AttachedRevision_unique");
+                .Index(t => new { t.Ac322DocumentId, t.AttachedRevisionId }, unique: true, name: "ix_Ac322DocumentEnclosure_Ac322Document_AttachedRevision_unique");
             
             CreateTable(
                 "dbo.ImsHeaderLogo",
@@ -609,7 +609,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.AC322", t => t.Ac322DocumentId)
                 .ForeignKey("dbo.Revision", t => t.AttachedRevisionId, cascadeDelete: true)
-                .Index(t => new { t.Ac322DocumentId, t.AttachedRevisionId }, unique: true, name: "ix_Nato.Cms.Domain.Models.Ac322DocumentAttachments.Ac322DocumentAttachment_Ac322Document_AttachedRevision_unique");
+                .Index(t => new { t.Ac322DocumentId, t.AttachedRevisionId }, unique: true, name: "ix_Ac322DocumentReference_Ac322Document_AttachedRevision_unique");
             
             CreateTable(
                 "dbo.Branch",
@@ -1747,11 +1747,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.RecordReferenceComment", new[] { "RecordReference_Id" });
             DropIndex("dbo.File", new[] { "Type_Id" });
             DropIndex("dbo.File", new[] { "Author_Id" });
-            DropIndex("dbo.Ac322DocumentReference", "ix_Nato.Cms.Domain.Models.Ac322DocumentAttachments.Ac322DocumentAttachment_Ac322Document_AttachedRevision_unique");
+            DropIndex("dbo.Ac322DocumentReference", "ix_Ac322DocumentReference_Ac322Document_AttachedRevision_unique");
             DropIndex("dbo.ImsHeaderLogo", "ix_imagefilename_unique");
             DropIndex("dbo.ImsHeaderLogo", "ix_displayname_imsdocumenttype_unique");
-            DropIndex("dbo.Ac322DocumentEnclosure", "ix_Nato.Cms.Domain.Models.Ac322DocumentAttachments.Ac322DocumentAttachment_Ac322Document_AttachedRevision_unique");
-            DropIndex("dbo.Ac322DocumentAnnex", "ix_Nato.Cms.Domain.Models.Ac322DocumentAttachments.Ac322DocumentAttachment_Ac322Document_AttachedRevision_unique");
+            DropIndex("dbo.Ac322DocumentEnclosure", "ix_Ac322DocumentEnclosure_Ac322Document_AttachedRevision_unique");
+            DropIndex("dbo.Ac322DocumentAnnex", "ix_Ac322DocumentAnnex_Ac322Document_AttachedRevision_unique");
             DropIndex("dbo.Section", "unique_order");
             DropIndex("dbo.Section", "unique_Name");
             DropIndex("dbo.Movement", new[] { "Section_Id" });

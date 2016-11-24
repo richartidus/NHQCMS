@@ -93,9 +93,9 @@
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
     <Compile Include="ITransaction.cs" />
-    <Compile Include="Migrations\201611242319581_Initial.cs" />
-    <Compile Include="Migrations\201611242319581_Initial.Designer.cs">
-      <DependentUpon>201611242319581_Initial.cs</DependentUpon>
+    <Compile Include="Migrations\201611242341296_Initial.cs" />
+    <Compile Include="Migrations\201611242341296_Initial.Designer.cs">
+      <DependentUpon>201611242341296_Initial.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -215,8 +215,8 @@
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201611242319581_Initial.resx">
-      <DependentUpon>201611242319581_Initial.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611242341296_Initial.resx">
+      <DependentUpon>201611242341296_Initial.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
