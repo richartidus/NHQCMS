@@ -132,7 +132,7 @@ IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Platform] WHERE ID=1)
 BEGIN
 	SET IDENTITY_INSERT [cms].[dbo].[Platform] ON
 	INSERT INTO [cms].[dbo].[Platform] (Id,Name,ServiceId,OwnerId,RetirementDate,ReviewDate,SourceReleaseDate,PlatformRoleId,Archived,[Version],Comment)
-	VALUES (1,'TAC/MOBILE',2,29,CONVERT(DATETIME,'1901-01-01'),CONVERT(DATETIME,'2012-11-07'),CONVERT(DATETIME,'1901-01-01'),NULL,0,'MAST','1. Data drawn from JTDLMP June 2000  2.  TAC = Tactical  3. MAST = Mobile Ashore Support Terminal'),
+	VALUES (1,'TAC/MOBILE',2,29,CONVERT(DATETIME,'1901-01-01'),CONVERT(DATETIME,'2012-11-07'),CONVERT(DATETIME,'1901-01-01'),NULL,0,'MAST','1. Data drawn from JTDLMP June 2000  2. TAC = Tactical  3. MAST = Mobile Ashore Support Terminal'),
 	(347,'F-16',1,21,null,CONVERT(DATETIME,'2013-10-30'),CONVERT(DATETIME,'2013-10-30'),null,0,null,null),
 	(480,'rtyrty',6,308,85,CONVERT(DATETIME,'2014-01-15'),CONVERT(DATETIME,'2014-01-15'),112,0,null,null)
 	SET IDENTITY_INSERT [cms].[dbo].[Platform] OFF

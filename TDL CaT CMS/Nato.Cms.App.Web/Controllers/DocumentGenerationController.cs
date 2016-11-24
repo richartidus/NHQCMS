@@ -1109,7 +1109,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     AddErrorToModelState<NewAc322DocumentViewModel>(
                         m => m.EndOfCommentOrSilence,
-                        "End of comment/silence cannot be before todays date");
+                        "End of comment/silence cannot be before today's date");
                 }
 
                 if (string.IsNullOrWhiteSpace(model.Time))
