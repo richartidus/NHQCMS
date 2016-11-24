@@ -10,3 +10,13 @@
         { Html.RenderPartial("_PaperDetails", Model); }
     }
 </div>
+<script>
+        $(function () {
+            $("#@formId").ajaxForm(
+                {
+                    beforeSubmit: onBeginFormAjax,
+                    success: onSuccessFormAjax,
+                    error: onErrorFormAjax
+                });
+        });
+</script>
