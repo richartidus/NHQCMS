@@ -67,9 +67,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             }
 
             var logEntries = _logEntryQueryBuilder
-                .WithFilter(query.ByFromDate)
-                .WithFilter(query.ByToDate)
-                .WithFilter(query.ByErrorType)
+                .WithQuery(query)
                 .Build();
 
             return logEntries;

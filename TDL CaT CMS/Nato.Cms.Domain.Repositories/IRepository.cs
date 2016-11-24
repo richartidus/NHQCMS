@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Domain.Models;
 
@@ -22,6 +23,12 @@ namespace Nato.Cms.Domain.Repositories
         /// </summary>
         /// <param name="id">ID of entity to delete</param>
         void Delete(int id);
+
+        /// <summary>
+        /// Gets the underlying <see cref="IQueryable{TEntity}"/> that the repository uses.
+        /// </summary>
+        /// <returns>The underlying <see cref="IQueryable{TEntity}"/> that the repository uses.</returns>
+        IQueryable<TEntity> UnderlyingDbSet();
 
         /// <summary>
         /// Returns all entities in the data store

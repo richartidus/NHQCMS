@@ -14,14 +14,19 @@ namespace Nato.Cms.Domain.Services.Builders
     public class LogEntryQueryBuilder
     {
         /// <summary>
-        /// List of filters to be run against the returned data set from the database.
-        /// </summary>
-        private IList<Func<LogEntry, bool>> _filters = new List<Func<LogEntry, bool>>();
-
-        /// <summary>
         /// Unit of work for database interactions.
         /// </summary>
         private UnitOfWork _unitOfwork;
+
+        /// <summary>
+        /// Error reference filter.
+        /// </summary>
+        private string _errorReference;
+
+        /// <summary>
+        /// Log entry query filter.
+        /// </summary>
+        private ILogEntryQuery _logEntryQuery;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="LogEntryQueryBuilder"/> class.
@@ -43,7 +48,8 @@ namespace Nato.Cms.Domain.Services.Builders
         /// <returns>Query builder with filters removed.</returns>
         public LogEntryQueryBuilder NewQuery()
         {
-            _filters = new List<Func<LogEntry, bool>>();
+            _errorReference = null;
+            _logEntryQuery = null;
 
             return this;
         }
@@ -56,12 +62,7 @@ namespace Nato.Cms.Domain.Services.Builders
         /// <returns>Builder with the error reference filter applied.</returns>
         public LogEntryQueryBuilder WithErrorReference(string errorReference)
         {
-            _filters.Add((entry) =>
-            {
-                return entry.ErrorReference != null
-                ? entry.ErrorReference.Contains(errorReference)
-                : false;
-            });
+            _errorReference = errorReference;
 
             return this;
         }
@@ -69,12 +70,12 @@ namespace Nato.Cms.Domain.Services.Builders
         /// <summary>
         /// Add a filter that will be applied against the returned dataset.
         /// </summary>
-        /// <param name="filter">Filter to apply to the returned dataset.</param>
+        /// <param name="logEntryQuery">Filters to apply to the returned dataset.</param>
         /// <returns>Builder with the filter applied to the returned dataset.</returns>
-        /// <remarks>Multiple filters can be applied.</remarks>
-        public LogEntryQueryBuilder WithFilter(Func<ILogEntry, bool> filter)
+        public LogEntryQueryBuilder WithQuery(ILogEntryQuery logEntryQuery)
         {
-            _filters.Add(filter);
+            logEntryQuery.Validate();
+            _logEntryQuery = logEntryQuery;
 
             return this;
         }
@@ -85,13 +86,25 @@ namespace Nato.Cms.Domain.Services.Builders
         /// <returns>Set of log entries.</returns>
         public IEnumerable<ILogEntry> Build()
         {
-            var logEntries = _unitOfwork.GetRepository<LogEntry>().Get();
-            foreach (var filter in _filters)
+            IEnumerable<ILogEntry> logs = new List<ILogEntry>();
+
+            if (string.IsNullOrWhiteSpace(_errorReference) == false)
             {
-                logEntries = logEntries.Where(filter);
+                logs = _unitOfwork.GetRepository<LogEntry>().UnderlyingDbSet()
+                    .Where(entry => entry.ErrorReference != null && entry.ErrorReference.Contains(_errorReference));
+            }
+            else if (_logEntryQuery != null)
+            {
+                var levelTypes = _logEntryQuery.LogTypes.Select(logType => logType.ToLevel());
+
+                logs = _unitOfwork.GetRepository<LogEntry>().UnderlyingDbSet()
+                    .Where(entry => entry.Time <= _logEntryQuery.ToDate)
+                    .Where(entry => entry.Time >= _logEntryQuery.FromDate)
+                    .Where(entry => levelTypes.Contains(entry.Level));
             }
 
-            return logEntries.ToList();
+            var results = logs.ToList();
+            return results;
         }
     }
 }
