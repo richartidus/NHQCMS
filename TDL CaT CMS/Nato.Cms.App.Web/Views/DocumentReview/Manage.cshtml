@@ -100,6 +100,20 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-horizontal">
+                        @{
+                            // Only show the draft header logo warning if this is an AC/322 document that has a draft
+                            // header logo and is about the published (not approved).
+                            var draftHeaderLogoWarningClass = string.Empty;
+                            if (Model.State != DgwmWorkflowState.iHubPublishing || Model.Ac322HeaderLogoDraft == false)
+                            {
+                                draftHeaderLogoWarningClass = "hidden";
+                            }
+                        }
+                        <div class="alert alert-warning @draftHeaderLogoWarningClass">
+                            <span class="glyphicon glyphicon-alert"></span>
+                            This document cannot be published while it has a draft header logo.
+                        </div>
+
                         <div class="form-group">
 
                             <label for="reviewChoice" class="control-label col-sm-4">Review Decision:</label>
@@ -112,7 +126,10 @@
                                         dropDownListOptions.Add(DgwmWorkflowReviewLineState.Approved);
                                     }
 
-                                    if (Model.State == DgwmWorkflowState.iHubPublishing)
+                                    // Document can only be published by iHubPublishing, and in the case of an AC/322
+                                    // document can only be published if it doesn't have a draft AC/322 header logo.
+                                    if (Model.State == DgwmWorkflowState.iHubPublishing
+                                        && Model.Ac322HeaderLogoDraft == false)
                                     {
                                         dropDownListOptions.Add(DgwmWorkflowReviewLineState.Published);
                                     }
@@ -188,14 +205,18 @@
         });
     })
 
-    $("#reviewChoice").on('change', function() {
-        var selectedVal = $(this).val();
+    $("#reviewChoice").on('change', onReviewDecisionChange);
+
+    function onReviewDecisionChange() {
+        /// <summary>Shows or hides #rejectedPanel depending on the state of the Review Decision input.</summary>
+
+        var selectedVal = $('#reviewChoice').val();
         if (selectedVal && selectedVal === "Rejected") {
             $("#rejectedPanel").show();
-        } else if (selectedVal && selectedVal === "Approved") {
+        } else if (selectedVal && (selectedVal === "Approved" || selectedVal === "Published")) {
             $("#rejectedPanel").hide();
         }
-    });
+    }
 
     $("#SubmitReviewDecision").click(function() {
         var form = $('#manageWorkflowForm');
@@ -286,4 +307,11 @@
         });
     });
 
+
+    $(function () {
+        // Initialise the view once the DOM is ready.
+
+        // Show / hide the rejected panel depending on the initial state of the Review Decision input.
+        onReviewDecisionChange();
+    });
 </script>

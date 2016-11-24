@@ -21,16 +21,23 @@ namespace Nato.Cms.Domain.Workflows.Documents
             Document document,
             IDocumentRevisionService documentRevisionService)
         {
+            var documentWorkflow = default(IDocumentWorkflow);
             var documentType = document.GetType().BaseType;
 
             if (documentType == typeof(ChangeProposal))
             {
-                return new ChangeProposalWorkflow(unitOfWork, (ChangeProposal)document, documentRevisionService);
+                documentWorkflow = new ChangeProposalWorkflow(unitOfWork, (ChangeProposal)document, documentRevisionService);
+            }
+            else if (documentType == typeof(Ac322Document))
+            {
+                documentWorkflow = new Ac322DocumentWorkflow(unitOfWork, (Ac322Document)document, documentRevisionService);
             }
             else
             {
-                return new BaseDocumentWorkflow(unitOfWork, document, documentRevisionService);
+                documentWorkflow = new BaseDocumentWorkflow<Document>(unitOfWork, document, documentRevisionService);
             }
+
+            return documentWorkflow;
         }
     }
 }

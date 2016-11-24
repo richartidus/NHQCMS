@@ -197,6 +197,10 @@
     <Compile Include="Migrations\201611221100047_AddAc322DocumentEnclosure.Designer.cs">
       <DependentUpon>201611221100047_AddAc322DocumentEnclosure.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611231439317_AddDraftHeaderTracking.cs" />
+    <Compile Include="Migrations\201611231439317_AddDraftHeaderTracking.Designer.cs">
+      <DependentUpon>201611231439317_AddDraftHeaderTracking.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -392,6 +396,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611221100047_AddAc322DocumentEnclosure.resx">
       <DependentUpon>201611221100047_AddAc322DocumentEnclosure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611231439317_AddDraftHeaderTracking.resx">
+      <DependentUpon>201611231439317_AddDraftHeaderTracking.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

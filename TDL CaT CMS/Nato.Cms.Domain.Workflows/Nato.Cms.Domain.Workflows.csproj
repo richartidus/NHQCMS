@@ -70,9 +70,11 @@
     <Compile Include="AccessRequests\Exceptions\InvalidRoleException.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidAccountStatusException.cs" />
     <Compile Include="AccessRequests\Exceptions\NoNotificationUsersException.cs" />
+    <Compile Include="Documents\Ac322DocumentWorkflow.cs" />
     <Compile Include="Documents\BaseDocumentWorkflow.cs" />
     <Compile Include="Documents\ChangeProposalWorkflow.cs" />
     <Compile Include="Documents\DocumentWorkflowFactory.cs" />
+    <Compile Include="Documents\Exceptions\PublishDraftHeaderLogoException.cs" />
     <Compile Include="Documents\Exceptions\NoDraftDocumentException.cs" />
     <Compile Include="Documents\IDocumentWorkflow.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
