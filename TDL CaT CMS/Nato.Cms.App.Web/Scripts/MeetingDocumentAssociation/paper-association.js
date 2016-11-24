@@ -19,6 +19,7 @@
             inputs.documentNumberInputs = [inputs.titleInput, inputs.meetingInput]
             $(inputs.titleInput).focus();
             paperAssociation.bindEventHandlers();
+            paperAssociation.updatePrefix();
         },
 
         bindEventHandlers: function () {
