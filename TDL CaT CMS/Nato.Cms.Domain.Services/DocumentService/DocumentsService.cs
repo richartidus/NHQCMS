@@ -122,6 +122,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="file">The uploaded file to verify.</param>
         public void CheckUploadedFile(HttpPostedFileBase file)
         {
+            if (file == null)
+            {
+                throw new ArgumentNullException(nameof(file), "File cannot be null.");
+            }
+
             var fileExtension = GetFileExtension(file.FileName);
             var isValid = GetRepository<FileType>().Get(
                 fileType =>
