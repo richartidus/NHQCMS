@@ -95,6 +95,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         }
 
         /// <summary>
+        /// Associates a <see cref="ChangeProposal"/> document.
+        /// </summary>
+        /// <param name="documentDetails">The document details for a Change Proposal.</param>
+        /// <returns>Id of the document created.</returns>
+        public int AssociateChangeProposalDocument(DocumentAssociationModel documentDetails)
+        {
+            // Validate the file is of the correct extension.
+            _documentService.CheckUploadedFile(documentDetails.File);
+
+            _documentService.GenerateChangeProposal(documentDetails)
+
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Create a <see cref="Paper"/> document from its <see cref="DocumentType"/>.
         /// </summary>
         /// <param name="documentDetails">Document Details to construct the <see cref="Paper"/> from.</param>
