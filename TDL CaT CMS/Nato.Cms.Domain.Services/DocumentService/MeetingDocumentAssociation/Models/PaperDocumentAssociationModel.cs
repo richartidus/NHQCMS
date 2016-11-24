@@ -7,16 +7,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
     /// <summary>
     /// Model for document association.
     /// </summary>
-    public class DocumentAssociationModel : DocumentModel
+    public class PaperDocumentAssociationModel : DocumentModel
     {
         /// <summary>
         /// Gets or sets the File that is being associated.
         /// </summary>
-        public HttpPostedFileBase File { get; set; }
+        public HttpPostedFileBase UploadedFile { get; set; }
 
         /// <summary>
         /// Gets or sets the type of the file.
         /// </summary>
-        public DocumentType DocumentType { get; set; }
+        public PaperDocumentType PaperDocumentType { get; set; }
     }
 }
