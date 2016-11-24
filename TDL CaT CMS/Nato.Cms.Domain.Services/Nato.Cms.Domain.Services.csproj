@@ -110,6 +110,7 @@
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\MeetingDocumentAssociationService.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\BaseDocumentAssociationModelBuilder.cs" />
+    <Compile Include="DocumentService\MeetingDocumentAssociation\Models\ChangeProposalDocumentAssociationModel.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModel.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />

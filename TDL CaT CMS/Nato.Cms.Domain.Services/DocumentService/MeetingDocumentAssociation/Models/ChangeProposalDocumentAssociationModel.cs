@@ -1,0 +1,18 @@
+﻿using System.Web;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Models;
+
+namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models
+{
+    /// <summary>
+    /// Document model with additional items for association of a <see cref="ChangeProposal"/>
+    /// to a <see cref="Meeting"/>.
+    /// </summary>
+    public class ChangeProposalDocumentAssociationModel : ChangeProposalModel
+    {
+        /// <summary>
+        /// Gets or sets File that has been uploaded for Association.
+        /// </summary>
+        public HttpPostedFileBase UploadedFile { get; set; }
+    }
+}
