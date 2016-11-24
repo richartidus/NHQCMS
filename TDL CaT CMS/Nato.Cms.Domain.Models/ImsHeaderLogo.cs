@@ -98,5 +98,10 @@ namespace Nato.Cms.Domain.Models
         /// The IMS document type the logo is for.
         /// </summary>
         public virtual ImsDocumentType ImsDocumentType { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the header can only be used on draft documents.
+        /// </summary>
+        public bool DraftHeader { get; set; }
     }
 }

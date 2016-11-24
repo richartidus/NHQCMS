@@ -37,6 +37,12 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         public string ImsDocumentTypeName { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the header can only be used on draft documents.
+        /// </summary>
+        [DisplayName("Draft Header")]
+        public bool DraftHeader { get; set; }
+
+        /// <summary>
         /// Gets or sets the file name of the image file for the logo. Only used in views.
         /// </summary>
         public string ImageFileName { get; set; }

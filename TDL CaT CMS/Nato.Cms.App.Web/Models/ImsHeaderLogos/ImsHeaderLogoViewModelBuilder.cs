@@ -77,6 +77,7 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
                 viewModel.ImsDocumentTypeId = _domainModel.ImsDocumentTypeId;
                 viewModel.ImsDocumentTypeName = _domainModel.ImsDocumentType.Name;
                 viewModel.DisplayName = _domainModel.DisplayName;
+                viewModel.DraftHeader = _domainModel.DraftHeader;
             }
 
             viewModel.ImsDocumentTypes = new SelectList(documentTypes, "Id", "Name");

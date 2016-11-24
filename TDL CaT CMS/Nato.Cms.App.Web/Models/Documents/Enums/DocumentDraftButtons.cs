@@ -61,6 +61,11 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
         /// <summary>
         /// Indicates that the Collaboration History button should be shown.
         /// </summary>
-        CollaborationHistory = 512
+        CollaborationHistory = 512,
+
+        /// <summary>
+        /// Indicates that the Change Header Logo button should be shown.
+        /// </summary>
+        ChangeHeaderLogo = 1024
     }
 }

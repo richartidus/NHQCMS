@@ -1,9 +1,11 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Ac322;
+using Nato.Cms.App.Web.Models.Ac322.ChangeAc322HeaderLogoModal;
 using Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Models;
@@ -34,6 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly Ac322DocumentReferenceService _ac322DocumentReferenceService;
 
         /// <summary>
+        /// Service to use when working with document revisions.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
         /// Service to use when working with <see cref="Ac322DocumentAnnex"/> entities.
         /// </summary>
         private readonly Ac322DocumentAnnexService _ac322DocumentAnnexService;
@@ -57,6 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
                 PermissionChecker,
                 documentRevisionService);
             _ac322DocumentReferenceService = new Ac322DocumentReferenceService(unitOfWork);
+            _documentRevisionService = documentRevisionService;
             _ac322DocumentAnnexService = new Ac322DocumentAnnexService(unitOfWork);
             _ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(unitOfWork);
         }
@@ -689,6 +697,93 @@ namespace Nato.Cms.App.Web.Controllers
 
             _ac322DocumentEnclosureService.Delete(ac322DocumentEnclosure);
             return default(PartialViewResult);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for changing the <see cref="ImsHeaderLogo"/> of an <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="ac322DocumentId">
+        /// ID of the <see cref="Ac322Document"/> to change the header of.
+        /// </param>
+        /// <returns>Modal contents with form to change header.</returns>
+        [HttpGet]
+        public PartialViewResult ChangeAc322HeaderLogoModal(int ac322DocumentId)
+        {
+            var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(ac322DocumentId);
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322Document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+            }
+
+            var viewModel = new ChangeAc322HeaderLogoViewModelBuilder(UnitOfWork)
+                .SetAc322Document(ac322Document)
+                .Build();
+
+            return PartialView("_ChangeAc322HeaderLogoModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to change the <see cref="ImsHeaderLogo"/> of an <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the logo change.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ChangeAc322HeaderLogoModal(ChangeAc322HeaderLogoViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                if (ModelState.IsValid == false)
+                {
+                    throw new ModelInvalidException();
+                }
+
+                var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
+                if (!documentPermissionService.CanEditDraft(ac322Document))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
+                }
+
+                // Update the header logo in the domain object.
+                ac322Document.HeaderLogo = GetRepository<ImsHeaderLogo>().Get(viewModel.NewHeaderLogoId);
+
+                // Fetch the current draft revision.
+                var revisionToUpdate = ac322Document.GetUnpublishedRevision();
+
+                // Check out, then back in, which will force a meta-data sync of any changes made.
+                _documentRevisionService.DraftCheckOut(revisionToUpdate, GetCurrentUser());
+                var fileStream = _documentRevisionService.DraftFileStream(revisionToUpdate, GetCurrentUser());
+                _documentRevisionService.DraftCheckIn(
+                    revisionToUpdate,
+                    fileStream,
+                    revisionToUpdate.DraftFile.Type,
+                    GetCurrentUser(),
+                    "Updated Header Logo",
+                    true);
+
+                // Save changes to the domain object.
+                GetRepository<Ac322Document>().Save(ac322Document);
+            }
+            catch (ModelInvalidException)
+            {
+                viewModel = new ChangeAc322HeaderLogoViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                result = PartialView("_ChangeAc322HeaderLogoModal", viewModel);
+            }
+
+            return result;
         }
     }
 }

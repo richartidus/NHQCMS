@@ -1,4 +1,5 @@
 ﻿@using Microsoft.SharePoint.Client
+@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Domain.Models
@@ -101,6 +102,10 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckOut))
         {
             @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+        {
+            @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.DocumentId }, new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
