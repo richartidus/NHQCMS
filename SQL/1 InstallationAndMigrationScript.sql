@@ -7,7 +7,7 @@ ALTER TABLE [cms].[dbo].[File]
 ALTER TABLE [cms].[dbo].[Document]
     ADD cmdbId INT
 
-ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
+ALTER TABLE [cms].[dbo].[ChangeProposalGroupBase]
     ADD cmdbid INT
 
 ALTER TABLE [cms].[dbo].[ChangeProposal]
@@ -195,7 +195,6 @@ BEGIN
         (430, N'NATO Communications and Information Agency',0);
     SET IDENTITY_INSERT [cms].[dbo].[NatoWorkingStructure] OFF;
 
-    SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
     INSERT INTO [cms].[dbo].[DocumentOwner] ("Id", "Abbreviation") VALUES
         (2, N'ALB'),
         (3, N'BEL'),
@@ -317,8 +316,7 @@ BEGIN
         (341, N'MDH'),
         (342, N'NCP'),
         (343, N'SCC');
-    SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] OFF;
-
+    
     INSERT INTO [cms].[dbo].[SupportStaff]("Id") VALUES
         (300),
         (301),
@@ -595,8 +593,6 @@ BEGIN
         (94, 9),
         (106, 9);
 
-
-    SET IDENTITY_INSERT [cms].[dbo].[NatoAgency] ON;
     INSERT INTO [cms].[dbo].[NatoAgency]("Id","SeniorNatoBody_Id") VALUES
         (400, 107),
         (401, 107),
@@ -629,7 +625,6 @@ BEGIN
         (428, 108),
         (429, 108),
         (430, 108);
-    SET IDENTITY_INSERT [cms].[dbo].[NatoAgency] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] ON;
     INSERT [cms].[dbo].[NatoRankTitle] ([Id], [Name], [RankOrTitle], [Archived]) VALUES (1, N'Mr', 1, 0);
@@ -1139,12 +1134,12 @@ INSERT INTO @CPGroups(CMDBId,discriminator,number,active)
 
 Print 'Migrating ML and CO groups...'
 
-INSERT [cms].[dbo].[ChangeProposalGroup](Number,Group_Id,Discriminator,cmdbid,Archived)
+INSERT [cms].[dbo].[ChangeProposalGroupBase](Number,Group_Id,Discriminator,cmdbid,Archived)
 SELECT number,@TDLCatId,discriminator,CMDBId,~active
     FROM @CPGroups
 
 DECLARE @CPGroupCount INT
- SELECT @CPGroupCount = count(*) from [cms].[dbo].[ChangeProposalGroup]
+ SELECT @CPGroupCount = count(*) from [cms].[dbo].[ChangeProposalGroupBase]
 
  Print 'Migrated ' + cast(@CPGroupCount as nvarchar(max)) + ' Change proposal groups'
 
@@ -1223,8 +1218,8 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
             LEFT JOIN [cms].[dbo].[Document] db on d.dlcpId = db.cmdbid
             LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
             LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
-            LEFT JOIN [cms].[dbo].[ChangeProposalGroup] ml on d.multilinkgroup = ml.cmdbId
-            LEFT JOIN [cms].[dbo].[ChangeProposalGroup] co on d.companionSet = co.cmdbid
+            LEFT JOIN [cms].[dbo].[ChangeProposalGroupBase] ml on d.multilinkgroup = ml.cmdbId
+            LEFT JOIN [cms].[dbo].[ChangeProposalGroupBase] co on d.companionSet = co.cmdbid
             WHERE d.revisionNumber = 0
             AND ci.id is not null
 
@@ -1335,7 +1330,7 @@ BEGIN
             FROM @CommentSheets cs
             LEFT JOIN [cms].[dbo].[Document] d on cs.id = d.cmdbid
             LEFT JOIN [cms].[dbo].[ChangeProposal] cp on cs.cpId = cp.cmdbid
-            LEFT JOIN [cms].[dbo].[ChangeProposalGroup] cg on cs.mlId = cg.cmdbid
+            LEFT JOIN [cms].[dbo].[ChangeProposalGroupBase] cg on cs.mlId = cg.cmdbid
 
 
     DECLARE @commentSheetMigratedCount INT
@@ -1511,7 +1506,7 @@ ALTER TABLE [cms].[dbo].[File]
 ALTER TABLE [cms].[dbo].[Document]
     DROP COLUMN cmdbId
 
-ALTER TABLE [cms].[dbo].[ChangeProposalGroup]
+ALTER TABLE [cms].[dbo].[ChangeProposalGroupBase]
     DROP COLUMN cmdbid
 
 ALTER TABLE [cms].[dbo].[ChangeProposal]

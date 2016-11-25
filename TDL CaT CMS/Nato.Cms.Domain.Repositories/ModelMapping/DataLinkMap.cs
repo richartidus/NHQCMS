@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public DataLinkMap()
         {
-            ToTable("DataLink");
+            ToTable(nameof(DataLink));
+
             HasKey(d => d.Id);
             Property(d => d.Name).IsRequired();
             Property(d => d.CategoryId).IsOptional();

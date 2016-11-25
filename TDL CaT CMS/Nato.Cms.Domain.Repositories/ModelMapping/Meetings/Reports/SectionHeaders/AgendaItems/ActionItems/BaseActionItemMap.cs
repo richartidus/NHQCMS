@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public BaseActionItemMap()
         {
-            ToTable("BaseActionItem");
+            ToTable(nameof(BaseActionItem));
 
             Property(actionItem => actionItem.Number)
                 .IsRequired();
@@ -35,12 +35,12 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
             HasMany(actionItem => actionItem.SelfExemptedActionees)
                 .WithMany()
                 .Map(mappingConfiguration => mappingConfiguration
-                    .ToTable("BaseActionItemDocumentOwnerSelfExempt"));
+                    .ToTable(nameof(BaseActionItem) + nameof(BaseActionItem.SelfExemptActionee)));
 
             HasMany(actionItem => actionItem.ExplicitlyIncludedActioneesStorage)
                 .WithMany()
                 .Map(mappingConfiguration => mappingConfiguration
-                    .ToTable("BaseActionItemDocumentOwnerExplicitlyIncluded"));
+                    .ToTable(nameof(BaseActionItem) + nameof(BaseActionItem.ExplicitlyIncludedActionees)));
         }
     }
 }

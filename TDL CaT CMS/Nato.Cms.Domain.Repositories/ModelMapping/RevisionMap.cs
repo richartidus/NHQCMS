@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public RevisionMap()
         {
-            ToTable("Revision");
+            ToTable(nameof(Revision));
+
             HasKey(fr => fr.Id);
             HasRequired(fr => fr.Classification);
             HasRequired(fr => fr.Releasability);

@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
@@ -13,7 +13,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public CollaborationMessageMap()
         {
-            ToTable("CollaborationMessage");
+            ToTable(nameof(CollaborationMessage));
+
             HasKey(message => message.Id);
 
             Property(message => message.Message)

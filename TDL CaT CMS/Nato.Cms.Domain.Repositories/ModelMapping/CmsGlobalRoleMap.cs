@@ -9,7 +9,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public CmsGlobalRoleMap()
         {
-            ToTable("CmsGlobalRole");
+            ToTable(nameof(CmsGlobalRole));
+
             HasKey(role => role.Id);
 
             Property(role => role.UserId)

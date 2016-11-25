@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists
         /// </summary>
         public DistributionListMap()
         {
-            ToTable("DistributionList");
+            ToTable(nameof(DistributionList));
 
             Property(distributionList => distributionList.Name)
                 .IsRequired()

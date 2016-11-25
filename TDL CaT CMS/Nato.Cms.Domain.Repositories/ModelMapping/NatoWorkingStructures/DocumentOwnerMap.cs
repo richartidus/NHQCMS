@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
         /// </summary>
         public DocumentOwnerMap()
         {
-            ToTable("DocumentOwner");
+            ToTable(nameof(DocumentOwner));
 
             Property(entity => entity.Abbreviation)
                 .IsRequired()

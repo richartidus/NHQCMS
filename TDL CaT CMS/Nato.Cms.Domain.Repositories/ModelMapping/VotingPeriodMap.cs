@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public VotingPeriodMap()
         {
-            ToTable("VotingPeriod");
+            ToTable(nameof(VotingPeriod));
+
             HasKey(vp => vp.Id);
             Property(vp => vp.PeriodStart).IsRequired();
             Property(vp => vp.PeriodEnd).IsRequired();

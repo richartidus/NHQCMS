@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public PlatformMap()
         {
-            ToTable("Platform");
+            ToTable(nameof(Platform));
+
             HasKey(p => p.Id);
             Property(p => p.Name).IsRequired();
             Property(p => p.OwnerId).IsRequired();

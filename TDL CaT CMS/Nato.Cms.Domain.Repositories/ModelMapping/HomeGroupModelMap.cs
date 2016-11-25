@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public HomeGroupModelMap()
         {
-            ToTable("HomePage");
+            ToTable(nameof(HomeGroupModel));
 
             Property(m => m.GroupId)
                 .IsOptional()

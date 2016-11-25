@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public VotingHistoyMap()
         {
-            ToTable("VotingHistory");
+            ToTable(nameof(VotingHistory));
+
             HasKey(vh => vh.Id);
 
             HasRequired(votingHistory => votingHistory.RevisionVotingPeriodLink);

@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ConfigurationItemMap()
         {
-            ToTable("ConfigurationItem");
+            ToTable(nameof(ConfigurationItem));
 
             HasKey(ci => ci.Id);
 

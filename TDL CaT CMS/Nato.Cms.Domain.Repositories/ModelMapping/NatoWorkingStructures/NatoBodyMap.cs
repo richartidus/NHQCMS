@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     {
         public NatoBodyMap()
         {
-            ToTable("NatoBody");
+            ToTable(nameof(NatoBody));
         }
     }
 }

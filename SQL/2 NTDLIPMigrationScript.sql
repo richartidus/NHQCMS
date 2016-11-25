@@ -21,13 +21,13 @@ BEGIN
 END
 -----------------------------------------------------------------------------------------------------------------------------
 -- Category Migration--------------------------------------------------------------------------------------------------------
-IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DataLinkCategories])
+IF NOT EXISTS (SELECT * FROM [cms].[dbo].[DataLinkCategory])
 BEGIN
-	SET IDENTITY_INSERT [cms].[dbo].[DataLinkCategories] ON
-	INSERT INTO [cms].[dbo].[DataLinkCategories] (Id,Name,Archived)
+	SET IDENTITY_INSERT [cms].[dbo].[DataLinkCategory] ON
+	INSERT INTO [cms].[dbo].[DataLinkCategory] (Id,Name,Archived)
 	SELECT c.ID,c.Category,0
 	FROM [DLWGCMDB].[dbo].[NTDLIPCategory] c
-	SET IDENTITY_INSERT [cms].[dbo].[DataLinkCategories] OFF
+	SET IDENTITY_INSERT [cms].[dbo].[DataLinkCategory] OFF
 END
 -----------------------------------------------------------------------------------------------------------------------------
 -- Priority Migration -------------------------------------------------------------------------------------------------------

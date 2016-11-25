@@ -18,9 +18,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments
         protected Ac322DocumentAttachmentMap()
         {
             // Create the name for the unique index on Ac322Document and AttachedRevision.
-            // TODO: Fix index name by using .Name instead of .BaseType (dots in name cause issues in SQL statements).
             var ac322DocumentReferencedRevisionUniqueIndexName =
-                $"ix_{typeof(T).BaseType}" +
+                $"ix_{typeof(T).Name}" +
                 $"_{nameof(Ac322DocumentAttachment.Ac322Document)}" +
                 $"_{nameof(Ac322DocumentAttachment.AttachedRevision)}" +
                 "_unique";

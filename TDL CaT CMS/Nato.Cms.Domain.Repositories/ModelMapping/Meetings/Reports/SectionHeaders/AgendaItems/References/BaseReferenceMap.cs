@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public BaseReferenceMap()
         {
-            ToTable("BaseReference");
+            ToTable(nameof(BaseReference));
 
             Property(reference => reference.Position)
                 .IsRequired();

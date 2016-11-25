@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
         /// </summary>
         public NatoAgencyMap()
         {
-            ToTable("NatoAgency");
+            ToTable(nameof(NatoAgency));
 
             HasRequired(agency => agency.SeniorNatoBody);
         }

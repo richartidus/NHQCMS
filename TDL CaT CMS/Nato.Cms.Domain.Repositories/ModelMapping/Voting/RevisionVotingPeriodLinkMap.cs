@@ -13,7 +13,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Voting
         /// </summary>
         public RevisionVotingPeriodLinkMap()
         {
-            ToTable("RevisionVotingPeriodLinkMap");
+            ToTable(nameof(RevisionVotingPeriodLink));
+
             HasKey(revisionVotingPeriodLink => revisionVotingPeriodLink.Id);
 
             HasRequired(revisionVotingPeriodLink => revisionVotingPeriodLink.Revision);

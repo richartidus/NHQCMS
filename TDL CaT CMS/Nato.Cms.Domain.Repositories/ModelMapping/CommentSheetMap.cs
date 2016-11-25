@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public CommentSheetMap()
         {
-            ToTable("CommentSheet");
+            ToTable(nameof(CommentSheet));
+
             HasKey(cs => cs.Id);
 
             // Maps the ChangeProposal property to the proposal the comment sheet is for.

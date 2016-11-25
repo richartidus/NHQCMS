@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public UserMap()
         {
-            ToTable("User");
+            ToTable(nameof(User));
+
             HasKey(user => user.Id);
 
             Property(user => user.LastName)

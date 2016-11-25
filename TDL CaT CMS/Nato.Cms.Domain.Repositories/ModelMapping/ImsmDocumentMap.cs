@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ImsmDocumentMap()
         {
-            ToTable("ImsmDocument");
+            ToTable(nameof(ImsmDocument));
         }
     }
 }

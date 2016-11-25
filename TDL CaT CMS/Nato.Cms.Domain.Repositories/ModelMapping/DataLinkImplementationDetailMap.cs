@@ -3,11 +3,12 @@ using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class DataLinkImplementationMap : EntityTypeConfiguration<DataLinkImplementationDetail>
+    internal class DataLinkImplementationDetailMap : EntityTypeConfiguration<DataLinkImplementationDetail>
     {
-        public DataLinkImplementationMap()
+        public DataLinkImplementationDetailMap()
         {
-            ToTable("DataLinkImplementationDetail");
+            ToTable(nameof(DataLinkImplementationDetail));
+
             HasKey(p => p.Id);
             Property(p => p.PlatformId).IsRequired();
             Property(p => p.DataLinkId).IsRequired();
