@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public RecordSectionHeaderCommentMap()
         {
-            ToTable("RecordSectionHeaderComment");
+            ToTable(nameof(RecordSectionHeaderComment));
 
             Property(recordSectionHeaderComment => recordSectionHeaderComment.Comment)
                 .IsRequired();

@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ActionItemResponseMap()
         {
-            ToTable("ActionItemResponse");
+            ToTable(nameof(ActionItemResponse));
+
             HasKey(actionItemResponse => actionItemResponse.Id);
 
             HasRequired(actionItemResponse => actionItemResponse.ActionItem);

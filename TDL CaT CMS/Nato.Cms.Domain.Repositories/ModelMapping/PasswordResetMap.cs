@@ -13,6 +13,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public PasswordResetMap()
         {
+            ToTable(nameof(PasswordReset));
+
             HasKey(c => c.Id);
             Property(c => c.Key).IsRequired();
             Property(c => c.DateTime).IsRequired();

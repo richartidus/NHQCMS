@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public GroupMapping()
         {
-            ToTable("Group");
+            ToTable(nameof(Group));
+
             HasKey(group => group.Id);
 
             Property(group => group.Name)

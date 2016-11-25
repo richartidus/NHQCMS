@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public BaseActionMap()
         {
-            ToTable("BaseAction");
+            ToTable(nameof(BaseAction));
 
             Property(action => action.Position)
                 .IsRequired();

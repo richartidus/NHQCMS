@@ -26,11 +26,9 @@ BEGIN
         (344, N'NHQ Support Staff', 0);
     SET IDENTITY_INSERT [cms].[dbo].[NatoWorkingStructure] OFF;
 
-    SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
     INSERT INTO [cms].[dbo].[DocumentOwner] ("Id", "Abbreviation") VALUES
         (344, N'NHQSS');
-    SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] OFF;
-
+    
     INSERT INTO [cms].[dbo].[SupportStaff]("Id") VALUES(344);
     
     --Create the NHQ group  

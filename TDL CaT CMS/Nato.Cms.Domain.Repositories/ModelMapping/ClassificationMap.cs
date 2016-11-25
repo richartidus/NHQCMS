@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ClassificationMap()
         {
-            ToTable("Classification");
+            ToTable(nameof(Classification));
+
             HasKey(classification => classification.Id);
 
             Property(classification => classification.Name)

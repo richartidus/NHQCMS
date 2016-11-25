@@ -1,9 +1,12 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.ChangeProposalMeetingAssociationViewModel
-
-@using (Html.BeginForm("AssociateChangeProposal", "MeetingDocumentAssociation", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
-{
+<div id="create-document">
+    @{
+        const string formId = "changeProposalAssociationForm";
+    }
+    @using (Html.BeginForm("AssociateChangeProposal", "MeetingDocumentAssociation", FormMethod.Post, new { id = formId, enctype = "multipart/form-data", @class = "form-horizontal" }))
+    {
         @Html.ValidationSummary(true, "Unable to associate Change Proposal to meeting.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.AntiForgeryToken()
@@ -120,7 +123,7 @@
             <div class="col-md-9">
                 @Html.EditorFor(model => model.UploadedFile)
                 @Html.ValidationMessageFor(model => model.UploadedFile)
-                <p class="help-block">Select the revised document file to check in.</p>
+                <p class="help-block">Select the document to associate to the meeting.</p>
             </div>
         </div>
 
@@ -130,6 +133,7 @@
             </div>
         </div>
     }
+</div>
 
     @Scripts.Render("~/bundles/jqueryval")
     <script src="~/Scripts/Helpers/inputHelpers.js"></script>
@@ -422,6 +426,13 @@
         $(document).ready(function() {
             /// <summary>Initialise the page once the DOM is ready.</summary>
 
+            $("#@formId").ajaxForm(
+                {
+                    beforeSubmit: onBeginFormAjax,
+                    success: onSuccessFormAjax,
+                    error: onErrorFormAjax
+                });
+
             assignInputsToGlobals();
             changeProposalDetailsHelper = changeProposalDetails(
         {
@@ -434,5 +445,7 @@
             storeConfigurationItemList();
             assignEventHandlers();
             initDatepicker();
+
+            updateDocumentNumber();
         });
     </script>

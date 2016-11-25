@@ -13,7 +13,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public NotificationMap()
         {
-            ToTable("Notification");
+            ToTable(nameof(Notification));
+
             HasKey(notification => notification.Id);
 
             HasRequired(notification => notification.User);

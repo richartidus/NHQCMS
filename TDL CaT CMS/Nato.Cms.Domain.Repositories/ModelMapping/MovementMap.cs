@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public MovementMap()
         {
-            ToTable("Movement");
+            ToTable(nameof(Movement));
+
             HasKey(mh => mh.Id);
             Property(mh => mh.MovedTime).IsRequired();
         }

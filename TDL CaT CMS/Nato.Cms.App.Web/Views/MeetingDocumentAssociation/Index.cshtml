@@ -54,6 +54,7 @@
 @section scripts {
     @Scripts.Render("~/bundles/ChangeProposalDetails")
     @Scripts.Render("~/bundles/DocumentGeneration")
+    @Scripts.Render("~/bundles/AjaxForm")
 
     <script type="text/javascript">
 
@@ -81,5 +82,24 @@
             }
 
         });
+
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('form').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onSuccessFormAjax(data) {
+            /// <summary>On success, redirect to the document details page.</summary>
+
+            $("#create-document").replaceWith(data);
+        }
+
+        function onErrorFormAjax(response) {
+            /// <summary>On failure, replace with the response from the server.</summary.
+
+            $("#create-document").replaceWith(response.responseText);
+        }
     </script>
 }

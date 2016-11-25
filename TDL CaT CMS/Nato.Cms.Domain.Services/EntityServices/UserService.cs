@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private IQueryable<User> GetActiveUsers()
         {
             // Get the underlying DB set to directly query the database.
-            var accountDbSet = UnitOfWork.GetRepository<Account>().UnderlyingDbSet;
+            var accountDbSet = UnitOfWork.GetRepository<Account>().UnderlyingDbSet();
 
             // Get active accounts.
             var activeAccounts = accountDbSet

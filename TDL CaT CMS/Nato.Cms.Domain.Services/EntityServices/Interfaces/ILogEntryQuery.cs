@@ -1,4 +1,6 @@
-﻿using Nato.Cms.Logging;
+﻿using System;
+using System.Collections.Generic;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
 {
@@ -8,30 +10,23 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     public interface ILogEntryQuery
     {
         /// <summary>
-        /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via a starting date value.
+        /// Gets or sets the starting date that the logs will be retrieved for.
         /// </summary>
-        /// <param name="entry">Log Entry to determine filter compliance for.</param>
-        /// <returns>Boolean value as to whether an entry should be contained within the returned
-        /// filtered objects.</returns>
-        bool ByFromDate(ILogEntry entry);
+        DateTime FromDate { get; set; }
 
         /// <summary>
-        /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via a finishing date value.
+        /// Gets or sets the ending date that the logs will be retrieved for.
         /// </summary>
-        /// <param name="entry">Log Entry to determine filter compliance for.</param>
-        /// <returns>Boolean value as to whether an entry should be contained within the returned
-        /// filtered objects.</returns>
-        bool ByToDate(ILogEntry entry);
+        DateTime ToDate { get; set; }
 
         /// <summary>
-        /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via an error type value.
+        /// Gets or sets the types of log that the logs will be retrieved for.
         /// </summary>
-        /// <param name="entry">Log Entry to determine filter compliance for.</param>
-        /// <returns>Boolean value as to whether an entry should be contained within the returned
-        /// filtered objects.</returns>
-        bool ByErrorType(ILogEntry entry);
+        IEnumerable<LogType> LogTypes { get; set; }
+
+        /// <summary>
+        /// Validate any values set.
+        /// </summary>
+        void Validate();
     }
 }

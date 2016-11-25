@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ReleasabilityMap()
         {
-            ToTable("Releasability");
+            ToTable(nameof(Releasability));
+
             HasKey(releasability => releasability.Id);
 
             Property(releasability => releasability.Name)

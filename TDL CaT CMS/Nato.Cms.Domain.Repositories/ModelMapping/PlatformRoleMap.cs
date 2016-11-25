@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public PlatformRoleMap()
         {
-            ToTable("PlatformRole");
+            ToTable(nameof(PlatformRole));
+
             HasKey(pr => pr.Id);
             Property(pr => pr.Name).IsRequired();
         }

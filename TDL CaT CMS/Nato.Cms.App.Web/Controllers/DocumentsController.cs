@@ -194,10 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new RevisionNotFoundException("Document does not contain a draft revision.");
                 }
 
-                if (!CheckUploadedFile(model.UploadedFile))
-                {
-                    throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
-                }
+                _documentsService.CheckUploadedFile(model.UploadedFile);
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
                 _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), model.CheckInMessage);
@@ -1079,23 +1076,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
-        /// </summary>
-        /// <param name="file">The uploaded file to verify.</param>
-        /// <returns>True if file type is in the system, false otherwise.</returns>
-        private bool CheckUploadedFile(HttpPostedFileBase file)
-        {
-            var fileExtension = GetFileExtension(file.FileName);
-            var isValid = GetRepository<FileType>().Get(
-                fileType =>
-                    fileType.ContentType == file.ContentType
-                    && fileType.Extension == fileExtension)
-                .Any();
-
-            return isValid;
-        }
-
-        /// <summary>
         /// Gets an enumerable of view models for a specific entry in the draft documents list.
         /// </summary>
         /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
@@ -1273,24 +1253,6 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
 
             return generatedOriginatorsChoiceReleasability;
-        }
-
-        /// <summary>
-        /// Gets the file extension from a file name.
-        /// </summary>
-        /// <param name="fileName">File name or path containing the extension to extract.</param>
-        /// <returns>File extension with the dot removed.</returns>
-        private string GetFileExtension(string fileName)
-        {
-            var fileExtension = Path.GetExtension(fileName);
-
-            if (fileExtension == null)
-            {
-                throw new FileExtensionErrorException(
-                    string.Format("Could not get extension from string '{0}'.", fileName));
-            }
-
-            return fileExtension.Replace(".", string.Empty);
         }
 
         /// <summary>

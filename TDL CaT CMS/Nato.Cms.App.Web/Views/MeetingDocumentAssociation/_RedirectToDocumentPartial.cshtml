@@ -1,0 +1,12 @@
+﻿@model int
+<div>
+    Document association was a success, and document was published. Redirecting to document page...
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function() {
+        window.location.href = '@Url.Action("Document", "Documents", new { id = Model })';
+    })
+
+</script>

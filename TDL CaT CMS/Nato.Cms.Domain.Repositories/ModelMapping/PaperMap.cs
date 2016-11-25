@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public PaperMap()
         {
-            ToTable("Paper");
+            ToTable(nameof(Paper));
         }
     }
 }

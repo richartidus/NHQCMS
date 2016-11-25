@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public RecordReferenceMap()
         {
-            ToTable("RecordReference");
+            ToTable(nameof(RecordReference));
 
             HasRequired(reference => reference.RecordAgendaItem);
         }

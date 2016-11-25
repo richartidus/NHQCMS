@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public ImsHeaderLogoMap()
         {
-            ToTable("ImsHeaderLogo");
+            ToTable(nameof(ImsHeaderLogo));
 
             HasKey(imsHeaderLogo => imsHeaderLogo.Id);
 

@@ -13,7 +13,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public FileMap()
         {
-            ToTable("File");
+            ToTable(nameof(File));
+
             HasKey(file => file.Id);
             Property(file => file.Name).IsRequired();
             Property(file => file.UploadedDate).IsRequired();

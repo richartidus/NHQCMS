@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public DgwmWorfklowMap()
         {
-            ToTable("DgwmWorkflow");
+            ToTable(nameof(DgwmWorkflow));
+
             HasKey(worfklow => worfklow.Id);
         }
     }
