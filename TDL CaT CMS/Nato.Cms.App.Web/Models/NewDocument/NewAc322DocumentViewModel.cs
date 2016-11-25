@@ -49,7 +49,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Gets or sets a value indicating whether the document will involve invited <see cref="Nation"/>s.
         /// </summary>
-        /// <remarks>If true " (INV)" is appended to the document number.</remarks>
         [Required]
         public bool? Invited { get; set; }
 
