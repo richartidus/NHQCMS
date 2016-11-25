@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasMany(meeting => meeting.Attendees)
                 .WithMany()
                 .Map(mappingConfiguration => mappingConfiguration
-                    .ToTable(nameof(Meeting) + nameof(Meeting.Attendees)));
+                    .ToTable($"{nameof(Meeting)}{nameof(Meeting.Attendees)}"));
             HasRequired(meeting => meeting.Group);
         }
     }
