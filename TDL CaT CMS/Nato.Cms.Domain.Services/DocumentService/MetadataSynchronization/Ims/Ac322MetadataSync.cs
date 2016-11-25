@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataProperty(
-                Ac322Document.FormattedSilence(),
+                Ac322Document.FormattedAction(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 

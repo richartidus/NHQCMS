@@ -131,7 +131,8 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns <see cref="EndOfCommentOrSilence"/> formatted for display in a document.
+        /// Returns <see cref="ActionType"/> and <see cref="EndOfCommentOrSilence"/> formatted for display in a
+        /// document.
         /// </summary>
         /// <returns>Correctly formatted string (or empty string if null).</returns>
         /// <remarks>
@@ -140,18 +141,32 @@ namespace Nato.Cms.Domain.Models
         /// EXPIRES AT 1200 HRS,
         /// TUE 24 JUL 13
         /// </remarks>
-        public string FormattedSilence()
+        public string FormattedAction()
         {
-            var formattedSilence = string.Empty;
+            var formattedAction = string.Empty;
 
-            if (EndOfCommentOrSilence != null)
+            // Get the correct header for the action type.
+            var actionType = string.Empty;
+            switch (ActionType)
             {
-                formattedSilence = "Silence Procedure\n" +
-                                   $"Expires at {EndOfCommentOrSilence.Value.ToString("HHmm")} HRS,\n" +
-                                   $"{EndOfCommentOrSilence.Value.ToString("ddd dd MMM yy")}";
+                case ImsDocumentActionType.ForComments:
+                    actionType = "For Comments";
+                    break;
+                case ImsDocumentActionType.UnderSilence:
+                    actionType = "Silence Procedure";
+                    break;
             }
 
-            return formattedSilence.ToUpper();
+            // Build the string.
+            if (ActionType != ImsDocumentActionType.None)
+            {
+                formattedAction = $"{actionType}\n" +
+                                  $"Expires at {EndOfCommentOrSilence.Value.ToString("HHmm")} HRS,\n" +
+                                  $"{EndOfCommentOrSilence.Value.ToString("ddd dd MMM yy")}";
+            }
+
+            // Upper case whole string before returning.
+            return formattedAction.ToUpper();
         }
 
         /// <summary>
