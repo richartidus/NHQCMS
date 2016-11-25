@@ -96,5 +96,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
             get { return ServerProperties["SilenceProcedure"]; }
             set { ServerProperties["SilenceProcedure"] = value; }
         }
+
+        /// <summary>
+        /// Gets or sets the InvitedDocumentNumberSuffix server property of the document.
+        /// </summary>
+        public string InvitedDocumentNumberSuffix
+        {
+            get { return ServerProperties["InvitedDocumentNumberSuffix"]; }
+            set { ServerProperties["InvitedDocumentNumberSuffix"] = value; }
+        }
     }
 }

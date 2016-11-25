@@ -152,6 +152,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets or sets a value indicating whether or not invited <see cref="Nation"/>s are involved with this
+        /// document.
+        /// </summary>
+        public bool Invited { get; set; }
+
+        /// <summary>
         /// Gets or sets <see cref="Ac322DocumentReference"/> entities associated with this document.
         /// </summary>
         public virtual ICollection<Ac322DocumentReference> References { get; set; }

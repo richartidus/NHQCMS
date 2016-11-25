@@ -57,6 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.DocumentNumbers,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
+            SetMetadataProperty(
+                GetInvitedSuffix(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.InvitedDocumentNumberSuffix);
+
             SyncMetadataProperty(
                 Ac322Document,
                 ac322Document => ac322Document.DocumentHeader,
@@ -90,6 +95,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
+        }
+
+        /// <summary>
+        /// Gets the string to use for
+        /// <see cref="Ac322OpenXmlWordprocessingMetadataHandler.InvitedDocumentNumberSuffix"/>.
+        /// </summary>
+        /// <returns>" (INV)" if document involves invited nations. Blank string otherwise.</returns>
+        private string GetInvitedSuffix()
+        {
+            var invitedSuffix = string.Empty;
+
+            if (Ac322Document.Invited)
+            {
+                invitedSuffix = " (INV)";
+            }
+
+            return invitedSuffix;
         }
 
         private string GetAc322DocumentTypeValue()

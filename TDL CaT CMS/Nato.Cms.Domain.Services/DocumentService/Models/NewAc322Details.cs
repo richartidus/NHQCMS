@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models
 {
@@ -33,5 +34,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// The Community that owns this document
         /// </summary>
         public Community Community { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the document will involve invited <see cref="Nation"/>s.
+        /// </summary>
+        /// <remarks>If true " (INV)" is appended to the document number.</remarks>
+        public bool Invited { get; set; }
     }
 }

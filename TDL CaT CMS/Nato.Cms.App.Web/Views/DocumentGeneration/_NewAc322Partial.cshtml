@@ -58,6 +58,14 @@
             </div>
         </div>
 
+        <div class="form-group">
+            @Html.LabelFor(model => model.Invited, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.BoolDropDownListFor(model => model.Invited, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Invited)
+            </div>
+        </div>
+
         Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
 
         <div class="form-group">

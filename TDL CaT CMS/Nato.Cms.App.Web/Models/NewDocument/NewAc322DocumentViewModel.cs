@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -44,6 +45,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <remarks>Optional. Used during header generation. Drop-down populated via client-side AJAX.</remarks>
         [DisplayName("Subordinate Group")]
         public int? SubordinateGroupId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the document will involve invited <see cref="Nation"/>s.
+        /// </summary>
+        /// <remarks>If true " (INV)" is appended to the document number.</remarks>
+        [Required]
+        public bool? Invited { get; set; }
 
         /// <summary>
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
