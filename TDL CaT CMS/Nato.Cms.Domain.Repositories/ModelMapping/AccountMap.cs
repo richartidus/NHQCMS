@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public AccountMap()
         {
-            ToTable("Account");
+            ToTable(nameof(Account));
+
             HasKey(account => account.Id);
 
             Property(account => account.UserId)

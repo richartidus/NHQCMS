@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public RecordAgendaItemMap()
         {
-            ToTable("RecordAgendaItem");
+            ToTable(nameof(RecordAgendaItem));
 
             HasKey(recordAgendaItem => recordAgendaItem.Id);
 

@@ -9,7 +9,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public SectionMap()
         {
-            ToTable("Section");
+            ToTable(nameof(Section));
+
             HasKey(m => m.Id);
             Property(m => m.Name)
                 .IsRequired()

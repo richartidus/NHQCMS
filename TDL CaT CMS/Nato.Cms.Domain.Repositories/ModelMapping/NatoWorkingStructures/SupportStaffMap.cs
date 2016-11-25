@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     {
         public SupportStaffMap()
         {
-            ToTable("SupportStaff");
+            ToTable(nameof(SupportStaff));
         }
     }
 }

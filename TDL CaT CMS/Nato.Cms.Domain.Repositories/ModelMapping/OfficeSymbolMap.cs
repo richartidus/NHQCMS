@@ -15,7 +15,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public OfficeSymbolMap()
         {
-            ToTable("OfficeSymbol");
+            ToTable(nameof(OfficeSymbol));
+
             HasKey(officeSymbol => officeSymbol.Id);
 
             Property(officeSymbol => officeSymbol.Name)

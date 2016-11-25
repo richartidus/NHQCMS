@@ -10,7 +10,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public LogEntryMap()
         {
-            ToTable("LogEntry");
+            ToTable(nameof(LogEntry));
+
             HasKey(logEntry => logEntry.Id);
 
             Property(logEntry => logEntry.Time)

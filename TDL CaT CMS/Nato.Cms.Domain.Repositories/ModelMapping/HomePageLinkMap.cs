@@ -7,6 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public HomePageLinklMap()
         {
+            ToTable(nameof(HomeGroupLinkModel));
+
             Property(m => m.DisplayText).IsRequired();
             Property(m => m.RedirectLink).IsRequired();
         }

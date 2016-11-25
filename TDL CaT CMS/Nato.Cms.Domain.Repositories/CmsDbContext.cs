@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new ReleasabilityMap());
             modelBuilder.Configurations.Add(new ConfigurationItemMap());
             modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
-            modelBuilder.Configurations.Add(new MeetingModelMap());
+            modelBuilder.Configurations.Add(new MeetingMap());
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
             modelBuilder.Configurations.Add(new DocumentMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new DataLinkCategoryMap());
             modelBuilder.Configurations.Add(new DataLinkMap());
             modelBuilder.Configurations.Add(new PlatformMap());
-            modelBuilder.Configurations.Add(new DataLinkImplementationMap());
+            modelBuilder.Configurations.Add(new DataLinkImplementationDetailMap());
             modelBuilder.Configurations.Add(new ServiceMap());
             modelBuilder.Configurations.Add(new DataLinkImplementationPriorityMap());
             modelBuilder.Configurations.Add(new PlatformRoleMap());
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new DocumentTypeMap());
             modelBuilder.Configurations.Add(new ActionItemResponseMap());
             modelBuilder.Configurations.Add(new FileTypeMap());
-            modelBuilder.Configurations.Add(new ChangeProposalGroupMapping());
+            modelBuilder.Configurations.Add(new ChangeProposalGroupBaseMapping());
             modelBuilder.Configurations.Add(new DocumentCollaborationMap());
             modelBuilder.Configurations.Add(new GlobalPermissionMap());
             modelBuilder.Configurations.Add(new AccountPermissionMap());
@@ -131,7 +131,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
             modelBuilder.Configurations.Add(new ImstamDocumentMap());
             modelBuilder.Configurations.Add(new BranchModelMap());
-            modelBuilder.Configurations.Add(new Nhqc3sDocumentModelMap());
+            modelBuilder.Configurations.Add(new Nhqc3sDocumentMap());
             modelBuilder.Configurations.Add(new McmDocumentMap());
             modelBuilder.Configurations.Add(new ImsmDocumentMap());
             modelBuilder.Configurations.Add(new ImswmDocumentMap());

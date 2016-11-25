@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public McmDocumentMap()
         {
-            ToTable("McmDocument");
+            ToTable(nameof(McmDocument));
         }
     }
 }

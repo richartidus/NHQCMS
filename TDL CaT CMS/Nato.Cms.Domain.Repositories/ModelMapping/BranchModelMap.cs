@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public BranchModelMap()
         {
-            ToTable("Branch");
+            ToTable(nameof(Branch));
+
             Property(branch => branch.Name)
                 .IsRequired();
         }

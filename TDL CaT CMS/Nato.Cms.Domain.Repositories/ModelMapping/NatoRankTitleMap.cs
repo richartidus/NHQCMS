@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public NatoRankTitleMap()
         {
-            ToTable("NatoRankTitle");
+            ToTable(nameof(NatoRankTitle));
+
             HasKey(natoRankTitle => natoRankTitle.Id);
 
             Property(natoRankTitle => natoRankTitle.Name)

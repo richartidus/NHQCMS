@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ServiceMap()
         {
-            ToTable("Service");
+            ToTable(nameof(Service));
+
             HasKey(s => s.Id);
             Property(s => s.Name).IsRequired();
         }

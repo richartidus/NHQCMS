@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public CommunityMap()
         {
-            ToTable("Community");
+            ToTable(nameof(Community));
+
             HasKey(community => community.Id);
 
             Property(community => community.Name)

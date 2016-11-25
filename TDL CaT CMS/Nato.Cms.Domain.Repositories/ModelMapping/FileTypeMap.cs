@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public FileTypeMap()
         {
-            ToTable("FileType");
+            ToTable(nameof(FileType));
+
             HasKey(ft => ft.Id);
 
             Property(fileType => fileType.Description).IsRequired();

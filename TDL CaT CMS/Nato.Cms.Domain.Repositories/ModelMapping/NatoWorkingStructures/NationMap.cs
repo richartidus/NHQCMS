@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     {
         public NationMap()
         {
-            ToTable("Nation");
+            ToTable(nameof(Nation));
 
             Property(nation => nation.ShortAbbreviation)
                 .IsRequired()

@@ -93,9 +93,9 @@
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
     <Compile Include="ITransaction.cs" />
-    <Compile Include="Migrations\201611242341296_Initial.cs" />
-    <Compile Include="Migrations\201611242341296_Initial.Designer.cs">
-      <DependentUpon>201611242341296_Initial.cs</DependentUpon>
+    <Compile Include="Migrations\201611250013427_Initial.cs" />
+    <Compile Include="Migrations\201611250013427_Initial.Designer.cs">
+      <DependentUpon>201611250013427_Initial.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -124,7 +124,7 @@
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
     <Compile Include="ModelMapping\FileMap.cs" />
-    <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
+    <Compile Include="ModelMapping\ChangeProposalGroupBaseMapping.cs" />
     <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentMap.cs" />
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
@@ -139,7 +139,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\RecordSectionHeaderCommentMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
-    <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
     <Compile Include="ModelMapping\McmDocumentMap.cs" />
     <Compile Include="ModelMapping\OfficeSymbolMap.cs" />
@@ -155,7 +155,7 @@
     <Compile Include="ModelMapping\DocumentMap.cs" />
     <Compile Include="ModelMapping\Voting\RevisionVotingPeriodLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
-    <Compile Include="ModelMapping\MeetingModelMap.cs" />
+    <Compile Include="ModelMapping\MeetingMap.cs" />
     <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
     <Compile Include="ModelMapping\MovementMap.cs" />
     <Compile Include="ModelMapping\SectionMap.cs" />
@@ -184,7 +184,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ModelMapping\DataLinkCategoryMap.cs" />
     <Compile Include="ModelMapping\DataLinkMap.cs" />
-    <Compile Include="ModelMapping\DataLinkImplementationMap.cs" />
+    <Compile Include="ModelMapping\DataLinkImplementationDetailMap.cs" />
     <Compile Include="ModelMapping\PlatformMap.cs" />
     <Compile Include="ModelMapping\PlatformRoleMap.cs" />
     <Compile Include="ModelMapping\DataLinkImplementationPriorityMap.cs" />
@@ -215,8 +215,8 @@
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201611242341296_Initial.resx">
-      <DependentUpon>201611242341296_Initial.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201611250013427_Initial.resx">
+      <DependentUpon>201611250013427_Initial.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -6,14 +6,15 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     /// <summary>
     /// Maps the meeting entity into the database
     /// </summary>
-    public class MeetingModelMap : EntityTypeConfiguration<Meeting>
+    public class MeetingMap : EntityTypeConfiguration<Meeting>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="MeetingModelMap"/> class.
+        /// Initializes a new instance of the <see cref="MeetingMap"/> class.
         /// </summary>
-        public MeetingModelMap()
+        public MeetingMap()
         {
-            ToTable("Meeting");
+            ToTable(nameof(Meeting));
+
             HasKey(meeting => meeting.Id);
 
             Property(meeting => meeting.Start).IsRequired();
@@ -22,7 +23,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasMany(meeting => meeting.Attendees)
                 .WithMany()
                 .Map(mappingConfiguration => mappingConfiguration
-                    .ToTable("MeetingAttendees"));
+                    .ToTable(nameof(Meeting) + nameof(Meeting.Attendees)));
             HasRequired(meeting => meeting.Group);
         }
     }

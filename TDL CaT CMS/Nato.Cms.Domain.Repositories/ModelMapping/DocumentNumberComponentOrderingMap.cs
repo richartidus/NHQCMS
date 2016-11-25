@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public DocumentNumberComponentOrderingMap()
         {
-            ToTable("DocumentNumberComponentOrdering");
+            ToTable(nameof(DocumentNumberComponentOrdering));
+
             HasKey(dnco => dnco.Id);
             Property(dnco => dnco.Order)
                 .IsRequired()

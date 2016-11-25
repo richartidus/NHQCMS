@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ChangeProposalMap()
         {
-            ToTable("ChangeProposal");
+            ToTable(nameof(ChangeProposal));
+
             HasKey(cp => cp.Id);
             Property(cp => cp.Number).IsRequired();
             HasMany(cp => cp.CommentSheets).WithOptional();

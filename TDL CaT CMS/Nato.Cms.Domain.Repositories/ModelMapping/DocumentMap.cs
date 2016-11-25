@@ -13,7 +13,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public DocumentMap()
         {
-            ToTable("Document");
+            ToTable(nameof(Document));
+
             HasKey(document => document.Id);
 
             Property(document => document.Title).IsRequired();

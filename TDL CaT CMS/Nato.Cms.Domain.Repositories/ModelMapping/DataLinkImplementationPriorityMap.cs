@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public DataLinkImplementationPriorityMap()
         {
-            ToTable("DataLinkImplementationPriority");
+            ToTable(nameof(DataLinkImplementationPriority));
+
             HasKey(p => p.Id);
             Property(p => p.Name).IsRequired();
         }

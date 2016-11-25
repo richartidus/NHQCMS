@@ -19,7 +19,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </remarks>
         public MilitaryServiceMap()
         {
-            ToTable("MilitaryService");
+            ToTable(nameof(MilitaryService));
+
             HasKey(service => service.Id);
 
             Property(service => service.Name)

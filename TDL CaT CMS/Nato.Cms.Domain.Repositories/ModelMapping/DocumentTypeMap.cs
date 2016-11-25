@@ -7,7 +7,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public DocumentTypeMap()
         {
-            ToTable("DocumentType");
+            ToTable(nameof(DocumentType));
+
             Property(type => type.Name).IsRequired();
             Property(type => type.IsDeprecated).IsRequired();
         }

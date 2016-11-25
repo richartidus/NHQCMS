@@ -12,7 +12,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public AccountPermissionMap()
         {
-            ToTable("AccountPermission");
+            ToTable(nameof(AccountPermission));
+
             HasKey(accountPermission => accountPermission.Id);
 
             // Create index to ensure that permission can only be assigned to an account once.

@@ -3,11 +3,12 @@ using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class ChangeProposalGroupMapping : EntityTypeConfiguration<ChangeProposalGroupBase>
+    internal class ChangeProposalGroupBaseMapping : EntityTypeConfiguration<ChangeProposalGroupBase>
     {
-        public ChangeProposalGroupMapping()
+        public ChangeProposalGroupBaseMapping()
         {
-            ToTable("ChangeProposalGroup");
+            ToTable(nameof(ChangeProposalGroupBase));
+
             HasKey(g => g.Id);
             Property(g => g.Number).IsRequired();
 

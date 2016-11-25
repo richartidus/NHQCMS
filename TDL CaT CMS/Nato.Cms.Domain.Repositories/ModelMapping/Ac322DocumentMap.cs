@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         /// </summary>
         public Ac322DocumentMap()
         {
-            ToTable("AC322");
+            ToTable(nameof(Ac322Document));
         }
     }
 }

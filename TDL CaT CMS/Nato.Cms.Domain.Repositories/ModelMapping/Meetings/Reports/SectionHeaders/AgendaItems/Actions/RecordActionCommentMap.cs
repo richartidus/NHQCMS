@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
         /// </summary>
         public RecordActionCommentMap()
         {
-            ToTable("RecordActionComment");
+            ToTable(nameof(RecordActionComment));
 
             HasRequired(recordActionComment => recordActionComment.RecordAction);
         }

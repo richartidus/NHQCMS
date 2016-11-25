@@ -6,11 +6,12 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     /// <summary>
     /// Maps an NHQC3S document object to the database
     /// </summary>
-    internal class Nhqc3sDocumentModelMap : EntityTypeConfiguration<Nhqc3sDocument>
+    internal class Nhqc3sDocumentMap : EntityTypeConfiguration<Nhqc3sDocument>
     {
-        public Nhqc3sDocumentModelMap()
+        public Nhqc3sDocumentMap()
         {
-            ToTable("Nhqc3sDocument");
+            ToTable(nameof(Nhqc3sDocument));
+
             HasRequired(document => document.Branch);
         }
     }

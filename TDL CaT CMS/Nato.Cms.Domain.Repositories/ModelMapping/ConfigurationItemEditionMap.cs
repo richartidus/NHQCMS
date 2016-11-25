@@ -10,7 +10,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public ConfigurationItemEditionMap()
         {
-            ToTable("ConfigurationItemEdition");
+            ToTable(nameof(ConfigurationItemEdition));
+
             HasKey(ciEd => ciEd.Id);
             Property(ciEd => ciEd.Name)
                 .IsRequired()

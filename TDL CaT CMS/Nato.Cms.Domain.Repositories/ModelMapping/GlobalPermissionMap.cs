@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     {
         public GlobalPermissionMap()
         {
-            ToTable("GlobalPermission");
+            ToTable(nameof(GlobalPermission));
 
             HasKey(globalPermission => globalPermission.Id);
 
