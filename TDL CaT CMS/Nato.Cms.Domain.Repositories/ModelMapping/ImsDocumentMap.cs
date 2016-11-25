@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .Map(map =>
                 {
                     map.MapRightKey("ActionOfficer_Id");
-                    map.ToTable(nameof(ImsDocument) + nameof(ImsDocument.ActionOfficers));
+                    map.ToTable($"{nameof(ImsDocument)}{nameof(ImsDocument.ActionOfficers)}");
                 });
         }
     }
