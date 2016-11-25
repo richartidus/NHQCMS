@@ -4,12 +4,13 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.Builders;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.Builders
 {
@@ -48,15 +49,15 @@ namespace Nato.Cms.Domain.Services.Tests.Builders
 
         /// <summary>
         /// Ensure that calling <see cref="LogEntryQueryBuilder.Build"/> without specifying a filter
-        /// returns all of the <see cref="LogEntry"/> entities.
+        /// returns no <see cref="LogEntry"/> entities.
         /// </summary>
         [TestMethod]
-        public void Build_GivenNoFilters_ReturnsAllEntities()
+        public void Build_GivenNoFilters_ReturnsNoEntities()
         {
             var builder = new LogEntryQueryBuilder(_unitOfWork.Object);
             var entries = builder.Build();
 
-            CollectionAssert.AreEqual(_repositoryEntities.ToList(), entries.ToList());
+            Assert.IsFalse(entries.Any());
         }
 
         /// <summary>
@@ -66,11 +67,18 @@ namespace Nato.Cms.Domain.Services.Tests.Builders
         [TestMethod]
         public void Build_GivenFilters_ReturnsFilteredEntities()
         {
-            var filter = new Func<ILogEntry, bool>((logEntry)
-                => logEntry.LogType == LogType.Warn);
+            var logEntryQuery = new Mock<ILogEntryQuery>();
+            logEntryQuery.SetupAllProperties();
+            logEntryQuery.SetupGet(query => query.FromDate)
+                .Returns(DateTime.MinValue);
+            logEntryQuery.SetupGet(query => query.ToDate)
+                .Returns(DateTime.MaxValue);
+            logEntryQuery.SetupGet(query => query.LogTypes)
+                .Returns(new[] { LogType.Warn } );
+
             var builder = new LogEntryQueryBuilder(_unitOfWork.Object);
             var entries = builder
-                .WithFilter(filter)
+                .WithQuery(logEntryQuery.Object)
                 .Build();
 
             var containsOnlyWarnLogEntries = entries.All(logEntry => logEntry.LogType == LogType.Warn);

@@ -55,6 +55,7 @@
     <Compile Include="Attributes\ExcludeLogAttribute.cs" />
     <Compile Include="ILogEntry.cs" />
     <Compile Include="ILogger.cs" />
+    <Compile Include="LogTypeExtensions.cs" />
     <Compile Include="LogType.cs" />
     <Compile Include="NLogLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
