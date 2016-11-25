@@ -185,6 +185,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new StyleBundle("~/bundles/MeetingAttendanceList").IncludeWithCssRewriteUrlTransform(
                     "~/Content/AttendanceList/attendance-list.css"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/AjaxForm").Include(
+                    "~/Scripts/ajax-form.js"));
         }
     }
 }

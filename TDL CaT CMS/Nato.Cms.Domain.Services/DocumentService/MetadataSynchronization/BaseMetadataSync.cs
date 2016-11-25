@@ -255,11 +255,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             SdtContentBlock newContent)
         {
             var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
-            var controlBlock = sdtBlocks.First(
+            var controlBlock = sdtBlocks.FirstOrDefault(
                 block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-
-            controlBlock.SdtContentBlock = newContent;
-            RemovePlaceholders(controlBlock);
+            if (controlBlock != null)
+            {
+                controlBlock.SdtContentBlock = newContent;
+                RemovePlaceholders(controlBlock);
+            }
         }
 
         /// <summary>
@@ -274,10 +276,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             SdtContentRun newContent)
         {
             var sdtRuns = document.MainDocumentPart.Document.Descendants<SdtRun>();
-            var controlRun = sdtRuns.First(run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-
-            controlRun.SdtContentRun = newContent;
-            RemovePlaceholders(controlRun);
+            var controlRun = sdtRuns.FirstOrDefault(
+                run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+            if (controlRun != null)
+            {
+                controlRun.SdtContentRun = newContent;
+                RemovePlaceholders(controlRun);
+            }
         }
 
         /// <summary>
