@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(commentSheet =>
                     commentSheet.SubmittedTo().Id == Meeting.Group.Id &&
                     (commentSheet.Revisions.Any(revision => revision.Status.IsDraft())
-                    || commentSheet.ChangeProposal.CurrentSection().VoteFrom
+                    || (commentSheet.ChangeProposal != null && commentSheet.ChangeProposal.CurrentSection().VoteFrom)
                     || (commentSheet.ChangeProposalGroupBase != null &&
                         commentSheet.ChangeProposalGroupBase.ChangeProposals.Any(changeProposal => changeProposal.CurrentSection().VoteFrom))))
                  .Select(commentSheet =>
