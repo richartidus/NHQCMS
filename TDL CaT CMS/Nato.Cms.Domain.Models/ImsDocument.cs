@@ -131,6 +131,30 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Returns <see cref="EndOfCommentOrSilence"/> formatted for display in a document.
+        /// </summary>
+        /// <returns>Correctly formatted string (or empty string if null).</returns>
+        /// <remarks>
+        /// Example format:
+        /// SILENCE PROCEDURE
+        /// EXPIRES AT 1200 HRS,
+        /// TUE 24 JUL 13
+        /// </remarks>
+        public string FormattedSilence()
+        {
+            var formattedSilence = string.Empty;
+
+            if (EndOfCommentOrSilence != null)
+            {
+                formattedSilence = "Silence Procedure\n" +
+                                   $"Expires at {EndOfCommentOrSilence.Value.ToString("HHmm")} HRS,\n" +
+                                   $"{EndOfCommentOrSilence.Value.ToString("ddd dd MMM yy")}";
+            }
+
+            return formattedSilence.ToUpper();
+        }
+
+        /// <summary>
         /// Generates a formatted action officers string.
         /// </summary>
         /// <returns>Formatted action officers string.</returns>

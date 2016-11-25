@@ -69,6 +69,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.DocumentSubject,
                 GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseCmsDataStoreProperty, prioritizeCms));
 
+            SetMetadataProperty(
+                Ac322Document.FormattedSilence(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.SilenceProcedure);
+
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
                 OpenXmlWordprocessingMetadataHandler,
