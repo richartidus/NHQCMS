@@ -39,8 +39,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
-            SetMetadataPropertyIfNull(
-                "Insert silence procedure here...",
+            SetMetadataProperty(
+                ImswmDocument.FormattedSilence(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 
