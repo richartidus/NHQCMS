@@ -209,12 +209,12 @@ namespace Nato.Cms.App.Web.Controllers
             });
             Response.StatusCode = 400;
 
-            var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
-
             if (ModelState.IsValid)
             {
+                var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper
                         .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)

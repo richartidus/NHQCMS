@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
 @{
-    const string formId = "presentationForm";
+    const string formId = "workingPaperForm";
 }
 <div id="create-document">
     @using (Html.BeginForm("AssociatePaper", "MeetingDocumentAssociation", FormMethod.Post, new { id = formId, enctype = "multipart/form-data", @class = "form-horizontal" }))
