@@ -278,6 +278,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentPartialViewFactory.cs" />
+    <Compile Include="Models\Groups\Participants\ParticipantsViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
@@ -996,7 +997,7 @@
     <Compile Include="Models\NatoBodyViewModel.cs" />
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
-    <Compile Include="Models\ParticipantsViewModel.cs" />
+    <Compile Include="Models\Groups\Participants\ParticipantsUserViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
@@ -1197,6 +1198,7 @@
     <Content Include="Views\Ac322\_DeleteAc322EnclosureModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_RedirectToDocumentPartial.cshtml" />
+    <Content Include="Views\Group\ParticipantUsers.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

@@ -1,60 +1,61 @@
 ﻿using System.ComponentModel;
+using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Groups.Participants
 {
     /// <summary>
-    /// View model for the group participants list.
+    /// View model for a participant of a <see cref="Group"/>.
     /// </summary>
-    public class ParticipantsViewModel
+    public class ParticipantsUserViewModel
     {
         /// <summary>
-        /// The ID of the participant in the User table.
+        /// Gets or sets the ID of the participant in the User table.
         /// </summary>
         public int UserId { get; set; }
 
         /// <summary>
-        /// The full name (including rank/title) of the user.
+        /// Gets or sets the full name (including rank/title) of the user.
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// The nationality of the participant.
+        /// Gets or sets the nationality of the participant.
         /// </summary>
         public string Nation { get; set; }
 
         /// <summary>
-        /// Whether the participant is a Head of Delegation or not.
+        /// Gets or sets a value indicating wether the participant is a Head of Delegation or not.
         /// </summary>
         [DisplayName("Group Position")]
         public string GroupPosition { get; set; }
 
         /// <summary>
-        /// The status the participant belongs to.
+        /// Gets or sets the status the participant belongs to.
         /// </summary>
         public string Status { get; set; }
 
         /// <summary>
-        /// The organisation the participant belongs to.
+        /// Gets or sets the organisation the participant belongs to.
         /// </summary>
         public string Organisation { get; set; }
 
         /// <summary>
-        /// The users job/position within their organisation.
+        /// Gets or sets the users job/position within their organisation.
         /// </summary>
         public string Position { get; set; }
 
         /// <summary>
-        /// The users email address.
+        /// Gets or sets the users email address.
         /// </summary>
         public string Email { get; set; }
 
         /// <summary>
-        /// The users phone number.
+        /// Gets or sets the users phone number.
         /// </summary>
         public string Phone { get; set; }
 
         /// <summary>
-        /// The id of the account that associates the user with the group
+        /// Gets or sets the id of the account that associates the user with the group
         /// </summary>
         public int AccountId { get; set; }
     }
