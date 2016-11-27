@@ -634,6 +634,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieves the view for managing roles within a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Group"/> to manage roles for.</param>
+        /// <returns>View for managing the roles within a <see cref="Group"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.GroupId)]
+        public ActionResult GroupRoles(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Gets the users account status.
         /// </summary>
         /// <param name="account">The account to get the status from.</param>
