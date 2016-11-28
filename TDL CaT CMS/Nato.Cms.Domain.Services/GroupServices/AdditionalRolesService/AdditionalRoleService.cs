@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         public void SaveRole(AdditionalAccountRole accountRole)
         {
             var accountToModify = default(Account);
-            if (accountRole.UserId.HasValue)
+            if (accountRole.User != null)
             {
                 accountToModify = AssociateRoleToAccount(accountRole);
             }
@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// <returns><see cref="Account"/> with the <see cref="AccountRole"/> associated.</returns>
         private Account AssociateRoleToAccount(AdditionalAccountRole accountRole)
         {
-            var accountToModify = accountRole.Group.Accounts.FirstOrDefault(account => account.User.Id == accountRole.UserId);
+            var accountToModify = accountRole.Group.Accounts.FirstOrDefault(account => account.User.Id == accountRole.User.Id);
 
             if (accountToModify != null)
             {
