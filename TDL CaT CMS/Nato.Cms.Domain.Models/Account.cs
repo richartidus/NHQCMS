@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -141,52 +142,17 @@ namespace Nato.Cms.Domain.Models
         /// <returns>The <see cref="PermissionRole"/>.</returns>
         public PermissionRole? AccountPermissionRole()
         {
-            PermissionRole? returnRole = null;
-
-            switch (Role)
+            PermissionRole? permissionRole = null;
+            if (AdditionalRole != null)
             {
-                case AccountRole.Administrator:
-
-                    returnRole = PermissionRole.Administrator;
-                    break;
-
-                case AccountRole.GroupManager:
-
-                    returnRole = PermissionRole.GroupManager;
-                    break;
-
-                case AccountRole.HeadOfDelegation:
-
-                    if (User.Nationality.IsNatoNation)
-                    {
-                        returnRole = PermissionRole.HeadOfDelegation;
-                    }
-                    else
-                    {
-                        returnRole = PermissionRole.LimitedHeadOfDelegation;
-                    }
-
-                    break;
-
-                case AccountRole.User:
-
-                    if (User.Status == Statuses.Industry)
-                    {
-                        returnRole = PermissionRole.Industry;
-                    }
-                    else if (User.Nationality.IsNatoNation)
-                    {
-                        returnRole = PermissionRole.User;
-                    }
-                    else
-                    {
-                        returnRole = PermissionRole.LimitedUser;
-                    }
-
-                    break;
+                permissionRole = AdditionalRole.Value.AccountPermissionRole(this);
+            }
+            else
+            {
+                permissionRole = Role.AccountPermissionRole(this);
             }
 
-            return returnRole;
+            return permissionRole;
         }
 
         /// <summary>
