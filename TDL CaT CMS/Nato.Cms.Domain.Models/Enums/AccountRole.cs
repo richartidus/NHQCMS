@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Attributes.AccountRole;
 
 namespace Nato.Cms.Domain.Models.Enums
 {
@@ -35,6 +36,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Indicates that the <see cref="Account"/> is a Chairperson for their group.
         /// </summary>
         [Display(Name = "Chairperson")]
+        [AdditionalRole]
         Chairperson = 4
     }
 }
