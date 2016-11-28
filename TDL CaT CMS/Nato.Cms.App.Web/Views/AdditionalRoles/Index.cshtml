@@ -1,0 +1,59 @@
+﻿@model Nato.Cms.App.Web.Models.Groups.AdditionalRoles.AdditionalRolesViewModel
+@using Nato.Cms.App.Web.Extensions
+
+@{
+    ViewBag.Title = "Additional Role Management";
+}
+
+<div class="row-fluid">
+    <h2>@ViewBag.Title</h2>
+</div>
+
+<table class="table table-hover table-middle sortable-table dataTable no-footer">
+    <thead>
+        <tr>
+            <th>
+                Role
+            </th>
+            <th>
+                User(s)
+            </th>
+            <th class="dt-no-sort"></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                @Html.DisplayFor(model => model.ChairpersonRole.Role)
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.ChairpersonRole.UserName)
+            </td>
+            <td class="text-right">
+                @Ajax.ModalLink(
+                            "Update",
+                            "Modify Additional Role",
+                            "UpdateAdditionalRoleModal",
+                            "AdditionalRoles",
+                            new { groupId = Model.GroupId, accountRole = Model.ChairpersonRole.Role },
+                            new { @class = "btn btn-default" })
+            </td>
+        </tr>
+    </tbody>
+</table>
+@section styles{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+
+    <script>
+        $(function () {
+            $(document).on('attendanceRoleUpdated', "form", function () {
+                /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+                window.location.reload();
+            });
+        })
+    </script>
+}
