@@ -65,6 +65,7 @@
     <Compile Include="Ac322DocumentAttachments\Ac322DocumentAnnex.cs" />
     <Compile Include="Ac322DocumentAttachments\Ac322DocumentAttachment.cs" />
     <Compile Include="Ac322DocumentAttachments\Ac322DocumentReference.cs" />
+    <Compile Include="Attributes\AccountRole\AdditionalRoleAttribute.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="DistributionLists\DistributionList.cs" />
