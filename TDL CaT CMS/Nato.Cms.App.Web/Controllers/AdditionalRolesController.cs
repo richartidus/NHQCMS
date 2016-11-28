@@ -1,0 +1,99 @@
+﻿using System;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.Groups.AdditionalRoles;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
+using Nato.Cms.Logging;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller reponsible for the interaction with additional roles for a <see cref="Group"/>.
+    /// </summary>
+    public class AdditionalRolesController : CmsController
+    {
+        /// <summary>
+        /// Builder for constructing a <see cref="AdditionalRolesViewModel"/>.
+        /// </summary>
+        private readonly AdditionalRolesViewModelBuilder _indexViewModelBuilder;
+
+        /// <summary>
+        /// Builder for constructing a <see cref="UpdateAdditionalRoleViewModelBuilder"/>.
+        /// </summary>
+        private readonly UpdateAdditionalRoleViewModelBuilder _updateViewModelBuilder;
+
+        /// <summary>
+        /// Service for additional role interaction for a <see cref="Group"/>.
+        /// </summary>
+        private readonly AdditionalRoleService _roleService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AdditionalRolesController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public AdditionalRolesController(ILogger logger, UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
+        {
+            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder(unitOfWork);
+            _updateViewModelBuilder = new UpdateAdditionalRoleViewModelBuilder(unitOfWork);
+            _roleService = new AdditionalRoleService(unitOfWork);
+        }
+
+        /// <summary>
+        /// Retrieves the view for managing roles within a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Group"/> to manage roles for.</param>
+        /// <returns>View for managing the roles within a <see cref="Group"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.GroupId)]
+        public ActionResult AdditionalRoles(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+            var viewModel = _indexViewModelBuilder.WithGroup(group).Build();
+
+            return View("Index", viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the modal for modifying a <see cref="AdditionalAccountRole"/>.
+        /// </summary>
+        /// <param name="groupId">Id of the <see cref="Group"/> that the <see cref="AdditionalAccountRole"/> is associated to.</param>
+        /// <param name="accountRole"><see cref="AccountRole"/>Requested <see cref="AccountRole"/> that has been requested for the view modal.</param>
+        /// <returns>View for updating a <see cref="AdditionalAccountRole"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
+        public PartialViewResult UpdateAdditionalRoleModal(int groupId, AccountRole accountRole)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var viewModel = _updateViewModelBuilder.WithGroup(group).WithAccountRole(accountRole).Build();
+
+            return PartialView("_UpdateAdditionalRoleModal", viewModel);
+        }
+
+        /// <summary>
+        /// Save the provided <see cref="AdditionalAccountRole"/>.
+        /// </summary>
+        /// <param name="roleViewModel">The view model containing the role to save.</param>
+        /// <returns>Result showing the success of the operation.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
+        public ActionResult SaveRole(UpdateAdditionalRoleViewModel roleViewModel)
+        {
+            var group = GetRepository<Group>().Get(roleViewModel.GroupId);
+            var user = roleViewModel.SelectedUserId.HasValue
+                ? GetRepository<User>().Get(roleViewModel.SelectedUserId.Value)
+                : null;
+            var accountRole = new AdditionalAccountRole(group, user, roleViewModel.Role);
+
+            _roleService.SaveRole(accountRole);
+
+            return new EmptyResult();
+        }
+    }
+}

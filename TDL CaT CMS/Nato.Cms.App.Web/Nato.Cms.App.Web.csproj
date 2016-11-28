@@ -196,6 +196,7 @@
     <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
+    <Compile Include="Controllers\AdditionalRolesController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\CalendarController.cs" />
     <Compile Include="Controllers\ChangeProposalConverterController.cs" />
