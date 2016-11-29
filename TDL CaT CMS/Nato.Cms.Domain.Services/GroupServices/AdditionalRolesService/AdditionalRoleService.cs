@@ -47,7 +47,10 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
                 accountToModify = UnassociateRoleToAccount(accountRoleModel);
             }
 
-            _unitOfwork.GetRepository<Account>().Save(accountToModify);
+            if (accountToModify != null)
+            {
+                _unitOfwork.GetRepository<Account>().Save(accountToModify);
+            }
         }
 
         /// <summary>
@@ -75,6 +78,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// <returns><see cref="Account"/> with the <see cref="AccountRole"/> associated.</returns>
         private Account AssociateRoleToAccount(AdditionalAccountRole accountRole)
         {
+            UnassociateRoleToAccount(accountRole);
             var accountToModify = accountRole.Group.Accounts.FirstOrDefault(account => account.User.Id == accountRole.User.Id);
 
             if (accountToModify != null)
@@ -128,7 +132,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         {
             if (accountRole.Role.IsAdditionalRole() == false)
             {
-                modelErrors.Add(nameof(accountRole), "Account role is not a valid additional role.");
+                modelErrors.Add(nameof(AccountRole), "Account role is not a valid additional role.");
             }
         }
     }
