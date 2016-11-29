@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Groups.AdditionalRoles;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 using Nato.Cms.Logging;
@@ -85,15 +87,32 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
         public ActionResult SaveRole(UpdateAdditionalRoleViewModel roleViewModel)
         {
+            var result = default(ActionResult);
             var group = GetRepository<Group>().Get(roleViewModel.GroupId);
             var user = roleViewModel.SelectedUserId.HasValue
                 ? GetRepository<User>().Get(roleViewModel.SelectedUserId.Value)
                 : null;
+
             var accountRole = new AdditionalAccountRole(group, user, roleViewModel.Role);
 
-            _roleService.SaveRole(accountRole);
+            try
+            {
+                _roleService.SaveRole(accountRole);
+                result = new EmptyResult();
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                var viewModel = _updateViewModelBuilder
+                    .WithGroup(group)
+                    .WithAccountRole(roleViewModel.Role)
+                    .Build();
 
-            return new EmptyResult();
+                result = PartialView("_UpdateAdditionalRoleModal", viewModel);
+                Response.StatusCode = 400;
+            }
+
+            return result;
         }
     }
 }
