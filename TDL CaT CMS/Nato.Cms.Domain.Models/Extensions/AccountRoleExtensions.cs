@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         public static PermissionRole? AccountPermissionRole(this AccountRole role, Account account)
         {
             PermissionRole? returnRole = null;
-            switch (account.Role)
+            switch (role)
             {
                 case AccountRole.Administrator:
 
