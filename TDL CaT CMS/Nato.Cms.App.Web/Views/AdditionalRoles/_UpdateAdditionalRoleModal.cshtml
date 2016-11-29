@@ -14,7 +14,7 @@
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true, "Unable to update role.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Unable to update role.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.HiddenFor(model => model.GroupId)
         @Html.HiddenFor(model => model.Role)
