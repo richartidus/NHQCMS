@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.Groups.Participants
         /// <summary>
         /// Gets or sets a value indicating wether the participant is a Head of Delegation or not.
         /// </summary>
-        [DisplayName("Group Position")]
+        [DisplayName("User Type")]
         public string GroupPosition { get; set; }
 
         /// <summary>
@@ -58,5 +58,11 @@ namespace Nato.Cms.App.Web.Models.Groups.Participants
         /// Gets or sets the id of the account that associates the user with the group
         /// </summary>
         public int AccountId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="PermissionRole"/> of the <see cref="Account"/>.
+        /// </summary>
+        [DisplayName("Permission")]
+        public string PermissionRole { get; set; }
     }
 }

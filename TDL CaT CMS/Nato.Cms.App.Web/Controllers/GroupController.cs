@@ -998,6 +998,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var groupPosition = account.Role;
             var user = account.User;
+            var permissionRole = account.AccountPermissionRole();
 
             var participantViewModel = new ParticipantsUserViewModel
             {
@@ -1010,7 +1011,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = user.Phone,
                 Organisation = user.Organisation,
                 Position = user.Position,
-                AccountId = account.Id
+                AccountId = account.Id,
+                PermissionRole = permissionRole.HasValue ? EnumHelper.GetValueDisplayName<PermissionRole>(permissionRole) : "N/A"
             };
 
             return participantViewModel;

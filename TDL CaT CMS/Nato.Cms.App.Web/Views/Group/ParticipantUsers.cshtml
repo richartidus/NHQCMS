@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<Nato.Cms.App.Web.Models.Groups.Participants.ParticipantsUserViewModel>
+
 <div class="row-fluid">
     <table class="table table-middle table-hover sortable-table">
         <thead>
@@ -7,6 +8,7 @@
                 <th>@Html.DisplayNameFor(model => model.Status)</th>
                 <th>@Html.DisplayNameFor(model => model.Name)</th>
                 <th>@Html.DisplayNameFor(model => model.GroupPosition)</th>
+                <th>@Html.DisplayNameFor(model => model.PermissionRole)</th>
                 <th>@Html.DisplayNameFor(model => model.Email)</th>
                 <th>@Html.DisplayNameFor(model => model.Phone)</th>
                 <th>@Html.DisplayNameFor(model => model.Organisation)</th>
@@ -25,6 +27,7 @@
                     <td>@item.Status</td>
                     <td>@item.Name</td>
                     <td>@item.GroupPosition</td>
+                    <td>@item.PermissionRole</td>
                     <td>@item.Email</td>
                     <td>@item.Phone</td>
                     <td>@item.Organisation</td>
