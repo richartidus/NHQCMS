@@ -1,8 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Models.Attributes.AccountRole;
-using Nato.Cms.Domain.Models.Enums;
+﻿using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Extensions
 {
@@ -19,7 +15,8 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <returns>The corresponding <see cref="PermissionRole"/> for the provided <see cref="AccountRole"/>.</returns>
         public static PermissionRole? AccountPermissionRole(this AccountRole role, Account account)
         {
-            PermissionRole? returnRole = null;
+            var returnRole = default(PermissionRole?);
+
             switch (role)
             {
                 case AccountRole.Administrator:
@@ -61,27 +58,9 @@ namespace Nato.Cms.Domain.Models.Extensions
                     }
 
                     break;
-
-                case AccountRole.Chairperson:
-
-                    returnRole = PermissionRole.Chairperson;
-                    break;
             }
 
             return returnRole;
-        }
-
-        /// <summary>
-        /// Returns a boolean value as to whether the provided <see cref="AccountRole"/> is considered
-        /// an additional role.
-        /// </summary>
-        /// <param name="accountRole">Account Role to determine whether is considered an additional role.</param>
-        /// <returns>Boolean value as to whether the provided <see cref="AccountRole"/> is considered an additional role.</returns>
-        public static bool IsAdditionalRole(this AccountRole accountRole)
-        {
-            var additionalRoles = EnumHelper
-                .GetEnumsWithAttribute<AccountRole>(typeof(AdditionalRoleAttribute));
-            return additionalRoles.Contains(accountRole);
         }
     }
 }

@@ -132,9 +132,9 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
 
         /// <summary>
-        /// Gets or sets the additional, group-specific <see cref="AccountRole"/>.
+        /// Gets or sets the additional, group-specific <see cref="AdditionalRole"/>.
         /// </summary>
-        public AccountRole? AdditionalRole { get; set; }
+        public AdditionalRole? AdditionalRole { get; set; }
 
         /// <summary>
         /// Gets the <see cref="PermissionRole"/> to use with the <see cref="Account"/>.
@@ -142,10 +142,10 @@ namespace Nato.Cms.Domain.Models
         /// <returns>The <see cref="PermissionRole"/>.</returns>
         public PermissionRole? AccountPermissionRole()
         {
-            PermissionRole? permissionRole = null;
-            if (AdditionalRole != null)
+            var permissionRole = default(PermissionRole?);
+            if (AdditionalRole.HasValue)
             {
-                permissionRole = AdditionalRole.Value.AccountPermissionRole(this);
+                permissionRole = AdditionalRole.Value.AccountPermissionRole();
             }
             else
             {

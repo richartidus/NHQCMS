@@ -125,67 +125,16 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         }
 
         /// <summary>
-        /// Ensures that providing a <see cref="AccountRole.Chairperson"/> returns
+        /// Ensures that providing a <see cref="AdditionalRole.Chairperson"/> returns
         /// a <see cref="PermissionRole.Chairperson"/>.
         /// </summary>
         [TestMethod]
         public void AccountPermissionRole_GivenChairperson_ReturnsChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.Chairperson;
-            var account = AccountModels.GetValidAccount();
-            var accountRole = AccountRole.Chairperson;
+            var accountRole = AdditionalRole.Chairperson;
 
-            Assert.AreEqual(expectedRole, accountRole.AccountPermissionRole(account));
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="AccountRole.Chairperson"/> is considered
-        /// an additional role.
-        /// </summary>
-        [TestMethod]
-        public void IsAdditionalRole_GivenChairPerson_ReturnsTrue()
-        {
-            Assert.IsTrue(AccountRole.Chairperson.IsAdditionalRole());
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="AccountRole.Administrator"/> is not considered
-        /// an additional role.
-        /// </summary>
-        [TestMethod]
-        public void IsAdditionalRole_GivenAdministrator_ReturnsFalse()
-        {
-            Assert.IsFalse(AccountRole.Administrator.IsAdditionalRole());
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="AccountRole.GroupManager"/> is not considered
-        /// an additional role.
-        /// </summary>
-        [TestMethod]
-        public void IsAdditionalRole_GivenGroupManager_ReturnsFalse()
-        {
-            Assert.IsFalse(AccountRole.GroupManager.IsAdditionalRole());
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="AccountRole.HeadOfDelegation"/> is not considered
-        /// an additional role.
-        /// </summary>
-        [TestMethod]
-        public void IsAdditionalRole_GivenHeadOfDelegation_ReturnsFalse()
-        {
-            Assert.IsFalse(AccountRole.HeadOfDelegation.IsAdditionalRole());
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="AccountRole.User"/> is not considered
-        /// an additional role.
-        /// </summary>
-        [TestMethod]
-        public void IsAdditionalRole_GivenUser_ReturnsFalse()
-        {
-            Assert.IsFalse(AccountRole.User.IsAdditionalRole());
+            Assert.AreEqual(expectedRole, accountRole.AccountPermissionRole());
         }
     }
 }
