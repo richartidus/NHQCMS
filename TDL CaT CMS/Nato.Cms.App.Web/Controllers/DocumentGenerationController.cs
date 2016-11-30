@@ -1148,10 +1148,10 @@ namespace Nato.Cms.App.Web.Controllers
                 GetCurrentUser(),
                 _imsHeaderLogoService,
                 group);
-            var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
-            RequireCurrentUserHasGroupPermission(group, viewConfigutation.Permission);
+            var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
+            RequireCurrentUserHasGroupPermission(group, viewConfiguration.Permission);
 
-            return PartialView(viewConfigutation.ViewName, viewConfigutation.Model);
+            return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
         }
 
         /// <summary>
