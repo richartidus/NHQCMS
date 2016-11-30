@@ -51,7 +51,7 @@
         <label class="col-sm-3 control-label">Document Number</label>
         <div class="col-sm-9">
             <p class="form-control-static">
-                <span id="DocumentNumber"></span>
+                <span id="DocumentNumber"></span><span id="titleSpan"></span>
             </p>
         </div>
     </div>
@@ -89,21 +89,35 @@
     /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
     var documentNumberTitleSpan;
 
+    /// <field name="documentDateInput" type="Object">jQuery object of the Date of Document input element.</field>
+    var documentDateInput;
+
+    /// <field name="loadingNumber" type="Boolean">Boolean value as to whether the document number is currently being loaded.</field>
+    var loadingNumber;
+
+    /// <field name="titleSpan" type="Object">jQuery object of the Title input element.</field>
+    var titleSpan;
+
     function assignInputsToGlobals() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
         titleInput = $("#@Html.IdFor(model => model.Title)");
         releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
         originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-        documentNumberTitleSpan = $("#DocumentNumberTitle");
+        documentDateInput = $("#@Html.IdFor(model => model.DateOfDocument)");
+        documentNumberTitleSpan = $("#DocumentNumber");
+        titleSpan = $("#titleSpan");
     }
 
     function assignEventHandlers() {
         /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
         $(titleInput).bind("propertychange change click keyup input paste", function() {
-            updateDocumentNumber();
+            updateTitle();
         });
+
+        $(documentDateInput).bind("paste", updateDocumentNumber);
+        $(documentDateInput).on('dp.change', updateDocumentNumber);
 
         releasabilityInput.change(onReleasabilityChange);
     }
@@ -123,18 +137,65 @@
         }
     }
 
+    function updateTitle() {
+        /// <summary>Update the title span of the document, if applicable.</summary.
+        if(titleInput.val() === "") {
+            titleSpan.empty();
+            documentNumberTitleSpan.empty();
+        } else {
+            if (documentNumberTitleSpan.text() === "") {
+                updateDocumentNumber();
+            } else {
+                if (loadingNumber === false && titleInput) {
+                    titleSpan.text("-"+ titleInput.val());
+                }
+            }
+        }
+    }
+
     function updateDocumentNumber() {
         /// <summary>Updates the document number title.</summary>
 
-        var newDocumentNumber = $(titleInput).val();
-        $(documentNumberTitleSpan).text(newDocumentNumber);
+        //Only try if both the title and document date inputs have values.
+        if (titleInput.val() === "" || documentDateInput.val() === "") {
+            documentNumberTitleSpan.empty();
+            titleSpan.empty();
+        }
+        else {
+            documentNumberTitleSpan.text("Loading...");
+            titleSpan.empty();
+            loadingNumber = true;
+
+            var jsonData = {
+                GroupId: '@Model.GroupId',
+                DateOfDocument: documentDateInput.val(),
+            };
+
+            $.ajax("@Url.Action("GetNewGeneralDocumentNumber", "DocumentGeneration")",
+            {
+                data: JSON.stringify(jsonData),
+                contentType: "application/json",
+                method: "POST"
+            })
+            .done(function(response) {
+                documentNumberTitleSpan.text(response.Values);
+                titleSpan.text("-"+ titleInput.val());
+                loadingNumber = false;
+            })
+            .fail(function () {
+                documentNumberTitleSpan.text("Error Loading Document Number");
+                titleSpan.empty();
+                loadingNumber = false;
+            });
+        }
+
     }
 
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         $(".datepicker").datetimepicker({
-            format: 'DD/MM/YYYY',
+            format: "DD/MM/YYYY",
             allowInputToggle: true
         });
 
