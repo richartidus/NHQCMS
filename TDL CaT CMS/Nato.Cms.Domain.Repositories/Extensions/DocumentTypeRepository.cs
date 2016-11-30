@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// Name of the document document type in the database.
         /// </summary>
-        public const string Document = "Document";
+        public const string Document = "General Document";
 
         /// <summary>
         /// Name of the change proposal document type in the database.
@@ -67,11 +67,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// Name of the MCM document type in the database.
         /// </summary>
         public const string MCMDocument = "MCM";
-
-        /// <summary>
-        /// Name of the General Document type in the database.
-        /// </summary>
-        public const string GeneralDocument = "General Document";
 
         /// <summary>
         /// Returns the document type for information paper documents
