@@ -72,40 +72,43 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
 
             switch (documentType.Name)
             {
-                case "Working Paper":
+                case DocumentTypeRepository.WorkingPaper:
                     result = NewPaper(
                         "_NewWorkingPaperPartial",
                         _unitOfWork.GetRepository<PaperDocumentType>().GetWorkingPaperType());
                     break;
-                case "Information Paper":
+                case DocumentTypeRepository.InformationPaper:
                     result = NewPaper(
                         "_NewInformationPaperPartial",
                         _unitOfWork.GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
-                case "Presentation":
+                case DocumentTypeRepository.Presentation:
                     result = NewPaper(
                         "_NewPresentationPartial",
                         _unitOfWork.GetRepository<PaperDocumentType>().GetPresentationType());
                     break;
-                case "Change Proposal":
+                case DocumentTypeRepository.ChangeProposal:
                     result = NewChangeProposal();
                     break;
-                case "AC/322":
+                case DocumentTypeRepository.GeneralDocument:
+                    result = NewGeneralDocument();
+                    break;
+                case DocumentTypeRepository.Ac322Document:
                     result = NewAc322Document();
                     break;
-                case "IMSTAM":
+                case DocumentTypeRepository.ImstamDocument:
                     result = NewImstamDocument();
                     break;
-                case "NHQC3S":
+                case DocumentTypeRepository.Nhqc3sDocument:
                     result = NewNhqc3sDocumentViewModel();
                     break;
-                case "IMSWM":
+                case DocumentTypeRepository.IMSWMDocument:
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
                     break;
-                case "IMSM":
+                case DocumentTypeRepository.IMSMDocument:
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
                     break;
-                case "MCM":
+                case DocumentTypeRepository.MCMDocument:
                     result = NewMcmDocument();
                     break;
                 default:
