@@ -51,6 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the <see cref="Group"/> to manage roles for.</param>
         /// <returns>View for managing the roles within a <see cref="Group"/>.</returns>
         [HttpGet]
+        [GroupSideBar("id")]
         [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.GroupId)]
         public ActionResult AdditionalRoles(int id)
         {
