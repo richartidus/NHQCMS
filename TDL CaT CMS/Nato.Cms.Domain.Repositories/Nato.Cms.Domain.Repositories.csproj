@@ -97,6 +97,10 @@
     <Compile Include="Migrations\201611250013427_Initial.Designer.cs">
       <DependentUpon>201611250013427_Initial.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611301204317_AddRequiresMeeting.cs" />
+    <Compile Include="Migrations\201611301204317_AddRequiresMeeting.Designer.cs">
+      <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -217,6 +221,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\201611250013427_Initial.resx">
       <DependentUpon>201611250013427_Initial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611301204317_AddRequiresMeeting.resx">
+      <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
