@@ -282,6 +282,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request for creating a new General Document.
+        /// </summary>
+        /// <param name="viewModel">View model containing document details.</param>
+        /// <returns>Success of operation to create a new General Document.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.DocumentsCreateDraftDocuments, "groupId")]
+        public ActionResult NewGeneralDocument(NewGeneralDocumentViewModel viewModel)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Gets a view to create a new change proposal document.
         /// </summary>
         /// <param name="model">Details to use when generating the change proposal.</param>
