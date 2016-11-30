@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
@@ -74,16 +73,16 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Retrieve the viewmodel for associating a <see cref="AccountRole.Chairperson"/> to a <see cref="Group"/>.
+        /// Retrieve the viewmodel for associating a <see cref="AdditionalRole.Chairperson"/> to a <see cref="Group"/>.
         /// </summary>
-        /// <returns>View model for associating a <see cref="AccountRole.Chairperson"/> to a <see cref="Group"/>.</returns>
+        /// <returns>View model for associating a <see cref="AdditionalRole.Chairperson"/> to a <see cref="Group"/>.</returns>
         private AdditionalRoleUserViewModel GetChairPersonRoleViewModel()
         {
-            var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == AccountRole.Chairperson);
+            var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == AdditionalRole.Chairperson);
             var chairpersonViewModel = new AdditionalRoleUserViewModel()
             {
                 UserId = account?.User.Id,
-                Role = AccountRole.Chairperson,
+                Role = AdditionalRole.Chairperson,
                 UserName = account?.User.DisplayName
             };
 

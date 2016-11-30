@@ -1,5 +1,4 @@
-﻿using System;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -62,23 +61,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retrieves the modal for modifying a <see cref="AdditionalAccountRole"/>.
+        /// Retrieves the modal for modifying a <see cref="AccountAdditionalRole"/>.
         /// </summary>
-        /// <param name="groupId">Id of the <see cref="Group"/> that the <see cref="AdditionalAccountRole"/> is associated to.</param>
-        /// <param name="accountRole"><see cref="AccountRole"/>Requested <see cref="AccountRole"/> that has been requested for the view modal.</param>
-        /// <returns>View for updating a <see cref="AdditionalAccountRole"/>.</returns>
+        /// <param name="groupId">Id of the <see cref="Group"/> that the <see cref="AccountAdditionalRole"/> is associated to.</param>
+        /// <param name="additionalRole">Requested <see cref="AdditionalRole"/> that has been requested for the view modal.</param>
+        /// <returns>View for updating a <see cref="AccountAdditionalRole"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
-        public PartialViewResult UpdateAdditionalRoleModal(int groupId, AccountRole accountRole)
+        public PartialViewResult UpdateAdditionalRoleModal(int groupId, AdditionalRole additionalRole)
         {
             var group = GetRepository<Group>().Get(groupId);
-            var viewModel = _updateViewModelBuilder.WithGroup(group).WithAccountRole(accountRole).Build();
+            var viewModel = _updateViewModelBuilder.WithGroup(group).WithAdditionalRole(additionalRole).Build();
 
             return PartialView("_UpdateAdditionalRoleModal", viewModel);
         }
 
         /// <summary>
-        /// Save the provided <see cref="AdditionalAccountRole"/>.
+        /// Save the provided <see cref="AccountAdditionalRole"/>.
         /// </summary>
         /// <param name="roleViewModel">The view model containing the role to save.</param>
         /// <returns>Result showing the success of the operation.</returns>
@@ -93,7 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ? GetRepository<User>().Get(roleViewModel.SelectedUserId.Value)
                 : null;
 
-            var accountRole = new AdditionalAccountRole(group, user, roleViewModel.Role);
+            var accountRole = new AccountAdditionalRole(group, user, roleViewModel.Role);
 
             try
             {
@@ -105,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelErrors(exception.ModelErrors);
                 var viewModel = _updateViewModelBuilder
                     .WithGroup(group)
-                    .WithAccountRole(roleViewModel.Role)
+                    .WithAdditionalRole(roleViewModel.Role)
                     .Build();
 
                 result = PartialView("_UpdateAdditionalRoleModal", viewModel);

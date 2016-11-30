@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// View model responsible for updating a <see cref="AdditionalAccountRole"/>.
+    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>.
     /// </summary>
     public class UpdateAdditionalRoleViewModel
     {
@@ -24,13 +24,13 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="Group"/> that the
-        /// <see cref="AdditionalAccountRole"/> is associated to.
+        /// <see cref="AccountAdditionalRole"/> is associated to.
         /// </summary>
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Gets or sets the account role that is being modified.
+        /// Gets or sets the <see cref="AdditionalRole"/> that is being modified.
         /// </summary>
-        public AccountRole Role { get; set; }
+        public AdditionalRole Role { get; set; }
     }
 }

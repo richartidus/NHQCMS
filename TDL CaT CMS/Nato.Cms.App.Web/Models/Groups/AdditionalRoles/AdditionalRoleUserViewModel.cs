@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// Represents a single additional role.
+    /// Represents a single <see cref="AdditionalRole"/>.
     /// </summary>
     public class AdditionalRoleUserViewModel
     {
@@ -19,8 +19,8 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         public string UserName { get; set; }
 
         /// <summary>
-        /// Gets or sets the Role that the user has selected.
+        /// Gets or sets the <see cref="AdditionalRole"/> that the user has selected.
         /// </summary>
-        public AccountRole Role { get; set; }
+        public AdditionalRole Role { get; set; }
     }
 }

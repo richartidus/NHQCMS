@@ -25,9 +25,9 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private Group _group;
 
         /// <summary>
-        /// The account role to construct the view model with.
+        /// The <see cref="AdditionalRole"/> to construct the view model with.
         /// </summary>
-        private AccountRole _accountRole;
+        private AdditionalRole _additionalRole;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAdditionalRoleViewModelBuilder"/> class.
@@ -51,13 +51,13 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Sets the <see cref="AccountRole"/> option within the builder.
+        /// Sets the <see cref="AdditionalRole"/> option within the builder.
         /// </summary>
-        /// <param name="accountRole">Account role to set within the builder.</param>
-        /// <returns>The builder, with the <see cref="AccountRole"/> option set.</returns>
-        public UpdateAdditionalRoleViewModelBuilder WithAccountRole(AccountRole accountRole)
+        /// <param name="additionalRole">Account role to set within the builder.</param>
+        /// <returns>The builder, with the <see cref="AdditionalRole"/> option set.</returns>
+        public UpdateAdditionalRoleViewModelBuilder WithAdditionalRole(AdditionalRole additionalRole)
         {
-            _accountRole = accountRole;
+            _additionalRole = additionalRole;
             return this;
         }
 
@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             var viewModel = new UpdateAdditionalRoleViewModel()
             {
                 GroupId = _group.Id,
-                Role = _accountRole,
+                Role = _additionalRole,
                 SelectedUserId = GetSelectedUserId(),
                 AvailableUsers = GetAvailableUsers(),
             };
@@ -86,11 +86,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>The currently selected <see cref="User"/> Id.</returns>
         private int? GetSelectedUserId()
         {
-            return _group.Accounts.FirstOrDefault(account => account.AdditionalRole == _accountRole)?.Id;
+            return _group.Accounts.FirstOrDefault(account => account.AdditionalRole == _additionalRole)?.Id;
         }
 
         /// <summary>
-        /// Retrieve the select list for the available <see cref="User"/> entities for the <see cref="AdditionalAccountRole"/>.
+        /// Retrieve the select list for the available <see cref="User"/> entities for the <see cref="AccountAdditionalRole"/>.
         /// </summary>
         /// <returns>Select list containing all of the available <see cref="User"/> entities.</returns>
         private SelectList GetAvailableUsers()
