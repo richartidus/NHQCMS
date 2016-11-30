@@ -40,6 +40,12 @@
         public bool CanCreate { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="DocumentType"/>
+        /// needs to be submitted to a <see cref="Meeting"/>.
+        /// </summary>
+        public bool RequiresMeeting { get; set; }
+
+        /// <summary>
         /// Group type that documents of this type can be submitted to
         /// </summary>
         public GroupType? GroupTypeSubmissibleTo { get; private set; }
