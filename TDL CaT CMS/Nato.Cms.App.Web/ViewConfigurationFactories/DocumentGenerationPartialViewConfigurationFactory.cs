@@ -242,13 +242,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>True if the document type must be submitted against a meeting, false otherwise.</returns>
         private bool DocumentTypeSubmittedToMeetings(DocumentType documentType)
         {
-            bool submittedToMeetings = false;
-            if (documentType.GroupTypeSubmissibleTo != null)
-            {
-                submittedToMeetings = documentType.GroupTypeSubmissibleTo.Value == GroupType.CATLevel;
-            }
-
-            return submittedToMeetings;
+            return documentType.RequiresMeeting;
         }
 
         /// <summary>
