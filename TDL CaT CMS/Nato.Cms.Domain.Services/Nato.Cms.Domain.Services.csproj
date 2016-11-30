@@ -108,6 +108,7 @@
     <Compile Include="DocumentService\DocumentMetadataUpdateService\UpdateMetadataPermissionException.cs" />
     <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
+    <Compile Include="DocumentService\GeneralDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\MeetingDocumentAssociationService.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\BaseDocumentAssociationModelBuilder.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\ChangeProposalDocumentAssociationModel.cs" />
