@@ -753,7 +753,7 @@ BEGIN
     INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton","GroupTypeSubmissibleTo","RequiresMeeting") VALUES
         (1,'Working Paper',0,'PaperDocumentType',0,1,'WP',3,1),
         (2,'Information Paper',0,'PaperDocumentType',0,1,'IP',3,1),
-        (3,'General Document',0,'PaperDocumentType',0,1,null,3,0),
+        (3,'Document',0,'PaperDocumentType',0,1,null,3,0),
         (4,'Note',1,'PaperDocumentType',0,0,null,3,1),
         (5,'Presentation',0,'PaperDocumentType',0,1,'PT',3,1),
         (6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1,null,3,1),
@@ -1466,6 +1466,13 @@ BEGIN
     DELETE FROM [cms].[dbo].[DocumentType]
         WHERE [Id] = 4; -- 4 = Note
     PRINT 'Done';
+
+	-- Rename Document to General Document type
+	PRINT 'Renaming "Document" to "General Document"...';
+	UPDATE [cms].[dbo].[DocumentType]
+		SET [Name] = 'General Document'
+		WHERE [Id] = 3;
+	PRINT 'Done';
 
     -- Trim document number from title (WP, IP and PT only)
     PRINT 'Splitting document numbers from titles...';
