@@ -18,9 +18,9 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void AccountPermissionRole_GivenChairperson_ReturnsChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.Chairperson;
-            var accountRole = AdditionalRole.Chairperson;
+            var additionalRole = AdditionalRole.Chairperson;
 
-            Assert.AreEqual(expectedRole, accountRole.AccountPermissionRole());
+            Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }
     }
 }
