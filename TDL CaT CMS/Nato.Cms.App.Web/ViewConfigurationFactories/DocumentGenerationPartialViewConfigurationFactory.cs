@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case DocumentTypeRepository.ChangeProposal:
                     result = NewChangeProposal();
                     break;
-                case DocumentTypeRepository.GeneralDocument:
+                case DocumentTypeRepository.Document:
                     result = NewGeneralDocument();
                     break;
                 case DocumentTypeRepository.Ac322Document:
