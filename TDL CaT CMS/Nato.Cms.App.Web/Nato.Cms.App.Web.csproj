@@ -1199,6 +1199,7 @@
     <Content Include="Views\Ac322\_DeleteAc322EnclosureModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_RedirectToDocumentPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewGeneralDocumentPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
