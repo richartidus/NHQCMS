@@ -87,6 +87,7 @@
     <Compile Include="DistributionLists\DistributionListTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
+    <Compile Include="Extensions\AdditionalRoleExtensionsTests.cs" />
     <Compile Include="Extensions\AccountRoleExtensionsTests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="GroupTests.cs" />
