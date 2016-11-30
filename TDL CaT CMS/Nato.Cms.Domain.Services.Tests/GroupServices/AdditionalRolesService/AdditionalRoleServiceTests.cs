@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         /// <summary>
         /// The role model considered valid in tests.
         /// </summary>
-        private AdditionalAccountRole _roleModel;
+        private AccountAdditionalRole _roleModel;
 
         /// <summary>
         /// The group to be used in tests.
@@ -51,7 +51,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
             _unitOfWork.RegisterMockRepository(_accountRepo.Object);
             _group = GroupModels.GetValidGroup();
             _user = UserModels.GetValidUser(1);
-            _roleModel = new AdditionalAccountRole(_group, _user, AccountRole.Chairperson);
+            _roleModel = new AccountAdditionalRole(_group, _user, AdditionalRole.Chairperson);
         }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         {
             var service = new AdditionalRoleService(_unitOfWork.Object);
             _group.Accounts.First().Status = AccountStatus.AwaitingActivation;
-            var roleModel = new AdditionalAccountRole(_group, _user, AccountRole.Chairperson);
+            var roleModel = new AccountAdditionalRole(_group, _user, AdditionalRole.Chairperson);
 
             try
             {
@@ -101,7 +101,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         {
             var service = new AdditionalRoleService(_unitOfWork.Object);
             _user = UserModels.GetValidUser(5);
-            var roleModel = new AdditionalAccountRole(_group, _user, AccountRole.Chairperson);
+            var roleModel = new AccountAdditionalRole(_group, _user, AdditionalRole.Chairperson);
 
             try
             {
@@ -111,27 +111,6 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
             catch (ModelInvalidException exception)
             {
                 Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(User)));
-            }
-        }
-
-        /// <summary>
-        /// Ensures that if the <see cref="AccountRole"/> is not an additional role,
-        /// a <see cref="ModelInvalidException"/> is thrown.
-        /// </summary>
-        [TestMethod]
-        public void SaveRole_GivenAccountRoleNotAdditional_ThrowsModelInvalidException()
-        {
-            var service = new AdditionalRoleService(_unitOfWork.Object);
-            var roleModel = new AdditionalAccountRole(_group, _user, AccountRole.GroupManager);
-
-            try
-            {
-                service.SaveRole(roleModel);
-                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
-            }
-            catch (ModelInvalidException exception)
-            {
-                Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(AccountRole)));
             }
         }
 
@@ -150,7 +129,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
             service.SaveRole(_roleModel);
 
             _accountRepo.Verify(repo => repo.Save(It.IsAny<Account>()), Times.Once);
-            Assert.AreEqual(savedAccount.AdditionalRole, AccountRole.Chairperson);
+            Assert.AreEqual(savedAccount.AdditionalRole, AdditionalRole.Chairperson);
         }
 
         /// <summary>
@@ -162,9 +141,9 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         {
             var savedAccount = default(Account);
             var service = new AdditionalRoleService(_unitOfWork.Object);
-            _group.Accounts.First().AdditionalRole = AccountRole.Chairperson;
+            _group.Accounts.First().AdditionalRole = AdditionalRole.Chairperson;
 
-            var roleModel = new AdditionalAccountRole(_group, null, AccountRole.Chairperson);
+            var roleModel = new AccountAdditionalRole(_group, null, AdditionalRole.Chairperson);
 
             _accountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>((account) => { savedAccount = account; });
 

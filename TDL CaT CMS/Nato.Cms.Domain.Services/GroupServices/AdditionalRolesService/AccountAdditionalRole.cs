@@ -7,15 +7,15 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
     /// <summary>
     /// Account role that represents an additional role associated to a <see cref="Group"/>.
     /// </summary>
-    public class AdditionalAccountRole
+    public class AccountAdditionalRole
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AdditionalAccountRole"/> class.
+        /// Initializes a new instance of the <see cref="AccountAdditionalRole"/> class.
         /// </summary>
         /// <param name="group">Group that has the <see cref="Account"/> that has been associated to the role.</param>
         /// <param name="user">User that has been associated to the role.</param>
         /// <param name="accountRole">Account role that has been associated to.</param>
-        public AdditionalAccountRole(Group group, User user, AccountRole accountRole)
+        public AccountAdditionalRole(Group group, User user, AdditionalRole accountRole)
         {
             accountRole.EnsureNotNull(nameof(accountRole));
             group.EnsureNotNull(nameof(group));
@@ -38,6 +38,6 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// <summary>
         /// Gets or sets the role that is being assigned to.
         /// </summary>
-        public AccountRole Role { get; set; }
+        public AdditionalRole Role { get; set; }
     }
 }
