@@ -7,7 +7,6 @@
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentType"/> class.
-        /// Constructor for EF
         /// </summary>
         protected DocumentType()
         {
@@ -46,7 +45,7 @@
         public bool RequiresMeeting { get; set; }
 
         /// <summary>
-        /// Group type that documents of this type can be submitted to
+        /// Gets the group type that documents of this type can be submitted to
         /// </summary>
         public GroupType? GroupTypeSubmissibleTo { get; private set; }
     }
