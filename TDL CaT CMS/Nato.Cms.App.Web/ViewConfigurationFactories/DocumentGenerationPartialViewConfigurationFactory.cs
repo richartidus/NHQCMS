@@ -348,5 +348,31 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;
         }
+
+        /// <summary>
+        /// Return the <see cref="ViewConfiguration"/> for creating a General Document.
+        /// </summary>
+        /// <returns>View Configuration for creating a General Document.</returns>
+        private ViewConfiguration NewGeneralDocument()
+        {
+            var viewConfiguration = new ViewConfiguration
+            {
+                ViewName = "_NewGeneralDocumentPartial",
+                Model = GetNewGeneralDocumentViewModel(),
+                Permission = Permission.DocumentsCreateDraftDocuments
+            };
+
+            return viewConfiguration;
+        }
+
+        /// <summary>
+        /// Gets <see cref="NewGeneralDocumentViewModel"/> for display in view.
+        /// </summary>
+        /// <returns>New General document view model.</returns>
+        private NewGeneralDocumentViewModel GetNewGeneralDocumentViewModel()
+        {
+            var generalDocumentViewModelBuilder = new NewGeneralDocumentViewModelBuilder(_unitOfWork, _currentUser, _group);
+            return generalDocumentViewModelBuilder.Build();
+        }
     }
 }
