@@ -727,6 +727,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieve a new General Document Number.
+        /// </summary>
+        /// <param name="request">The request containing details of the </param>
+        /// <returns>New General Document Number.</returns>
+        [HttpPost]
+        [RequireInGroupWithPermission(Permission.DocumentsCreateDraftDocuments, "groupId")]
+        public ActionResult GetNewGeneralDocumentNumber(NewGeneralDocumentNumberJsonRequest request)
+        {
+            var result = new JsonContainer();
+
+            var group = GetRepository<Group>().Get(request.GroupId);
+
+            var number = new GeneralDocumentNumberGenerator(UnitOfWork)
+                .SetDocumentOwner(GetCurrentUser().GetParticipatingEntity())
+                .SetDate(request.DateOfDocument)
+                .SetGroup(group)
+                .GetNumber();
+
+            var jsonContainer = new JsonContainer()
+            {
+                Success = true,
+                Values = number
+            };
+
+            return Json(jsonContainer);
+        }
+
+        /// <summary>
         /// Action used to generated either an IMSWM, IMSM or MCM document with the supplied view model.
         /// </summary>
         /// <param name="model">Details to generate the document using.</param>
