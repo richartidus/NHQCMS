@@ -75,6 +75,7 @@
     <Compile Include="Exceptions\NoClosedMeetingException.cs" />
     <Compile Include="Exceptions\ParentGroupMismatchException.cs" />
     <Compile Include="GeneralDocument.cs" />
+    <Compile Include="GeneralDocumentType.cs" />
     <Compile Include="Interfaces\IDocument.cs" />
     <Compile Include="Interfaces\IPositionalEntity.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionComment.cs" />
