@@ -118,7 +118,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns></returns>
         public override bool UserCanWorkWithDrafts(User user)
         {
-            return user.Id == OriginatingUser.Id;
+            return user.IsNato();
         }
 
         /// <summary>
