@@ -261,6 +261,7 @@
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />
+    <Compile Include="PermissionService\Documents\GeneralDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\IDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\ImsDocumentPermissionService.cs" />
     <Compile Include="INotificationService.cs" />
