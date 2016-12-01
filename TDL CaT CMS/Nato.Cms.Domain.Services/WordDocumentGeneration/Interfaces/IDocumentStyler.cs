@@ -12,6 +12,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces
         /// Appends the <see cref="Style"/>s to the document.
         /// </summary>
         /// <param name="document">The document to append <see cref="Style"/>s to.</param>
-        void AppendStylesToDocument(WordprocessingDocumentFacade document);
+        /// <param name="defaultFont">The default font.</param>
+        /// <param name="defaultFontSize">The default font size.</param>
+        void AppendStylesToDocument(WordprocessingDocumentFacade document, string defaultFont = "Arial", string defaultFontSize = "24");
     }
 }

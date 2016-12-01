@@ -308,12 +308,7 @@
     <Compile Include="UserService\PasswordValidationService.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemResponseWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemResponseWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AiStatusListWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentNumberingStyler.cs" />

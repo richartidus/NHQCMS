@@ -83,6 +83,7 @@
     <Compile Include="WordAutomation\Xml\DocumentGeneration\IDocumentWriter.cs" />
     <Compile Include="WordAutomation\Xml\DocumentGeneration\WordprocessingDocumentFacade.cs" />
     <Compile Include="WordAutomation\Xml\OpenXml\Wordprocessing\WordprocessingMLHelper.cs" />
+    <Compile Include="WordAutomation\Xml\OpenXml\Wordprocessing\WordprocessingTableHelper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

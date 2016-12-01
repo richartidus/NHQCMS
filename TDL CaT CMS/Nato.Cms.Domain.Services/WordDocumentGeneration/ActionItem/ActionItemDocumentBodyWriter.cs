@@ -1,90 +1,72 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Linq;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
+    /// <summary>
+    /// Responsible for writing out the Action Item Status List document.
+    /// </summary>
     public class ActionItemDocumentBodyWriter
     {
-        private readonly IActionItemReferenceWriter m_referenceWriter;
+        /// <summary>
+        /// Whether to include hyperlink.
+        /// </summary>
+        private readonly bool _withHyperlink;
 
-        private readonly IActionItemResponseWriter m_responseWriter;
+        /// <summary>
+        /// Document that the Action Item Status List will be written to.
+        /// </summary>
+        private WordprocessingDocumentFacade _wordDocument = default(WordprocessingDocumentFacade);
 
-        private XDocument m_aiXmlReport = default(XDocument);
-
-        private User m_currentUser;
-
-        private WordprocessingDocumentFacade m_Document = default(WordprocessingDocumentFacade);
-
-        private UnitOfWork m_unitOfWork;
-
-        private bool m_withLinks = false;
-
-        public ActionItemDocumentBodyWriter(
-            IActionItemReferenceWriter referenceWriter,
-            IActionItemResponseWriter responseWriter,
-            UnitOfWork unitOfWork,
-            User currentUser,
-            bool withLinks = false)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ActionItemDocumentBodyWriter"/> class.
+        /// </summary>
+        /// <param name="withHyperlink">Whether to include hyperlink.</param>
+        public ActionItemDocumentBodyWriter(bool withHyperlink = false)
         {
-            m_referenceWriter = referenceWriter;
-            m_responseWriter = responseWriter;
-            m_withLinks = withLinks;
-            m_unitOfWork = unitOfWork;
-            m_currentUser = currentUser;
+            _withHyperlink = withHyperlink;
         }
 
         /// <summary>
-        ///
+        /// Writes to the body of the Action Item Status List document.
         /// </summary>
-        /// <param name="actionItemXml"></param>
-        /// <param name="wordDocument"></param>
-        public void WriteDocumentBody(XDocument actionItemXml, WordprocessingDocumentFacade wordDocument)
+        /// <param name="wordDocument">Word document to write the Action Item Status List to.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> of the Action Item Status List.</param>
+        /// <param name="meetingActionItems">Tbe <see cref="BaseActionItem"/>s of the <see cref="Meeting"/>.</param>
+        public void WriteDocumentBody(WordprocessingDocumentFacade wordDocument, Meeting meeting, IEnumerable<BaseActionItem> meetingActionItems)
         {
-            m_Document = wordDocument;
-            m_aiXmlReport = actionItemXml;
-            var rootElement = m_aiXmlReport.Root;
+            _wordDocument = wordDocument;
 
-            m_Document.SetDocumentPageProperties(orientation: PageOrientationValues.Landscape);
-            m_Document.SetDocumentPageMargins(
+            // Set document orientation landscape.
+            _wordDocument.SetDocumentPageProperties(orientation: PageOrientationValues.Landscape);
+            _wordDocument.SetDocumentPageMargins(
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
 
-            // Determine what meetings are in the report. Order by logic flawed as meetingID may not be sequential i.e Id =7122 Number = 02, Id = 7121 Number = 01.  However cannot order by MeetingRaisedNumber as this could contain text if a mistake was made
-            // by dlss during meeting creation
-            var actionItems = rootElement.Elements();
-            var distinctNumbers = (from actionItem in actionItems
-                orderby int.Parse(actionItem.Element("MeetingRaised").Value) ascending
-                select
-                    new MeetingDetails
-                    {
-                        MeetingID = int.Parse(actionItem.Element("MeetingRaised").Value),
-                        MeetingNumber = actionItem.Element("MeetingRaisedNumber").Value
-                    })
-                .Distinct();
-
-            Table documentTable = new Table();
-
-            TableProperties tableProps = new TableProperties();
-
-            tableProps.TableWidth = new TableWidth()
+            // Setup base table properties.
+            var documentTable = new Table();
+            var tableProps = new TableProperties
             {
-                Width = WordprocessingMLHelper.CentimetreToTwip(26.56).ToString()
-            }; // 29.1cm (A4) - total margins
-
+                TableWidth = new TableWidth()
+                {
+                    // 29.1cm (A4) - total margins
+                    Width = WordprocessingMLHelper.CentimetreToTwip(26.56).ToString()
+                }
+            };
             documentTable.Append(tableProps);
 
-            TableGrid tableGrid = new TableGrid(
+            // Add table grid.
+            var tableGrid = new TableGrid(
                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1) },
                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(6) },
                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75) },
@@ -94,353 +76,297 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                 new GridColumn() { Width = WordprocessingMLHelper.CentimetreToTwipAsString(1.25) });
             documentTable.Append(tableGrid);
 
-            AppendTableHeader(documentTable);
+            // Add the table header row.
+            documentTable.Append(GenerateTableHeader());
 
-            m_Document.AppendStyle(m_referenceWriter.ReferenceStyle());
-            m_Document.AppendStyle(m_responseWriter.ResponseStyle());
-            m_Document.AppendStyle(m_responseWriter.NewResponseStyle());
+            // Determine what meetings have open action items.
+            var meetingsWithOpenActionItems = meetingActionItems
+                .Select(actionItem => actionItem.GetMeetingRaisedAt())
+                .Distinct()
+                .OrderBy(actionItemMeeting => actionItemMeeting.End);
 
-            // go through each meeting number and write out ai details of ai that match meeting created
-            foreach (var meetingDetails in distinctNumbers)
+            // For each meeting that has an open action item...
+            foreach (var actionItemMeeting in meetingsWithOpenActionItems)
             {
-                // First write the meeting detail
-                TableRow meetingRow = new TableRow();
-                m_Document.AppendStyle(
-                    new Style(
-                        new ParagraphProperties() { SpacingBetweenLines = new SpacingBetweenLines() { Before = "200" } },
-                        new RunProperties() { Color = new Color() { Val = "CCCCCC" }, Bold = new Bold() { Val = true } })
-                    {
-                        StyleId = "maHeader"
-                    });
-                TableCell meetingDetailCell =
+                // Add meeting number detail.
+                var meetingRow = new TableRow();
+                meetingRow.Append(
                     new TableCell(
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            string.Format("Meeting {0} Action Items", meetingDetails.MeetingNumber),
-                            "maHeader"))
-                    {
-                        TableCellProperties =
-                            new TableCellProperties() { GridSpan = new GridSpan() { Val = 7 } }
-                    };
-                meetingRow.Append(meetingDetailCell);
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Meeting {actionItemMeeting.Number} Action Items", StandardDocumentStyleInformation.TableSubHeaderStyleId),
+                        new TableCellProperties() { GridSpan = new GridSpan() { Val = 7 } }));
                 documentTable.Append(meetingRow);
 
-                var matchingAIs = from aiElement in actionItems
-                    where aiElement.Element("MeetingRaised").Value == meetingDetails.MeetingID.ToString()
-                    orderby Convert.ToInt32(aiElement.Element("ActionItemSub").Value) ascending
-                    select aiElement;
-
-                foreach (var matchedAI in matchingAIs)
+                // For each open action item...
+                foreach (var actionItem in meetingActionItems
+                    .Where(actionItem => actionItem.GetMeetingRaisedAt().Id == actionItemMeeting.Id)
+                    .OrderBy(actionItem => actionItem.Number))
                 {
-                    TableRow aiRow = new TableRow();
-                    Queue<TableCell> cellsToAdd = new Queue<TableCell>();
+                    var actionItemRow = new TableRow();
 
-                    // Gets a hyperlinked action item number paragraph
-                    var actionItemNumber = CreateReferenceParagraph(
-                        matchedAI.Element("Reference").Value,
-                        m_unitOfWork.GetRepository<RecordActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
-
-                    // cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Reference").Value)) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
-                    cellsToAdd.Enqueue(
-                        new TableCell(actionItemNumber)
-                        {
-                            TableCellProperties =
-                                new TableCellProperties()
-                                {
-                                    TableCellVerticalAlignment =
-                                        new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
-                                }
-                        });
-
-                    cellsToAdd.Enqueue(
+                    // Action Item Number (with link to Record Of Meeting).
+                    actionItemRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Description").Value),
-                            new TableCellProperties()
-                            {
-                                TableCellVerticalAlignment =
-                                    new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
-                            }));
+                            GenerateActionItemLink(actionItem),
+                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
 
-                    m_Document.AppendStyle(
-                        new Style(
-                            new ParagraphProperties()
-                            {
-                                Justification = new Justification() { Val = JustificationValues.Center }
-                            },
-                            new RunProperties() { Bold = new Bold() { Val = true } })
-                              {
-                                 StyleId = "boldcenter"
-                              });
+                    // Description.
+                    actionItemRow.Append(
+                        new TableCell(
+                            WordprocessingMLHelper.QuickParagraphCreate(actionItem.Description),
+                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
 
-                    m_Document.AppendStyle(
-                        new Style(
-                            new RunProperties()
-                            {
-                                Color = new Color() { Val = "FF0000" },
-                                Caps = new Caps() { Val = true }
-                            })
-                              {
-                                 StyleId = "status", BasedOn = new BasedOn() { Val = "boldcenter" }
-                              });
+                    // Actionees.
+                    actionItemRow.Append(
+                        new TableCell(
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateActionees(actionItem), StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
 
-                    var cellprops = new TableCellProperties()
+                    // Exemptees.
+                    actionItemRow.Append(
+                        new TableCell(
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateExemptees(actionItem), StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+
+                    // Deadline.
+                    var deadlineParagraphs = new List<Paragraph>
                     {
-                        TableCellVerticalAlignment =
-                            new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Deadline.ToString("dd-MMM-yyyy"), StandardDocumentStyleInformation.TableCellBoldStyleId)
                     };
-                    var actioneeProps = cellprops.CloneNode(true) as TableCellProperties;
-                    actioneeProps.TableCellWidth = new TableCellWidth()
+                    if (actionItem.SilentProcedure)
                     {
-                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75)
-                    };
-
-                    // linq query extract the nation values from the actionees
-                    var actionees =
-                        (from actionee in matchedAI.Element("Actionees").Elements() select actionee.Value).ToArray();
-                    cellsToAdd.Enqueue(
-                        new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                string.Join(", ", actionees),
-                                "boldcenter"),
-                            actioneeProps));
-
-                    var exemptProps = cellprops.CloneNode(true) as TableCellProperties;
-                    exemptProps.TableCellWidth = new TableCellWidth()
-                    {
-                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.75)
-                    };
-
-                    // linq query to extract the nations that are exempt
-                    var exemptions =
-                        (from exempt in matchedAI.Element("Exemptions").Elements() select exempt.Value).ToArray();
-                    cellsToAdd.Enqueue(
-                        new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                string.Join(", ", exemptions),
-                                "boldcenter"),
-                            exemptProps));
-
-                    var dateProps = cellprops.CloneNode(true) as TableCellProperties;
-                    dateProps.TableCellWidth = new TableCellWidth()
-                    {
-                        Width = WordprocessingMLHelper.CentimetreToTwipAsString(2.5)
-                    };
-
-                    cellsToAdd.Enqueue(
-                        new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                matchedAI.Element("Deadline").Value +
-                                "\n" +
-                                (bool.Parse(matchedAI.Element("SilenceProcedure").Value)
-                                    ? "Silence Procedure"
-                                    : string.Empty),
-                                "boldcenter"),
-                            dateProps));
-
-                    // linq query to extract the exemptions needed
-                    // var responses = (from response in matchedAI.Element("RecievedResponses").Elements() select response.Element("DocumentName").Value).ToArray();
-                    // response cell is different as it requires the responses to be on a seperare line each.
-                    TableCell responsesCell =
-                        new TableCell(
-                            m_responseWriter.WriteParagraph(
-                                matchedAI.Element("RecievedResponses").Elements(),
-                                m_unitOfWork,
-                                m_Document,
-                                m_currentUser,
-                                m_withLinks));
-                    cellsToAdd.Enqueue(responsesCell);
-
-                    var statusprops = cellprops.CloneNode(true);
-                    statusprops.Append(
-                        new Shading()
-                        {
-                            Fill = matchedAI.Element("Status").Value.ToLower() == "closed" ? "009900" : "FFFF00"
-                        });
-                    cellsToAdd.Enqueue(
-                        new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                matchedAI.Element("Status").Value,
-                                "status"),
-                            statusprops));
-
-                    foreach (var cell in cellsToAdd)
-                    {
-                        cell.Append(new TableCellProperties(cellBorder()));
+                        deadlineParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Silence Procedure", StandardDocumentStyleInformation.TableCellBoldStyleId));
                     }
 
-                    while (cellsToAdd.Count > 0)
+                    actionItemRow.Append(
+                        new TableCell(deadlineParagraphs)
+                        {
+                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                        });
+
+                    // Responses.
+                    actionItemRow.Append(
+                        new TableCell(GenerateResponses(meeting, actionItem))
+                        {
+                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                        });
+
+                    // Status.
+                    var actionItemState = AgendaItemElementState.Open;
+                    var recordActionItem = actionItem as RecordActionItem;
+                    if (recordActionItem == null)
                     {
-                        aiRow.Append(cellsToAdd.Dequeue());
+                        // Not a record action item, so state is based on accepting responses.
+                        actionItemState = actionItem.AcceptingResponses
+                            ? AgendaItemElementState.Open
+                            : AgendaItemElementState.Closed;
+                    }
+                    else
+                    {
+                        // A record action item, so use the state itself.
+                        actionItemState = recordActionItem.State;
                     }
 
-                    documentTable.Append(aiRow);
+                    var statusCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties();
+                    statusCellProperties.Append(new Shading()
+                    {
+                        Fill = actionItemState == AgendaItemElementState.Open ? "FFFF00" : "009900"
+                    });
+
+                    actionItemRow.Append(
+                        new TableCell(
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItemState.ToString(), StandardDocumentStyleInformation.TableCellStatusStyleId),
+                            statusCellProperties));
+
+                    // Add row to table.
+                    documentTable.Append(actionItemRow);
                 }
             }
 
-            m_Document.AppendTable(documentTable);
+            _wordDocument.AppendTable(documentTable);
         }
 
         /// <summary>
-        /// Creates the hyper-linked AI No element
+        /// Generates a paragraph for the <see cref="BaseActionItem"/> link.
         /// </summary>
-        /// <param name="text"></param>
-        /// <param name="actionItem"></param>
-        /// <returns></returns>
-        private Paragraph CreateReferenceParagraph(string text, RecordActionItem actionItem)
+        /// <param name="actionItem">The <see cref="BaseActionItem"/> to use.</param>
+        /// <returns>The generated paragraph.</returns>
+        private Paragraph GenerateActionItemLink(BaseActionItem actionItem)
         {
-            var returnValue = default(Paragraph);
+            // Create default Record of Meeting name run.
+            OpenXmlElement actionItemNameRun = new Run(new Text(actionItem.FormattedNumber));
 
-            var recordOfMeetingName = $@"Record of the {NumberOrdinal.Ordinal(actionItem.Meeting.Number)} {actionItem.Meeting.Group.Name} Meeting.docx";
-            var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting}/{recordOfMeetingName}";
-
-            var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItem.Id),
-                UriKind.RelativeOrAbsolute);
-            var hlRelationship = m_Document.AddHyperLinkRelationshipToDocument(
-                fileUri,
-                true,
-                "rs" + actionItem.Id.ToString());
-
-            var referenceHyperlinkRun = new Run();
-            var referenceRunProperties = new RunProperties();
-            var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
-            var color = new Color() { Val = "242990" };
-
-            referenceRunProperties.Append(runFont);
-
-            if (m_withLinks)
+            // Should we include hyperlink?
+            if (_withHyperlink)
             {
-                referenceRunProperties.Append(color);
-            }
+                var documentName = $"Record of the {NumberOrdinal.Ordinal(actionItem.Meeting.Number)} {actionItem.Meeting.Group.Name} Meeting.docx";
+                var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting}/{documentName}";
+                var fileUri = new Uri($"{fileLocationRelativeToDocument}#{actionItem.Id}", UriKind.RelativeOrAbsolute);
+                var fileHyperlink = _wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, $"rs{actionItem.Id.ToString()}");
 
-            referenceRunProperties.Append(new Text(text));
-
-            referenceHyperlinkRun.Append(referenceRunProperties);
-
-            if (m_withLinks)
-            {
-                var reference = new Hyperlink(referenceHyperlinkRun)
+                // Update Record of Meeting name run with hyperlink.
+                actionItemNameRun = new Hyperlink(new Run(new Text(actionItem.FormattedNumber)))
                 {
-                    Id = hlRelationship.Id,
+                    Id = fileHyperlink.Id
                 };
-                returnValue = new Paragraph(reference);
             }
-            else
+
+            return new Paragraph(actionItemNameRun);
+        }
+
+        /// <summary>
+        /// Generates actionees display value.
+        /// </summary>
+        /// <param name="actionItem">The <see cref="BaseActionItem"/> to use.</param>
+        /// <returns>The actionees display value.</returns>
+        private string GenerateActionees(BaseActionItem actionItem)
+        {
+            var returnValue = "Nations and SCs";
+
+            if (actionItem.IncludeAllActionees == false)
             {
-                returnValue = new Paragraph(referenceHyperlinkRun);
+                returnValue = string.Empty;
+
+                foreach (var actionee in actionItem.ExplicitlyIncludedActionees)
+                {
+                    if (actionItem.ExplicitlyIncludedActionees.Count() == 1 || actionee == actionItem.ExplicitlyIncludedActionees.Last())
+                    {
+                        returnValue += actionee.Abbreviation;
+                    }
+                    else
+                    {
+                        returnValue += $"{actionee.Abbreviation}, ";
+                    }
+                }
             }
 
             return returnValue;
         }
 
         /// <summary>
-        /// appends headings to the supplied table Table headings
+        /// Generates exemptees display value.
         /// </summary>
-        private void AppendTableHeader(Table table)
+        /// <param name="actionItem">The <see cref="BaseActionItem"/> to use.</param>
+        /// <returns>The exemptees display value.</returns>
+        private string GenerateExemptees(BaseActionItem actionItem)
         {
-            TableRow headerRow = new TableRow();
+            var returnValue = string.Empty;
 
+            foreach (var actionee in actionItem.SelfExemptedActionees)
+            {
+                if (actionItem.SelfExemptedActionees.Count() == 1 || actionee == actionItem.SelfExemptedActionees.Last())
+                {
+                    returnValue += actionee.Abbreviation;
+                }
+                else
+                {
+                    returnValue += $"{actionee.Abbreviation}, ";
+                }
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Generates paragraphs for the <see cref="BaseActionItem"/> <see cref="ActionItemResponse"/>s.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        /// <param name="actionItem">The <see cref="BaseActionItem"/> to use.</param>
+        /// <returns>The generated paragraphs.</returns>
+        private List<Paragraph> GenerateResponses(Meeting meeting, BaseActionItem actionItem)
+        {
+            var responsesParagraphs = new List<Paragraph>();
+
+            // For all responses for all meetings...
+            var allResponseAllMeetings = actionItem.GetAllResponses();
+            foreach (var meetingKey in allResponseAllMeetings.Keys.OrderBy(key => key.End))
+            {
+                // For response for the specific meeting...
+                foreach (var response in allResponseAllMeetings[meetingKey])
+                {
+                    // Create default response name run.
+                    OpenXmlElement responseNameRun = new Run(new Text(response.Revision.DocumentNumberForRevision));
+
+                    // Should we include hyperlink?
+                    if (_withHyperlink && response.Revision.PublishedFile != null)
+                    {
+                        // Determine the reference folder for the response.
+                        var referenceResponseLocation = MeetingZipDirectoryStructure.ReferenceDirectory;
+                        var recordActionItem = response.ActionItem as RecordActionItem;
+                        if (recordActionItem != null)
+                        {
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{recordActionItem.RecordAgendaItem.RecordSectionHeader.Position}_{recordActionItem.RecordAgendaItem.Position} {recordActionItem.RecordAgendaItem.Name}";
+                        }
+                        else
+                        {
+                            var agendaActionItem = response.ActionItem as AgendaActionItem;
+                            referenceResponseLocation = $@"{referenceResponseLocation}/{agendaActionItem.AgendaAgendaItem.AgendaSectionHeader.Position}_{agendaActionItem.AgendaAgendaItem.Position} {agendaActionItem.AgendaAgendaItem.Name}";
+                        }
+
+                        var fileLocationRelativeToDocument = $@"../../{referenceResponseLocation}/{response.Revision.PublishedFile.FullFileName}";
+                        var fileUri = new Uri($"{fileLocationRelativeToDocument}#{actionItem.Id}", UriKind.RelativeOrAbsolute);
+                        var fileHyperlink = _wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, $"rr{actionItem.Id.ToString()}");
+
+                        // Update response name run with hyperlink.
+                        responseNameRun = new Hyperlink(new Run(new Text(response.Revision.DocumentNumberForRevision)))
+                        {
+                            Id = fileHyperlink.Id
+                        };
+                    }
+
+                    responsesParagraphs.Add(new Paragraph(new Run(new RunProperties() { Bold = new Bold { Val = response.Meeting.Id == meeting.Id } }, responseNameRun)));
+                }
+            }
+
+            // TableCells are considered corrupt if they do not contain a paragraph. if no responses were present then add a blank paragraph.
+            if (responsesParagraphs.Any() == false)
+            {
+                responsesParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
+            }
+
+            return responsesParagraphs;
+        }
+
+        /// <summary>
+        /// Generates the <see cref="TableRow"/> header.
+        /// </summary>
+        /// <returns>The populated <see cref="TableRow"/> hedaer.</returns>
+        private TableRow GenerateTableHeader()
+        {
+            // Create table header row.
+            var headerRow = new TableRow();
             headerRow.TableRowProperties = new TableRowProperties();
-
             headerRow.TableRowProperties.Append(new TableHeader());
 
-            Queue<TableCell> headerCells = new Queue<TableCell>();
-
-            m_Document.AppendStyle(
-                new Style(
-                    new ParagraphProperties()
-                    {
-                        Justification = new Justification() { Val = JustificationValues.Center }
-                    },
-                    new RunProperties() { Bold = new Bold() { Val = true } })
-                      {
-                         StyleId = "headerRow"
-                      });
-            m_Document.AppendStyle(
-                new Style(
-                    new RunProperties() { Color = new Color() { Val = "FF0000" } })
-                      {
-                         StyleId = "headerRowRed", BasedOn = new BasedOn() { Val = "headerRow" }
-                      });
-
-            var props =
-                new TableCellProperties(cellBorder())
-                {
-                    Shading = new Shading() { Fill = "CCCCCC" },
-                    TableCellVerticalAlignment =
-                        new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
-                };
-
-            headerCells.Enqueue(
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", "headerRowRed"),
-                    props.CloneNode(true)));
-            headerCells.Enqueue(
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", StandardDocumentStyleInformation.TableHeaderRedStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", "headerRow"),
-                    props.CloneNode(true)));
-            headerCells.Enqueue(
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", "headerRow"),
-                    props.CloneNode(true)));
-            headerCells.Enqueue(
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", "headerRow"),
-                    props.CloneNode(true)));
-            headerCells.Enqueue(
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", "headerRow"),
-                    props.CloneNode(true)));
-            headerCells.Enqueue(
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", "headerRow"),
-                    props.CloneNode(true)));
-            headerCells.Enqueue(
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+            headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", "headerRowRed"),
-                    props.CloneNode(true)));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", StandardDocumentStyleInformation.TableHeaderRedStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell()));
 
-            while (headerCells.Count > 0)
-            {
-                headerRow.Append(headerCells.Dequeue());
-            }
-
-            table.Append(headerRow);
-        }
-
-        /// <summary>
-        /// Writes the row which details the meeting that the action item was raised at
-        /// </summary>
-        private void WriteMeetingInformation()
-        {
-        }
-
-        private void WriteActionItemToTable(XNode aiXml)
-        {
-            foreach (var n in aiXml.ElementsAfterSelf())
-            {
-                m_Document.AppendParagraph(WordprocessingMLHelper.QuickParagraphCreate(n.ToString()));
-            }
-        }
-
-        private TableCellBorders cellBorder()
-        {
-            TableCellBorders borderInfo = new TableCellBorders();
-            borderInfo.TopBorder = new TopBorder() { Val = BorderValues.Single, Color = "000000" };
-            borderInfo.BottomBorder = new BottomBorder() { Val = BorderValues.Single, Color = "000000" };
-            borderInfo.LeftBorder = new LeftBorder() { Val = BorderValues.Single, Color = "000000" };
-            borderInfo.RightBorder = new RightBorder() { Val = BorderValues.Single, Color = "000000" };
-
-            return borderInfo;
-        }
-
-        /// <summary>
-        /// Private struct used to contain the details of the meetings detailed in the report
-        /// </summary>
-        private struct MeetingDetails
-        {
-            public int MeetingID;
-
-            public string MeetingNumber;
+            return headerRow;
         }
     }
 }
