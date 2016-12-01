@@ -16,16 +16,21 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="documentNumberBase">The number base of the document.</param>
         /// <param name="originator">Originator of document.</param>
-        /// <param name="group">The Group for the document. </param>
         /// <param name="type">Type of document.</param>
+        /// <param name="date">The date of the document.</param>
+        /// <param name="group">The group for the document.</param>
         /// <param name="id">Database id of document.</param>
         public GeneralDocument(
             string documentNumberBase,
-            DocumentOwner originator
+            DocumentOwner originator,
             DocumentType type,
+            DateTimeOffset date,
+            Group group,
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
+            Group = group;
+            Date = date;
         }
 
         /// <summary>
@@ -37,11 +42,20 @@ namespace Nato.Cms.Domain.Models
         {
         }
 
-
         /// <summary>
         /// Gets the <see cref="PaperType"/> for the document.
         /// </summary>
         public override PaperType PaperType => PaperType.GeneralDocument;
+
+        /// <summary>
+        /// Gets or sets the <see cref="Group"/> for the document.
+        /// </summary>
+        public virtual Group Group { get; set; }
+
+        /// <summary>
+        /// Gets or sets the date of the document's creation.
+        /// </summary>
+        public DateTimeOffset Date { get; set; }
 
         /// <summary>
         /// Gets the permission required to view a documents metadata.
