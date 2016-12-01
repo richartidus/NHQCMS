@@ -291,7 +291,45 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.DocumentsCreateDraftDocuments, "groupId")]
         public ActionResult NewGeneralDocument(NewGeneralDocumentViewModel viewModel)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            if (ModelState.IsValid)
+            {
+                var generalDocumentModel = new NewGeneralDocumentModel
+                {
+                    Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
+                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
+                    Author = GetCurrentUser(),
+                    Title = viewModel.Title,
+                    TemplateType = viewModel.TemplateType,
+                    DocumentDate = viewModel.DateOfDocument,
+                    Group = GetRepository<Group>().Get(viewModel.GroupId)
+            };
+
+                var documentId = default(int);
+                if (viewModel.CreateTemplate)
+                {
+                    throw new NotImplementedException();
+                }
+                else
+                {
+                    documentId = _documentsService.CreateNewGeneralDocument(generalDocumentModel);
+                }
+
+                result = PartialView("_RedirectToDocumentPartial", documentId);
+            }
+            else
+            {
+                result =
+                    GetNewDocumentPartial(
+                        new NewDocumentPartialViewRequest()
+                        {
+                            DocumentTypeId = GetRepository<PaperDocumentType>().GetGeneralDocumentType().Id,
+                            GroupId = viewModel.GroupId
+                        });
+            }
+
+            return result;
         }
 
         /// <summary>
