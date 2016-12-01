@@ -21,13 +21,11 @@ namespace Nato.Cms.Domain.Models
         /// <param name="id">Database id of document.</param>
         public GeneralDocument(
             string documentNumberBase,
-            DocumentOwner originator,
-            Group group,
-            PaperDocumentType type,
+            DocumentOwner originator
+            DocumentType type,
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
-            Group = group;
         }
 
         /// <summary>
@@ -39,10 +37,6 @@ namespace Nato.Cms.Domain.Models
         {
         }
 
-        /// <summary>
-        /// Gets or sets the <see cref="Group"/> that the document has been raised for.
-        /// </summary>
-        public Group Group { get; set; }
 
         /// <summary>
         /// Gets the <see cref="PaperType"/> for the document.
