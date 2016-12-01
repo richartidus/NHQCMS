@@ -226,9 +226,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             {
                 returnValue = string.Empty;
 
-                foreach (var actionee in actionItem.ExplicitlyIncludedActionees)
+                var actionees = actionItem.ExplicitlyIncludedActionees.OrderBy(actionee => actionee.Abbreviation);
+                foreach (var actionee in actionees)
                 {
-                    if (actionItem.ExplicitlyIncludedActionees.Count() == 1 || actionee == actionItem.ExplicitlyIncludedActionees.Last())
+                    if (actionees.Count() == 1 || actionee == actionees.Last())
                     {
                         returnValue += actionee.Abbreviation;
                     }
@@ -251,9 +252,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         {
             var returnValue = string.Empty;
 
-            foreach (var actionee in actionItem.SelfExemptedActionees)
+            var actionees = actionItem.SelfExemptedActionees.OrderBy(actionee => actionee.Abbreviation);
+            foreach (var actionee in actionees)
             {
-                if (actionItem.SelfExemptedActionees.Count() == 1 || actionee == actionItem.SelfExemptedActionees.Last())
+                if (actionees.Count() == 1 || actionee == actionees.Last())
                 {
                     returnValue += actionee.Abbreviation;
                 }
