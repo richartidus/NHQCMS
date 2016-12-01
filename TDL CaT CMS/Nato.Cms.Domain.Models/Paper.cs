@@ -54,9 +54,6 @@ namespace Nato.Cms.Domain.Models
                     case "Information Paper":
                         paperType = PaperType.InformationPaper;
                         break;
-                    case "General Document":
-                        paperType = PaperType.GeneralDocument;
-                        break;
                     case "Presentation":
                         paperType = PaperType.Presentation;
                         break;
