@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// Name of the document document type in the database.
         /// </summary>
-        public const string Document = "General Document";
+        public const string GeneralDocument = "General Document";
 
         /// <summary>
         /// Name of the change proposal document type in the database.
@@ -86,6 +86,16 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static PaperDocumentType GetWorkingPaperType(this GenericRepository<PaperDocumentType> repository)
         {
             return GetDocumentType(repository, WorkingPaper);
+        }
+
+        /// <summary>
+        /// Returns the document type for general documents.
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend.</param>
+        /// <returns>The document type.</returns>
+        public static PaperDocumentType GetGeneralDocumentType(this GenericRepository<PaperDocumentType> repository)
+        {
+            return GetDocumentType(repository, GeneralDocument);
         }
 
         /// <summary>
