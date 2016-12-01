@@ -412,41 +412,6 @@ namespace Nato.Cms.App.Web.Controllers
             _errorLogLines.Add(errorMessage);
         }
 
-
-        /// <summary>
-        /// Returns the word document based on a meeting.
-        /// </summary>
-        /// <param name="id">A meeting Id</param>
-        /// <returns>The Meeting Action Item status list Word document for the given meeting.</returns>
-        [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult GetActionItemStatusWordDocument(int id)
-        {
-            try
-            {
-                var meeting = GetRepository<Meeting>().Get(id);
-
-                var meetingActionItems = GetActionItemsForMeeting(meeting);
-                var actionItemStatusListDocument = MeetingDocumentFactory.CreateActionItemStatusListWordDocument(meeting, meetingActionItems);
-
-                return new FileStreamResult(
-                    actionItemStatusListDocument.GetStream(),
-                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-                {
-                    FileDownloadName = actionItemStatusListDocument.DocumentName + ".docx"
-                };
-            }
-            catch (EntityNotFoundException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Meeting Not Found.",
-                    Message = "No Meeting could be found."
-                };
-                return errorView.ErrorViewResult;
-            }
-        }
-
         /// <summary>
         /// Gets <see cref="BaseActionItem"/>s for the <see cref="Meeting"/>.
         /// </summary>

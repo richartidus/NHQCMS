@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -260,6 +261,25 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return View("Respond", viewModel);
+        }
+
+        /// <summary>
+        /// Returns the word document based on a meeting.
+        /// </summary>
+        /// <param name="id">A meeting Id</param>
+        /// <returns>The Meeting Action Item status list Word document for the given meeting.</returns>
+        [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "id", ResolverIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
+        public ActionResult GetActionItemStatusWordDocument(int id)
+        {
+            var meeting = GetRepository<Meeting>().Get(id);
+
+            var wordDocument = MeetingDocumentFactory.CreateActionItemStatusListWordDocument(meeting, GetActionItemsForMeeting(meeting));
+
+            return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            {
+                FileDownloadName = wordDocument.DocumentName + ".docx"
+            };
         }
 
         /// <summary>
@@ -585,6 +605,33 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return item.IncludeAllActionees
                 || item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetParticipatingEntity());
+        }
+
+        /// <summary>
+        /// Gets <see cref="BaseActionItem"/>s for the <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to lookup.</param>
+        /// <returns>The <see cref="BaseActionItem"/>s for the <see cref="Meeting"/>.</returns>
+        private IEnumerable<BaseActionItem> GetActionItemsForMeeting(Meeting meeting)
+        {
+            var actionItemsForMeeting = default(IEnumerable<BaseActionItem>);
+
+            if (meeting.RecordOfMeeting == null)
+            {
+                actionItemsForMeeting = GetRepository<AgendaActionItem>()
+                    .Get()
+                    .Where(agendaActionItem => agendaActionItem.Meeting.Id == meeting.Id)
+                    .OrderBy(agendaActionItem => agendaActionItem.Number);
+            }
+            else
+            {
+                actionItemsForMeeting = GetRepository<RecordActionItem>()
+                    .Get()
+                    .Where(recordActionItem => recordActionItem.Meeting.Id == meeting.Id)
+                    .OrderBy(recordActionItem => recordActionItem.Number);
+            }
+
+            return actionItemsForMeeting;
         }
     }
 }
