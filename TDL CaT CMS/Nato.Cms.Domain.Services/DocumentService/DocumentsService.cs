@@ -177,6 +177,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Create a new General Document.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the new General Document.</param>
+        /// <returns>Id of the new document.</returns>
+        public int CreateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails)
+        {
+            var generalDocumentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
+            var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
+
+            GetRepository<GeneralDocument>().Save(generalDocument);
+
+            return generalDocument.Id;
+        }
+
+        /// <summary>
         /// Gets the file extension from a file name.
         /// </summary>
         /// <param name="fileName">File name or path containing the extension to extract.</param>
@@ -218,6 +233,29 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Builds a <see cref="GeneralDocument"/> from the details provided.
+        /// </summary>
+        /// <param name="newDocumentDetails">New document details model to construct the <see cref="GeneralDocument"/>.</param>
+        /// <returns>General Document, created from the <see cref="NewGeneralDocumentModel"/></returns>
+        private GeneralDocument BuildGeneralDocumentModel(NewGeneralDocumentModel newDocumentDetails)
+        {
+            var documentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
+            var documentNumber = CreateGeneralDocumentNumber(
+                newDocumentDetails.Author.GetParticipatingEntity(),
+                newDocumentDetails.DocumentDate,
+                newDocumentDetails.Group);
+
+            var generalDocument = new GeneralDocument(documentNumber, _documentModel.Author.GetParticipatingEntity(), newDocumentDetails.Group, documentType)
+            {
+                Title = _documentModel.Title,
+            };
+
+            generalDocument.NewRevision(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
+            return generalDocument;
+        }
+
+        /// <summary>
         /// Creates new document number for the specified paper type
         /// </summary>
         /// <param name="meeting">Meeting document will be submitted to</param>
@@ -233,6 +271,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetMeeting(meeting);
 
             return paperNumberGenerator.GetNumber();
+        }
+
+        /// <summary>
+        /// Creates a new document number for a General Document type.
+        /// </summary>
+        /// <param name="participatingEntity">Participating entity to retrieve document number for.</param>
+        /// <param name="documentDate">Date of the document.</param>
+        /// <param name="group">Group that the document is being submitted to.</param>
+        /// <returns>Document number.</returns>
+        private string CreateGeneralDocumentNumber(DocumentOwner participatingEntity, DateTimeOffset documentDate, Group group)
+        {
+            var generalDocumentNumberGenerator = new GeneralDocumentNumberGenerator(_unitOfWork);
+            generalDocumentNumberGenerator
+                .SetDate(documentDate)
+                .SetDocumentOwner(participatingEntity)
+                .SetGroup(group);
+
+            return generalDocumentNumberGenerator.GetNumber();
         }
 
         /// <summary>
