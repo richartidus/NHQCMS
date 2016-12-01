@@ -21,6 +21,11 @@
         public const string TitleStyleId = "TitleStyle";
 
         /// <summary>
+        /// Identifier for the title header style.
+        /// </summary>
+        public const string TitleHeaderStyleId = "TitleHeaderStyle";
+
+        /// <summary>
         /// Identifier for the section header style.
         /// </summary>
         public const string SectionHeaderStyleId = "SectionHeaderStyle";
@@ -109,5 +114,30 @@
         /// The level at which the comments appear in the numbered list.
         /// </summary>
         public const int CommentLevelIndex = 0;
+
+        /// <summary>
+        /// Identifier for the table header style.
+        /// </summary>
+        public const string TableHeaderStyleId = "TableHeaderStyle";
+
+        /// <summary>
+        /// Identifier for the table header (red font) style.
+        /// </summary>
+        public const string TableHeaderRedStyleId = "TableHeaderRedStyle";
+
+        /// <summary>
+        /// Identifier for the table sub-header style.
+        /// </summary>
+        public const string TableSubHeaderStyleId = "TableSubHeaderStyle";
+
+        /// <summary>
+        /// Identifier for the table cell bold style.
+        /// </summary>
+        public const string TableCellBoldStyleId = "TableCellBoldStyle";
+
+        /// <summary>
+        /// Identifier for the table cell status style.
+        /// </summary>
+        public const string TableCellStatusStyleId = "TableCellStatusStyleId";
     }
 }

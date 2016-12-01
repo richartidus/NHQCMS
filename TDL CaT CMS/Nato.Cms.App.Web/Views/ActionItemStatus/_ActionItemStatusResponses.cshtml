@@ -3,32 +3,24 @@
 
 @helper DisplayResponse(ActionItemResponse response)
 {
-    @Html.ActionLink(response.Revision.DocumentNumberForRevision, "ViewRevision", "Documents",
-                    new
-                    {
-                        id = response.Revision.Id,
-                        original = false
-                    },
-                    null)
+    @Html.ActionLink(response.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = response.Revision.Id, original = false }, null)
 }
-@foreach (var meeting in Model.MeetingsWithResponses.Keys.OrderByDescending(key => key.Start))
+
+@foreach (var meetingKey in Model.MeetingsWithResponses.Keys.OrderBy(key => key.End))
 {
-    <h4>Meeting @meeting.Number</h4>
-    <ul>
-        @foreach (var response in Model.MeetingsWithResponses[meeting])
-        {
-            <li>
-                @if (Model.MeetingId == response.Meeting.Id)
-                {
-                    <strong>
-                        @DisplayResponse(response)
-                    </strong>
-                }
-                else
-                {
+    foreach (var response in Model.MeetingsWithResponses[meetingKey])
+    {
+        <div>
+            @if (response.Meeting.Id == Model.MeetingId)
+            {
+                <strong>
                     @DisplayResponse(response)
-                }
-            </li>
-        }
-    </ul>
+                </strong>
+            }
+            else
+            {
+                @DisplayResponse(response)
+            }
+        </div>
+    }
 }

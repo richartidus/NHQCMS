@@ -5,7 +5,7 @@
         Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
 
     <div class="pull-right">
-        @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "MeetingFile", new { id = ViewContext.RouteData.Values["Id"] }, new { @class = "btn btn-sm btn-primary" })
+        @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "ActionItemStatus", new { id = ViewContext.RouteData.Values["Id"] }, new { @class = "btn btn-sm btn-primary" })
     </div>
 
     <script>
