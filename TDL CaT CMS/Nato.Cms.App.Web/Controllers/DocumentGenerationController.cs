@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
                     TemplateType = viewModel.TemplateType,
                     DocumentDate = viewModel.DateOfDocument,
                     Group = GetRepository<Group>().Get(viewModel.GroupId)
-            };
+                };
 
                 var documentId = default(int);
                 if (viewModel.CreateTemplate)
@@ -324,7 +324,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetNewDocumentPartial(
                         new NewDocumentPartialViewRequest()
                         {
-                            DocumentTypeId = GetRepository<GeneralDocumentType>().GetGeneralDocumentType().Id,
+                            DocumentTypeId = GetRepository<DocumentType>().GetGeneralDocumentType().Id,
                             GroupId = viewModel.GroupId
                         });
             }
