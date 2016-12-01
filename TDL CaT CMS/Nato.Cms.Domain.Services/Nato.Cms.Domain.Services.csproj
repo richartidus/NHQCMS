@@ -115,6 +115,7 @@
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\ChangeProposalDocumentAssociationModelBuilder.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModel.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModelBuilder.cs" />
+    <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
