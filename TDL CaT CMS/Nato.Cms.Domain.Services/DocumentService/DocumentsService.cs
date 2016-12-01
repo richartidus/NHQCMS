@@ -183,7 +183,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new document.</returns>
         public int CreateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails)
         {
-            var generalDocumentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
+            var generalDocumentType = GetRepository<DocumentType>().GetGeneralDocumentType();
             var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
 
             GetRepository<GeneralDocument>().Save(generalDocument);
@@ -239,15 +239,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>General Document, created from the <see cref="NewGeneralDocumentModel"/></returns>
         private GeneralDocument BuildGeneralDocumentModel(NewGeneralDocumentModel newDocumentDetails)
         {
-            var documentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
-            var documentNumber = CreateGeneralDocumentNumber(
-                newDocumentDetails.Author.GetParticipatingEntity(),
-                newDocumentDetails.DocumentDate,
-                newDocumentDetails.Group);
+            var documentType = GetRepository<DocumentType>().GetGeneralDocumentType();
+            var documentNumber = CreateGeneralDocumentNumber(newDocumentDetails);
 
-            var generalDocument = new GeneralDocument(documentNumber, _documentModel.Author.GetParticipatingEntity(), newDocumentDetails.Group, documentType)
+            var generalDocument = new GeneralDocument(
+                documentNumber,
+                newDocumentDetails.Author.GetParticipatingEntity(),
+                documentType,
+                newDocumentDetails.DocumentDate,
+                newDocumentDetails.Group)
             {
-                Title = _documentModel.Title,
+                Title = newDocumentDetails.Title,
             };
 
             generalDocument.NewRevision(newDocumentDetails.Classification, newDocumentDetails.Releasability);
@@ -276,17 +278,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Creates a new document number for a General Document type.
         /// </summary>
-        /// <param name="participatingEntity">Participating entity to retrieve document number for.</param>
-        /// <param name="documentDate">Date of the document.</param>
-        /// <param name="group">Group that the document is being submitted to.</param>
+        /// <param name="documentDetails">The document details used for constructing the new number.</param>
         /// <returns>Document number.</returns>
-        private string CreateGeneralDocumentNumber(DocumentOwner participatingEntity, DateTimeOffset documentDate, Group group)
+        private string CreateGeneralDocumentNumber(NewGeneralDocumentModel documentDetails)
         {
             var generalDocumentNumberGenerator = new GeneralDocumentNumberGenerator(_unitOfWork);
             generalDocumentNumberGenerator
-                .SetDate(documentDate)
-                .SetDocumentOwner(participatingEntity)
-                .SetGroup(group);
+                .SetDate(documentDetails.DocumentDate)
+                .SetDocumentOwner(documentDetails.Author.GetParticipatingEntity())
+                .SetGroup(documentDetails.Group)
+                .SetTitle(documentDetails.Title);
 
             return generalDocumentNumberGenerator.GetNumber();
         }
