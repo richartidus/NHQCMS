@@ -230,6 +230,9 @@
     <EmbeddedResource Include="Migrations\201611301204317_AddRequiresMeeting.resx">
       <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612011817503_AddedGeneralDocument.resx">
+      <DependentUpon>201612011817503_AddedGeneralDocument.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
