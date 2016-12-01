@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
@@ -54,7 +55,7 @@ namespace Nato.Cms.Domain.Models
                         paperType = PaperType.InformationPaper;
                         break;
                     case "General Document":
-                        paperType = PaperType.Document;
+                        paperType = PaperType.GeneralDocument;
                         break;
                     case "Presentation":
                         paperType = PaperType.Presentation;
@@ -158,7 +159,7 @@ namespace Nato.Cms.Domain.Models
         {
             string documentNumber;
 
-            if (PaperType == PaperType.Document)
+            if (PaperType == PaperType.GeneralDocument)
             {
                 documentNumber = GetDocumentTypeDocumentNumberForRevision(revisionNumber);
             }
