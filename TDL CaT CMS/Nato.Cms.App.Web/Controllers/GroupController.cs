@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Groups.Participants;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -467,7 +468,13 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Participants(int id)
         {
-            var participants = GetParticipantsForGroup(id);
+            var userAccount = GetRepository<Group>().Get(id).GetAccount(GetCurrentUser());
+            var participants = new ParticipantsViewModel()
+            {
+                Users = GetParticipantsForGroup(id),
+                GroupId = id,
+                CanEditRoles = PermissionChecker.HasPermission(userAccount, Permission.GroupsManage)
+            };
 
             TempData["AllowMoreUserDetails"] = AllowMoreUserDetails(id);
 
@@ -959,9 +966,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">The ID of the group to get the participants for.</param>
         /// <returns>List of ParticipantViewModel.</returns>
-        private IEnumerable<ParticipantsViewModel> GetParticipantsForGroup(int groupId)
+        private IEnumerable<ParticipantsUserViewModel> GetParticipantsForGroup(int groupId)
         {
-            var participantsList = new List<ParticipantsViewModel>();
+            var participantsList = new List<ParticipantsUserViewModel>();
 
             var accounts = GetRepository<Account>().Get()
                 .Where(
@@ -987,12 +994,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="account"><see cref="Account"/> to convert from.</param>
         /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
+        private ParticipantsUserViewModel GetParticipantViewModelFromUser(Account account)
         {
             var groupPosition = account.Role;
             var user = account.User;
+            var permissionRole = account.AccountPermissionRole();
 
-            var participantViewModel = new ParticipantsViewModel
+            var participantViewModel = new ParticipantsUserViewModel
             {
                 UserId = user.Id,
                 Nation = user.Nationality.Name,
@@ -1003,7 +1011,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Phone = user.Phone,
                 Organisation = user.Organisation,
                 Position = user.Position,
-                AccountId = account.Id
+                AccountId = account.Id,
+                PermissionRole = permissionRole.HasValue ? EnumHelper.GetValueDisplayName<PermissionRole>(permissionRole) : "N/A"
             };
 
             return participantViewModel;

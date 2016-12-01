@@ -1,5 +1,7 @@
-﻿@using Nato.Cms.Domain.Models.Enums
+﻿@using EnumHelper = Nato.Cms.Common.Helpers.EnumHelper
+@using Nato.Cms.Domain.Models.Enums
 @model Nato.Cms.App.Web.Models.Users.UserDetailsInfoViewModel
+
 @{
     ViewBag.Title = "User Details";
 }
@@ -27,6 +29,7 @@
     <tr>
         <th>Name</th>
         <th>User Type</th>
+        <th>Permission</th>
         @if (Model.IsCurrentUser)
         {
             <th class="dt-no-sort">Email Notifications</th>
@@ -38,10 +41,14 @@
     <tbody>
     @foreach (var item in Model.Accounts)
     {
-        var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
+        var roleName = EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
+        var permissionRole = item.AccountPermissionRole();
+        var permissionRoleName = permissionRole.HasValue ? EnumHelper.GetValueDisplayName<PermissionRole>(permissionRole) : "N/A";
+
         <tr>
             <td>@Html.DisplayName(item.Group.Name)</td>
             <td>@roleName</td>
+            <td>@permissionRoleName</td>
             @if (Model.IsCurrentUser)
             {
                 <td>

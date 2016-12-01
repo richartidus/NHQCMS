@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -131,57 +132,27 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
 
         /// <summary>
+        /// Gets or sets the additional, group-specific <see cref="AdditionalRole"/>.
+        /// </summary>
+        public AdditionalRole? AdditionalRole { get; set; }
+
+        /// <summary>
         /// Gets the <see cref="PermissionRole"/> to use with the <see cref="Account"/>.
         /// </summary>
         /// <returns>The <see cref="PermissionRole"/>.</returns>
         public PermissionRole? AccountPermissionRole()
         {
-            PermissionRole? returnRole = null;
-
-            switch (Role)
+            var permissionRole = default(PermissionRole?);
+            if (AdditionalRole.HasValue)
             {
-                case AccountRole.Administrator:
-
-                    returnRole = PermissionRole.Administrator;
-                    break;
-
-                case AccountRole.GroupManager:
-
-                    returnRole = PermissionRole.GroupManager;
-                    break;
-
-                case AccountRole.HeadOfDelegation:
-
-                    if (User.Nationality.IsNatoNation)
-                    {
-                        returnRole = PermissionRole.HeadOfDelegation;
-                    }
-                    else
-                    {
-                        returnRole = PermissionRole.LimitedHeadOfDelegation;
-                    }
-
-                    break;
-
-                case AccountRole.User:
-
-                    if (User.Status == Statuses.Industry)
-                    {
-                        returnRole = PermissionRole.Industry;
-                    }
-                    else if (User.Nationality.IsNatoNation)
-                    {
-                        returnRole = PermissionRole.User;
-                    }
-                    else
-                    {
-                        returnRole = PermissionRole.LimitedUser;
-                    }
-
-                    break;
+                permissionRole = AdditionalRole.Value.AccountPermissionRole();
+            }
+            else
+            {
+                permissionRole = Role.AccountPermissionRole(this);
             }
 
-            return returnRole;
+            return permissionRole;
         }
 
         /// <summary>
