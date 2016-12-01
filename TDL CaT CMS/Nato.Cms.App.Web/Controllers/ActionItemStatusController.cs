@@ -324,7 +324,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 actionItemStatusListViewModels.Add(viewModel);
 
-                KeepTrackOfMeetingsWithOpenActionItems(actionItem.Meeting);
+                KeepTrackOfMeetingsWithOpenActionItems(actionItem.GetMeetingRaisedAt());
             }
 
             return actionItemStatusListViewModels;

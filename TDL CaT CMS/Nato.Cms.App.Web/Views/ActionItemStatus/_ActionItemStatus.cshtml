@@ -40,7 +40,7 @@ else
         <h4>Meeting @meeting.Number Action Items</h4>
 
         <table class="table table-bordered">
-            @foreach (var actionItem in Model.ActionItems)
+            @foreach (var actionItem in Model.ActionItems.Where(actionItem => actionItem.MeetingRasiedAtId == meeting.Id))
             {
                 <tr>
                     <td class="col-md-1" id="@actionItem.FormattedNumber">
