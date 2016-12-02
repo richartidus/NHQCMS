@@ -11,7 +11,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// Generates the <see cref="TableCellBorders"/>.
         /// </summary>
         /// <returns>The populated <see cref="TableCellBorders"/>.</returns>
-        public static TableCellBorders GenerateTableCellBorders()
+        public static TableCellBorders GenerateTableCellAllBorders()
         {
             return new TableCellBorders
             {
@@ -23,16 +23,29 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         }
 
         /// <summary>
+        /// Generates the <see cref="TableCellBorders"/>.
+        /// </summary>
+        /// <returns>The populated <see cref="TableCellBorders"/>.</returns>
+        public static TableCellBorders GenerateTableCellTopBottomBorders()
+        {
+            return new TableCellBorders
+            {
+                TopBorder = new TopBorder() { Val = BorderValues.Single, Color = "000000" },
+                BottomBorder = new BottomBorder() { Val = BorderValues.Single, Color = "000000" }
+            };
+        }
+
+        /// <summary>
         /// Generates the <see cref="TableCellProperties"/> for table headers.
         /// </summary>
         /// <returns>The populated <see cref="TableCellProperties"/> for table headers.</returns>
-        public static TableCellProperties GenerateTableHeaderCell()
+        public static TableCellProperties GenerateTableHeaderCell(TableCellBorders borders, TableVerticalAlignmentValues verticalAlignment)
         {
             return new TableCellProperties
             {
                 Shading = new Shading() { Fill = "CCCCCC" },
-                TableCellBorders = GenerateTableCellBorders(),
-                TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
+                TableCellBorders = borders,
+                TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = verticalAlignment }
             };
         }
 
@@ -40,12 +53,12 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
         /// Generates the base <see cref="TableCellProperties"/>.
         /// </summary>
         /// <returns>The populated base <see cref="TableCellProperties"/>.</returns>
-        public static TableCellProperties GenerateBaseTableCellProperties()
+        public static TableCellProperties GenerateTableCellProperties(TableCellBorders borders, TableVerticalAlignmentValues verticalAlignment)
         {
             return new TableCellProperties
             {
-                TableCellBorders = GenerateTableCellBorders(),
-                TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center }
+                TableCellBorders = borders,
+                TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = verticalAlignment }
             };
         }
     }

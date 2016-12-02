@@ -87,46 +87,46 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
                     attendeeRow.Append(
                         new TableCell(GenerateName(attendee))
                         {
-                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                            TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Rank / Title.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.NatoRankTitle.Name, StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.NatoRankTitle.Name, StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Nation.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.Nationality.Abbreviation, StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.Nationality.Abbreviation, StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Svc.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.MilitaryService?.Abbreviation ?? "Civ", StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.MilitaryService?.Abbreviation ?? "Civ", StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Organisation / Mailing Address.
                     attendeeRow.Append(
                         new TableCell(GenerateOrganisation(attendee))
                         {
-                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                            TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Email Addresses.
                     attendeeRow.Append(
                         new TableCell(GenerateEmailAddress(attendee))
                         {
-                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                            TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Phone.
                     attendeeRow.Append(
                         new TableCell(GeneratePhoneFax(attendee))
                         {
-                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                            TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Add row to table.
@@ -146,7 +146,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         {
             var paragraphs = new List<Paragraph>();
 
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.LastName, StandardDocumentStyleInformation.TableCellCenteredBoldStyleId));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.LastName, StandardDocumentStyleInformation.TableCellBoldStyleId));
             paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.FirstName));
             paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
             paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.Position));
@@ -163,7 +163,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         {
             var paragraphs = new List<Paragraph>();
 
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.Organisation, StandardDocumentStyleInformation.TableCellCenteredBoldStyleId));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.Organisation, StandardDocumentStyleInformation.TableCellBoldStyleId));
 
             if (string.IsNullOrWhiteSpace(user.AddressLine1) == false)
             {
@@ -200,7 +200,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         {
             var paragraphs = new List<Paragraph>();
 
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.Email, StandardDocumentStyleInformation.TableCellCenteredBoldStyleId));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.Email, StandardDocumentStyleInformation.TableCellBoldStyleId));
 
             if (string.IsNullOrWhiteSpace(user.AdditionalEmail) == false)
             {
@@ -219,7 +219,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         {
             var paragraphs = new List<Paragraph>();
 
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Phone {user.Phone}", StandardDocumentStyleInformation.TableCellCenteredBoldStyleId));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle($"Phone {user.Phone}", StandardDocumentStyleInformation.TableCellBoldStyleId));
 
             if (string.IsNullOrWhiteSpace(user.NsnDsn) == false)
             {
@@ -247,32 +247,32 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Name", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Name", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Rank / Title", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Rank / Title", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Nation", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Nation", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Service", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Service", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Organisation", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Organisation", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Email Address(es)", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Email Address(es)", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Phone / Fax", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Phone / Fax", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
             return headerRow;
         }

@@ -116,6 +116,11 @@
         public const int CommentLevelIndex = 0;
 
         /// <summary>
+        /// Identifier for the table header style.
+        /// </summary>
+        public const string TableHeaderStyleId = "TableHeaderStyle";
+
+        /// <summary>
         /// Identifier for the table header centered style.
         /// </summary>
         public const string TableHeaderCenteredStyleId = "TableHeaderCenteredStyle";
@@ -129,6 +134,11 @@
         /// Identifier for the table sub-header style.
         /// </summary>
         public const string TableSubHeaderStyleId = "TableSubHeaderStyle";
+
+        /// <summary>
+        /// Identifier for the table cell bold style.
+        /// </summary>
+        public const string TableCellBoldStyleId = "TableCellBoldStyle";
 
         /// <summary>
         /// Identifier for the table cell centered bold style.

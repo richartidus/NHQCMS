@@ -107,25 +107,25 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     actionItemRow.Append(
                         new TableCell(
                             GenerateActionItemLink(actionItem),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
 
                     // Description.
                     actionItemRow.Append(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreate(actionItem.Description),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
 
                     // Actionees.
                     actionItemRow.Append(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateActionees(actionItem), StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
 
                     // Exemptees.
                     actionItemRow.Append(
                         new TableCell(
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateExemptees(actionItem), StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
-                            WordprocessingTableHelper.GenerateBaseTableCellProperties()));
+                            WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
 
                     // Deadline.
                     var deadlineParagraphs = new List<Paragraph>
@@ -140,14 +140,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     actionItemRow.Append(
                         new TableCell(deadlineParagraphs)
                         {
-                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                            TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)
                         });
 
                     // Responses.
                     actionItemRow.Append(
                         new TableCell(GenerateResponses(meeting, actionItem))
                         {
-                            TableCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties()
+                            TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)
                         });
 
                     // Status.
@@ -166,7 +166,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                         actionItemState = recordActionItem.State;
                     }
 
-                    var statusCellProperties = WordprocessingTableHelper.GenerateBaseTableCellProperties();
+                    var statusCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center);
                     statusCellProperties.Append(new Shading()
                     {
                         Fill = actionItemState == AgendaItemElementState.Open ? "FFFF00" : "009900"
@@ -342,31 +342,31 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
             headerRow.Append(
                 new TableCell(
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId),
-                    WordprocessingTableHelper.GenerateTableHeaderCell()));
+                    WordprocessingTableHelper.GenerateTableHeaderCell(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Center)));
 
             return headerRow;
         }

@@ -51,9 +51,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             document.AppendStyle(CreateCommentStyle());
 
             // Table styles.
+            document.AppendStyle(CreateTableHeaderStyle());
             document.AppendStyle(CreateTableHeaderCenteredStyle());
             document.AppendStyle(CreateTableHeaderCenteredRedStyle());
             document.AppendStyle(CreateTableSubHeaderStyle());
+            document.AppendStyle(CreateTableCellBoldStyle());
             document.AppendStyle(CreateTableCellCenteredBoldStyle());
             document.AppendStyle(CreateTableCellCenteredStatusStyle());
         }
@@ -403,19 +405,39 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
         /// <summary>
+        /// Generates a <see cref="Style"/> for table header.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table header.</returns>
+        private Style CreateTableHeaderStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableHeaderStyleId,
+                "Table Header Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
         /// Generates a <see cref="Style"/> for table header centered.
         /// </summary>
         /// <returns>The <see cref="Style"/> for table header centered.</returns>
         private Style CreateTableHeaderCenteredStyle()
         {
             // Create the base style.
-            var tableHeaderStyle = CreateStyleHelper(
-                StandardDocumentStyleInformation.TableHeaderCenteredStyleId,
-                "Table Header Centered Style",
-                _defaultFont,
-                _defaultFontSize);
+            var tableHeaderStyle = CreateTableHeaderStyle();
 
-            // Set bold and center aligned.
+            // Set the style identifier/name.
+            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderCenteredStyleId;
+            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Centered Style" };
+            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderStyleId };
+
+            // Set center aligned.
             tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
             tableHeaderStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
 
@@ -468,20 +490,39 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
         /// <summary>
+        /// Generates a <see cref="Style"/> for table cell bold.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell bold.</returns>
+        private Style CreateTableCellBoldStyle()
+        {
+            // Create the base style.
+            var tableCellStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableCellBoldStyleId,
+                "Table Cell Bold Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold.
+            tableCellStyle.StyleRunProperties.AppendChild(new Bold());
+
+            return tableCellStyle;
+        }
+
+        /// <summary>
         /// Generates a <see cref="Style"/> for table cell centered bold.
         /// </summary>
         /// <returns>The <see cref="Style"/> for table cell centered bold.</returns>
         private Style CreateTableCellCenteredBoldStyle()
         {
             // Create the base style.
-            var tableCellStyle = CreateStyleHelper(
-                StandardDocumentStyleInformation.TableCellCenteredBoldStyleId,
-                "Table Cell Centered Bold Style",
-                _defaultFont,
-                _defaultFontSize);
+            var tableCellStyle = CreateTableCellBoldStyle();
 
-            // Set bold and center aligned.
-            tableCellStyle.StyleRunProperties.AppendChild(new Bold());
+            // Set the style identifier/name.
+            tableCellStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId;
+            tableCellStyle.StyleName = new StyleName() { Val = "Table Cell Centered Bold Style" };
+            tableCellStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellBoldStyleId };
+
+            // Set center aligned.
             tableCellStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
 
             return tableCellStyle;
