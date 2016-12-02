@@ -8,6 +8,20 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
     public static class WordprocessingMLHelper
     {
         /// <summary>
+        /// Creates a bookmark for hyperlinks at begining of paragraph.
+        /// </summary>
+        /// <param name="paragraph">The paragraph to insert the bookmark for.</param>
+        /// <param name="bookmarkName">The bookmark name to use.</param>
+        public static void AddBookmark(Paragraph paragraph, string bookmarkName)
+        {
+            var bookmarkStart = new BookmarkStart() { Id = bookmarkName, Name = bookmarkName };
+            var bookmarkEnd = new BookmarkEnd() { Id = bookmarkName };
+
+            paragraph.InsertAt(bookmarkStart, 0);
+            paragraph.InsertAfter(bookmarkEnd, bookmarkStart);
+        }
+
+        /// <summary>
         /// Generates an OpenXml Wordprocessing <see cref="Paragraph"/> with the provided text.
         /// </summary>
         /// <param name="paragraphText">The text to add to the <see cref="Paragraph"/>.</param>
