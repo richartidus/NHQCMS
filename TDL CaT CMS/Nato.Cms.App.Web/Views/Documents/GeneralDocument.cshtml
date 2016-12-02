@@ -65,7 +65,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.DateOfDocument, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.DateOfDocument)</p>
+                    <p class="form-control-static">@Model.DateOfDocument.ToString("yyyy-MM-dd")</p>
                 </div>
             </div>
 
