@@ -215,7 +215,7 @@ namespace Nato.Cms.Domain.Services
         {
             var latestRevision = document.GetLatestPublishedRevision();
 
-            var usersToNotify = GetUsersInGroup(latestRevision);
+            var usersToNotify = GetUsersInGroup(latestRevision.Meeting.Group);
 
             foreach (var userToNotify in usersToNotify)
             {
@@ -369,6 +369,10 @@ namespace Nato.Cms.Domain.Services
             {
                 notificationUsers = GetUsersToNotifyForCapabilityTeamDraft(draftRevision);
             }
+            else if (draftRevision.Document is GeneralDocument)
+            {
+                notificationUsers = GetUsersToNotifyForGeneralDocumentDraft(draftRevision);
+            }
             else if (draftRevision.Document is ImsDocument)
             {
                 notificationUsers = GetUsersToNotifyForImsDraft(draftRevision);
@@ -398,13 +402,34 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Gets an enumerable of users that need to be notified about changes to a <see cref="GeneralDocument"/>.
+        /// </summary>
+        /// <param name="revision">The revision to rerieve users for.</param>
+        /// <returns>IEnumerable of users to notify.</returns>
+        private IEnumerable<User> GetUsersToNotifyForGeneralDocumentDraft(Revision revision)
+        {
+            var document = revision.Document as GeneralDocument;
+            var draftusers = GetUsersInGroup(document.Group);
+
+            // Filter list down to only users with the same entity as the document's owner.
+            var draftUsers = draftusers.Where(
+                user =>
+                    user.GetParticipatingEntity().Id == revision.Document.Originator.Id).ToList();
+
+            // Add any draft collaborators on the document.
+            draftUsers.AddRange(GetDraftCollaborators(revision));
+
+            return draftUsers;
+        }
+
+        /// <summary>
         /// Gets an enumerable of users that need to be notified about changes to a Capability Team draft.
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
         private IEnumerable<User> GetUsersToNotifyForCapabilityTeamDraft(Revision draftRevision)
         {
-            var usersInGroup = GetUsersInGroup(draftRevision);
+            var usersInGroup = GetUsersInGroup(draftRevision.Meeting.Group);
 
             // Filter list down to only users with the same entity as the document's owner.
             var draftUsers = usersInGroup.Where(
@@ -437,14 +462,12 @@ namespace Nato.Cms.Domain.Services
             return usersInGroup;
         }
 
-        private IEnumerable<User> GetUsersInGroup(Revision draftRevision)
+        private IEnumerable<User> GetUsersInGroup(Group group)
         {
-            var associatedGroup = draftRevision.Meeting.Group;
-
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
             var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
                 account =>
-                    account.Group.Id == associatedGroup.Id
+                    account.Group.Id == group.Id
                     && account.Status == AccountStatus.Activated)
                 .Select(account => account.User).ToList();
 
