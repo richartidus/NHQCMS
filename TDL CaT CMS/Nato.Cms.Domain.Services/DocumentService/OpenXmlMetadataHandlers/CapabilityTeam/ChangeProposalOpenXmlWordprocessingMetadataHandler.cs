@@ -11,15 +11,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         : CapabilityTeamOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for a change proposal.
+        /// Initializes a new instance of the <see cref="ChangeProposalOpenXmlWordprocessingMetadataHandler"/> class.
         /// </summary>
+        /// <param name="documentStream">The stream for the document.</param>
+        /// <param name="sharePointFile">The sharepoint file for the document.</param>
         public ChangeProposalOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
             : base(documentStream, sharePointFile)
         {
         }
 
         /// <summary>
-        /// The ConfigurationItemVersion server property of the document.
+        /// Gets or sets the ConfigurationItemVersion server property of the document.
         /// </summary>
         public string ConfigurationItemVersion
         {
@@ -28,7 +30,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         }
 
         /// <summary>
-        /// The CoordinatedImplementation server property of the document.
+        /// Gets or sets a value indicating whether the CoordinatedImplementation server property of the document.
         /// </summary>
         public bool CoordinatedImplementation
         {
@@ -37,7 +39,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         }
 
         /// <summary>
-        /// The NatoEffectiveDate server property of the document.
+        /// Gets or sets the the NatoEffectiveDate server property of the document.
         /// </summary>
         public DateTime? NatoEffectiveDate
         {
@@ -57,7 +59,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         }
 
         /// <summary>
-        /// The NationalCode server property of the document.
+        /// Gets or sets the NationalCode server property of the document.
         /// </summary>
         public string NationalCode
         {
