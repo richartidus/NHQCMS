@@ -57,10 +57,10 @@
 
         meetingAttendanceTable = $("#attendance-list-table").DataTable({
             columns: [
-                    { data: "AttendeeName" },
-                    { data: "RankTitle", width: "10%"},
-                    { data: "Nation", width: "5%" },
-                    { data: "MilitaryService", width: "5%"},
+                    { data: "AttendeeName", render: renderMultilineData },
+                    { data: "RankTitle", render: renderMultilineData, width: "10%" },
+                    { data: "Nation", render: renderMultilineData, width: "5%" },
+                    { data: "MilitaryService", render: renderMultilineData, width: "5%" },
                     {
                         data: "Organisation", render: renderMultilineData, width: "25%"
                     },
@@ -143,6 +143,10 @@
     function renderMultilineData(data, type, row) {
         /// <summary>Render multi-line data, appending a html line break where needed.</summary>
 
-        return data.split("\r\n").join("<br/>");
+        var formattedRows = data.split("\r\n");
+        if (formattedRows.length > 0) {
+            formattedRows[0] = '<strong>' + formattedRows[0] + '</strong>';
+        }
+        return formattedRows.join("<br/>");
     }
 </script>

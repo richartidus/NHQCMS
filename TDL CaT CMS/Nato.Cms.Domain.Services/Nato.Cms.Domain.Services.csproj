@@ -311,6 +311,8 @@
     <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\Attendance\AttendanceDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\Attendance\AttendanceWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentNumberingStyler.cs" />
