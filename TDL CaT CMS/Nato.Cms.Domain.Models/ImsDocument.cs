@@ -13,36 +13,35 @@ namespace Nato.Cms.Domain.Models
     public abstract class ImsDocument : Document
     {
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="ImsDocument"/> class.
         /// </summary>
         protected ImsDocument()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ImsDocument"/> class.
         /// </summary>
-        /// <param name="originatingUser">User that created the document</param>
-        /// <param name="documentNumberBase">Immutable part of the document number</param>
-        /// <param name="originator">Originator of the document</param>
-        /// <param name="type">Type of document</param>
-        /// <param name="id">Id of the document</param>
-        /// <param name="targetSubstructure">Group document is being submitted to</param>
+        /// <param name="originatingUser">User that created the document.</param>
+        /// <param name="documentNumberBase">Immutable part of the document number.</param>
+        /// <param name="originator">Originator of the document.</param>
+        /// <param name="type">Type of document.</param>
+        /// <param name="group">Group of the document.</param>
+        /// <param name="id">Id of the document.</param>
         protected ImsDocument(
-            Group targetSubstructure,
+            Group group,
             User originatingUser,
             string documentNumberBase,
             DocumentOwner originator,
             DocumentType type,
             int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+            : base(documentNumberBase, originator, group, type, id)
         {
-            TargetSubstructure = targetSubstructure;
             OriginatingUser = originatingUser;
         }
 
         /// <summary>
-        /// Whether French translation is required
+        /// Gets or sets a value indicating whether French translation is required
         /// </summary>
         public bool FrenchTranslationRequired { get; set; }
 
@@ -52,37 +51,32 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<User> ActionOfficers { get; set; }
 
         /// <summary>
-        /// Date and time when comment or silence is due
+        /// Gets or sets the date and time when comment or silence is due
         /// </summary>
         public DateTime? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
-        /// Where an action sheet is required
+        /// Gets or sets a value indicating whether an action sheet is required
         /// </summary>
         public bool ActionSheetRequired { get; set; }
 
         /// <summary>
-        /// Remarks made by the originator
+        /// Gets or sets the remarks made by the originator
         /// </summary>
         public string Remarks { get; set; }
 
         /// <summary>
-        /// The whether the document requires actioning
+        /// Gets or sets the action type for the document.
         /// </summary>
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
-        /// Substructure element (e.g. C3 Board or Capability Panel) the document is has been submitted to
-        /// </summary>
-        public virtual Group TargetSubstructure { get; private set; }
-
-        /// <summary>
-        /// User that creating the document
+        /// Gets the user that creating the document.
         /// </summary>
         public virtual User OriginatingUser { get; private set; }
 
         /// <summary>
-        /// Addressee of the document
+        /// Gets or sets addressee of the document.
         /// </summary>
         public string Addressee { get; set; }
 
@@ -127,7 +121,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns></returns>
         public override Group SubmittedTo()
         {
-            return TargetSubstructure;
+            return Group;
         }
 
         /// <summary>

@@ -15,6 +15,11 @@ namespace Nato.Cms.Domain.Models.Interfaces
         DocumentOwner Originator { get; }
 
         /// <summary>
+        /// Gets the group of the document.
+        /// </summary>
+        Group Group { get; }
+
+        /// <summary>
         /// Gets or sets the title of the document.
         /// </summary>
         string Title { get; set; }

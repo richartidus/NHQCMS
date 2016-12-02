@@ -101,9 +101,9 @@
     <Compile Include="Migrations\201611301204317_AddRequiresMeeting.Designer.cs">
       <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201612011817503_AddedGeneralDocument.cs" />
-    <Compile Include="Migrations\201612011817503_AddedGeneralDocument.Designer.cs">
-      <DependentUpon>201612011817503_AddedGeneralDocument.cs</DependentUpon>
+    <Compile Include="Migrations\201612021653429_AddedGeneralDocument.cs" />
+    <Compile Include="Migrations\201612021653429_AddedGeneralDocument.Designer.cs">
+      <DependentUpon>201612021653429_AddedGeneralDocument.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -230,8 +230,8 @@
     <EmbeddedResource Include="Migrations\201611301204317_AddRequiresMeeting.resx">
       <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612011817503_AddedGeneralDocument.resx">
-      <DependentUpon>201612011817503_AddedGeneralDocument.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201612021653429_AddedGeneralDocument.resx">
+      <DependentUpon>201612021653429_AddedGeneralDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

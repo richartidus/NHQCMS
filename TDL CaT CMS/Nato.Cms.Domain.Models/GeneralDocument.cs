@@ -27,9 +27,8 @@ namespace Nato.Cms.Domain.Models
             DateTimeOffset date,
             Group group,
             int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+            : base(documentNumberBase, originator, group, type, id)
         {
-            Group = group;
             Date = date;
         }
 
@@ -46,11 +45,6 @@ namespace Nato.Cms.Domain.Models
         /// Gets the <see cref="PaperType"/> for the document.
         /// </summary>
         public override PaperType PaperType => PaperType.GeneralDocument;
-
-        /// <summary>
-        /// Gets or sets the <see cref="Group"/> for the document.
-        /// </summary>
-        public virtual Group Group { get; set; }
 
         /// <summary>
         /// Gets or sets the date of the document's creation.

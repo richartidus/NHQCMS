@@ -215,15 +215,12 @@ namespace Nato.Cms.Domain.Services
         {
             var latestRevision = document.GetLatestPublishedRevision();
 
-            var usersToNotify = GetUsersInGroup(latestRevision.Meeting.Group);
+            var usersToNotify = GetUsersInGroup(document.Group);
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = string.Format(
-                    "{0} has published '{1}' to the {2} group.",
-                    document.Originator.Name,
-                    document.DocumentNumber,
-                    latestRevision.Meeting.Group.Name);
+                var notificationMessage = $@"{document.Originator.Name} has published
+                    '{document.DocumentNumber}' to the {document.Group.Name} group.";
 
                 SendNotification(
                     userToNotify,

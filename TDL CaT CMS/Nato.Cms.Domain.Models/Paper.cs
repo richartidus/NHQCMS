@@ -18,13 +18,15 @@ namespace Nato.Cms.Domain.Models
         /// <param name="documentNumberBase">The number base of the document.</param>
         /// <param name="originator">Originator of paper.</param>
         /// <param name="type">Type of paper.</param>
+        /// <param name="group">Group of the paper.</param>
         /// <param name="id">Database id of paper.</param>
         public Paper(
             string documentNumberBase,
             DocumentOwner originator,
             PaperDocumentType type,
+            Group group,
             int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+            : base(documentNumberBase, originator, type, group, id)
         {
         }
 

@@ -221,7 +221,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _documentModel.Author.GetParticipatingEntity(),
                 paperType);
 
-            var informationPaper = new Paper(documentNumber, _documentModel.Author.GetParticipatingEntity(), paperType)
+            var informationPaper = new Paper(documentNumber, _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
             {
                 Title = _documentModel.Title
             };
@@ -421,7 +421,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 changeProposalDetails.Author.GetParticipatingEntity(),
                 changeProposalDetails.ConfigurationItem,
                 changeProposalNumber,
-                changeProposalType);
+                changeProposalType,
+                changeProposalDetails.Meeting.Group);
 
             changeProposal.NewRevision(
                 changeProposalDetails.Meeting,

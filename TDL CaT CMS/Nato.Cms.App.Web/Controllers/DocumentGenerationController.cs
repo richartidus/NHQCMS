@@ -1100,7 +1100,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                     model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
                 Title = model.Title,
-                TargetSubstructure = document.TargetSubstructure,
+                TargetSubstructure = document.Group,
                 CapabilityTeam = document.CapabilityTeam,
                 SubordinateGroup = document.SubordinateGroup,
                 SubType = model.SubType.Value,

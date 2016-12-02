@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>New comment sheet</returns>
         private static CommentSheet CreateCommentSheet()
         {
-            return new CommentSheet("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13", null, null);
+            return new CommentSheet("TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13", null, null, GroupModels.GetValidGroup());
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>New information paper</returns>
         private static Paper CreateInformationPaper()
         {
-            var newPaper = new Paper("TDL-GBR-M13-IP01", null, DocumentTypeModels.GetValidInformationPaperDocumentType()) { Title = "Test Document" };
+            var newPaper = new Paper("TDL-GBR-M13-IP01", null, DocumentTypeModels.GetValidInformationPaperDocumentType(), GroupModels.GetValidGroup()) { Title = "Test Document" };
             return newPaper;
         }
 
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>New change proposal document</returns>
         private static ChangeProposal CreateChangeProposal()
         {
-            return new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null);
+            return new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null, GroupModels.GetValidGroup());
         }
 
         /// <summary>
