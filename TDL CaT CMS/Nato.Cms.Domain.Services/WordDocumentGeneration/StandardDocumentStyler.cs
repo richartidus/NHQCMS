@@ -51,11 +51,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             document.AppendStyle(CreateCommentStyle());
 
             // Table styles.
-            document.AppendStyle(CreateTableHeaderStyle());
-            document.AppendStyle(CreateTableHeaderRedStyle());
+            document.AppendStyle(CreateTableHeaderCenteredStyle());
+            document.AppendStyle(CreateTableHeaderCenteredRedStyle());
             document.AppendStyle(CreateTableSubHeaderStyle());
-            document.AppendStyle(CreateTableCellBoldStyle());
-            document.AppendStyle(CreateTableCellStatusStyle());
+            document.AppendStyle(CreateTableCellCenteredBoldStyle());
+            document.AppendStyle(CreateTableCellCenteredStatusStyle());
         }
 
         /// <summary>
@@ -403,15 +403,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for table header.
+        /// Generates a <see cref="Style"/> for table header centered.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for table header.</returns>
-        private Style CreateTableHeaderStyle()
+        /// <returns>The <see cref="Style"/> for table header centered.</returns>
+        private Style CreateTableHeaderCenteredStyle()
         {
             // Create the base style.
             var tableHeaderStyle = CreateStyleHelper(
-                StandardDocumentStyleInformation.TableHeaderStyleId,
-                "Table Header Style",
+                StandardDocumentStyleInformation.TableHeaderCenteredStyleId,
+                "Table Header Centered Style",
                 _defaultFont,
                 _defaultFontSize);
 
@@ -426,15 +426,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// Generates a <see cref="Style"/> for table header.
         /// </summary>
         /// <returns>The <see cref="Style"/> for table header.</returns>
-        private Style CreateTableHeaderRedStyle()
+        private Style CreateTableHeaderCenteredRedStyle()
         {
             // Create the base style.
-            var tableHeaderStyle = CreateTableHeaderStyle();
+            var tableHeaderStyle = CreateTableHeaderCenteredStyle();
 
             // Set the style identifier/name.
-            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderRedStyleId;
-            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Red Style" };
-            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderStyleId };
+            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId;
+            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Centered Red Style" };
+            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderCenteredStyleId };
 
             // Set colour.
             tableHeaderStyle.StyleRunProperties.AppendChild(new Color() { Val = "FF0000" });
@@ -468,15 +468,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for table cell bold.
+        /// Generates a <see cref="Style"/> for table cell centered bold.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for table cell bold.</returns>
-        private Style CreateTableCellBoldStyle()
+        /// <returns>The <see cref="Style"/> for table cell centered bold.</returns>
+        private Style CreateTableCellCenteredBoldStyle()
         {
             // Create the base style.
             var tableCellStyle = CreateStyleHelper(
-                StandardDocumentStyleInformation.TableCellBoldStyleId,
-                "Table Cell Bold Style",
+                StandardDocumentStyleInformation.TableCellCenteredBoldStyleId,
+                "Table Cell Centered Bold Style",
                 _defaultFont,
                 _defaultFontSize);
 
@@ -488,18 +488,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for table cell status.
+        /// Generates a <see cref="Style"/> for table cell centered status.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for table cell status.</returns>
-        private Style CreateTableCellStatusStyle()
+        /// <returns>The <see cref="Style"/> for table cell centered status.</returns>
+        private Style CreateTableCellCenteredStatusStyle()
         {
             // Create the base style.
-            var tableCellStatusStyle = CreateTableCellBoldStyle();
+            var tableCellStatusStyle = CreateTableCellCenteredBoldStyle();
 
             // Set the style identifier/name.
-            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellStatusStyleId;
-            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Status Style" };
-            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellBoldStyleId };
+            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredStatusStyleId;
+            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Centered Status Style" };
+            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId };
 
             // Set caps and colour.
             tableCellStatusStyle.StyleRunProperties.AppendChild(new Caps());

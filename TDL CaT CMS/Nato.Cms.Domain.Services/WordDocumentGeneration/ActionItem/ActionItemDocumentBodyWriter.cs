@@ -118,23 +118,23 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     // Actionees.
                     actionItemRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateActionees(actionItem), StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateActionees(actionItem), StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
                             WordprocessingTableHelper.GenerateBaseTableCellProperties()));
 
                     // Exemptees.
                     actionItemRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateExemptees(actionItem), StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(GenerateExemptees(actionItem), StandardDocumentStyleInformation.TableCellCenteredBoldStyleId),
                             WordprocessingTableHelper.GenerateBaseTableCellProperties()));
 
                     // Deadline.
                     var deadlineParagraphs = new List<Paragraph>
                     {
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Deadline.ToString("dd-MMM-yyyy"), StandardDocumentStyleInformation.TableCellBoldStyleId)
+                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Deadline.ToString("dd-MMM-yyyy"), StandardDocumentStyleInformation.TableCellCenteredBoldStyleId)
                     };
                     if (actionItem.SilentProcedure)
                     {
-                        deadlineParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Silence Procedure", StandardDocumentStyleInformation.TableCellBoldStyleId));
+                        deadlineParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Silence Procedure", StandardDocumentStyleInformation.TableCellCenteredBoldStyleId));
                     }
 
                     actionItemRow.Append(
@@ -174,7 +174,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
                     actionItemRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItemState.ToString(), StandardDocumentStyleInformation.TableCellStatusStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItemState.ToString(), StandardDocumentStyleInformation.TableCellCenteredStatusStyleId),
                             statusCellProperties));
 
                     // Add row to table.
@@ -341,31 +341,31 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", StandardDocumentStyleInformation.TableHeaderRedStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("AI No", StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Action Item Description", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Actionees", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Exemptions", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Deadline", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", StandardDocumentStyleInformation.TableHeaderStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Responses Received", StandardDocumentStyleInformation.TableHeaderCenteredStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
             headerRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", StandardDocumentStyleInformation.TableHeaderRedStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("STATUS", StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId),
                     WordprocessingTableHelper.GenerateTableHeaderCell()));
 
             return headerRow;
