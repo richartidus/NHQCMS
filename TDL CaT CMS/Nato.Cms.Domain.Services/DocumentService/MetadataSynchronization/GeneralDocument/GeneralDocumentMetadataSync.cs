@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Gener
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
             SetMetadataProperty(
-                GeneralDocument.Date,
+                GeneralDocument.Date.Date,
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentDate);
         }
