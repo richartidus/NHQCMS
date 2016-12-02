@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -56,6 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumbers,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+
+            SetMetadataProperty(
+                Revision.ApprovedDate ?? DateTime.UtcNow,
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentDate);
 
             SyncMetadataProperty(
                 Ac322Document,

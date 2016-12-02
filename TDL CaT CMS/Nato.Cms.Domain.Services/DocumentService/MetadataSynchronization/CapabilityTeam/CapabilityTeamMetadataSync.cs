@@ -1,6 +1,7 @@
-﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
+﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.CapabilityTeam
 {
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         where TMetadataHandler : CapabilityTeamOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
-        /// Creates a metadata sync which updates the metadata shared by Capability Team documents.
+        /// Initializes a new instance of the <see cref="CapabilityTeamMetadataSync{TMetadataHandler}"/> class.
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
@@ -43,6 +44,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
                 group => group.DocumentPrefix,
                 openXml => openXml.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            SetMetadataProperty(
+                Revision.ApprovedDate ?? DateTime.UtcNow,
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentDate);
 
             SyncMetadataProperty(
                 meetingSubmittedTo,

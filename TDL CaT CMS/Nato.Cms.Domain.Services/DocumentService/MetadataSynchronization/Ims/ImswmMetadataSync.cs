@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 
@@ -38,6 +39,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+
+            SetMetadataProperty(
+                Revision.ApprovedDate ?? DateTime.UtcNow,
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentDate);
 
             SetMetadataPropertyIfNull(
                 "Insert silence procedure here...",

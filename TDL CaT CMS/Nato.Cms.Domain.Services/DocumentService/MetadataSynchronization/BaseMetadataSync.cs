@@ -69,11 +69,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
                     GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
                 SetMetadataProperty(
-                    Revision.ApprovedDate ?? DateTime.UtcNow,
-                    OpenXmlWordprocessingMetadataHandler,
-                    openXml => openXml.DocumentDate);
-
-                SetMetadataProperty(
                     GetReleasability(),
                     OpenXmlWordprocessingMetadataHandler,
                     openXml => openXml.Releasability);
