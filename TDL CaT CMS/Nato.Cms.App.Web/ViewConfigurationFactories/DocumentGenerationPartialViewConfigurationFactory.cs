@@ -102,13 +102,13 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case DocumentTypeRepository.Nhqc3sDocument:
                     result = NewNhqc3sDocumentViewModel();
                     break;
-                case DocumentTypeRepository.IMSWMDocument:
+                case DocumentTypeRepository.ImswmDocument:
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
                     break;
-                case DocumentTypeRepository.IMSMDocument:
+                case DocumentTypeRepository.ImsmDocument:
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
                     break;
-                case DocumentTypeRepository.MCMDocument:
+                case DocumentTypeRepository.McmDocument:
                     result = NewMcmDocument();
                     break;
                 default:

@@ -1,8 +1,10 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers;
+using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.GeneralDocumentMappers;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using File = Microsoft.SharePoint.Client.File;
 
@@ -25,53 +27,53 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
 
             switch (revision.Document.Type.Name)
             {
-                case "Working Paper":
+                case DocumentTypeRepository.WorkingPaper:
                     mapper = new PaperMetadataMapper<WorkingPaperContentType>(
                         revision,
                         new WorkingPaperContentType(sharePointFile));
                     break;
-                case "Information Paper":
+                case DocumentTypeRepository.InformationPaper:
                     mapper = new PaperMetadataMapper<InformationPaperContentType>(
                         revision,
                         new InformationPaperContentType(sharePointFile));
                     break;
-                case "Comment Sheet":
+                case DocumentTypeRepository.CommentSheet:
                     mapper = new PaperMetadataMapper<CommentSheetContentType>(
                         revision,
                         new CommentSheetContentType(sharePointFile));
                     break;
-                case "Document":
-                    mapper = new PaperMetadataMapper<DocumentPaperContentType>(
+                case DocumentTypeRepository.GeneralDocument:
+                    mapper = new GeneralDocumentMapper(
                         revision,
-                        new DocumentPaperContentType(sharePointFile));
+                        new GeneralDocumentContentType(sharePointFile));
                     break;
-                case "Presentation":
+                case DocumentTypeRepository.Presentation:
                     mapper = new PaperMetadataMapper<PresentationContentType>(
                         revision,
                         new PresentationContentType(sharePointFile));
                     break;
-                case "Change Proposal":
+                case DocumentTypeRepository.ChangeProposal:
                     mapper = new ChangeProposalMetadataMapper(revision, sharePointFile);
                     break;
-                case "AC/322":
+                case DocumentTypeRepository.Ac322Document:
                     mapper = Ac322SharePointMetadataMapperFactory.GetMapperforAc322Document(revision, sharePointFile);
                     break;
-                case "Action Sheet":
+                case DocumentTypeRepository.ActionSheet:
                     mapper = new ActionSheetMetadataMapper(revision, sharePointFile);
                     break;
-                case "MCM":
+                case DocumentTypeRepository.McmDocument:
                     mapper = new McmDocumentMetadataMapper(revision, sharePointFile);
                     break;
-                case "IMSWM":
+                case DocumentTypeRepository.ImswmDocument:
                     mapper = new ImswmDocumentMetadataMapper(revision, sharePointFile);
                     break;
-                case "IMSM":
+                case DocumentTypeRepository.ImsmDocument:
                     mapper = new ImsmDocumentMetadataMapper(revision, sharePointFile);
                     break;
-                case "NHQC3S":
+                case DocumentTypeRepository.Nhqc3sDocument:
                     mapper = new Nhqc3sDocumentMetadataMapper(revision, sharePointFile);
                     break;
-                case "IMSTAM":
+                case DocumentTypeRepository.ImstamDocument:
                     mapper = new ImstamDocumentMetadataMapper(revision, sharePointFile);
                     break;
                 default:

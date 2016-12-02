@@ -44,6 +44,11 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public const string Ac322Document = "AC/322";
 
         /// <summary>
+        /// Name of the Action Sheet document type in the database.
+        /// </summary>
+        public const string ActionSheet = "Action Sheet";
+
+        /// <summary>
         /// Name of the IMSTAM document type in the database.
         /// </summary>
         public const string ImstamDocument = "IMSTAM";
@@ -56,17 +61,17 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// Name of the IMSWM document type in the database.
         /// </summary>
-        public const string IMSWMDocument = "IMSWM";
+        public const string ImswmDocument = "IMSWM";
 
         /// <summary>
         /// Name of the IMSM document type in the database.
         /// </summary>
-        public const string IMSMDocument = "IMSM";
+        public const string ImsmDocument = "IMSM";
 
         /// <summary>
         /// Name of the MCM document type in the database.
         /// </summary>
-        public const string MCMDocument = "MCM";
+        public const string McmDocument = "MCM";
 
         /// <summary>
         /// Returns the document type for information paper documents
@@ -95,7 +100,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <returns>The document type.</returns>
         public static DocumentType GetGeneralDocumentType(this GenericRepository<DocumentType> repository)
         {
-            return repository.Get(type => type.Name == ChangeProposal).FirstOrDefault();
+            return repository.Get(type => type.Name == GeneralDocument).FirstOrDefault();
         }
 
         /// <summary>
@@ -172,7 +177,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetImswmDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == IMSWMDocument).FirstOrDefault();
+            return repository.Get(type => type.Name == ImswmDocument).FirstOrDefault();
         }
 
         /// <summary>
@@ -194,7 +199,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetImsmDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == IMSMDocument).FirstOrDefault();
+            return repository.Get(type => type.Name == ImsmDocument).FirstOrDefault();
         }
 
         /// <summary>
@@ -205,7 +210,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetMcmDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == MCMDocument).FirstOrDefault();
+            return repository.Get(type => type.Name == McmDocument).FirstOrDefault();
         }
     }
 }
