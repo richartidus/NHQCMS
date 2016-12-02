@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{agendaReference.AgendaAgendaItem.AgendaSectionHeader.Position}_{agendaReference.AgendaAgendaItem.Position} {agendaReference.AgendaAgendaItem.Name}";
 
                     var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{agendaReference.Revision.PublishedFile.FullFileName}";
-                    var fileUri = new Uri($"{fileLocationRelativeToDocument}#{agendaReference.Id}", UriKind.RelativeOrAbsolute);
+                    var fileUri = new Uri(fileLocationRelativeToDocument, UriKind.RelativeOrAbsolute);
                     var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                     // Update paragraph with hyperlink.

@@ -307,7 +307,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                         }
 
                         var fileLocationRelativeToDocument = $@"../../{referenceResponseLocation}/{response.Revision.PublishedFile.FullFileName}";
-                        var fileUri = new Uri($"{fileLocationRelativeToDocument}#{actionItem.Id}", UriKind.RelativeOrAbsolute);
+                        var fileUri = new Uri(fileLocationRelativeToDocument, UriKind.RelativeOrAbsolute);
                         var fileHyperlink = _wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                         // Update response name run with hyperlink.
