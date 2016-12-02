@@ -215,7 +215,7 @@ namespace Nato.Cms.Domain.Models
                         contentType = CommentSheetContentType.CONTENT_TYPE_ID;
                         break;
                     case "Document":
-                        contentType = DocumentPaperContentType.CONTENT_TYPE_ID;
+                        contentType = GeneralDocumentContentType.ContentTypeId;
                         break;
                     case "Presentation":
                         contentType = PresentationContentType.CONTENT_TYPE_ID;
