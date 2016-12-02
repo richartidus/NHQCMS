@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 
                     var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{reportReference.Revision.PublishedFile.FullFileName}";
                     var fileUri = new Uri($"{fileLocationRelativeToDocument}#{reportReference.Id}", UriKind.RelativeOrAbsolute);
-                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"rs{reportReference.Id.ToString()}");
+                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                     // Update paragraph with hyperlink.
                     referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(reportReference.Revision.DocumentNumberForRevision)))

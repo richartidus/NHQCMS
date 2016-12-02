@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 var documentName = $"{NumberOrdinal.Ordinal(recordActionItem.Meeting.Number)} {recordActionItem.Meeting.Group.Name} Meeting Action Item Status List.docx";
                 var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryActionItemStatusList}/{documentName}";
                 var fileUri = new Uri($"{fileLocationRelativeToDocument}#{recordActionItem.Id}", UriKind.RelativeOrAbsolute);
-                var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"ai{recordActionItem.Id.ToString()}");
+                var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                 // Update action item name run with hyperlink.
                 actionItemNameRun = new Hyperlink(new Run(new Text(actionItemName)))

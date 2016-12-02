@@ -107,24 +107,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         {
             var returnValue = default(Paragraph);
 
-            var id = default(string);
             var text = default(Text);
 
             if (m_commentSheetRevision != null)
             {
-                id = "cs" + m_commentSheet.Id.ToString();
                 text = new Text(m_commentSheetRevision.Document.DocumentNumber);
             }
             else
             {
-                id = "cp" + m_changeProposal.Id.ToString();
                 text = new Text(m_changeProposalRevision.Document.DocumentNumber);
             }
 
             string hyperlinkLocation = DetermineHyperlinkLocation();
 
             var fileUri = new Uri(string.Format("{0}", hyperlinkLocation), UriKind.RelativeOrAbsolute);
-            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true, id);
+            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true);
 
             var run = new Run();
             var runProperties = new RunProperties();

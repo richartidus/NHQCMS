@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
                     var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{agendaReference.Revision.PublishedFile.FullFileName}";
                     var fileUri = new Uri($"{fileLocationRelativeToDocument}#{agendaReference.Id}", UriKind.RelativeOrAbsolute);
-                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"rs{agendaReference.Id.ToString()}");
+                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                     // Update paragraph with hyperlink.
                     referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(agendaReference.Revision.DocumentNumberForRevision)))
