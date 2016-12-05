@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -292,6 +293,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult NewGeneralDocument(NewGeneralDocumentViewModel viewModel)
         {
             var result = default(ActionResult);
+            result = GetNewDocumentPartial(
+                        new NewDocumentPartialViewRequest()
+                        {
+                            DocumentTypeId = GetRepository<DocumentType>().GetGeneralDocumentType().Id,
+                            GroupId = viewModel.GroupId
+                        });
+            Response.StatusCode = 400;
+
             if (ModelState.IsValid)
             {
                 var generalDocumentModel = new NewGeneralDocumentModel
@@ -307,26 +316,24 @@ namespace Nato.Cms.App.Web.Controllers
                 };
 
                 var documentId = default(int);
-                if (viewModel.CreateTemplate)
+                try
                 {
-                    throw new NotImplementedException();
-                }
-                else
-                {
-                    documentId = _documentsService.CreateNewGeneralDocument(generalDocumentModel);
-                }
+                    if (viewModel.CreateTemplate)
+                    {
+                        throw new NotImplementedException();
+                    }
+                    else
+                    {
+                        documentId = _documentsService.CreateNewGeneralDocument(generalDocumentModel);
+                    }
 
-                result = PartialView("_RedirectToDocumentPartial", documentId);
-            }
-            else
-            {
-                result =
-                    GetNewDocumentPartial(
-                        new NewDocumentPartialViewRequest()
-                        {
-                            DocumentTypeId = GetRepository<DocumentType>().GetGeneralDocumentType().Id,
-                            GroupId = viewModel.GroupId
-                        });
+                    result = PartialView("_RedirectToDocumentPartial", documentId);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
             }
 
             return result;
