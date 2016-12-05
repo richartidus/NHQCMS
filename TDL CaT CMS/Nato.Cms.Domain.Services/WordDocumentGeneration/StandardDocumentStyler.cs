@@ -52,10 +52,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
             // Table styles.
             document.AppendStyle(CreateTableHeaderStyle());
-            document.AppendStyle(CreateTableHeaderRedStyle());
+            document.AppendStyle(CreateTableHeaderCenteredStyle());
+            document.AppendStyle(CreateTableHeaderCenteredRedStyle());
             document.AppendStyle(CreateTableSubHeaderStyle());
             document.AppendStyle(CreateTableCellBoldStyle());
-            document.AppendStyle(CreateTableCellStatusStyle());
+            document.AppendStyle(CreateTableCellCenteredBoldStyle());
+            document.AppendStyle(CreateTableCellCenteredStatusStyle());
         }
 
         /// <summary>
@@ -415,7 +417,27 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 _defaultFont,
                 _defaultFontSize);
 
-            // Set bold and center aligned.
+            // Set bold.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table header centered.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table header centered.</returns>
+        private Style CreateTableHeaderCenteredStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateTableHeaderStyle();
+
+            // Set the style identifier/name.
+            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderCenteredStyleId;
+            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Centered Style" };
+            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderStyleId };
+
+            // Set center aligned.
             tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
             tableHeaderStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
 
@@ -426,15 +448,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// Generates a <see cref="Style"/> for table header.
         /// </summary>
         /// <returns>The <see cref="Style"/> for table header.</returns>
-        private Style CreateTableHeaderRedStyle()
+        private Style CreateTableHeaderCenteredRedStyle()
         {
             // Create the base style.
-            var tableHeaderStyle = CreateTableHeaderStyle();
+            var tableHeaderStyle = CreateTableHeaderCenteredStyle();
 
             // Set the style identifier/name.
-            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderRedStyleId;
-            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Red Style" };
-            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderStyleId };
+            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId;
+            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Centered Red Style" };
+            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderCenteredStyleId };
 
             // Set colour.
             tableHeaderStyle.StyleRunProperties.AppendChild(new Color() { Val = "FF0000" });
@@ -480,26 +502,45 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 _defaultFont,
                 _defaultFontSize);
 
-            // Set bold and center aligned.
+            // Set bold.
             tableCellStyle.StyleRunProperties.AppendChild(new Bold());
+
+            return tableCellStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell centered bold.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell centered bold.</returns>
+        private Style CreateTableCellCenteredBoldStyle()
+        {
+            // Create the base style.
+            var tableCellStyle = CreateTableCellBoldStyle();
+
+            // Set the style identifier/name.
+            tableCellStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId;
+            tableCellStyle.StyleName = new StyleName() { Val = "Table Cell Centered Bold Style" };
+            tableCellStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellBoldStyleId };
+
+            // Set center aligned.
             tableCellStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
 
             return tableCellStyle;
         }
 
         /// <summary>
-        /// Generates a <see cref="Style"/> for table cell status.
+        /// Generates a <see cref="Style"/> for table cell centered status.
         /// </summary>
-        /// <returns>The <see cref="Style"/> for table cell status.</returns>
-        private Style CreateTableCellStatusStyle()
+        /// <returns>The <see cref="Style"/> for table cell centered status.</returns>
+        private Style CreateTableCellCenteredStatusStyle()
         {
             // Create the base style.
-            var tableCellStatusStyle = CreateTableCellBoldStyle();
+            var tableCellStatusStyle = CreateTableCellCenteredBoldStyle();
 
             // Set the style identifier/name.
-            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellStatusStyleId;
-            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Status Style" };
-            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellBoldStyleId };
+            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredStatusStyleId;
+            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Centered Status Style" };
+            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId };
 
             // Set caps and colour.
             tableCellStatusStyle.StyleRunProperties.AppendChild(new Caps());

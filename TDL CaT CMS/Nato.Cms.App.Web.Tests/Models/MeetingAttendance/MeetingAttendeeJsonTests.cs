@@ -41,7 +41,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 
             var json = new MeetingAttendeeJson(user);
 
-            Assert.AreEqual(user.DisplayName, json.AttendeeName);
+            Assert.IsTrue(json.AttendeeName.Contains(user.LastName));
+            Assert.IsTrue(json.AttendeeName.Contains(user.FirstName));
+            Assert.IsTrue(json.AttendeeName.Contains(user.Position));
         }
 
         /// <summary>
@@ -70,7 +72,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 
             var json = new MeetingAttendeeJson(user);
 
-            Assert.AreEqual("N/A", json.MilitaryService);
+            Assert.AreEqual("Civ", json.MilitaryService);
         }
 
         /// <summary>
