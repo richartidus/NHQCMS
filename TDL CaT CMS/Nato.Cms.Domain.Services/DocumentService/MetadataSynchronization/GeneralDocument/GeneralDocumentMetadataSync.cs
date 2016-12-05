@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using GeneralDoc = Nato.Cms.Domain.Models.GeneralDocument;
 
@@ -34,10 +36,44 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Gener
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
+            var groupSubmittedTo = Revision.Document.SubmittedTo();
+            var meetingSubmittedTo = Revision.Document.Group.Meetings.First();
+            var documentOriginator = Revision.Document.Originator;
+
             SetMetadataProperty(
                 GeneralDocument.Date.Date,
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentDate);
+
+            SyncMetadataProperty(
+                Revision,
+                revision => revision.DocumentNumberForRevision,
+                openXml => openXml.DocumentNumber,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            SyncMetadataProperty(
+                groupSubmittedTo,
+                group => group.DocumentPrefix,
+                openXml => openXml.Group,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            SyncMetadataProperty(
+                meetingSubmittedTo,
+                meeting => meeting.Number,
+                openXml => openXml.Meeting,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            SyncMetadataProperty(
+                documentOriginator,
+                originator => originator.Abbreviation,
+                openXml => openXml.Originator,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            SyncMetadataProperty(
+                Revision,
+                revision => revision.RevisionNumber,
+                openXml => openXml.Revision,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
         }
     }
 }
