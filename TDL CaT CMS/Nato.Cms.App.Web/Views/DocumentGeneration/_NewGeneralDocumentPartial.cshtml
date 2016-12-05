@@ -1,9 +1,22 @@
 ﻿@model Nato.Cms.App.Web.Models.NewDocument.NewGeneralDocumentViewModel
 
 <div id="createDocument">
-    @using (Ajax.BeginForm("NewGeneralDocument", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
+    @{
+        // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+        // event binding.
+        const string formId = "updateCalendarEventModalForm";
+
+        var ajaxOptions = new AjaxOptions
+        {
+            OnBegin = "onBeginFormAjax",
+            OnFailure = "onFailureFormAjax",
+            UpdateTargetId = "createDocument",
+            InsertionMode = InsertionMode.ReplaceWith
+        };
+    }
+    @using (Ajax.BeginForm("NewGeneralDocument", "DocumentGeneration", ajaxOptions, new { id = formId, @class = "form-horizontal" }))
     {
-        @Html.ValidationSummary(true, "Unable to create new General Document.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Unable to create new General Document.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.GroupId)
@@ -192,10 +205,17 @@
 
         }
 
-        function disableButton() {
-            /// <summary>Disables the button upon request send.</summary>
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
 
-            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
         }
 
         $(document).ready(function() {
