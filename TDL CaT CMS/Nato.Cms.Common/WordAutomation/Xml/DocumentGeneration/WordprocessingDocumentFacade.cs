@@ -185,14 +185,12 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// </summary>
         /// <param name="targetLocation">Target of hyperlink</param>
         /// <param name="isExternal">Is the target external to the word document</param>
-        /// <param name="hyperLinkID">Hyper Link ID</param>
         /// <returns>The hyperlink relationship made</returns>
         public HyperlinkRelationship AddHyperLinkRelationshipToDocument(
             Uri targetLocation,
-            bool isExternal,
-            string hyperLinkID)
+            bool isExternal)
         {
-            return m_wordMldocument.MainDocumentPart.AddHyperlinkRelationship(targetLocation, isExternal, hyperLinkID);
+            return m_wordMldocument.MainDocumentPart.AddHyperlinkRelationship(targetLocation, isExternal);
         }
 
         /// <summary> Writes the document to disk to the supplied location</summary>
