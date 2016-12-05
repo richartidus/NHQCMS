@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -241,6 +242,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentType = GetRepository<DocumentType>().GetGeneralDocumentType();
             var documentNumber = CreateGeneralDocumentNumber(newDocumentDetails);
+            ValidateDocumentNumberIsUnique(documentNumber);
 
             var generalDocument = new GeneralDocument(
                 documentNumber,
@@ -255,6 +257,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
             generalDocument.NewRevision(newDocumentDetails.Classification, newDocumentDetails.Releasability);
 
             return generalDocument;
+        }
+
+        /// <summary>
+        /// Ensures that the provided <see cref="Document.DocumentNumber"/> is unique, and does not exist
+        /// within the database.
+        /// </summary>
+        /// <param name="documentNumber">Document number for the <see cref="Document"/>.</param>
+        private void ValidateDocumentNumberIsUnique(string documentNumber)
+        {
+            var containsDocumentNumber = _unitOfWork.GetRepository<GeneralDocument>().Get().Where(generalDoc => generalDoc.DocumentNumber == documentNumber).Any();
+            if (containsDocumentNumber)
+            {
+                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{documentNumber}' already exists.");
+            }
         }
 
         /// <summary>
