@@ -512,6 +512,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.SubmittedTo());
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
+            ViewModel.CanEditDraft = _documentPermissionService.CanEditDraft(Document);
         }
 
         /// <summary>
