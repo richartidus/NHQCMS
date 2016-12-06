@@ -39,6 +39,23 @@
                             new { @class = "btn btn-default" })
             </td>
         </tr>
+        <tr>
+            <td>
+                @Html.DisplayFor(model => model.ViceChairpersonRole.Role)
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.ViceChairpersonRole.UserName)
+            </td>
+            <td class="text-right">
+                @Ajax.ModalLink(
+                            "Update",
+                            "Modify Additional Role",
+                            "UpdateAdditionalRoleModal",
+                            "AdditionalRoles",
+                            new { groupId = Model.GroupId, additionalRole = Model.ViceChairpersonRole.Role },
+                            new { @class = "btn btn-default" })
+            </td>
+        </tr>
     </tbody>
 </table>
 @section styles{
