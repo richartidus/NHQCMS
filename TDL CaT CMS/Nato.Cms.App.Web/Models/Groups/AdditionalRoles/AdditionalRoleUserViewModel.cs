@@ -17,10 +17,5 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// Gets or sets the name of the <see cref="User"/> that is currently selected.
         /// </summary>
         public string UserName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="AdditionalRole"/> that the user has selected.
-        /// </summary>
-        public AdditionalRole Role { get; set; }
     }
 }
