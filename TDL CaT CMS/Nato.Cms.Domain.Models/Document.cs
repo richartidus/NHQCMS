@@ -244,6 +244,12 @@ namespace Nato.Cms.Domain.Models
         public abstract Group SubmittedTo();
 
         /// <summary>
+        /// Check if the document can be revised
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
+        public abstract void CheckIsRevisable(Meeting meetingToBeRaisedAt);
+
+        /// <summary>
         /// Returns the revisions of this document that are publicly available.
         /// </summary>
         /// <returns>The revisions of this document that are publicly available.</returns>

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
@@ -120,6 +121,19 @@ namespace Nato.Cms.Domain.Models
             Revisions.Add(newRevision);
 
             return newRevision;
+        }
+
+        /// <summary>
+        /// Determine the that the document is revisable.
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">The meeting to determine if the document can be raised at.</param>
+        public override void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        {
+            if (HasDraftOrPending())
+            {
+                throw new CannotReviseDocumentException(
+                    "The document already has a document in the draft/pending process");
+            }
         }
 
         /// <summary>

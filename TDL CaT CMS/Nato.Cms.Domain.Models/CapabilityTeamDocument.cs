@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Models
         /// Check if the document can be revised
         /// </summary>
         /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
-        public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        public override void CheckIsRevisable(Meeting meetingToBeRaisedAt)
         {
             if (HasDraftOrPending())
             {

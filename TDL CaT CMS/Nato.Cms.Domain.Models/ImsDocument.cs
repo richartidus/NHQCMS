@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
@@ -122,6 +123,18 @@ namespace Nato.Cms.Domain.Models
         public override Group SubmittedTo()
         {
             return Group;
+        }
+
+        /// <summary>
+        /// Check that the document is revisable.
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting that the document is to be raised at.</param>
+        /// <exception cref="CannotReviseDocumentException">
+        /// Thrown when method is called, as IMS documents are not revisable.
+        /// </exception>
+        public override void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        {
+            throw new CannotReviseDocumentException("IMS documents cannot be revised.");
         }
 
         /// <summary>
