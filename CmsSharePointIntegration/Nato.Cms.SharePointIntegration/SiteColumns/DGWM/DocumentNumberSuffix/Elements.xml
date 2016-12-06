@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{a37fa18a-a0bc-4bfa-819b-4044dbd6a473}"
+       Name="DocumentNumberSuffix"
+       DisplayName="Document Number Suffix"
+       Type="Text"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>
