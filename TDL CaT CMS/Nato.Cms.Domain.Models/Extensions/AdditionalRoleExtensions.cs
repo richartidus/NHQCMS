@@ -22,6 +22,11 @@ namespace Nato.Cms.Domain.Models.Extensions
 
                     returnRole = PermissionRole.Chairperson;
                     break;
+
+                case AdditionalRole.ViceChairperson:
+
+                    returnRole = PermissionRole.ViceChairperson;
+                    break;
             }
 
             return returnRole;
