@@ -1207,6 +1207,7 @@
     <Content Include="Views\Group\ParticipantUsers.cshtml" />
     <Content Include="Views\AdditionalRoles\Index.cshtml" />
     <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleSingleUserModal.cshtml" />
+    <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleMultipleUserModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
