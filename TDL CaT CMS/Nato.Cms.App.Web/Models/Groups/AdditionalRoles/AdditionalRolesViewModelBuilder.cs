@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
@@ -56,7 +58,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
                 GroupId = _group.Id,
                 ChairpersonRole = GetSingleRoleViewModel(AdditionalRole.Chairperson),
                 ViceChairpersonRole = GetSingleRoleViewModel(AdditionalRole.ViceChairperson),
-                CoChairpersonRole = GetSingleRoleViewModel(AdditionalRole.CoChairperson)
+                CoChairpersonRoleUsers = GetMultipleRoleViewModel(AdditionalRole.CoChairperson)
             };
 
             return viewModel;
@@ -82,14 +84,30 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private AdditionalRoleUserViewModel GetSingleRoleViewModel(AdditionalRole role)
         {
             var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == role);
-            var chairpersonViewModel = new AdditionalRoleUserViewModel()
+            var viewModel = new AdditionalRoleUserViewModel()
             {
                 UserId = account?.User.Id,
-                Role = role,
                 UserName = account?.User.DisplayName
             };
 
-            return chairpersonViewModel;
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Constructs a view model containing multiple <see cref="AdditionalRole"/>s.
+        /// </summary>
+        /// <param name="role">Role to construct view model with.</param>
+        /// <returns>Constructed view model.</returns>
+        private IEnumerable<AdditionalRoleUserViewModel> GetMultipleRoleViewModel(AdditionalRole role)
+        {
+            var accounts = _group.Accounts.Where(searchAccount => searchAccount.AdditionalRole == role);
+            var viewModels = accounts.Select(account => new AdditionalRoleUserViewModel()
+            {
+                UserId = account?.User.Id,
+                UserName = account?.User.DisplayName
+            });
+
+            return viewModels;
         }
     }
 }
