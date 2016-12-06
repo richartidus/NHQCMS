@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <!-- Parent ContentType: DGWM Revision (Nato.Cms.SharePointIntegration\DgwmRevision) (0x0101002CB337AF6B7D4E628A727A3A36DB9ABD) -->
   <ContentType ID="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876" Name="AC322 Document" Group="NATO CMS Types - DGWM" Description="Represents a revision of an AC/322 document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
@@ -11,6 +11,7 @@
       <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
       <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
       <FieldRef ID="{fdda177b-11ba-424e-a491-4fe6f7e4e111}" DisplayName="Original Language" Required="TRUE" Name="OriginalLanguage" />
+      <FieldRef ID="{009cac83-fd41-4cda-84b0-abefea234206}" DisplayName="Silence Procedure" Required="FALSE" Name="SilenceProcedure" />
     </FieldRefs>
     <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/AC322.docx" />
   </ContentType>
