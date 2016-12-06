@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Feature xmlns="http://schemas.microsoft.com/sharepoint/">
   <UpgradeActions>
-    <VersionRange BeginVersion="0.0.0.0" EndVersion="9.9.9.9999">
+    <VersionRange BeginVersion="1.0.1.0" EndVersion="1.0.2.0">
       <CustomUpgradeAction Name="SetSilenceProcedureOptional" />
     </VersionRange>
   </UpgradeActions>
