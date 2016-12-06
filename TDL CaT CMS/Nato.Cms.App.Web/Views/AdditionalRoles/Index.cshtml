@@ -41,6 +41,23 @@
         </tr>
         <tr>
             <td>
+                @Html.DisplayFor(model => model.CoChairpersonRole.Role)
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.CoChairpersonRole.UserName)
+            </td>
+            <td class="text-right">
+                @Ajax.ModalLink(
+                            "Update",
+                            "Modify Additional Role",
+                            "UpdateAdditionalRoleModal",
+                            "AdditionalRoles",
+                            new { groupId = Model.GroupId, additionalRole = Model.CoChairpersonRole.Role },
+                            new { @class = "btn btn-default" })
+            </td>
+        </tr>
+        <tr>
+            <td>
                 @Html.DisplayFor(model => model.ViceChairpersonRole.Role)
             </td>
             <td>
