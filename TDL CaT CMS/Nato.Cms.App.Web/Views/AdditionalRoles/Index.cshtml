@@ -41,10 +41,17 @@
         </tr>
         <tr>
             <td>
-                @Html.DisplayFor(model => model.CoChairpersonRole.Role)
+                @Html.DisplayNameFor(model => model.CoChairpersonRoleUsers)
             </td>
             <td>
-                @Html.DisplayFor(model => model.CoChairpersonRole.UserName)
+                <ul class="basic-list">
+                    @foreach (var user in Model.CoChairpersonRoleUsers)
+                    {
+                        <li>
+                            @Html.DisplayFor(model => user.UserName)
+                        </li>
+                    }
+                </ul>
             </td>
             <td class="text-right">
                 @Ajax.ModalLink(
