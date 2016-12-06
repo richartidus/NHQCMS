@@ -282,8 +282,8 @@
     <Compile Include="Models\Groups\AdditionalRoles\AdditionalRolesViewModel.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\AdditionalRolesViewModelBuilder.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\AdditionalRoleUserViewModel.cs" />
-    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleViewModel.cs" />
-    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleViewModelBuilder.cs" />
+    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModel.cs" />
+    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModelBuilder.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />

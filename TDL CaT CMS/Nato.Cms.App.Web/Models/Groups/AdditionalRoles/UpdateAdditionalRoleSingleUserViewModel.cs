@@ -7,9 +7,10 @@ using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>.
+    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>
+    /// with a single <see cref="User"/>.
     /// </summary>
-    public class UpdateAdditionalRoleViewModel
+    public class UpdateAdditionalRoleSingleUserViewModel
     {
         /// <summary>
         /// Gets or sets the available <see cref="User"/> entities.
