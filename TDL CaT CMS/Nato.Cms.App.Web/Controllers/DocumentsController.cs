@@ -695,7 +695,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(id);
+                var documentBeingRevised = GetRepository<Document>().Get(id);
 
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
@@ -754,10 +754,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var documentBeingRevised = default(CapabilityTeamDocument);
+            var documentBeingRevised = default(Document);
             try
             {
-                documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(model.DocumentId);
+                documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
 
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
@@ -774,7 +774,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
-                documentRevisioner.NewRevisionAtCurrentMeeting(documentBeingRevised, classification, releasability, GetCurrentUser());
+                documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
             }
