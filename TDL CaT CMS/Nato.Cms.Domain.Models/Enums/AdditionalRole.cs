@@ -11,6 +11,11 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Indicates that the <see cref="Account"/> is a Chairperson for their group.
         /// </summary>
         [Display(Name = "Chairperson")]
-        Chairperson = 1
+        Chairperson = 1,
+
+        /// <summary>
+        /// Indicates that the <see cref="Account"/> is a Vice-Chairperson for their group.</summary>
+        [Display(Name = "Vice-Chairperson")]
+        ViceChairperson = 2
     }
 }

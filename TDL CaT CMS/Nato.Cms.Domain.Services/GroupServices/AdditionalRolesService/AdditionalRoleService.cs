@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Extensions;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -113,9 +114,23 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         private void ValidateUser(AccountAdditionalRole accountRole, Dictionary<string, string> modelErrors)
         {
             var user = accountRole.User;
-            if (user != null && accountRole.Group.IsActive(user) == false)
+            if (user != null)
             {
-                modelErrors.Add(nameof(User), "User does not have a valid account within the group.");
+                if (accountRole.Group.IsActive(user) == false)
+                {
+                    modelErrors.Add(nameof(User), "User does not have a valid account within the group.");
+                }
+
+                var otherRoleAccount = accountRole.Group.Accounts
+                    .FirstOrDefault(account => account.User.Id == user.Id
+                    && account.AdditionalRole.HasValue
+                    && account.AdditionalRole != accountRole.Role);
+
+                if (otherRoleAccount != null)
+                {
+                    var roleName = EnumHelper.GetValueDisplayName<AdditionalRole>(otherRoleAccount.AdditionalRole);
+                    modelErrors.Add(nameof(User), $"User is already associated to role '{roleName}'.");
+                }
             }
         }
     }
