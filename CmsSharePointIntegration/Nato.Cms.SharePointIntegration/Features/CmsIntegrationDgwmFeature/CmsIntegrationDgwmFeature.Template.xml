@@ -4,5 +4,8 @@
     <VersionRange BeginVersion="1.0.1.0" EndVersion="1.0.2.0">
       <CustomUpgradeAction Name="SetSilenceProcedureOptional" />
     </VersionRange>
+    <VersionRange BeginVersion="1.0.2.0" EndVersion="1.0.3.0">
+      <CustomUpgradeAction Name="AddSilenceProcedureToAc322" />
+    </VersionRange>
   </UpgradeActions>
 </Feature>
