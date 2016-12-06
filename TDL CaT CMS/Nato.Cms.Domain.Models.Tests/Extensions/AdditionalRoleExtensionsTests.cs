@@ -35,5 +35,18 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
 
             Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }
+
+        /// <summary>
+        /// Ensures that providing a <see cref="AdditionalRole.CoChairperson"/> returns
+        /// a <see cref="PermissionRole.Chairperson"/> role.
+        /// </summary>
+        [TestMethod]
+        public void AccountPermissionRole_GivenCoChairperson_ReturnsChairperson()
+        {
+            const PermissionRole expectedRole = PermissionRole.Chairperson;
+            var additionalRole = AdditionalRole.Chairperson;
+
+            Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
+        }
     }
 }
