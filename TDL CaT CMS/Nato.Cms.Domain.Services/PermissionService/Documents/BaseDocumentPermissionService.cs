@@ -279,7 +279,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var activeCollaborators = new List<Collaborator>();
 
-            var activeCollaboration = documentWithDraft.GetUnpublishedRevision().ActiveCollaboration;
+            var activeCollaboration = documentWithDraft.GetUnpublishedRevision()?.ActiveCollaboration;
             if (activeCollaboration != null)
             {
                 activeCollaborators = activeCollaboration.Collaborators.ToList();
