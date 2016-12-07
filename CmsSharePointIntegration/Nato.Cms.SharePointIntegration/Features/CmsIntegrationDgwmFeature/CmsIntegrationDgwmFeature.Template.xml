@@ -4,10 +4,10 @@
     <VersionRange BeginVersion="1.0.1.0" EndVersion="1.0.2.0">
       <CustomUpgradeAction Name="SetSilenceProcedureOptional" />
     </VersionRange>
-    <VersionRange BeginVersion="1.0.2.0" EndVersion="1.0.3.0">
+    <VersionRange BeginVersion="1.0.1.0" EndVersion="1.0.3.0">
       <CustomUpgradeAction Name="AddSilenceProcedureToAc322" />
     </VersionRange>
-    <VersionRange BeginVersion="1.0.3.0" EndVersion="1.0.4.0">
+    <VersionRange BeginVersion="1.0.1.0" EndVersion="1.0.4.0">
       <ApplyElementManifests>
         <ElementManifest Location="DocumentNumberSuffix\Elements.xml" />
       </ApplyElementManifests>
