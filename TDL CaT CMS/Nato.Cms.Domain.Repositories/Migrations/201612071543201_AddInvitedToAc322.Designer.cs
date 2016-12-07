@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201611251242040_AddInvitedToAc322"; }
+            get { return "201612071543201_AddInvitedToAc322"; }
         }
         
         string IMigrationMetadata.Source
