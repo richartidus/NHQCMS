@@ -98,12 +98,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// Gets or sets the InvitedDocumentNumberSuffix server property of the document.
+        /// Gets or sets the DocumentNumberSuffix server property of the document.
         /// </summary>
-        public string InvitedDocumentNumberSuffix
+        public string DocumentNumberSuffix
         {
-            get { return ServerProperties["InvitedDocumentNumberSuffix"]; }
-            set { ServerProperties["InvitedDocumentNumberSuffix"] = value; }
+            get { return ServerProperties["DocumentNumberSuffix"]; }
+            set { ServerProperties["DocumentNumberSuffix"] = value; }
         }
     }
 }

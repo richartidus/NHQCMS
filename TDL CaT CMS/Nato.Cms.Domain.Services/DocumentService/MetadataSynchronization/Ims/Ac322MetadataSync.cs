@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             SetMetadataProperty(
                 GetInvitedSuffix(),
                 OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.InvitedDocumentNumberSuffix);
+                openXml => openXml.DocumentNumberSuffix);
 
             SyncMetadataProperty(
                 Ac322Document,
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 
         /// <summary>
         /// Gets the string to use for
-        /// <see cref="Ac322OpenXmlWordprocessingMetadataHandler.InvitedDocumentNumberSuffix"/>.
+        /// <see cref="Ac322OpenXmlWordprocessingMetadataHandler.DocumentNumberSuffix"/>.
         /// </summary>
         /// <returns>" (INV)" if document involves invited nations. Blank string otherwise.</returns>
         private string GetInvitedSuffix()
