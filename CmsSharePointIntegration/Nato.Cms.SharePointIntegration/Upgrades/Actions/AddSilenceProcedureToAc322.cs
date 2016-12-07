@@ -12,8 +12,6 @@ namespace Nato.Cms.SharePointIntegration.Upgrades.Actions
     {
         public void Upgrade(SPFeatureReceiverProperties properties, IDictionary<string, string> parameters)
         {
-            Debugger.Launch();
-
             // Get the SharePoint site containing the feature that is being upgraded.
             var siteUpgradingFeature = properties.Feature.Parent as SPSite;
 
