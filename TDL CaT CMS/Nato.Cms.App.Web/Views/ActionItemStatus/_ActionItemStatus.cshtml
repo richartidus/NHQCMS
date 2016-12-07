@@ -1,17 +1,19 @@
 ﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
+
 @if (Model == null)
 {
-    <h2>Meeting Action Item Status List</h2>
-    <div class="alert alert-info" role="alert">No Meeting is currently open for this group.</div>
+    <h1>Meeting Action Item Status List</h1>
+
+    <div class="alert alert-info" role="alert">
+        No Meeting is currently open for this group.
+    </div>
 }
 else
 {
-    <h2>@Model.DocumentTitle</h2>
+    <h1>@Model.DocumentTitle</h1>
 
-    <br/>
-
-    if (!Model.ActionItems.Any())
+    if (Model.ActionItems.Any() == false)
     {
         <div class="alert alert-info" role="alert">No Action Items have been associated with this meeting.</div>
     }
@@ -19,25 +21,26 @@ else
     {
         <table class="table table-bordered">
             <thead>
-            <tr class="active">
-                <th class="col-md-1">AI No</th>
-                <th class="col-md-3">Action Item Description</th>
-                <th class="col-md-1">Actionees</th>
-                <th class="col-md-1">Exemptions</th>
-                <th class="col-md-1">Deadline</th>
-                <th class="col-md-3">Responses Received</th>
-                <th class="col-md-1">Action</th>
-                <th class="col-md-1">State</th>
-            </tr>
+                <tr class="active">
+                    <th class="col-md-1">AI No</th>
+                    <th class="col-md-3">Action Item Description</th>
+                    <th class="col-md-1">Actionees</th>
+                    <th class="col-md-1">Exemptions</th>
+                    <th class="col-md-1">Deadline</th>
+                    <th class="col-md-3">Responses Received</th>
+                    <th class="col-md-1">Action</th>
+                    <th class="col-md-1">STATUS</th>
+                </tr>
             </thead>
         </table>
     }
 
-    foreach (var meeting in Model.MeetingsWithOpenActionItems.OrderBy(m => m.Start))
+    foreach (var meeting in Model.MeetingsWithOpenActionItems.OrderBy(meeting => meeting.End))
     {
-        <h3>Meeting @meeting.Number Action Items</h3>
+        <h4>Meeting @meeting.Number Action Items</h4>
+
         <table class="table table-bordered">
-            @foreach (var actionItem in Model.ActionItems)
+            @foreach (var actionItem in Model.ActionItems.Where(actionItem => actionItem.MeetingRasiedAtId == meeting.Id))
             {
                 <tr>
                     <td class="col-md-1" id="@actionItem.FormattedNumber">
@@ -56,7 +59,7 @@ else
                             {
                                  foreach (var actionee in actionItem.IncludedActionees)
                                  {
-                                     if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
+                                     if (actionItem.IncludedActionees.Count() == 1 || actionee.Id == actionItem.IncludedActionees.Last().Id)
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
@@ -71,7 +74,7 @@ else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary">@actionee.Abbreviation,</span>
+                                             <span class="label label-primary">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
@@ -86,7 +89,7 @@ else
                         <strong>
                             @foreach (var actionee in actionItem.ExemptActionees)
                             {
-                                if (actionItem.ExemptActionees.Count() == 1 || actionee == actionItem.ExemptActionees.Last())
+                                if (actionItem.ExemptActionees.Count() == 1 || actionee.Id == actionItem.ExemptActionees.Last().Id)
                                 {
                                     if (Model.ParticipatingEntity == actionee.Abbreviation)
                                     {
@@ -101,7 +104,7 @@ else
                                 {
                                     if (Model.ParticipatingEntity == actionee.Abbreviation)
                                     {
-                                        <span class="label label-danger">@actionee.Abbreviation,</span>
+                                        <span class="label label-danger">@actionee.Abbreviation</span>
                                     }
                                     else
                                     {
@@ -114,13 +117,14 @@ else
                     <td class="col-md-1 text-center">
                         <strong>
                             @Html.DisplayFor(model => actionItem.Deadline)
-
-                            @if (actionItem.SilentProcedure)
-                            {
-                                <br />
-                                <span>Silence Procedure</span>
-                            }
                         </strong>
+
+                        @if (actionItem.SilentProcedure)
+                        {
+                            <div>
+                                <strong>Silence Procedure</strong>
+                            </div>
+                        }
                     </td>
                     <td class="col-md-3">
                          @{Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatusResponses.cshtml", actionItem);}
@@ -137,13 +141,13 @@ else
                     @if (actionItem.State == AgendaItemElementState.Open)
                     {
                         <td class="col-md-1 text-center warning">
-                            <strong class="alert-warning">Open</strong>
+                            <strong class="alert-warning">OPEN</strong>
                         </td>
                     }
                     else if(actionItem.State == AgendaItemElementState.Closed)
                     {
                         <td class="col-md-1 text-center success">
-                            <strong class="alert-success">Closed</strong>
+                            <strong class="alert-success">CLOSED</strong>
                         </td>
                     }
 

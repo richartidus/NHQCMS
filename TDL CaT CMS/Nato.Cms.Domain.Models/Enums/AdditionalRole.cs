@@ -1,0 +1,16 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.Domain.Models.Enums
+{
+    /// <summary>
+    /// The possible additional roles an <see cref="Account"/> can have in a group.
+    /// </summary>
+    public enum AdditionalRole
+    {
+        /// <summary>
+        /// Indicates that the <see cref="Account"/> is a Chairperson for their group.
+        /// </summary>
+        [Display(Name = "Chairperson")]
+        Chairperson = 1
+    }
+}

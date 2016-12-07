@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
@@ -269,6 +270,17 @@ namespace DocumentMigrationTool.SharePointHelpers
 
             var publishedFile = StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
+
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, publishedFile, null);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+            catch (MetadataSyncException exception)
+            {
+                m_logger.Warn(exception.Message);
+            }
 
             draftRevision.PublishedFile = new File(
                 draftRevision.DraftFile.Name,

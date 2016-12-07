@@ -126,7 +126,7 @@
 
 </div>
 
-@if (Model.Draft != null)
+@if (Model.Draft != null && Model.CanEditDraft)
 {
     <div id="ac322ReferencePanel" class="panel panel-primary">
         @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
@@ -139,8 +139,6 @@
     <div id="ac322EnclosurePanel" class="panel panel-primary">
         @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
     </div>
-
-    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 else
 {
@@ -227,6 +225,11 @@ else
             }
         </div>
     </div>
+}
+
+@if (Model.Draft != null)
+{
+    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
 @if (Model.CollaborationSummary != null)

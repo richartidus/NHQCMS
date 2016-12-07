@@ -47,6 +47,12 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Indicates that the <see cref="Permission"/> is for a User (Industry) account.
         /// </summary>
         [Display(Name = "Industry")]
-        Industry = 6
+        Industry = 6,
+
+        /// <summary>
+        /// Indicates that the <see cref="Permission"/> is for a Chairman account.
+        /// </summary>
+        [Display(Name = "Chairperson")]
+        Chairperson = 7
     }
 }

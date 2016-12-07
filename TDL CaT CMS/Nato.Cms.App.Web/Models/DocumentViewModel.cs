@@ -78,6 +78,11 @@ namespace Nato.Cms.App.Web.Models
         public bool CanEditMetaData { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the current user can edit the draft.
+        /// </summary>
+        public bool CanEditDraft { get; set; }
+
+        /// <summary>
         /// Gets or sets the summary of the collaboration.
         /// </summary>
         public CollaborationSummaryViewModel CollaborationSummary { get; set; }

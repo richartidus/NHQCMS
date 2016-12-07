@@ -156,7 +156,7 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/AjaxPanel.js"));
 
             bundles.Add(
-                new StyleBundle("~/Content/Calendar").IncludeWithCssRewriteUrlTransform(
+                new StyleBundle("~/bundles/CalendarStyles").IncludeWithCssRewriteUrlTransform(
                     "~/Content/Calendar/calendar-events.css",
                     "~/Scripts/FullCalendar/fullcalendar.min.css",
                     "~/Scripts/FullCalendar/lib/cupertino/jquery-ui.min.css"));

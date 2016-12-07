@@ -60,7 +60,7 @@
             }
         };
 
-        if (options.isNato) {
+        if (options.isNato === 'True') {
             calendarOptions.customButtons.createEventBtn = {
                 text: 'New Event',
                 click: function () {

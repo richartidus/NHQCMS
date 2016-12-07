@@ -11,13 +11,31 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
     internal class StandardDocumentStyler : IDocumentStyler
     {
         /// <summary>
+        /// Default font.
+        /// </summary>
+        private string _defaultFont = "Arial";
+
+        /// <summary>
+        /// Default font size.
+        /// </summary>
+        private string _defaultFontSize = "24";
+
+        /// <summary>
         /// Appends the <see cref="Style"/>s to the document.
         /// </summary>
-        /// <param name="document">The document to append <see cref="Style"/>s to.</param>
-        public virtual void AppendStylesToDocument(WordprocessingDocumentFacade document)
+        /// <param name="document">The document to append <see cref="Style"/>s to.</param
+        /// <param name="defaultFont">The default font.</param>
+        /// <param name="defaultFontSize">The default font size.</param>
+        public virtual void AppendStylesToDocument(WordprocessingDocumentFacade document, string defaultFont = "Arial", string defaultFontSize = "24")
         {
+            _defaultFont = defaultFont;
+            _defaultFontSize = defaultFontSize;
+
             document.AppendDocumentDefaultStyle(CreateDocumentDefaultStyle());
             document.AppendStyle(CreateTitleStyle());
+            document.AppendStyle(CreateTitleHeaderStyle());
+
+            // Agenda/Record styles.
             document.AppendStyle(CreateSectionHeaderStyle());
             document.AppendStyle(CreateAgendaItemStyle());
             document.AppendStyle(CreateReferenceTitleStyle());
@@ -31,6 +49,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             document.AppendStyle(CreateActionItemDetailStyle());
             document.AppendStyle(CreateActionItemDetailBoldStyle());
             document.AppendStyle(CreateCommentStyle());
+
+            // Table styles.
+            document.AppendStyle(CreateTableHeaderStyle());
+            document.AppendStyle(CreateTableHeaderCenteredStyle());
+            document.AppendStyle(CreateTableHeaderCenteredRedStyle());
+            document.AppendStyle(CreateTableSubHeaderStyle());
+            document.AppendStyle(CreateTableCellBoldStyle());
+            document.AppendStyle(CreateTableCellCenteredBoldStyle());
+            document.AppendStyle(CreateTableCellCenteredStatusStyle());
         }
 
         /// <summary>
@@ -43,8 +70,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
             // Create base font style.
             var baseRunStyle = new RunPropertiesBaseStyle();
-            baseRunStyle.FontSize = new FontSize() { Val = "24" };
-            baseRunStyle.RunFonts = new RunFonts() { Ascii = "Arial" };
+            baseRunStyle.FontSize = new FontSize() { Val = _defaultFontSize };
+            baseRunStyle.RunFonts = new RunFonts() { Ascii = _defaultFont };
 
             // Set base font style.
             var runDefaults = new RunPropertiesDefault();
@@ -72,14 +99,39 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var titleStyle = CreateStyleHelper(
                 StandardDocumentStyleInformation.TitleStyleId,
                 "Title Style",
-                "Arial",
-                "24");
+                _defaultFont,
+                _defaultFontSize);
 
             // Set bold.
             titleStyle.StyleRunProperties.AppendChild(new Bold());
 
             // Set center aligned.
             titleStyle.StyleParagraphProperties.Justification = new Justification { Val = JustificationValues.Center };
+
+            return titleStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for header title.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for header title.</returns>
+        private Style CreateTitleHeaderStyle()
+        {
+            // Create the base style.
+            var titleStyle = CreateTitleStyle();
+
+            // Set the style identifier/name.
+            titleStyle.StyleId = StandardDocumentStyleInformation.TitleHeaderStyleId;
+            titleStyle.StyleName = new StyleName() { Val = "Title Large Style" };
+            titleStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TitleStyleId };
+
+            // Set the font size and line spacing.
+            titleStyle.StyleRunProperties.FontSize = new FontSize() { Val = "36" };
+            titleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            {
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(0.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(12.0))
+            });
 
             return titleStyle;
         }
@@ -95,8 +147,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 StandardDocumentStyleInformation.SectionHeaderLevelIndex,
                 StandardDocumentStyleInformation.SectionHeaderStyleId,
                 "Section Header Style",
-                "Arial",
-                "24",
+                _defaultFont,
+                _defaultFontSize,
                 1.25,
                 WordprocessingMLHelper.PointToCentimetre(18.0),
                 WordprocessingMLHelper.PointToCentimetre(6.0));
@@ -115,8 +167,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 StandardDocumentStyleInformation.AgendaItemLevelIndex,
                 StandardDocumentStyleInformation.AgendaItemStyleId,
                 "Agenda Item Style",
-                "Arial",
-                "24",
+                _defaultFont,
+                _defaultFontSize,
                 1.25,
                 WordprocessingMLHelper.PointToCentimetre(14.15),
                 WordprocessingMLHelper.PointToCentimetre(2.8));
@@ -134,8 +186,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var referenceTitleStyle = CreateStyleHelper(
                 StandardDocumentStyleInformation.ReferenceTitleStyleId,
                 "Reference Title Style",
-                "Arial",
-                "24");
+                _defaultFont,
+                _defaultFontSize);
 
             // Set the line spacing.
             referenceTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
@@ -160,8 +212,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 StandardDocumentStyleInformation.ReferenceLevelIndex,
                 styleIdentifier,
                 styleName,
-                "Arial",
-                "24",
+                _defaultFont,
+                _defaultFontSize,
                 1.25,
                 WordprocessingMLHelper.PointToCentimetre(2.8),
                 WordprocessingMLHelper.PointToCentimetre(2.8));
@@ -226,8 +278,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var actionTitleStyle = CreateStyleHelper(
                 StandardDocumentStyleInformation.ActionTitleStyleId,
                 "Action Title Style",
-                "Arial",
-                "24");
+                _defaultFont,
+                _defaultFontSize);
 
             // Set the line spacing.
             actionTitleStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
@@ -252,8 +304,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 StandardDocumentStyleInformation.ActionLevelIndex,
                 styleIdentifier,
                 styleName,
-                "Arial",
-                "24",
+                _defaultFont,
+                _defaultFontSize,
                 1.25,
                 WordprocessingMLHelper.PointToCentimetre(6.0),
                 WordprocessingMLHelper.PointToCentimetre(6.0));
@@ -293,8 +345,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var actionItemDetailStyle = CreateStyleHelper(
                 styleIdentifier,
                 styleName,
-                "Arial",
-                "24");
+                _defaultFont,
+                _defaultFontSize);
 
             // Set the line indent.
             actionItemDetailStyle.StyleParagraphProperties.AppendChild(new Indentation
@@ -344,12 +396,157 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 StandardDocumentStyleInformation.CommentLevelIndex,
                 StandardDocumentStyleInformation.CommentStyleId,
                 "Comment Style",
-                "Arial",
-                "24",
+                _defaultFont,
+                _defaultFontSize,
                 1.25,
                 WordprocessingMLHelper.PointToCentimetre(6.0),
                 WordprocessingMLHelper.PointToCentimetre(0.0));
             return commentStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table header.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table header.</returns>
+        private Style CreateTableHeaderStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableHeaderStyleId,
+                "Table Header Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table header centered.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table header centered.</returns>
+        private Style CreateTableHeaderCenteredStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateTableHeaderStyle();
+
+            // Set the style identifier/name.
+            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderCenteredStyleId;
+            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Centered Style" };
+            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderStyleId };
+
+            // Set center aligned.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+            tableHeaderStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table header.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table header.</returns>
+        private Style CreateTableHeaderCenteredRedStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateTableHeaderCenteredStyle();
+
+            // Set the style identifier/name.
+            tableHeaderStyle.StyleId = StandardDocumentStyleInformation.TableHeaderCenteredRedStyleId;
+            tableHeaderStyle.StyleName = new StyleName() { Val = "Table Header Centered Red Style" };
+            tableHeaderStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableHeaderCenteredStyleId };
+
+            // Set colour.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Color() { Val = "FF0000" });
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table sub-header.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table sub-header.</returns>
+        private Style CreateTableSubHeaderStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableSubHeaderStyleId,
+                "Table Sub-Header Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold, colour and center aligned.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Color() { Val = "CCCCCC" });
+            tableHeaderStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            {
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(10.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(8.0))
+            });
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell bold.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell bold.</returns>
+        private Style CreateTableCellBoldStyle()
+        {
+            // Create the base style.
+            var tableCellStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableCellBoldStyleId,
+                "Table Cell Bold Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold.
+            tableCellStyle.StyleRunProperties.AppendChild(new Bold());
+
+            return tableCellStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell centered bold.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell centered bold.</returns>
+        private Style CreateTableCellCenteredBoldStyle()
+        {
+            // Create the base style.
+            var tableCellStyle = CreateTableCellBoldStyle();
+
+            // Set the style identifier/name.
+            tableCellStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId;
+            tableCellStyle.StyleName = new StyleName() { Val = "Table Cell Centered Bold Style" };
+            tableCellStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellBoldStyleId };
+
+            // Set center aligned.
+            tableCellStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
+
+            return tableCellStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell centered status.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell centered status.</returns>
+        private Style CreateTableCellCenteredStatusStyle()
+        {
+            // Create the base style.
+            var tableCellStatusStyle = CreateTableCellCenteredBoldStyle();
+
+            // Set the style identifier/name.
+            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredStatusStyleId;
+            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Centered Status Style" };
+            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId };
+
+            // Set caps and colour.
+            tableCellStatusStyle.StyleRunProperties.AppendChild(new Caps());
+            tableCellStatusStyle.StyleRunProperties.AppendChild(new Color() { Val = "FF0000" });
+
+            return tableCellStatusStyle;
         }
 
         /// <summary>

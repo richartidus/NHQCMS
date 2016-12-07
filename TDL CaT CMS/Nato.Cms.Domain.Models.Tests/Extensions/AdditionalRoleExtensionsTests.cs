@@ -1,0 +1,26 @@
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
+
+namespace Nato.Cms.Domain.Models.Tests.Extensions
+{
+    /// <summary>
+    /// Tests for the <see cref="AdditionalRoleExtensions"/> class.
+    /// </summary>
+    [TestClass]
+    public class AdditionalRoleExtensionsTests
+    {
+        /// <summary>
+        /// Ensures that providing a <see cref="AdditionalRole.Chairperson"/> returns
+        /// a <see cref="PermissionRole.Chairperson"/>.
+        /// </summary>
+        [TestMethod]
+        public void AccountPermissionRole_GivenChairperson_ReturnsChairperson()
+        {
+            const PermissionRole expectedRole = PermissionRole.Chairperson;
+            var additionalRole = AdditionalRole.Chairperson;
+
+            Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
+        }
+    }
+}

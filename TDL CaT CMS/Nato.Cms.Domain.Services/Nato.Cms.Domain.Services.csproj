@@ -242,6 +242,8 @@
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
     <Compile Include="EntityServices\GroupService.cs" />
+    <Compile Include="GroupServices\AdditionalRolesService\AccountAdditionalRole.cs" />
+    <Compile Include="GroupServices\AdditionalRolesService\AdditionalRoleService.cs" />
     <Compile Include="ICollaborationMailSender.cs" />
     <Compile Include="ImsHeaderLogoService\FileSystem.cs" />
     <Compile Include="ImsHeaderLogoService\IFileSystem.cs" />
@@ -308,12 +310,9 @@
     <Compile Include="UserService\PasswordValidationService.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemResponseWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemReferenceWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\StandardActionItemResponseWriter.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItem\AiStatusListWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\ActionItem\ActionItemWordDocument.cs" />
+    <Compile Include="WordDocumentGeneration\Attendance\AttendanceDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\Attendance\AttendanceWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentNumberingStyler.cs" />

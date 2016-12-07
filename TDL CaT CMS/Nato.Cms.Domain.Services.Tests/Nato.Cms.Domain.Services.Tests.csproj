@@ -133,6 +133,7 @@
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
     <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="EntityServices\Voting\RevisionVotingPeriodLinkServiceTests.cs" />
+    <Compile Include="GroupServices\AdditionalRolesService\AdditionalRoleServiceTests.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\Extensions\MeetingAttendanceStatusExtensionsTests.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceServicesTests.cs" />
     <Compile Include="MockModels\CalendarEventModels.cs" />

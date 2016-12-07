@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.Groups.Participants.ParticipantsUserViewModel>
+
+<div class="row-fluid">
+    <table class="table table-middle table-hover sortable-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Nation)</th>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.GroupPosition)</th>
+                <th>@Html.DisplayNameFor(model => model.PermissionRole)</th>
+                <th>@Html.DisplayNameFor(model => model.Email)</th>
+                <th>@Html.DisplayNameFor(model => model.Phone)</th>
+                <th>@Html.DisplayNameFor(model => model.Organisation)</th>
+                <th>@Html.DisplayNameFor(model => model.Position)</th>
+                @if ((bool)TempData["AllowMoreUserDetails"])
+            {
+                    <th class="dt-no-sort"></th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nation</td>
+                    <td>@item.Status</td>
+                    <td>@item.Name</td>
+                    <td>@item.GroupPosition</td>
+                    <td>@item.PermissionRole</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Organisation</td>
+                    <td>@item.Position</td>
+                    @if ((bool)TempData["AllowMoreUserDetails"])
+                    {
+                        <td class="text-right">
+                            @Html.ActionLink(
+                                "Permissions",
+                                "AccountMatrix",
+                                "Permission",
+                                new { id = item.AccountId },
+                                new { @class = "btn btn-sm btn-default" })
+
+                            @Html.ActionLink(
+                                "Delete",
+                                "Delete",
+                                "Account",
+                                new { id = item.AccountId },
+                                new { @class = "btn btn-sm btn-warning" })
+
+                            @Html.ActionLink(
+                                "Details",
+                                "Details",
+                                "User",
+                                new { id = item.UserId },
+                                new { @class = "btn btn-sm btn-info" })
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
