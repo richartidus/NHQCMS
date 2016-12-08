@@ -54,7 +54,8 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             var viewModel = new AdditionalRolesViewModel()
             {
                 GroupId = _group.Id,
-                ChairpersonRole = GetChairPersonRoleViewModel(),
+                ChairpersonRole = GetSingleRoleViewModel(AdditionalRole.Chairperson),
+                ViceChairpersonRole = GetSingleRoleViewModel(AdditionalRole.ViceChairperson)
             };
 
             return viewModel;
@@ -73,16 +74,17 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Retrieve the viewmodel for associating a <see cref="AdditionalRole.Chairperson"/> to a <see cref="Group"/>.
+        /// Construct a view model representing a single <see cref="AdditionalRole"/>.
         /// </summary>
-        /// <returns>View model for associating a <see cref="AdditionalRole.Chairperson"/> to a <see cref="Group"/>.</returns>
-        private AdditionalRoleUserViewModel GetChairPersonRoleViewModel()
+        /// <param name="role">Role to construct view model with.</param>
+        /// <returns>Constructed view model.</returns>
+        private AdditionalRoleUserViewModel GetSingleRoleViewModel(AdditionalRole role)
         {
-            var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == AdditionalRole.Chairperson);
+            var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == role);
             var chairpersonViewModel = new AdditionalRoleUserViewModel()
             {
                 UserId = account?.User.Id,
-                Role = AdditionalRole.Chairperson,
+                Role = role,
                 UserName = account?.User.DisplayName
             };
 

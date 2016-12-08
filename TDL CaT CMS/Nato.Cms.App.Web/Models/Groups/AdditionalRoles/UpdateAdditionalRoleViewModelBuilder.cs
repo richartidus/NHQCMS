@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private SelectList GetAvailableUsers()
         {
             var users = _group.Accounts
-                .Where(account => account.Status == AccountStatus.Activated)
+                .Where(account => account.Status == AccountStatus.Activated && (account.AdditionalRole == _additionalRole || account.AdditionalRole.HasValue == false))
                 .Select(account => new { Id = account.User.Id, Name = account.User.DisplayName });
 
             return new SelectList(users, "Id", "Name");
