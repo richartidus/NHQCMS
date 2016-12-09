@@ -27,6 +27,6 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// Gets or sets the selected users for the <see cref="AdditionalRole"/>.
         /// </summary>
         [DisplayName("Included Users")]
-        public PeoplePickerViewModel IncludedUsers { get; set; }
+        public PeoplePickerViewModel IncludedUsers { get; set; } = new PeoplePickerViewModel();
     }
 }
