@@ -137,11 +137,10 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Correctly formatted string (or empty string if null).</returns>
         /// <remarks>
         /// Example format:
-        /// SILENCE PROCEDURE
-        /// EXPIRES AT 1200 HRS,
-        /// TUE 24 JUL 13
+        /// Silence Procedure ends:
+        /// 24 Jul 2013 12:00
         /// </remarks>
-        public string FormattedAction()
+        public virtual string FormattedAction()
         {
             var formattedAction = string.Empty;
 
@@ -150,7 +149,7 @@ namespace Nato.Cms.Domain.Models
             switch (ActionType)
             {
                 case ImsDocumentActionType.ForComments:
-                    actionType = "For Comments";
+                    actionType = "Comments period";
                     break;
                 case ImsDocumentActionType.UnderSilence:
                     actionType = "Silence Procedure";
@@ -160,13 +159,11 @@ namespace Nato.Cms.Domain.Models
             // Build the string.
             if (ActionType != ImsDocumentActionType.None)
             {
-                formattedAction = $"{actionType}\n" +
-                                  $"Expires at {EndOfCommentOrSilence.Value.ToString("HHmm")} HRS,\n" +
-                                  $"{EndOfCommentOrSilence.Value.ToString("ddd dd MMM yy")}";
+                formattedAction = $"{actionType} ends:\n" +
+                                  $"{EndOfCommentOrSilence.Value.ToString("dd MMM yyyy HH:mm")}";
             }
 
-            // Upper case whole string before returning.
-            return formattedAction.ToUpper();
+            return formattedAction;
         }
 
         /// <summary>
