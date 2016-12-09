@@ -37,6 +37,15 @@
     </div>
 }
 
+@section Styles {
+    @Styles.Render("~/Content/jquery-ui")
+    @Styles.Render("~/bundles/PeoplePicker")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jquery-ui")
+}
 <script>
     function onBeginFormAjax() {
         /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
