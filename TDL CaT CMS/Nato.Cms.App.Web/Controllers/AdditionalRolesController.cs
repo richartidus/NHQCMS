@@ -1,13 +1,16 @@
 ﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.DistributionLists;
 using Nato.Cms.App.Web.Models.Groups.AdditionalRoles;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
@@ -40,18 +43,29 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AdditionalRoleService _roleService;
 
         /// <summary>
+        /// Service for interactin with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AdditionalRolesController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="urlService">Service for interacting with Urls.</param>
-        public AdditionalRolesController(ILogger logger, UnitOfWork unitOfWork, IUrlService urlService)
+        /// <param name="userService">Service for interacting with Users.</param>
+        public AdditionalRolesController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IUrlService urlService,
+            IUserService userService)
             : base(logger, unitOfWork)
         {
             _indexViewModelBuilder = new AdditionalRolesViewModelBuilder(unitOfWork);
             _updateMultipleUserViewModelBuilder = new UpdateAdditionalRoleMultipleUserViewModelBuilder(unitOfWork, urlService);
             _updateSingleUserViewModelBuilder = new UpdateAdditionalRoleSingleUserViewModelBuilder(unitOfWork);
-            _roleService = new AdditionalRoleService(unitOfWork);
+            _roleService = new AdditionalRoleService(unitOfWork, userService);
+            _userService = userService;
         }
 
         /// <summary>
@@ -151,21 +165,36 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retrieves the ncluded user row for a multiple user selection.
+        /// Retrieves the included user row for a multiple user selection.
         /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/> the user has been selected for.</param>
+        /// <param name="id">The Id of the <see cref="User"/> that has been selected.</param>
         /// <returns>Json result containing the included user row for a multiple user selection.</returns>
-        public JsonResult GetIncludedUserRow()
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
+        public PartialViewResult GetIncludedUserRow(int groupId, int id)
         {
-            throw new NotImplementedException();
+            var group = GetRepository<Group>().Get(groupId);
+
+            var viewModel = new PeoplePickerItemViewModel(_roleService.GetUserForRole(group, id));
+            return PartialView("EditorTemplates/PeoplePickerItemViewModel", viewModel);
         }
 
         /// <summary>
         /// Return the results of a search for available <see cref="User"/>s for selection.
         /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/> to search for users with.</param>
+        /// <param name="searchTerm">Term to search users display name for.</param>
         /// <returns>Json result containing the retrieved users.</returns>
-        public JsonResult SearchRoleUsers()
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
+        public JsonResult SearchRoleUsers(int groupId, string searchTerm)
         {
-            throw new NotImplementedException();
+            var group = GetRepository<Group>().Get(groupId);
+            var userModels = _roleService.SearchUsersForRole(group, searchTerm)
+                .Select(user => new PeoplePickerItemViewModel(user));
+
+            return Json(userModels, JsonRequestBehavior.AllowGet);
         }
     }
 }

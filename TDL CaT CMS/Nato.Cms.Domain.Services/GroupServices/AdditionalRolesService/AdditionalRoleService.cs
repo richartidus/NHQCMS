@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Common.Helpers;
@@ -7,6 +8,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
 {
@@ -21,13 +23,21 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         private readonly UnitOfWork _unitOfwork;
 
         /// <summary>
+        /// The service for interaction with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AdditionalRoleService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public AdditionalRoleService(UnitOfWork unitOfWork)
+        public AdditionalRoleService(UnitOfWork unitOfWork, IUserService userService)
         {
+            userService.EnsureNotNull(nameof(userService));
             unitOfWork.EnsureNotNull(nameof(unitOfWork));
+
             _unitOfwork = unitOfWork;
+            _userService = userService;
         }
 
         /// <summary>
@@ -52,6 +62,45 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
             {
                 _unitOfwork.GetRepository<Account>().Save(accountToModify);
             }
+        }
+
+        /// <summary>
+        /// Return the search result for a <see cref="User"/> within a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">Group to find <see cref="User"/> within.</param>
+        /// <param name="searchTerm">The search term to search with.</param>
+        /// <returns>The search result using the provided search term.</returns>
+        public IEnumerable<User> SearchUsersForRole(Group group, string searchTerm)
+        {
+            const int maxSearchResults = 100;
+
+            var users = _userService
+                .SearchUsersInGroup(group, searchTerm)
+                .Take(maxSearchResults)
+                .OrderBy(user => user.LastName)
+                .ThenBy(user => user.FirstName)
+                .ToList();
+
+            return users;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="User"/> to be assigned to a <see cref="AccountAdditionalRole"/>.
+        /// </summary>
+        /// <param name="group"><see cref="Group"/> that the <see cref="User"/> is going to be assigned a <see cref="AccountAdditionalRole"/> for.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> that is going to be assigned </param>
+        /// <returns><see cref="User"/> to be assigned to a <see cref="AccountAdditionalRole"/>.</returns>
+        /// <exception cref="UnauthorizedAccessException">Thrown if the <see cref="User"/> requested is not a member of the <see cref="Group"/>.</exception>
+        public User GetUserForRole(Group group, int userId)
+        {
+            var user = _userService.Get(userId);
+
+            if (user.GetActiveGroups().Contains(group) == false)
+            {
+                throw new UnauthorizedAccessException("User is not a member of the provided group.");
+            }
+
+            return user;
         }
 
         /// <summary>
