@@ -31,6 +31,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// Initializes a new instance of the <see cref="AdditionalRoleService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="userService">Service for interaction with users.</param>
         public AdditionalRoleService(UnitOfWork unitOfWork, IUserService userService)
         {
             userService.EnsureNotNull(nameof(userService));
@@ -46,21 +47,36 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// <param name="accountRoleModel">Account role to save.</param>
         public void SaveRole(AccountAdditionalRole accountRoleModel)
         {
-            ValidateAccountModel(accountRoleModel);
-
-            var accountToModify = default(Account);
             if (accountRoleModel.User != null)
             {
-                accountToModify = AssociateRoleToAccount(accountRoleModel);
+                RemoveRoleFromAccountsWithinGroup(accountRoleModel.Group, accountRoleModel.Role);
+                AssociateRoleToAccount(accountRoleModel);
             }
             else
             {
-                accountToModify = UnassociateRoleToAccount(accountRoleModel);
+                RemoveRoleFromAccountsWithinGroup(accountRoleModel.Group, accountRoleModel.Role);
             }
+        }
 
-            if (accountToModify != null)
+        /// <summary>
+        /// Saves the provided <see cref="AccountAdditionalRole"/> entities to the database.
+        /// </summary>
+        /// <param name="users">The users to save.</param>
+        /// <param name="group">The group the account roles are for.</param>
+        /// <param name="role">The role the users are saving the role for.</param>
+        public void SaveRoles(IEnumerable<User> users, Group group, AdditionalRole role)
+        {
+            if (users.Any())
             {
-                _unitOfwork.GetRepository<Account>().Save(accountToModify);
+                RemoveRoleFromAccountsWithinGroup(group, role);
+               foreach (var user in users)
+               {
+                    AssociateRoleToAccount(new AccountAdditionalRole(group, user, role));
+               }
+            }
+            else
+            {
+                RemoveRoleFromAccountsWithinGroup(group, role);
             }
         }
 
@@ -68,14 +84,17 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// Return the search result for a <see cref="User"/> within a <see cref="Group"/>.
         /// </summary>
         /// <param name="group">Group to find <see cref="User"/> within.</param>
+        /// <param name="additionalRole">The role that is being search for.</param>
         /// <param name="searchTerm">The search term to search with.</param>
         /// <returns>The search result using the provided search term.</returns>
-        public IEnumerable<User> SearchUsersForRole(Group group, string searchTerm)
+        public IEnumerable<User> SearchUsersForRole(Group group, AdditionalRole additionalRole, string searchTerm)
         {
             const int maxSearchResults = 100;
 
             var users = _userService
                 .SearchUsersInGroup(group, searchTerm)
+                .Where(user => user.Accounts.FirstOrDefault(account => account.Group.Id == group.Id).AdditionalRole == additionalRole ||
+                    user.Accounts.FirstOrDefault(account => account.Group.Id == group.Id).AdditionalRole.HasValue == false)
                 .Take(maxSearchResults)
                 .OrderBy(user => user.LastName)
                 .ThenBy(user => user.FirstName)
@@ -104,31 +123,30 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         }
 
         /// <summary>
-        /// Unassociate an <see cref="AccountRole"/> from a <see cref="Account"/>.
+        /// Unassociate an <see cref="AccountRole"/> from all of the <see cref="Account"/> elements within a group.
         /// </summary>
-        /// <param name="accountRoleModel">Role to associate to an <see cref="Account"/>.</param>
-        /// <returns><see cref="Account"/> with the <see cref="AccountRole"/> unassociated.</returns>
-        private Account UnassociateRoleToAccount(AccountAdditionalRole accountRoleModel)
+        /// <param name="group">The group to remove accounts from.</param>
+        /// <param name="additionalRole">The additional role that is to remove accounts for.</param>
+        private void RemoveRoleFromAccountsWithinGroup(Group group, AdditionalRole additionalRole)
         {
-            var accountToModify = accountRoleModel.Group.Accounts
-                    .FirstOrDefault(account => account.AdditionalRole == accountRoleModel.Role);
+            var accountsToModify = group.Accounts
+                    .Where(account => account.AdditionalRole == additionalRole);
 
-            if (accountToModify != null)
+            foreach (var account in accountsToModify)
             {
-                accountToModify.AdditionalRole = null;
+                account.AdditionalRole = null;
             }
 
-            return accountToModify;
+            _unitOfwork.GetRepository<Group>().Save(group);
         }
 
         /// <summary>
         /// Associate an <see cref="AccountRole"/> to a <see cref="Account"/>.
         /// </summary>
         /// <param name="accountRole">Role to associate to an <see cref="Account"/>.</param>
-        /// <returns><see cref="Account"/> with the <see cref="AccountRole"/> associated.</returns>
-        private Account AssociateRoleToAccount(AccountAdditionalRole accountRole)
+        private void AssociateRoleToAccount(AccountAdditionalRole accountRole)
         {
-            UnassociateRoleToAccount(accountRole);
+            ValidateAccountModel(accountRole);
             var accountToModify = accountRole.Group.Accounts.FirstOrDefault(account => account.User.Id == accountRole.User.Id);
 
             if (accountToModify != null)
@@ -136,7 +154,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
                 accountToModify.AdditionalRole = accountRole.Role;
             }
 
-            return accountToModify;
+            _unitOfwork.GetRepository<Account>().Save(accountToModify);
         }
 
         /// <summary>
