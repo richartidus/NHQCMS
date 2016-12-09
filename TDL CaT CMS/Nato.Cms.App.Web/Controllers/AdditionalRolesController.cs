@@ -159,9 +159,33 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="roleViewModel">The view model containing the roles to save.</param>
         /// <returns>Result showing the success of the operation.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
         public ActionResult SaveMultipleUserRole(UpdateAdditionalRoleMultipleUserViewModel roleViewModel)
         {
-            throw new NotImplementedException();
+            var result = default(ActionResult);
+            var group = GetRepository<Group>().Get(roleViewModel.GroupId);
+            var selectedUsers = roleViewModel.IncludedUsers.SelectedUsers.Select(user => GetRepository<User>().Get(user.Id));
+
+            try
+            {
+                _roleService.SaveRoles(selectedUsers, group, roleViewModel.Role);
+                result = new EmptyResult();
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                var viewModel = _updateMultipleUserViewModelBuilder
+                    .WithGroup(group)
+                    .WithAdditionalRole(roleViewModel.Role)
+                    .Build();
+
+                result = PartialView("_UpdateAdditionalRoleMultipleUserModal", viewModel);
+                Response.StatusCode = 400;
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -184,14 +208,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Return the results of a search for available <see cref="User"/>s for selection.
         /// </summary>
         /// <param name="groupId">The Id of the <see cref="Group"/> to search for users with.</param>
+        /// <param name="role">The role that is being requested.</param>
         /// <param name="searchTerm">Term to search users display name for.</param>
         /// <returns>Json result containing the retrieved users.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
-        public JsonResult SearchRoleUsers(int groupId, string searchTerm)
+        public JsonResult SearchRoleUsers(int groupId, AdditionalRole role, string searchTerm)
         {
             var group = GetRepository<Group>().Get(groupId);
-            var userModels = _roleService.SearchUsersForRole(group, searchTerm)
+            var userModels = _roleService.SearchUsersForRole(group, role, searchTerm)
                 .Select(user => new PeoplePickerItemViewModel(user));
 
             return Json(userModels, JsonRequestBehavior.AllowGet);
