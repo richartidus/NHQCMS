@@ -7,7 +7,12 @@
 }
 
 <div class="row-fluid">
-    <h2>@ViewBag.Title</h2>
+    <h2 class="inline-block">@ViewBag.Title</h2>
+    <div class="pull-right btn-toolbar">
+        <div class="btn-group">
+            @Html.ActionLink("Manage Authorised Users", "Participants", "Group", new { id = Model.GroupId }, new { @class = "btn btn-default" })
+        </div>
+    </div>
 </div>
 
 <table class="table table-hover table-middle sortable-table dataTable no-footer">
@@ -78,6 +83,30 @@
                             "UpdateAdditionalRoleSingleUserModal",
                             "AdditionalRoles",
                             new { groupId = Model.GroupId, additionalRole = AdditionalRole.ViceChairperson },
+                            new { @class = "btn btn-default" })
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.DisplayNameFor(model => model.SecretaryRoleUsers)
+            </td>
+            <td>
+                <ul class="list-unstyled">
+                    @foreach (var user in Model.SecretaryRoleUsers)
+                    {
+                        <li>
+                            @Html.DisplayFor(model => user.UserName)
+                        </li>
+                    }
+                </ul>
+            </td>
+            <td class="text-right">
+                @Ajax.ModalLink(
+                            "Update",
+                            "Modify Additional Role",
+                            "UpdateAdditionalRoleMultipleUserModal",
+                            "AdditionalRoles",
+                            new { groupId = Model.GroupId, additionalRole = AdditionalRole.Secretary },
                             new { @class = "btn btn-default" })
             </td>
         </tr>
