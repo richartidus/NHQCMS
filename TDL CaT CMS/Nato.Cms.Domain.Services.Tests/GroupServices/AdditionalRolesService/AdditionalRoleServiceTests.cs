@@ -238,11 +238,15 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
             Assert.AreEqual(expectedUser, user);
         }
 
+        /// <summary>
+        /// Ensures that if multiple <see cref="User"/> entities are provided,
+        /// they are all associated to the <see cref="AccountRole"/>.
+        /// </summary>
         [TestMethod]
         public void SaveRole_GivenRoleWithUsers_AssociatesRole()
         {
             var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
-            var newGroupAccount = new Account(2) { Status = AccountStatus.Activated, User = UserModels.GetVa}
+            var newGroupAccount = new Account(2) { Status = AccountStatus.Activated, User = UserModels.GetValidUser() };
             newGroupAccount.User = UserModels.GetValidUser(2);
             _group.Accounts.Add(newGroupAccount);
 
@@ -252,7 +256,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
                 UserModels.GetValidUser(2)
             };
 
-            service.SaveRoles(users, GroupModels.GetValidGroup(), AdditionalRole.CoChairperson);
+            service.SaveRoles(users, _group, AdditionalRole.CoChairperson);
 
             _accountRepo.Verify(repo => repo.Save(It.IsAny<Account>()), Times.Exactly(2));
             Assert.IsTrue(_group.Accounts.All(account => users.Any(user => user.Id == account.Id) && account.AdditionalRole == AdditionalRole.CoChairperson));
