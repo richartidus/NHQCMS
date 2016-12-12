@@ -34,6 +34,12 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         public AdditionalRoleUserViewModel ViceChairpersonRole { get; set; }
 
         /// <summary>
+        /// Gets or sets the view model for the <see cref="AdditionalRole.CoViceChairperson"/>.
+        /// </summary>
+        [Display(Name = "Co-Vice-Chairperson")]
+        public IEnumerable<AdditionalRoleUserViewModel> CoViceChairpersonRoleUsers { get; set; }
+
+        /// <summary>
         /// Gets or sets the view model for the <see cref="AdditionalRole.Secretary"/>.
         /// </summary>
         [Display(Name = "Secretary")]

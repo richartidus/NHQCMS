@@ -15,7 +15,7 @@
     </div>
 </div>
 
-<table class="table table-hover table-middle sortable-table dataTable no-footer">
+<table class="table table-hover table-middle dataTable no-footer">
     <thead>
         <tr>
             <th>
@@ -24,7 +24,7 @@
             <th>
                 User(s)
             </th>
-            <th class="dt-no-sort"></th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -83,6 +83,30 @@
                             "UpdateAdditionalRoleSingleUserModal",
                             "AdditionalRoles",
                             new { groupId = Model.GroupId, additionalRole = AdditionalRole.ViceChairperson },
+                            new { @class = "btn btn-default" })
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.DisplayNameFor(model => model.CoViceChairpersonRoleUsers)
+            </td>
+            <td>
+                <ul class="list-unstyled">
+                    @foreach (var user in Model.CoViceChairpersonRoleUsers)
+                    {
+                        <li>
+                            @Html.DisplayFor(model => user.UserName)
+                        </li>
+                    }
+                </ul>
+            </td>
+            <td class="text-right">
+                @Ajax.ModalLink(
+                            "Update",
+                            "Modify Additional Role",
+                            "UpdateAdditionalRoleMultipleUserModal",
+                            "AdditionalRoles",
+                            new { groupId = Model.GroupId, additionalRole = AdditionalRole.CoViceChairperson },
                             new { @class = "btn btn-default" })
             </td>
         </tr>
