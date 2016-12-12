@@ -5,7 +5,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
@@ -21,11 +20,6 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private const string AdditionalRolesControllerUrl = "AdditionalRoles";
 
         /// <summary>
-        /// The unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// The group to construct the view model with.
         /// </summary>
         private Group _group;
@@ -38,18 +32,15 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <summary>
         /// The <see cref="IUrlService"/> to construct the view model with.
         /// </summary>
-        private IUrlService _urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAdditionalRoleMultipleUserViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public UpdateAdditionalRoleMultipleUserViewModelBuilder(UnitOfWork unitOfWork, IUrlService urlService)
+        /// <param name="urlService">Unit of work for interaction with the database.</param>
+        public UpdateAdditionalRoleMultipleUserViewModelBuilder(IUrlService urlService)
         {
-            unitOfWork.EnsureNotNull(nameof(UnitOfWork));
             urlService.EnsureNotNull(nameof(IUrlService));
-
-            _unitOfWork = unitOfWork;
             _urlService = urlService;
         }
 
@@ -83,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         {
             Validate();
 
-            var viewModel = new UpdateAdditionalRoleMultipleUserViewModel()
+            var viewModel = new UpdateAdditionalRoleMultipleUserViewModel
             {
                 GroupId = _group.Id,
                 Role = _additionalRole,
@@ -91,15 +82,6 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             };
 
             return viewModel;
-        }
-
-        /// <summary>
-        /// Retrieve the currently selected <see cref="User"/> Id.
-        /// </summary>
-        /// <returns>The currently selected <see cref="User"/> Id.</returns>
-        private int? GetSelectedUserId()
-        {
-            return _group.Accounts.FirstOrDefault(account => account.AdditionalRole == _additionalRole)?.Id;
         }
 
         /// <summary>
@@ -124,7 +106,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
                 .Where(account => account.AdditionalRole == _additionalRole && account.Status == AccountStatus.Activated)
                 .Select(account => account.User);
 
-            var peoplePickerViewModel = new PeoplePickerViewModel()
+            var peoplePickerViewModel = new PeoplePickerViewModel
             {
                 SelectedUsers = users.Select(user => new PeoplePickerItemViewModel(user)),
                 AutoCompleteAction = _urlService.GetAbsoluteUrl(

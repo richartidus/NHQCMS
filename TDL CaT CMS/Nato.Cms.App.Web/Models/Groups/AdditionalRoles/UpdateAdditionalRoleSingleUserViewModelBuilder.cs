@@ -1,10 +1,8 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
@@ -15,11 +13,6 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
     public class UpdateAdditionalRoleSingleUserViewModelBuilder
     {
         /// <summary>
-        /// The unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// The group to construct the view model with.
         /// </summary>
         private Group _group;
@@ -28,16 +21,6 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// The <see cref="AdditionalRole"/> to construct the view model with.
         /// </summary>
         private AdditionalRole _additionalRole;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateAdditionalRoleSingleUserViewModelBuilder"/> class.
-        /// </summary>
-        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public UpdateAdditionalRoleSingleUserViewModelBuilder(UnitOfWork unitOfWork)
-        {
-            unitOfWork.EnsureNotNull(nameof(_unitOfWork));
-            _unitOfWork = unitOfWork;
-        }
 
         /// <summary>
         /// Sets the <see cref="Group"/> option within the builder.
@@ -69,7 +52,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         {
             Validate();
 
-            var viewModel = new UpdateAdditionalRoleSingleUserViewModel()
+            var viewModel = new UpdateAdditionalRoleSingleUserViewModel
             {
                 GroupId = _group.Id,
                 Role = _additionalRole,

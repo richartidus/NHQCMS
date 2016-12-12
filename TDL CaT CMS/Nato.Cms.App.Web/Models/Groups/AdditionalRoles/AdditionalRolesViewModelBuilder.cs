@@ -1,11 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
@@ -15,24 +12,9 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
     public class AdditionalRolesViewModelBuilder
     {
         /// <summary>
-        /// Unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// Group that the roles are to be retrieved for.
         /// </summary>
         private Group _group;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="AdditionalRolesViewModelBuilder"/> class.
-        /// </summary>
-        /// <param name="unitOfWork">Unit of work for interaciton with the database</param>
-        public AdditionalRolesViewModelBuilder(UnitOfWork unitOfWork)
-        {
-            unitOfWork.EnsureNotNull(nameof(unitOfWork));
-            _unitOfWork = unitOfWork;
-        }
 
         /// <summary>
         /// Sets the <see cref="Group"/> option within the builder.
@@ -53,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         {
             Validate();
 
-            var viewModel = new AdditionalRolesViewModel()
+            var viewModel = new AdditionalRolesViewModel
             {
                 GroupId = _group.Id,
                 ChairpersonRole = GetSingleRoleViewModel(AdditionalRole.Chairperson),
@@ -84,7 +66,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private AdditionalRoleUserViewModel GetSingleRoleViewModel(AdditionalRole role)
         {
             var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == role);
-            var viewModel = new AdditionalRoleUserViewModel()
+            var viewModel = new AdditionalRoleUserViewModel
             {
                 UserId = account?.User.Id,
                 UserName = account?.User.DisplayName
@@ -101,10 +83,10 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private IEnumerable<AdditionalRoleUserViewModel> GetMultipleRoleViewModel(AdditionalRole role)
         {
             var accounts = _group.Accounts.Where(searchAccount => searchAccount.AdditionalRole == role);
-            var viewModels = accounts.Select(account => new AdditionalRoleUserViewModel()
+            var viewModels = accounts.Select(account => new AdditionalRoleUserViewModel
             {
-                UserId = account?.User.Id,
-                UserName = account?.User.DisplayName
+                UserId = account.User.Id,
+                UserName = account.User.DisplayName
             });
 
             return viewModels;

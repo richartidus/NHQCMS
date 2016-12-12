@@ -14,6 +14,9 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
 {
+    /// <summary>
+    /// Unit tests for <see cref="AdditionalRoleService"/>.
+    /// </summary>
     [TestClass]
     public class AdditionalRoleServiceTests
     {
@@ -28,7 +31,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         private Mock<GenericRepository<Account>> _accountRepo;
 
         /// <summary>
-        /// <see
+        /// <see cref="Group"/> repository for use in tests.
         /// </summary>
         private Mock<GenericRepository<Group>> _groupRepo;
 
@@ -156,7 +159,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
             var savedAccount = default(Account);
             var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
 
-            _accountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>((account) => { savedAccount = account; });
+            _accountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(account => { savedAccount = account; });
 
             service.SaveRole(_roleModel);
 
@@ -177,7 +180,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
 
             var roleModel = new AccountAdditionalRole(_group, null, AdditionalRole.Chairperson);
 
-            _groupRepo.Setup(repo => repo.Save(It.IsAny<Group>())).Callback<Group>((group) => { savedGroup = group; });
+            _groupRepo.Setup(repo => repo.Save(It.IsAny<Group>())).Callback<Group>(group => { savedGroup = group; });
 
             service.SaveRole(roleModel);
 

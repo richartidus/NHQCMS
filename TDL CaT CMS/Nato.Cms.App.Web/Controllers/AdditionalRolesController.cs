@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
@@ -43,11 +42,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AdditionalRoleService _roleService;
 
         /// <summary>
-        /// Service for interactin with <see cref="User"/> entities.
-        /// </summary>
-        private readonly IUserService _userService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="AdditionalRolesController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -61,11 +55,10 @@ namespace Nato.Cms.App.Web.Controllers
             IUserService userService)
             : base(logger, unitOfWork)
         {
-            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder(unitOfWork);
-            _updateMultipleUserViewModelBuilder = new UpdateAdditionalRoleMultipleUserViewModelBuilder(unitOfWork, urlService);
-            _updateSingleUserViewModelBuilder = new UpdateAdditionalRoleSingleUserViewModelBuilder(unitOfWork);
+            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder();
+            _updateMultipleUserViewModelBuilder = new UpdateAdditionalRoleMultipleUserViewModelBuilder(urlService);
+            _updateSingleUserViewModelBuilder = new UpdateAdditionalRoleSingleUserViewModelBuilder();
             _roleService = new AdditionalRoleService(unitOfWork, userService);
-            _userService = userService;
         }
 
         /// <summary>
@@ -107,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="additionalRole">Requested <see cref="AdditionalRole"/> that has been requested for the view modal.</param>
         /// <returns>View for updating a <see cref="AccountAdditionalRole"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
         public PartialViewResult UpdateAdditionalRoleMultipleUserModal(int groupId, AdditionalRole additionalRole)
         {
             var group = GetRepository<Group>().Get(groupId);
@@ -123,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result showing the success of the operation.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(UpdateAdditionalRoleSingleUserViewModel.GroupId))]
         public ActionResult SaveSingleUserRole(UpdateAdditionalRoleSingleUserViewModel roleViewModel)
         {
             var result = default(ActionResult);
@@ -161,7 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result showing the success of the operation.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(UpdateAdditionalRoleMultipleUserViewModel.GroupId))]
         public ActionResult SaveMultipleUserRole(UpdateAdditionalRoleMultipleUserViewModel roleViewModel)
         {
             var result = default(ActionResult);
