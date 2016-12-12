@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// <summary>
         /// Gets or sets the Document that is currently being built.
         /// </summary>
-        protected CapabilityTeamDocument Document { get; set; }
+        protected Document BaseDocument { get; set; }
 
         /// <summary>
         /// Gets or sets the view model that is currently being built.
@@ -75,14 +75,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         {
             if (BaseViewModel == null)
             {
-                viewModel.Title = Document.Title;
+                viewModel.Title = BaseDocument.Title;
                 viewModel.ReleasabilityId = GetReleasabilityId();
-                viewModel.ClassificationId = Document.Classification.Id;
+                viewModel.ClassificationId = BaseDocument.Classification.Id;
             }
 
-            viewModel.DocumentId = Document.Id;
-            viewModel.RevisionId = Document.GetLatestCreatedRevision().Id;
-            viewModel.IsFirstRevision = Document.Revisions.Count == 1;
+            viewModel.DocumentId = BaseDocument.Id;
+            viewModel.RevisionId = BaseDocument.GetLatestCreatedRevision().Id;
+            viewModel.IsFirstRevision = BaseDocument.Revisions.Count == 1;
             viewModel.Releasabilities = ReleasabilityHelper.GetReleasabilitiesSelectList();
             viewModel.Classifications = GetClassificationsSelectList();
             viewModel.OriginatorsChoice = GetOriginatorsChoiceModal();
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             return new ReleasabilityMembersViewModelModal()
             {
                 Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    Document.Releasability,
+                    BaseDocument.Releasability,
                     UnitOfWork.GetRepository<Community>().GetNatoCommunity(),
                     _currentUser.Nationality)
             };
@@ -128,9 +128,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// </remarks>
         protected int GetReleasabilityId()
         {
-            var releasabiiltyId = Document.Releasability.Id;
+            var releasabiiltyId = BaseDocument.Releasability.Id;
 
-            if (Document.Releasability.OriginatorsChoice)
+            if (BaseDocument.Releasability.OriginatorsChoice)
             {
                 releasabiiltyId = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice().Id;
             }

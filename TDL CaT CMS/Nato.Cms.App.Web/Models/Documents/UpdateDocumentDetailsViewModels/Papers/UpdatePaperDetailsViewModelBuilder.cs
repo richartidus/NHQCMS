@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// <summary>
         /// Gets the Paper currently being constructed.
         /// </summary>
-        private Paper Paper => Document as Paper;
+        private Paper Paper => BaseDocument as Paper;
 
         /// <summary>
         /// Gets the existing view model to construct with.
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// <returns>Builder with the <see cref="Domain.Models.Paper"/> set to construct from.</returns>
         public UpdatePaperDetailsViewModelBuilder WithPaper(Paper paper)
         {
-            Document = paper;
+            BaseDocument = paper;
             return this;
         }
 
