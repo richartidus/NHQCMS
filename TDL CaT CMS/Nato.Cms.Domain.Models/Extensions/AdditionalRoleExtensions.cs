@@ -25,8 +25,8 @@ namespace Nato.Cms.Domain.Models.Extensions
                     break;
 
                 case AdditionalRole.ViceChairperson:
-                case AdditionalRole.Secretary:
                 case AdditionalRole.CoViceChairperson:
+                case AdditionalRole.Secretary:
 
                     returnRole = PermissionRole.ViceChairperson;
                     break;
