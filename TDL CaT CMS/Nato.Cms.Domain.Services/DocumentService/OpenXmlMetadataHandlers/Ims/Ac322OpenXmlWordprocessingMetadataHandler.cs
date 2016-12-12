@@ -87,5 +87,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
             get { return ServerProperties["OriginalLanguage"]; }
             set { ServerProperties["OriginalLanguage"] = value; }
         }
+
+        /// <summary>
+        /// Gets or sets the SilenceProcedure server property of the document.
+        /// </summary>
+        public string SilenceProcedure
+        {
+            get { return ServerProperties["SilenceProcedure"]; }
+            set { ServerProperties["SilenceProcedure"] = value; }
+        }
+
+        /// <summary>
+        /// Gets or sets the DocumentNumberSuffix server property of the document.
+        /// </summary>
+        public string DocumentNumberSuffix
+        {
+            get { return ServerProperties["DocumentNumberSuffix"]; }
+            set { ServerProperties["DocumentNumberSuffix"] = value; }
+        }
     }
 }

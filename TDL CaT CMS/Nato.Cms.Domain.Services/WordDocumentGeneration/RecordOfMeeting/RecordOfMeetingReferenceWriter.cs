@@ -105,8 +105,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     var referenceFolder = $@"{MeetingZipDirectoryStructure.ReferenceDirectory}\{reportReference.RecordAgendaItem.RecordSectionHeader.Position}_{reportReference.RecordAgendaItem.Position} {reportReference.RecordAgendaItem.Name}";
 
                     var fileLocationRelativeToDocument = $@"../../{referenceFolder}/{reportReference.Revision.PublishedFile.FullFileName}";
-                    var fileUri = new Uri($"{fileLocationRelativeToDocument}#{reportReference.Id}", UriKind.RelativeOrAbsolute);
-                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"rs{reportReference.Id.ToString()}");
+                    var fileUri = new Uri(fileLocationRelativeToDocument, UriKind.RelativeOrAbsolute);
+                    var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                     // Update paragraph with hyperlink.
                     referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(reportReference.Revision.DocumentNumberForRevision)))

@@ -82,5 +82,29 @@ namespace Nato.Cms.App.Web.Extensions
             sb.AppendLine("</script>");
             return new HtmlString(sb.ToString());
         }
+
+        /// <summary>
+        /// Generates a drop down list which maps yes/no to boolean true/false.
+        /// </summary>
+        /// <typeparam name="TModel">Type of the view model.</typeparam>
+        /// <param name="htmlHelper"><see cref="HtmlHelper"/> being extended.</param>
+        /// <param name="expression">Expression to the property the drop down is for.</param>
+        /// <param name="optionLabel">Label to use as the first option in the drop down.</param>
+        /// <param name="htmlAttributes">Object of HTML attributes to apply to the select element.</param>
+        /// <returns>HTML containing the generated drop down.</returns>
+        public static MvcHtmlString BoolDropDownListFor<TModel>(
+            this HtmlHelper<TModel> htmlHelper,
+            Expression<Func<TModel, bool?>> expression,
+            string optionLabel,
+            object htmlAttributes)
+        {
+            var boolSelectListItems = new[]
+            {
+                new SelectListItem { Value = true.ToString(), Text = "Yes" },
+                new SelectListItem { Value = false.ToString(), Text = "No" }
+            };
+
+            return htmlHelper.DropDownListFor(expression, boolSelectListItems, optionLabel, htmlAttributes);
+        }
     }
 }

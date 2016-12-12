@@ -20,9 +20,9 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
                 throw new ArgumentNullException(nameof(user), "Meeting cannot be null.");
             }
 
-            AttendeeName = user.DisplayName;
+            AttendeeName = GetName(user);
             Nation = $"{user.Nationality.Abbreviation}";
-            MilitaryService = user.MilitaryService?.Abbreviation ?? "N/A";
+            MilitaryService = user.MilitaryService?.Abbreviation ?? "Civ";
             Organisation = GetOrganisation(user);
             EmailAddress = GetEmailAddress(user);
             RankTitle = user.NatoRankTitle.Name;
@@ -71,6 +71,23 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         public string ParticipatingEntity { get; set; }
 
         /// <summary>
+        /// Gets or sets the Name value for the attendee.
+        /// </summary>
+        /// <param name="user">User to retrieve value from. </param>
+        /// <returns>Name value for a user.</returns>
+        private string GetName(User user)
+        {
+            var stringBuilder = new StringBuilder();
+
+            stringBuilder.AppendLine(user.LastName);
+            stringBuilder.AppendLine(user.FirstName);
+            stringBuilder.AppendLine(string.Empty);
+            stringBuilder.AppendLine(user.Position);
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
         /// Gets or sets the Organisation value for the attendee.
         /// </summary>
         /// <param name="user">User to retrieve value from. </param>
@@ -78,11 +95,29 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         private string GetOrganisation(User user)
         {
             var stringBuilder = new StringBuilder();
+
             stringBuilder.AppendLine(user.Organisation);
-            stringBuilder.AppendLine(user.AddressLine1);
-            stringBuilder.AppendLine(user.AddressLine2);
-            stringBuilder.AppendLine(user.AddressLine3);
-            stringBuilder.AppendLine(user.City);
+
+            if (string.IsNullOrWhiteSpace(user.AddressLine1) == false)
+            {
+                stringBuilder.AppendLine(user.AddressLine1);
+            }
+
+            if (string.IsNullOrWhiteSpace(user.AddressLine2) == false)
+            {
+                stringBuilder.AppendLine(user.AddressLine2);
+            }
+
+            if (string.IsNullOrWhiteSpace(user.AddressLine3) == false)
+            {
+                stringBuilder.AppendLine(user.AddressLine3);
+            }
+
+            if (string.IsNullOrWhiteSpace(user.City) == false)
+            {
+                stringBuilder.AppendLine(user.City);
+            }
+
             stringBuilder.AppendLine(user.Country.Name);
             stringBuilder.AppendLine(user.ZipCode);
 
@@ -97,8 +132,13 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         private string GetEmailAddress(User user)
         {
             var stringBuilder = new StringBuilder();
+
             stringBuilder.AppendLine(user.Email);
-            stringBuilder.AppendLine(user.AdditionalEmail);
+
+            if (string.IsNullOrWhiteSpace(user.AdditionalEmail) == false)
+            {
+                stringBuilder.AppendLine(user.AdditionalEmail);
+            }
 
             return stringBuilder.ToString();
         }
@@ -107,17 +147,19 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Gets or sets the Phone/Fax value for the attendees.
         /// </summary>
         /// <param name="user">User to retrieve value from.</param>
-        /// <returns>Email address value for a user.</returns>
+        /// <returns>Phone/Fax value for a user.</returns>
         private string GetPhoneFax(User user)
         {
             var stringBuilder = new StringBuilder();
+
             stringBuilder.AppendLine($"Phone {user.Phone}");
-            if (user.NsnDsn != null)
+
+            if (string.IsNullOrWhiteSpace(user.NsnDsn) == false)
             {
                 stringBuilder.AppendLine($"Mil Network {user.NsnDsn}");
             }
 
-            if (user.Fax != null)
+            if (string.IsNullOrWhiteSpace(user.Fax) == false)
             {
                 stringBuilder.AppendLine($"Fax {user.Fax}");
             }

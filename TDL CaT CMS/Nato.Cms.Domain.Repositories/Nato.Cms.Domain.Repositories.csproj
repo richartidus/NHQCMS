@@ -97,6 +97,14 @@
     <Compile Include="Migrations\201611250013427_Initial.Designer.cs">
       <DependentUpon>201611250013427_Initial.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201611280944422_AddAdditionalRoleToAccount.cs" />
+    <Compile Include="Migrations\201611280944422_AddAdditionalRoleToAccount.Designer.cs">
+      <DependentUpon>201611280944422_AddAdditionalRoleToAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201612071543201_AddInvitedToAc322.cs" />
+    <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
+      <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201611301204317_AddRequiresMeeting.cs" />
     <Compile Include="Migrations\201611301204317_AddRequiresMeeting.Designer.cs">
       <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>
@@ -226,6 +234,12 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\201611250013427_Initial.resx">
       <DependentUpon>201611250013427_Initial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201611280944422_AddAdditionalRoleToAccount.resx">
+      <DependentUpon>201611280944422_AddAdditionalRoleToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
+      <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611301204317_AddRequiresMeeting.resx">
       <DependentUpon>201611301204317_AddRequiresMeeting.cs</DependentUpon>

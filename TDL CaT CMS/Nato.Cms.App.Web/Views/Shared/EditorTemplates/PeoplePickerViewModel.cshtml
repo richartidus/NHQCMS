@@ -30,6 +30,6 @@
 
 <script type="text/javascript">
     $(document).ready(function() {
-        PeoplePickerEditor.initialise($("#@Html.IdForModel()"), '@Model.AutoCompleteAction', '@Model.NewRowAction');
+        PeoplePickerEditor.initialise($("#@Html.IdForModel()"), '@Html.Raw(Model.AutoCompleteAction)', '@Model.NewRowAction');
     });
 </script>

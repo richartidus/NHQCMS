@@ -65,6 +65,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 {
                     ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.ActionBoldStyleId }
                 };
+                WordprocessingMLHelper.AddBookmark(actionItemTitleParagraph, $"ai{recordAction.RecordActionItem.FormattedNumber}");
                 actionParagraphs.Add(actionItemTitleParagraph);
 
                 // Add the action item details.
@@ -129,6 +130,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                             ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.CommentStyleId }
                         };
 
+                        if (isNewActionItem)
+                        {
+                            WordprocessingMLHelper.AddBookmark(actionItemTitleParagraph, $"ai{actionComment.RecordActionItem.FormattedNumber}");
+                        }
+
                         // Also add the action item details if it is new.
                         if (isNewActionItem)
                         {
@@ -188,8 +194,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             {
                 var documentName = $"{NumberOrdinal.Ordinal(recordActionItem.Meeting.Number)} {recordActionItem.Meeting.Group.Name} Meeting Action Item Status List.docx";
                 var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryActionItemStatusList}/{documentName}";
-                var fileUri = new Uri($"{fileLocationRelativeToDocument}#{recordActionItem.Id}", UriKind.RelativeOrAbsolute);
-                var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true, $"ai{recordActionItem.Id.ToString()}");
+                var fileUri = new Uri($"{fileLocationRelativeToDocument}#ai{recordActionItem.FormattedNumber}", UriKind.RelativeOrAbsolute);
+                var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                 // Update action item name run with hyperlink.
                 actionItemNameRun = new Hyperlink(new Run(new Text(actionItemName)))

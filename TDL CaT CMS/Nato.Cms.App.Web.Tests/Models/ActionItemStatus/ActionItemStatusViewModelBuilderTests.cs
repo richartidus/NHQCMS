@@ -9,7 +9,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -125,8 +124,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Create a list of actionees we expect to be in the view model, and add them to the domain model.
             var expectedActionees = new DocumentOwner[]
             {
-                DocumentOwnerModels.GetValidSupportStaff(),
-                NationModels.GetValidNation()
+                NationModels.GetValidNation(),
+                DocumentOwnerModels.GetValidSupportStaff()
             };
             foreach (var expectedActionee in expectedActionees)
             {

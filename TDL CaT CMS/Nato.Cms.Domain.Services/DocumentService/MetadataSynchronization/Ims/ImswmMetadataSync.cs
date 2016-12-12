@@ -45,8 +45,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.DocumentDate);
 
-            SetMetadataPropertyIfNull(
-                "Insert silence procedure here...",
+            SetMetadataProperty(
+                ImswmDocument.FormattedAction(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 

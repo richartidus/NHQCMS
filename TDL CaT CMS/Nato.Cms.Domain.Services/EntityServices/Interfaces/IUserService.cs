@@ -23,5 +23,14 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
         /// <returns>Query with filter.</returns>
         IQueryable<User> SearchNatoUsers(string searchTerms);
+
+        /// <summary>
+        /// Produces a query to serach the <see cref="User.DisplayName"/> property of active <see cref="User"/>s,
+        /// filtered by a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">Group to search by.</param>
+        /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
+        /// <returns>Query with filter.</returns>
+        IQueryable<User> SearchUsersInGroup(Group group, string searchTerms);
     }
 }

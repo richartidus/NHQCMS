@@ -1056,6 +1056,7 @@ namespace Nato.Cms.App.Web.Controllers
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
             details.TemplateType = model.TemplateType;
+            details.Invited = model.Invited.Value;
             return details;
         }
 

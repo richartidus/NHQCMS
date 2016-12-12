@@ -77,8 +77,13 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         public AgendaItemElementState State { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="Meeting"/> the item was raised at.
+        /// Gets or sets the ID of the current <see cref="Meeting"/>.
         /// </summary>
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="Meeting"/> the item was raised at.
+        /// </summary>
+        public int MeetingRasiedAtId { get; set; }
     }
 }

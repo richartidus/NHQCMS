@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
@@ -34,6 +36,31 @@ namespace Nato.Cms.Common.Helpers
         {
             var fieldInfo = typeof(TEnumeratingEnum).GetField(enumValue.ToString());
             return GetFieldDisplayName(fieldInfo);
+        }
+
+        /// <summary>
+        /// Gets a SelectList of the passed enum but only includes values which have the passed attribute.
+        /// </summary>
+        /// <typeparam name="EnumeratingEnum">The enum to enumerate for the SelectList.</typeparam>
+        /// <param name="attributeType">The type of the attribute to find on enum values (e.g. typeof(Attribute)).</param>
+        /// <returns>SelectList with the passed attribute included.</returns>
+        public static IEnumerable<EnumeratingEnum> GetEnumsWithAttribute<EnumeratingEnum>(Type attributeType)
+        {
+            var listItems = new List<EnumeratingEnum>();
+
+            var enumType = typeof(EnumeratingEnum);
+            var fieldInfos = enumType.GetFields(BindingFlags.Public | BindingFlags.Static);
+
+            foreach (var fieldInfo in fieldInfos)
+            {
+                if (CheckIfAttributeExistsOnField(fieldInfo, attributeType))
+                {
+                    var constantValue = GetFieldValue<EnumeratingEnum>(fieldInfo);
+                    listItems.Add(constantValue);
+                }
+            }
+
+            return listItems;
         }
 
         /// <summary>
@@ -88,6 +115,18 @@ namespace Nato.Cms.Common.Helpers
             var displayAttribute = (DisplayAttribute)foundAttributes.FirstOrDefault();
 
             return displayAttribute;
+        }
+
+        /// <summary>
+        /// Gets the RawConstantValue from the passed field, casted to the type provided.
+        /// </summary>
+        /// <param name="fieldInfo">The field to get the RawConstantValue from.</param>
+        /// <typeparam name="T">The type of class to cast the value to.</typeparam>
+        /// <returns>RawConstantValue of the field as an integer.</returns>
+        private static T GetFieldValue<T>(FieldInfo fieldInfo)
+        {
+            T constantValue = (T)fieldInfo.GetRawConstantValue();
+            return constantValue;
         }
     }
 }

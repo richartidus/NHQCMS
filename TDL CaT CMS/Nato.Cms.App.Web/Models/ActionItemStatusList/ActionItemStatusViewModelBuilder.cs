@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -123,6 +122,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             _viewModel.Deadline = _actionItem.Deadline;
             _viewModel.SilentProcedure = _actionItem.SilentProcedure;
             _viewModel.MeetingId = _actionItem.Meeting.Id;
+            _viewModel.MeetingRasiedAtId = _actionItem.GetMeetingRaisedAt().Id;
         }
 
         /// <summary>
@@ -157,11 +157,13 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             {
                 _viewModel.IncludedActionees = _actionItem
                     .ExplicitlyIncludedActionees
+                    .OrderBy(actionee => actionee.Abbreviation)
                     .Select(actionee => new ActioneeViewModel(actionee));
             }
 
             _viewModel.ExemptActionees = _actionItem
                 .SelfExemptedActionees
+                .OrderBy(actionee => actionee.Abbreviation)
                 .Select(actionee => new ActioneeViewModel(actionee));
         }
 
