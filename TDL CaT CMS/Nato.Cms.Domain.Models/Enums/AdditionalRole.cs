@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Models.Enums
         CoChairperson = 3,
 
         /// <summary>
-        /// Indicates that the <see cref="Account"/> is a Co-Vice-Chairperson for their group.</summary>
+        /// Indicates that the <see cref="Account"/> is a Co-Vice-Chairperson for their group.
         /// </summary>
         [Display(Name = "Co-Vice-Chairperson")]
         CoViceChairperson = 4
