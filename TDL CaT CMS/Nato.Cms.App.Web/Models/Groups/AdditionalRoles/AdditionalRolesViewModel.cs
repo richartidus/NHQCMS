@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -19,6 +20,12 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// </summary>
         [Display(Name = "Chairperson")]
         public AdditionalRoleUserViewModel ChairpersonRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets the view model for the <see cref="AdditionalRole.CoChairperson"/>.
+        /// </summary>
+        [Display(Name = "Co-Chairperson")]
+        public IEnumerable<AdditionalRoleUserViewModel> CoChairpersonRoleUsers { get; set; }
 
         /// <summary>
         /// Gets or sets the view model for the <see cref="AdditionalRole.ViceChairperson"/>.

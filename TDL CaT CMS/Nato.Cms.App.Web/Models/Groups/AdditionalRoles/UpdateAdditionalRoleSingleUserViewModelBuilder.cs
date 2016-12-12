@@ -1,24 +1,17 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// Builder for the construction of a <see cref="UpdateAdditionalRoleViewModel"/>.
+    /// Builder for the construction of a <see cref="UpdateAdditionalRoleSingleUserViewModel"/>.
     /// </summary>
-    public class UpdateAdditionalRoleViewModelBuilder
+    public class UpdateAdditionalRoleSingleUserViewModelBuilder
     {
-        /// <summary>
-        /// The unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// The group to construct the view model with.
         /// </summary>
@@ -30,21 +23,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private AdditionalRole _additionalRole;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateAdditionalRoleViewModelBuilder"/> class.
-        /// </summary>
-        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public UpdateAdditionalRoleViewModelBuilder(UnitOfWork unitOfWork)
-        {
-            unitOfWork.EnsureNotNull(nameof(_unitOfWork));
-            _unitOfWork = unitOfWork;
-        }
-
-        /// <summary>
         /// Sets the <see cref="Group"/> option within the builder.
         /// </summary>
         /// <param name="group">Group to set within the builder.</param>
         /// <returns>The builder, with the <see cref="Group"/> option set.</returns>
-        public UpdateAdditionalRoleViewModelBuilder WithGroup(Group group)
+        public UpdateAdditionalRoleSingleUserViewModelBuilder WithGroup(Group group)
         {
             _group = group;
             return this;
@@ -55,21 +38,21 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// </summary>
         /// <param name="additionalRole">Account role to set within the builder.</param>
         /// <returns>The builder, with the <see cref="AdditionalRole"/> option set.</returns>
-        public UpdateAdditionalRoleViewModelBuilder WithAdditionalRole(AdditionalRole additionalRole)
+        public UpdateAdditionalRoleSingleUserViewModelBuilder WithAdditionalRole(AdditionalRole additionalRole)
         {
             _additionalRole = additionalRole;
             return this;
         }
 
         /// <summary>
-        /// Construct the <see cref="UpdateAdditionalRoleViewModel"/>.
+        /// Construct the <see cref="UpdateAdditionalRoleSingleUserViewModel"/>.
         /// </summary>
-        /// <returns>The constructed <see cref="UpdateAdditionalRoleViewModel"/>.</returns>
-        public UpdateAdditionalRoleViewModel Build()
+        /// <returns>The constructed <see cref="UpdateAdditionalRoleSingleUserViewModel"/>.</returns>
+        public UpdateAdditionalRoleSingleUserViewModel Build()
         {
             Validate();
 
-            var viewModel = new UpdateAdditionalRoleViewModel()
+            var viewModel = new UpdateAdditionalRoleSingleUserViewModel
             {
                 GroupId = _group.Id,
                 Role = _additionalRole,

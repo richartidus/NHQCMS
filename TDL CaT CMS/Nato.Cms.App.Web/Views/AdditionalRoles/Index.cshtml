@@ -1,5 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.Groups.AdditionalRoles.AdditionalRolesViewModel
 @using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.Domain.Models.Enums
 
 @{
     ViewBag.Title = "Additional Role Management";
@@ -24,7 +25,7 @@
     <tbody>
         <tr>
             <td>
-                @Html.DisplayFor(model => model.ChairpersonRole.Role)
+                @Html.DisplayNameFor(model => model.ChairpersonRole)
             </td>
             <td>
                 @Html.DisplayFor(model => model.ChairpersonRole.UserName)
@@ -33,15 +34,39 @@
                 @Ajax.ModalLink(
                             "Update",
                             "Modify Additional Role",
-                            "UpdateAdditionalRoleModal",
+                            "UpdateAdditionalRoleSingleUserModal",
                             "AdditionalRoles",
-                            new { groupId = Model.GroupId, additionalRole = Model.ChairpersonRole.Role },
+                            new { groupId = Model.GroupId, additionalRole = AdditionalRole.Chairperson },
                             new { @class = "btn btn-default" })
             </td>
         </tr>
         <tr>
             <td>
-                @Html.DisplayFor(model => model.ViceChairpersonRole.Role)
+                @Html.DisplayNameFor(model => model.CoChairpersonRoleUsers)
+            </td>
+            <td>
+                <ul class="list-unstyled">
+                    @foreach (var user in Model.CoChairpersonRoleUsers)
+                    {
+                        <li>
+                            @Html.DisplayFor(model => user.UserName)
+                        </li>
+                    }
+                </ul>
+            </td>
+            <td class="text-right">
+                @Ajax.ModalLink(
+                            "Update",
+                            "Modify Additional Role",
+                            "UpdateAdditionalRoleMultipleUserModal",
+                            "AdditionalRoles",
+                            new { groupId = Model.GroupId, additionalRole = AdditionalRole.CoChairperson },
+                            new { @class = "btn btn-default" })
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @Html.DisplayNameFor(model => model.ViceChairpersonRole)
             </td>
             <td>
                 @Html.DisplayFor(model => model.ViceChairpersonRole.UserName)
@@ -50,9 +75,9 @@
                 @Ajax.ModalLink(
                             "Update",
                             "Modify Additional Role",
-                            "UpdateAdditionalRoleModal",
+                            "UpdateAdditionalRoleSingleUserModal",
                             "AdditionalRoles",
-                            new { groupId = Model.GroupId, additionalRole = Model.ViceChairpersonRole.Role },
+                            new { groupId = Model.GroupId, additionalRole = AdditionalRole.ViceChairperson },
                             new { @class = "btn btn-default" })
             </td>
         </tr>

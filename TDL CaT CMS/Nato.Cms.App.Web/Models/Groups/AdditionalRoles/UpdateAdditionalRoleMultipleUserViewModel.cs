@@ -1,5 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+﻿using System.ComponentModel;
+using Nato.Cms.App.Web.Models.DistributionLists;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
@@ -7,21 +7,11 @@ using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>.
+    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>
+    /// with multiple <see cref="User"/>.
     /// </summary>
-    public class UpdateAdditionalRoleViewModel
+    public class UpdateAdditionalRoleMultipleUserViewModel
     {
-        /// <summary>
-        /// Gets or sets the available <see cref="User"/> entities.
-        /// </summary>
-        [Display(Name = "User")]
-        public SelectList AvailableUsers { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected Id of the <see cref="User"/>.
-        /// </summary>
-        public int? SelectedUserId { get; set; }
-
         /// <summary>
         /// Gets or sets the Id of the <see cref="Group"/> that the
         /// <see cref="AccountAdditionalRole"/> is associated to.
@@ -32,5 +22,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// Gets or sets the <see cref="AdditionalRole"/> that is being modified.
         /// </summary>
         public AdditionalRole Role { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected users for the <see cref="AdditionalRole"/>.
+        /// </summary>
+        [DisplayName("Included Users")]
+        public PeoplePickerViewModel IncludedUsers { get; set; } = new PeoplePickerViewModel();
     }
 }

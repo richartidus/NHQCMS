@@ -40,6 +40,13 @@ namespace Nato.Cms.App.Web.Models.Documents
             viewModel.References = ac322Document.References;
             viewModel.Annexes = ac322Document.Annexes;
             viewModel.Enclosures = ac322Document.Enclosures;
+            viewModel.Invited = ac322Document.Invited;
+
+            if (ac322Document.EndOfCommentOrSilence != null)
+            {
+                viewModel.EndOfCommentOrSilence =
+                    ac322Document.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
+            }
         }
     }
 }

@@ -55,14 +55,16 @@ function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
 	this.initialiseAutoComplete = function () {
 		/// <summary>Initialises the auto-complete functionality on the search input.</summary>
 
-		var searchInput = _editor.find('.search-input');
+	    var searchInput = _editor.find('.search-input');
+	    var searchInputParent = searchInput.parent();
 
 		searchInput.autocomplete({
             autoFocus: true,
 	        minLength: 2,
 	        source: this.searchAutoCompleteSource,
 	        select: this.searchAutoCompleteSelect,
-	        focus: this.searchAutoCompleteFocus
+	        focus: this.searchAutoCompleteFocus,
+	        appendTo: searchInputParent
 	    });
 	}
 
