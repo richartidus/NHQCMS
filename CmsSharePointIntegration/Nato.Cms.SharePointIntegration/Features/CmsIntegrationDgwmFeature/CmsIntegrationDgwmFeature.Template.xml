@@ -11,15 +11,11 @@
       <ApplyElementManifests>
         <ElementManifest Location="DocumentNumberSuffix\Elements.xml" />
       </ApplyElementManifests>
-      <!-- Add SilenceProcedure to Ac322Document -->
       <AddContentTypeField ContentTypeId="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876" FieldId="{a37fa18a-a0bc-4bfa-819b-4044dbd6a473}" PushDown="TRUE" />
     </VersionRange>
     <VersionRange BeginVersion="1.0.1.0" EndVersion="1.0.5.0">
-      <!-- Add DocumentReferences to Ac322Document -->
       <AddContentTypeField ContentTypeId="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876" FieldId="{35178792-1cdb-40f7-b343-993d148301d3}" PushDown="TRUE" />
-      <!-- Add DocumentAnnexes to Ac322Document -->
       <AddContentTypeField ContentTypeId="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876" FieldId="{2fd8fe4a-2d20-4a83-8fbe-eeea3f2363e1}" PushDown="TRUE" />
-      <!-- Add DocumentEnclosures to Ac322Document -->
       <AddContentTypeField ContentTypeId="0x0101002CB337AF6B7D4E628A727A3A36DB9ABD00809CAAD1C4E947A88A59371081FE1876" FieldId="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" PushDown="TRUE" />
     </VersionRange>
   </UpgradeActions>
