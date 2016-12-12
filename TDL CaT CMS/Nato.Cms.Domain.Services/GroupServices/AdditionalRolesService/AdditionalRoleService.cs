@@ -69,10 +69,10 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
             if (users.Any())
             {
                 RemoveRoleFromAccountsWithinGroup(group, role);
-               foreach (var user in users)
-               {
+                foreach (var user in users)
+                {
                     AssociateRoleToAccount(new AccountAdditionalRole(group, user, role));
-               }
+                }
             }
             else
             {
@@ -185,7 +185,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
             {
                 if (accountRole.Group.IsActive(user) == false)
                 {
-                    modelErrors.Add(nameof(User), "User does not have a valid account within the group.");
+                    modelErrors.Add($"{nameof(User)}-{user.Id}", "User does not have a valid account within the group.");
                 }
 
                 var otherRoleAccount = accountRole.Group.Accounts
@@ -196,7 +196,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
                 if (otherRoleAccount != null)
                 {
                     var roleName = EnumHelper.GetValueDisplayName<AdditionalRole>(otherRoleAccount.AdditionalRole);
-                    modelErrors.Add(nameof(User), $"User is already associated to role '{roleName}'.");
+                    modelErrors.Add($"{nameof(User)}-{user.Id}", $"User is already associated to role '{roleName}'.");
                 }
             }
         }
