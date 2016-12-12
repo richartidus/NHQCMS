@@ -21,6 +21,10 @@ namespace Nato.Cms.SharePointIntegration.Upgrades
             {
                 case "SetAddresseeOptional":
                     return new SetAddresseeOptional();
+                case "SetSilenceProcedureOptional":
+                    return new SetSilenceProcedureOptional();
+                case "AddSilenceProcedureToAc322":
+                    return new AddSilenceProcedureToAc322();
                 default:
                     throw new NotImplementedException($"Upgrade action '{upgradeActionName}' not implemented.");
             }

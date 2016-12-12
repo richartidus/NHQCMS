@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -21,6 +22,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Parent Document")]
         public Ac322Document ParentDocument { get; internal set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the document will involve invited <see cref="Nation"/>s.
+        /// </summary>
+        public bool Invited { get; set; }
 
         /// <summary>
         /// Gets a list of references assigned to the <see cref="Ac322Document"/>.
