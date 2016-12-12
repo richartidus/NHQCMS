@@ -3,7 +3,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddedGeneralDocument : DbMigration
+    public partial class AddGeneralDocument : DbMigration
     {
         public override void Up()
         {
@@ -21,6 +21,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.Id);
             
             AddColumn("dbo.Document", "Group_Id", c => c.Int());
+            AddColumn("dbo.DocumentType", "RequiresMeeting", c => c.Boolean(nullable: false));
             CreateIndex("dbo.Document", "Group_Id");
             AddForeignKey("dbo.Document", "Group_Id", "dbo.Group", "Id");
             DropColumn("dbo.ImsDocument", "TargetSubstructure_Id");
@@ -33,6 +34,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.Document", "Group_Id", "dbo.Group");
             DropIndex("dbo.GeneralDocument", new[] { "Id" });
             DropIndex("dbo.Document", new[] { "Group_Id" });
+            DropColumn("dbo.DocumentType", "RequiresMeeting");
             DropColumn("dbo.Document", "Group_Id");
             DropTable("dbo.GeneralDocument");
             CreateIndex("dbo.ImsDocument", "TargetSubstructure_Id");

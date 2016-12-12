@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddedGeneralDocument : IMigrationMetadata
+    public sealed partial class AddGeneralDocument : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddedGeneralDocument));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddGeneralDocument));
         
         string IMigrationMetadata.Id
         {
-            get { return "201612021653429_AddedGeneralDocument"; }
+            get { return "201612121701158_AddGeneralDocument"; }
         }
         
         string IMigrationMetadata.Source
