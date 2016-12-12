@@ -39,9 +39,10 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             {
                 GroupId = _group.Id,
                 ChairpersonRole = GetSingleRoleViewModel(AdditionalRole.Chairperson),
-                ViceChairpersonRole = GetSingleRoleViewModel(AdditionalRole.ViceChairperson),
                 CoChairpersonRoleUsers = GetMultipleRoleViewModel(AdditionalRole.CoChairperson),
-                CoViceChairpersonRoleUsers = GetMultipleRoleViewModel(AdditionalRole.CoViceChairperson)
+                ViceChairpersonRole = GetSingleRoleViewModel(AdditionalRole.ViceChairperson),
+                CoViceChairpersonRoleUsers = GetMultipleRoleViewModel(AdditionalRole.CoViceChairperson),
+                SecretaryRoleUsers = GetMultipleRoleViewModel(AdditionalRole.Secretary)
             };
 
             return viewModel;
