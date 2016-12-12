@@ -13,6 +13,9 @@
       <FieldRef ID="{fdda177b-11ba-424e-a491-4fe6f7e4e111}" DisplayName="Original Language" Required="TRUE" Name="OriginalLanguage" />
       <FieldRef ID="{009cac83-fd41-4cda-84b0-abefea234206}" DisplayName="Silence Procedure" Required="FALSE" Name="SilenceProcedure" />
       <FieldRef ID="{a37fa18a-a0bc-4bfa-819b-4044dbd6a473}" DisplayName="Document Number Suffix" Required="FALSE" Name="DocumentNumberSuffix" />
+      <FieldRef ID="{35178792-1cdb-40f7-b343-993d148301d3}" DisplayName="Document References" Required="FALSE" Name="DocumentReferences" />
+      <FieldRef ID="{2fd8fe4a-2d20-4a83-8fbe-eeea3f2363e1}" DisplayName="Document Annexes" Required="FALSE" Name="DocumentAnnexes" />
+      <FieldRef ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" DisplayName="Document Enclosures" Required="FALSE" Name="DocumentEnclosures" />
     </FieldRefs>
     <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/AC322.docx" />
   </ContentType>
