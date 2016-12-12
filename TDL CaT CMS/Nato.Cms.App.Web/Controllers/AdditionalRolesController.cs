@@ -1,13 +1,17 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.DistributionLists;
 using Nato.Cms.App.Web.Models.Groups.AdditionalRoles;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -23,9 +27,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AdditionalRolesViewModelBuilder _indexViewModelBuilder;
 
         /// <summary>
-        /// Builder for constructing a <see cref="UpdateAdditionalRoleViewModelBuilder"/>.
+        /// Builder for constructing a <see cref="UpdateAdditionalRoleSingleUserViewModel"/>.
         /// </summary>
-        private readonly UpdateAdditionalRoleViewModelBuilder _updateViewModelBuilder;
+        private readonly UpdateAdditionalRoleSingleUserViewModelBuilder _updateSingleUserViewModelBuilder;
+
+        /// <summary>
+        /// Builder for constructing a <see cref="UpdateAdditionalRoleMultipleUserViewModel"/>.
+        /// </summary>
+        private readonly UpdateAdditionalRoleMultipleUserViewModelBuilder _updateMultipleUserViewModelBuilder;
 
         /// <summary>
         /// Service for additional role interaction for a <see cref="Group"/>.
@@ -37,12 +46,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public AdditionalRolesController(ILogger logger, UnitOfWork unitOfWork)
+        /// <param name="urlService">Service for interacting with Urls.</param>
+        /// <param name="userService">Service for interacting with Users.</param>
+        public AdditionalRolesController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IUrlService urlService,
+            IUserService userService)
             : base(logger, unitOfWork)
         {
-            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder(unitOfWork);
-            _updateViewModelBuilder = new UpdateAdditionalRoleViewModelBuilder(unitOfWork);
-            _roleService = new AdditionalRoleService(unitOfWork);
+            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder();
+            _updateMultipleUserViewModelBuilder = new UpdateAdditionalRoleMultipleUserViewModelBuilder(urlService);
+            _updateSingleUserViewModelBuilder = new UpdateAdditionalRoleSingleUserViewModelBuilder();
+            _roleService = new AdditionalRoleService(unitOfWork, userService);
         }
 
         /// <summary>
@@ -69,12 +85,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for updating a <see cref="AccountAdditionalRole"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
-        public PartialViewResult UpdateAdditionalRoleModal(int groupId, AdditionalRole additionalRole)
+        public PartialViewResult UpdateAdditionalRoleSingleUserModal(int groupId, AdditionalRole additionalRole)
         {
             var group = GetRepository<Group>().Get(groupId);
-            var viewModel = _updateViewModelBuilder.WithGroup(group).WithAdditionalRole(additionalRole).Build();
+            var viewModel = _updateSingleUserViewModelBuilder.WithGroup(group).WithAdditionalRole(additionalRole).Build();
 
-            return PartialView("_UpdateAdditionalRoleModal", viewModel);
+            return PartialView("_UpdateAdditionalRoleSingleUserModal", viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the modal for modifying a <see cref="AccountAdditionalRole"/>.
+        /// </summary>
+        /// <param name="groupId">Id of the <see cref="Group"/> that the <see cref="AccountAdditionalRole"/> is associated to.</param>
+        /// <param name="additionalRole">Requested <see cref="AdditionalRole"/> that has been requested for the view modal.</param>
+        /// <returns>View for updating a <see cref="AccountAdditionalRole"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
+        public PartialViewResult UpdateAdditionalRoleMultipleUserModal(int groupId, AdditionalRole additionalRole)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var viewModel = _updateMultipleUserViewModelBuilder.WithGroup(group).WithAdditionalRole(additionalRole).Build();
+
+            return PartialView("_UpdateAdditionalRoleMultipleUserModal", viewModel);
         }
 
         /// <summary>
@@ -84,8 +116,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result showing the success of the operation.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId", ResolverIdSource.GroupId)]
-        public ActionResult SaveRole(UpdateAdditionalRoleViewModel roleViewModel)
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(UpdateAdditionalRoleSingleUserViewModel.GroupId))]
+        public ActionResult SaveSingleUserRole(UpdateAdditionalRoleSingleUserViewModel roleViewModel)
         {
             var result = default(ActionResult);
             var group = GetRepository<Group>().Get(roleViewModel.GroupId);
@@ -103,16 +135,84 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                var viewModel = _updateViewModelBuilder
+                var viewModel = _updateSingleUserViewModelBuilder
                     .WithGroup(group)
                     .WithAdditionalRole(roleViewModel.Role)
                     .Build();
 
-                result = PartialView("_UpdateAdditionalRoleModal", viewModel);
+                result = PartialView("_UpdateAdditionalRoleSingleUserModal", viewModel);
                 Response.StatusCode = 400;
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Save the provided <see cref="AccountAdditionalRole"/>, with multiple users assigned.
+        /// </summary>
+        /// <param name="roleViewModel">The view model containing the roles to save.</param>
+        /// <returns>Result showing the success of the operation.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(UpdateAdditionalRoleMultipleUserViewModel.GroupId))]
+        public ActionResult SaveMultipleUserRole(UpdateAdditionalRoleMultipleUserViewModel roleViewModel)
+        {
+            var result = default(ActionResult);
+            var group = GetRepository<Group>().Get(roleViewModel.GroupId);
+            var selectedUsers = roleViewModel.IncludedUsers.SelectedUsers.Select(user => GetRepository<User>().Get(user.Id));
+
+            try
+            {
+                _roleService.SaveRoles(selectedUsers, group, roleViewModel.Role);
+                result = new EmptyResult();
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                var viewModel = _updateMultipleUserViewModelBuilder
+                    .WithGroup(group)
+                    .WithAdditionalRole(roleViewModel.Role)
+                    .Build();
+
+                result = PartialView("_UpdateAdditionalRoleMultipleUserModal", viewModel);
+                Response.StatusCode = 400;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Retrieves the included user row for a multiple user selection.
+        /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/> the user has been selected for.</param>
+        /// <param name="id">The Id of the <see cref="User"/> that has been selected.</param>
+        /// <returns>Json result containing the included user row for a multiple user selection.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
+        public PartialViewResult GetIncludedUserRow(int groupId, int id)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+
+            var viewModel = new PeoplePickerItemViewModel(_roleService.GetUserForRole(group, id));
+            return PartialView("EditorTemplates/PeoplePickerItemViewModel", viewModel);
+        }
+
+        /// <summary>
+        /// Return the results of a search for available <see cref="User"/>s for selection.
+        /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/> to search for users with.</param>
+        /// <param name="role">The role that is being requested.</param>
+        /// <param name="searchTerm">Term to search users display name for.</param>
+        /// <returns>Json result containing the retrieved users.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupId")]
+        public JsonResult SearchRoleUsers(int groupId, AdditionalRole role, string searchTerm)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var userModels = _roleService.SearchUsersForRole(group, role, searchTerm)
+                .Select(user => new PeoplePickerItemViewModel(user));
+
+            return Json(userModels, JsonRequestBehavior.AllowGet);
         }
     }
 }

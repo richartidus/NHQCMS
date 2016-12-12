@@ -42,13 +42,13 @@
     @foreach (var item in Model.Accounts)
     {
         var roleName = EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
-        var permissionRole = item.AccountPermissionRole();
-        var permissionRoleName = permissionRole.HasValue ? EnumHelper.GetValueDisplayName<PermissionRole>(permissionRole) : "N/A";
+        var additionalRole = item.AdditionalRole;
+        var additionalRoleName = additionalRole.HasValue ? EnumHelper.GetValueDisplayName<AdditionalRole>(additionalRole) : roleName;
 
         <tr>
             <td>@Html.DisplayName(item.Group.Name)</td>
             <td>@roleName</td>
-            <td>@permissionRoleName</td>
+            <td>@additionalRoleName</td>
             @if (Model.IsCurrentUser)
             {
                 <td>

@@ -282,8 +282,10 @@
     <Compile Include="Models\Groups\AdditionalRoles\AdditionalRolesViewModel.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\AdditionalRolesViewModelBuilder.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\AdditionalRoleUserViewModel.cs" />
-    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleViewModel.cs" />
-    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleViewModelBuilder.cs" />
+    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleMultipleUserViewModel.cs" />
+    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleMultipleUserViewModelBuilder.cs" />
+    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModel.cs" />
+    <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModelBuilder.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
@@ -1206,7 +1208,8 @@
     <Content Include="Views\MeetingDocumentAssociation\_RedirectToDocumentPartial.cshtml" />
     <Content Include="Views\Group\ParticipantUsers.cshtml" />
     <Content Include="Views\AdditionalRoles\Index.cshtml" />
-    <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleModal.cshtml" />
+    <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleSingleUserModal.cshtml" />
+    <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleMultipleUserModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

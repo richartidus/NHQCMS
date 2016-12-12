@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.Groups.AdditionalRoles.UpdateAdditionalRoleViewModel
+﻿@model Nato.Cms.App.Web.Models.Groups.AdditionalRoles.UpdateAdditionalRoleSingleUserViewModel
 @{
     const string formId = "update-additional-role-form";
 
@@ -10,7 +10,7 @@
     };
 }
 
-@using (Ajax.BeginForm("SaveRole", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("SaveSingleUserRole", null, ajaxOptions, new { id = formId }))
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()

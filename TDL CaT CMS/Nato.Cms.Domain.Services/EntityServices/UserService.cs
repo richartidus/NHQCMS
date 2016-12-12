@@ -45,6 +45,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Produces a query to serach the <see cref="User.DisplayName"/> property of active <see cref="User"/>s,
+        /// filtered by a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">Group to search by.</param>
+        /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
+        /// <returns>Query with filter.</returns>
+        public IQueryable<User> SearchUsersInGroup(Group group, string searchTerms)
+        {
+            var activeUsers = GetActiveUsers().Where(user => user.Accounts.Any(account => account.Group.Id == group.Id));
+            return FilterUsersQueryByTerms(searchTerms, activeUsers);
+        }
+
+        /// <summary>
         /// Searches the <see cref="User.DisplayName"/> property of active <see cref="User"/>s.
         /// </summary>
         /// <param name="searchTerms">Search terms to look for (space delimited).</param>

@@ -19,6 +19,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             switch (role)
             {
                 case AdditionalRole.Chairperson:
+                case AdditionalRole.CoChairperson:
 
                     returnRole = PermissionRole.Chairperson;
                     break;
