@@ -73,13 +73,18 @@
     </Compile>
     <Compile Include="Exceptions\MissingPropertyException.cs" />
     <Compile Include="Exceptions\UnsupportedFileTypeException.cs" />
+    <Compile Include="Features\CmsIntegrationDgwmFeature\CmsIntegrationDgwmFeature.EventReceiver.cs">
+      <DependentUpon>CmsIntegrationDgwmFeature.feature</DependentUpon>
+    </Compile>
     <Compile Include="Features\CmsIntegrationSiteFeature\CmsIntegrationSiteFeature.EventReceiver.cs">
       <DependentUpon>CmsIntegrationSiteFeature.feature</DependentUpon>
     </Compile>
     <Compile Include="Models\FeatureVersionViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\SpFileDocumentConverter.cs" />
+    <Compile Include="Upgrades\Actions\AddSilenceProcedureToAc322.cs" />
     <Compile Include="Upgrades\Actions\SetAddresseeOptional.cs" />
+    <Compile Include="Upgrades\Actions\SetSilenceProcedureOptional.cs" />
     <Compile Include="Upgrades\IUpgradeAction.cs" />
     <Compile Include="Upgrades\UpgradeActionFactory.cs" />
   </ItemGroup>
@@ -202,6 +207,9 @@
     </None>
     <None Include="SiteColumns\DGWM\DocumentEnclosures\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{43483037-20f4-4309-be6c-a901e62d6f0d}</SharePointProjectItemId>
+    </None>
+    <None Include="SiteColumns\DGWM\DocumentNumberSuffix\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{652995b0-d69d-48f1-aa59-368e4203e8c0}</SharePointProjectItemId>
     </None>
     <None Include="SiteColumns\DGWM\DocumentNumbers\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{ba51d8b9-3eb5-40ca-a2f4-0dc9033415ff}</SharePointProjectItemId>
@@ -355,6 +363,7 @@
     <Content Include="SiteColumns\DGWM\DocumentAnnexes\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentAttachments\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentEnclosures\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\DocumentNumberSuffix\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentNumbers\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DowngradeInstructions\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentFrom\Elements.xml" />

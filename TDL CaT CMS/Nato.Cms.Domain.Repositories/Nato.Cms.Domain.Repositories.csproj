@@ -101,6 +101,10 @@
     <Compile Include="Migrations\201611280944422_AddAdditionalRoleToAccount.Designer.cs">
       <DependentUpon>201611280944422_AddAdditionalRoleToAccount.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201612071543201_AddInvitedToAc322.cs" />
+    <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
+      <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -224,6 +228,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201611280944422_AddAdditionalRoleToAccount.resx">
       <DependentUpon>201611280944422_AddAdditionalRoleToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
+      <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

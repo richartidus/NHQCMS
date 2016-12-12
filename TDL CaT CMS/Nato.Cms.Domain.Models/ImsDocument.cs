@@ -131,6 +131,42 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Returns <see cref="ActionType"/> and <see cref="EndOfCommentOrSilence"/> formatted for display in a
+        /// document.
+        /// </summary>
+        /// <returns>Correctly formatted string (or empty string if null).</returns>
+        /// <remarks>
+        /// Example format:
+        /// Silence Procedure ends:
+        /// 24 Jul 2013 12:00
+        /// </remarks>
+        public virtual string FormattedAction()
+        {
+            var formattedAction = string.Empty;
+
+            // Get the correct header for the action type.
+            var actionType = string.Empty;
+            switch (ActionType)
+            {
+                case ImsDocumentActionType.ForComments:
+                    actionType = "Comments period";
+                    break;
+                case ImsDocumentActionType.UnderSilence:
+                    actionType = "Silence Procedure";
+                    break;
+            }
+
+            // Build the string.
+            if (ActionType != ImsDocumentActionType.None)
+            {
+                formattedAction = $"{actionType} ends:\n" +
+                                  $"{EndOfCommentOrSilence.Value.ToString("dd MMM yyyy HH:mm")}";
+            }
+
+            return formattedAction;
+        }
+
+        /// <summary>
         /// Generates a formatted action officers string.
         /// </summary>
         /// <returns>Formatted action officers string.</returns>

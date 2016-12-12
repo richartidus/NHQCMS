@@ -50,5 +50,44 @@ namespace Nato.Cms.Domain.Models
         {
             return OriginatingUser.Id == user.Id;
         }
+
+        /// <summary>
+        /// Returns <see cref="ImsDocument.ActionType"/> and <see cref="ImsDocument.EndOfCommentOrSilence"/> formatted for display in a
+        /// document.
+        /// </summary>
+        /// <returns>Correctly formatted string (or empty string if null).</returns>
+        /// <remarks>
+        /// Example format:
+        /// SILENCE PROCEDURE
+        /// EXPIRES AT 1200 HRS,
+        /// TUE 24 JUL 13
+        /// </remarks>
+        public override string FormattedAction()
+        {
+            var formattedAction = string.Empty;
+
+            // Get the correct header for the action type.
+            var actionType = string.Empty;
+            switch (ActionType)
+            {
+                case ImsDocumentActionType.ForComments:
+                    actionType = "Comment Procedure";
+                    break;
+                case ImsDocumentActionType.UnderSilence:
+                    actionType = "Silence Procedure";
+                    break;
+            }
+
+            // Build the string.
+            if (ActionType != ImsDocumentActionType.None)
+            {
+                formattedAction = $"{actionType}\n" +
+                                  $"Expires at {EndOfCommentOrSilence.Value.ToString("HHmm")} HRS,\n" +
+                                  $"{EndOfCommentOrSilence.Value.ToString("ddd dd MMM yy")}";
+            }
+
+            // Upper case whole string before returning.
+            return formattedAction.ToUpper();
+        }
     }
 }
