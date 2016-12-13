@@ -70,11 +70,18 @@
             </div>
         </div>
 
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-3 control-label"})
+            <div class="col-sm-9">
+                @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control"})
+            </div>
+        </div>
+
         <div class="form-group hide">
             <label class="col-sm-3 control-label">Document Number</label>
             <div class="col-sm-9">
                 <p class="form-control-static">
-                    <span id="DocumentNumber"></span><span id="titleSpan"></span>
+                    <span id="DocNumber"></span><span id="titleSpan"></span>
                 </p>
             </div>
         </div>
@@ -124,6 +131,9 @@
         /// <field name="numberGenerationTypeInput" type="Object">jQuery object of the Number Generation Type input element.</field>
         var numberGenerationTypeInput;
 
+        /// <field name="documentNumberInput" type="Object">jQuery object of the Document Number input element.</field>
+        var documentNumberInput;
+
         function assignInputsToGlobals() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -131,8 +141,9 @@
             releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
             originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
             documentDateInput = $("#@Html.IdFor(model => model.DateOfDocument)");
+            documentNumberInput = $("#@Html.IdFor(model => model.DocumentNumber)");
             numberGenerationTypeInput = $(".auto-generate-number-option");
-            documentNumberTitleSpan = $("#DocumentNumber");
+            documentNumberTitleSpan = $("#DocNumber");
             titleSpan = $("#titleSpan");
         }
 
@@ -169,6 +180,7 @@
             /// <summary>Show/Hide the Document number, depending on the user's selection.</summary>
 
             inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, $(this).val() === "False");
+            inputHelpers.changeFormGroupVisibility(documentNumberInput, $(this).val() === "True");
         }
 
         function updateTitle() {
