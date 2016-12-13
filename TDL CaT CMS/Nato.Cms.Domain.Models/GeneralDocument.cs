@@ -192,6 +192,7 @@ namespace Nato.Cms.Domain.Models
                 }
                 else
                 {
+                    // If the Document Number has been custom-made, only append the Revision Number.
                     documentNumber = $"{DocumentNumberBase}-R{revisionNumber}";
                 }
             }
