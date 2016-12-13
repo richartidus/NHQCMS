@@ -322,7 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     if (viewModel.CreateTemplate)
                     {
-                        throw new NotImplementedException();
+                        documentId = _documentsService.GenerateNewGeneralDocument(generalDocumentModel, GetSharePointContext());
                     }
                     else
                     {
