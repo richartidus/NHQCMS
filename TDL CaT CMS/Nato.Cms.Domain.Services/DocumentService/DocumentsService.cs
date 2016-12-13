@@ -102,6 +102,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Generates a new <see cref="GeneralDocument"/>.
+        /// </summary>
+        /// <param name="newDocumentDetails">The details of the document to create.</param>
+        /// <param name="sharePointContext">Context to use when communicating to SharePoint.</param>
+        /// <returns>Id of the generated document.</returns>
+        public int GenerateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails, ClientContext sharePointContext)
+        {
+            var targetContentType = GeneralDocumentContentType.ContentTypeId;
+
+            return GenerateNewGeneralDocument(newDocumentDetails, sharePointContext, targetContentType);
+        }
+
+        /// <summary>
         /// Creates a new working paper
         /// </summary>
         /// <param name="newDocumentDetails">Details of the document</param>
@@ -323,6 +336,50 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return documentNumber;
+        }
+
+        /// <summary>
+        /// Generates a new <see cref="GeneralDocument"/> using the details supplied. Will also generate a docment in SharePoint.
+        /// </summary>
+        /// <param name="newDocumentDetails">The details of the new document.</param>
+        /// <param name="sharePointContext">The SharePoint context to use when generating a document.</param>
+        /// <param name="contentTypeId">SharePoint Content type</param>
+        /// <returns>Database ID of the generated paper.</returns>
+        private int GenerateNewGeneralDocument(
+            NewGeneralDocumentModel newDocumentDetails,
+            ClientContext sharePointContext,
+            string contentTypeId)
+        {
+            _documentModel = newDocumentDetails;
+
+            var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
+            var revision = generalDocument.GetUnpublishedRevision();
+
+            var templateCreatorFactory = new TemplateCreatorFactory(
+                sharePointContext,
+                contentTypeId,
+                newDocumentDetails,
+                revision,
+                _imsHeaderLogoService,
+                _groupLogoService);
+
+            var generalDocumentCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
+
+            GetRepository<GeneralDocument>().Save(generalDocument);
+
+            // Create the file in SharePoint.
+            _documentRevisionService.DraftCheckIn(
+                revision,
+                generalDocumentCreator.GenerateStream(),
+                GetFileTypeForTemplateType(newDocumentDetails.TemplateType),
+                newDocumentDetails.Author,
+                "Revision created from template.");
+            GetRepository<Revision>().Save(revision);
+
+            // Automatically check out to the author.
+            _documentRevisionService.DraftCheckOut(revision, newDocumentDetails.Author);
+
+            return generalDocument.Id;
         }
 
         /// <summary>
