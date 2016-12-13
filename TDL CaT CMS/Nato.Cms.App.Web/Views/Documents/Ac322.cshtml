@@ -1,4 +1,6 @@
-﻿@using Nato.Cms.Domain.Models
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models.Documents.Enums
+@using Nato.Cms.Domain.Models
 @model Nato.Cms.App.Web.Models.Ac322ViewModel
 
 <div class="row">
@@ -124,6 +126,15 @@
         </div>
     </div>
 
+    @if (Model.CanEditMetaData)
+    {
+        <div class="panel-footer">
+            @if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+            {
+                @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+            }
+        </div>
+    }
 </div>
 
 @if (Model.Draft != null && Model.CanEditDraft)

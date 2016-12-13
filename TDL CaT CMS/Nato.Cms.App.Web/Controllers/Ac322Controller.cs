@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
             }
 
-            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.References);
+            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.References, documentPermissionService.CanEditMetadata(ac322Document));
             return PartialView("_Ac322ReferencePanelPartial", viewModel);
         }
 
@@ -300,7 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
             }
 
-            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Annexes);
+            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Annexes, documentPermissionService.CanEditMetadata(ac322Document));
             return PartialView("_Ac322AnnexPanelPartial", viewModel);
         }
 
@@ -510,7 +510,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
             }
 
-            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Enclosures);
+            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Enclosures, documentPermissionService.CanEditMetadata(ac322Document));
             return PartialView("_Ac322EnclosurePanelPartial", viewModel);
         }
 
