@@ -78,6 +78,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void DraftPublish(Revision revision, User userPerformingAction);
 
         /// <summary>
+        /// Resync the metadata associated with a document with the data within the database.
+        /// </summary>
+        /// <param name="revision">Revision to resync.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        void DraftResyncMetadata(Revision revision, User userPerformingAction);
+
+        /// <summary>
         /// Updates the name of a <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to update the file name for. </param>

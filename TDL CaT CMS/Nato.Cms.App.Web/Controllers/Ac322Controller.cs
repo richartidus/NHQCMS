@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -26,29 +25,14 @@ namespace Nato.Cms.App.Web.Controllers
     public class Ac322Controller : CmsController
     {
         /// <summary>
-        /// Service to check the permissions between the current user and a document.
-        /// </summary>
-        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
-
-        /// <summary>
-        /// Service to use when working with <see cref="Ac322DocumentReference"/> entities.
-        /// </summary>
-        private readonly Ac322DocumentReferenceService _ac322DocumentReferenceService;
-
-        /// <summary>
         /// Service to use when working with document revisions.
         /// </summary>
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// Service to use when working with <see cref="Ac322DocumentAnnex"/> entities.
+        /// Service to check the permissions between the current user and a document.
         /// </summary>
-        private readonly Ac322DocumentAnnexService _ac322DocumentAnnexService;
-
-        /// <summary>
-        /// Service to use when working with <see cref="Ac322DocumentEnclosure"/> entities.
-        /// </summary>
-        private readonly Ac322DocumentEnclosureService _ac322DocumentEnclosureService;
+        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322Controller"/> class.
@@ -59,14 +43,11 @@ namespace Nato.Cms.App.Web.Controllers
         public Ac322Controller(ILogger logger, UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
+            _documentRevisionService = documentRevisionService;
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker,
                 documentRevisionService);
-            _ac322DocumentReferenceService = new Ac322DocumentReferenceService(unitOfWork);
-            _documentRevisionService = documentRevisionService;
-            _ac322DocumentAnnexService = new Ac322DocumentAnnexService(unitOfWork);
-            _ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(unitOfWork);
         }
 
         /// <summary>
@@ -104,8 +85,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult SwapAc322ReferencePositions(int referenceAId, int referenceBId)
         {
-            var referenceA = _ac322DocumentReferenceService.Get(referenceAId);
-            var referenceB = _ac322DocumentReferenceService.Get(referenceBId);
+            var ac322DocumentReferenceService = new Ac322DocumentReferenceService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+            var referenceA = ac322DocumentReferenceService.Get(referenceAId);
+            var referenceB = ac322DocumentReferenceService.Get(referenceBId);
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(referenceA.Ac322Document, GetCurrentUser());
@@ -115,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + referenceA.Ac322Document.Id);
             }
 
-            _ac322DocumentReferenceService.SwapPositions(referenceA, referenceB);
+            ac322DocumentReferenceService.SwapPositions(referenceA, referenceB);
 
             return Ac322ReferencePanel(referenceA.Ac322Document.Id);
         }
@@ -164,20 +147,12 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelInvalidException();
                 }
 
-                var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
-
-                var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-                if (!documentPermissionService.CanEditDraft(ac322Document))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-                }
-
                 var newAc322DocumentReference = new NewAc322ReferenceDomainModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
-                _ac322DocumentReferenceService.Save(newAc322DocumentReference);
+
+                var ac322DocumentReferenceService = new Ac322DocumentReferenceService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+                ac322DocumentReferenceService.Save(newAc322DocumentReference);
             }
             catch (ModelInvalidException exception)
             {
@@ -214,7 +189,8 @@ namespace Nato.Cms.App.Web.Controllers
                     var group = GetRepository<Group>().Get(query.GroupId.Value);
                     var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
 
-                    result = Json(_ac322DocumentReferenceService.GetReferenceableRevisions(documentReferencing, group, documentType)
+                    var ac322DocumentReferenceService = new Ac322DocumentReferenceService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+                    result = Json(ac322DocumentReferenceService.GetReferenceableRevisions(documentReferencing, group, documentType)
                         .Select(revision => new ReferenceableRevisionModel(revision))
                         .OrderBy(model => model.DocumentNumberForRevision));
                 }
@@ -242,7 +218,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult DeleteAc322ReferenceModal(int id)
         {
-            var ac322DocumentReference = _ac322DocumentReferenceService.Get(id);
+            var ac322DocumentReferenceService = new Ac322DocumentReferenceService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+            var ac322DocumentReference = ac322DocumentReferenceService.Get(id);
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
@@ -265,17 +242,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public PartialViewResult DeleteAc322ReferenceModal(DeleteAc322DocumentAttachmentViewModel viewModel)
         {
-            var ac322DocumentReference = _ac322DocumentReferenceService.Get(viewModel.Id);
+            var ac322DocumentReferenceService = new Ac322DocumentReferenceService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+            var ac322DocumentReference = ac322DocumentReferenceService.Get(viewModel.Id);
 
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.Ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.Ac322Document.Id);
-            }
-
-            _ac322DocumentReferenceService.Delete(ac322DocumentReference);
+            ac322DocumentReferenceService.Delete(ac322DocumentReference);
             return default(PartialViewResult);
         }
 
@@ -314,8 +284,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult SwapAc322AnnexPositions(int annexAId, int annexBId)
         {
-            var annexA = _ac322DocumentAnnexService.Get(annexAId);
-            var annexB = _ac322DocumentAnnexService.Get(annexBId);
+            var ac322DocumentAnnexService = new Ac322DocumentAnnexService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+            var annexA = ac322DocumentAnnexService.Get(annexAId);
+            var annexB = ac322DocumentAnnexService.Get(annexBId);
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(annexA.Ac322Document, GetCurrentUser());
@@ -325,7 +297,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + annexA.Ac322Document.Id);
             }
 
-            _ac322DocumentAnnexService.SwapPositions(annexA, annexB);
+            ac322DocumentAnnexService.SwapPositions(annexA, annexB);
 
             return Ac322AnnexPanel(annexA.Ac322Document.Id);
         }
@@ -374,20 +346,12 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelInvalidException();
                 }
 
-                var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
-
-                var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-                if (!documentPermissionService.CanEditDraft(ac322Document))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-                }
+                var ac322DocumentAnnexService = new Ac322DocumentAnnexService(UnitOfWork, _documentRevisionService, GetCurrentUser());
 
                 var newAc322DocumentAnnex = new NewAc322AnnexDomainModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
-                _ac322DocumentAnnexService.Save(newAc322DocumentAnnex);
+                ac322DocumentAnnexService.Save(newAc322DocumentAnnex);
             }
             catch (ModelInvalidException exception)
             {
@@ -424,7 +388,9 @@ namespace Nato.Cms.App.Web.Controllers
                     var group = GetRepository<Group>().Get(query.GroupId.Value);
                     var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
 
-                    result = Json(_ac322DocumentAnnexService.GetAnnexableRevisions(documentReferencing, group, documentType)
+                    var ac322DocumentAnnexService = new Ac322DocumentAnnexService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+                    result = Json(ac322DocumentAnnexService.GetAnnexableRevisions(documentReferencing, group, documentType)
                         .Select(revision => new ReferenceableRevisionModel(revision))
                         .OrderBy(model => model.DocumentNumberForRevision));
                 }
@@ -452,7 +418,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult DeleteAc322AnnexModal(int id)
         {
-            var ac322DocumentAnnex = _ac322DocumentAnnexService.Get(id);
+            var ac322DocumentAnnexService = new Ac322DocumentAnnexService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+            var ac322DocumentAnnex = ac322DocumentAnnexService.Get(id);
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentAnnex.Ac322Document, GetCurrentUser());
@@ -475,17 +442,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public PartialViewResult DeleteAc322AnnexModal(DeleteAc322DocumentAttachmentViewModel viewModel)
         {
-            var ac322DocumentAnnex = _ac322DocumentAnnexService.Get(viewModel.Id);
+            var ac322DocumentAnnexService = new Ac322DocumentAnnexService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+            var ac322DocumentAnnex = ac322DocumentAnnexService.Get(viewModel.Id);
 
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentAnnex.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322DocumentAnnex.Ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322DocumentAnnex.Ac322Document.Id);
-            }
-
-            _ac322DocumentAnnexService.Delete(ac322DocumentAnnex);
+            ac322DocumentAnnexService.Delete(ac322DocumentAnnex);
             return default(PartialViewResult);
         }
 
@@ -524,8 +484,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult SwapAc322EnclosurePositions(int enclosureAId, int enclosureBId)
         {
-            var enclosureA = _ac322DocumentEnclosureService.Get(enclosureAId);
-            var enclosureB = _ac322DocumentEnclosureService.Get(enclosureBId);
+            var ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+            var enclosureA = ac322DocumentEnclosureService.Get(enclosureAId);
+            var enclosureB = ac322DocumentEnclosureService.Get(enclosureBId);
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(enclosureA.Ac322Document, GetCurrentUser());
@@ -535,7 +497,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "User does not have permission to edit drafts of document ID: " + enclosureA.Ac322Document.Id);
             }
 
-            _ac322DocumentEnclosureService.SwapPositions(enclosureA, enclosureB);
+            ac322DocumentEnclosureService.SwapPositions(enclosureA, enclosureB);
 
             return Ac322EnclosurePanel(enclosureA.Ac322Document.Id);
         }
@@ -584,20 +546,12 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelInvalidException();
                 }
 
-                var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
-
-                var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-                if (!documentPermissionService.CanEditDraft(ac322Document))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-                }
+                var ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(UnitOfWork, _documentRevisionService, GetCurrentUser());
 
                 var newAc322DocumentEnclosure = new NewAc322EnclosureDomainModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
-                _ac322DocumentEnclosureService.Save(newAc322DocumentEnclosure);
+                ac322DocumentEnclosureService.Save(newAc322DocumentEnclosure);
             }
             catch (ModelInvalidException exception)
             {
@@ -634,7 +588,9 @@ namespace Nato.Cms.App.Web.Controllers
                     var group = GetRepository<Group>().Get(query.GroupId.Value);
                     var documentType = GetRepository<DocumentType>().Get(query.DocumentTypeId.Value);
 
-                    result = Json(_ac322DocumentEnclosureService.GetEnclosableRevisions(documentReferencing, group, documentType)
+                    var ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+                    result = Json(ac322DocumentEnclosureService.GetEnclosableRevisions(documentReferencing, group, documentType)
                         .Select(revision => new ReferenceableRevisionModel(revision))
                         .OrderBy(model => model.DocumentNumberForRevision));
                 }
@@ -662,7 +618,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult DeleteAc322EnclosureModal(int id)
         {
-            var ac322DocumentEnclosure = _ac322DocumentEnclosureService.Get(id);
+            var ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+            var ac322DocumentEnclosure = ac322DocumentEnclosureService.Get(id);
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentEnclosure.Ac322Document, GetCurrentUser());
@@ -685,17 +643,11 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public PartialViewResult DeleteAc322EnclosureModal(DeleteAc322DocumentAttachmentViewModel viewModel)
         {
-            var ac322DocumentEnclosure = _ac322DocumentEnclosureService.Get(viewModel.Id);
+            var ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(UnitOfWork, _documentRevisionService, GetCurrentUser());
 
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentEnclosure.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322DocumentEnclosure.Ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322DocumentEnclosure.Ac322Document.Id);
-            }
+            var ac322DocumentEnclosure = ac322DocumentEnclosureService.Get(viewModel.Id);
 
-            _ac322DocumentEnclosureService.Delete(ac322DocumentEnclosure);
+            ac322DocumentEnclosureService.Delete(ac322DocumentEnclosure);
             return default(PartialViewResult);
         }
 
@@ -746,30 +698,12 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var ac322Document = UnitOfWork.GetRepository<Ac322Document>().Get(viewModel.Ac322DocumentId);
 
-                var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-                if (!documentPermissionService.CanEditDraft(ac322Document))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-                }
-
                 // Update the header logo in the domain object.
                 ac322Document.HeaderLogo = GetRepository<ImsHeaderLogo>().Get(viewModel.NewHeaderLogoId);
 
-                // Fetch the current draft revision.
+                // Resync the current draft revision metadata.
                 var revisionToUpdate = ac322Document.GetUnpublishedRevision();
-
-                // Check out, then back in, which will force a meta-data sync of any changes made.
-                _documentRevisionService.DraftCheckOut(revisionToUpdate, GetCurrentUser());
-                var fileStream = _documentRevisionService.DraftFileStream(revisionToUpdate, GetCurrentUser());
-                _documentRevisionService.DraftCheckIn(
-                    revisionToUpdate,
-                    fileStream,
-                    revisionToUpdate.DraftFile.Type,
-                    GetCurrentUser(),
-                    "Updated Header Logo",
-                    true);
+                _documentRevisionService.DraftResyncMetadata(revisionToUpdate, GetCurrentUser());
 
                 // Save changes to the domain object.
                 GetRepository<Ac322Document>().Save(ac322Document);
