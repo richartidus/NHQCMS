@@ -181,7 +181,35 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Document number for the revision provided.</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
-            return DocumentNumberBase;
+            var documentNumber = string.Empty;
+
+            if (revisionNumber > 0)
+            {
+                if (DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
+                {
+                    // If the Document Number has been generated, append the Revision Number and Title.
+                    documentNumber = $"{DocumentNumberBase}-R{revisionNumber}-{Title}";
+                }
+                else
+                {
+                    documentNumber = $"{DocumentNumberBase}-R{revisionNumber}";
+                }
+            }
+            else
+            {
+                if (DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
+                {
+                    // If the Document Number has been generated, append the Title.
+                    documentNumber = $"{DocumentNumberBase}-{Title}";
+                }
+                else
+                {
+                    // If the Document Number has been custom-made, do not append the Title.
+                    documentNumber = DocumentNumberBase;
+                }
+            }
+
+            return documentNumber;
         }
     }
 }
