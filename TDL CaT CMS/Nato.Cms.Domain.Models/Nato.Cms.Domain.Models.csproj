@@ -70,6 +70,7 @@
     <Compile Include="DistributionLists\DistributionList.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Enums\AdditionalRole.cs" />
+    <Compile Include="Enums\DocumentNumberGenerationType.cs" />
     <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
     <Compile Include="Exceptions\InvalidDocumentTypeException.cs" />
     <Compile Include="Exceptions\MissingCapabilityTeamException.cs" />
