@@ -9,7 +9,6 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
-using Break = DocumentFormat.OpenXml.Wordprocessing.Break;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
 using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
@@ -22,29 +21,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     /// </summary>
     internal class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
     {
-        private readonly IImsHeaderLogoFileService m_headerLogoService;
+        /// <summary>
+        /// Service to use to work with header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _headerLogoService;
 
         /// <summary>
-        /// Creates a new metadata sync for AC/322 documents.
+        /// Initializes a new instance of the <see cref="Ac322MetadataSync"/> class.
         /// </summary>
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
+        /// <param name="headerLogoService">Service to use to work with header logos.</param>
         public Ac322MetadataSync(
             Revision ac322Revision,
             Ac322OpenXmlWordprocessingMetadataHandler xmlHandler,
             IImsHeaderLogoFileService headerLogoService)
             : base(ac322Revision, xmlHandler)
         {
-            m_headerLogoService = headerLogoService;
+            _headerLogoService = headerLogoService;
         }
 
         /// <summary>
-        /// The AC/322 document model the revision is associated with.
+        /// Gets the AC/322 document model the revision is associated with.
         /// </summary>
-        private Ac322Document Ac322Document
-        {
-            get { return Revision.Document as Ac322Document; }
-        }
+        private Ac322Document Ac322Document => Revision.Document as Ac322Document;
 
         /// <summary>
         /// Updates metadata between an AC/322 OpenXML document and the CMS metadata.
@@ -133,21 +133,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             return invitedSuffix;
         }
 
+        /// <summary>
+        /// Gets the type of the AC/322 document.
+        /// </summary>
+        /// <returns>Type of the AC/322 document</returns>
         private string GetAc322DocumentTypeValue()
         {
-            string documentType = string.Empty;
-
             var baseDocument = GetAc322BaseDocument(Ac322Document);
-            documentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(baseDocument.SubType);
-
-            return documentType;
+            return EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(baseDocument.SubType);
         }
 
         /// <summary>
-        /// Gets the base document for the AC322 document
+        /// Gets the base document for the AC/322 document.
         /// </summary>
-        /// <param name="ac322Document"></param>
-        /// <returns></returns>
+        /// <param name="ac322Document">Document to get the base of.</param>
+        /// <returns>Base document for the passed document.</returns>
         private Ac322Document GetAc322BaseDocument(Ac322Document ac322Document)
         {
             if (ac322Document.RelatedDocument == null)
@@ -180,16 +180,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             if (Ac322Document.HeaderLogo != null)
             {
                 // Tag of the content control in the Word template.
-                const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
+                const string headerLogoTag = "Ac322HeaderLogo";
 
-                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
+                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(headerLogoTag);
 
                 var blip = blockContainingLogo
                     .Descendants<Drawing>().Single()
                     .Descendants<Blip>().Single();
 
                 var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-                var logoStream = m_headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
+                var logoStream = _headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
                 imagePart.FeedData(logoStream);
 
                 blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
