@@ -20,6 +20,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="type">Type of document.</param>
         /// <param name="date">The date of the document.</param>
         /// <param name="group">The group for the document.</param>
+        /// <param name="numberGenerationType">The type of number generation.</param>
         /// <param name="id">Database id of document.</param>
         public GeneralDocument(
             string documentNumberBase,
@@ -27,10 +28,12 @@ namespace Nato.Cms.Domain.Models
             DocumentType type,
             DateTimeOffset date,
             Group group,
+            DocumentNumberGenerationType numberGenerationType,
             int id = default(int))
             : base(documentNumberBase, originator, group, type, id)
         {
             Date = date;
+            DocumentNumberGenerationType = numberGenerationType;
         }
 
         /// <summary>
