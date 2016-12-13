@@ -43,6 +43,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets a value indicating the type of document number generation.
+        /// </summary>
+        public DocumentNumberGenerationType DocumentNumberGenerationType { get; private set; }
+
+        /// <summary>
         /// Gets the <see cref="PaperType"/> for the document.
         /// </summary>
         public override PaperType PaperType => PaperType.GeneralDocument;

@@ -105,9 +105,9 @@
     <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201612121701158_AddGeneralDocument.cs" />
-    <Compile Include="Migrations\201612121701158_AddGeneralDocument.Designer.cs">
-      <DependentUpon>201612121701158_AddGeneralDocument.cs</DependentUpon>
+    <Compile Include="Migrations\201612131344566_AddGeneralDocument.cs" />
+    <Compile Include="Migrations\201612131344566_AddGeneralDocument.Designer.cs">
+      <DependentUpon>201612131344566_AddGeneralDocument.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -237,8 +237,8 @@
     <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612121701158_AddGeneralDocument.resx">
-      <DependentUpon>201612121701158_AddGeneralDocument.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201612131344566_AddGeneralDocument.resx">
+      <DependentUpon>201612131344566_AddGeneralDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

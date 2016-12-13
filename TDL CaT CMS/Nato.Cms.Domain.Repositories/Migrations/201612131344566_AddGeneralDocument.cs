@@ -14,6 +14,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 c => new
                     {
                         Id = c.Int(nullable: false),
+                        DocumentNumberGenerationType = c.Int(nullable: false),
                         Date = c.DateTimeOffset(nullable: false, precision: 7),
                     })
                 .PrimaryKey(t => t.Id)
