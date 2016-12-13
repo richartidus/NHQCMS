@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -8,6 +9,11 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using Break = DocumentFormat.OpenXml.Wordprocessing.Break;
+using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
+using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
+using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
+using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
@@ -79,6 +85,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 
+            SetMetadataProperty(
+                Ac322Document.FormattedReferences(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentReferences);
+
+            SetContentControlBlockValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "DocumentReferencesFormatted",
+                GenerateDocumentReferencesBlock());
+
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
                 OpenXmlWordprocessingMetadataHandler,
@@ -95,6 +111,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
+
+            SetHeaderLogo(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
         }
 
         /// <summary>
@@ -150,12 +169,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 Ac322Document.FormattedActionOfficers(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
-
-            if (Ac322Document.HeaderLogo != null)
-            {
-                SetHeaderLogo(
-                    OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
-            }
         }
 
         /// <summary>
@@ -164,25 +177,56 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <param name="headerDocumentPart">Header document part to update.</param>
         private void SetHeaderLogo(HeaderPart headerDocumentPart)
         {
-            // Tag of the content control in the Word template.
-            const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
+            if (Ac322Document.HeaderLogo != null)
+            {
+                // Tag of the content control in the Word template.
+                const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
 
-            var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
+                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
 
-            var blip = blockContainingLogo
-                .Descendants<Drawing>().Single()
-                .Descendants<Blip>().Single();
+                var blip = blockContainingLogo
+                    .Descendants<Drawing>().Single()
+                    .Descendants<Blip>().Single();
 
-            var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-            var logoStream = m_headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
-            imagePart.FeedData(logoStream);
+                var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+                var logoStream = m_headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
+                imagePart.FeedData(logoStream);
 
-            blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
+                blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
 
-            // Removes placeholder button to insert an image into the content control.
-            blockContainingLogo
-                .Descendants<SdtProperties>().Single()
-                .RemoveAllChildren<ShowingPlaceholder>();
+                // Removes placeholder button to insert an image into the content control.
+                blockContainingLogo
+                    .Descendants<SdtProperties>().Single()
+                    .RemoveAllChildren<ShowingPlaceholder>();
+            }
+        }
+
+        /// <summary>
+        /// Generates a Word formatted document references block.
+        /// </summary>
+        /// <returns>The Word formatted document references block.</returns>
+        private SdtContentBlock GenerateDocumentReferencesBlock()
+        {
+            var contentBlock = new SdtContentBlock();
+
+            if (Ac322Document.References.Any())
+            {
+                contentBlock.AppendChild(new Paragraph(new Run(new Text("References:"))));
+
+                foreach (var reference in Ac322Document.References.OrderBy(reference => reference.Position))
+                {
+                    contentBlock.AppendChild(
+                        new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
+                            new Run(new Text(reference.AttachedRevision.DocumentNumberForRevision))));
+                }
+            }
+            else
+            {
+                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
+            }
+
+            return contentBlock;
         }
     }
 }
