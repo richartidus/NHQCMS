@@ -219,8 +219,7 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = $@"{document.Originator.Name} has published
-                    '{document.DocumentNumber}' to the {document.Group.Name} group.";
+                var notificationMessage = $"{document.Originator.Name} has published '{document.DocumentNumber}' to the {document.Group.Name} group.";
 
                 SendNotification(
                     userToNotify,
