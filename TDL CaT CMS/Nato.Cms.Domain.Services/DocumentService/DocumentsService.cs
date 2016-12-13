@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -249,7 +250,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 newDocumentDetails.Author.GetParticipatingEntity(),
                 documentType,
                 newDocumentDetails.DocumentDate,
-                newDocumentDetails.Group)
+                newDocumentDetails.Group,
+                newDocumentDetails.DocumentNumberGenerationType)
             {
                 Title = newDocumentDetails.Title,
             };
