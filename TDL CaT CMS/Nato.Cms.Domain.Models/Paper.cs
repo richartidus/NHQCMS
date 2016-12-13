@@ -156,42 +156,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Document number.</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
-            string documentNumber;
-
-            if (PaperType == PaperType.GeneralDocument)
-            {
-                documentNumber = GetDocumentTypeDocumentNumberForRevision(revisionNumber);
-            }
-            else
-            {
-                documentNumber = GetNumberedTypeDocumentNumberForRevision(revisionNumber);
-            }
-
-            return documentNumber;
-        }
-
-        /// <summary>
-        /// Gets the <see cref="GetDocumentNumberForRevision"/> for a document with a <see cref="Document.Type"/> of document.
-        /// </summary>
-        /// <param name="revisionNumber">Revision number.</param>
-        /// <returns>Document number.</returns>
-        /// <remarks>
-        /// Document type documents do not have a document number, so only use title.
-        /// </remarks>
-        private string GetDocumentTypeDocumentNumberForRevision(int revisionNumber)
-        {
-            string documentNumber;
-
-            if (revisionNumber > 0)
-            {
-                documentNumber = $"R{revisionNumber}-{Title}";
-            }
-            else
-            {
-                documentNumber = Title;
-            }
-
-            return documentNumber;
+            return GetNumberedTypeDocumentNumberForRevision(revisionNumber);
         }
 
         /// <summary>
