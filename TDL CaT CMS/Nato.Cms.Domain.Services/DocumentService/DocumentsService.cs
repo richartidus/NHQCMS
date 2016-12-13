@@ -243,7 +243,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentType = GetRepository<DocumentType>().GetGeneralDocumentType();
             var documentNumber = CreateGeneralDocumentNumber(newDocumentDetails);
-            ValidateDocumentNumber(documentNumber);
 
             var generalDocument = new GeneralDocument(
                 documentNumber,
@@ -255,6 +254,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Title = newDocumentDetails.Title,
             };
+
+            ValidateDocumentNumber(generalDocument.DocumentNumber);
 
             generalDocument.NewRevision(newDocumentDetails.Classification, newDocumentDetails.Releasability);
 
@@ -312,8 +313,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 generalDocumentNumberGenerator
                     .SetDate(documentDetails.DocumentDate)
                     .SetDocumentOwner(documentDetails.Author.GetParticipatingEntity())
-                    .SetGroup(documentDetails.Group)
-                    .SetTitle(documentDetails.Title);
+                    .SetGroup(documentDetails.Group);
 
                 documentNumber = generalDocumentNumberGenerator.GetNumber();
             }
