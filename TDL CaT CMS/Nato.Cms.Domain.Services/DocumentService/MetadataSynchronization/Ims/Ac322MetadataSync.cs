@@ -95,6 +95,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 "DocumentReferencesFormatted",
                 GenerateDocumentReferencesBlock());
 
+            SetMetadataProperty(
+                Ac322Document.FormattedAnnexes(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentAnnexes);
+
+            SetMetadataProperty(
+                Ac322Document.FormattedEnclosures(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentEnclosures);
+
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
                 OpenXmlWordprocessingMetadataHandler,
