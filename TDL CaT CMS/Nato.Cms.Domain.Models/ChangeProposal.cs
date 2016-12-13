@@ -14,16 +14,6 @@ namespace Nato.Cms.Domain.Models
     public class ChangeProposal : CapabilityTeamDocument
     {
         /// <summary>
-        /// Comment sheets of change proposal
-        /// </summary>
-        private ICollection<CommentSheet> _commentSheets = new List<CommentSheet>();
-
-        /// <summary>
-        /// Movements of the change proposal
-        /// </summary>
-        private ICollection<Movement> _movements = new List<Movement>();
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposal"/> class.
         /// </summary>
         /// <param name="longNumber">The long number of the document.</param>
@@ -87,11 +77,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the comment made against the change proposal
         /// </summary>
-        public virtual ICollection<CommentSheet> CommentSheets
-        {
-            get { return CommentSheets; }
-            private set { CommentSheets = value; }
-        }
+        public virtual ICollection<CommentSheet> CommentSheets { get; private set; } = new List<CommentSheet>();
 
         /// <summary>
         /// Gets or sets the group this change proposal is in
@@ -109,11 +95,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the movements of this change proposal
         /// </summary>
-        public virtual ICollection<Movement> Movements
-        {
-            get { return _movements; }
-            private set { _movements = value; }
-        }
+        public virtual ICollection<Movement> Movements { get; private set; } = new List<Movement>();
 
         /// <summary>
         /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
