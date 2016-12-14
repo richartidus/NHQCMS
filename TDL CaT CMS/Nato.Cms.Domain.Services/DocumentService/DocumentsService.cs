@@ -198,7 +198,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new document.</returns>
         public int CreateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails)
         {
-            var generalDocumentType = GetRepository<DocumentType>().GetGeneralDocumentType();
+            var generalDocumentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
             var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
 
             GetRepository<GeneralDocument>().Save(generalDocument);
@@ -254,7 +254,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>General Document, created from the <see cref="NewGeneralDocumentModel"/></returns>
         private GeneralDocument BuildGeneralDocumentModel(NewGeneralDocumentModel newDocumentDetails)
         {
-            var documentType = GetRepository<DocumentType>().GetGeneralDocumentType();
+            var documentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
             var documentNumber = CreateGeneralDocumentNumber(newDocumentDetails);
 
             var generalDocument = new GeneralDocument(
