@@ -829,7 +829,7 @@
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
-    <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\MeetingDocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
