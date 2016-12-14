@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         /// <param name="repository">Repository this extension method will extend.</param>
         /// <returns>The document type.</returns>
-        public static DocumentType GetGeneralDocumentType(this GenericRepository<DocumentType> repository)
+        public static GeneralDocumentType GetGeneralDocumentType(this GenericRepository<GeneralDocumentType> repository)
         {
             return repository.Get(type => type.Name == GeneralDocument).FirstOrDefault();
         }
