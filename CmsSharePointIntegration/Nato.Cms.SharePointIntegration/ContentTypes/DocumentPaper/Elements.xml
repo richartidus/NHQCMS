@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
   <!-- Parent ContentType: Document Revision (Nato.Cms.SharePointIntegration\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
-  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF300F2DDD9F294394FD9A03CF97C35BB20FD" Name="Document Paper" Group="NATO CMS Types" Description="A Document within the NATO CMS application." Inherits="FALSE" Version="0" ReadOnly="TRUE">
+  <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF300F2DDD9F294394FD9A03CF97C35BB20FD" Name="Document Paper" Group="NATO CMS Types" Description="A Document within the NATO CMS application." Inherits="TRUE" Version="0" ReadOnly="TRUE">
     <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DocumentPaper.docx" />
     <FieldRefs>
-      <RemoveFieldRef ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" />
+      <FieldRef ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" DisplayName="Meeting" Required="FALSE" Name="Meeting" />
     </FieldRefs>
   </ContentType>
 </Elements>
