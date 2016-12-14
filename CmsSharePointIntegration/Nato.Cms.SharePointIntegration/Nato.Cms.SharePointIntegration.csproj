@@ -84,6 +84,7 @@
     <Compile Include="Services\SpFileDocumentConverter.cs" />
     <Compile Include="Upgrades\Actions\AddSilenceProcedureToAc322.cs" />
     <Compile Include="Upgrades\Actions\SetAddresseeOptional.cs" />
+    <Compile Include="Upgrades\Actions\SetMeetingOptional.cs" />
     <Compile Include="Upgrades\Actions\SetSilenceProcedureOptional.cs" />
     <Compile Include="Upgrades\IUpgradeAction.cs" />
     <Compile Include="Upgrades\UpgradeActionFactory.cs" />

@@ -25,6 +25,8 @@ namespace Nato.Cms.SharePointIntegration.Upgrades
                     return new SetSilenceProcedureOptional();
                 case "AddSilenceProcedureToAc322":
                     return new AddSilenceProcedureToAc322();
+                case "SetMeetingOptional":
+                    return new SetMeetingOptional();
                 default:
                     throw new NotImplementedException($"Upgrade action '{upgradeActionName}' not implemented.");
             }

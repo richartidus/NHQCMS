@@ -143,7 +143,7 @@
       <Field ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" Name="Releasability" DisplayName="Releasability" Type="Text" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" Name="DocumentDate" DisplayName="Document Date" Type="DateTime" Format="DateOnly" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" Name="DocumentNumber" DisplayName="Document Number" Type="Text" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
-      <Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
+      <Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="FALSE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" Name="Revision" DisplayName="Revision" Type="Number" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{7b56854f-3efd-4703-a39f-c3455880e604}" Name="Originator" DisplayName="Originator" Type="Text" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{4394cb13-0e39-4356-8671-6185841eeae7}" Name="DocumentGroup" DisplayName="Group" Type="Text" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
