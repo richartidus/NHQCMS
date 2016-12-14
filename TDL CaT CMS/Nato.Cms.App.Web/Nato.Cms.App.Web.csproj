@@ -1006,6 +1006,7 @@
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsUserViewModel.cs" />
+    <Compile Include="Models\Users\UserRowViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />

@@ -1,58 +1,41 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
+using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Groups.Participants
 {
     /// <summary>
     /// View model for a participant of a <see cref="Group"/>.
     /// </summary>
-    public class ParticipantsUserViewModel
+    public class ParticipantsUserViewModel : UserRowViewModel
     {
         /// <summary>
-        /// Gets or sets the ID of the participant in the User table.
+        /// Initializes a new instance of the <see cref="ParticipantsUserViewModel"/> class.
         /// </summary>
-        public int UserId { get; set; }
+        /// <param name="account"><see cref="Account"/> for a <see cref="User"/> in a <see cref="Group"/>.</param>
+        public ParticipantsUserViewModel(Account account)
+            : base(account.User)
+        {
+            if (account == null)
+            {
+                throw new ArgumentNullException(nameof(account));
+            }
 
-        /// <summary>
-        /// Gets or sets the full name (including rank/title) of the user.
-        /// </summary>
-        public string Name { get; set; }
-
-        /// <summary>
-        /// Gets or sets the nationality of the participant.
-        /// </summary>
-        public string Nation { get; set; }
+            AccountId = account.Id;
+            GroupPosition = EnumHelper.GetValueDisplayName<AccountRole>(account.Role);
+            PermissionRole = account.AdditionalRole.HasValue
+                ? EnumHelper.GetValueDisplayName<AdditionalRole>(account.AdditionalRole)
+                : GroupPosition;
+        }
 
         /// <summary>
         /// Gets or sets a value indicating wether the participant is a Head of Delegation or not.
         /// </summary>
         [DisplayName("User Type")]
         public string GroupPosition { get; set; }
-
-        /// <summary>
-        /// Gets or sets the status the participant belongs to.
-        /// </summary>
-        public string Status { get; set; }
-
-        /// <summary>
-        /// Gets or sets the organisation the participant belongs to.
-        /// </summary>
-        public string Organisation { get; set; }
-
-        /// <summary>
-        /// Gets or sets the users job/position within their organisation.
-        /// </summary>
-        public string Position { get; set; }
-
-        /// <summary>
-        /// Gets or sets the users email address.
-        /// </summary>
-        public string Email { get; set; }
-
-        /// <summary>
-        /// Gets or sets the users phone number.
-        /// </summary>
-        public string Phone { get; set; }
 
         /// <summary>
         /// Gets or sets the id of the account that associates the user with the group
