@@ -1090,6 +1090,8 @@
     <Content Include="Views\Documents\ChangeProposal.cshtml" />
     <Content Include="Views\Documents\Ac322.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
+    <Content Include="Views\MeetingDocumentSearch\_MeetingDocumentsPartial.cshtml" />
+    <Content Include="Views\MeetingDocumentSearch\MeetingDocuments.cshtml" />
     <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
