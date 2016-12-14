@@ -753,7 +753,7 @@ BEGIN
     INSERT INTO [cms].[dbo].[DocumentType] ("Id","Name","IsDeprecated","Discriminator","Archived","CanCreate","PaperTypeAbbreviaton","GroupTypeSubmissibleTo","RequiresMeeting") VALUES
         (1,'Working Paper',0,'PaperDocumentType',0,1,'WP',3,1),
         (2,'Information Paper',0,'PaperDocumentType',0,1,'IP',3,1),
-        (3,'Document',0,'PaperDocumentType',0,1,null,3,0),
+        (3,'Document',0,'GeneralDocumentType',0,1,null,3,0),
         (4,'Note',1,'PaperDocumentType',0,0,null,3,1),
         (5,'Presentation',0,'PaperDocumentType',0,1,'PT',3,1),
         (6,'Change Proposal',0,'CapabilityTeamDocumentType',0,1,null,3,1),
