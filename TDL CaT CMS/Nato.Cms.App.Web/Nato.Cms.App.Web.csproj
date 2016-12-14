@@ -1090,8 +1090,6 @@
     <Content Include="Views\Documents\ChangeProposal.cshtml" />
     <Content Include="Views\Documents\Ac322.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
-    <Content Include="Views\DocumentSearch\_PaperResultsPartial.cshtml" />
-    <Content Include="Views\DocumentSearch\Papers.cshtml" />
     <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
@@ -1427,7 +1425,6 @@
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerContent.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
-    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\Documents\CheckIn.cshtml" />
     <Content Include="Views\Documents\Extension.cshtml" />
     <Content Include="Views\Documents\NewComment.cshtml" />
