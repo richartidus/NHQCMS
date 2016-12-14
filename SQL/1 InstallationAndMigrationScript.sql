@@ -1242,10 +1242,10 @@ DELETE FROM @CMDBChangeProposals WHERE originator not in (SELECT oldNationId FRO
 
 
 --Add to Document
-     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
+     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase, Group_Id)
         SELECT n.newNationId,
             LTRIM(RTRIM(d.title)),
-            6,d.dlcpId,0,d.longNumber
+            6,d.dlcpId,0,d.longNumber,@TDLCatId
             FROM @CMDBChangeProposals d
             LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
             LEFT JOIN [cms].[dbo].[ConfigurationItem] ci on d.ConfigurationItem = ci.Id
@@ -1359,10 +1359,10 @@ BEGIN
 
 
     --A document
-     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
+     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase,Group_Id)
         SELECT n.newNationId,
             LTRIM(RTRIM(d.FileName)),
-            7,d.id,0,LTRIM(RTRIM(d.FileName))
+            7,d.id,0,LTRIM(RTRIM(d.FileName)),@TDLCatId
             FROM @CommentSheets d
             LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
 
@@ -1452,20 +1452,31 @@ BEGIN
 
     --A document
 
-     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase)
+     INSERT INTO [cms].[dbo].[Document](Originator_Id,Title,[Type_Id],cmdbid,Archived,DocumentNumberBase,Group_Id)
         SELECT n.newNationId,
             LTRIM(RTRIM(d.title)),
-            t.Id,d.id,0,LTRIM(RTRIM(d.title))
+            t.Id,d.id,0,LTRIM(RTRIM(d.title)), @TDLCatId
             FROM @CMDBDocuments d
             LEFT JOIN @TempNationMatching n on d.originator = n.oldNationId
             LEFT JOIN [cms].[dbo].[DocumentType] t on d.type = t.Name
 
     --A paper
-
+ 
     INSERT INTO [cms].[dbo].[Paper](Id)
         SELECT nd.id
             FROM @CMDBDocuments d
             LEFT JOIN [cms].[dbo].[Document] nd on d.id = nd.cmdbid
+			where [d].[type] != 'Document'
+			AND [d].[type] != 'Note'
+
+	--A general document
+
+	INSERT INTO [cms].[dbo].[GeneralDocument](Id, DocumentNumberGenerationType, [Date])
+    SELECT Document.Id, 1, GETDATE()
+	FROM [cms].[dbo].[Document] 
+	where Type_Id = 3
+	Or Type_Id = 4;
+
 
     DECLARE @cmsDocumentCount INT
     SELECT @cmsDocumentCount = count(*) from [cms].[dbo].[Paper]
@@ -1527,13 +1538,6 @@ BEGIN
         OR [Type_Id] = 5; -- Presentations
 
     PRINT 'Done';
-
-    -- Set document number to null for documents which are Document type
-    PRINT 'Setting DocumentNumberBase to NULL for documents with Document type...'
-
-    UPDATE [cms].[dbo].[Document]
-    SET DocumentNumberBase = NULL
-    WHERE [Type_Id] = 3; -- 3 = Document
 
     --clean migration columns to prevent collisions
     UPDATE [cms].[dbo].[document]
