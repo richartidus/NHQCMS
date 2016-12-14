@@ -79,6 +79,7 @@
     <Compile Include="Extensions\AdditionalRoleExtensions.cs" />
     <Compile Include="Extensions\AccountRoleExtensions.cs" />
     <Compile Include="GeneralDocument.cs" />
+    <Compile Include="GeneralDocumentType.cs" />
     <Compile Include="Interfaces\IDocument.cs" />
     <Compile Include="Interfaces\IPositionalEntity.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionComment.cs" />
