@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>New revision</returns>
         public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
-            CheckIsRevisable();
+            CheckIsRevisable(meetingRaisedAt);
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
             var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
             Revisions.Add(newRevision);
@@ -79,9 +79,8 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Check if the document can be revised
         /// </summary>
-        public override void CheckIsRevisable()
+        public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
         {
-            var meetingToBeRaisedAt = Group.CurrentMeeting;
             if (HasDraftOrPending())
             {
                 throw new CannotReviseDocumentException(
@@ -89,6 +88,14 @@ namespace Nato.Cms.Domain.Models
             }
 
             AdditionalNewRevisionChecks(meetingToBeRaisedAt);
+        }
+
+        /// <summary>
+        /// Check if the document can be revised
+        /// </summary>
+        public override void CheckIsRevisable()
+        {
+            CheckIsRevisable(Group.CurrentMeeting);
         }
 
         /// <summary>
