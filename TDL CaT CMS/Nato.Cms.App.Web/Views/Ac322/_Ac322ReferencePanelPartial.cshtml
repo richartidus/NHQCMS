@@ -31,7 +31,14 @@ else
                     <td style="width: 80px;">@Html.DisplayFor(model => ac322Reference.Position)</td>
                     <td>@Html.DisplayFor(model => ac322Reference.Group)</td>
                     <td>@Html.DisplayFor(model => ac322Reference.Type)</td>
-                    <td>@Html.DisplayFor(model => ac322Reference.DocumentNumber)</td>
+                    <td>
+                        @Html.ActionLink(
+                                ac322Reference.DocumentNumber,
+                                "ViewRevision",
+                                "Documents",
+                                new { id = ac322Reference.RevisionId, original = false },
+                                null)
+                    </td>
                     <td class="text-right" style="width: 275px;">
                         @if (Model.CanEditMetadata)
                         {
