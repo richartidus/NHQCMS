@@ -28,9 +28,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
         protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
-            return document.SubmittedTo().GetAccount(User);
+            return document.Group.GetAccount(User);
         }
 
+        /// <summary>
+        /// Returns a value indicating whether the <see cref="User"/> can view a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document with a draft.</param>
+        /// <returns>Value indicating whether the <see cref="User"/> can view a draft document.</returns>
         protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
         {
             return documentWithDraft.UserCanWorkWithDrafts(User)
@@ -38,10 +43,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
-        /// Returns a boolean value as to whether the user can edit a draft document
+        /// Returns a boolean value as to whether the user can edit a draft document.
         /// </summary>
-        /// <param name="documentWithDraft">Document to determine permissions for</param>
-        /// <returns></returns>
+        /// <param name="documentWithDraft">Document to determine permissions for.</param>
+        /// <returns>Boolean value as to whether the user can edit a draft document.</returns>
         protected override bool CanEditDraftOfDocument(IDocument documentWithDraft)
         {
             bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User)

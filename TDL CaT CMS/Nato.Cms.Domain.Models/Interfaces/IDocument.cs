@@ -121,12 +121,6 @@ namespace Nato.Cms.Domain.Models.Interfaces
         string SharePointContentTypeId { get; }
 
         /// <summary>
-        /// Group the document was submitted to.
-        /// </summary>
-        /// <returns>The group the document was submitted to.</returns>
-        Group SubmittedTo();
-
-        /// <summary>
         /// Returns the revisions of this document that are publicly available.
         /// </summary>
         /// <returns>The revisions of this document that are publicly available.</returns>

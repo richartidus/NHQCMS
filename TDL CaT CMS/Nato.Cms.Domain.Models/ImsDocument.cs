@@ -117,22 +117,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Group document was submitted to
-        /// </summary>
-        /// <returns></returns>
-        public override Group SubmittedTo()
-        {
-            return Group;
-        }
-
-        /// <summary>
         /// Check that the document is revisable.
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting that the document is to be raised at.</param>
         /// <exception cref="CannotReviseDocumentException">
         /// Thrown when method is called, as IMS documents are not revisable.
         /// </exception>
-        public override void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        public override void CheckIsRevisable()
         {
             throw new CannotReviseDocumentException("IMS documents cannot be revised.");
         }

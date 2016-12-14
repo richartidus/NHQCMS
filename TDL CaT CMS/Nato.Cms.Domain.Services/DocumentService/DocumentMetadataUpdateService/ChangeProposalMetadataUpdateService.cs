@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         {
             var selectableConfigurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
                 .Get()
-                .Where(configurationItem => configurationItem.Group.Id == changeProposal.SubmittedTo().Id);
+                .Where(configurationItem => configurationItem.Group.Id == changeProposal.Group.Id);
 
             if (selectableConfigurationItems.Contains(changeProposal.ConfigurationItem) == false)
             {

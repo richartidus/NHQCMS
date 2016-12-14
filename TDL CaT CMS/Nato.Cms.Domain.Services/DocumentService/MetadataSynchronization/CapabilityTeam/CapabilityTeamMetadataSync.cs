@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
-            var groupSubmittedTo = Revision.Document.SubmittedTo();
+            var groupSubmittedTo = Revision.Document.Group;
             var documentOriginator = Revision.Document.Originator;
             var meetingSubmittedTo = Revision.Meeting;
 

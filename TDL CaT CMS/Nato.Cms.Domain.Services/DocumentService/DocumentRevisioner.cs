@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             CmsUser author)
         {
             var currentMeeting = GetCurrentMeeting(document);
-            document.CheckIsRevisable(currentMeeting);
+            document.CheckIsRevisable();
 
             var documentRepository = _unitOfWork.GetRepository<Document>();
             using (var transaction = documentRepository.BeginTransaction())
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <exception cref="CannotReviseDocumentException">Thrown if the group does not exist.</exception>
         private Meeting GetCurrentMeeting(Document document)
         {
-            var documentGroup = document.SubmittedTo();
+            var documentGroup = document.Group;
 
             try
             {

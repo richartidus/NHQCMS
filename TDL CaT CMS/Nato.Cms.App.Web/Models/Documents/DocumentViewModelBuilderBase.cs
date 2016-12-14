@@ -510,7 +510,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
             ViewModel.IsFromOriginator = User.GetParticipatingEntity().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
-                User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.SubmittedTo());
+                User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
             ViewModel.CanEditDraft = _documentPermissionService.CanEditDraft(Document);
         }

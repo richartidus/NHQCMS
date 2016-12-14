@@ -36,8 +36,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Gener
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
-            var groupSubmittedTo = Revision.Document.SubmittedTo();
+            var groupSubmittedTo = Revision.Document.Group;
+
+            // ToDo: REMOVE!
             var meetingSubmittedTo = Revision.Document.Group.Meetings.First();
+
             var documentOriginator = Revision.Document.Originator;
 
             SetMetadataProperty(

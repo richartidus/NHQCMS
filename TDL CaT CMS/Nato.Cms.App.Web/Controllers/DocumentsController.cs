@@ -436,7 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModelFactory = new NewAc322ExtensionViewModelFactory(
                     UnitOfWork,
                     GetCurrentUser(),
-                    document.SubmittedTo(),
+                    document.Group,
                     document,
                     _imsHeaderLogoService);
                 var viewModel = viewModelFactory.Build();
@@ -481,7 +481,7 @@ namespace Nato.Cms.App.Web.Controllers
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
 
-                if (changeProposal.SubmittedTo().HasCurrentMeeting == false)
+                if (changeProposal.Group.HasCurrentMeeting == false)
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -591,7 +591,7 @@ namespace Nato.Cms.App.Web.Controllers
                     changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
 
-                if (changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting == false)
+                if (changeProposalGroup.Group.HasCurrentMeeting == false)
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -703,9 +703,7 @@ namespace Nato.Cms.App.Web.Controllers
                     documentBeingRevised,
                     document => document.NewRevisionPermission);
 
-                var group = documentBeingRevised.SubmittedTo();
-
-                documentBeingRevised.CheckIsRevisable(group.CurrentMeeting);
+                documentBeingRevised.CheckIsRevisable();
 
                 var viewModel = new NewRevisionViewModel
                 {

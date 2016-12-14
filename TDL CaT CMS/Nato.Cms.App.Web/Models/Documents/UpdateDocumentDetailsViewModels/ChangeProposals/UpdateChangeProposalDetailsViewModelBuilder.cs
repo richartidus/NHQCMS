@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         {
             var configurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
                 .Get()
-                .Where(configurationItem => configurationItem.Group.Id == ChangeProposal.SubmittedTo().Id);
+                .Where(configurationItem => configurationItem.Group.Id == ChangeProposal.Group.Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),

@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Services
 
                 SendNotification(
                     userToNotify,
-                    document.SubmittedTo(),
+                    document.Group,
                     Notification.Categories.Information,
                     notificationMessage,
                     "Documents",
@@ -138,7 +138,7 @@ namespace Nato.Cms.Domain.Services
 
                 SendNotification(
                     userToNotify,
-                    document.SubmittedTo(),
+                    document.Group,
                     Notification.Categories.Information,
                     notificationMessage,
                     "Documents",
@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services
 
                 SendNotification(
                     userToNotify,
-                    document.SubmittedTo(),
+                    document.Group,
                     Notification.Categories.Information,
                     notificationMessage,
                     "Documents",
@@ -198,7 +198,7 @@ namespace Nato.Cms.Domain.Services
 
                 SendNotification(
                     userToNotify,
-                    document.SubmittedTo(),
+                    document.Group,
                     Notification.Categories.Information,
                     notificationMessage,
                     "Documents",
@@ -223,7 +223,7 @@ namespace Nato.Cms.Domain.Services
 
                 SendNotification(
                     userToNotify,
-                    document.SubmittedTo(),
+                    document.Group,
                     Notification.Categories.Information,
                     notificationMessage,
                     "Documents",
@@ -257,7 +257,7 @@ namespace Nato.Cms.Domain.Services
 
                 SendNotification(
                     userToNotify,
-                    document.SubmittedTo(),
+                    document.Group,
                     Notification.Categories.Information,
                     notificationMessage,
                     "Documents",

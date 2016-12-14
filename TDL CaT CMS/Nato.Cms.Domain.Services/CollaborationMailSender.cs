@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Services
 
                 _notificationService.SendNotification(
                     collaborator.User,
-                    message.Collaboration.Revision.Document.SubmittedTo(),
+                    message.Collaboration.Revision.Document.Group,
                     Notification.Categories.Information,
                     _notificationMessage,
                     "Documents",
@@ -234,7 +234,6 @@ namespace Nato.Cms.Domain.Services
             _customMessage = default(string);
         }
 
-
         /// <summary>
         /// Send notifications to a user
         /// </summary>
@@ -244,7 +243,7 @@ namespace Nato.Cms.Domain.Services
             DetermineSetNotificationMessage();
             _notificationService.SendNotification(
                 user,
-                _documentCollaboration.Revision.Document.SubmittedTo(),
+                _documentCollaboration.Revision.Document.Group,
                 Notification.Categories.Action,
                 _notificationMessage,
                 "Documents",

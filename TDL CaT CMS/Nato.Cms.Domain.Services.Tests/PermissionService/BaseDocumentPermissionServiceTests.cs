@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             _revisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
 
             _document.Setup(doc => doc.HasDraft).Returns(true);
-            _document.Setup(doc => doc.SubmittedTo()).Returns(GroupModels.GetValidGroup());
+            _document.Setup(doc => doc.Group).Returns(GroupModels.GetValidGroup());
             _document.Setup(doc => doc.Draft).Returns(RevisionModels.GetValidRevision());
             _document.Setup(doc => doc.Originator).Returns(NationModels.GetValidNation());
         }

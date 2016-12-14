@@ -46,15 +46,6 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The capability the document was submitted to
-        /// </summary>
-        /// <returns>The group the document was submitted to.</returns>
-        public override Group SubmittedTo()
-        {
-            return Revisions.FirstOrDefault().Meeting.Group;
-        }
-
-        /// <summary>
         /// Latest revision that was available at the time of the supplied meeting
         /// </summary>
         /// <param name="meeting">Meeting to check for</param>
@@ -77,7 +68,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>New revision</returns>
         public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability)
         {
-            CheckIsRevisable(meetingRaisedAt);
+            CheckIsRevisable();
             var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
             var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this);
             Revisions.Add(newRevision);
@@ -88,9 +79,9 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Check if the document can be revised
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
-        public override void CheckIsRevisable(Meeting meetingToBeRaisedAt)
+        public override void CheckIsRevisable()
         {
+            var meetingToBeRaisedAt = Group.CurrentMeeting;
             if (HasDraftOrPending())
             {
                 throw new CannotReviseDocumentException(
