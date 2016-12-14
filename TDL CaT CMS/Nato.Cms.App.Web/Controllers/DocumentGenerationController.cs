@@ -296,7 +296,7 @@ namespace Nato.Cms.App.Web.Controllers
             result = GetNewDocumentPartial(
                         new NewDocumentPartialViewRequest()
                         {
-                            DocumentTypeId = GetRepository<DocumentType>().GetGeneralDocumentType().Id,
+                            DocumentTypeId = GetRepository<GeneralDocumentType>().GetGeneralDocumentType().Id,
                             GroupId = viewModel.GroupId
                         });
             Response.StatusCode = 400;
