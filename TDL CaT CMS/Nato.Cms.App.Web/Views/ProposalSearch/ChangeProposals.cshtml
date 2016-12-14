@@ -6,89 +6,107 @@
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
-
-<h2>@ViewBag.Title</h2>
-
-<p>
+<h2 class="inline-block">@ViewBag.Title</h2>
+<div class="pull-right btn-toolbar">
     @Html.ActionLink("Create Change Proposal", "Index", "DocumentGeneration",
         null, null, string.Format("group={0}&initialDocumentType={1}", Model.GroupId, Model.ChangeProposalTypeId),
-        null, new { @class = "btn btn-primary" })
-</p>
-
-<h3>Search Criteria</h3>
-
+        null, new { @class = "btn btn-default" })
+</div>
 
 @using (Ajax.BeginForm("GetResults", "ProposalSearch", new AjaxOptions()
 {
-    OnSuccess = "UpdateResultsTable"
+    OnBegin = "OnBeginFormAjax",
+    OnSuccess = "UpdateResultsTable",
+    OnComplete = "OnCompleteFormAjax"
 }))
 {
     @Html.HiddenFor(m => m.GroupId)
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Search Criteria</h3>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal container-fluid">
+                <div class="row-fluid">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Change Proposal Type</label>
+                            <div class="col-md-8">
+                                <div class="checkbox">
+                                    <label>
+                                        @Html.EditorFor(m => m.IncludeSingleDocuments)
+                                        @Html.DisplayNameFor(m => m.IncludeSingleDocuments)
+                                    </label>
+                                </div>
+                                <div class="checkbox">
+                                    <label>
+                                        @Html.EditorFor(m => m.IncludeMultiDocuments)
+                                        @Html.DisplayNameFor(m => m.IncludeMultiDocuments)
+                                    </label>
+                                </div>
+                                <div class="checkbox">
+                                    <label>
+                                        @Html.EditorFor(m => m.IncludeCompanionSetDocuments)
+                                        @Html.DisplayNameFor(m => m.IncludeCompanionSetDocuments)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ChangeProposalNumber, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(m => m.ChangeProposalNumber, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ConfigurationItemId, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(m => m.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @id = "configurationItems", @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.IncorporatedIn, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(m => m.IncorporatedIn, Enumerable.Empty<SelectListItem>(), string.Empty, new { @id = "editions", @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.SectionId, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(m => m.SectionId, Model.Sections, string.Empty, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div class="form-horizontal">
-        <div class="form-group">
-            <label class="control-label col-md-2">Change Proposal Type</label>
-            <div class="form-group">
-                @Html.LabelFor(m => m.IncludeSingleDocuments, new { @class = "control-label" })
-                @Html.EditorFor(m => m.IncludeSingleDocuments, new { @class = "form-control" })
-                @Html.LabelFor(m => m.IncludeMultiDocuments, new { @class = "control-label" })
-                @Html.EditorFor(m => m.IncludeMultiDocuments, new { @class = "form-control" })
-                @Html.LabelFor(m => m.IncludeCompanionSetDocuments, new { @class = "control-label" })
-                @Html.EditorFor(m => m.IncludeCompanionSetDocuments, new { @class = "form-control" })
-            </div>
         </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.ChangeProposalNumber, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.TextBoxFor(m => m.ChangeProposalNumber, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.ConfigurationItemId, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @id = "configurationItems", @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.IncorporatedIn, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.IncorporatedIn, Enumerable.Empty<SelectListItem>(), string.Empty, new { @id = "editions", @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.SectionId, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.SectionId, Model.Sections, string.Empty, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            <div class="col-md-3 col-md-offset-2">
-
-                <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
-            </div>
+        <div class="panel-footer text-right">
+            <button data-initial="Search" id="search-submit" class="btn btn-primary">Search</button>
         </div>
     </div>
-}
 
-<h3>Results</h3>
+}
 
 <table id="resultsTable" class="table table-hover table-middle">
     <thead>
@@ -134,7 +152,7 @@
             dataTableResults = $("#resultsTable").DataTable({
                     paging: true,
                     displayLength: 100,
-                    searching: false,
+                    searching: true,
                     columns: [
                         {
                             "data": "ChangeProposalNumber",
@@ -143,7 +161,7 @@
                         },
                         {
                             "data": "Title",
-                            "width": "26%"
+                            "width": "25%"
                         },
                         {
                             "data": "DateSubmitted",
@@ -180,7 +198,7 @@
         function renderHyperLink(data, type, row) {
             var hyperLinkBase = "@Url.Action("Document", "Documents")";
 
-            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\">" + data + "</a>";
+            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\" target='_blank'>" + data + "</a>";
         }
 
         function SetUpConfigurationItemOnChange() {
@@ -216,6 +234,28 @@
             dataTableResults.clear();
             dataTableResults.rows.add(data);
             dataTableResults.draw();
+        }
+
+        function OnBeginFormAjax() {
+            /// <summary>Once the ajax request has started, set the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), true);
+            setListToProcessing();
+        }
+
+        function OnCompleteFormAjax() {
+            /// <summary>On completion of the ajax request, change the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), false);
+        }
+
+        function setListToProcessing() {
+            /// <summary>Update the data table list to show a single 'Processing' row.</summary>
+
+            var processingRow = "<tr><td style='text-align:center;' colspan='8'><i class='fa fa-spinner fa-spin'></i> Processing...</td></tr>";
+
+            dataTableResults.clear().draw();
+            $("#resultsTable").find("tbody").html(processingRow);
         }
 
     </script>
