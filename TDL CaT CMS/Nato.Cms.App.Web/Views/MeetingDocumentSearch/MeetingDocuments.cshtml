@@ -1,6 +1,6 @@
-﻿@model Nato.Cms.App.Web.Models.PaperSearchViewModel
+﻿@model Nato.Cms.App.Web.Models.DocumentSearchViewModel
 @{
-    ViewBag.Title = string.Format("{0} Documents", Model.GroupName);
+    ViewBag.Title = string.Format("{0} Meeting Documents", Model.GroupName);
 }
 
 @section styles{
@@ -8,46 +8,60 @@
 }
 
 
-<h2>@ViewBag.Title</h2>
+<h2 class="inline-block">@ViewBag.Title</h2>
+<div class="pull-right">
+    @Html.ActionLink("Create Document", "Index", "DocumentGeneration",
+        null, null, $"group={Model.GroupId}",
+        null, new { @class = "btn btn-default" })
+</div>
 
-<h3>Search Criteria</h3>
-@using (Ajax.BeginForm("GetResults", "MeetingDocumentSearch", new AjaxOptions { OnSuccess = "UpdateResultsTable" }))
+@using (Ajax.BeginForm("GetResults", "MeetingDocumentSearch", new AjaxOptions
+{
+    OnBegin = "OnBeginFormAjax",
+    OnSuccess = "UpdateResultsTable",
+    OnComplete = "OnCompleteFormAjax"
+}))
 {
     @Html.HiddenFor(m => m.GroupId)
 
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
-            </div>
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Search Criteria</h3>
         </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
-            </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Types, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(m => m.TypeId, Model.Types, string.Empty, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
         </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.Types, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @Html.DropDownListFor(m => m.TypeId, Model.Types, string.Empty, new { @class = "form-control" })
-            </div>
-        </div>
-        <div class="form-group">
-            <div class="col-md-3 col-md-offset-2">
-                <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
-            </div>
+        <div class="panel-footer text-right">
+            <button data-initial="Search" id="search-submit" class="btn btn-primary">Search</button>
         </div>
     </div>
+
 }
-<h3>Results</h3>
 
 <table id="resultsTable" class="table table-hover table-middle">
     <thead>
@@ -74,7 +88,7 @@
             dataTableResults = $("#resultsTable").DataTable({
                     paging: true,
                     displayLength: 100,
-                    searching: false,
+                    searching: true,
                     columns: [
                         {
                             "data": "DocumentNumber",
@@ -109,6 +123,28 @@
             dataTableResults.clear();
             dataTableResults.rows.add(data);
             dataTableResults.draw();
+        }
+
+        function OnBeginFormAjax() {
+            /// <summary>Once the ajax request has started, set the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), true);
+            setListToProcessing();
+        }
+
+        function OnCompleteFormAjax() {
+            /// <summary>On completion of the ajax request, change the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), false);
+        }
+
+        function setListToProcessing() {
+            /// <summary>Update the data table list to show a single 'Processing' row.</summary>
+
+            var processingRow = "<tr><td style='text-align:center;' colspan='8'><i class='fa fa-spinner fa-spin'></i> Processing...</td></tr>";
+
+            dataTableResults.clear().draw();
+            $("#resultsTable").find("tbody").html(processingRow);
         }
 
     </script>
