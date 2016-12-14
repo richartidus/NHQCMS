@@ -65,12 +65,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-            }
-
             var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.References, documentPermissionService.CanEditMetadata(ac322Document));
             return PartialView("_Ac322ReferencePanelPartial", viewModel);
         }
@@ -89,14 +83,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var referenceA = ac322DocumentReferenceService.Get(referenceAId);
             var referenceB = ac322DocumentReferenceService.Get(referenceBId);
-
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(referenceA.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(referenceA.Ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + referenceA.Ac322Document.Id);
-            }
 
             ac322DocumentReferenceService.SwapPositions(referenceA, referenceB);
 
@@ -264,13 +250,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-            }
-
-            var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Annexes, documentPermissionService.CanEditMetadata(ac322Document));
+             var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Annexes, documentPermissionService.CanEditMetadata(ac322Document));
             return PartialView("_Ac322AnnexPanelPartial", viewModel);
         }
 
@@ -288,14 +268,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var annexA = ac322DocumentAnnexService.Get(annexAId);
             var annexB = ac322DocumentAnnexService.Get(annexBId);
-
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(annexA.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(annexA.Ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + annexA.Ac322Document.Id);
-            }
 
             ac322DocumentAnnexService.SwapPositions(annexA, annexB);
 
@@ -464,12 +436,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var documentPermissionService =
                 _documentPermissionServiceFactory.GetServiceForDocument(ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322Document.Id);
-            }
-
             var viewModel = new Ac322DocumentAttachmentPartialViewModel(ac322Document, document => document.Enclosures, documentPermissionService.CanEditMetadata(ac322Document));
             return PartialView("_Ac322EnclosurePanelPartial", viewModel);
         }
@@ -488,14 +454,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var enclosureA = ac322DocumentEnclosureService.Get(enclosureAId);
             var enclosureB = ac322DocumentEnclosureService.Get(enclosureBId);
-
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(enclosureA.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(enclosureA.Ac322Document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + enclosureA.Ac322Document.Id);
-            }
 
             ac322DocumentEnclosureService.SwapPositions(enclosureA, enclosureB);
 
