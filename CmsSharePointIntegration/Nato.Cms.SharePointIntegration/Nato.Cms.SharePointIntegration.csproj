@@ -171,6 +171,7 @@
     <None Include="OfficeDocuments\Templates\DGWM\IMSWM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\MCM.docx" />
     <None Include="OfficeDocuments\Templates\DGWM\NHQC3S.docx" />
+    <None Include="OfficeDocuments\Templates\DocumentPaper.docx" />
     <None Include="OfficeDocuments\Templates\InformationPaper.docx" />
     <None Include="OfficeDocuments\Templates\Presentation.pptx" />
     <None Include="OfficeDocuments\Templates\Spreadsheet.xlsx" />
