@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             JsonResult result;
 
-            if (GetCurrentUser().Id != id)
+            if (GetCurrentUser().Accounts.Any(account => account.Id == id) == false)
             {
                 var error = new ErrorAlertView
                 {
@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             JsonResult result;
 
-            if (GetCurrentUser().Id != id)
+            if (GetCurrentUser().Accounts.Any(account => account.Id == id) == false)
             {
                 var error = new ErrorAlertView
                 {
