@@ -16,7 +16,6 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
-using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.CommentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.UpdateModal;
@@ -247,50 +246,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Response.StatusCode = 400;
                 result = Json(ModelState.GetErrors());
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Gets the modal contents for commenting on a <see cref="RecordReference"/>.
-        /// </summary>
-        /// <param name="id">ID of the <see cref="RecordReference"/> to comment on.</param>
-        /// <returns>Modal contents with form to comment on a <see cref="RecordReference"/>.</returns>
-        [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordReferenceId)]
-        public PartialViewResult CommentRecordReferenceModal(int id)
-        {
-            var viewModel = new CommentRecordReferenceViewModel(_recordReferenceService.Get(id));
-            return PartialView("_CommentRecordReferenceModal", viewModel);
-        }
-
-        /// <summary>
-        /// Processes a request to update an existing <see cref="RecordReference"/>.
-        /// </summary>
-        /// <param name="viewModel">Details of the reference and comment.</param>
-        /// <returns>200 on success, 400 and form view on model error.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordReferenceId)]
-        public PartialViewResult CommentRecordReferenceModal(CommentRecordReferenceViewModel viewModel)
-        {
-            var result = default(PartialViewResult);
-            var referenceToComment = _recordReferenceService.Get(viewModel.Id);
-
-            try
-            {
-                referenceToComment.Comments.Add(new RecordReferenceComment { Comment = viewModel.Comment });
-                _recordReferenceService.Save(referenceToComment);
-            }
-            catch (ModelInvalidException exception)
-            {
-                viewModel = new CommentRecordReferenceViewModel(referenceToComment);
-                ModelState.AddModelErrors(exception.ModelErrors);
-
-                // Set HTTP response to Bad Request to allow handling on client side.
-                Response.StatusCode = 400;
-                result = PartialView("_CommentRecordReferenceModal", viewModel);
             }
 
             return result;
