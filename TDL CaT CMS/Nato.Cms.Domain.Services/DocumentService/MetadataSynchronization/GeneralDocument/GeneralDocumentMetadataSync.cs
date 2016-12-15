@@ -38,9 +38,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Gener
         {
             var groupSubmittedTo = Revision.Document.Group;
 
-            // ToDo: REMOVE!
-            var meetingSubmittedTo = Revision.Document.Group.Meetings.First();
-
             var documentOriginator = Revision.Document.Originator;
 
             SetMetadataProperty(
@@ -58,12 +55,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Gener
                 groupSubmittedTo,
                 group => group.DocumentPrefix,
                 openXml => openXml.Group,
-                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
-
-            SyncMetadataProperty(
-                meetingSubmittedTo,
-                meeting => meeting.Number,
-                openXml => openXml.Meeting,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(

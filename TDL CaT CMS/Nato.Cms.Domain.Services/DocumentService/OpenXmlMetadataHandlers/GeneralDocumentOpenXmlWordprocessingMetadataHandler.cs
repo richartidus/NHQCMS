@@ -31,15 +31,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        ///  Gets or sets the Meeting server property of the document.
-        /// </summary>
-        public int Meeting
-        {
-            get { return Convert.ToInt32(ServerProperties["Meeting"]); }
-            set { ServerProperties["Meeting"] = value.ToString(); }
-        }
-
-        /// <summary>
         ///  Gets or sets the Revision server property of the document.
         /// </summary>
         public int Revision
