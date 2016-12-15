@@ -989,8 +989,8 @@ namespace Nato.Cms.App.Web.Controllers
                 type =>
                     type.IsDeprecated == false
                     && type.CanCreate
-                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel
-                    && type.RequiresMeeting)
+                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
+
                 .OrderBy(type => type.Name);
         }
 
