@@ -33,16 +33,6 @@ namespace DocumentMigrationTool.SharePointHelpers
         private const string GROUPS_CONTAINER_WEB_URL = "Groups";
 
         /// <summary>
-        /// Name of the SP list which holds published revisions.
-        /// </summary>
-        private const string PUBLISHED_REVISIONS_LIBRARY_NAME = "Published Revisions";
-
-        /// <summary>
-        /// URL of the SP list which holds published revisions.
-        /// </summary>
-        private const string PUBLISHED_REVISIONS_LIBRARY_URL = "Published_Revisions";
-
-        /// <summary>
         /// Context to use when working with SharePoint.
         /// </summary>
         private readonly ClientContext m_context;
@@ -150,7 +140,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             var revisionUrl = string.Format(
                 "{0}/{1}/{2}",
                 groupWeb.ServerRelativeUrl,
-                PUBLISHED_REVISIONS_LIBRARY_URL,
+                SharePointHelper.GetUrlOfString(PublishedRevisionListTitle(revision)),
                 fileNameUrl);
 
             m_logger.Debug("Generated published file URL: " + revisionUrl);
@@ -170,8 +160,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             m_context.Load(documentOwnerWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
-            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(GetDraftListTitle(revision));
 
             var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
 
@@ -297,9 +286,9 @@ namespace DocumentMigrationTool.SharePointHelpers
         }
 
         /// <summary>
-        /// Gets the list that stores draft documents for the document owner and group.
+        /// Gets the list that stores published documents for the document owner and group.
         /// </summary>
-        /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
+        /// <returns>List for published documents owned by the owner and targets the document group.</returns>
         private List GetPublishedRevisionsList(Revision draftRevision)
         {
             var containerWebs = m_context.Web.Webs;
@@ -315,8 +304,75 @@ namespace DocumentMigrationTool.SharePointHelpers
             m_context.Load(ownerWeb, web => web.Lists);
             m_context.ExecuteQuery();
 
-            var draftsList = ownerWeb.Lists.FirstOrDefault(list => list.Title == PUBLISHED_REVISIONS_LIBRARY_NAME);
-            return draftsList;
+            var publishedList = ownerWeb.Lists.FirstOrDefault(list => list.Title == PublishedRevisionListTitle(draftRevision));
+            if (publishedList == null)
+            {
+                publishedList = CreatePublishedDocumentList(ownerWeb, draftRevision);
+            }
+
+            return publishedList;
+        }
+
+        /// <summary>
+        /// Gets the title of the draft revisions list for the group the document belongs to.
+        /// </summary>
+        /// <param name="revision">The document revision of the draft to be stored.</param>
+        /// <returns></returns>
+        public static string GetDraftListTitle(Revision revision)
+        {
+            var listTitle = $"{revision.Document.SubmittedTo().Name} Drafts";
+
+            if (revision.Meeting != null)
+            {
+                listTitle = $"{listTitle} (Meeting {revision.Meeting.Number})";
+            }
+
+            return listTitle;
+        }
+
+        /// <summary>
+        /// Gets the published <see cref="Revision"/> <see cref="List"/> title.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
+        /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
+        public string PublishedRevisionListTitle(Revision revision)
+        {
+            var listTitle = "Published Revisions";
+
+            if (revision.Meeting != null)
+            {
+                listTitle = $"{listTitle} (Meeting {revision.Meeting.Number})";
+            }
+
+            return listTitle;
+        }
+
+        /// <summary>
+        /// Creates a published document revisions list in SharePoint for the group the document targets.
+        /// </summary>
+        /// <param name="ownerWeb">The Web to create the published document list in.</param>
+        /// <param name="revision">The document revision of the published to be stored.</param>
+        /// <returns>The created list.</returns>
+        private List CreatePublishedDocumentList(Web ownerWeb, Revision revision)
+        {
+            const string DOCUMENT_REVISION_LIST_FEATURE_ID = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
+            const int DOCUMENT_REVISION_LIST_TEMPLATE_TYPE = 15002;
+
+            var publishedListTitle = PublishedRevisionListTitle(revision);
+            var listUrl = SharePointHelper.GetUrlOfString(publishedListTitle);
+
+            var listCreationInformation = new ListCreationInformation
+            {
+                Title = publishedListTitle,
+                Url = listUrl,
+                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID),
+                TemplateType = DOCUMENT_REVISION_LIST_TEMPLATE_TYPE
+            };
+
+            var createdList = ownerWeb.Lists.Add(listCreationInformation);
+            m_context.ExecuteQuery();
+
+            return createdList;
         }
 
         /// <summary>

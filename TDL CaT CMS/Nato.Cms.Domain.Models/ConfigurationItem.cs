@@ -131,7 +131,7 @@ namespace Nato.Cms.Domain.Models
                 return _custodian;
             }
 
-            private set
+            set
             {
                 if (value == null)
                 {

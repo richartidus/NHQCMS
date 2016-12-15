@@ -124,12 +124,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
             = new List<RecordActionItem>();
 
         /// <summary>
-        /// Gets or sets the <see cref="RecordAgendaItemComment"/>s associated to the <see cref="RecordAgendaItem"/>.
-        /// </summary>
-        public virtual ICollection<RecordAgendaItemComment> Comments { get; set; }
-            = new List<RecordAgendaItemComment>();
-
-        /// <summary>
         /// Gets a value indicating whether all <see cref="RecordAction"/>s have been discussed.
         /// </summary>
         public bool AllDiscussed => RecordActions.All(recordAction => recordAction.Discussed);

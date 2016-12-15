@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -23,19 +22,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 
             // Add the agenda item paragraph.
             agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(recordAgendaItem.Name, StandardDocumentStyleInformation.AgendaItemStyleId));
-
-            // Are there any comments for the agenda item?
-            if (recordAgendaItem.Comments.Any())
-            {
-                // Add the default comment title.
-                agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {recordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
-
-                // Add each comment paragraph.
-                foreach (var agendaItemComment in recordAgendaItem.Comments)
-                {
-                    agendaItemParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(agendaItemComment.Comment, StandardDocumentStyleInformation.CommentStyleId));
-                }
-            }
 
             return agendaItemParagraphs;
         }

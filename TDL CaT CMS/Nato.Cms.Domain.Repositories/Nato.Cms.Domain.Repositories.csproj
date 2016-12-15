@@ -105,6 +105,10 @@
     <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.cs" />
+    <Compile Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.Designer.cs">
+      <DependentUpon>201612151049028_RemoveSectionAgendaItemReferenceComments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.cs" />
     <Compile Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.Designer.cs">
       <DependentUpon>201612151404373_AddSeperateEmailNotificationToggles.cs</DependentUpon>
@@ -143,12 +147,9 @@
     <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionCommentMap.cs" />
-    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemCommentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\AgendaReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
-    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceCommentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
-    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\RecordSectionHeaderCommentMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentMap.cs" />
@@ -235,6 +236,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.resx">
+      <DependentUpon>201612151049028_RemoveSectionAgendaItemReferenceComments.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.resx">
       <DependentUpon>201612151404373_AddSeperateEmailNotificationToggles.cs</DependentUpon>

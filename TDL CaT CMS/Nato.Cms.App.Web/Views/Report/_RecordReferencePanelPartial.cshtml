@@ -21,7 +21,7 @@ else
             <th>@Html.DisplayNameFor(model => model.RecordReferences.First().Type)</th>
             <th>@Html.DisplayNameFor(model => model.RecordReferences.First().DocumentNumber)</th>
             <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordReferences.First().State)</th>
-            <th style="width: 285px;"></th>
+            <th style="width: 175px;"></th>
         </tr>
         </thead>
 
@@ -34,7 +34,7 @@ else
                     <td>@Html.DisplayFor(model => recordReference.Type)</td>
                     <td>@Html.DisplayFor(model => recordReference.DocumentNumber)</td>
                     <td>@Html.DisplayFor(model => recordReference.State)</td>
-                    <td class="text-right" style="width: 275px;">
+                    <td class="text-right" style="width: 175px;">
                         <div class="btn-group reorder-group">
                             @if (recordReference.Id == Model.RecordReferences.First().Id)
                             {
@@ -62,13 +62,6 @@ else
                                 </button>
                             }
                         </div>
-                        @Ajax.ModalLink(
-                            "Comment",
-                            "Add Reference Comment",
-                            "CommentRecordReferenceModal",
-                            "Report",
-                            new { id = recordReference.Id },
-                            new { @class = "btn btn-default" })
                         @Ajax.ModalLink(
                             "Update",
                             "Update Reference",
