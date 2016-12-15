@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
@@ -971,7 +969,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
                 {
-                    FileDownloadName = revision.DraftFile.FullFileName
+                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName)
                 };
             }
             catch (EntityNotFoundException)
@@ -1019,7 +1017,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {
-                    FileDownloadName = revisionFile.FullFileName
+                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
                 };
             }
             catch (EntityNotFoundException)
