@@ -89,7 +89,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.TemplateType)
             </div>
         </div>
@@ -268,7 +268,7 @@
         function onTemplateTypeChange() {
             /// <summary>Shows/hides Header Logo selection depending on selected Template Type option.</summary>
 
-            var selectedType = inputHelpers.getValueAsInt($(this));
+            var selectedType = inputHelpers.getValueAsInt(templateTypeInput);
 
             if (selectedType === Enum.TemplateType.Document) {
                 inputHelpers.showAndRequireInput(headerLogoInput);
@@ -296,6 +296,7 @@
             templateTypeInput.change(onTemplateTypeChange);
 
             onDocumentDetailsChange();
+            onTemplateTypeChange();
         });
 
         function disableButton() {
