@@ -965,7 +965,6 @@
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
-    <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
     <Compile Include="Models\MultiDocumentViewModel.cs" />

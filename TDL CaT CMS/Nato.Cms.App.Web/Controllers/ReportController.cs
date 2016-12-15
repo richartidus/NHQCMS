@@ -923,54 +923,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Saves Free Text for a section on the Record of Meeting. A section could be:
-        /// A Section Header, Agenda Item, Reference, Action or Action Item.
-        /// </summary>
-        /// <param name="viewModel">The Type of Section, the Id of that section and the Free Text.</param>
-        /// <returns>Success/fail in JSON format.</returns>
-        [HttpPost]
-        public JsonResult SaveMeetingComments(FreeTextViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                if (string.IsNullOrWhiteSpace(viewModel.FreeText))
-                {
-                    returnable.ExceptionMessage = "Comment cannot be empty";
-                }
-                else
-                {
-                    SaveFreeText(viewModel.ReportSectionType, viewModel.Id, viewModel.FreeText);
-                    returnable.Success = true;
-                }
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        private void SaveFreeText(ReportSectionType reportSectionType, int id, string content)
-        {
-            if (reportSectionType == ReportSectionType.Report_Agenda_Item)
-            {
-                var item = GetRepository<RecordAgendaItem>()
-                    .Get(recordAgendaItem => recordAgendaItem.Id == id).FirstOrDefault();
-                item.Comments.Add(new RecordAgendaItemComment { Comment = content });
-                GetRepository<RecordAgendaItem>().Save(item);
-            }
-            else
-            {
-                var item = GetRepository<RecordSectionHeader>()
-                    .Get(reportSectionHeader => reportSectionHeader.Id == id).FirstOrDefault();
-                item.Comments.Add(new RecordSectionHeaderComment { Comment = content });
-                GetRepository<RecordSectionHeader>().Save(item);
-            }
-        }
-
-        /// <summary>
         /// Given the Id of a Meeting Action Item/Report Section header, set the bit to
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
