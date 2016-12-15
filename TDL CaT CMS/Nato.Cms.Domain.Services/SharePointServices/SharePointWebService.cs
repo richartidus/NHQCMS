@@ -333,7 +333,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             string publishedRevisionListTitle = PublishedRevisionListTitle(revision);
 
             // Fetch the web that the published revision's group.
-            var ownerWeb = GetGroupWeb(revision.Document.SubmittedTo());
+            var ownerWeb = GetGroupWeb(revision.Document.Group);
 
             // Fetch the published revision list from the owner web.
             _sharePointContext.Load(ownerWeb, web => web.Lists);
@@ -361,7 +361,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <returns>The draft <see cref="Revision"/> <see cref="List"/> title.</returns>
         public string DraftRevisionListTitle(Revision revision)
         {
-            var listTitle = $"{revision.Document.SubmittedTo().Name} Drafts";
+            var listTitle = $"{revision.Document.Group.Name} Drafts";
 
             if (revision.Meeting != null)
             {
