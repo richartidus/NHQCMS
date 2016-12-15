@@ -108,16 +108,23 @@
                     order: [0, "asc"]
                 }
             );
-
         });
 
         function renderHyperLink(data, type, row) {
+            /// <summary>Render the hyperlink for the title.</summary>
+            /// <param name="data" type="Object">The data for the current row.</param>
+            /// <param name="type" type="Object">The type of data.</param>
+            /// <param name="row" type="Object">The row the hyperlink is applied to.</param>
+
             var hyperLinkBase = "@Url.Action("Document", "Documents")";
 
             return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\" target='_blank'>" + data + "</a>";
         }
 
         function UpdateResultsTable(data) {
+            /// <summary>Update the reuslts table with the provided data.</summary>
+            /// <param name="data" type="Object">The data to update the table with.</param>
+
             dataTableResults.clear();
             dataTableResults.rows.add(data);
             dataTableResults.draw();
@@ -147,5 +154,3 @@
 
     </script>
 }
-
-

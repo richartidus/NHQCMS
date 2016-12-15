@@ -29,10 +29,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         protected override bool CanEditDraftOfDocument(IDocument documentWithDraft)
         {
             return documentWithDraft.UserCanWorkWithDrafts(User)
-                           &&
-                           HasDocumentPermissionFromProperty(
-                               documentWithDraft,
-                               document => document.CheckOutInDraftPermission);
+                && HasDocumentPermissionFromProperty(
+                    documentWithDraft,
+                    document => document.CheckOutInDraftPermission);
         }
 
         /// <summary>

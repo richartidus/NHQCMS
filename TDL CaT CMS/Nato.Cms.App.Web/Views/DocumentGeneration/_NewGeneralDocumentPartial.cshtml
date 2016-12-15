@@ -102,176 +102,176 @@
         </div>
     }
 </div>
-    @Scripts.Render("~/bundles/jqueryval")
-    @Styles.Render("~/Content/dateTimePicker")
-    @Scripts.Render("~/bundles/dateTimePicker")
+@Scripts.Render("~/bundles/jqueryval")
+@Styles.Render("~/Content/dateTimePicker")
+@Scripts.Render("~/bundles/dateTimePicker")
 
-    <script type="text/javascript">
-        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-        var titleInput;
+<script type="text/javascript">
+    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+    var titleInput;
 
-        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-        var releasabilityInput;
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
 
-        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-        var originatorsChoiceInput;
+    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+    var originatorsChoiceInput;
 
-        /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
-        var documentNumberTitleSpan;
+    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
+    var documentNumberTitleSpan;
 
-        /// <field name="documentDateInput" type="Object">jQuery object of the Date of Document input element.</field>
-        var documentDateInput;
+    /// <field name="documentDateInput" type="Object">jQuery object of the Date of Document input element.</field>
+    var documentDateInput;
 
-        /// <field name="loadingNumber" type="Boolean">Boolean value as to whether the document number is currently being loaded.</field>
-        var loadingNumber;
+    /// <field name="loadingNumber" type="Boolean">Boolean value as to whether the document number is currently being loaded.</field>
+    var loadingNumber;
 
-        /// <field name="titleSpan" type="Object">jQuery object of the Title input element.</field>
-        var titleSpan;
+    /// <field name="titleSpan" type="Object">jQuery object of the Title input element.</field>
+    var titleSpan;
 
-        /// <field name="numberGenerationTypeInput" type="Object">jQuery object of the Number Generation Type input element.</field>
-        var numberGenerationTypeInput;
+    /// <field name="numberGenerationTypeInput" type="Object">jQuery object of the Number Generation Type input element.</field>
+    var numberGenerationTypeInput;
 
-        /// <field name="documentNumberInput" type="Object">jQuery object of the Document Number input element.</field>
-        var documentNumberInput;
+    /// <field name="documentNumberInput" type="Object">jQuery object of the Document Number input element.</field>
+    var documentNumberInput;
 
-        function assignInputsToGlobals() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
-            titleInput = $("#@Html.IdFor(model => model.Title)");
-            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-            documentDateInput = $("#@Html.IdFor(model => model.DateOfDocument)");
-            documentNumberInput = $("#@Html.IdFor(model => model.DocumentNumber)");
-            numberGenerationTypeInput = $(".auto-generate-number-option");
-            documentNumberTitleSpan = $("#DocNumber");
-            titleSpan = $("#titleSpan");
+        titleInput = $("#@Html.IdFor(model => model.Title)");
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+        documentDateInput = $("#@Html.IdFor(model => model.DateOfDocument)");
+        documentNumberInput = $("#@Html.IdFor(model => model.DocumentNumber)");
+        numberGenerationTypeInput = $(".auto-generate-number-option");
+        documentNumberTitleSpan = $("#DocNumber");
+        titleSpan = $("#titleSpan");
+    }
+
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+        $(titleInput).bind("propertychange change click keyup input paste", function() {
+            updateTitle();
+        });
+
+        $(documentDateInput).bind("paste", updateDocumentNumber);
+        $(documentDateInput).on('dp.change', updateDocumentNumber);
+        $(numberGenerationTypeInput).on('change', onDocumentGenerationTypeChange);
+
+        releasabilityInput.change(onReleasabilityChange);
+    }
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
         }
+    }
 
-        function assignEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+    function onDocumentGenerationTypeChange() {
+        /// <summary>Show/Hide the Document number, depending on the user's selection.</summary>
 
-            $(titleInput).bind("propertychange change click keyup input paste", function() {
-                updateTitle();
-            });
+        inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, $(this).val() === "True");
+        inputHelpers.changeFormGroupVisibility(documentNumberInput, $(this).val() === "False");
+    }
 
-            $(documentDateInput).bind("paste", updateDocumentNumber);
-            $(documentDateInput).on('dp.change', updateDocumentNumber);
-            $(numberGenerationTypeInput).on('change', onDocumentGenerationTypeChange);
+    function updateTitle() {
+        /// <summary>Update the title span of the document, if applicable.</summary>
 
-            releasabilityInput.change(onReleasabilityChange);
-        }
-
-        function onReleasabilityChange() {
-            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
-
-            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-                inputHelpers.showInput(originatorsChoiceInput, false);
-                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        if(titleInput.val() === "") {
+            titleSpan.empty();
+            documentNumberTitleSpan.empty();
+        } else {
+            if (documentNumberTitleSpan.text() === "") {
+                updateDocumentNumber();
             } else {
-                inputHelpers.hideInput(originatorsChoiceInput);
-            }
-        }
-
-        function onDocumentGenerationTypeChange() {
-            /// <summary>Show/Hide the Document number, depending on the user's selection.</summary>
-
-            inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, $(this).val() === "True");
-            inputHelpers.changeFormGroupVisibility(documentNumberInput, $(this).val() === "False");
-        }
-
-        function updateTitle() {
-            /// <summary>Update the title span of the document, if applicable.</summary>
-
-            if(titleInput.val() === "") {
-                titleSpan.empty();
-                documentNumberTitleSpan.empty();
-            } else {
-                if (documentNumberTitleSpan.text() === "") {
-                    updateDocumentNumber();
-                } else {
-                    if (loadingNumber === false && titleInput) {
-                        titleSpan.text("-"+ titleInput.val());
-                    }
+                if (loadingNumber === false && titleInput) {
+                    titleSpan.text("-"+ titleInput.val());
                 }
             }
         }
+    }
 
-        function updateDocumentNumber() {
-            /// <summary>Updates the document number title.</summary>
+    function updateDocumentNumber() {
+        /// <summary>Updates the document number title.</summary>
 
-            //Only try if both the title and document date inputs have values.
-            if (titleInput.val() === "" || documentDateInput.val() === "") {
-                documentNumberTitleSpan.empty();
+        //Only try if both the title and document date inputs have values.
+        if (titleInput.val() === "" || documentDateInput.val() === "") {
+            documentNumberTitleSpan.empty();
+            titleSpan.empty();
+        }
+        else {
+            documentNumberTitleSpan.text("Loading...");
+            titleSpan.empty();
+            loadingNumber = true;
+
+            var jsonData = {
+                GroupId: '@Model.GroupId',
+                DateOfDocument: documentDateInput.val(),
+            };
+
+            $.ajax("@Url.Action("GetNewGeneralDocumentNumber", "DocumentGeneration")",
+            {
+                data: JSON.stringify(jsonData),
+                contentType: "application/json",
+                method: "POST"
+            })
+            .done(function(response) {
+                documentNumberTitleSpan.text(response.Values);
+                titleSpan.text("-"+ titleInput.val());
+                loadingNumber = false;
+            })
+            .fail(function () {
+                documentNumberTitleSpan.text("Error Loading Document Number");
                 titleSpan.empty();
-            }
-            else {
-                documentNumberTitleSpan.text("Loading...");
-                titleSpan.empty();
-                loadingNumber = true;
-
-                var jsonData = {
-                    GroupId: '@Model.GroupId',
-                    DateOfDocument: documentDateInput.val(),
-                };
-
-                $.ajax("@Url.Action("GetNewGeneralDocumentNumber", "DocumentGeneration")",
-                {
-                    data: JSON.stringify(jsonData),
-                    contentType: "application/json",
-                    method: "POST"
-                })
-                .done(function(response) {
-                    documentNumberTitleSpan.text(response.Values);
-                    titleSpan.text("-"+ titleInput.val());
-                    loadingNumber = false;
-                })
-                .fail(function () {
-                    documentNumberTitleSpan.text("Error Loading Document Number");
-                    titleSpan.empty();
-                    loadingNumber = false;
-                });
-            }
-
-        }
-
-        function onBeginFormAjax() {
-            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
-
-            var submitButton = $('#@formId').find('button[type=submit]');
-            inputHelpers.setButtonProcessingState(submitButton, true);
-        }
-
-        function onFailureFormAjax(responseDetails) {
-            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
-
-            $("#@formId").replaceWith(responseDetails.responseText);
-        }
-
-        function example() {
-            var isAutomaticallyGenerated = $("#automatic-option").prop("checked") === true;
-
-            inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, isAutomaticallyGenerated);
-            inputHelpers.changeFormGroupVisibility(documentNumberInput, isAutomaticallyGenerated === false);
-        }
-
-        $(document).ready(function() {
-            /// <summary>Initialise the page once the DOM is ready.</summary>
-
-            $(".datepicker").datetimepicker({
-                format: "DD/MM/YYYY",
-                allowInputToggle: true
+                loadingNumber = false;
             });
+        }
 
-            assignInputsToGlobals();
-            assignEventHandlers();
+    }
 
-            updateDocumentNumber();
-            example();
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
 
-            $(titleInput).focus();
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function example() {
+        var isAutomaticallyGenerated = $("#automatic-option").prop("checked") === true;
+
+        inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, isAutomaticallyGenerated);
+        inputHelpers.changeFormGroupVisibility(documentNumberInput, isAutomaticallyGenerated === false);
+    }
+
+    $(document).ready(function() {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        $(".datepicker").datetimepicker({
+            format: "DD/MM/YYYY",
+            allowInputToggle: true
         });
-    </script>
+
+        assignInputsToGlobals();
+        assignEventHandlers();
+
+        updateDocumentNumber();
+        example();
+
+        $(titleInput).focus();
+    });
+</script>
