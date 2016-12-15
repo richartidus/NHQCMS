@@ -220,7 +220,7 @@ namespace DocumentMigrationTool.SharePointHelpers
         public static string GetDraftListTitle(Revision revision)
         {
             const string DRAFT_LIBRARY_SUFFIX = "Drafts";
-            return string.Format("{0} {1}", revision.Document.SubmittedTo().Name, DRAFT_LIBRARY_SUFFIX);
+            return string.Format("{0} {1}", revision.Document.Group.Name, DRAFT_LIBRARY_SUFFIX);
         }
 
         /// <summary>
