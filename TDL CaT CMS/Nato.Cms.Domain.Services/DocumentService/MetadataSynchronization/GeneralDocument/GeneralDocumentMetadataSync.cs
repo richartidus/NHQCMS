@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using GeneralDoc = Nato.Cms.Domain.Models.GeneralDocument;
