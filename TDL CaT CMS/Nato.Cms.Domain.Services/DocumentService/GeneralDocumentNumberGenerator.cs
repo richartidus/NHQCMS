@@ -1,9 +1,7 @@
 ﻿using System;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -28,24 +26,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private string _title;
 
         /// <summary>
-        /// The unit of work for interaction with the database.
-        /// </summary>
-        private UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// The participating entity of the user who is generating the number.
         /// </summary>
         private DocumentOwner _participatingEntity;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="GeneralDocumentNumberGenerator"/> class.
-        /// </summary>
-        /// <param name="unitOfWork">Unit</param>
-        public GeneralDocumentNumberGenerator(UnitOfWork unitOfWork)
-        {
-            unitOfWork.EnsureNotNull(nameof(unitOfWork));
-            _unitOfWork = unitOfWork;
-        }
 
         /// <summary>
         /// Set the <see cref="DocumentOwner"/> for the generator.
@@ -115,17 +98,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             if (_group == null)
             {
-                throw new BuilderException("Group cannot be null.", nameof(Group));
+                throw new BuilderException("Group cannot be null.", nameof(SetGroup));
             }
 
             if (_participatingEntity == null)
             {
-                throw new BuilderException("Participating Entity cannot be null.", nameof(DocumentOwner));
+                throw new BuilderException("Participating Entity cannot be null.", nameof(SetDocumentOwner));
             }
 
             if (_date == null)
             {
-                throw new BuilderException("Participating Entity cannot be null.", nameof(DocumentOwner));
+                throw new BuilderException("Date cannot be null.", nameof(SetDate));
             }
 
         }
