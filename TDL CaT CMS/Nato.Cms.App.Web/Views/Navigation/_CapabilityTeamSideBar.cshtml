@@ -32,6 +32,22 @@ else
                 <a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a>
             </li>
             <li>
+                <a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a>
+            </li>
+            @if (Model.NtdlipActive)
+            {
+                <li>
+                    <a href="@Url.Action("Index", "Platform", new { id = Model.GroupId })">NTDLIP</a>
+                </li>
+            }
+        </ul>
+
+        <span class="sub-header">Documents</span>
+        <ul>
+            <li>
                 <a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a>
             </li>
             @if (Model.CanUploadLegacyDocuments)
@@ -49,21 +65,6 @@ else
             <li>
                 <a href="@Url.Action("Search", "OtherDocumentSearch", new { groupId = Model.GroupId })">Other Documents</a>
             </li>
-            <li>
-                <a href="@Url.Action("Index", "MySubmissions", new { id = Model.GroupId })">My Submissions</a>
-            </li>
-            <li>
-                <a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a>
-            </li>
-            <li>
-                <a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a>
-            </li>
-            @if (Model.NtdlipActive)
-            {
-                <li>
-                    <a href="@Url.Action("Index", "Platform", new { id = Model.GroupId })">NTDLIP</a>
-                </li>
-            }
         </ul>
 
         if (Model.CanManage)
@@ -111,6 +112,9 @@ else
 
         <span class="sub-header">Meeting Items</span>
         <ul>
+            <li>
+                <a href="@Url.Action("Index", "MySubmissions", new { id = Model.GroupId })">My Submissions</a>
+            </li>
             <li>
                 <a href="@Url.Action("IndexByGroup", "MeetingAttendance", new { id = Model.GroupId})">Attendance List</a>
             </li>
