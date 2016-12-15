@@ -36,8 +36,12 @@ namespace Nato.Cms.Domain.Repositories.Extensions
                 specificationBuilder.AddAnd(d => d.Archived == false);
             }
 
-            specificationBuilder.AddAnd(d => d.Revisions.FirstOrDefault().Meeting.Group.Id == group.Id);
-            specificationBuilder.AddAnd(d => d.Revisions.Any(r => r.Status == RevisionStatus.Approved));
+            if (group != null)
+            {
+                specificationBuilder.AddAnd(document => document.Group.Id == group.Id);
+            }
+
+            specificationBuilder.AddAnd(document => document.Revisions.Any(r => r.Status == RevisionStatus.Approved));
             var specification = specificationBuilder.ToSpecification();
 
             var results = default(IEnumerable<TDocument>);
