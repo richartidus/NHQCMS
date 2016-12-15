@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.Document", t => t.Id)
                 .Index(t => t.Id);
             
-            AddColumn("dbo.Document", "Group_Id", c => c.Int());
+            AddColumn("dbo.Document", "Group_Id", c => c.Int(nullable: false));
             AddColumn("dbo.DocumentType", "RequiresMeeting", c => c.Boolean(nullable: false));
             CreateIndex("dbo.Document", "Group_Id");
             AddForeignKey("dbo.Document", "Group_Id", "dbo.Group", "Id");

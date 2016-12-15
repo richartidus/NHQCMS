@@ -178,9 +178,14 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Meeting> Meetings { get; set; } = new Collection<Meeting>();
 
         /// <summary>
-        /// Gets or sets gets the navigation property to the <see cref="ConfigurationItem"/>s that belong to this <see cref="Group"/>.
+        /// Gets or sets the navigation property to the <see cref="ConfigurationItem"/>s that belong to this <see cref="Group"/>.
         /// </summary>
         public virtual ICollection<ConfigurationItem> ConfigurationItems { get; protected set; } = new Collection<ConfigurationItem>();
+
+        /// <summary>
+        /// Gets or sets the navigation property to the <see cref="Document"/>s that belong to this <see cref="Group"/>.
+        /// </summary>
+        public virtual ICollection<Document> Documents { get; set; } = new List<Document>();
 
         /// <summary>
         /// Gets a value indicating whether whether the group has an active current meeting.
