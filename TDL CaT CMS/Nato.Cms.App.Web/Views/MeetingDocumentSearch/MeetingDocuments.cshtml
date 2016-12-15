@@ -114,7 +114,7 @@
         function renderHyperLink(data, type, row) {
             var hyperLinkBase = "@Url.Action("Document", "Documents")";
 
-            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\">" + data + "</a>";
+            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\" target='_blank'>" + data + "</a>";
         }
 
         function UpdateResultsTable(data) {
