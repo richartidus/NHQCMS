@@ -8,10 +8,10 @@ INSERT INTO [cms].[dbo].[User] ("Id", "LastName",  "FirstName", "Organisation", 
 SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
 
 SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
-INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "GroupId", "UserId", "Status", "Approved", "RecieveEmailNotifications", "Archived") VALUES
-                                  (   2,      1,         3,        2,        2,          0,                           1,          0),
-                                  (   3,      1,         3,        3,        2,          0,                           1,          0),
-                                  (   4,      1,         3,        4,        2,          0,                           1,          0),
-                                  (   5,      1,         3,        5,        2,          0,                           1,          0),
-                                  (   6,      1,         3,        6,        2,          0,                           1,          0);
+INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "GroupId", "UserId", "Status", "Approved", "RecieveEmailActionNotifications", "ReceiveEmailInformationNotifications", "Archived") VALUES
+                                  (   2,      1,         3,        2,        2,          0,                                 1,                                      1,         0),
+                                  (   3,      1,         3,        3,        2,          0,                                 1,                                      1,         0),
+                                  (   4,      1,         3,        4,        2,          0,                                 1,                                      1,         0),
+                                  (   5,      1,         3,        5,        2,          0,                                 1,                                      1,         0),
+                                  (   6,      1,         3,        6,        2,          0,                                 1,                                      1,         0);
 SET IDENTITY_INSERT [cms].[dbo].[Account] OFF;
