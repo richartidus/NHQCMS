@@ -117,9 +117,9 @@
     <Compile Include="Migrations\201612151803445_FixedEmailReceivedSpelling.Designer.cs">
       <DependentUpon>201612151803445_FixedEmailReceivedSpelling.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201612151703421_AddGeneralDocument.cs" />
-    <Compile Include="Migrations\201612151703421_AddGeneralDocument.Designer.cs">
-      <DependentUpon>201612151703421_AddGeneralDocument.cs</DependentUpon>
+    <Compile Include="Migrations\201612152145594_AddGeneralDocument.cs" />
+    <Compile Include="Migrations\201612152145594_AddGeneralDocument.Designer.cs">
+      <DependentUpon>201612152145594_AddGeneralDocument.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -255,8 +255,8 @@
     <EmbeddedResource Include="Migrations\201612151803445_FixedEmailReceivedSpelling.resx">
       <DependentUpon>201612151803445_FixedEmailReceivedSpelling.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612151703421_AddGeneralDocument.resx">
-      <DependentUpon>201612151703421_AddGeneralDocument.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201612152145594_AddGeneralDocument.resx">
+      <DependentUpon>201612152145594_AddGeneralDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
