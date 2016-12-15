@@ -98,8 +98,6 @@
                 @recordSectionHeader.Name
             </h2>
 
-            @WriteComments(recordSectionHeader.Comments)
-
             foreach (var recordAgendaItem in recordSectionHeader.RecordAgendaItems.OrderBy(a => a.Position))
             {
                 recordAgendaItemCount++;
@@ -118,8 +116,6 @@
                     <span class="indent">@recordSectionHeaderCount.@recordAgendaItemCount</span>
                     @recordAgendaItem.Name
                 </h3>
-
-                @WriteComments(recordAgendaItem.Comments)
 
                 if (recordAgendaItem.RecordReferences.Any())
                 {
@@ -140,8 +136,6 @@
                             <li class="@referenceClasses">
                                 @Html.ActionLink(recordReference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = recordReference.Revision.Id, original = false }, null)
                             </li>
-
-                            @WriteComments(recordReference.Comments)
                         }
                     </ol>
                 }

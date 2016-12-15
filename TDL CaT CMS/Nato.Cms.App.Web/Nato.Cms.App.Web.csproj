@@ -965,7 +965,6 @@
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
-    <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
     <Compile Include="Models\MultiDocumentViewModel.cs" />
@@ -1164,7 +1163,6 @@
     <Content Include="Views\Agenda\_DeleteAgendaReferenceModal.cshtml" />
     <Content Include="Views\Report\_RecordReferencePanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordReferenceModal.cshtml" />
-    <Content Include="Views\Report\_CommentRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordReferenceModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataFirstRevision.cshtml" />
