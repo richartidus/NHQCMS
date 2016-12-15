@@ -85,7 +85,8 @@ namespace DocumentMigrationTool.Migration
                     Group = Repositories.GetRepository<Group>().Get(group => group.Name == "TDL CaT").First(),
                     Role = AccountRole.GroupManager,
                     Status = AccountStatus.Activated,
-                    RecieveEmailNotifications = true
+                    RecieveEmailActionNotifications = true,
+                    RecieveEmailInformationNotifications = true
                 };
                 Repositories.GetRepository<Account>().Save(account);
                 ConsoleHelpers.WriteSuccessString("Done");
