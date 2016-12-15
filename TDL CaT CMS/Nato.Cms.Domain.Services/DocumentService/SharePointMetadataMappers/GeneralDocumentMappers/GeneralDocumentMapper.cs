@@ -52,7 +52,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Gen
             _contentType.DocumentNumber = _revision.DocumentNumberForRevision;
             _contentType.Revision = _revision.RevisionNumber;
             _contentType.Originator = _revision.Document.Originator.Abbreviation;
-            _contentType.Meeting = 1;
             _contentType.Group = Document.Group.DocumentPrefix;
             _contentType.Title = _revision.Document.Title;
 
