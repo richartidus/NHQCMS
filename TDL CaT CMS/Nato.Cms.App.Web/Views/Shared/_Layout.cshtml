@@ -46,15 +46,17 @@
 
     <footer class="footer">
         <div class="container-fluid">
-            <div class="visible-xs-block text-center">
-                NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version |
-                NATO UNCLASSIFIED |
-                developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
-            </div>
-
+            @* Footer split into 3 columns for viewports larger than xs *@
             <div class="hidden-xs col-sm-4">NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version</div>
             <div class="hidden-xs col-sm-4 text-center">NATO UNCLASSIFIED</div>
             <div class="hidden-xs col-sm-4 text-right">
+                developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
+            </div>
+
+            @* Single column footer for xs viewports *@
+            <div class="visible-xs-block text-center">
+                NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version |
+                NATO UNCLASSIFIED |
                 developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
             </div>
         </div>
