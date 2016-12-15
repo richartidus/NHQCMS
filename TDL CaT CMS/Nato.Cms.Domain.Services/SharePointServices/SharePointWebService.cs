@@ -389,6 +389,37 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
+        /// </summary>
+        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
+        /// <remarks>ONLY USED BY DMT, REMOVE ONCE NO MORE DMT!</remarks>
+        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
+        public static string GetDocumentOwnerContainerTitle(Type ownerType)
+        {
+            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
+            {
+                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
+            }
+
+            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
+            {
+                return "Nations";
+            }
+
+            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
+            {
+                return "Support Staffs";
+            }
+
+            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
+            {
+                return "NATO Bodies";
+            }
+
+            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
+        }
+
+        /// <summary>
         /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
