@@ -155,8 +155,8 @@ namespace DocumentMigrationTool.SharePointHelpers
                 case "Comment Sheet":
                     contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
                     break;
-                case "Document":
-                    contentTypeId = DocumentPaperContentType.CONTENT_TYPE_ID;
+                case "General Document":
+                    contentTypeId = GeneralDocumentContentType.ContentTypeId;
                     break;
                 case "Presentation":
                     contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
