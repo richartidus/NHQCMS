@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         {
             if (Document == null)
             {
-                throw new BuilderException($"{nameof(WithGeneralDocument)} not called. Paper is null.", nameof(WithGeneralDocument));
+                throw new BuilderException($"{nameof(WithGeneralDocument)} not called. General Document is null.", nameof(WithGeneralDocument));
             }
         }
 

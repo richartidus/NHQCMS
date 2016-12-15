@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments
 {
     /// <summary>
-    /// Builder for constructing <see cref="Paper"/> entities, from a <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
+    /// Builder for constructing <see cref="GeneralDocument"/> entities, from a <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
     /// </summary>
     public class UpdateGeneralDocumentDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder
     {
@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
             Validate();
 
             var generalDocument = UnitOfWork.GetRepository<GeneralDocument>().Get(_generalDocumentViewModel.DocumentId);
-            var revision = generalDocument.Revisions.FirstOrDefault(paperRevision => paperRevision.Id == _generalDocumentViewModel.RevisionId);
+            var revision = generalDocument.Revisions.FirstOrDefault(generalDocumentRevision => generalDocumentRevision.Id == _generalDocumentViewModel.RevisionId);
 
             if (generalDocument.OnlyContainsDrafts)
             {
