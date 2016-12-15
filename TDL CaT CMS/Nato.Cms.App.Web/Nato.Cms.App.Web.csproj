@@ -1223,6 +1223,7 @@
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentFirstRevision.cshtml" />
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
+    <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
