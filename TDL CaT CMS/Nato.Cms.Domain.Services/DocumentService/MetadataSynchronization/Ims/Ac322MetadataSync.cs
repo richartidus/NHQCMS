@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
@@ -9,6 +10,10 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
+using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
+using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
+using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
@@ -17,29 +22,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
     /// </summary>
     internal class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
     {
-        private readonly IImsHeaderLogoFileService m_headerLogoService;
+        /// <summary>
+        /// Service to use to work with header logos.
+        /// </summary>
+        private readonly IImsHeaderLogoFileService _headerLogoService;
 
         /// <summary>
-        /// Creates a new metadata sync for AC/322 documents.
+        /// Initializes a new instance of the <see cref="Ac322MetadataSync"/> class.
         /// </summary>
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
+        /// <param name="headerLogoService">Service to use to work with header logos.</param>
         public Ac322MetadataSync(
             Revision ac322Revision,
             Ac322OpenXmlWordprocessingMetadataHandler xmlHandler,
             IImsHeaderLogoFileService headerLogoService)
             : base(ac322Revision, xmlHandler)
         {
-            m_headerLogoService = headerLogoService;
+            _headerLogoService = headerLogoService;
         }
 
         /// <summary>
-        /// The AC/322 document model the revision is associated with.
+        /// Gets the AC/322 document model the revision is associated with.
         /// </summary>
-        private Ac322Document Ac322Document
-        {
-            get { return Revision.Document as Ac322Document; }
-        }
+        private Ac322Document Ac322Document => Revision.Document as Ac322Document;
 
         /// <summary>
         /// Updates metadata between an AC/322 OpenXML document and the CMS metadata.
@@ -85,6 +91,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 
+            SetMetadataProperty(
+                Ac322Document.FormattedReferences(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentReferences);
+
+            SetContentControlBlockValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "DocumentReferencesFormatted",
+                GenerateDocumentReferencesBlock());
+
+            SetMetadataProperty(
+                Ac322Document.FormattedAnnexes(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentAnnexes);
+
+            SetMetadataProperty(
+                Ac322Document.FormattedEnclosures(),
+                OpenXmlWordprocessingMetadataHandler,
+                openXml => openXml.DocumentEnclosures);
+
+            SetContentControlBlockValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "AnnexesEnclosuresFormatted",
+                GenerateDocumentAnnexesEnclosuresBlock());
+
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
                 OpenXmlWordprocessingMetadataHandler,
@@ -101,6 +132,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
+
+            SetHeaderLogo(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
         }
 
         /// <summary>
@@ -120,21 +154,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
             return invitedSuffix;
         }
 
+        /// <summary>
+        /// Gets the type of the AC/322 document.
+        /// </summary>
+        /// <returns>Type of the AC/322 document</returns>
         private string GetAc322DocumentTypeValue()
         {
-            string documentType = string.Empty;
-
             var baseDocument = GetAc322BaseDocument(Ac322Document);
-            documentType = EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(baseDocument.SubType);
-
-            return documentType;
+            return EnumHelper.GetValueDisplayName<Ac322DocumentSubType>(baseDocument.SubType);
         }
 
         /// <summary>
-        /// Gets the base document for the AC322 document
+        /// Gets the base document for the AC/322 document.
         /// </summary>
-        /// <param name="ac322Document"></param>
-        /// <returns></returns>
+        /// <param name="ac322Document">Document to get the base of.</param>
+        /// <returns>Base document for the passed document.</returns>
         private Ac322Document GetAc322BaseDocument(Ac322Document ac322Document)
         {
             if (ac322Document.RelatedDocument == null)
@@ -156,12 +190,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 Ac322Document.FormattedActionOfficers(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
-
-            if (Ac322Document.HeaderLogo != null)
-            {
-                SetHeaderLogo(
-                    OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
-            }
         }
 
         /// <summary>
@@ -170,25 +198,116 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// <param name="headerDocumentPart">Header document part to update.</param>
         private void SetHeaderLogo(HeaderPart headerDocumentPart)
         {
-            // Tag of the content control in the Word template.
-            const string HEADER_LOGO_TAG = "Ac322HeaderLogo";
+            if (Ac322Document.HeaderLogo != null)
+            {
+                // Tag of the content control in the Word template.
+                const string headerLogoTag = "Ac322HeaderLogo";
 
-            var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(HEADER_LOGO_TAG);
+                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(headerLogoTag);
 
-            var blip = blockContainingLogo
-                .Descendants<Drawing>().Single()
-                .Descendants<Blip>().Single();
+                var blip = blockContainingLogo
+                    .Descendants<Drawing>().Single()
+                    .Descendants<Blip>().Single();
 
-            var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-            var logoStream = m_headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
-            imagePart.FeedData(logoStream);
+                var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+                var logoStream = _headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
+                imagePart.FeedData(logoStream);
 
-            blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
+                blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
 
-            // Removes placeholder button to insert an image into the content control.
-            blockContainingLogo
-                .Descendants<SdtProperties>().Single()
-                .RemoveAllChildren<ShowingPlaceholder>();
+                // Removes placeholder button to insert an image into the content control.
+                blockContainingLogo
+                    .Descendants<SdtProperties>().Single()
+                    .RemoveAllChildren<ShowingPlaceholder>();
+            }
+        }
+
+        /// <summary>
+        /// Generates a Word formatted document references block.
+        /// </summary>
+        /// <returns>The Word formatted document references block.</returns>
+        private SdtContentBlock GenerateDocumentReferencesBlock()
+        {
+            var contentBlock = new SdtContentBlock();
+
+            if (Ac322Document.References.Any())
+            {
+                contentBlock.AppendChild(new Paragraph(new Run(new Text("References:"))));
+
+                foreach (var reference in Ac322Document.References.OrderBy(reference => reference.Position))
+                {
+                    contentBlock.AppendChild(
+                        new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
+                            new Run(new Text(reference.AttachedRevision.DocumentNumberForRevision))));
+                }
+            }
+            else
+            {
+                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
+            }
+
+            return contentBlock;
+        }
+
+        /// <summary>
+        /// Generates a Word formatted document annexes / enclosures block.
+        /// </summary>
+        /// <returns>The Word formatted document annexes / enclosures block.</returns>
+        private SdtContentBlock GenerateDocumentAnnexesEnclosuresBlock()
+        {
+            var contentBlock = new SdtContentBlock();
+
+            if (Ac322Document.Annexes.Any() || Ac322Document.Enclosures.Any())
+            {
+                foreach (var annex in Ac322Document.Annexes.OrderBy(annex => annex.Position))
+                {
+                    contentBlock.AppendChild(
+                        new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
+                            new Run(
+                                new Text($"Annex {annex.Position}:"),
+                                new TabChar(),
+                                new Text(annex.AttachedRevision.DocumentNumberForRevision))));
+                }
+
+                foreach (var enclosure in Ac322Document.Enclosures.OrderBy(enclosure => enclosure.Position))
+                {
+                    contentBlock.AppendChild(
+                        new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
+                            new Run(
+                                new Text($"Enclosure {enclosure.Position}:"),
+                                new TabChar(),
+                                new Text(enclosure.AttachedRevision.DocumentNumberForRevision))));
+                }
+
+                contentBlock.AppendChild(new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
+                            new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
+
+                if (Ac322Document.Annexes.Any())
+                {
+                    var annexLabel = Ac322Document.Annexes.Count > 1 ? "Annexes" : "Annex";
+                    contentBlock.AppendChild(new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
+                            new Run(new Text($"{Ac322Document.Annexes.Count} {annexLabel}"))));
+                }
+
+                if (Ac322Document.Enclosures.Any())
+                {
+                    var enclosureLabel = Ac322Document.Enclosures.Count > 1 ? "Enclosures" : "Enclosure";
+                    contentBlock.AppendChild(new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
+                            new Run(new Text($"{Ac322Document.Enclosures.Count} {enclosureLabel}"))));
+                }
+            }
+            else
+            {
+                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
+            }
+
+            return contentBlock;
         }
     }
 }

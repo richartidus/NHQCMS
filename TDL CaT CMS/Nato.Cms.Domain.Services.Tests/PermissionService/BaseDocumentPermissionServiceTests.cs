@@ -52,6 +52,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
             _document.Setup(doc => doc.Group).Returns(GroupModels.GetValidGroup());
             _document.Setup(doc => doc.Draft).Returns(RevisionModels.GetValidRevision());
             _document.Setup(doc => doc.Originator).Returns(NationModels.GetValidNation());
+            _document.Setup(doc => doc.UserCanWorkWithDrafts(It.IsAny<User>())).Returns(true);
         }
 
         /// <summary>

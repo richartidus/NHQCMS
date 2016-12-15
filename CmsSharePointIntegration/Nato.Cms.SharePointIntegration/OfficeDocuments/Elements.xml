@@ -14,5 +14,6 @@
     <File Path="OfficeDocuments\Templates\DGWM\ActionSheet.docx" Url="OfficeDocuments/Templates/DGWM/ActionSheet.docx" />
     <File Path="OfficeDocuments\Templates\Presentation.pptx" Url="OfficeDocuments/Templates/Presentation.pptx" />
     <File Path="OfficeDocuments\Templates\Spreadsheet.xlsx" Url="OfficeDocuments/Templates/Spreadsheet.xlsx" />
+    <File Path="OfficeDocuments\Templates\DocumentPaper.docx" Url="OfficeDocuments/Templates/DocumentPaper.docx" />
   </Module>
 </Elements>

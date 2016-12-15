@@ -377,6 +377,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Resync the metadata associated with a document with the data within the database.
+        /// </summary>
+        /// <param name="revision">Revision to resync.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        public void DraftResyncMetadata(Revision revision, User userPerformingAction)
+        {
+            // Ensure user is allowed to update metadata.
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
+            if (documentPermissionService.CanEditMetadata(revision.Document) == false)
+            {
+                throw new UnauthorizedAccessException(
+                    "File metadata cannot be re-synced as user does not have the required permission.");
+            }
+
+            // Check out, then back in, which will force a meta-data sync of any changes made.
+            DraftCheckOut(revision, userPerformingAction);
+            var fileStream = DraftFileStream(revision, userPerformingAction);
+            DraftCheckIn(revision, fileStream, revision.DraftFile.Type, userPerformingAction, "Updated Metadata", true);
+        }
+
+        /// <summary>
         /// Gets the published <see cref="Revision"/> file stream.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>

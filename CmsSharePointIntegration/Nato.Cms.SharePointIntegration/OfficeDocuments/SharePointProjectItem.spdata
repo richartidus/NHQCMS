@@ -15,5 +15,6 @@
     <ProjectItemFile Source="Templates\DGWM\ActionSheet.docx" Target="OfficeDocuments\Templates\DGWM\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\Presentation.pptx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
     <ProjectItemFile Source="Templates\Spreadsheet.xlsx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
+    <ProjectItemFile Source="Templates\DocumentPaper.docx" Target="OfficeDocuments\Templates\" Type="ElementFile" />
   </Files>
 </ProjectItem>

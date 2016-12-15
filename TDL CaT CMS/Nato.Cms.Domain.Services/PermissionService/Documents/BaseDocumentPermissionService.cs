@@ -181,6 +181,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 User.GetParticipatingEntity().Id == document.Originator.Id,
                 document.HasDraft && _revisionService.DraftExists(document.Draft),
                 document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
+                CanEditDraft(document)
             };
 
             return rulesToValidate.TrueForAll(rule => rule);

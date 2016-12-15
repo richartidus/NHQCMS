@@ -130,6 +130,10 @@
           <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
           <FieldRef ID="{fdda177b-11ba-424e-a491-4fe6f7e4e111}" DisplayName="Original Language" Required="TRUE" Name="OriginalLanguage" />
           <FieldRef ID="{009cac83-fd41-4cda-84b0-abefea234206}" DisplayName="Silence Procedure" Required="FALSE" Name="SilenceProcedure" />
+          <FieldRef ID="{a37fa18a-a0bc-4bfa-819b-4044dbd6a473}" DisplayName="Document Number Suffix" Required="FALSE" Name="DocumentNumberSuffix" />
+          <FieldRef ID="{35178792-1cdb-40f7-b343-993d148301d3}" DisplayName="Document References" Required="FALSE" Name="DocumentReferences" />
+          <FieldRef ID="{2fd8fe4a-2d20-4a83-8fbe-eeea3f2363e1}" DisplayName="Document Annexes" Required="FALSE" Name="DocumentAnnexes" />
+          <FieldRef ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" DisplayName="Document Enclosures" Required="FALSE" Name="DocumentEnclosures" />
         </FieldRefs>
         <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/AC322.docx" />
       </ContentType>
@@ -139,7 +143,7 @@
       <Field ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" Name="Releasability" DisplayName="Releasability" Type="Text" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" Name="DocumentDate" DisplayName="Document Date" Type="DateTime" Format="DateOnly" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" Name="DocumentNumber" DisplayName="Document Number" Type="Text" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
-      <Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
+      <Field ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" Name="Meeting" DisplayName="Meeting" Type="Number" Required="FALSE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" Name="Revision" DisplayName="Revision" Type="Number" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{7b56854f-3efd-4703-a39f-c3455880e604}" Name="Originator" DisplayName="Originator" Type="Text" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{4394cb13-0e39-4356-8671-6185841eeae7}" Name="DocumentGroup" DisplayName="Group" Type="Text" Required="TRUE" Group="NATO CMS Columns" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
@@ -178,6 +182,7 @@
       <Field ID="{ff525f23-4358-4b95-b094-91044a3e8be7}" Name="DocumentFrom" DisplayName="Document From" Type="Note" Required="TRUE" Group="NATO CMS Columns - DGWM" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{cd42b107-f91a-42eb-abcf-f2cdb48a002c}" Name="DocumentAttachments" DisplayName="Document Attachments" Type="Note" Required="FALSE" Group="NATO CMS Columns - DGWM" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
       <Field ID="{009cac83-fd41-4cda-84b0-abefea234206}" Name="SilenceProcedure" DisplayName="Silence Procedure" Type="Note" Required="FALSE" Group="NATO CMS Columns - DGWM" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
+      <Field ID="{a37fa18a-a0bc-4bfa-819b-4044dbd6a473}" Name="DocumentNumberSuffix" DisplayName="Document Number Suffix" Type="Text" Required="FALSE" Group="NATO CMS Columns - DGWM" SourceID="http://schemas.microsoft.com/sharepoint/v3"></Field>
     </Fields>
     <Views>
 
@@ -283,7 +288,7 @@
           
           
           
-        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Classification" /><FieldRef Name="Releasability" /><FieldRef Name="DocumentDate" /><FieldRef Name="DocumentNumber" /><FieldRef Name="Meeting" /><FieldRef Name="Revision" /><FieldRef Name="Originator" /><FieldRef Name="DocumentGroup" /><FieldRef Name="Title" /><FieldRef Name="ConfigurationItemVersion" /><FieldRef Name="CoordinatedImplementation" /><FieldRef Name="NatoEffectiveDate" /><FieldRef Name="NationalCode" /><FieldRef Name="Ac322DocumentType" /><FieldRef Name="DocumentNumbers" /><FieldRef Name="GroupIdentification" /><FieldRef Name="DocumentSubject" /><FieldRef Name="SignatureHeader" /><FieldRef Name="SignatureBlock" /><FieldRef Name="ActionOfficerName" /><FieldRef Name="OriginalLanguage" /><FieldRef Name="Addressee" /><FieldRef Name="SeenBy" /><FieldRef Name="ConcurrenceBy" /><FieldRef Name="InputFrom" /><FieldRef Name="DocumentReferences" /><FieldRef Name="DocumentEnclosures" /><FieldRef Name="DocumentAnnexes" /><FieldRef Name="CopyTo" /><FieldRef Name="SilenceProcedure" /><FieldRef Name="DowngradeInstructions" /><FieldRef Name="DocumentTo" /><FieldRef Name="DocumentFrom" /><FieldRef Name="DocumentAttachments" /></ViewFields>
+        <FieldRef Name="DocIcon"></FieldRef><FieldRef Name="LinkFilename"></FieldRef><FieldRef Name="Classification" /><FieldRef Name="Releasability" /><FieldRef Name="DocumentDate" /><FieldRef Name="DocumentNumber" /><FieldRef Name="Meeting" /><FieldRef Name="Revision" /><FieldRef Name="Originator" /><FieldRef Name="DocumentGroup" /><FieldRef Name="Title" /><FieldRef Name="ConfigurationItemVersion" /><FieldRef Name="CoordinatedImplementation" /><FieldRef Name="NatoEffectiveDate" /><FieldRef Name="NationalCode" /><FieldRef Name="Ac322DocumentType" /><FieldRef Name="DocumentNumbers" /><FieldRef Name="GroupIdentification" /><FieldRef Name="DocumentSubject" /><FieldRef Name="SignatureHeader" /><FieldRef Name="SignatureBlock" /><FieldRef Name="ActionOfficerName" /><FieldRef Name="OriginalLanguage" /><FieldRef Name="Addressee" /><FieldRef Name="SeenBy" /><FieldRef Name="ConcurrenceBy" /><FieldRef Name="InputFrom" /><FieldRef Name="DocumentReferences" /><FieldRef Name="DocumentEnclosures" /><FieldRef Name="DocumentAnnexes" /><FieldRef Name="CopyTo" /><FieldRef Name="SilenceProcedure" /><FieldRef Name="DowngradeInstructions" /><FieldRef Name="DocumentTo" /><FieldRef Name="DocumentFrom" /><FieldRef Name="DocumentAttachments" /><FieldRef Name="DocumentNumberSuffix" /></ViewFields>
         <ParameterBindings>
           <ParameterBinding Name="NoAnnouncements" Location="Resource(wss,noitemsinview_doclibrary)" />
           <ParameterBinding Name="NoAnnouncementsHowTo" Location="Resource(wss,noitemsinview_doclibrary_howto2)" />

@@ -7,7 +7,7 @@
       <FieldRef ID="{7467b9bc-ec04-4064-b78d-108140f6e9f0}" DisplayName="Releasability" Name="Releasability" />
       <FieldRef ID="{0c250cfa-f8a0-4347-ba25-fc5e8b063455}" DisplayName="Document Date" Required="TRUE" Name="DocumentDate" Format="DateOnly" />
       <FieldRef ID="{1467827b-43ce-4d12-b861-c729a6b6feee}" DisplayName="Document Number" Required="TRUE" Name="DocumentNumber" />
-      <FieldRef ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" DisplayName="Meeting" Required="TRUE" Name="Meeting" />
+      <FieldRef ID="{2b1c5bbc-eb6b-431c-b880-92e5b618a336}" DisplayName="Meeting" Required="FALSE" Name="Meeting" />
       <FieldRef ID="{91abfe2a-0fae-4398-a1d1-3fa776df1f01}" DisplayName="Revision" Required="TRUE" Name="Revision" />
       <FieldRef ID="{7b56854f-3efd-4703-a39f-c3455880e604}" DisplayName="Originator" Required="TRUE" Name="Originator" />
       <FieldRef ID="{4394cb13-0e39-4356-8671-6185841eeae7}" DisplayName="Group" Required="TRUE" Name="Group" />

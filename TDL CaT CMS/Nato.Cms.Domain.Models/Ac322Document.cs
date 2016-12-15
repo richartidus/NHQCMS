@@ -287,6 +287,81 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Generates a formatted references string.
+        /// </summary>
+        /// <returns>Formatted references string.</returns>
+        public string FormattedReferences()
+        {
+            var returnValue = new StringBuilder();
+
+            var references = References.OrderBy(reference => reference.Position);
+            foreach (var reference in references)
+            {
+                if (reference.Id != references.Last().Id)
+                {
+                    returnValue.AppendLine(reference.AttachedRevision.DocumentNumberForRevision);
+                }
+                else
+                {
+                    // This is the last reference, don't append a new line.
+                    returnValue.Append(reference.AttachedRevision.DocumentNumberForRevision);
+                }
+            }
+
+            return returnValue.ToString();
+        }
+
+        /// <summary>
+        /// Generates a formatted annexes string.
+        /// </summary>
+        /// <returns>Formatted annexes string.</returns>
+        public string FormattedAnnexes()
+        {
+            var returnValue = new StringBuilder();
+
+            var annexes = Annexes.OrderBy(annex => annex.Position);
+            foreach (var annex in annexes)
+            {
+                if (annex.Id != annexes.Last().Id)
+                {
+                    returnValue.AppendLine(annex.AttachedRevision.DocumentNumberForRevision);
+                }
+                else
+                {
+                    // This is the last annex, don't append a new line.
+                    returnValue.Append(annex.AttachedRevision.DocumentNumberForRevision);
+                }
+            }
+
+            return returnValue.ToString();
+        }
+
+        /// <summary>
+        /// Generates a formatted enclosures string.
+        /// </summary>
+        /// <returns>Formatted enclosures string.</returns>
+        public string FormattedEnclosures()
+        {
+            var returnValue = new StringBuilder();
+
+            var enclosures = Enclosures.OrderBy(enclosure => enclosure.Position);
+            foreach (var enclosure in enclosures)
+            {
+                if (enclosure.Id != enclosures.Last().Id)
+                {
+                    returnValue.AppendLine(enclosure.AttachedRevision.DocumentNumberForRevision);
+                }
+                else
+                {
+                    // This is the last enclosure, don't append a new line.
+                    returnValue.Append(enclosure.AttachedRevision.DocumentNumberForRevision);
+                }
+            }
+
+            return returnValue.ToString();
+        }
+
+        /// <summary>
         /// Generates a formatted action officer.
         /// </summary>
         /// <param name="actionOfficer">Action officer to format.</param>

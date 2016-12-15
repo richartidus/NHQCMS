@@ -103,10 +103,6 @@
         {
             @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
-        {
-            @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.DocumentId }, new { @class = "btn btn-default" })
-        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
             @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
