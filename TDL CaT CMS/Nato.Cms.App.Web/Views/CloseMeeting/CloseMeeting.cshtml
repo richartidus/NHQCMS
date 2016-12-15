@@ -122,62 +122,64 @@
     <div class="panel panel-primary">
         <!-- Default panel contents -->
         <div class="panel-heading">Change Proposals without a movement for the closing meeting</div>
-        <table class="table table-condensed table-striped sortable-table">
-            <thead>
-            <tr>
-                <th>
-                    Document Number
-                </th>
-                <th>
-                    Document Title
-                </th>
-                <th>
-                    Date Submitted
-                </th>
-                <th>
-                    Nation
-                </th>
-                <th>
-                    Meeting
-                </th>
-                <th>
-                    Classification
-                </th>
+        <div class="panel-body">
+            <table class="table table-condensed table-striped sortable-table">
+                <thead>
+                    <tr>
+                        <th>
+                            Document Number
+                        </th>
+                        <th>
+                            Document Title
+                        </th>
+                        <th>
+                            Date Submitted
+                        </th>
+                        <th>
+                            Nation
+                        </th>
+                        <th>
+                            Meeting
+                        </th>
+                        <th>
+                            Classification
+                        </th>
 
-                <th>
-                    Section
-                </th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach (var changeProposal in Model.ChangeProposalsWithNoMovementsThisMeeting.OrderBy(cp => cp.Title))
-            {
-                <tr>
-                    <td>
-                        @Html.ActionLink(changeProposal.DocumentNumber, "Document", "Documents", new { id = changeProposal.Id }, null)
-                    </td>
-                    <td>
-                        @changeProposal.Title
-                    </td>
-                    <td>
-                        @changeProposal.GetLatestPublishedRevision().ApprovedDate.Value.ToShortDateString()
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => changeProposal.Originator.Abbreviation)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => changeProposal.Movements.FirstOrDefault().Meeting.Number)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => changeProposal.Classification.Name)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => changeProposal.CurrentSection().Name)
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
+                        <th>
+                            Section
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var changeProposal in Model.ChangeProposalsWithNoMovementsThisMeeting.OrderBy(cp => cp.Title))
+                    {
+                        <tr>
+                            <td>
+                                @Html.ActionLink(changeProposal.DocumentNumber, "Document", "Documents", new { id = changeProposal.Id }, null)
+                            </td>
+                            <td>
+                                @changeProposal.Title
+                            </td>
+                            <td>
+                                @changeProposal.GetLatestPublishedRevision().ApprovedDate.Value.ToShortDateString()
+                            </td>
+                            <td>
+                                @Html.DisplayFor(m => changeProposal.Originator.Abbreviation)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(m => changeProposal.Movements.FirstOrDefault().Meeting.Number)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(m => changeProposal.Classification.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(m => changeProposal.CurrentSection().Name)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 }
 
