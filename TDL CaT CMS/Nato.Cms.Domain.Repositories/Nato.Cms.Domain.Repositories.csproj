@@ -105,6 +105,10 @@
     <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.cs" />
+    <Compile Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.Designer.cs">
+      <DependentUpon>201612151404373_AddSeperateEmailNotificationToggles.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -231,6 +235,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.resx">
+      <DependentUpon>201612151404373_AddSeperateEmailNotificationToggles.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

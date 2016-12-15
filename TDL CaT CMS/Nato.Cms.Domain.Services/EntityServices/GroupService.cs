@@ -38,7 +38,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 Group = group,
                 Role = AccountRole.GroupManager,
                 Status = AccountStatus.Activated,
-                RecieveEmailNotifications = true
+                RecieveEmailActionNotifications = true,
+                RecieveEmailInformationNotifications = true
             };
 
             UnitOfWork.GetRepository<Account>().Save(account);
