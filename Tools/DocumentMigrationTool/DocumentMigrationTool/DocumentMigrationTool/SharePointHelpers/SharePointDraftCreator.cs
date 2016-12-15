@@ -219,7 +219,7 @@ namespace DocumentMigrationTool.SharePointHelpers
         /// <returns></returns>
         public static string GetDraftListTitle(Revision revision)
         {
-            var listTitle = $"{revision.Document.SubmittedTo().Name} Drafts";
+            var listTitle = $"{revision.Document.Group.Name} Drafts";
 
             if (revision.Meeting != null)
             {
