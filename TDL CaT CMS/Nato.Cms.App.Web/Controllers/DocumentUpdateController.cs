@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentViewModel viewModel)
+        public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel viewModel)
         {
             var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(viewModel.DocumentId);

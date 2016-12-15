@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
     /// <summary>
     /// Represents the view model for updating a <see cref="GeneralDocument"/>.
     /// </summary>
-    public class UpdateGeneralDocumentViewModel : BaseUpdateCapabilityTeamDocumentViewModel
+    public class UpdateGeneralDocumentDetailsViewModel : BaseUpdateCapabilityTeamDocumentViewModel
     {
     }
 }

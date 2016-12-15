@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments
 {
     /// <summary>
-    /// Builder for creating a <see cref="UpdateGeneralDocumentViewModel"/>.
+    /// Builder for creating a <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
     /// </summary>
     public class UpdateGeneralDocumentDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
     {
@@ -27,9 +27,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         /// <summary>
         /// Gets the existing view model to construct with.
         /// </summary>
-        private UpdateGeneralDocumentViewModel ViewModel => BaseViewModel as UpdateGeneralDocumentViewModel;
+        private UpdateGeneralDocumentDetailsViewModel ViewModel => BaseViewModel as UpdateGeneralDocumentDetailsViewModel;
 
-        public UpdateGeneralDocumentDetailsViewModelBuilder WithViewModel(UpdateGeneralDocumentViewModel viewModel)
+        /// <summary>
+        /// Set the <see cref="UpdateGeneralDocumentDetailsViewModel"/> to construct the view model from.
+        /// </summary>
+        /// <param name="viewModel">View model to construct the view model form.</param>
+        /// <returns>Builder with the <see cref="UpdateGeneralDocumentDetailsViewModel"/> set to construct from. </returns>
+        public UpdateGeneralDocumentDetailsViewModelBuilder WithViewModel(UpdateGeneralDocumentDetailsViewModel viewModel)
         {
             BaseViewModel = viewModel;
             return this;
@@ -47,11 +52,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         }
 
         /// <summary>
-        /// Build the <see cref="UpdateGeneralDocumentViewModel"/>.
+        /// Build the <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
         /// </summary>
         /// <returns>Constructed view model.</returns>
         /// <exception cref="BuilderException">Thrown if an incorrect build has occured.</exception>
-        public UpdateGeneralDocumentViewModel Build()
+        public UpdateGeneralDocumentDetailsViewModel Build()
         {
             Validate();
 
@@ -74,13 +79,12 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         /// Construct the view model.
         /// </summary>
         /// <returns>Constructed view model.</returns>
-        private UpdateGeneralDocumentViewModel ConstructViewModel()
+        private UpdateGeneralDocumentDetailsViewModel ConstructViewModel()
         {
-            var viewModel = (ViewModel == null) ? new UpdateGeneralDocumentViewModel() : ViewModel;
+            var viewModel = (ViewModel == null) ? new UpdateGeneralDocumentDetailsViewModel() : ViewModel;
             ConstructViewModel(viewModel);
 
             return viewModel;
         }
-
     }
 }

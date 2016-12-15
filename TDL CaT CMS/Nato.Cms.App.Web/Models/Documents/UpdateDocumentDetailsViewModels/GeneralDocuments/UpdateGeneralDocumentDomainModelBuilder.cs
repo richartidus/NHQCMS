@@ -7,14 +7,14 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments
 {
     /// <summary>
-    /// Builder for constructing <see cref="Paper"/> entities, from a <see cref="UpdateGeneralDocumentViewModel"/>.
+    /// Builder for constructing <see cref="Paper"/> entities, from a <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
     /// </summary>
     public class UpdateGeneralDocumentDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder
     {
         /// <summary>
         /// View model to construct the domain model with.
         /// </summary>
-        private UpdateGeneralDocumentViewModel _paperViewModel;
+        private UpdateGeneralDocumentDetailsViewModel _generalDocumentViewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateGeneralDocumentDomainModelBuilder"/> class.
@@ -32,9 +32,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         /// </summary>
         /// <param name="viewModel">View model to construct the domain model with.</param>
         /// <returns>Builder with the view model set.</returns>
-        public UpdateGeneralDocumentDomainModelBuilder WithViewModel(UpdateGeneralDocumentViewModel viewModel)
+        public UpdateGeneralDocumentDomainModelBuilder WithViewModel(UpdateGeneralDocumentDetailsViewModel viewModel)
         {
-            _paperViewModel = viewModel;
+            _generalDocumentViewModel = viewModel;
 
             return this;
         }
@@ -47,17 +47,17 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         {
             Validate();
 
-            var generalDocument = UnitOfWork.GetRepository<GeneralDocument>().Get(_paperViewModel.DocumentId);
-            var revision = generalDocument.Revisions.FirstOrDefault(paperRevision => paperRevision.Id == _paperViewModel.RevisionId);
+            var generalDocument = UnitOfWork.GetRepository<GeneralDocument>().Get(_generalDocumentViewModel.DocumentId);
+            var revision = generalDocument.Revisions.FirstOrDefault(paperRevision => paperRevision.Id == _generalDocumentViewModel.RevisionId);
 
             if (generalDocument.OnlyContainsDrafts)
             {
-                generalDocument.Title = _paperViewModel.Title;
+                generalDocument.Title = _generalDocumentViewModel.Title;
             }
 
             revision.Releasability = ReleasabilityMembersHelper
-                .DetermineReleasabilityFromViewModel(_paperViewModel.ReleasabilityId, _paperViewModel.OriginatorsChoice.Members);
-            revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_paperViewModel.ClassificationId);
+                .DetermineReleasabilityFromViewModel(_generalDocumentViewModel.ReleasabilityId, _generalDocumentViewModel.OriginatorsChoice.Members);
+            revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_generalDocumentViewModel.ClassificationId);
 
             return generalDocument;
         }
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         /// <exception cref="BuilderException">Thrown if the builder is not in a state to call <see cref="Build"/>.</exception>
         private void Validate()
         {
-            if (_paperViewModel == null)
+            if (_generalDocumentViewModel == null)
             {
                 throw new BuilderException($"{nameof(WithViewModel)} not called or set to null.", nameof(WithViewModel));
             }
