@@ -105,5 +105,32 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
             get { return ServerProperties["DocumentNumberSuffix"]; }
             set { ServerProperties["DocumentNumberSuffix"] = value; }
         }
+
+        /// <summary>
+        /// Gets or sets the DocumentReferences server property of the document.
+        /// </summary>
+        public string DocumentReferences
+        {
+            get { return ServerProperties["DocumentReferences"]; }
+            set { ServerProperties["DocumentReferences"] = value; }
+        }
+
+        /// <summary>
+        /// Gets or sets the DocumentEnclosures server property of the document.
+        /// </summary>
+        public string DocumentEnclosures
+        {
+            get { return ServerProperties["DocumentEnclosures"]; }
+            set { ServerProperties["DocumentEnclosures"] = value; }
+        }
+
+        /// <summary>
+        /// Gets or sets the DocumentAnnexes server property of the document.
+        /// </summary>
+        public string DocumentAnnexes
+        {
+            get { return ServerProperties["DocumentAnnexes"]; }
+            set { ServerProperties["DocumentAnnexes"] = value; }
+        }
     }
 }

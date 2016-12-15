@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Documents
 {
@@ -13,12 +14,60 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
     public class Ac322DocumentEnclosureService : PositionalEntityService<Ac322DocumentEnclosure>
     {
         /// <summary>
+        /// The document revision service.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
+        /// The user performing the action.
+        /// </summary>
+        private readonly User _userPerformingAction;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="Ac322DocumentEnclosureService"/> class.
         /// </summary>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
-        public Ac322DocumentEnclosureService(UnitOfWork unitOfWork)
+        /// <param name="documentRevisionService">The document revision service.</param>
+        /// <param name="userPerformingAction">The user performing the action.</param>
+        public Ac322DocumentEnclosureService(
+            UnitOfWork unitOfWork,
+            IDocumentRevisionService documentRevisionService,
+            User userPerformingAction)
             : base(unitOfWork)
         {
+            _documentRevisionService = documentRevisionService;
+            _userPerformingAction = userPerformingAction;
+        }
+
+        /// <summary>
+        /// Saves change to a new or modified entity.
+        /// </summary>
+        /// <param name="newAc322DocumentEnclosure">Entity to save.</param>
+        public override void Save(Ac322DocumentEnclosure newAc322DocumentEnclosure)
+        {
+            if (newAc322DocumentEnclosure == null)
+            {
+                throw new ArgumentNullException(nameof(newAc322DocumentEnclosure));
+            }
+
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    base.Save(newAc322DocumentEnclosure);
+
+                    // Resync the current draft revision metadata.
+                    var revisionToUpdate = newAc322DocumentEnclosure.Ac322Document.GetUnpublishedRevision();
+                    _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -32,14 +81,19 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                 throw new ArgumentNullException(nameof(ac322DocumentEnclosure));
             }
 
-            using (var transaction = UnitOfWork.GetRepository<Ac322DocumentEnclosure>().BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
+                    var revisionToUpdate = ac322DocumentEnclosure.Ac322Document.GetUnpublishedRevision();
+
                     // Update positions that will remain to have the correct position values, then delete the
                     // enclosure.
                     ReduceHigherPositions(ac322DocumentEnclosure);
-                    UnitOfWork.GetRepository<Ac322DocumentEnclosure>().Delete(ac322DocumentEnclosure.Id);
+                    Repository.Delete(ac322DocumentEnclosure.Id);
+
+                    // Resync the current draft revision metadata.
+                    _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
                 }
@@ -108,7 +162,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
             foreach (var higherEnclosure in higherEnclosures)
             {
                 higherEnclosure.Position--;
-                Save(higherEnclosure);
+                base.Save(higherEnclosure);
             }
         }
     }

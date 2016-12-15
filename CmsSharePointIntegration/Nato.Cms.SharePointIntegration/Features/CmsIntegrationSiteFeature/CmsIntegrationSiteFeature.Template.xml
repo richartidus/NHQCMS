@@ -4,5 +4,11 @@
     <VersionRange BeginVersion="1.0.0.0" EndVersion="1.0.0.9999">
       <CustomUpgradeAction Name="SetAddresseeOptional" />
     </VersionRange>
+    <VersionRange BeginVersion="1.0.0.0" EndVersion="1.0.5.0">
+      <ApplyElementManifests>
+        <ElementManifest Location="OfficeDocuments\Elements.xml" />
+      </ApplyElementManifests>
+      <CustomUpgradeAction Name="SetMeetingOptional" />
+    </VersionRange>
   </UpgradeActions>
 </Feature>

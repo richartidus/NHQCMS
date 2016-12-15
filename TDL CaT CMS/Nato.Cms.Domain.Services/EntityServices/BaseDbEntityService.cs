@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="entityToSave">Entity to save.</param>
-        public void Save(T entityToSave)
+        public virtual void Save(T entityToSave)
         {
             Validate(entityToSave);
             Repository.Save(entityToSave);

@@ -22,9 +22,11 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <param name="attachmentProperty">
         /// Expression to the list of <see cref="Ac322DocumentAttachment"/>s being represented.
         /// </param>
+        /// <param name="canEditMetadata">Whether the metadata can be edited.</param>
         public Ac322DocumentAttachmentPartialViewModel(
             Ac322Document ac322Document,
-            Expression<Func<Ac322Document, IEnumerable<Ac322DocumentAttachment>>> attachmentProperty)
+            Expression<Func<Ac322Document, IEnumerable<Ac322DocumentAttachment>>> attachmentProperty,
+            bool canEditMetadata)
         {
             if (ac322Document == null)
             {
@@ -37,6 +39,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
             }
 
             Ac322DocumentId = ac322Document.Id;
+            CanEditMetadata = canEditMetadata;
 
             var documentAttachments = attachmentProperty.Compile().Invoke(ac322Document);
             Attachments = documentAttachments
@@ -54,5 +57,10 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// to the <see cref="Ac322Document"/>.
         /// </summary>
         public IEnumerable<Ac322DocumentAttachmentPartialItemViewModel> Attachments { get; private set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the metadata can be edited.
+        /// </summary>
+        public bool CanEditMetadata { get; }
     }
 }

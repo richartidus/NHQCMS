@@ -5,7 +5,7 @@
        Name="Meeting"
        DisplayName="Meeting"
        Type="Number"
-       Required="TRUE"
+       Required="FALSE"
        Group="NATO CMS Columns"
        SourceID="http://schemas.microsoft.com/sharepoint/v3">
   </Field>

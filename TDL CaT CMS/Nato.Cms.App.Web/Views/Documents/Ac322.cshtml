@@ -1,4 +1,6 @@
-﻿@using Nato.Cms.Domain.Models
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models.Documents.Enums
+@using Nato.Cms.Domain.Models
 @model Nato.Cms.App.Web.Models.Ac322ViewModel
 
 <div class="row">
@@ -124,108 +126,28 @@
         </div>
     </div>
 
+    @if (Model.CanEditMetaData)
+    {
+        <div class="panel-footer">
+            @if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+            {
+                @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+            }
+        </div>
+    }
 </div>
 
-@if (Model.Draft != null && Model.CanEditDraft)
-{
-    <div id="ac322ReferencePanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-    </div>
+<div id="ac322ReferencePanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+</div>
 
-    <div id="ac322AnnexPanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-    </div>
+<div id="ac322AnnexPanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+</div>
 
-    <div id="ac322EnclosurePanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-    </div>
-}
-else
-{
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">References</h3>
-        </div>
-        <div class="panel-body">
-            @if (Model.References == null || Model.References.Any() == false)
-            {
-                <p>No references have been added to this document.</p>
-            }
-            else
-            {
-                <ul>
-                    @foreach (var reference in Model.References.OrderBy(reference => reference.Position))
-                    {
-                        <li>
-                            @Html.ActionLink(
-                                reference.AttachedRevision.DocumentNumberForRevision,
-                                "ViewRevision",
-                                "Documents",
-                                new { id = reference.AttachedRevision.Id, original = false },
-                                null)
-                        </li>
-                    }
-                </ul>
-            }
-        </div>
-    </div>
-
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Annexes</h3>
-        </div>
-        <div class="panel-body">
-            @if (Model.Annexes == null || Model.Annexes.Any() == false)
-            {
-                <p>No annexes have been added to this document.</p>
-            }
-            else
-            {
-                <ul>
-                    @foreach (var annex in Model.Annexes.OrderBy(annex => annex.Position))
-                    {
-                        <li>
-                            @Html.ActionLink(
-                                annex.AttachedRevision.DocumentNumberForRevision,
-                                "ViewRevision",
-                                "Documents",
-                                new { id = annex.AttachedRevision.Id, original = false },
-                                null)
-                        </li>
-                    }
-                </ul>
-            }
-        </div>
-    </div>
-
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Enclosures</h3>
-        </div>
-        <div class="panel-body">
-            @if (Model.Enclosures == null || Model.Enclosures.Any() == false)
-            {
-                <p>No enclosures have been added to this document.</p>
-            }
-            else
-            {
-                <ul>
-                    @foreach (var enclosure in Model.Enclosures.OrderBy(annex => annex.Position))
-                    {
-                        <li>
-                            @Html.ActionLink(
-                                enclosure.AttachedRevision.DocumentNumberForRevision,
-                                "ViewRevision",
-                                "Documents",
-                                new { id = enclosure.AttachedRevision.Id, original = false },
-                                null)
-                        </li>
-                    }
-                </ul>
-            }
-        </div>
-    </div>
-}
+<div id="ac322EnclosurePanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+</div>
 
 @if (Model.Draft != null)
 {

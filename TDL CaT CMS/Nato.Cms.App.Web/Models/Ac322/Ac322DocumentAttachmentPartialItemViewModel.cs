@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
             Position = attachment.Position;
             Group = attachment.AttachedRevision.Meeting.Group.Name;
             Type = attachment.AttachedRevision.Document.Type.Name;
+            RevisionId = attachment.AttachedRevision.Id;
             DocumentNumber = attachment.AttachedRevision.DocumentNumberForRevision;
         }
 
@@ -47,6 +48,11 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// Gets the type of document the attachments <see cref="Revision"/> is.
         /// </summary>
         public string Type { get; private set; }
+
+        /// <summary>
+        /// Gets the identifier of the attachments <see cref="Revision"/>.
+        /// </summary>
+        public int RevisionId { get; private set; }
 
         /// <summary>
         /// Gets the document number of the attachments <see cref="Revision"/>.
