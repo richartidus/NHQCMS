@@ -34,6 +34,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Create a new <see cref="Document"/> revision, based on the type of document.
+        /// </summary>
+        /// <param name="document">Document to create a <see cref="Revision"/> for.</param>
+        /// <param name="classification">Classification to create the <see cref="Revision"/> with.</param>
+        /// <param name="releasability">The releasability of the new revision.</param>
+        /// <param name="author">The creator of the new revision.</param>
+        public void NewRevision(Document document, Classification classification, Releasability releasability, CmsUser author)
+        {
+            if (document is GeneralDocument)
+            {
+                var generalDocument = document as GeneralDocument;
+                NewGeneralDocumentRevision(generalDocument, classification, releasability, author);
+            }
+            else if (document is CapabilityTeamDocument)
+            {
+                var capabilityDocument = document as CapabilityTeamDocument;
+                NewMeetingDocumentRevision(capabilityDocument, classification, releasability, author);
+            }
+            else
+            {
+                throw new InvalidDocumentTypeException("Document type does not support creation of revisions.");
+            }
+        }
+
+        /// <summary>
         /// Create a new <see cref="GeneralDocument"/> revision.
         /// </summary>
         /// <param name="document">Document to create revision for.</param>
@@ -73,31 +98,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Create a new <see cref="Document"/> revision, based on the type of document.
-        /// </summary>
-        /// <param name="document">Document to create a <see cref="Revision"/> for.</param>
-        /// <param name="classification">Classification to create the <see cref="Revision"/> with.</param>
-        /// <param name="releasability"></param>
-        /// <param name="author"></param>
-        public void NewRevision(Document document, Classification classification, Releasability releasability, CmsUser author)
-        {
-            if (document is GeneralDocument)
-            {
-                var generalDocument = document as GeneralDocument;
-                NewGeneralDocumentRevision(generalDocument, classification, releasability, author);
-            }
-            else if (document is CapabilityTeamDocument)
-            {
-                var capabilityDocument = document as CapabilityTeamDocument;
-                NewRevisionAtCurrentMeeting(capabilityDocument, classification, releasability, author);
-            }
-            else
-            {
-                throw new InvalidDocumentTypeException("Document type does not support creation of revisions.");
-            }
-        }
-
-        /// <summary>
         /// Creates a new revision of a document at the document groups current meeting.
         /// </summary>
         /// <param name="document">The document to work against.</param>
@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="releasability">The releasability of the new revision.</param>
         /// <param name="author">The creator of the new revision.</param>
         /// <exception cref="CannotReviseDocumentException">Thrown if the document cannot be revised.</exception>
-        private void NewRevisionAtCurrentMeeting(
+        private void NewMeetingDocumentRevision(
             CapabilityTeamDocument document,
             Classification classification,
             Releasability releasability,
