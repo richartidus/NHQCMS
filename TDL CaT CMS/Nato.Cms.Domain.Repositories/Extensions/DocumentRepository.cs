@@ -10,28 +10,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class DocumentRepository
     {
         /// <summary>
-        /// Returns publisehd documents of specified type for a given group
-        /// </summary>
-        /// <param name="groupId"></param>
-        /// <param name="typeId"></param>
-        /// <returns></returns>
-        public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(
-            this GenericRepository<Document> repository,
-            int groupId,
-            int typeId)
-        {
-            var publishedGroupDocuments = repository.Get(
-                document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
-                            && document.Type.Id == typeId
-                            && document.Revisions.Any());
-            publishedGroupDocuments = publishedGroupDocuments
-                .Where(
-                    document => document.GetPublishedRevisions().Any());
-
-            return publishedGroupDocuments;
-        }
-
-        /// <summary>
         /// Gets published documents for specified group
         /// </summary>
         /// <typeparam name="TDocument"></typeparam>
