@@ -96,18 +96,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Changes the email notification setting for the specified account
+        /// Changes the email action notification setting for the specified account
         /// </summary>
         /// <param name="id">Account Id</param>
         /// <param name="value">Value for the setting</param>
         /// <returns>JSON with result of operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public JsonResult ChangeEmailNotificationSettingForAccount(int id, bool value)
+        public JsonResult ChangeEmailActionNotificationSettingForAccount(int id, bool value)
         {
             JsonResult result;
 
-            if (GetCurrentUser().Id != id)
+            if (GetCurrentUser().Accounts.Any(account => account.Id == id) == false)
             {
                 var error = new ErrorAlertView
                 {
@@ -121,9 +121,43 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var accountRepository = UnitOfWork.GetRepository<Account>();
                 var account = accountRepository.Get(id);
-                account.RecieveEmailNotifications = value;
+                account.RecieveEmailActionNotifications = value;
                 accountRepository.Save(account);
-                result = Json(account.RecieveEmailNotifications);
+                result = Json(account.RecieveEmailActionNotifications);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Changes the email information notification setting for the specified account
+        /// </summary>
+        /// <param name="id">Account Id</param>
+        /// <param name="value">Value for the setting</param>
+        /// <returns>JSON with result of operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult ChangeEmailInformationNotificationSettingForAccount(int id, bool value)
+        {
+            JsonResult result;
+
+            if (GetCurrentUser().Accounts.Any(account => account.Id == id) == false)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You do not have permission to view this page."
+                };
+
+                result = error.ErrorJsonResult;
+            }
+            else
+            {
+                var accountRepository = UnitOfWork.GetRepository<Account>();
+                var account = accountRepository.Get(id);
+                account.RecieveEmailInformationNotifications = value;
+                accountRepository.Save(account);
+                result = Json(account.RecieveEmailInformationNotifications);
             }
 
             return result;

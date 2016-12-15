@@ -143,7 +143,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             sampleAccount.SetupGet(account => account.User).Returns(new User(2));
             sampleAccount.Object.Status = AccountStatus.Activated;
             sampleAccount.Object.User.Nationality = mockNationRepo.Object.Get(1);
-            sampleAccount.Object.RecieveEmailNotifications = false;
+            sampleAccount.Object.RecieveEmailActionNotifications = false;
+            sampleAccount.Object.RecieveEmailInformationNotifications = false;
             sampleGroup.Accounts = new List<Account> { sampleAccount.Object };
 
             var mockGroupRepository = RepositoryMockingHelpers
