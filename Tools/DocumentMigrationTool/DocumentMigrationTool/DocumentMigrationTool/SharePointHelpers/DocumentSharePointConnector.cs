@@ -160,8 +160,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             m_context.Load(documentOwnerWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
-            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(GetDraftListTitle(revision));
 
             var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
 
@@ -312,6 +311,23 @@ namespace DocumentMigrationTool.SharePointHelpers
             }
 
             return publishedList;
+        }
+
+        /// <summary>
+        /// Gets the title of the draft revisions list for the group the document belongs to.
+        /// </summary>
+        /// <param name="revision">The document revision of the draft to be stored.</param>
+        /// <returns></returns>
+        public static string GetDraftListTitle(Revision revision)
+        {
+            var listTitle = $"{revision.Document.SubmittedTo().Name} Drafts";
+
+            if (revision.Meeting != null)
+            {
+                listTitle = $"{listTitle} (Meeting {revision.Meeting.Number})";
+            }
+
+            return listTitle;
         }
 
         /// <summary>
