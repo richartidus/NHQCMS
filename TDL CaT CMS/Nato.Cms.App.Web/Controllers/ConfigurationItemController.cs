@@ -125,9 +125,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Converted Model</returns>
         protected override ConfigurationItem ConvertToDomainModel(ConfigurationItemViewModel model)
         {
+            var domainModel = default(ConfigurationItem);
+
+            // Get related entities for assignment later.
             var custodian = GetRepository<DocumentOwner>().Get(model.CustodianId);
-            var domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian);
-            domainModel.Group = GetRepository<Group>().Get(model.GroupId);
+            var group = GetRepository<Group>().Get(model.GroupId);
+
+            if (model.Id == default(int))
+            {
+                // A new item is being created, create new domain model.
+                domainModel = new ConfigurationItem(model.Id, model.Name, model.Abbreviation, custodian)
+                {
+                    Group = group
+                };
+            }
+            else
+            {
+                // An existing item is being updated, get it from the DB and update.
+                domainModel = UnitOfWork.GetRepository<ConfigurationItem>().Get(model.Id);
+                domainModel.Name = model.Name;
+                domainModel.Abbreviation = model.Abbreviation;
+                domainModel.Custodian = custodian;
+            }
+
             return domainModel;
         }
 

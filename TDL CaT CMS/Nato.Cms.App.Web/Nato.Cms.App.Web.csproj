@@ -447,6 +447,12 @@
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
+    <Content Include="Content\images\ui-icons_444444_256x240.png" />
+    <Content Include="Content\images\ui-icons_555555_256x240.png" />
+    <Content Include="Content\images\ui-icons_777620_256x240.png" />
+    <Content Include="Content\images\ui-icons_777777_256x240.png" />
+    <Content Include="Content\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="Content\images\ui-icons_ffffff_256x240.png" />
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Content\PeoplePicker\people-picker.css" />
     <Content Include="Scripts\ajax-form.js" />
@@ -974,7 +980,6 @@
     <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
     <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
-    <Compile Include="Models\FreeTextViewModel.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
     <Compile Include="Models\MultiDocumentViewModel.cs" />
@@ -1015,6 +1020,7 @@
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsUserViewModel.cs" />
+    <Compile Include="Models\Users\UserRowViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModel.cs" />
     <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
@@ -1172,7 +1178,6 @@
     <Content Include="Views\Agenda\_DeleteAgendaReferenceModal.cshtml" />
     <Content Include="Views\Report\_RecordReferencePanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordReferenceModal.cshtml" />
-    <Content Include="Views\Report\_CommentRecordReferenceModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordReferenceModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\ChangeProposal\_UpdateChangeProposalMetadataFirstRevision.cshtml" />

@@ -6,8 +6,9 @@ $(document).ready(function() {
 function ApplyDatatableStyling() {
     $.fn.dataTable.moment("DD/MM/YYYY");
     $(".sortable-table").dataTable({
-        paging: false,
-        searching: false,
+        paging: true,
+        displayLength: 100,
+        searching: true,
         columnDefs: [
             { "targets": "dt-no-sort", "orderable": false }
         ]

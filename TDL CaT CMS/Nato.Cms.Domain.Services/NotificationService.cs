@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services
             };
 
             _unitOfWork.GetRepository<Notification>().Save(notification);
-            if (IsRecieveEmailNotificationsOn(user, source))
+            if (IsReceiveEmailNotificationsOn(user, source, category))
             {
                 SendNotificationEmail(notification);
             }
@@ -475,8 +475,9 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="user">The user to check the email notifications of.</param>
         /// <param name="group">The group the notification is for.</param>
+        /// <param name="category">The category the notification belongs to.</param>
         /// <returns>True if user has email notifications enabled in the group, false otherwise.</returns>
-        private bool IsRecieveEmailNotificationsOn(User user, Group group)
+        private bool IsReceiveEmailNotificationsOn(User user, Group group, Notification.Categories category)
         {
             // default to true as fail safe.  If the user isn't part of the group send email anyway
             var emailNotificationOn = true;
@@ -487,7 +488,15 @@ namespace Nato.Cms.Domain.Services
 
             if (groupAccountMatches.Any())
             {
-                emailNotificationOn = groupAccountMatches.First().RecieveEmailNotifications;
+                switch (category)
+                {
+                    case Notification.Categories.Action:
+                        emailNotificationOn = groupAccountMatches.First().ReceiveEmailActionNotifications;
+                        break;
+                    case Notification.Categories.Information:
+                        emailNotificationOn = groupAccountMatches.First().ReceiveEmailInformationNotifications;
+                        break;
+                }
             }
 
             return emailNotificationOn;

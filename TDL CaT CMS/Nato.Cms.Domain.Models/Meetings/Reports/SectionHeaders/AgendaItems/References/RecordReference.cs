@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
+﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
 {
     /// <summary>
     /// Object representation of a Reference.
@@ -40,12 +38,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ref
         /// Gets or sets the <see cref="AgendaItems.RecordAgendaItem"/> the reference was added to.
         /// </summary>
         public virtual RecordAgendaItem RecordAgendaItem { get; set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="RecordReferenceComment"/>s associated to the <see cref="RecordReference"/>.
-        /// </summary>
-        public virtual ICollection<RecordReferenceComment> Comments { get; set; }
-            = new List<RecordReferenceComment>();
 
         /// <summary>
         /// Gets the positional context (<see cref="RecordAgendaItem"/>) the reference belongs to.

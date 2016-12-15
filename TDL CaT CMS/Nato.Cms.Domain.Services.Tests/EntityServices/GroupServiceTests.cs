@@ -98,7 +98,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             Assert.AreEqual(AccountRole.GroupManager, savedAccount.Role);
             Assert.AreEqual(user, savedAccount.User);
             Assert.AreEqual(AccountStatus.Activated, savedAccount.Status);
-            Assert.IsTrue(savedAccount.RecieveEmailNotifications);
+            Assert.IsTrue(savedAccount.ReceiveEmailActionNotifications);
+            Assert.IsTrue(savedAccount.ReceiveEmailInformationNotifications);
         }
 
         /// <summary>

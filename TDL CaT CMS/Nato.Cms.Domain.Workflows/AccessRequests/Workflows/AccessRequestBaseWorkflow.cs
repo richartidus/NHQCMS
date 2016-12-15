@@ -732,7 +732,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 Role = GetAccountRole(request),
                 Status = GetDefaultAccountStatus(requestedGroup),
                 RequestReason = request.Reason,
-                RecieveEmailNotifications = true
+                ReceiveEmailActionNotifications = true,
+                ReceiveEmailInformationNotifications = true
             };
         }
 

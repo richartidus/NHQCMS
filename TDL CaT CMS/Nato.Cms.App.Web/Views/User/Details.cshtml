@@ -26,57 +26,69 @@
 <h3>Authorised Groups</h3>
 <table class="table table-hover table-middle sortable-table">
     <thead>
-    <tr>
-        <th>Name</th>
-        <th>User Type</th>
-        <th>Permission</th>
-        @if (Model.IsCurrentUser)
-        {
-            <th class="dt-no-sort">Email Notifications</th>
-        }
-        <th class="dt-no-sort"></th>
-    </tr>
+        <tr>
+            <th>Name</th>
+            <th>User Type</th>
+            <th>Permission</th>
+            @if (Model.IsCurrentUser)
+            {
+                <th class="dt-no-sort">Email Action Notifications</th>
+                <th class="dt-no-sort">Email Information Notifications</th>
+            }
+            <th class="dt-no-sort"></th>
+        </tr>
     </thead>
 
     <tbody>
-    @foreach (var item in Model.Accounts)
-    {
-        var roleName = EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
-        var additionalRole = item.AdditionalRole;
-        var additionalRoleName = additionalRole.HasValue ? EnumHelper.GetValueDisplayName<AdditionalRole>(additionalRole) : roleName;
+        @foreach (var item in Model.Accounts)
+        {
+            var roleName = EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
+            var additionalRole = item.AdditionalRole;
+            var additionalRoleName = additionalRole.HasValue ? EnumHelper.GetValueDisplayName<AdditionalRole>(additionalRole) : roleName;
 
-        <tr>
-            <td>@Html.DisplayName(item.Group.Name)</td>
-            <td>@roleName</td>
-            <td>@additionalRoleName</td>
-            @if (Model.IsCurrentUser)
-            {
-                <td>
-                    <![if !IE]>
-                        @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
-                    <![endif]>
-                    <!--[if gte IE 9]>
-                        @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
-                    <![endif]-->
-                    <!--[if lt IE 9]>
-                        @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { @class = "emailNotificationToggle", data_accountId = item.Id })
-                    <![endif]-->
-                </td>
-            }
-            <td style="text-align: right;">
+            <tr>
+                <td>@Html.DisplayName(item.Group.Name)</td>
+                <td>@roleName</td>
+                <td>@additionalRoleName</td>
                 @if (Model.IsCurrentUser)
                 {
-                    @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
+                    <td>
+                        <![if !IE]>
+                        @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
+                        <![endif]>
+                        <!--[if gte IE 9]>
+                            @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
+                        <![endif]-->
+                        <!--[if lt IE 9]>
+                            @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { @class = "emailActionNotificationToggle", data_accountId = item.Id })
+                        <![endif]-->
+                    </td>
+                    <td>
+                        <![if !IE]>
+                        @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
+                        <![endif]>
+                        <!--[if gte IE 9]>
+                            @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
+                        <![endif]-->
+                        <!--[if lt IE 9]>
+                            @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
+                        <![endif]-->
+                    </td>
                 }
-            </td>
-        </tr>
-    }
+                <td style="text-align: right;">
+                    @if (Model.IsCurrentUser)
+                {
+                        @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
+                    }
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
 
 <script language="javascript">
-    $(function() {
-        $('.emailNotificationToggle').change(function() {
+    $(function () {
+        $('.emailActionNotificationToggle').change(function () {
             var accountId = $(this).data("accountid");
             var toggleSetting = $(this).is(":checked");
 
@@ -85,19 +97,36 @@
             toggle.attr("disabled", "disabled");
 
             $.ajax({
-                        method: "POST",
-                        contentType: "application/json",
-                        url: '@Url.Action("ChangeEmailNotificationSettingForAccount")',
-                        data: JSON.stringify({ id: accountId, value: toggleSetting })
-                    }
-                ).always(function() {
-                    toggle.removeAttr("disabled");
-                })
-                .fail(function(xhr, err) {
-                    alert(xhr.responseJSON.ErrorMessage);
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("ChangeEmailActionNotificationSettingForAccount")',
+                data: JSON.stringify({ id: accountId, value: toggleSetting })
+            }).always(function () {
+                toggle.removeAttr("disabled");
+            }).fail(function (xhr, err) {
+                alert(xhr.responseJSON.ErrorMessage);
+            });
 
-                });
+        });
 
+        $('.emailInfoNotificationToggle').change(function () {
+            var accountId = $(this).data("accountid");
+            var toggleSetting = $(this).is(":checked");
+
+            var toggle = $(this);
+
+            toggle.attr("disabled", "disabled");
+
+            $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("ChangeEmailInformationNotificationSettingForAccount")',
+                data: JSON.stringify({ id: accountId, value: toggleSetting })
+            }).always(function () {
+                toggle.removeAttr("disabled");
+            }).fail(function (xhr, err) {
+                alert(xhr.responseJSON.ErrorMessage);
+            });
         });
     });
 

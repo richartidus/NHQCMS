@@ -60,18 +60,15 @@ namespace Nato.Cms.Domain.Repositories
             // Section Headers
             modelBuilder.Configurations.Add(new AgendaSectionHeaderMap());
             modelBuilder.Configurations.Add(new RecordSectionHeaderMap());
-            modelBuilder.Configurations.Add(new RecordSectionHeaderCommentMap());
 
             // Agenda Items
             modelBuilder.Configurations.Add(new AgendaAgendaItemMap());
             modelBuilder.Configurations.Add(new RecordAgendaItemMap());
-            modelBuilder.Configurations.Add(new RecordAgendaItemCommentMap());
 
             // References
             modelBuilder.Configurations.Add(new BaseReferenceMap());
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new RecordReferenceMap());
-            modelBuilder.Configurations.Add(new RecordReferenceCommentMap());
 
             // Actions
             modelBuilder.Configurations.Add(new BaseActionMap());

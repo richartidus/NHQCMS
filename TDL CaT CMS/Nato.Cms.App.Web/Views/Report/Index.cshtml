@@ -7,27 +7,6 @@
 
 @Scripts.Render("~/bundles/jqueryval")
 
-<!--Modals-->
-<div class="modal fade" id="freeTextModal">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Add Comment</h4>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <textarea class="form-control no-resize" rows="10" id="freeTextArea"></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-info" data-dismiss="modal" id="saveFreeTextModal">Add Comment</button>
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
-<!--End Modlas-->
 <!--The Ajax warning message-->
 <div id="message" class="alert alert-danger" role="alert" hidden>
     <!--Any Ajax messages will appear here.-->
@@ -179,10 +158,6 @@
                     <br>
                 </li>
             </ul>
-
-            <div class="panel-footer" id="sectionHeaderFreeText">
-                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Section_Header" data-toggle="modal" data-target="#freeTextModal">Add Comment</button>
-            </div>
         </div>
         <!--End Section Header-->
         <!--======================================================================================-->
@@ -290,9 +265,6 @@
                     <br>
                 </li>
             </ul>
-            <div class="panel-footer" id="agendaItemFreeText">
-                <button class="btn btn-sm btn-default freeText" id="" data-ident="Report_Agenda_Item" data-toggle="modal" data-target="#freeTextModal">Add Comment</button>
-            </div>
         </div>
         <!--End Agenda Item-->
 
@@ -984,34 +956,6 @@
 
         $("#agendaItemFreeText .btn").on("click", function () {
             $('#dropDownAgenda').trigger('change');
-        });
-
-        freeTextId = null;
-        freeTextReportSectonType = null;
-
-        $(".page-content").on("click", ".freeText", function () {
-            $("#freeTextArea").val('');
-            var id = $(this).attr("id");
-            var reportSectionType = $(this).data('ident');
-            freeTextId = id;
-            freeTextReportSectonType = reportSectionType;
-        });
-
-        $("#saveFreeTextModal").on("click", function () {
-            var freeTextAreaValue = $("#freeTextArea").val();
-            var data = {
-                ReportSectionType: freeTextReportSectonType,
-                Id: freeTextId,
-                FreeText: freeTextAreaValue
-            };
-            $.post('@Url.Action("SaveMeetingComments", "Report")', data, function (response) {
-                if (response.Success) {
-                    $(".close").click();
-                } else {
-                    ProcessExceptionMessage(response);
-                    $(".close").click();
-                }
-            })
         });
     }());
 </script>

@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Groups.Participants;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
@@ -95,18 +96,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Changes the email notification setting for the specified account
+        /// Changes the email action notification setting for the specified account
         /// </summary>
         /// <param name="id">Account Id</param>
         /// <param name="value">Value for the setting</param>
         /// <returns>JSON with result of operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public JsonResult ChangeEmailNotificationSettingForAccount(int id, bool value)
+        public JsonResult ChangeEmailActionNotificationSettingForAccount(int id, bool value)
         {
             JsonResult result;
 
-            if (GetCurrentUser().Id != id)
+            if (GetCurrentUser().Accounts.Any(account => account.Id == id) == false)
             {
                 var error = new ErrorAlertView
                 {
@@ -120,9 +121,43 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var accountRepository = UnitOfWork.GetRepository<Account>();
                 var account = accountRepository.Get(id);
-                account.RecieveEmailNotifications = value;
+                account.ReceiveEmailActionNotifications = value;
                 accountRepository.Save(account);
-                result = Json(account.RecieveEmailNotifications);
+                result = Json(account.ReceiveEmailActionNotifications);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Changes the email information notification setting for the specified account
+        /// </summary>
+        /// <param name="id">Account Id</param>
+        /// <param name="value">Value for the setting</param>
+        /// <returns>JSON with result of operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult ChangeEmailInformationNotificationSettingForAccount(int id, bool value)
+        {
+            JsonResult result;
+
+            if (GetCurrentUser().Accounts.Any(account => account.Id == id) == false)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You do not have permission to view this page."
+                };
+
+                result = error.ErrorJsonResult;
+            }
+            else
+            {
+                var accountRepository = UnitOfWork.GetRepository<Account>();
+                var account = accountRepository.Get(id);
+                account.ReceiveEmailInformationNotifications = value;
+                accountRepository.Save(account);
+                result = Json(account.ReceiveEmailInformationNotifications);
             }
 
             return result;
@@ -331,8 +366,11 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Index()
         {
-            var users = GetRepository<User>().Get();
-            return View("Index", users);
+            var viewModels = GetRepository<User>()
+                .Get()
+                .Select(user => new UserRowViewModel(user));
+
+            return View("Index", viewModels);
         }
 
         /// <summary>

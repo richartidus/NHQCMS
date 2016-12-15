@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
@@ -48,19 +47,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
 
             // Add the reference paragraph.
             referenceParagraphs.Add(CreateParagraph(reportReference));
-
-            // Are there any comments for the reference?
-            if (reportReference.Comments.Any())
-            {
-                // Add the default comment title.
-                referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {reportReference.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
-
-                // Add each comment paragraph.
-                foreach (var referenceComment in reportReference.Comments)
-                {
-                    referenceParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(referenceComment.Comment, StandardDocumentStyleInformation.CommentStyleId));
-                }
-            }
 
             return referenceParagraphs;
         }
