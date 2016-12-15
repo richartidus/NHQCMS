@@ -294,11 +294,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
             result = GetNewDocumentPartial(
-                        new NewDocumentPartialViewRequest()
-                        {
-                            DocumentTypeId = GetRepository<GeneralDocumentType>().GetGeneralDocumentType().Id,
-                            GroupId = viewModel.GroupId
-                        });
+                new NewDocumentPartialViewRequest
+                {
+                    DocumentTypeId = GetRepository<GeneralDocumentType>().GetGeneralDocumentType().Id,
+                    GroupId = viewModel.GroupId
+                });
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
@@ -317,9 +317,10 @@ namespace Nato.Cms.App.Web.Controllers
                     CustomDocumentNumber = viewModel.DocumentNumber
                 };
 
-                var documentId = default(int);
                 try
                 {
+                    var documentId = default(int);
+
                     if (viewModel.CreateTemplate)
                     {
                         documentId = _documentsService.GenerateNewGeneralDocument(generalDocumentModel, GetSharePointContext());
@@ -792,11 +793,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="request">The request containing details of the </param>
         /// <returns>New General Document Number.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.DocumentsCreateDraftDocuments, "groupId")]
+        [RequireInGroupWithPermission(Permission.DocumentsCreateDraftDocuments, nameof(NewGeneralDocumentNumberJsonRequest.GroupId))]
         public ActionResult GetNewGeneralDocumentNumber(NewGeneralDocumentNumberJsonRequest request)
         {
-            var result = new JsonContainer();
-
             var group = GetRepository<Group>().Get(request.GroupId);
 
             var number = new GeneralDocumentNumberGenerator()
@@ -805,7 +804,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetGroup(group)
                 .GetNumber();
 
-            var jsonContainer = new JsonContainer()
+            var jsonContainer = new JsonContainer
             {
                 Success = true,
                 Values = number
@@ -985,12 +984,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Document types that are supported by the passed group.</returns>
         protected IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
         {
-            return GetRepository<DocumentType>().Get(
-                type =>
+            return GetRepository<DocumentType>().Get(type =>
                     type.IsDeprecated == false
                     && type.CanCreate
                     && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
-
                 .OrderBy(type => type.Name);
         }
 

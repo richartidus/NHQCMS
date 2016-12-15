@@ -6,7 +6,6 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -29,24 +28,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the name of the main view of the searching.
         /// </summary>
-        protected override string MainSearchViewName
-        {
-            get
-            {
-                return "OtherDocuments";
-            }
-        }
+        protected override string MainSearchViewName => "OtherDocuments";
 
         /// <summary>
         /// Gets the name of the main view of the searching.
         /// </summary>
-        protected override string ResultsParialViewName
-        {
-            get
-            {
-                return "_OtherDocumentsPartial";
-            }
-        }
+        protected override string ResultsParialViewName => "_OtherDocumentsPartial";
 
         /// <summary>
         /// Builds specification to search for documents in database.
@@ -54,15 +41,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="specificationBuilder">The builder to add specification to.</param>
         protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Document> specificationBuilder)
         {
-            var generalDocumentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
-            var imsDocumentType = GetRepository<ImsDocumentType>().GetImsmDocumentType();
             if (ViewModel.TypeId != null)
             {
-                specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.TypeId);
+                specificationBuilder.AddAnd(document => document.Type.Id == ViewModel.TypeId);
             }
             else
             {
-                specificationBuilder.AddAnd(p => p is ImsDocument || (p.Group.Id == ViewModel.GroupId && p is GeneralDocument));
+                specificationBuilder.AddAnd(
+                    document => document is ImsDocument
+                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument));
             }
         }
 
