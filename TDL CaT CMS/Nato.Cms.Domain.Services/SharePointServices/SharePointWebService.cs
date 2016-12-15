@@ -295,15 +295,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
-        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
-        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
-        public List GetDraftRevisionList(DocumentOwner documentOwner, Group group)
+        public List GetDraftRevisionList(Revision revision)
         {
-            string draftRevisionListTitle = DraftRevisionListTitle(group);
+            string draftRevisionListTitle = DraftRevisionListTitle(revision);
 
             // Fetch the web that the draft revision's document owner.
-            var ownerWeb = GetDocumentOwnerWeb(documentOwner);
+            var ownerWeb = GetDocumentOwnerWeb(revision.Document.Originator);
 
             // Fetch the draft revision list from the owner web.
             _sharePointContext.Load(ownerWeb, web => web.Lists);
@@ -327,19 +326,26 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <summary>
         /// Gets the <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
-        public List GetPublishedRevisionList(Group group)
+        public List GetPublishedRevisionList(Revision revision)
         {
-            string publishedRevisionListTitle = PublishedRevisionListTitle();
+            string publishedRevisionListTitle = PublishedRevisionListTitle(revision);
 
             // Fetch the web that the published revision's group.
-            var ownerWeb = GetGroupWeb(group);
+            var ownerWeb = GetGroupWeb(revision.Document.SubmittedTo());
 
             // Fetch the published revision list from the owner web.
             _sharePointContext.Load(ownerWeb, web => web.Lists);
             _sharePointContext.ExecuteQuery();
-            var publishedRevisionList = ownerWeb.Lists.First(web => web.Title == publishedRevisionListTitle);
+            var publishedRevisionList = ownerWeb.Lists.FirstOrDefault(web => web.Title == publishedRevisionListTitle);
+
+            // Does the published revision list not exist?
+            if (publishedRevisionList == null)
+            {
+                // Create it on the fly.
+                publishedRevisionList = CreatePublishedRevisionList(ownerWeb, publishedRevisionListTitle);
+            }
 
             // Fetch the files within the list.
             _sharePointContext.Load(publishedRevisionList.RootFolder.Files);
@@ -351,50 +357,35 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <summary>
         /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
-        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The draft <see cref="Revision"/> <see cref="List"/> title.</returns>
-        public string DraftRevisionListTitle(Group group)
+        public string DraftRevisionListTitle(Revision revision)
         {
-            return $"{group.Name} Drafts";
+            var listTitle = $"{revision.Document.SubmittedTo().Name} Drafts";
+
+            if (revision.Meeting != null)
+            {
+                listTitle = $"{listTitle} (Meeting {revision.Meeting.Number})";
+            }
+
+            return listTitle;
         }
 
         /// <summary>
         /// Gets the published <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
-        public string PublishedRevisionListTitle()
+        public string PublishedRevisionListTitle(Revision revision)
         {
-            return "Published Revisions";
-        }
+            var listTitle = "Published Revisions";
 
-        /// <summary>
-        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
-        /// </summary>
-        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
-        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
-        public static string GetDocumentOwnerContainerTitle(Type ownerType)
-        {
-            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
+            if (revision.Meeting != null)
             {
-                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
+                listTitle = $"{listTitle} (Meeting {revision.Meeting.Number})";
             }
 
-            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
-            {
-                return "Nations";
-            }
-
-            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
-            {
-                return "Support Staffs";
-            }
-
-            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
-            {
-                return "NATO Bodies";
-            }
-
-            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
+            return listTitle;
         }
 
         /// <summary>
@@ -458,6 +449,31 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         {
             const string documentRevisionListFeatureId = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
             const int documentRevisionListTemplateType = 15001;
+
+            var listCreationInformation = new ListCreationInformation
+            {
+                Title = listName,
+                Url = SharePointHelper.GetUrlOfString(listName),
+                TemplateFeatureId = Guid.Parse(documentRevisionListFeatureId),
+                TemplateType = documentRevisionListTemplateType
+            };
+
+            var createdList = web.Lists.Add(listCreationInformation);
+            _sharePointContext.ExecuteQuery();
+
+            return createdList;
+        }
+
+        /// <summary>
+        /// Create a <see cref="List"/> to store the <see cref="DocumentOwner"/>'s published <see cref="Revision"/>s for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="web">The <see cref="Web"/> to create the <see cref="List"/> within.</param>
+        /// <param name="listName">The <see cref="List"/> name to use.</param>
+        /// <returns>The created <see cref="List"/>.</returns>
+        private List CreatePublishedRevisionList(Web web, string listName)
+        {
+            const string documentRevisionListFeatureId = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
+            const int documentRevisionListTemplateType = 15002;
 
             var listCreationInformation = new ListCreationInformation
             {
