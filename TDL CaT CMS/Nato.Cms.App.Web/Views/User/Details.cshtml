@@ -54,24 +54,24 @@
                 {
                     <td>
                         <![if !IE]>
-                        @Html.CheckBoxFor(m => item.RecieveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
+                        @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
                         <![endif]>
                         <!--[if gte IE 9]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
+                            @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
                         <![endif]-->
                         <!--[if lt IE 9]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailActionNotifications, new { @class = "emailActionNotificationToggle", data_accountId = item.Id })
+                            @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { @class = "emailActionNotificationToggle", data_accountId = item.Id })
                         <![endif]-->
                     </td>
                     <td>
                         <![if !IE]>
-                        @Html.CheckBoxFor(m => item.RecieveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
+                        @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
                         <![endif]>
                         <!--[if gte IE 9]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
+                            @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
                         <![endif]-->
                         <!--[if lt IE 9]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
+                            @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
                         <![endif]-->
                     </td>
                 }
