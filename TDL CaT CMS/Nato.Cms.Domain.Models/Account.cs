@@ -124,12 +124,12 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets a value indicating whether <see cref="Account"/> wants to receive action notifications.
         /// </summary>
-        public bool RecieveEmailActionNotifications { get; set; }
+        public bool ReceiveEmailActionNotifications { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether <see cref="Account"/> wants to receive information notifications.
         /// </summary>
-        public bool RecieveEmailInformationNotifications { get; set; }
+        public bool ReceiveEmailInformationNotifications { get; set; }
 
         /// <summary>
         /// Gets or sets <see cref="Account"/> specific permissions that are granted in addition to permissions from the <see cref="Account"/>'s <see cref="Role"/>.

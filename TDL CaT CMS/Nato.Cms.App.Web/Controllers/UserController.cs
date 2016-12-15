@@ -121,9 +121,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var accountRepository = UnitOfWork.GetRepository<Account>();
                 var account = accountRepository.Get(id);
-                account.RecieveEmailActionNotifications = value;
+                account.ReceiveEmailActionNotifications = value;
                 accountRepository.Save(account);
-                result = Json(account.RecieveEmailActionNotifications);
+                result = Json(account.ReceiveEmailActionNotifications);
             }
 
             return result;
@@ -155,9 +155,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var accountRepository = UnitOfWork.GetRepository<Account>();
                 var account = accountRepository.Get(id);
-                account.RecieveEmailInformationNotifications = value;
+                account.ReceiveEmailInformationNotifications = value;
                 accountRepository.Save(account);
-                result = Json(account.RecieveEmailInformationNotifications);
+                result = Json(account.ReceiveEmailInformationNotifications);
             }
 
             return result;

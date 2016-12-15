@@ -32,10 +32,10 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Property(account => account.Status)
                 .IsRequired();
 
-            Property(account => account.RecieveEmailActionNotifications)
+            Property(account => account.ReceiveEmailActionNotifications)
                 .IsRequired();
 
-            Property(account => account.RecieveEmailInformationNotifications)
+            Property(account => account.ReceiveEmailInformationNotifications)
                 .IsRequired();
         }
     }

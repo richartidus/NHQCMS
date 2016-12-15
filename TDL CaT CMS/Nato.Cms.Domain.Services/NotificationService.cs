@@ -472,10 +472,10 @@ namespace Nato.Cms.Domain.Services
                 switch (category)
                 {
                     case Notification.Categories.Action:
-                        emailNotificationOn = groupAccountMatches.First().RecieveEmailActionNotifications;
+                        emailNotificationOn = groupAccountMatches.First().ReceiveEmailActionNotifications;
                         break;
                     case Notification.Categories.Information:
-                        emailNotificationOn = groupAccountMatches.First().RecieveEmailInformationNotifications;
+                        emailNotificationOn = groupAccountMatches.First().ReceiveEmailInformationNotifications;
                         break;
                 }
             }
