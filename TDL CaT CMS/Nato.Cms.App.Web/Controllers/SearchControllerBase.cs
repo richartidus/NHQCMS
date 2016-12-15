@@ -28,12 +28,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Group the document search is being initiated for
         /// </summary>
-        protected Group Group { get; private set; }
+        protected Group Group { get; set; }
 
         /// <summary>
         /// The view model that will be returned
         /// </summary>
-        protected TViewModel ViewModel { get; private set; }
+        protected TViewModel ViewModel { get; set; }
 
         /// <summary>
         /// Name of the view returned by the controller
@@ -60,26 +60,26 @@ namespace Nato.Cms.App.Web.Controllers
         {
             PermissionCheck(groupId);
 
-            SetGroup(groupId);
-            BuildViewModel();
+            BuildViewModel(groupId);
             return View(MainSearchViewName, ViewModel);
         }
 
         /// <summary>
-        /// Sets the group propoerty of the object to the supplied id
+        /// Sets the group propoerty of the object to the supplied view model.
         /// </summary>
-        /// <param name="groupId"></param>
-        private void SetGroup(int groupId)
+        /// <param name="viewModel">The view model used to construct the query.</param>
+        protected virtual void SetGroup(TViewModel viewModel)
         {
-            Group = GetRepository<Group>().Get(groupId);
+            Group = GetRepository<Group>().Get(viewModel.GroupId);
         }
 
         /// <summary>
         /// Builds the view model to be returned
         /// </summary>
-        private void BuildViewModel()
+        private void BuildViewModel(int groupId)
         {
-            ViewModel = new TViewModel { GroupId = Group.Id, GroupName = Group.Name, Results = new List<TSearchHit>() };
+            var group = GetRepository<Group>().Get(groupId);
+            ViewModel = new TViewModel { GroupId = group.Id, GroupName = group.Name, Results = new List<TSearchHit>() };
             PopulateSearchViewModelSelectLists();
             PopulateConcreteViewModelSpecificProperties();
         }
@@ -141,12 +141,12 @@ namespace Nato.Cms.App.Web.Controllers
         ///
         /// </summary>
         /// <returns></returns>
-        public JsonResult GetResults(TViewModel criteria)
+        public virtual JsonResult GetResults(TViewModel criteria)
         {
             PermissionCheck(criteria.GroupId);
 
             ViewModel = criteria;
-            SetGroup(criteria.GroupId);
+            SetGroup(criteria);
 
             var specification = BuildSearchSpecificationFromViewModel();
 
