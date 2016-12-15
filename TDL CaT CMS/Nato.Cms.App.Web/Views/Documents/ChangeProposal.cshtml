@@ -98,7 +98,8 @@
             }
         </div>
     </div>
-    @if (Model.CanEditMetaData || Model.CanConvertToMultiDocument)
+    @if (Model.CanEditMetaData ||
+        (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument))
     {
         <div class="panel-footer">
             @if (Model.CanEditMetaData)
