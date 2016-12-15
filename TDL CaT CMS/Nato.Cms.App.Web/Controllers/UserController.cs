@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Groups.Participants;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
@@ -331,8 +332,11 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Index()
         {
-            var users = GetRepository<User>().Get();
-            return View("Index", users);
+            var viewModels = GetRepository<User>()
+                .Get()
+                .Select(user => new UserRowViewModel(user));
+
+            return View("Index", viewModels);
         }
 
         /// <summary>

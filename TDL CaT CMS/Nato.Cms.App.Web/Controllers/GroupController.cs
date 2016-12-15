@@ -9,7 +9,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Groups.Participants;
-using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -968,54 +967,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of ParticipantViewModel.</returns>
         private IEnumerable<ParticipantsUserViewModel> GetParticipantsForGroup(int groupId)
         {
-            var participantsList = new List<ParticipantsUserViewModel>();
-
             var accounts = GetRepository<Account>().Get()
-                .Where(
-                    account =>
-                        account.Group.Id == groupId
-                        && account.Status == AccountStatus.Activated)
-                .OrderBy(
-                    account =>
-                        account.User.LastName);
-
-            foreach (var account in accounts)
-            {
-                var participantViewModel = GetParticipantViewModelFromUser(account);
-                participantsList.Add(participantViewModel);
-            }
+                .Where(account =>
+                    account.Group.Id == groupId
+                    && account.Status == AccountStatus.Activated)
+                .OrderBy(account => account.User.LastName);
 
             ViewBag.GroupName = GetRepository<Group>().Get(groupId).Name;
-            return participantsList;
-        }
-
-        /// <summary>
-        /// Converts a User domain model to a Participant view model.
-        /// </summary>
-        /// <param name="account"><see cref="Account"/> to convert from.</param>
-        /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsUserViewModel GetParticipantViewModelFromUser(Account account)
-        {
-            var groupPosition = account.Role;
-            var user = account.User;
-            var additionalRole = account.AdditionalRole;
-
-            var participantViewModel = new ParticipantsUserViewModel
-            {
-                UserId = user.Id,
-                Nation = user.Nationality.Name,
-                Status = user.Status.ToString(),
-                Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
-                GroupPosition = EnumHelper.GetValueDisplayName<AccountRole>(groupPosition),
-                Email = user.Email,
-                Phone = user.Phone,
-                Organisation = user.Organisation,
-                Position = user.Position,
-                AccountId = account.Id,
-                PermissionRole = additionalRole.HasValue ? EnumHelper.GetValueDisplayName<AdditionalRole>(additionalRole) : EnumHelper.GetValueDisplayName<AccountRole>(groupPosition)
-            };
-
-            return participantViewModel;
+            return accounts.Select(account => new ParticipantsUserViewModel(account));
         }
     }
 }
