@@ -105,6 +105,10 @@
     <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.cs" />
+    <Compile Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.Designer.cs">
+      <DependentUpon>201612151049028_RemoveSectionAgendaItemReferenceComments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -228,6 +232,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
       <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.resx">
+      <DependentUpon>201612151049028_RemoveSectionAgendaItemReferenceComments.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
