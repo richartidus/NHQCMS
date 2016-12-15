@@ -101,17 +101,16 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <summary>
         /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
-        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
-        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
-        List GetDraftRevisionList(DocumentOwner documentOwner, Group group);
+        List GetDraftRevisionList(Revision revision);
 
         /// <summary>
         /// Gets the <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
-        List GetPublishedRevisionList(Group group);
+        List GetPublishedRevisionList(Revision revision);
 
         /// <summary>
         /// Retrieve all of the <see cref="ListItem"/> entities within a <see cref="List"/>.
@@ -132,15 +131,16 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <summary>
         /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
-        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The draft <see cref="Revision"/> <see cref="List"/> title.</returns>
-        string DraftRevisionListTitle(Group group);
+        string DraftRevisionListTitle(Revision revision);
 
         /// <summary>
         /// Gets the published <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
-        string PublishedRevisionListTitle();
+        string PublishedRevisionListTitle(Revision revision);
 
         /// <summary>
         /// Returns a boolean value as to whether a <see cref="List"/> exists within the provided <see cref="Web"/>.

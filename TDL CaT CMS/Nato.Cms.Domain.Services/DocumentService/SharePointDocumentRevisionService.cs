@@ -342,7 +342,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.PublishedFile = new File(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
 
             // Fetch the list to create the published file within.
-            var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
+            var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision);
 
             // Create published file within the list and return it.
             var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
@@ -503,7 +503,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.DraftFile = new File(revision.DocumentNumberForRevision, fileType, userPerformingAction);
 
             // Fetch the list to create the draft file within.
-            var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision.Document.Originator, revision.Document.SubmittedTo());
+            var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision);
 
             // Create draft file within the list and return it.
             return _sharePointFileHandler.CreateFile(draftRevisionList, fileStream, revision.DraftFile.FullFileName);
@@ -585,7 +585,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(revision.Document.Originator);
 
             // Generate the revision draft file URL.
-            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(revision.Document.SubmittedTo()));
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(revision));
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
             var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
             _logger.Debug($"Generated revision draft file URL: {fileUrl}");
@@ -618,7 +618,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.SubmittedTo());
 
             // Generate the revision published file URL.
-            var groupPublishedLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.PublishedRevisionListTitle());
+            var groupPublishedLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.PublishedRevisionListTitle(revision));
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
             var fileUrl = $"{groupWeb.ServerRelativeUrl}/{groupPublishedLibraryUrl}/{fileNameUrl}";
             _logger.Debug($"Generated revision published file URL: {fileUrl}");
@@ -713,7 +713,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Thread.Sleep(pdfConversionCheckInterval);
 
                 // Fetch the list the published file is located.
-                var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
+                var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision);
 
                 // Does the files list contains the converted PDF?
                 conversionComplete = publishedRevisionList.RootFolder.Files.Any(file => file.Name == pdfFileName);
