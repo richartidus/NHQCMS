@@ -799,7 +799,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var number = new GeneralDocumentNumberGenerator(UnitOfWork)
+            var number = new GeneralDocumentNumberGenerator()
                 .SetDocumentOwner(GetCurrentUser().GetParticipatingEntity())
                 .SetDate(request.DateOfDocument)
                 .SetGroup(group)
