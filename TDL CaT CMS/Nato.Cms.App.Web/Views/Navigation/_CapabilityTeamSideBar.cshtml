@@ -47,6 +47,9 @@ else
                 <a href="@Url.Action("Search", "MeetingDocumentSearch", new { groupId = Model.GroupId })">Meeting Documents</a>
             </li>
             <li>
+                <a href="@Url.Action("Search", "OtherDocumentSearch", new { groupId = Model.GroupId })">Other Documents</a>
+            </li>
+            <li>
                 <a href="@Url.Action("Index", "MySubmissions", new { id = Model.GroupId })">My Submissions</a>
             </li>
             <li>
