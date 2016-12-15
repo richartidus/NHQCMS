@@ -251,7 +251,9 @@
         $("#@formId").replaceWith(responseDetails.responseText);
     }
 
-    function example() {
+    function setGenerationType() {
+        /// <summary>Sets the type of generation.</summary>
+
         var isAutomaticallyGenerated = $("#automatic-option").prop("checked") === true;
 
         inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, isAutomaticallyGenerated);
@@ -270,7 +272,7 @@
         assignEventHandlers();
 
         updateDocumentNumber();
-        example();
+        setGenerationType();
 
         $(titleInput).focus();
     });
