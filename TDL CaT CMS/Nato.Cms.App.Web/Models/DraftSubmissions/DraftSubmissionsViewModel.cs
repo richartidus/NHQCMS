@@ -9,13 +9,23 @@ namespace Nato.Cms.App.Web.Models.DraftSubmissions
     public class DraftSubmissionsViewModel
     {
         /// <summary>
-        /// Gets or sets the Draft Submissions that the user has created.
+        /// Gets or sets whether Draft IMS Submission should be shown.
         /// </summary>
-        public IEnumerable<ImsDocument> YourDraftSubmissions { get; set; }
+        public bool ShowDraftImsSubmissions { get; set; }
 
         /// <summary>
-        /// Gets or sets the Draft Submission that other NHQC3CS staff have created.
+        /// Gets or sets the Draft Group Submissions.
         /// </summary>
-        public IEnumerable<ImsDocument> OtherDraftSubmissions { get; set; }
+        public IEnumerable<Document> GroupDraftSubmissions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Draft IMS Submissions that the user has created.
+        /// </summary>
+        public IEnumerable<ImsDocument> YourDraftImsSubmissions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Draft IMS Submission that other NHQC3CS staff have created.
+        /// </summary>
+        public IEnumerable<ImsDocument> OtherDraftImsSubmissions { get; set; }
     }
 }

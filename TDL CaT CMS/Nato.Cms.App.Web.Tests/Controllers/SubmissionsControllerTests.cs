@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var result = controller.DraftSubmissions() as ViewResult;
             var model = result.Model as DraftSubmissionsViewModel;
 
-            Assert.IsTrue(model.YourDraftSubmissions.Where(r => r.Id == 123).Any());
+            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 123).Any());
         }
 
         /// <summary>
@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var result = controller.DraftSubmissions() as ViewResult;
             var model = result.Model as DraftSubmissionsViewModel;
 
-            Assert.IsTrue(model.YourDraftSubmissions.Where(r => r.Id == 456).Any());
+            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 456).Any());
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var model = result.Model as DraftSubmissionsViewModel;
 
             // Check that document 789 DOES NOT exist in the returned list
-            Assert.IsFalse(model.YourDraftSubmissions.Where(r => r.Id == 789).Any());
+            Assert.IsFalse(model.YourDraftImsSubmissions.Where(r => r.Id == 789).Any());
         }
     }
 }
