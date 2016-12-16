@@ -7,7 +7,7 @@
     }
     @using (Html.BeginForm("AssociateChangeProposal", "MeetingDocumentAssociation", FormMethod.Post, new { id = formId, enctype = "multipart/form-data", @class = "form-horizontal" }))
     {
-        @Html.ValidationSummary(true, "Unable to associate Change Proposal to meeting.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Unable to associate Change Proposal to meeting.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.GroupId)
