@@ -12,10 +12,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Paper type being generated
         /// </summary>
-        private PaperDocumentType m_paperType;
+        private PaperDocumentType _paperType;
 
         /// <summary>
-        /// Generator of document numbers for Capability Team papers
+        /// The sequence
+        /// </summary>
+        private int? _sequenceNumber;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PaperNumberGenerator"/> class.
         /// </summary>
         /// <param name="unitOfWork">Data store to use for queries</param>
         public PaperNumberGenerator(UnitOfWork unitOfWork)
@@ -24,31 +29,58 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Sets the paper type to generate number for
+        /// Sets the paper type to generate number for.
         /// </summary>
-        /// <param name="paperType">Paper type</param>
-        /// <returns>This number generator</returns>
+        /// <param name="paperType">Paper type.</param>
+        /// <returns>This number generator.</returns>
         public PaperNumberGenerator SetPaperType(PaperDocumentType paperType)
         {
-            m_paperType = paperType;
+            _paperType = paperType;
 
             return this;
         }
 
         /// <summary>
-        /// Returns the next available document number
+        /// Sets the sequence number to generate the number for.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="sequenceNumber">Sequence number to generate.</param>
+        /// <returns>The number generator.</returns>
+        public PaperNumberGenerator SetSequenceNumber(int? sequenceNumber)
+        {
+            _sequenceNumber = sequenceNumber;
+
+            return this;
+        }
+
+        /// <summary>
+        /// Returns the next available document number.
+        /// </summary>
+        /// <returns>The number generator.</returns>
         public override string GetNumber()
         {
-            var nextPaperNumber = GetNextPaperSequenceNumber();
+            var nextPaperNumber = _sequenceNumber.HasValue ? _sequenceNumber.Value : GetNextPaperSequenceNumber();
             var documentNumberPrefix = string.Format(
                 "{0}-{1}-M{2:00}-{3}{4:00}",
                 Meeting.Group.DocumentPrefix,
                 Originator.Abbreviation,
                 Meeting.Number,
-                m_paperType.PaperTypeAbbreviaton,
+                _paperType.PaperTypeAbbreviaton,
                 nextPaperNumber);
+
+            return documentNumberPrefix;
+        }
+
+        /// <summary>
+        /// Return the base number from the provided properties.
+        /// </summary>
+        /// <returns>The number generator.</returns>
+        public string GetBaseNumber()
+        {
+            var documentNumberPrefix = string.Format(
+                "{0}-{1}-M{2:00}",
+                Meeting.Group.DocumentPrefix,
+                Originator.Abbreviation,
+                Meeting.Number);
 
             return documentNumberPrefix;
         }
@@ -61,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var currentPaperNumber = GetRepository<Document>().Get(
                 document =>
-                    document.Type.Id == m_paperType.Id
+                    document.Type.Id == _paperType.Id
                     && document.Originator.Id == Originator.Id
                     &&
                     document.Revisions.Count(
