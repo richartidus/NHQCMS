@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
@@ -84,6 +85,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
                 OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
                 "CoordinatedImplementationDisplay",
                 GetCoordinatedImplementationContentRun());
+
+            SetContentControlRunValue(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                "TotalPages",
+                GetTotalPagesContentBlock());
         }
 
         /// <summary>
@@ -174,6 +180,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
             }
 
             return contentBlock;
+        }
+
+        /// <summary>
+        /// Gets the content block for the Associated CPs section of the Change Proposal.
+        /// </summary>
+        /// <returns>SdtContentBlock containing Movements.</returns>
+        private SdtContentRun GetTotalPagesContentBlock()
+        {
+            return new SdtContentRun(new Run(new Text(
+                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.ExtendedFilePropertiesPart.Properties.Pages.Text)));
         }
 
         /// <summary>
