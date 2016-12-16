@@ -10,7 +10,9 @@ using Nato.Cms.App.Web.Models.DraftSubmissions;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -27,10 +29,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var returnValue = new List<User>();
 
-            var user = new User(1234);
-            user.Email = "example@example.com";
-
-            returnValue.Add(user);
+            returnValue.Add(UserModels.GetValidUser(1234));
 
             return returnValue;
         }
@@ -112,6 +111,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             // The unit of work
             var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+
+            // Setup mocking for the document repository
+            var docRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Document>, Document>();
+            unitOfWork.RegisterMockRepository(docRepo.Object);
 
             // Setup mocking for the Ims document repository
             var mockImsDocument = new Mock<GenericRepository<ImsDocument>>();
