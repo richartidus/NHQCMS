@@ -303,8 +303,6 @@
     <Compile Include="EntityServices\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
-    <Compile Include="UserService\AspNet\ProfileService\IProfileService.cs" />
-    <Compile Include="UserService\AspNet\ProfileService\ProfileService.cs" />
     <Compile Include="UrlService\MvcUrlService.cs" />
     <Compile Include="UrlService\IUrlService.cs" />
     <Compile Include="NotificationService.cs" />
