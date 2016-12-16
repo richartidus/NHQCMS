@@ -1,4 +1,8 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -19,6 +23,50 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         public GeneralDocumentMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService, IPermissionChecker permissionChecker)
             : base(unitOfWork, documentRevisionService, permissionChecker)
         {
+        }
+
+        /// <summary>
+        /// Validate the provided document is in a valid state.
+        /// </summary>
+        /// <param name="document"><see cref="GeneralDocument"/> to update.</param>
+        /// <param name="user">The user that is performing the operation.</param>
+        protected override void Validate(GeneralDocument document, User user)
+        {
+            base.Validate(document, user);
+
+            var modelErrors = new Dictionary<string, string>();
+
+            ValidateDocumentNumberIsUnique(document, user);
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Validate that the provided document's number is unique.
+        /// </summary>
+        /// <param name="document">Document to validate that its number is unique.</param>
+        /// <param name="user">User that is performing the operation.</param>
+        private void ValidateDocumentNumberIsUnique(GeneralDocument document, User user)
+        {
+            if (document.DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
+            {
+                var containsDocumentNumberBase = UnitOfWork.GetRepository<GeneralDocument>()
+                  .Get()
+                  .Where(doc =>
+                      doc.DocumentNumberGenerationType == DocumentNumberGenerationType.Generated &&
+                      doc.DocumentNumberBase == document.DocumentNumberBase &&
+                      doc.Title == document.Title &&
+                      doc.Id != document.Id)
+                  .Any();
+
+                if (containsDocumentNumberBase)
+                {
+                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{document.DocumentNumber}' already exists.");
+                }
+            }
         }
     }
 }
