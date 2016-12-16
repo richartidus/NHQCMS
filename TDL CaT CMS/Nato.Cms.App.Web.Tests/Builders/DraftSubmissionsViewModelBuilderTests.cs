@@ -6,11 +6,11 @@ using Moq;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Models.DraftSubmissions;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreNotUser()
         {
-            var user = new User(627);
+            var user = UserModels.GetValidUser(627);
 
             var submissions = new List<ImsDocument>
             {
@@ -185,7 +185,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenUser_ShowsDraftOtherSubmissions()
         {
-            var user = new User(610);
+            var user = UserModels.GetValidUser(610);
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -235,7 +235,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenUser_DoesNotShowOtherDraftSubmissionsThatAreNotInDraft()
         {
-            var user = new User(610);
+            var user = UserModels.GetValidUser(610);
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenUser_ShowsOtherSubmissionsInUnderReview()
         {
-            var user = new User(610);
+            var user = UserModels.GetValidUser(610);
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -290,6 +290,10 @@ namespace Nato.Cms.App.Web.Tests.Builders
         private Mock<UnitOfWork> GetMockUnitOfWorkWithSamples(IEnumerable<ImsDocument> samples)
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
+
+            var docRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Document>, Document>();
+            mockUnitOfWork.RegisterMockRepository(docRepo.Object);
+
             var imsRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ImsDocument>, ImsDocument>(samples);
             mockUnitOfWork.RegisterMockRepository(imsRepo.Object);
 
