@@ -121,7 +121,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Role = c.Int(nullable: false),
                         Approved = c.Boolean(nullable: false),
                         RequestReason = c.String(),
-                        RecieveEmailNotifications = c.Boolean(nullable: false),
+                        ReceiveEmailActionNotifications = c.Boolean(nullable: false),
+                        ReceiveEmailInformationNotifications = c.Boolean(nullable: false),
+                        AdditionalRole = c.Int(),
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
@@ -198,6 +200,150 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.ConfigurationItem", t => t.ConfigurationItem_Id, cascadeDelete: true)
                 .Index(t => t.ConfigurationItem_Id);
+            
+            CreateTable(
+                "dbo.Document",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Title = c.String(nullable: false),
+                        DocumentNumberBase = c.String(),
+                        Archived = c.Boolean(nullable: false),
+                        Group_Id = c.Int(nullable: false),
+                        Originator_Id = c.Int(),
+                        Type_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.Group", t => t.Group_Id)
+                .ForeignKey("dbo.DocumentOwner", t => t.Originator_Id)
+                .ForeignKey("dbo.DocumentType", t => t.Type_Id, cascadeDelete: true)
+                .Index(t => t.Group_Id)
+                .Index(t => t.Originator_Id)
+                .Index(t => t.Type_Id);
+            
+            CreateTable(
+                "dbo.Revision",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        ApprovedDate = c.DateTime(),
+                        RevisionNumber = c.Int(nullable: false),
+                        Status = c.Byte(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        Classification_Id = c.Int(nullable: false),
+                        DraftFile_Id = c.Int(),
+                        PublishedFile_Id = c.Int(),
+                        PublishedOriginalFile_Id = c.Int(),
+                        Meeting_Id = c.Int(),
+                        Releasability_Id = c.Int(nullable: false),
+                        Document_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.Classification", t => t.Classification_Id, cascadeDelete: true)
+                .ForeignKey("dbo.File", t => t.DraftFile_Id)
+                .ForeignKey("dbo.File", t => t.PublishedFile_Id)
+                .ForeignKey("dbo.File", t => t.PublishedOriginalFile_Id)
+                .ForeignKey("dbo.Meeting", t => t.Meeting_Id)
+                .ForeignKey("dbo.Releasability", t => t.Releasability_Id, cascadeDelete: true)
+                .ForeignKey("dbo.Document", t => t.Document_Id, cascadeDelete: true)
+                .Index(t => t.Classification_Id)
+                .Index(t => t.DraftFile_Id)
+                .Index(t => t.PublishedFile_Id)
+                .Index(t => t.PublishedOriginalFile_Id)
+                .Index(t => t.Meeting_Id)
+                .Index(t => t.Releasability_Id)
+                .Index(t => t.Document_Id);
+            
+            CreateTable(
+                "dbo.Classification",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Name = c.String(nullable: false, maxLength: 60),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .Index(t => t.Name, unique: true, name: "unique_Name");
+            
+            CreateTable(
+                "dbo.DocumentCollaboration",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        StartDate = c.DateTime(nullable: false),
+                        TargetEndDate = c.DateTime(nullable: false),
+                        EndDate = c.DateTime(),
+                        Archived = c.Boolean(nullable: false),
+                        OriginatorUser_Id = c.Int(),
+                        Revision_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.User", t => t.OriginatorUser_Id)
+                .ForeignKey("dbo.Revision", t => t.Revision_Id, cascadeDelete: true)
+                .Index(t => t.OriginatorUser_Id)
+                .Index(t => t.Revision_Id);
+            
+            CreateTable(
+                "dbo.CollaborationMessage",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Message = c.String(nullable: false, maxLength: 254),
+                        TimeSubmitted = c.DateTime(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        Author_Id = c.Int(nullable: false),
+                        Collaboration_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.User", t => t.Author_Id, cascadeDelete: true)
+                .ForeignKey("dbo.DocumentCollaboration", t => t.Collaboration_Id, cascadeDelete: true)
+                .Index(t => t.Author_Id)
+                .Index(t => t.Collaboration_Id);
+            
+            CreateTable(
+                "dbo.Collaborators",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        CollaborationRight = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        User_Id = c.Int(),
+                        DocumentCollaboration_Id = c.Int(),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.User", t => t.User_Id)
+                .ForeignKey("dbo.DocumentCollaboration", t => t.DocumentCollaboration_Id)
+                .Index(t => t.User_Id)
+                .Index(t => t.DocumentCollaboration_Id);
+            
+            CreateTable(
+                "dbo.File",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Name = c.String(nullable: false),
+                        UploadedDate = c.DateTime(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        Author_Id = c.Int(),
+                        Type_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.User", t => t.Author_Id)
+                .ForeignKey("dbo.FileType", t => t.Type_Id, cascadeDelete: true)
+                .Index(t => t.Author_Id)
+                .Index(t => t.Type_Id);
+            
+            CreateTable(
+                "dbo.FileType",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Extension = c.String(nullable: false),
+                        Description = c.String(nullable: false),
+                        ContentType = c.String(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id);
             
             CreateTable(
                 "dbo.Meeting",
@@ -345,19 +491,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.RecordSectionHeader_Id);
             
             CreateTable(
-                "dbo.RecordAgendaItemComment",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Comment = c.String(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        RecordAgendaItem_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.RecordAgendaItem", t => t.RecordAgendaItem_Id, cascadeDelete: true)
-                .Index(t => t.RecordAgendaItem_Id);
-            
-            CreateTable(
                 "dbo.BaseReference",
                 c => new
                     {
@@ -374,116 +507,30 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.Revision_Id);
             
             CreateTable(
-                "dbo.Revision",
+                "dbo.RecordSectionHeader",
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
-                        ApprovedDate = c.DateTime(),
-                        RevisionNumber = c.Int(nullable: false),
-                        Status = c.Byte(nullable: false),
+                        Position = c.Int(nullable: false),
+                        Name = c.String(nullable: false, maxLength: 256),
+                        State = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
-                        Classification_Id = c.Int(nullable: false),
-                        Document_Id = c.Int(nullable: false),
-                        DraftFile_Id = c.Int(),
-                        PublishedFile_Id = c.Int(),
-                        PublishedOriginalFile_Id = c.Int(),
-                        Meeting_Id = c.Int(),
-                        Releasability_Id = c.Int(nullable: false),
+                        Record_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.Classification", t => t.Classification_Id, cascadeDelete: true)
-                .ForeignKey("dbo.Document", t => t.Document_Id, cascadeDelete: true)
-                .ForeignKey("dbo.File", t => t.DraftFile_Id)
-                .ForeignKey("dbo.File", t => t.PublishedFile_Id)
-                .ForeignKey("dbo.File", t => t.PublishedOriginalFile_Id)
-                .ForeignKey("dbo.Meeting", t => t.Meeting_Id)
-                .ForeignKey("dbo.Releasability", t => t.Releasability_Id, cascadeDelete: true)
-                .Index(t => t.Classification_Id)
-                .Index(t => t.Document_Id)
-                .Index(t => t.DraftFile_Id)
-                .Index(t => t.PublishedFile_Id)
-                .Index(t => t.PublishedOriginalFile_Id)
-                .Index(t => t.Meeting_Id)
-                .Index(t => t.Releasability_Id);
+                .ForeignKey("dbo.Record", t => t.Record_Id, cascadeDelete: true)
+                .Index(t => t.Record_Id);
             
             CreateTable(
-                "dbo.Classification",
+                "dbo.Record",
                 c => new
                     {
-                        Id = c.Int(nullable: false, identity: true),
-                        Name = c.String(nullable: false, maxLength: 60),
+                        Id = c.Int(nullable: false),
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
-                .Index(t => t.Name, unique: true, name: "unique_Name");
-            
-            CreateTable(
-                "dbo.DocumentCollaboration",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        StartDate = c.DateTime(nullable: false),
-                        TargetEndDate = c.DateTime(nullable: false),
-                        EndDate = c.DateTime(),
-                        Archived = c.Boolean(nullable: false),
-                        OriginatorUser_Id = c.Int(),
-                        Revision_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.User", t => t.OriginatorUser_Id)
-                .ForeignKey("dbo.Revision", t => t.Revision_Id, cascadeDelete: true)
-                .Index(t => t.OriginatorUser_Id)
-                .Index(t => t.Revision_Id);
-            
-            CreateTable(
-                "dbo.CollaborationMessage",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Message = c.String(nullable: false, maxLength: 254),
-                        TimeSubmitted = c.DateTime(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        Author_Id = c.Int(nullable: false),
-                        Collaboration_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.User", t => t.Author_Id, cascadeDelete: true)
-                .ForeignKey("dbo.DocumentCollaboration", t => t.Collaboration_Id, cascadeDelete: true)
-                .Index(t => t.Author_Id)
-                .Index(t => t.Collaboration_Id);
-            
-            CreateTable(
-                "dbo.Collaborators",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        CollaborationRight = c.Int(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        User_Id = c.Int(),
-                        DocumentCollaboration_Id = c.Int(),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.User", t => t.User_Id)
-                .ForeignKey("dbo.DocumentCollaboration", t => t.DocumentCollaboration_Id)
-                .Index(t => t.User_Id)
-                .Index(t => t.DocumentCollaboration_Id);
-            
-            CreateTable(
-                "dbo.Document",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Title = c.String(nullable: false),
-                        DocumentNumberBase = c.String(),
-                        Archived = c.Boolean(nullable: false),
-                        Originator_Id = c.Int(),
-                        Type_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.DocumentOwner", t => t.Originator_Id)
-                .ForeignKey("dbo.DocumentType", t => t.Type_Id, cascadeDelete: true)
-                .Index(t => t.Originator_Id)
-                .Index(t => t.Type_Id);
+                .ForeignKey("dbo.Meeting", t => t.Id)
+                .Index(t => t.Id);
             
             CreateTable(
                 "dbo.DocumentType",
@@ -493,6 +540,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Name = c.String(nullable: false),
                         IsDeprecated = c.Boolean(nullable: false),
                         CanCreate = c.Boolean(nullable: false),
+                        RequiresMeeting = c.Boolean(nullable: false),
                         GroupTypeSubmissibleTo = c.Byte(),
                         Archived = c.Boolean(nullable: false),
                         PaperTypeAbbreviaton = c.String(),
@@ -620,87 +668,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id);
-            
-            CreateTable(
-                "dbo.File",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Name = c.String(nullable: false),
-                        UploadedDate = c.DateTime(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        Author_Id = c.Int(),
-                        Type_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.User", t => t.Author_Id)
-                .ForeignKey("dbo.FileType", t => t.Type_Id, cascadeDelete: true)
-                .Index(t => t.Author_Id)
-                .Index(t => t.Type_Id);
-            
-            CreateTable(
-                "dbo.FileType",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Extension = c.String(nullable: false),
-                        Description = c.String(nullable: false),
-                        ContentType = c.String(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id);
-            
-            CreateTable(
-                "dbo.RecordReferenceComment",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Comment = c.String(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        RecordReference_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.RecordReference", t => t.RecordReference_Id)
-                .Index(t => t.RecordReference_Id);
-            
-            CreateTable(
-                "dbo.RecordSectionHeader",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Position = c.Int(nullable: false),
-                        Name = c.String(nullable: false, maxLength: 256),
-                        State = c.Int(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        Record_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.Record", t => t.Record_Id, cascadeDelete: true)
-                .Index(t => t.Record_Id);
-            
-            CreateTable(
-                "dbo.RecordSectionHeaderComment",
-                c => new
-                    {
-                        Id = c.Int(nullable: false, identity: true),
-                        Comment = c.String(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                        RecordSectionHeader_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.RecordSectionHeader", t => t.RecordSectionHeader_Id, cascadeDelete: true)
-                .Index(t => t.RecordSectionHeader_Id);
-            
-            CreateTable(
-                "dbo.Record",
-                c => new
-                    {
-                        Id = c.Int(nullable: false),
-                        Archived = c.Boolean(nullable: false),
-                    })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.Meeting", t => t.Id)
-                .Index(t => t.Id);
             
             CreateTable(
                 "dbo.MilitaryService",
@@ -1140,19 +1107,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.DocumentOwner_Id);
             
             CreateTable(
-                "dbo.ImsDocumentActionOfficers",
-                c => new
-                    {
-                        ImsDocument_Id = c.Int(nullable: false),
-                        ActionOfficer_Id = c.Int(nullable: false),
-                    })
-                .PrimaryKey(t => new { t.ImsDocument_Id, t.ActionOfficer_Id })
-                .ForeignKey("dbo.ImsDocument", t => t.ImsDocument_Id, cascadeDelete: true)
-                .ForeignKey("dbo.User", t => t.ActionOfficer_Id, cascadeDelete: true)
-                .Index(t => t.ImsDocument_Id)
-                .Index(t => t.ActionOfficer_Id);
-            
-            CreateTable(
                 "dbo.MeetingAttendees",
                 c => new
                     {
@@ -1164,6 +1118,19 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.User", t => t.User_Id, cascadeDelete: true)
                 .Index(t => t.Meeting_Id)
                 .Index(t => t.User_Id);
+            
+            CreateTable(
+                "dbo.ImsDocumentActionOfficers",
+                c => new
+                    {
+                        ImsDocument_Id = c.Int(nullable: false),
+                        ActionOfficer_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => new { t.ImsDocument_Id, t.ActionOfficer_Id })
+                .ForeignKey("dbo.ImsDocument", t => t.ImsDocument_Id, cascadeDelete: true)
+                .ForeignKey("dbo.User", t => t.ActionOfficer_Id, cascadeDelete: true)
+                .Index(t => t.ImsDocument_Id)
+                .Index(t => t.ActionOfficer_Id);
             
             CreateTable(
                 "dbo.DistributionListUsers",
@@ -1386,7 +1353,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                     {
                         Id = c.Int(nullable: false),
                         OriginatingUser_Id = c.Int(),
-                        TargetSubstructure_Id = c.Int(),
                         FrenchTranslationRequired = c.Boolean(nullable: false),
                         EndOfCommentOrSilence = c.DateTime(),
                         ActionSheetRequired = c.Boolean(nullable: false),
@@ -1397,10 +1363,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.Document", t => t.Id)
                 .ForeignKey("dbo.User", t => t.OriginatingUser_Id)
-                .ForeignKey("dbo.Group", t => t.TargetSubstructure_Id)
                 .Index(t => t.Id)
-                .Index(t => t.OriginatingUser_Id)
-                .Index(t => t.TargetSubstructure_Id);
+                .Index(t => t.OriginatingUser_Id);
             
             CreateTable(
                 "dbo.ImstamDocument",
@@ -1461,6 +1425,18 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.Id);
             
             CreateTable(
+                "dbo.GeneralDocument",
+                c => new
+                    {
+                        Id = c.Int(nullable: false),
+                        DocumentNumberGenerationType = c.Int(nullable: false),
+                        Date = c.DateTimeOffset(nullable: false, precision: 7),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.Document", t => t.Id)
+                .Index(t => t.Id);
+            
+            CreateTable(
                 "dbo.Ac322Document",
                 c => new
                     {
@@ -1473,6 +1449,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Year = c.Int(nullable: false),
                         Number = c.Int(nullable: false),
                         SubType = c.Int(nullable: false),
+                        Invited = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.ImsDocument", t => t.Id)
@@ -1498,13 +1475,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.Ac322Document", "HeaderLogo_Id", "dbo.ImsHeaderLogo");
             DropForeignKey("dbo.Ac322Document", "CapabilityTeam_Id", "dbo.Group");
             DropForeignKey("dbo.Ac322Document", "Id", "dbo.ImsDocument");
+            DropForeignKey("dbo.GeneralDocument", "Id", "dbo.Document");
             DropForeignKey("dbo.ImswmDocument", "Id", "dbo.ImsDocument");
             DropForeignKey("dbo.ImsmDocument", "Id", "dbo.ImsDocument");
             DropForeignKey("dbo.McmDocument", "Id", "dbo.ImsDocument");
             DropForeignKey("dbo.Nhqc3sDocument", "Branch_Id", "dbo.Branch");
             DropForeignKey("dbo.Nhqc3sDocument", "Id", "dbo.ImsDocument");
             DropForeignKey("dbo.ImstamDocument", "Id", "dbo.ImsDocument");
-            DropForeignKey("dbo.ImsDocument", "TargetSubstructure_Id", "dbo.Group");
             DropForeignKey("dbo.ImsDocument", "OriginatingUser_Id", "dbo.User");
             DropForeignKey("dbo.ImsDocument", "Id", "dbo.Document");
             DropForeignKey("dbo.Paper", "Id", "dbo.Document");
@@ -1573,29 +1550,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.Account", "UserId", "dbo.User");
             DropForeignKey("dbo.Group", "SupportStaff_Id", "dbo.SupportStaff");
             DropForeignKey("dbo.Group", "Parent_Id", "dbo.Group");
-            DropForeignKey("dbo.Meeting", "Releasability_Id", "dbo.Releasability");
-            DropForeignKey("dbo.Meeting", "HostId", "dbo.DocumentOwner");
-            DropForeignKey("dbo.Meeting", "GroupId", "dbo.Group");
-            DropForeignKey("dbo.MeetingAttendees", "User_Id", "dbo.User");
-            DropForeignKey("dbo.MeetingAttendees", "Meeting_Id", "dbo.Meeting");
-            DropForeignKey("dbo.Agenda", "Id", "dbo.Meeting");
-            DropForeignKey("dbo.AgendaAgendaItem", "AgendaSectionHeader_Id", "dbo.AgendaSectionHeader");
-            DropForeignKey("dbo.ActionItemResponse", "Revision_Id", "dbo.Revision");
-            DropForeignKey("dbo.ActionItemResponse", "CreatedBy_Id", "dbo.User");
-            DropForeignKey("dbo.ActionItemResponse", "ActionItem_Id", "dbo.BaseActionItem");
-            DropForeignKey("dbo.RecordAgendaItem", "RecordSectionHeader_Id", "dbo.RecordSectionHeader");
-            DropForeignKey("dbo.RecordSectionHeader", "Record_Id", "dbo.Record");
-            DropForeignKey("dbo.Record", "Id", "dbo.Meeting");
-            DropForeignKey("dbo.RecordSectionHeaderComment", "RecordSectionHeader_Id", "dbo.RecordSectionHeader");
-            DropForeignKey("dbo.RecordReferenceComment", "RecordReference_Id", "dbo.RecordReference");
-            DropForeignKey("dbo.BaseReference", "Revision_Id", "dbo.Revision");
-            DropForeignKey("dbo.Revision", "Releasability_Id", "dbo.Releasability");
-            DropForeignKey("dbo.Revision", "Meeting_Id", "dbo.Meeting");
-            DropForeignKey("dbo.File", "Type_Id", "dbo.FileType");
-            DropForeignKey("dbo.Revision", "PublishedOriginalFile_Id", "dbo.File");
-            DropForeignKey("dbo.Revision", "PublishedFile_Id", "dbo.File");
-            DropForeignKey("dbo.Revision", "DraftFile_Id", "dbo.File");
-            DropForeignKey("dbo.File", "Author_Id", "dbo.User");
             DropForeignKey("dbo.Ac322DocumentReference", "AttachedRevisionId", "dbo.Revision");
             DropForeignKey("dbo.Ac322DocumentReference", "Ac322DocumentId", "dbo.Ac322Document");
             DropForeignKey("dbo.ImsHeaderLogo", "ImsDocumentTypeId", "dbo.DocumentType");
@@ -1611,16 +1565,23 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.ChangeProposalGroupBase", "Group_Id", "dbo.Group");
             DropForeignKey("dbo.Document", "Type_Id", "dbo.DocumentType");
             DropForeignKey("dbo.Revision", "Document_Id", "dbo.Document");
-            DropForeignKey("dbo.Document", "Originator_Id", "dbo.DocumentOwner");
-            DropForeignKey("dbo.DocumentCollaboration", "Revision_Id", "dbo.Revision");
-            DropForeignKey("dbo.DocumentCollaboration", "OriginatorUser_Id", "dbo.User");
-            DropForeignKey("dbo.Collaborators", "DocumentCollaboration_Id", "dbo.DocumentCollaboration");
-            DropForeignKey("dbo.Collaborators", "User_Id", "dbo.User");
-            DropForeignKey("dbo.CollaborationMessage", "Collaboration_Id", "dbo.DocumentCollaboration");
-            DropForeignKey("dbo.CollaborationMessage", "Author_Id", "dbo.User");
-            DropForeignKey("dbo.Revision", "Classification_Id", "dbo.Classification");
+            DropForeignKey("dbo.Revision", "Releasability_Id", "dbo.Releasability");
+            DropForeignKey("dbo.Revision", "Meeting_Id", "dbo.Meeting");
+            DropForeignKey("dbo.Meeting", "Releasability_Id", "dbo.Releasability");
+            DropForeignKey("dbo.Meeting", "HostId", "dbo.DocumentOwner");
+            DropForeignKey("dbo.Meeting", "GroupId", "dbo.Group");
+            DropForeignKey("dbo.MeetingAttendees", "User_Id", "dbo.User");
+            DropForeignKey("dbo.MeetingAttendees", "Meeting_Id", "dbo.Meeting");
+            DropForeignKey("dbo.Agenda", "Id", "dbo.Meeting");
+            DropForeignKey("dbo.AgendaAgendaItem", "AgendaSectionHeader_Id", "dbo.AgendaSectionHeader");
+            DropForeignKey("dbo.ActionItemResponse", "Revision_Id", "dbo.Revision");
+            DropForeignKey("dbo.ActionItemResponse", "CreatedBy_Id", "dbo.User");
+            DropForeignKey("dbo.ActionItemResponse", "ActionItem_Id", "dbo.BaseActionItem");
+            DropForeignKey("dbo.RecordAgendaItem", "RecordSectionHeader_Id", "dbo.RecordSectionHeader");
+            DropForeignKey("dbo.RecordSectionHeader", "Record_Id", "dbo.Record");
+            DropForeignKey("dbo.Record", "Id", "dbo.Meeting");
+            DropForeignKey("dbo.BaseReference", "Revision_Id", "dbo.Revision");
             DropForeignKey("dbo.BaseReference", "CarriedOverFrom_Id", "dbo.BaseReference");
-            DropForeignKey("dbo.RecordAgendaItemComment", "RecordAgendaItem_Id", "dbo.RecordAgendaItem");
             DropForeignKey("dbo.RecordActionComment", "RecordActionItem_Id", "dbo.RecordActionItem");
             DropForeignKey("dbo.RecordActionComment", "RecordAction_Id", "dbo.RecordAction");
             DropForeignKey("dbo.BaseAction", "CarriedOverFrom_Id", "dbo.BaseAction");
@@ -1630,6 +1591,20 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.BaseActionItemExplicitlyIncludedActionees", "BaseActionItem_Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.BaseActionItem", "CarriedOverFrom_Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.AgendaSectionHeader", "Agenda_Id", "dbo.Agenda");
+            DropForeignKey("dbo.File", "Type_Id", "dbo.FileType");
+            DropForeignKey("dbo.Revision", "PublishedOriginalFile_Id", "dbo.File");
+            DropForeignKey("dbo.Revision", "PublishedFile_Id", "dbo.File");
+            DropForeignKey("dbo.Revision", "DraftFile_Id", "dbo.File");
+            DropForeignKey("dbo.File", "Author_Id", "dbo.User");
+            DropForeignKey("dbo.DocumentCollaboration", "Revision_Id", "dbo.Revision");
+            DropForeignKey("dbo.DocumentCollaboration", "OriginatorUser_Id", "dbo.User");
+            DropForeignKey("dbo.Collaborators", "DocumentCollaboration_Id", "dbo.DocumentCollaboration");
+            DropForeignKey("dbo.Collaborators", "User_Id", "dbo.User");
+            DropForeignKey("dbo.CollaborationMessage", "Collaboration_Id", "dbo.DocumentCollaboration");
+            DropForeignKey("dbo.CollaborationMessage", "Author_Id", "dbo.User");
+            DropForeignKey("dbo.Revision", "Classification_Id", "dbo.Classification");
+            DropForeignKey("dbo.Document", "Originator_Id", "dbo.DocumentOwner");
+            DropForeignKey("dbo.Document", "Group_Id", "dbo.Group");
             DropForeignKey("dbo.ConfigurationItem", "Group_Id", "dbo.Group");
             DropForeignKey("dbo.ConfigurationItemEdition", "ConfigurationItem_Id", "dbo.ConfigurationItem");
             DropForeignKey("dbo.ConfigurationItem", "Custodian_Id", "dbo.DocumentOwner");
@@ -1651,13 +1626,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.Ac322Document", new[] { "HeaderLogo_Id" });
             DropIndex("dbo.Ac322Document", new[] { "CapabilityTeam_Id" });
             DropIndex("dbo.Ac322Document", new[] { "Id" });
+            DropIndex("dbo.GeneralDocument", new[] { "Id" });
             DropIndex("dbo.ImswmDocument", new[] { "Id" });
             DropIndex("dbo.ImsmDocument", new[] { "Id" });
             DropIndex("dbo.McmDocument", new[] { "Id" });
             DropIndex("dbo.Nhqc3sDocument", new[] { "Branch_Id" });
             DropIndex("dbo.Nhqc3sDocument", new[] { "Id" });
             DropIndex("dbo.ImstamDocument", new[] { "Id" });
-            DropIndex("dbo.ImsDocument", new[] { "TargetSubstructure_Id" });
             DropIndex("dbo.ImsDocument", new[] { "OriginatingUser_Id" });
             DropIndex("dbo.ImsDocument", new[] { "Id" });
             DropIndex("dbo.Paper", new[] { "Id" });
@@ -1695,10 +1670,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.NatoAgency", new[] { "Id" });
             DropIndex("dbo.DistributionListUsers", new[] { "User_Id" });
             DropIndex("dbo.DistributionListUsers", new[] { "DistributionList_Id" });
-            DropIndex("dbo.MeetingAttendees", new[] { "User_Id" });
-            DropIndex("dbo.MeetingAttendees", new[] { "Meeting_Id" });
             DropIndex("dbo.ImsDocumentActionOfficers", new[] { "ActionOfficer_Id" });
             DropIndex("dbo.ImsDocumentActionOfficers", new[] { "ImsDocument_Id" });
+            DropIndex("dbo.MeetingAttendees", new[] { "User_Id" });
+            DropIndex("dbo.MeetingAttendees", new[] { "Meeting_Id" });
             DropIndex("dbo.BaseActionItemSelfExemptActionee", new[] { "DocumentOwner_Id" });
             DropIndex("dbo.BaseActionItemSelfExemptActionee", new[] { "BaseActionItem_Id" });
             DropIndex("dbo.BaseActionItemExplicitlyIncludedActionees", new[] { "DocumentOwner_Id" });
@@ -1741,12 +1716,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.NatoRankTitle", "unique_Name");
             DropIndex("dbo.MilitaryService", "unique_Abbreviation");
             DropIndex("dbo.MilitaryService", "unique_Name");
-            DropIndex("dbo.Record", new[] { "Id" });
-            DropIndex("dbo.RecordSectionHeaderComment", new[] { "RecordSectionHeader_Id" });
-            DropIndex("dbo.RecordSectionHeader", new[] { "Record_Id" });
-            DropIndex("dbo.RecordReferenceComment", new[] { "RecordReference_Id" });
-            DropIndex("dbo.File", new[] { "Type_Id" });
-            DropIndex("dbo.File", new[] { "Author_Id" });
             DropIndex("dbo.Ac322DocumentReference", "ix_Ac322DocumentReference_Ac322Document_AttachedRevision_unique");
             DropIndex("dbo.ImsHeaderLogo", "ix_imagefilename_unique");
             DropIndex("dbo.ImsHeaderLogo", "ix_displayname_imsdocumenttype_unique");
@@ -1758,25 +1727,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.Movement", new[] { "Meeting_Id" });
             DropIndex("dbo.Movement", new[] { "ChangeProposal_Id" });
             DropIndex("dbo.ChangeProposalGroupBase", new[] { "Group_Id" });
-            DropIndex("dbo.Document", new[] { "Type_Id" });
-            DropIndex("dbo.Document", new[] { "Originator_Id" });
-            DropIndex("dbo.Collaborators", new[] { "DocumentCollaboration_Id" });
-            DropIndex("dbo.Collaborators", new[] { "User_Id" });
-            DropIndex("dbo.CollaborationMessage", new[] { "Collaboration_Id" });
-            DropIndex("dbo.CollaborationMessage", new[] { "Author_Id" });
-            DropIndex("dbo.DocumentCollaboration", new[] { "Revision_Id" });
-            DropIndex("dbo.DocumentCollaboration", new[] { "OriginatorUser_Id" });
-            DropIndex("dbo.Classification", "unique_Name");
-            DropIndex("dbo.Revision", new[] { "Releasability_Id" });
-            DropIndex("dbo.Revision", new[] { "Meeting_Id" });
-            DropIndex("dbo.Revision", new[] { "PublishedOriginalFile_Id" });
-            DropIndex("dbo.Revision", new[] { "PublishedFile_Id" });
-            DropIndex("dbo.Revision", new[] { "DraftFile_Id" });
-            DropIndex("dbo.Revision", new[] { "Document_Id" });
-            DropIndex("dbo.Revision", new[] { "Classification_Id" });
+            DropIndex("dbo.Record", new[] { "Id" });
+            DropIndex("dbo.RecordSectionHeader", new[] { "Record_Id" });
             DropIndex("dbo.BaseReference", new[] { "Revision_Id" });
             DropIndex("dbo.BaseReference", new[] { "CarriedOverFrom_Id" });
-            DropIndex("dbo.RecordAgendaItemComment", new[] { "RecordAgendaItem_Id" });
             DropIndex("dbo.RecordAgendaItem", new[] { "RecordSectionHeader_Id" });
             DropIndex("dbo.RecordActionComment", new[] { "RecordActionItem_Id" });
             DropIndex("dbo.RecordActionComment", new[] { "RecordAction_Id" });
@@ -1791,6 +1745,25 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.Meeting", new[] { "Releasability_Id" });
             DropIndex("dbo.Meeting", new[] { "GroupId" });
             DropIndex("dbo.Meeting", new[] { "HostId" });
+            DropIndex("dbo.File", new[] { "Type_Id" });
+            DropIndex("dbo.File", new[] { "Author_Id" });
+            DropIndex("dbo.Collaborators", new[] { "DocumentCollaboration_Id" });
+            DropIndex("dbo.Collaborators", new[] { "User_Id" });
+            DropIndex("dbo.CollaborationMessage", new[] { "Collaboration_Id" });
+            DropIndex("dbo.CollaborationMessage", new[] { "Author_Id" });
+            DropIndex("dbo.DocumentCollaboration", new[] { "Revision_Id" });
+            DropIndex("dbo.DocumentCollaboration", new[] { "OriginatorUser_Id" });
+            DropIndex("dbo.Classification", "unique_Name");
+            DropIndex("dbo.Revision", new[] { "Document_Id" });
+            DropIndex("dbo.Revision", new[] { "Releasability_Id" });
+            DropIndex("dbo.Revision", new[] { "Meeting_Id" });
+            DropIndex("dbo.Revision", new[] { "PublishedOriginalFile_Id" });
+            DropIndex("dbo.Revision", new[] { "PublishedFile_Id" });
+            DropIndex("dbo.Revision", new[] { "DraftFile_Id" });
+            DropIndex("dbo.Revision", new[] { "Classification_Id" });
+            DropIndex("dbo.Document", new[] { "Type_Id" });
+            DropIndex("dbo.Document", new[] { "Originator_Id" });
+            DropIndex("dbo.Document", new[] { "Group_Id" });
             DropIndex("dbo.ConfigurationItemEdition", new[] { "ConfigurationItem_Id" });
             DropIndex("dbo.ConfigurationItem", new[] { "Group_Id" });
             DropIndex("dbo.ConfigurationItem", new[] { "Custodian_Id" });
@@ -1814,6 +1787,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.Community", "unique_Name");
             DropIndex("dbo.NatoWorkingStructure", "unique_Name");
             DropTable("dbo.Ac322Document");
+            DropTable("dbo.GeneralDocument");
             DropTable("dbo.ImswmDocument");
             DropTable("dbo.ImsmDocument");
             DropTable("dbo.McmDocument");
@@ -1835,8 +1809,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropTable("dbo.DocumentOwner");
             DropTable("dbo.NatoAgency");
             DropTable("dbo.DistributionListUsers");
-            DropTable("dbo.MeetingAttendees");
             DropTable("dbo.ImsDocumentActionOfficers");
+            DropTable("dbo.MeetingAttendees");
             DropTable("dbo.BaseActionItemSelfExemptActionee");
             DropTable("dbo.BaseActionItemExplicitlyIncludedActionees");
             DropTable("dbo.OfficeSymbolNatoBodies");
@@ -1868,12 +1842,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropTable("dbo.Notification");
             DropTable("dbo.NatoRankTitle");
             DropTable("dbo.MilitaryService");
-            DropTable("dbo.Record");
-            DropTable("dbo.RecordSectionHeaderComment");
-            DropTable("dbo.RecordSectionHeader");
-            DropTable("dbo.RecordReferenceComment");
-            DropTable("dbo.FileType");
-            DropTable("dbo.File");
             DropTable("dbo.Branch");
             DropTable("dbo.Ac322DocumentReference");
             DropTable("dbo.ImsHeaderLogo");
@@ -1883,14 +1851,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropTable("dbo.Movement");
             DropTable("dbo.ChangeProposalGroupBase");
             DropTable("dbo.DocumentType");
-            DropTable("dbo.Document");
-            DropTable("dbo.Collaborators");
-            DropTable("dbo.CollaborationMessage");
-            DropTable("dbo.DocumentCollaboration");
-            DropTable("dbo.Classification");
-            DropTable("dbo.Revision");
+            DropTable("dbo.Record");
+            DropTable("dbo.RecordSectionHeader");
             DropTable("dbo.BaseReference");
-            DropTable("dbo.RecordAgendaItemComment");
             DropTable("dbo.RecordAgendaItem");
             DropTable("dbo.RecordActionComment");
             DropTable("dbo.BaseAction");
@@ -1900,6 +1863,14 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropTable("dbo.AgendaSectionHeader");
             DropTable("dbo.Agenda");
             DropTable("dbo.Meeting");
+            DropTable("dbo.FileType");
+            DropTable("dbo.File");
+            DropTable("dbo.Collaborators");
+            DropTable("dbo.CollaborationMessage");
+            DropTable("dbo.DocumentCollaboration");
+            DropTable("dbo.Classification");
+            DropTable("dbo.Revision");
+            DropTable("dbo.Document");
             DropTable("dbo.ConfigurationItemEdition");
             DropTable("dbo.ConfigurationItem");
             DropTable("dbo.Group");
