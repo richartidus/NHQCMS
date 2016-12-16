@@ -525,7 +525,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 if (revision.Document is CapabilityTeamDocument)
                 {
                     // Check the user is associated group and document owner.
-                    if (revision.Document.SubmittedTo().IsActive(userPerformingAction)
+                    if (revision.Document.Group.IsActive(userPerformingAction)
                         && revision.Document.Originator.Id == userPerformingAction.GetParticipatingEntity().Id)
                     {
                         returnValue = true;
@@ -615,7 +615,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             // Get the group web where the revision published file will be located.
-            var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.SubmittedTo());
+            var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.Group);
 
             // Generate the revision published file URL.
             var groupPublishedLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.PublishedRevisionListTitle(revision));
@@ -639,43 +639,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             switch (revision.Document.Type.Name)
             {
-                case "Working Paper":
+                case DocumentTypeRepository.WorkingPaper:
                     contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
                     break;
-                case "Information Paper":
+                case DocumentTypeRepository.InformationPaper:
                     contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
                     break;
-                case "Comment Sheet":
+                case DocumentTypeRepository.CommentSheet:
                     contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
                     break;
-                case "Document":
-                    contentTypeId = DocumentPaperContentType.CONTENT_TYPE_ID;
+                case DocumentTypeRepository.GeneralDocument:
+                    contentTypeId = GeneralDocumentContentType.ContentTypeId;
                     break;
-                case "Presentation":
+                case DocumentTypeRepository.Presentation:
                     contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
                     break;
-                case "Change Proposal":
+                case DocumentTypeRepository.ChangeProposal:
                     contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
                     break;
-                case "AC/322":
+                case DocumentTypeRepository.Ac322Document:
                     contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
                     break;
-                case "Action Sheet":
+                case DocumentTypeRepository.ActionSheet:
                     contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
                     break;
-                case "MCM":
+                case DocumentTypeRepository.McmDocument:
                     contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
                     break;
-                case "IMSWM":
+                case DocumentTypeRepository.ImswmDocument:
                     contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
                     break;
-                case "IMSM":
+                case DocumentTypeRepository.ImsmDocument:
                     contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
                     break;
-                case "NHQC3S":
+                case DocumentTypeRepository.Nhqc3sDocument:
                     contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
                     break;
-                case "IMSTAM":
+                case DocumentTypeRepository.ImstamDocument:
                     contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
                     break;
                 default:

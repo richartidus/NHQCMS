@@ -6,14 +6,14 @@
     public abstract class DocumentType : DataStoreEntityBase
     {
         /// <summary>
-        /// Constructor for EF
+        /// Initializes a new instance of the <see cref="DocumentType"/> class.
         /// </summary>
         protected DocumentType()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="DocumentType"/> class.
         /// </summary>
         /// <param name="name">Name of the type</param>
         /// <param name="isDeprecated">Whether document type is deprecated</param>
@@ -24,22 +24,28 @@
         }
 
         /// <summary>
-        /// Name of the document type
+        /// Gets the name of the document type.
         /// </summary>
         public string Name { get; private set; }
 
         /// <summary>
-        /// Marks whether the document type is deprecated and new documents of this type can be submitted
+        /// Gets a value indicating whether the document type is deprecated and new documents of this type can be submitted.
         /// </summary>
         public bool IsDeprecated { get; private set; }
 
         /// <summary>
-        /// Whether the system can create new documents of this type.
+        /// Gets or sets a value indicating whether the system can create new documents of this type.
         /// </summary>
         public bool CanCreate { get; set; }
 
         /// <summary>
-        /// Group type that documents of this type can be submitted to
+        /// Gets or sets a value indicating whether the <see cref="DocumentType"/>
+        /// needs to be submitted to a <see cref="Meeting"/>.
+        /// </summary>
+        public bool RequiresMeeting { get; set; }
+
+        /// <summary>
+        /// Gets the group type that documents of this type can be submitted to
         /// </summary>
         public GroupType? GroupTypeSubmissibleTo { get; private set; }
     }

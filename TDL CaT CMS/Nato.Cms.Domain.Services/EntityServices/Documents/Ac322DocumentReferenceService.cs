@@ -143,7 +143,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
 
             // Filter to only the selected group.
             referencableRevisions = referencableRevisions.Where(revision =>
-                revision.Document.SubmittedTo().Id == group.Id);
+                revision.Document.Group.Id == group.Id);
 
             return referencableRevisions;
         }

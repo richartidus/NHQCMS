@@ -208,20 +208,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a list of user who have the right accessibility access.
         /// Will also filter out users who are from the same participating entity who have access to the group already
         /// </summary>
-        /// <param name="revision"></param>
-        /// <param name="searchText"></param>
-        /// <returns></returns>
+        /// <param name="revision">The revision to retrieve eligible users for.</param>
+        /// <param name="searchText">The search text to find collaborators for.</param>
+        /// <returns>Lists of users who have the right accessibility access.</returns>
         private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
         {
-            var elgiblieUsers = default(IEnumerable<User>);
+            var eligibleUsers = default(IEnumerable<User>);
 
             if (revision.Document is CapabilityTeamDocument)
             {
-                elgiblieUsers = GetEligibleUsersForCapabilityTeamDocument(revision, searchText);
+                eligibleUsers = GetEligibleUsersForCapabilityTeamDocument(revision, searchText);
             }
             else if (revision.Document is ImsDocument)
             {
-                elgiblieUsers = GetEligibleUsersForImsDocument(revision, searchText);
+                eligibleUsers = GetEligibleUsersForImsDocument(revision, searchText);
+            }
+            else if (revision.Document is GeneralDocument)
+            {
+                eligibleUsers = GetEligibleUsersForGeneralDocument(revision, searchText);
             }
             else
             {
@@ -229,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
                     string.Format("Cannot get eligible users for document type {0}.", revision.Document.GetType()));
             }
 
-            return elgiblieUsers;
+            return eligibleUsers;
         }
 
         /// <summary>
@@ -253,6 +257,31 @@ namespace Nato.Cms.App.Web.Controllers
             return eligibleUsers.Where(user =>
                 user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
                 || user.Accounts.Count(account => account.Group.Id == revision.Meeting.Group.Id) == 0);
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for a <see cref="GeneralDocument"/>
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForGeneralDocument(Revision revision, string searchText)
+        {
+            var document = revision.Document as GeneralDocument;
+
+            // Get users whose name matches the search text.
+            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
+
+            // Filter out users whose nations community prevents them from seeing the document based on releasability.
+            eligibleUsers = eligibleUsers.Where(user =>
+                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.Nationality));
+
+            // Filter out users who would already be able to collaborate (they are from same nation and in the group).
+            return eligibleUsers.Where(user =>
+                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                || user.Accounts.Count(account => account.Group.Id == document.Group.Id) == 0);
         }
 
         /// <summary>
@@ -507,7 +536,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 isInCollaborationGroup = GetCurrentUser().IsNatoSupportStaff();
             }
-            else
+            else if (collaboration.Revision.Document is GeneralDocument)
+            {
+                var document = collaboration.Revision.Document as GeneralDocument;
+                var group = document.Group;
+                isInCollaborationGroup = GetCurrentUser().GetActiveGroups().Contains(group);
+            }
+            else if (collaboration.Revision.Document is CapabilityTeamDocument)
             {
                 var group = collaboration.Revision.Meeting.Group;
                 isInCollaborationGroup = GetCurrentUser().GetActiveGroups().Contains(group);

@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private bool UserCanConvertToMultiDocument()
         {
             bool canConvertDocument = false;
-            var accountForUser = User.Accounts.SingleOrDefault(account => account.Group.Id == Document.SubmittedTo().Id);
+            var accountForUser = User.Accounts.SingleOrDefault(account => account.Group.Id == Document.Group.Id);
             if (accountForUser != null)
             {
                 var permissionChecker = new PermissionChecker(UnitOfWork.GetRepository<GlobalPermission>(), UnitOfWork.GetRepository<AccountPermission>());

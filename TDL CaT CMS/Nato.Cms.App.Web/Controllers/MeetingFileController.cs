@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectoryOther);
 
             // Add each published revisions from this meeting.
-            var documentsForGroup = GetRepository<CapabilityTeamDocument>().Get().Where(document => document.SubmittedTo().Id == meeting.Group.Id);
+            var documentsForGroup = GetRepository<CapabilityTeamDocument>().Get().Where(document => document.Group.Id == meeting.Group.Id);
             foreach (var publishedRevision in documentsForGroup.SelectMany(document => document.GetPublishedRevisions(meeting)))
             {
                 // Determine where to locate the revision within the submissions folder.

@@ -172,7 +172,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         /// <returns>Group of the latest revision</returns>
         public Group GetGroup()
         {
-            return Document.SubmittedTo();
+            return Document.Group;
         }
     }
 }

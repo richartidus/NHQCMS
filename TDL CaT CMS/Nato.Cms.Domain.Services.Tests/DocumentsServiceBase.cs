@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var revisionMock = RevisionModels.GetValidRevisionMock();
 
-            var paper = new Paper("TDL-GBR-M13-IP03", null, DocumentTypeModels.GetValidWorkingPaperDocumentType(), 1) { Title = "Wind and the Willows" };
+            var paper = new Paper("TDL-GBR-M13-IP03", null, DocumentTypeModels.GetValidWorkingPaperDocumentType(), GroupModels.GetValidGroup(), 1) { Title = "Wind and the Willows" };
             paper.Revisions.Add(revisionMock.Object);
 
             revisionMock.Setup(r => r.Document)
@@ -194,6 +194,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 It.IsAny<ConfigurationItem>(),
                 It.IsAny<int>(),
                 It.IsAny<CapabilityTeamDocumentType>(),
+                GroupModels.GetValidGroup(),
                 1234);
             var revision = new Revision(
                 It.IsAny<int>(),

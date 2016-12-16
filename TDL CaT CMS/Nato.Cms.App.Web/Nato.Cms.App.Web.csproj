@@ -210,6 +210,7 @@
     <Compile Include="Controllers\MeetingAttendanceController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\OfficeSymbolController.cs" />
+    <Compile Include="Controllers\OtherDocumentSearchController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
@@ -268,6 +269,11 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\GeneralDocumentViewModel.cs" />
+    <Compile Include="Models\Documents\GeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
@@ -339,6 +345,9 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
     <Compile Include="Models\ReferenceableRevisionQueryModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModel.cs" />
@@ -827,7 +836,7 @@
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
-    <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\MeetingDocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
     <Compile Include="Controllers\MeetingModelConverter.cs" />
     <Compile Include="Controllers\MovementRecordController.cs" />
@@ -984,8 +993,8 @@
     <Compile Include="Models\NewDocument\NewChangeProposalViewModel.cs" />
     <Compile Include="Models\HeadingViewModel.cs" />
     <Compile Include="Models\MeetingDocumentViewModel.cs" />
-    <Compile Include="Models\PaperSearchHitViewModel.cs" />
-    <Compile Include="Models\PaperSearchViewModel.cs" />
+    <Compile Include="Models\DocumentSearchHitViewModel.cs" />
+    <Compile Include="Models\DocumentSearchViewModel.cs" />
     <Compile Include="Models\RecordAgendaItemViewModel.cs" />
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\RespondActionItemViewModel.cs" />
@@ -1088,8 +1097,8 @@
     <Content Include="Views\Documents\ChangeProposal.cshtml" />
     <Content Include="Views\Documents\Ac322.cshtml" />
     <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
-    <Content Include="Views\DocumentSearch\_PaperResultsPartial.cshtml" />
-    <Content Include="Views\DocumentSearch\Papers.cshtml" />
+    <Content Include="Views\MeetingDocumentSearch\_MeetingDocumentsPartial.cshtml" />
+    <Content Include="Views\MeetingDocumentSearch\MeetingDocuments.cshtml" />
     <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
@@ -1215,6 +1224,12 @@
     <Content Include="Views\AdditionalRoles\Index.cshtml" />
     <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleSingleUserModal.cshtml" />
     <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleMultipleUserModal.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewGeneralDocumentPartial.cshtml" />
+    <Content Include="Views\Documents\GeneralDocument.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentFirstRevision.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
+    <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -1419,7 +1434,6 @@
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerContent.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
-    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
     <Content Include="Views\Documents\CheckIn.cshtml" />
     <Content Include="Views\Documents\Extension.cshtml" />
     <Content Include="Views\Documents\NewComment.cshtml" />

@@ -24,8 +24,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// <returns><see cref="Group"/> associated with the object.</returns>
         public override Group GetGroup(int sourceObjectId)
         {
-            var document = UnitOfWork.GetRepository<Document>().Get(sourceObjectId);
-            return document.SubmittedTo();
+            return UnitOfWork.GetRepository<Document>().Get(sourceObjectId).Group;
         }
     }
 }

@@ -131,7 +131,7 @@ namespace DocumentMigrationTool.SharePointHelpers
         /// <returns>File URL as string.</returns>
         private string GenerateRevisionPublishedFileUrl(Revision revision, File revisionFile)
         {
-            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
+            var groupWeb = OpenGroupWeb(revision.Document.Group);
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
@@ -230,7 +230,7 @@ namespace DocumentMigrationTool.SharePointHelpers
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
-            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
+            var groupWeb = OpenGroupWeb(revision.Document.Group);
             var fileUrl = GenerateRevisionPublishedFileUrl(revision, revisionFile);
 
             m_logger.Debug("Getting SP file at URL: " + fileUrl);
@@ -300,7 +300,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             m_context.Load(containerWeb, web => web.Webs);
             m_context.ExecuteQuery();
 
-            var ownerWeb = containerWeb.Webs.First(web => web.Title == draftRevision.Document.SubmittedTo().Name);
+            var ownerWeb = containerWeb.Webs.First(web => web.Title == draftRevision.Document.Group.Name);
             m_context.Load(ownerWeb, web => web.Lists);
             m_context.ExecuteQuery();
 
@@ -320,7 +320,7 @@ namespace DocumentMigrationTool.SharePointHelpers
         /// <returns></returns>
         public static string GetDraftListTitle(Revision revision)
         {
-            var listTitle = $"{revision.Document.SubmittedTo().Name} Drafts";
+            var listTitle = $"{revision.Document.Group.Name} Drafts";
 
             if (revision.Meeting != null)
             {

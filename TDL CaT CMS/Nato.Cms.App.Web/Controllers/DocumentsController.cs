@@ -434,7 +434,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModelFactory = new NewAc322ExtensionViewModelFactory(
                     UnitOfWork,
                     GetCurrentUser(),
-                    document.SubmittedTo(),
+                    document.Group,
                     document,
                     _imsHeaderLogoService);
                 var viewModel = viewModelFactory.Build();
@@ -479,7 +479,7 @@ namespace Nato.Cms.App.Web.Controllers
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
 
-                if (changeProposal.SubmittedTo().HasCurrentMeeting == false)
+                if (changeProposal.Group.HasCurrentMeeting == false)
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -589,7 +589,7 @@ namespace Nato.Cms.App.Web.Controllers
                     changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
 
-                if (changeProposalGroup.ChangeProposals.First().SubmittedTo().HasCurrentMeeting == false)
+                if (changeProposalGroup.Group.HasCurrentMeeting == false)
                 {
                     throw new NoCurrentMeetingException();
                 }
@@ -693,7 +693,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(id);
+                var documentBeingRevised = GetRepository<Document>().Get(id);
 
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
@@ -701,9 +701,7 @@ namespace Nato.Cms.App.Web.Controllers
                     documentBeingRevised,
                     document => document.NewRevisionPermission);
 
-                var group = documentBeingRevised.SubmittedTo();
-
-                documentBeingRevised.CheckIsRevisable(group.CurrentMeeting);
+                documentBeingRevised.CheckIsRevisable();
 
                 var viewModel = new NewRevisionViewModel
                 {
@@ -752,10 +750,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            var documentBeingRevised = default(CapabilityTeamDocument);
+            var documentBeingRevised = default(Document);
             try
             {
-                documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(model.DocumentId);
+                documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
 
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
@@ -772,7 +770,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
                 var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
-                documentRevisioner.NewRevisionAtCurrentMeeting(documentBeingRevised, classification, releasability, GetCurrentUser());
+                documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
             }

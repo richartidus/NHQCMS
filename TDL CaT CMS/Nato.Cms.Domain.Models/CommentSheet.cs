@@ -15,13 +15,15 @@ namespace Nato.Cms.Domain.Models
         /// <param name="documentNumberBase">Immutable part of the document number</param>
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
+        /// <param name="group">Group of the document.</param>
         /// <param name="id">Id of the document</param>
         public CommentSheet(
             string documentNumberBase,
             DocumentOwner originator,
             CapabilityTeamDocumentType type,
+            Group group,
             int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+            : base(documentNumberBase, originator, type, group, id)
         {
         }
 
@@ -111,7 +113,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
         public override bool CanStartCollaborationOnDocument(User user)
         {
-            return SubmittedTo().IsActive(user)
+            return Group.IsActive(user)
                 && user.GetParticipatingEntity().Equals(Originator);
         }
 

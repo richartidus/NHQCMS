@@ -15,13 +15,13 @@ namespace Nato.Cms.App.Web.Models
             IncludeCompanionSetDocuments = true;
         }
 
-        [DisplayName("SD")]
+        [DisplayName("Single Document (SD)")]
         public bool IncludeSingleDocuments { get; set; }
 
-        [DisplayName("MD")]
+        [DisplayName("Multi Document (MD)")]
         public bool IncludeMultiDocuments { get; set; }
 
-        [DisplayName("CO")]
+        [DisplayName("Companion Set Documents (CO)")]
         public bool IncludeCompanionSetDocuments { get; set; }
 
         [DisplayName("Change Proposal Number")]

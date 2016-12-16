@@ -3,6 +3,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.DocumentService;
 
 namespace Nato.Cms.Domain.Services.Tests
@@ -176,7 +177,7 @@ namespace Nato.Cms.Domain.Services.Tests
             };
             var configurationItem = new ConfigurationItem("STANAG 5516", "5516", owner);
 
-            ChangeProposal = new ChangeProposal("SL-1234-5516-GBR-M12", owner, configurationItem, 1234, documentType, 0);
+            ChangeProposal = new ChangeProposal("SL-1234-5516-GBR-M12", owner, configurationItem, 1234, documentType, GroupModels.GetValidGroup(), 0);
         }
 
         /// <summary>

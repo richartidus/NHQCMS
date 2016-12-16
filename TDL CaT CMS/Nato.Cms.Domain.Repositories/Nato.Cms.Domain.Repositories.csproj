@@ -117,6 +117,10 @@
     <Compile Include="Migrations\201612151803445_FixedEmailReceivedSpelling.Designer.cs">
       <DependentUpon>201612151803445_FixedEmailReceivedSpelling.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201612152145594_AddGeneralDocument.cs" />
+    <Compile Include="Migrations\201612152145594_AddGeneralDocument.Designer.cs">
+      <DependentUpon>201612152145594_AddGeneralDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -130,6 +134,7 @@
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
+    <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
@@ -249,6 +254,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201612151803445_FixedEmailReceivedSpelling.resx">
       <DependentUpon>201612151803445_FixedEmailReceivedSpelling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612152145594_AddGeneralDocument.resx">
+      <DependentUpon>201612152145594_AddGeneralDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

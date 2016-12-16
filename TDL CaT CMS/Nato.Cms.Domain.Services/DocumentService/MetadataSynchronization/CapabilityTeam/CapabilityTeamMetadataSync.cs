@@ -1,6 +1,7 @@
-﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
+﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.CapabilityTeam
 {
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         where TMetadataHandler : CapabilityTeamOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
-        /// Creates a metadata sync which updates the metadata shared by Capability Team documents.
+        /// Initializes a new instance of the <see cref="CapabilityTeamMetadataSync{TMetadataHandler}"/> class.
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
@@ -28,7 +29,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
-            var groupSubmittedTo = Revision.Document.SubmittedTo();
+            var groupSubmittedTo = Revision.Document.Group;
             var documentOriginator = Revision.Document.Originator;
             var meetingSubmittedTo = Revision.Meeting;
 

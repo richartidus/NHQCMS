@@ -74,6 +74,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 It.IsAny<ConfigurationItem>(),
                 It.IsAny<int>(),
                 It.IsAny<CapabilityTeamDocumentType>(),
+                GroupModels.GetValidGroup(),
                 789);
 
             var meeting = new Meeting(
@@ -237,7 +238,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expectedUser = UserModels.GetValidUser();
 
             var nation = NationModels.GetValidNation();
-            var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, documentId);
+            var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, GroupModels.GetValidGroup(), documentId);
             var revision = RevisionModels.GetValidRevisionWithDocument(document).Object;
             revision.Meeting = MeetingModels.GetValidMeeting();
             var community = CommunityModels.GetValidCommunity();

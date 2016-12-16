@@ -25,6 +25,10 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasMany(document => document.Revisions).WithRequired(revision => revision.Document);
             HasRequired(document => document.Type);
 
+            HasRequired(document => document.Group)
+                .WithMany(group => group.Documents)
+                .WillCascadeOnDelete(false);
+
             Ignore(document => document.DocumentNumber);
             Ignore(document => document.Classification);
             Ignore(document => document.Releasability);

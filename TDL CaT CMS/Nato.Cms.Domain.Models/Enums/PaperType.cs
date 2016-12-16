@@ -12,7 +12,7 @@
 
         InformationPaper = 2,
 
-        Document = 3,
+        GeneralDocument = 3,
 
         Presentation = 5,
 

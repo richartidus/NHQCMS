@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
     /// <summary>
     /// Class for updating the metadata for a <see cref="Paper"/> entity.
     /// </summary>
-    public class PaperMetadataUpdateService : CapabilityTeamMetadataUpdateService<Paper>
+    public class PaperMetadataUpdateService : DocumentMetadataUpdateService<Paper>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="PaperMetadataUpdateService"/> class.

@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models
 
             Id = revision.Id;
             RevisionNumber = revision.RevisionNumber;
-            MeetingNumber = revision.Document is ImsDocument ? default(int) : revision.Meeting.Number;
+            MeetingNumber = GetMeetingNumber(revision);
             ApprovedDate = revision.ApprovedDate;
             Status = revision.Status;
             DocumentNumberForRevision = revision.DocumentNumberForRevision;
@@ -56,8 +56,7 @@ namespace Nato.Cms.App.Web.Models
         /// to the default value of an <see cref="int"/>.
         /// </remarks>
         [DisplayName("Meeting")]
-        [DisplayFormat(DataFormatString = "{0:D2}")]
-        public int MeetingNumber { get; }
+        public string MeetingNumber { get; }
 
         /// <summary>
         /// Gets the date the <see cref="Revision"/> was approved.
@@ -92,5 +91,21 @@ namespace Nato.Cms.App.Web.Models
         /// Gets the <see cref="RevisionStatus"/> that the <see cref="Revision"/> is currently in.
         /// </summary>
         public RevisionStatus Status { get; }
+
+        /// <summary>
+        /// Retrieve the <see cref="Meeting"/> number for the <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">Revision to retrieve the <see cref="Meeting"/> number for.</param>
+        /// <returns>The returned meeting number.</returns>
+        private string GetMeetingNumber(Revision revision)
+        {
+            string meetingNumber = "N/A";
+            if (revision.Document is CapabilityTeamDocument)
+            {
+                meetingNumber = revision.Meeting.Number.ToString();
+            }
+
+            return meetingNumber;
+        }
     }
 }

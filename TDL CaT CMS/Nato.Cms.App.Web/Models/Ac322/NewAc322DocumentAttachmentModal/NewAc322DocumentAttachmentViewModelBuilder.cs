@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
                 {
                     Value = group.Id.ToString(),
                     Text = group.Name,
-                    Selected = group.Id == _ac322Document.SubmittedTo().Id
+                    Selected = group.Id == _ac322Document.Group.Id
                 });
 
             _viewModel.DocumentTypes = _unitOfWork.GetRepository<DocumentType>().Get()

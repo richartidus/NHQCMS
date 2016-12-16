@@ -110,7 +110,8 @@ namespace Nato.Cms.Domain.Models
                 latestCommentSheet = new CommentSheet(
                     GetNewCommentSheetNumber(documentOwner, meeting),
                     documentOwner,
-                    documentType)
+                    documentType,
+                    Group)
                 {
                     Title = LatestTitle
                 };

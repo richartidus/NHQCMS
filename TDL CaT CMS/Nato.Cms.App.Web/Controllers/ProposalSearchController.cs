@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void PopulateConcreteViewModelSpecificProperties()
         {
             ViewModel.ConfigurationItems = new SelectList(
-                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == Group.Id).OrderBy(c => c.CiOrder),
+                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == ViewModel.GroupId).OrderBy(c => c.CiOrder),
                 "Id",
                 "Name");
             ViewModel.Sections = new SelectList(

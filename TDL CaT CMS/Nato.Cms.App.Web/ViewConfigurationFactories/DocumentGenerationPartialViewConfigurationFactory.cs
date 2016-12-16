@@ -72,40 +72,43 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
 
             switch (documentType.Name)
             {
-                case "Working Paper":
+                case DocumentTypeRepository.WorkingPaper:
                     result = NewPaper(
                         "_NewWorkingPaperPartial",
                         _unitOfWork.GetRepository<PaperDocumentType>().GetWorkingPaperType());
                     break;
-                case "Information Paper":
+                case DocumentTypeRepository.InformationPaper:
                     result = NewPaper(
                         "_NewInformationPaperPartial",
                         _unitOfWork.GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
-                case "Presentation":
+                case DocumentTypeRepository.Presentation:
                     result = NewPaper(
                         "_NewPresentationPartial",
                         _unitOfWork.GetRepository<PaperDocumentType>().GetPresentationType());
                     break;
-                case "Change Proposal":
+                case DocumentTypeRepository.ChangeProposal:
                     result = NewChangeProposal();
                     break;
-                case "AC/322":
+                case DocumentTypeRepository.GeneralDocument:
+                    result = NewGeneralDocument();
+                    break;
+                case DocumentTypeRepository.Ac322Document:
                     result = NewAc322Document();
                     break;
-                case "IMSTAM":
+                case DocumentTypeRepository.ImstamDocument:
                     result = NewImstamDocument();
                     break;
-                case "NHQC3S":
+                case DocumentTypeRepository.Nhqc3sDocument:
                     result = NewNhqc3sDocumentViewModel();
                     break;
-                case "IMSWM":
+                case DocumentTypeRepository.ImswmDocument:
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSWM);
                     break;
-                case "IMSM":
+                case DocumentTypeRepository.ImsmDocument:
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
                     break;
-                case "MCM":
+                case DocumentTypeRepository.McmDocument:
                     result = NewMcmDocument();
                     break;
                 default:
@@ -239,13 +242,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>True if the document type must be submitted against a meeting, false otherwise.</returns>
         private bool DocumentTypeSubmittedToMeetings(DocumentType documentType)
         {
-            bool submittedToMeetings = false;
-            if (documentType.GroupTypeSubmissibleTo != null)
-            {
-                submittedToMeetings = documentType.GroupTypeSubmissibleTo.Value == GroupType.CATLevel;
-            }
-
-            return submittedToMeetings;
+            return documentType.RequiresMeeting;
         }
 
         /// <summary>
@@ -350,6 +347,32 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(_unitOfWork, _currentUser, _group);
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;
+        }
+
+        /// <summary>
+        /// Return the <see cref="ViewConfiguration"/> for creating a General Document.
+        /// </summary>
+        /// <returns>View Configuration for creating a General Document.</returns>
+        private ViewConfiguration NewGeneralDocument()
+        {
+            var viewConfiguration = new ViewConfiguration
+            {
+                ViewName = "_NewGeneralDocumentPartial",
+                Model = GetNewGeneralDocumentViewModel(),
+                Permission = Permission.DocumentsCreateDraftDocuments
+            };
+
+            return viewConfiguration;
+        }
+
+        /// <summary>
+        /// Gets <see cref="NewGeneralDocumentViewModel"/> for display in view.
+        /// </summary>
+        /// <returns>New General document view model.</returns>
+        private NewGeneralDocumentViewModel GetNewGeneralDocumentViewModel()
+        {
+            var generalDocumentViewModelBuilder = new NewGeneralDocumentViewModelBuilder(_unitOfWork, _currentUser, _group);
+            return generalDocumentViewModelBuilder.Build();
         }
     }
 }

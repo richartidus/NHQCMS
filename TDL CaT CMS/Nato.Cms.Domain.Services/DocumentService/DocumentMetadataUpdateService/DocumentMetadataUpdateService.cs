@@ -9,19 +9,19 @@ using Nato.Cms.Domain.Services.PermissionService.Documents;
 namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
 {
     /// <summary>
-    /// Base class for updating <see cref="CapabilityTeamDocument"/> entity metadata.
+    /// Base class for updating <see cref="DocumentMetadataUpdateService"/> entity metadata.
     /// </summary>
-    /// <typeparam name="T"><see cref="CapabilityTeamDocument"/> that is being updated.</typeparam>
-    public abstract class CapabilityTeamMetadataUpdateService<T>
-        where T : CapabilityTeamDocument
+    /// <typeparam name="T"><see cref="DocumentMetadataUpdateService"/> that is being updated.</typeparam>
+    public abstract class DocumentMetadataUpdateService<T>
+        where T : Document
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CapabilityTeamMetadataUpdateService{T}"/> class.
+        /// Initializes a new instance of the <see cref="DocumentMetadataUpdateService{T}"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="documentRevisionService">Service for interacting with SharePoint Revision files.</param>
         /// <param name="permissionChecker">Permission checker for checking permissions.</param>
-        public CapabilityTeamMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService, IPermissionChecker permissionChecker)
+        public DocumentMetadataUpdateService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService, IPermissionChecker permissionChecker)
         {
             if (unitOfWork == null)
             {
@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         }
 
         /// <summary>
-        /// Validate the provided <see cref="CapabilityTeamDocument"/>.
+        /// Validate the provided <see cref="DocumentMetadataUpdateService"/>.
         /// </summary>
         /// <param name="document">Document to validate.</param>T
         /// <param name="user">User performing the action.</param>
@@ -102,12 +102,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <param name="document">Document to determine if the user can edit metadata for.</param>
         /// <param name="user">User performing the operation.</param>
         /// <exception cref="UpdateMetadataPermissionException">Thrown when the user does not have the permission to update the metadata.</exception>
-        private void ValidateCanEditMetadata(CapabilityTeamDocument document, User user)
+        private void ValidateCanEditMetadata(T document, User user)
         {
             var documentFactory = new DocumentPermissionServiceFactory(UnitOfWork, PermissionChecker, SharePointRevisionService);
             var service = documentFactory.GetServiceForDocument(document, user);
             var canEditMetadata = service.CanEditMetadata(document);
-
             if (canEditMetadata == false)
             {
                 throw new UpdateMetadataPermissionException("User does not have the required permissions to update document metadata.");
