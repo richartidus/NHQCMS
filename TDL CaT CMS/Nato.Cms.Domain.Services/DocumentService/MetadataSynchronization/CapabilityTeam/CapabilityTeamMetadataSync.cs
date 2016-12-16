@@ -45,11 +45,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
                 openXml => openXml.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SetMetadataProperty(
-                Revision.ApprovedDate ?? DateTime.UtcNow,
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentDate);
-
             SyncMetadataProperty(
                 meetingSubmittedTo,
                 meeting => meeting.Number,
