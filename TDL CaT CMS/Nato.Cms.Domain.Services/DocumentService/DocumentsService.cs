@@ -299,6 +299,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
+        /// <summary>
+        /// Ensures the provided <see cref="GeneralDocument"/> has a valid <see cref="Document.DocumentNumber"/>.
+        /// </summary>
+        /// <param name="generalDocument">General Document Number to validate.</param>
         private void ValidateGeneralDocumentNumber(GeneralDocument generalDocument)
         {
             if (generalDocument.DocumentNumberGenerationType == DocumentNumberGenerationType.Custom)
