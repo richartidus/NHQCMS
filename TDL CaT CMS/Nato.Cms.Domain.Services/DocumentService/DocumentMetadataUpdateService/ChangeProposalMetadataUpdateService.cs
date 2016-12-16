@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
     /// <summary>
     /// Service for updating the metadata for a <see cref="ChangeProposal"/>.
     /// </summary>
-    public class ChangeProposalMetadataUpdateService : CapabilityTeamMetadataUpdateService<ChangeProposal>
+    public class ChangeProposalMetadataUpdateService : DocumentMetadataUpdateService<ChangeProposal>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalMetadataUpdateService"/> class.
@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         {
             var selectableConfigurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
                 .Get()
-                .Where(configurationItem => configurationItem.Group.Id == changeProposal.SubmittedTo().Id);
+                .Where(configurationItem => configurationItem.Group.Id == changeProposal.Group.Id);
 
             if (selectableConfigurationItems.Contains(changeProposal.ConfigurationItem) == false)
             {

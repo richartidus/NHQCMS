@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 id);
-            document.SetCapabilityTeam(document.TargetSubstructure.Children.First());
+            document.SetCapabilityTeam(document.Group.Children.First());
             document.SetSubordinateGroup(document.CapabilityTeam.Children.First());
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
@@ -66,6 +66,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 ConfigurationItemModels.GetValidConfigurationItem(),
                 1,
                 DocumentTypeModels.GetValidWorkingPaperDocumentType(),
+                GroupModels.GetValidGroup(),
                 id);
 
             var meetingForRevision = new Meeting(1, DateTime.UtcNow, DateTime.UtcNow.AddDays(4), GroupModels.GetValidGroup());

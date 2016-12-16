@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             var votableRevisions = UnitOfWork.GetRepository<ChangeProposal>()
                 .Get()
-                .Where(changeProposal => changeProposal.SubmittedTo().Id == votingPeriod.Meeting.Group.Id &&
+                .Where(changeProposal => changeProposal.Group.Id == votingPeriod.Meeting.Group.Id &&
                         changeProposal.CurrentSection() != null &&
                         changeProposal.CurrentSection().VoteFrom)
                 .Select(changeProposal => changeProposal.GetLatestPublishedRevision())

@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets the Change Proposal currently being constructed.
         /// </summary>
-        private ChangeProposal ChangeProposal => Document as ChangeProposal;
+        private ChangeProposal ChangeProposal => BaseDocument as ChangeProposal;
 
         /// <summary>
         /// Gets the existing view model to construct with.
@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <returns>Builder with the <see cref="Domain.Models.ChangeProposal"/> set to construct from.</returns>
         public UpdateChangeProposalDetailsViewModelBuilder WithChangeProposal(ChangeProposal changeProposal)
         {
-            Document = changeProposal;
+            BaseDocument = changeProposal;
             return this;
         }
 
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             {
                 throw new BuilderException(
                     $"The document is of type {ChangeProposal.PaperType}. " +
-                    $"Only document types of type {nameof(PaperType.ChangeProposal)} are accepted.", nameof(Document.PaperType));
+                    $"Only document types of type {nameof(PaperType.ChangeProposal)} are accepted.", nameof(BaseDocument.PaperType));
             }
         }
 
@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         {
             var configurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
                 .Get()
-                .Where(configurationItem => configurationItem.Group.Id == ChangeProposal.SubmittedTo().Id);
+                .Where(configurationItem => configurationItem.Group.Id == ChangeProposal.Group.Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),

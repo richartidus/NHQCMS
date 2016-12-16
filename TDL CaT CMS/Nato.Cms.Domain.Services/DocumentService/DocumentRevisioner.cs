@@ -34,6 +34,70 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Create a new <see cref="Document"/> revision, based on the type of document.
+        /// </summary>
+        /// <param name="document">Document to create a <see cref="Revision"/> for.</param>
+        /// <param name="classification">Classification to create the <see cref="Revision"/> with.</param>
+        /// <param name="releasability">The releasability of the new revision.</param>
+        /// <param name="author">The creator of the new revision.</param>
+        public void NewRevision(Document document, Classification classification, Releasability releasability, CmsUser author)
+        {
+            if (document is GeneralDocument)
+            {
+                var generalDocument = document as GeneralDocument;
+                NewGeneralDocumentRevision(generalDocument, classification, releasability, author);
+            }
+            else if (document is CapabilityTeamDocument)
+            {
+                var capabilityDocument = document as CapabilityTeamDocument;
+                NewMeetingDocumentRevision(capabilityDocument, classification, releasability, author);
+            }
+            else
+            {
+                throw new InvalidDocumentTypeException("Document type does not support creation of revisions.");
+            }
+        }
+
+        /// <summary>
+        /// Create a new <see cref="GeneralDocument"/> revision.
+        /// </summary>
+        /// <param name="document">Document to create revision for.</param>
+        /// <param name="classification">The classification to create the revision with.</param>
+        /// <param name="releasability">The releasability to create the revision with.</param>
+        /// <param name="author">The creator of the revision.</param>
+        private void NewGeneralDocumentRevision(GeneralDocument document, Classification classification, Releasability releasability, CmsUser author)
+        {
+            var documentRepository = _unitOfWork.GetRepository<Document>();
+            using (var transaction = documentRepository.BeginTransaction())
+            {
+                try
+                {
+                    var newRevision = document.NewRevision(classification, releasability);
+                    documentRepository.Save(document);
+
+                    // Fetch the original published version, so that we can create a new revision draft from it.
+                    var publishedRevision = document.GetLatestPublishedRevision();
+                    var originalFile = publishedRevision.PublishedOriginalFile ?? publishedRevision.PublishedFile;
+                    var originalFileStream = _documentRevisionService.PublishedFileStream(publishedRevision, originalFile, author);
+
+                    // Check in the new version using the original published contents.
+                    _documentRevisionService.DraftCheckIn(newRevision, originalFileStream, originalFile.Type, author, "New revision created.");
+                    _unitOfWork.GetRepository<Revision>().Save(newRevision);
+
+                    // Automatically check out to the author.
+                    _documentRevisionService.DraftCheckOut(newRevision, author);
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
         /// Creates a new revision of a document at the document groups current meeting.
         /// </summary>
         /// <param name="document">The document to work against.</param>
@@ -41,14 +105,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="releasability">The releasability of the new revision.</param>
         /// <param name="author">The creator of the new revision.</param>
         /// <exception cref="CannotReviseDocumentException">Thrown if the document cannot be revised.</exception>
-        public void NewRevisionAtCurrentMeeting(
+        private void NewMeetingDocumentRevision(
             CapabilityTeamDocument document,
             Classification classification,
             Releasability releasability,
             CmsUser author)
         {
             var currentMeeting = GetCurrentMeeting(document);
-            document.CheckIsRevisable(currentMeeting);
+            document.CheckIsRevisable();
 
             var documentRepository = _unitOfWork.GetRepository<Document>();
             using (var transaction = documentRepository.BeginTransaction())
@@ -86,9 +150,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="document">The document to work against.</param>
         /// <returns>The current meeting for the documents group.</returns>
         /// <exception cref="CannotReviseDocumentException">Thrown if the group does not exist.</exception>
-        private Meeting GetCurrentMeeting(CapabilityTeamDocument document)
+        private Meeting GetCurrentMeeting(Document document)
         {
-            var documentGroup = document.SubmittedTo();
+            var documentGroup = document.Group;
 
             try
             {

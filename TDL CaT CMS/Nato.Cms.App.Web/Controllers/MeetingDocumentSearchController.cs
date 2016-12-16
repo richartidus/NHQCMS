@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -14,36 +13,34 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for searching of documents
     /// </summary>
-    public class DocumentSearchController : SearchControllerBase<PaperSearchViewModel, PaperSearchHitViewModel, Paper>
+    public class MeetingDocumentSearchController : SearchControllerBase<DocumentSearchViewModel, DocumentSearchHitViewModel, Paper>
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="MeetingDocumentSearchController"/> class.
         /// </summary>
         /// <param name="logger">Logger the controller will use.</param>
         /// <param name="unitOfWork">Unit of work controller will use</param>
-        public DocumentSearchController(
+        public MeetingDocumentSearchController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
         }
 
+        /// <summary>
+        /// Gets the name of the main view for searching.
+        /// </summary>
         protected override string MainSearchViewName
         {
-            get { return "Papers"; }
+            get { return "MeetingDocuments"; }
         }
 
+        /// <summary>
+        /// Gets the name of the main reults view of a search operation.
+        /// </summary>
         protected override string ResultsParialViewName
         {
-            get { return "_PaperResultsPartial"; }
-        }
-
-        [GroupSideBar("id", ResolverIdSource.GroupId)]
-        public ViewResult NHQC3SSearch(int id)
-        {
-            var imsDocuments = GetRepository<ImsDocument>().Get().Where(ims => ims.GetPublishedRevisions().Any());
-
-            return View(imsDocuments);
+            get { return "_MeetingDocumentsPartial"; }
         }
 
         /// <summary>
@@ -56,31 +53,22 @@ namespace Nato.Cms.App.Web.Controllers
             RequireCurrentUserHasGroupPermission(group, Permission.DocumentsSearch);
         }
 
+        /// <summary>
+        /// Populate the view model's specific properties.
+        /// </summary>
         protected override void PopulateConcreteViewModelSpecificProperties()
         {
             PopulateDocumentTypesSelectList();
         }
 
         /// <summary>
-        /// Populates the document types select list
-        /// </summary>
-        private void PopulateDocumentTypesSelectList()
-        {
-            ViewModel.Types =
-                new SelectList(
-                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)),
-                    "Id",
-                    "Name");
-        }
-
-        /// <summary>
         /// Converts paper domain model into paper search view model
         /// </summary>
-        /// <param name="paper"></param>
-        /// <returns></returns>
-        protected override PaperSearchHitViewModel ConvertToSearchHitViewModel(Paper paper)
+        /// <param name="paper">Paper to convert into a view model.</param>
+        /// <returns>View model, constructed from a <see cref="Paper"/>.</returns>
+        protected override DocumentSearchHitViewModel ConvertToSearchHitViewModel(Paper paper)
         {
-            return new PaperSearchHitViewModel()
+            return new DocumentSearchHitViewModel()
             {
                 Id = paper.Id,
                 DocumentNumber = paper.DocumentNumber,
@@ -97,8 +85,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Builds specification to search for papers in database
+        /// Builds specification to search for papers in database.
         /// </summary>
+        /// <param name="specificationBuilder">The builder to add specification to.</param>
         protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Paper> specificationBuilder)
         {
             if (ViewModel.TypeId != null)
@@ -107,6 +96,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        /// <summary>
+        /// Sort the results provided.
+        /// </summary>
+        /// <param name="results">Results to sort.</param>
+        /// <returns>Sorted results.</returns>
         protected override IEnumerable<Paper> SortResults(IEnumerable<Paper> results)
         {
             return results;
@@ -115,10 +109,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns properties that should be eager loaded as part of the search
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The properties that should be eager loaded.</returns>
         protected override string GetDocumentPropertiesToEagerLoad()
         {
             return "Revisions";
+        }
+
+        /// <summary>
+        /// Populates the document types select list
+        /// </summary>
+        private void PopulateDocumentTypesSelectList()
+        {
+            ViewModel.Types =
+                new SelectList(
+                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)),
+                    "Id",
+                    "Name");
         }
     }
 }

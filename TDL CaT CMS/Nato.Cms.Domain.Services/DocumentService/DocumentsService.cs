@@ -4,6 +4,8 @@ using System.Linq;
 using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -100,6 +102,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Generates a new <see cref="GeneralDocument"/>.
+        /// </summary>
+        /// <param name="newDocumentDetails">The details of the document to create.</param>
+        /// <param name="sharePointContext">Context to use when communicating to SharePoint.</param>
+        /// <returns>Id of the generated document.</returns>
+        public int GenerateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails, ClientContext sharePointContext)
+        {
+            var targetContentType = GeneralDocumentContentType.ContentTypeId;
+
+            return GenerateNewGeneralDocument(newDocumentDetails, sharePointContext, targetContentType);
+        }
+
+        /// <summary>
         /// Creates a new working paper
         /// </summary>
         /// <param name="newDocumentDetails">Details of the document</param>
@@ -177,6 +192,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Create a new General Document.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the new General Document.</param>
+        /// <returns>Id of the new document.</returns>
+        public int CreateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails)
+        {
+            var generalDocumentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
+            var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
+
+            GetRepository<GeneralDocument>().Save(generalDocument);
+
+            return generalDocument.Id;
+        }
+
+        /// <summary>
         /// Gets the file extension from a file name.
         /// </summary>
         /// <param name="fileName">File name or path containing the extension to extract.</param>
@@ -206,7 +236,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _documentModel.Author.GetParticipatingEntity(),
                 paperType);
 
-            var informationPaper = new Paper(documentNumber, _documentModel.Author.GetParticipatingEntity(), paperType)
+            var informationPaper = new Paper(documentNumber, _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
             {
                 Title = _documentModel.Title
             };
@@ -215,6 +245,89 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _documentModel.Classification,
                 _documentModel.Releasability);
             return informationPaper;
+        }
+
+        /// <summary>
+        /// Builds a <see cref="GeneralDocument"/> from the details provided.
+        /// </summary>
+        /// <param name="newDocumentDetails">New document details model to construct the <see cref="GeneralDocument"/>.</param>
+        /// <returns>General Document, created from the <see cref="NewGeneralDocumentModel"/></returns>
+        private GeneralDocument BuildGeneralDocumentModel(NewGeneralDocumentModel newDocumentDetails)
+        {
+            var documentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
+            var documentNumber = CreateGeneralDocumentNumber(newDocumentDetails);
+
+            var generalDocument = new GeneralDocument(
+                documentNumber,
+                newDocumentDetails.Author.GetParticipatingEntity(),
+                documentType,
+                newDocumentDetails.DocumentDate,
+                newDocumentDetails.Group,
+                newDocumentDetails.DocumentNumberGenerationType)
+            {
+                Title = newDocumentDetails.Title,
+            };
+
+            ValidateGeneralDocumentNumber(generalDocument);
+
+            generalDocument.NewRevision(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
+            return generalDocument;
+        }
+
+        /// <summary>
+        /// Ensures that the provided <see cref="Document.DocumentNumberBase"/> is unique, and does not exist
+        /// within the database.
+        /// </summary>
+        /// <param name="document">The <see cref="Document"/> to check.</param>
+        /// <typeparam name="T">The <see cref="Document"/> type.</typeparam>
+        private void ValidateDocumentNumberBase<T>(T document)
+            where T : Document
+        {
+            if (string.IsNullOrWhiteSpace(document.DocumentNumberBase))
+            {
+                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"Document Number cannot be empty.");
+            }
+
+            var containsDocumentNumberBase = _unitOfWork.GetRepository<T>()
+                .Get()
+                .Where(doc => doc.DocumentNumberBase == document.DocumentNumberBase)
+                .Any();
+            if (containsDocumentNumberBase)
+            {
+                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A Document with a number of '{document.DocumentNumberBase}' already exists.");
+            }
+        }
+
+        /// <summary>
+        /// Ensures the provided <see cref="GeneralDocument"/> has a valid <see cref="Document.DocumentNumber"/>.
+        /// </summary>
+        /// <param name="generalDocument">General Document Number to validate.</param>
+        private void ValidateGeneralDocumentNumber(GeneralDocument generalDocument)
+        {
+            if (generalDocument.DocumentNumberGenerationType == DocumentNumberGenerationType.Custom)
+            {
+                ValidateDocumentNumberBase(generalDocument);
+            }
+            else
+            {
+                if (string.IsNullOrWhiteSpace(generalDocument.DocumentNumberBase))
+                {
+                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"General Document Number cannot be empty.");
+                }
+
+                var containsDocumentNumberBase = _unitOfWork.GetRepository<GeneralDocument>()
+                    .Get()
+                    .Where(doc =>
+                        doc.DocumentNumberGenerationType == DocumentNumberGenerationType.Generated &&
+                        doc.DocumentNumberBase == generalDocument.DocumentNumberBase &&
+                        doc.Title == generalDocument.Title)
+                    .Any();
+                if (containsDocumentNumberBase)
+                {
+                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{generalDocument.DocumentNumber}' already exists.");
+                }
+            }
         }
 
         /// <summary>
@@ -233,6 +346,76 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetMeeting(meeting);
 
             return paperNumberGenerator.GetNumber();
+        }
+
+        /// <summary>
+        /// Creates a new document number for a General Document type.
+        /// </summary>
+        /// <param name="documentDetails">The document details used for constructing the new number.</param>
+        /// <returns>Document number.</returns>
+        private string CreateGeneralDocumentNumber(NewGeneralDocumentModel documentDetails)
+        {
+            var documentNumber = string.Empty;
+            if (documentDetails.AutoGenerateDocumentNumber)
+            {
+                var generalDocumentNumberGenerator = new GeneralDocumentNumberGenerator();
+                generalDocumentNumberGenerator
+                    .SetDate(documentDetails.DocumentDate)
+                    .SetDocumentOwner(documentDetails.Author.GetParticipatingEntity())
+                    .SetGroup(documentDetails.Group);
+
+                documentNumber = generalDocumentNumberGenerator.GetNumber();
+            }
+            else
+            {
+                documentNumber = $"DOC-{documentDetails.CustomDocumentNumber}";
+            }
+
+            return documentNumber;
+        }
+
+        /// <summary>
+        /// Generates a new <see cref="GeneralDocument"/> using the details supplied. Will also generate a docment in SharePoint.
+        /// </summary>
+        /// <param name="newDocumentDetails">The details of the new document.</param>
+        /// <param name="sharePointContext">The SharePoint context to use when generating a document.</param>
+        /// <param name="contentTypeId">SharePoint Content type</param>
+        /// <returns>Database ID of the generated paper.</returns>
+        private int GenerateNewGeneralDocument(
+            NewGeneralDocumentModel newDocumentDetails,
+            ClientContext sharePointContext,
+            string contentTypeId)
+        {
+            _documentModel = newDocumentDetails;
+
+            var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
+            var revision = generalDocument.GetUnpublishedRevision();
+
+            var templateCreatorFactory = new TemplateCreatorFactory(
+                sharePointContext,
+                contentTypeId,
+                newDocumentDetails,
+                revision,
+                _imsHeaderLogoService,
+                _groupLogoService);
+
+            var generalDocumentCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
+
+            GetRepository<GeneralDocument>().Save(generalDocument);
+
+            // Create the file in SharePoint.
+            _documentRevisionService.DraftCheckIn(
+                revision,
+                generalDocumentCreator.GenerateStream(),
+                GetFileTypeForTemplateType(newDocumentDetails.TemplateType),
+                newDocumentDetails.Author,
+                "Revision created from template.");
+            GetRepository<Revision>().Save(revision);
+
+            // Automatically check out to the author.
+            _documentRevisionService.DraftCheckOut(revision, newDocumentDetails.Author);
+
+            return generalDocument.Id;
         }
 
         /// <summary>
@@ -364,7 +547,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 changeProposalDetails.Author.GetParticipatingEntity(),
                 changeProposalDetails.ConfigurationItem,
                 changeProposalNumber,
-                changeProposalType);
+                changeProposalType,
+                changeProposalDetails.Meeting.Group);
 
             changeProposal.NewRevision(
                 changeProposalDetails.Meeting,
@@ -457,11 +641,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             string contentTypeId)
         {
-            var group = changeProposal.SubmittedTo();
-
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(),
-                group.CurrentMeeting,
+                changeProposal.Group.CurrentMeeting,
                 classification,
                 releasability,
                 commentSheetType);

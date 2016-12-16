@@ -14,90 +14,78 @@ namespace Nato.Cms.Domain.Models
     public class ChangeProposal : CapabilityTeamDocument
     {
         /// <summary>
-        /// Comment sheets of change proposal
+        /// Initializes a new instance of the <see cref="ChangeProposal"/> class.
         /// </summary>
-        private ICollection<CommentSheet> m_CommentSheets = new List<CommentSheet>();
-
-        /// <summary>
-        /// Movements of the change proposal
-        /// </summary>
-        private ICollection<Movement> m_movements = new List<Movement>();
-
-        /// <summary>
-        /// EF Constructor
-        /// </summary>
-        protected ChangeProposal()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="longNumber"></param>
-        /// <param name="originator"></param>
-        /// <param name="configurationItem"></param>
-        /// <param name="number"></param>
-        /// <param name="type"></param>
-        /// <param name="id"></param>
+        /// <param name="longNumber">The long number of the document.</param>
+        /// <param name="originator">The originator of the document.</param>
+        /// <param name="configurationItem">The configuration item for the document.</param>
+        /// <param name="number">The number of the document.</param>
+        /// <param name="type">The type of the document.</param>
+        /// <param name="group">The group of the document.</param>
+        /// <param name="id">The Id of the document.</param>
         public ChangeProposal(
             string longNumber,
             DocumentOwner originator,
             ConfigurationItem configurationItem,
             int number,
             CapabilityTeamDocumentType type,
+            Group group,
             int id = default(int))
-            : base(longNumber, originator, type, id)
+            : base(longNumber, originator, type, group, id)
         {
             ConfigurationItem = configurationItem;
             Number = number;
         }
 
         /// <summary>
-        /// Used for the title on the multi documents.
+        /// Initializes a new instance of the <see cref="ChangeProposal"/> class.
+        /// </summary>
+        protected ChangeProposal()
+        {
+        }
+
+        /// <summary>
+        /// Gets the title on the multi documents.
         /// </summary>
         public int Number { get; private set; }
 
         /// <summary>
-        /// Change proposed is mandatory for implementation by National and NATO systems
+        /// Gets or sets a value indicating whether the change proposel is mandatory for implementation by National and NATO systems
         /// </summary>
         public bool CoordinatedImplementationRequired { get; set; }
 
         /// <summary>
-        /// When the proposed change would need to be implemented by
+        /// Gets or sets when the proposed change would need to be implemented by
         /// </summary>
         public DateTime? NatoEffectiveDate { get; set; }
 
         /// <summary>
-        /// The edition of the configuration item being targeted
+        /// Gets or sets the edition of the configuration item being targeted
         /// </summary>
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
 
         /// <summary>
-        /// The configuration item the change proposal is being raised against
+        /// Gets the configuration item the change proposal is being raised against
         /// </summary>
         public virtual ConfigurationItem ConfigurationItem { get; private set; }
 
         /// <summary>
-        /// The edition of the configuration item the change proposal was added into
+        /// Gets or sets the edition of the configuration item the change proposal was added into
         /// </summary>
         public virtual ConfigurationItemEdition EditionIncorporatedIn { get; set; }
 
         /// <summary>
-        /// Comment made against the change proposal
+        /// Gets the comment made against the change proposal
         /// </summary>
-        public virtual ICollection<CommentSheet> CommentSheets
-        {
-            get { return m_CommentSheets; }
-            private set { m_CommentSheets = value; }
-        }
+        public virtual ICollection<CommentSheet> CommentSheets { get; private set; } = new List<CommentSheet>();
 
         /// <summary>
-        /// Group this change proposal is in
+        /// Gets or sets the group this change proposal is in
         /// </summary>
         public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
 
         /// <summary>
-        /// Query property which determines if this change proposal is part of a multi document group
+        /// Gets a value indicating whether the change proposal is part of a multi document group
         /// </summary>
         public bool IsMultiDocumentChangeProposal
         {
@@ -105,13 +93,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The movements of this change proposal
+        /// Gets the movements of this change proposal
         /// </summary>
-        public virtual ICollection<Movement> Movements
-        {
-            get { return m_movements; }
-            private set { m_movements = value; }
-        }
+        public virtual ICollection<Movement> Movements { get; private set; } = new List<Movement>();
 
         /// <summary>
         /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
@@ -119,7 +103,7 @@ namespace Nato.Cms.Domain.Models
         public override PaperType PaperType => PaperType.ChangeProposal;
 
         /// <summary>
-        /// The permission a user must have to view a change proposals metadata.
+        /// Gets the permission a user must have to view a change proposals metadata.
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
         {
@@ -127,7 +111,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Permission required to raise a new change proposal revision.
+        /// Gets the permission required to raise a new change proposal revision.
         /// </summary>
         public override Permission NewRevisionPermission
         {
@@ -135,7 +119,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The permission required to check out/in a draft revision.
+        /// Gets the permission required to check out/in a draft revision.
         /// </summary>
         public override Permission CheckOutInDraftPermission
         {
@@ -143,7 +127,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The permission required to view draft revisions.
+        /// Gets the permission required to view draft revisions.
         /// </summary>
         public override Permission ViewDraftPermission
         {
@@ -151,7 +135,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The permission required to view published revisions.
+        /// Gets the permission required to view published revisions.
         /// </summary>
         public override Permission ViewPublishedRevisionPermission
         {
@@ -159,7 +143,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The permission required to request that a document be published.
+        /// Gets the permission required to request that a document be published.
         /// </summary>
         public override Permission RequestPublishPermission
         {
@@ -167,7 +151,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// The permission required to publish or reject a draft revision.
+        /// Gets the permission required to publish or reject a draft revision.
         /// </summary>
         public override Permission PublishRejectPermission
         {
@@ -175,27 +159,18 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Current section change proposal
+        /// Current section change proposal.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The current section for the change proposal.</returns>
         public Section CurrentSection()
         {
-            // code!
             var nonArchivedSectionMovements =
                 Movements.Where(m => m.Archived == false)
                     .OrderByDescending(m => m.MovedTime)
                     .ThenByDescending(m => m.Section.MovementOrder)
                     .Select(m => m.Section);
-            return nonArchivedSectionMovements.FirstOrDefault();
-        }
 
-        /// <summary>
-        /// Conducts additional checks on whether a document can be revised
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision would be raised at</param>
-        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
-        {
-            // TODO: Check in correct section
+            return nonArchivedSectionMovements.FirstOrDefault();
         }
 
         /// <summary>
@@ -254,7 +229,8 @@ namespace Nato.Cms.Domain.Models
                 latestCommentSheet = new CommentSheet(
                     GetNewCommentSheetNumber(documentOwner, meeting),
                     documentOwner,
-                    documentType)
+                    documentType,
+                    Group)
                 {
                     Title = Title
                 };
@@ -322,6 +298,36 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
+        /// </summary>
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public override bool CanStartCollaborationOnDocument(User user)
+        {
+            return Group.IsActive(user)
+                && user.GetParticipatingEntity().Equals(Originator);
+        }
+
+        /// <summary>
+        /// Determines the revision number for a given revision.
+        /// </summary>
+        /// <param name="revisionNumber">Revision number to get document number for.</param>
+        /// <returns>The revision number for a given revision.</returns>
+        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        {
+            return string.Format("{0}-R{1}", DocumentNumberBase, revisionNumber);
+        }
+
+        /// <summary>
+        /// Conducts additional checks on whether a document can be revised
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting revision would be raised at</param>
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            // TODO: Check in correct section
+        }
+
+        /// <summary>
         /// Generates the document number for a new comment sheet (not a comment sheet revision).
         /// </summary>
         /// <param name="originator">The owner raising the comment sheet.</param>
@@ -336,27 +342,6 @@ namespace Nato.Cms.Domain.Models
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;
-        }
-
-        /// <summary>
-        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
-        /// </summary>
-        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
-        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
-        public override bool CanStartCollaborationOnDocument(User user)
-        {
-            return SubmittedTo().IsActive(user)
-                && user.GetParticipatingEntity().Equals(Originator);
-        }
-
-        /// <summary>
-        /// Determines the revision number for a given revision
-        /// </summary>
-        /// <param name="revisionNumber"></param>
-        /// <returns></returns>
-        protected override string GetDocumentNumberForRevision(int revisionNumber)
-        {
-            return string.Format("{0}-R{1}", DocumentNumberBase, revisionNumber);
         }
     }
 }

@@ -59,6 +59,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                     _revisionService,
                     user);
             }
+            else if (document is GeneralDocument)
+            {
+                documentPermissionService = new GeneralDocumentPermissionService(
+                    _permissionChecker,
+                    _revisionService,
+                    user);
+            }
             else if (document is ImsDocument)
             {
                 documentPermissionService = new ImsDocumentPermissionService(

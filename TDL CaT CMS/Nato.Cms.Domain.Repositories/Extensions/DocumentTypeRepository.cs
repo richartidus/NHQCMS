@@ -9,64 +9,69 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class DocumentTypeRepository
     {
         /// <summary>
-        /// Name of the presentation document type in the database
+        /// Name of the presentation document type in the database.
         /// </summary>
         public const string Presentation = "Presentation";
 
         /// <summary>
-        /// Name of the working paper document type in the database
+        /// Name of the working paper document type in the database.
         /// </summary>
         public const string WorkingPaper = "Working Paper";
 
         /// <summary>
-        /// Name of the information paper document type in the database
+        /// Name of the information paper document type in the database.
         /// </summary>
         public const string InformationPaper = "Information Paper";
 
         /// <summary>
-        /// Name of the document document type in the database
+        /// Name of the document document type in the database.
         /// </summary>
-        private const string Document = "Document";
+        public const string GeneralDocument = "General Document";
 
         /// <summary>
-        /// Name of the change proposal document type in the database
+        /// Name of the change proposal document type in the database.
         /// </summary>
-        private const string ChangeProposal = "Change Proposal";
+        public const string ChangeProposal = "Change Proposal";
 
         /// <summary>
-        /// Name of the AC/322 document type in the database
+        /// Name of the AC/322 document type in the database.
         /// </summary>
-        private const string CommentSheet = "Comment Sheet";
+        public const string CommentSheet = "Comment Sheet";
 
         /// <summary>
-        /// Name of the AC/322 document type in the database
+        /// Name of the AC/322 document type in the database.
         /// </summary>
-        private const string Ac322Document = "AC/322";
+        public const string Ac322Document = "AC/322";
 
         /// <summary>
-        /// Name of the IMSTAM document type in the database
+        /// Name of the Action Sheet document type in the database.
         /// </summary>
-        private const string ImstamDocument = "IMSTAM";
+        public const string ActionSheet = "Action Sheet";
 
         /// <summary>
-        /// Name of the NHQC3S document type in the database
+        /// Name of the IMSTAM document type in the database.
         /// </summary>
-        private const string Nhqc3sDocument = "NHQC3S";
+        public const string ImstamDocument = "IMSTAM";
 
         /// <summary>
-        /// Name of the IMSWM document type in the database
+        /// Name of the NHQC3S document type in the database.
         /// </summary>
-        private const string IMSWMDocument = "IMSWM";
+        public const string Nhqc3sDocument = "NHQC3S";
 
         /// <summary>
-        /// Name of the IMSM document type in the database
+        /// Name of the IMSWM document type in the database.
         /// </summary>
-        private const string IMSMDocument = "IMSM";
+        public const string ImswmDocument = "IMSWM";
 
         /// <summary>
-        /// Name of the MCM document type in the database
+        /// Name of the IMSM document type in the database.
         /// </summary>
-        private const string MCMDocument = "MCM";
+        public const string ImsmDocument = "IMSM";
+
+        /// <summary>
+        /// Name of the MCM document type in the database.
+        /// </summary>
+        public const string McmDocument = "MCM";
 
         /// <summary>
         /// Returns the document type for information paper documents
@@ -86,6 +91,16 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static PaperDocumentType GetWorkingPaperType(this GenericRepository<PaperDocumentType> repository)
         {
             return GetDocumentType(repository, WorkingPaper);
+        }
+
+        /// <summary>
+        /// Returns the document type for general documents.
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend.</param>
+        /// <returns>The document type.</returns>
+        public static GeneralDocumentType GetGeneralDocumentType(this GenericRepository<GeneralDocumentType> repository)
+        {
+            return repository.Get(type => type.Name == GeneralDocument).FirstOrDefault();
         }
 
         /// <summary>
@@ -162,7 +177,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetImswmDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == IMSWMDocument).FirstOrDefault();
+            return repository.Get(type => type.Name == ImswmDocument).FirstOrDefault();
         }
 
         /// <summary>
@@ -184,7 +199,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetImsmDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == IMSMDocument).FirstOrDefault();
+            return repository.Get(type => type.Name == ImsmDocument).FirstOrDefault();
         }
 
         /// <summary>
@@ -195,7 +210,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static ImsDocumentType GetMcmDocumentType(
             this GenericRepository<ImsDocumentType> repository)
         {
-            return repository.Get(type => type.Name == MCMDocument).FirstOrDefault();
+            return repository.Get(type => type.Name == McmDocument).FirstOrDefault();
         }
     }
 }

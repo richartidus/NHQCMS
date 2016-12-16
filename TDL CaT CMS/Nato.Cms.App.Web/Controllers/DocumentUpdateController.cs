@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -97,6 +98,47 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 viewModel = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(viewModel).Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="GeneralDocument"/>'s details.
+        /// </summary>
+        /// <param name="viewModel">View model containing post data for the request.</param>
+        /// <returns>View containing the success of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel viewModel)
+        {
+            var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
+            var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(viewModel.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), viewModel);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var generalDocumentUpdateService = new GeneralDocumentMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newGeneralDocument = new UpdateGeneralDocumentDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+                        .WithViewModel(viewModel)
+                        .Build();
+
+                    generalDocumentUpdateService.UpdateMetadata(newGeneralDocument, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    viewModel = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(viewModel).Build();
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 

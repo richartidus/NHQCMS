@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
             var changeProposals = GetRepository<ChangeProposal>()
                 .Get(changeProposal => changeProposal.Originator.Id == participatingEntity)
                 .Where(changeProposal =>
-                    changeProposal.SubmittedTo().Id == Meeting.Group.Id &&
+                    changeProposal.Group.Id == Meeting.Group.Id &&
                     (changeProposal.Revisions.Any(revision => revision.Status.IsDraft()) || changeProposal.CurrentSection().VoteFrom))
                 .Select(changeProposal =>
                 {
@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
             var commentSheets = GetRepository<CommentSheet>()
                 .Get(commentSheet => commentSheet.Originator.Id == participatingEntity)
                 .Where(commentSheet =>
-                    commentSheet.SubmittedTo().Id == Meeting.Group.Id &&
+                    commentSheet.Group.Id == Meeting.Group.Id &&
                     (commentSheet.Revisions.Any(revision => revision.Status.IsDraft())
                     || (commentSheet.ChangeProposal != null && commentSheet.ChangeProposal.CurrentSection().VoteFrom)
                     || (commentSheet.ChangeProposalGroupBase != null &&

@@ -120,15 +120,15 @@ namespace Nato.Cms.Domain.Models
                 var documentHeaderBuilder = new StringBuilder();
 
                 // Add target substructure parent name if there is one (usually a board-level group).
-                if (TargetSubstructure.Parent != null)
+                if (Group.Parent != null)
                 {
                     documentHeaderBuilder
-                        .Append(TargetSubstructure.Parent.GetGroupDocumentName())
+                        .Append(Group.Parent.GetGroupDocumentName())
                         .AppendLine();
                 }
 
                 // Add target substructure name.
-                documentHeaderBuilder.Append(TargetSubstructure.GetGroupDocumentName());
+                documentHeaderBuilder.Append(Group.GetGroupDocumentName());
 
                 // Add capability team name if one is set.
                 if (CapabilityTeam != null)
@@ -198,9 +198,9 @@ namespace Nato.Cms.Domain.Models
         public void SetCapabilityTeam(Group newCapabilityTeam)
         {
             // If a value has been provided, ensure it is a child of TargetSubstructure.
-            if (newCapabilityTeam != null && TargetSubstructure.Children.Contains(newCapabilityTeam) == false)
+            if (newCapabilityTeam != null && Group.Children.Contains(newCapabilityTeam) == false)
             {
-                throw new ParentGroupMismatchException(newCapabilityTeam, TargetSubstructure);
+                throw new ParentGroupMismatchException(newCapabilityTeam, Group);
             }
 
             CapabilityTeam = newCapabilityTeam;

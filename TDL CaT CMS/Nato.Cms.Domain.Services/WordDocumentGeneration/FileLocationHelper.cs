@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                     directory = MeetingZipDirectoryStructure.SubmissionDirectoryPresentations;
                 }
 
-                if (paperType == PaperType.Document)
+                if (paperType == PaperType.GeneralDocument)
                 {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectoryDocuments;
                 }

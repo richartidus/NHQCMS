@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
@@ -17,13 +18,15 @@ namespace Nato.Cms.Domain.Models
         /// <param name="documentNumberBase">The number base of the document.</param>
         /// <param name="originator">Originator of paper.</param>
         /// <param name="type">Type of paper.</param>
+        /// <param name="group">Group of the paper.</param>
         /// <param name="id">Database id of paper.</param>
         public Paper(
             string documentNumberBase,
             DocumentOwner originator,
             PaperDocumentType type,
+            Group group,
             int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+            : base(documentNumberBase, originator, type, group, id)
         {
         }
 
@@ -52,9 +55,6 @@ namespace Nato.Cms.Domain.Models
                         break;
                     case "Information Paper":
                         paperType = PaperType.InformationPaper;
-                        break;
-                    case "Document":
-                        paperType = PaperType.Document;
                         break;
                     case "Presentation":
                         paperType = PaperType.Presentation;
@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
         public override bool CanStartCollaborationOnDocument(User user)
         {
-            return SubmittedTo().IsActive(user)
+            return Group.IsActive(user)
                 && user.GetParticipatingEntity().Equals(Originator);
         }
 
@@ -156,42 +156,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Document number.</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
-            string documentNumber;
-
-            if (PaperType == PaperType.Document)
-            {
-                documentNumber = GetDocumentTypeDocumentNumberForRevision(revisionNumber);
-            }
-            else
-            {
-                documentNumber = GetNumberedTypeDocumentNumberForRevision(revisionNumber);
-            }
-
-            return documentNumber;
-        }
-
-        /// <summary>
-        /// Gets the <see cref="GetDocumentNumberForRevision"/> for a document with a <see cref="Document.Type"/> of document.
-        /// </summary>
-        /// <param name="revisionNumber">Revision number.</param>
-        /// <returns>Document number.</returns>
-        /// <remarks>
-        /// Document type documents do not have a document number, so only use title.
-        /// </remarks>
-        private string GetDocumentTypeDocumentNumberForRevision(int revisionNumber)
-        {
-            string documentNumber;
-
-            if (revisionNumber > 0)
-            {
-                documentNumber = $"R{revisionNumber}-{Title}";
-            }
-            else
-            {
-                documentNumber = Title;
-            }
-
-            return documentNumber;
+            return GetNumberedTypeDocumentNumberForRevision(revisionNumber);
         }
 
         /// <summary>

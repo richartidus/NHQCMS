@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -22,6 +23,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The view name for updating the metadata of a <see cref="ChangeProposal"/>.
         /// </summary>
         private const string PaperUpdateViewName = "~/Views/DocumentMetadataModification/Paper/_UpdatePaperMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="GeneralDocument"/>.
+        /// </summary>
+        private const string GeneralDocumentViewName = "~/Views/DocumentMetadataModification/GeneralDocument/_UpdateGeneralDocumentMetadata.cshtml";
 
         /// <summary>
         /// Unit of work for interaction with the database.
@@ -78,6 +84,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.Presentation:
                     viewName = PaperUpdateViewName;
                     break;
+                case PaperType.GeneralDocument:
+                    viewName = GeneralDocumentViewName;
+                    break;
             }
 
             return viewName;
@@ -108,6 +117,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.Presentation:
                     partialViewToReturn = GetPaperPartialView(document as Paper);
                     break;
+                case PaperType.GeneralDocument:
+                    partialViewToReturn = GetGeneralDocumentView(document as GeneralDocument);
+                    break;
             }
 
             return partialViewToReturn;
@@ -137,6 +149,19 @@ namespace Nato.Cms.App.Web.Models.Documents
             var viewModel = builder.WithPaper(paper).Build();
 
             return new ViewDto(PaperUpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieve the partial view result for a <see cref="GeneralDocument"/>.
+        /// </summary>
+        /// <param name="document">General Document to retrieve partial view for.</param>
+        /// <returns>Partial view result for a <see cref="GeneralDocument"/>.</returns>
+        private ViewDto GetGeneralDocumentView(GeneralDocument document)
+        {
+            var builder = new UpdateGeneralDocumentDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var viewModel = builder.WithGeneralDocument(document).Build();
+
+            return new ViewDto(GeneralDocumentViewName, viewModel);
         }
     }
 }

@@ -11,24 +11,27 @@ namespace Nato.Cms.Domain.Models
     public abstract class CapabilityTeamDocument : Document
     {
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="CapabilityTeamDocument"/> class.
         /// </summary>
         protected CapabilityTeamDocument()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CapabilityTeamDocument"/> class.
         /// </summary>
-        /// <param name="originator">Originator of the document</param>
-        /// <param name="type">Type of document</param>
-        /// <param name="id">Id of the document</param>
+        /// <param name="documentNumberBase">The document number base.</param>
+        /// <param name="originator">Originator of the document.</param>
+        /// <param name="type">Type of document.</param>
+        /// <param name="group">Group of document.</param>
+        /// <param name="id">Id of the document.</param>
         protected CapabilityTeamDocument(
             string documentNumberBase,
             DocumentOwner originator,
             DocumentType type,
+            Group group,
             int id = default(int))
-            : base(documentNumberBase, originator, type, id)
+            : base(documentNumberBase, originator, group, type, id)
         {
         }
 
@@ -36,19 +39,10 @@ namespace Nato.Cms.Domain.Models
         /// Returns the revisions of this document that are publicly available for a given meeting.
         /// </summary>
         /// <param name="meeting">The Meeting object to return Documents for.</param>
-        /// <returns></returns>
+        /// <returns>The revisions of the document that public.</returns>
         public IEnumerable<Revision> GetPublishedRevisions(Meeting meeting)
         {
             return GetPublishedRevisions().Where(revision => revision.Meeting.Id == meeting.Id);
-        }
-
-        /// <summary>
-        /// The capability the document was submitted to
-        /// </summary>
-        /// <returns></returns>
-        public override Group SubmittedTo()
-        {
-            return Revisions.FirstOrDefault().Meeting.Group;
         }
 
         /// <summary>
@@ -85,7 +79,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Check if the document can be revised
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is to be raised at</param>
+        /// <param name="meetingToBeRaisedAt">Meeting the revision is being raised at</param>
         public void CheckIsRevisable(Meeting meetingToBeRaisedAt)
         {
             if (HasDraftOrPending())
@@ -98,10 +92,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Additional checks that a derived class would need to make
+        /// Check if the document can be revised
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
-        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
+        public override void CheckIsRevisable()
+        {
+            CheckIsRevisable(Group.CurrentMeeting);
+        }
 
         /// <summary>
         /// Checks if a user can work with draft documents.
@@ -112,5 +108,11 @@ namespace Nato.Cms.Domain.Models
         {
             return user.GetParticipatingEntity().Id == Originator.Id;
         }
+
+        /// <summary>
+        /// Additional checks that a derived class would need to make
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting revision is being raised at</param>
+        protected abstract void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt);
     }
 }

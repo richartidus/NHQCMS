@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void SetCapabilityTeam_ValidGroup_Stores()
         {
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
-            var validCapabilityTeam = ac322Document.TargetSubstructure.Children.First();
+            var validCapabilityTeam = ac322Document.Group.Children.First();
 
             ac322Document.SetCapabilityTeam(validCapabilityTeam);
 
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Models.Tests
             catch (ParentGroupMismatchException exception)
             {
                 Assert.AreEqual(invalidCapabilityTeam, exception.InvalidChild);
-                Assert.AreEqual(ac322Document.TargetSubstructure, exception.RequiredParent);
+                Assert.AreEqual(ac322Document.Group, exception.RequiredParent);
             }
         }
 

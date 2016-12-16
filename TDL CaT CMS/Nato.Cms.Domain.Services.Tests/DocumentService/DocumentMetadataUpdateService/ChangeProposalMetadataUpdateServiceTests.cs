@@ -136,7 +136,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
             var revision = RevisionModels.GetValidRevision();
             changeProposal.Setup(document => document.Revisions).Returns(new List<Revision>() { revision });
             changeProposal.Setup(document => document.ConfigurationItem).Returns(ConfigurationItemModels.GetValidConfigurationItem());
-            changeProposal.Setup(document => document.SubmittedTo()).Returns(revision.Meeting.Group);
+            changeProposal.Setup(document => document.Group).Returns(revision.Meeting.Group);
             changeProposal.Setup(document => document.Originator).Returns(NationModels.GetValidNation());
 
             try
@@ -291,7 +291,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
                 _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
             var changeProposal = DocumentModels.GetValidChangeProposal();
-            changeProposal.ConfigurationItem.Group = changeProposal.SubmittedTo();
+            changeProposal.ConfigurationItem.Group = changeProposal.Group;
             var revisionToUpdate = changeProposal.GetUnpublishedRevision();
             revisionToUpdate.DraftFile = FileModels.GetValidFile();
 
@@ -318,7 +318,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
                 _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
             var changeProposal = DocumentModels.GetValidChangeProposal();
-            changeProposal.ConfigurationItem.Group = changeProposal.SubmittedTo();
+            changeProposal.ConfigurationItem.Group = changeProposal.Group;
             var revisionToUpdate = changeProposal.GetUnpublishedRevision();
             revisionToUpdate.DraftFile = FileModels.GetValidFile();
 
@@ -343,7 +343,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
                 _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             _documentRevisionService.Setup(service => service.DraftCheckedOut(It.IsAny<Revision>())).Returns(false);
             var changeProposal = DocumentModels.GetValidChangeProposal();
-            changeProposal.ConfigurationItem.Group = changeProposal.SubmittedTo();
+            changeProposal.ConfigurationItem.Group = changeProposal.Group;
             var revisionToUpdate = changeProposal.GetUnpublishedRevision();
             revisionToUpdate.DraftFile = FileModels.GetValidFile();
 

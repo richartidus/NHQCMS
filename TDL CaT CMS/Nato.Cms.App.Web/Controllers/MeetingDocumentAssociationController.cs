@@ -101,6 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetSupportedDocumentAssociationTypesForGroup(int id)
         {
             var supportedTypes = GetDocumentTypesSupportedByGroup()
+                .Where(type => type.RequiresMeeting)
                 .Select(type => new { typeName = type.Name, id = type.Id });
 
             return Json(supportedTypes);

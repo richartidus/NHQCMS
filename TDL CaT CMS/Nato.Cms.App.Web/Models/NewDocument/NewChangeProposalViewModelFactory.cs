@@ -1,8 +1,7 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -12,10 +11,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewChangeProposalViewModelFactory : NewDocumentViewModelFactoryBase<NewChangeProposalViewModel>
     {
         /// <summary>
-        /// Factory that builds a new change proposal view model
+        /// Initializes a new instance of the <see cref="NewChangeProposalViewModelFactory"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work to be used by the factory</param>
-        /// <param name="currentUser">User the view is for</param>
+        /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
+        /// <param name="sourceGroup">The group that the view model is for.</param>
+        /// <param name="currentUser">User the view is for.</param>
         public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
             : base(unitOfWork, currentUser, sourceGroup)
         {
@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Builds the view model that will be used in the generate change proposal view
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Constructed view model.</returns>
         public override NewChangeProposalViewModel Build()
         {
             var capabilityTeamViewModelFactory =
@@ -41,7 +41,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Gets a SelectList of configuration items ordered by name.
         /// </summary>
-        /// <param name="groupId">The ID of the group the configuration items belong to.</param>
         /// <returns>SelectList of configuration items ordered by name.</returns>
         protected SelectList GetConfigurationItemsSelectList()
         {

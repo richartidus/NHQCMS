@@ -47,6 +47,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return new StandardImsDocumentViewModelBuilder();
             }
 
+            if (document is GeneralDocument)
+            {
+                return new GeneralDocumentViewModelBuilder();
+            }
+
             throw new NotSupportedException("Supplied document type not supported");
         }
     }

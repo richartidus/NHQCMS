@@ -70,6 +70,7 @@
     <Compile Include="DistributionLists\DistributionList.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Enums\AdditionalRole.cs" />
+    <Compile Include="Enums\DocumentNumberGenerationType.cs" />
     <Compile Include="Exceptions\CannotChangeDocumentNumberException.cs" />
     <Compile Include="Exceptions\InvalidDocumentTypeException.cs" />
     <Compile Include="Exceptions\MissingCapabilityTeamException.cs" />
@@ -77,6 +78,8 @@
     <Compile Include="Exceptions\ParentGroupMismatchException.cs" />
     <Compile Include="Extensions\AdditionalRoleExtensions.cs" />
     <Compile Include="Extensions\AccountRoleExtensions.cs" />
+    <Compile Include="GeneralDocument.cs" />
+    <Compile Include="GeneralDocumentType.cs" />
     <Compile Include="Interfaces\IDocument.cs" />
     <Compile Include="Interfaces\IPositionalEntity.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionComment.cs" />

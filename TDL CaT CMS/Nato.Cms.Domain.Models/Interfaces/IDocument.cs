@@ -15,6 +15,11 @@ namespace Nato.Cms.Domain.Models.Interfaces
         DocumentOwner Originator { get; }
 
         /// <summary>
+        /// Gets the group of the document.
+        /// </summary>
+        Group Group { get; }
+
+        /// <summary>
         /// Gets or sets the title of the document.
         /// </summary>
         string Title { get; set; }
@@ -114,12 +119,6 @@ namespace Nato.Cms.Domain.Models.Interfaces
         /// Gets the SharePoint Content Type for this type of document.
         /// </summary>
         string SharePointContentTypeId { get; }
-
-        /// <summary>
-        /// Group the document was submitted to.
-        /// </summary>
-        /// <returns>The group the document was submitted to.</returns>
-        Group SubmittedTo();
 
         /// <summary>
         /// Returns the revisions of this document that are publicly available.

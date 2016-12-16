@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -31,19 +31,22 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="Document"/> class.
         /// </summary>
-        /// <param name="documentNumberBase">Immutable part of the document number</param>
-        /// <param name="originator">Originator of the document</param>
-        /// <param name="type">Type of document</param>
-        /// <param name="id">Id of the document</param>
+        /// <param name="documentNumberBase">Immutable part of the document number.</param>
+        /// <param name="originator">Originator of the document.</param>
+        /// <param name="group">Group of the document.</param>
+        /// <param name="type">Type of document.</param>
+        /// <param name="id">Id of the document.</param>
         protected Document(
             string documentNumberBase,
             DocumentOwner originator,
+            Group group,
             DocumentType type,
             int id = default(int))
             : base(id)
         {
             Originator = originator;
             Type = type;
+            Group = group;
             DocumentNumberBase = documentNumberBase;
         }
 
@@ -56,6 +59,11 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the title of the document
         /// </summary>
         public string Title { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Group of the document.
+        /// </summary>
+        public virtual Group Group { get; protected set; }
 
         /// <summary>
         /// Gets the identifying number for the document
@@ -215,7 +223,7 @@ namespace Nato.Cms.Domain.Models
                         contentType = CommentSheetContentType.CONTENT_TYPE_ID;
                         break;
                     case "Document":
-                        contentType = DocumentPaperContentType.CONTENT_TYPE_ID;
+                        contentType = GeneralDocumentContentType.ContentTypeId;
                         break;
                     case "Presentation":
                         contentType = PresentationContentType.CONTENT_TYPE_ID;
@@ -230,10 +238,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Group the document was submitted to.
+        /// Check if the document can be revised.
         /// </summary>
-        /// <returns>The group the document was submitted to.</returns>
-        public abstract Group SubmittedTo();
+        public abstract void CheckIsRevisable();
 
         /// <summary>
         /// Returns the revisions of this document that are publicly available.

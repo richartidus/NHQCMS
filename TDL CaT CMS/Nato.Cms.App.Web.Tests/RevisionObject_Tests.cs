@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>A <see cref="Revision"/> object set up with the global variables.</returns>
         private static Revision GetARevisionObject()
         {
-            var testDocument = new Paper("Test Document", null, null, 0);
+            var testDocument = new Paper("Test Document", null, null, GroupModels.GetValidGroup(), 0);
 
             var revisionNumber = 8123;
             var meetingStart = new DateTime(1999, 12, 20);

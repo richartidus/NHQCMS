@@ -224,7 +224,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             return string.Format(
                 "{0} / {1}",
-                _unpublishedRevision.Document.SubmittedTo().Name,
+                _unpublishedRevision.Document.Group.Name,
                 _creatingUser.GetParticipatingEntity().Name);
         }
 
@@ -321,7 +321,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             // The name of the shape that contains the Group Logo.
             const string groupLogoShapeName = "Group Logo";
 
-            var groupSubmittedTo = _unpublishedRevision.Document.SubmittedTo();
+            var groupSubmittedTo = _unpublishedRevision.Document.Group;
             var logoStream = _groupLogoService.GetGroupLogoStream(groupSubmittedTo);
 
             var groupLogoShape = slideMaster.GetShapeByName(groupLogoShapeName);

@@ -1,12 +1,15 @@
 ﻿using System;
 using System.IO;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.CapabilityTeam;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.GeneralDocument;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using File = Microsoft.SharePoint.Client.File;
+using GeneralDoc = Nato.Cms.Domain.Models.GeneralDocument;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
@@ -18,14 +21,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// <summary>
         /// The revision containing metadata to update.
         /// </summary>
-        private readonly Revision m_revision;
+        private readonly Revision _revision;
 
-        private readonly File m_sharePointFile;
+        /// <summary>
+        /// The SharePoint file to use for updating.
+        /// </summary>
+        private readonly File _sharePointFile;
 
         /// <summary>
         /// The OpenXML document containing metadata to update.
         /// </summary>
-        private readonly Stream m_stream;
+        private readonly Stream _stream;
 
         /// <summary>
         /// Service to use when working with files for <see cref="ImsHeaderLogo"/>s.
@@ -33,15 +39,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         /// <summary>
-        /// Creates a new MetadataSync factory using the passed objects.
+        /// Initializes a new instance of the <see cref="WordprocessingMetadataSyncFactory"/> class.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
+        /// <param name="stream">The stream using to update.</param>
+        /// <param name="sharePointFile">The SharePoint file to use for updating.</param>
         /// <param name="imsHeaderLogoFileService">Service to use when working with files for <see cref="ImsHeaderLogo"/>s.</param>
         public WordprocessingMetadataSyncFactory(Revision revision, Stream stream, File sharePointFile, IImsHeaderLogoFileService imsHeaderLogoFileService)
         {
-            m_revision = revision;
-            m_stream = stream;
-            m_sharePointFile = sharePointFile;
+            _revision = revision;
+            _stream = stream;
+            _sharePointFile = sharePointFile;
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
         }
 
@@ -53,11 +61,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var metadataSync = default(IMetadataSync);
 
-            if (m_revision.Document is CapabilityTeamDocument)
+            if (_revision.Document is CapabilityTeamDocument)
             {
                 metadataSync = GetCapabilityTeamMetadataSync();
             }
-            else if (m_revision.Document is ImsDocument)
+            else if (_revision.Document is GeneralDoc)
+            {
+                metadataSync = GetGeneralDocumentMetadataSync();
+            }
+            else if (_revision.Document is ImsDocument)
             {
                 metadataSync = GetImsMetadataSync();
             }
@@ -77,39 +89,39 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var imsMetadataSync = default(IMetadataSync);
 
-            if (m_revision.Document is Ac322Document)
+            if (_revision.Document is Ac322Document)
             {
                 imsMetadataSync = GetAc322MetadataSync();
             }
-            else if (m_revision.Document is ImstamDocument)
+            else if (_revision.Document is ImstamDocument)
             {
                 imsMetadataSync = new ImstamMetadataSync(
-                    m_revision,
-                    new ImstamOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new ImstamOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
-            else if (m_revision.Document is Nhqc3sDocument)
+            else if (_revision.Document is Nhqc3sDocument)
             {
                 imsMetadataSync = new Nhqc3sMetadataSync(
-                    m_revision,
-                    new Nhqc3sOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new Nhqc3sOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
-            else if (m_revision.Document is ImswmDocument)
+            else if (_revision.Document is ImswmDocument)
             {
                 imsMetadataSync = new ImswmMetadataSync(
-                    m_revision,
-                    new ImswmOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new ImswmOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
-            else if (m_revision.Document is ImsmDocument)
+            else if (_revision.Document is ImsmDocument)
             {
                 imsMetadataSync = new ImsmMetadataSync(
-                    m_revision,
-                    new ImsmOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new ImsmOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
-            else if (m_revision.Document is McmDocument)
+            else if (_revision.Document is McmDocument)
             {
                 imsMetadataSync = new McmMetadataSync(
-                    m_revision,
-                    new McmOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new McmOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
             else
             {
@@ -128,7 +140,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var ac322MetadataSync = default(IMetadataSync);
 
-            var ac322Document = m_revision.Document as Ac322Document;
+            var ac322Document = _revision.Document as Ac322Document;
             if (ac322Document == null)
             {
                 throw new InvalidCastException("Document is not an AC/322 document.");
@@ -137,18 +149,29 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
             if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
             {
                 ac322MetadataSync = new ActionSheetMetadataSync(
-                    m_revision,
-                    new ActionSheetOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new ActionSheetOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
             else
             {
                 ac322MetadataSync = new Ac322MetadataSync(
-                    m_revision,
-                    new Ac322OpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile),
+                    _revision,
+                    new Ac322OpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile),
                     _imsHeaderLogoFileService);
             }
 
             return ac322MetadataSync;
+        }
+
+        /// <summary>
+        /// Retrieve the metadata sync for a <see cref="GeneralDoc"/>.
+        /// </summary>
+        /// <returns><see cref="GeneralDoc"/> metadata sync type.</returns>
+        private IMetadataSync GetGeneralDocumentMetadataSync()
+        {
+            return new GeneralDocumentMetadataSync(
+                _revision,
+                new GeneralDocumentOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
         }
 
         /// <summary>
@@ -159,18 +182,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         {
             var capabilityTeamMetadataSync = default(IMetadataSync);
 
-            if (m_revision.Document is ChangeProposal)
+            if (_revision.Document is ChangeProposal)
             {
                 capabilityTeamMetadataSync = new ChangeProposalMetadataSync(
-                    m_revision,
-                    new ChangeProposalOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new ChangeProposalOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
-            else if (m_revision.Document is CapabilityTeamDocument)
+            else if (_revision.Document is CapabilityTeamDocument)
             {
                 capabilityTeamMetadataSync = new CapabilityTeamMetadataSync
                     <CapabilityTeamOpenXmlWordprocessingMetadataHandler>(
-                    m_revision,
-                    new CapabilityTeamOpenXmlWordprocessingMetadataHandler(m_stream, m_sharePointFile));
+                    _revision,
+                    new CapabilityTeamOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
             }
             else
             {
