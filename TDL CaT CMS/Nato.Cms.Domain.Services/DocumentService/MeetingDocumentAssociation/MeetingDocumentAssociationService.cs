@@ -136,13 +136,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             switch (documentDetails.PaperDocumentType.Name)
             {
                 case DocumentTypeRepository.WorkingPaper:
-                    id = _documentService.CreateNewWorkingPaper(documentDetails);
-                    break;
                 case DocumentTypeRepository.InformationPaper:
-                    id = _documentService.CreateNewInformationPaper(documentDetails);
-                    break;
                 case DocumentTypeRepository.Presentation:
-                    id = _documentService.CreateNewPresentation(documentDetails);
+                    id = _documentService.AssociatePaper(documentDetails);
                     break;
                 default:
                     throw new InvalidDocumentTypeException("Document type is not a Paper.");
