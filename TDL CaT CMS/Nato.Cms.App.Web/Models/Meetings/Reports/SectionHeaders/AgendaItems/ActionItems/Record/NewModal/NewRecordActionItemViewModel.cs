@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets the database ID of the <see cref="RecordAction"/> to raise the item against.
         /// </summary>
         [Required]
-        [DisplayName("Action")]
+        [DisplayName("Associate with Action")]
         public int RecordActionId { get; set; }
 
         /// <summary>

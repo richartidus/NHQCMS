@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets or sets the associated <see cref="RecordAction"/>'s description.
         /// </summary>
-        [Display(Name = "Action")]
+        [Display(Name = "Associated with Action")]
         public string RecordActionDescription { get; set; }
 
         /// <summary>
