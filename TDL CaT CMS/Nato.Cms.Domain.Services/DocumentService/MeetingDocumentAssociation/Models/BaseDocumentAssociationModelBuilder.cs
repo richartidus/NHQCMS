@@ -65,6 +65,38 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         protected HttpPostedFileBase File { get; set; }
 
         /// <summary>
+        /// Gets or sets the sequence number.
+        /// </summary>
+        protected int? SequenceNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the sequence number should be automatically generated.
+        /// </summary>
+        protected bool AutoGenerateNumber { get; set; }
+
+        /// <summary>
+        /// Associates the sequence number.
+        /// </summary>
+        /// <param name="sequenceNumber">The sequence number that is being associated.</param>
+        /// <returns>Builder with the sequence number set.</returns>
+        public TBuilder WithSequenceNumber(int? sequenceNumber)
+        {
+            SequenceNumber = sequenceNumber;
+            return this as TBuilder;
+        }
+
+        /// <summary>
+        /// Associates whether to automatically generate the sequence number.
+        /// </summary>
+        /// <param name="autoGenerateNumber">The sequence number that is being associated.</param>
+        /// <returns>Builder with the sequence number set.</returns>
+        public TBuilder WithAutoGenerateNumber(bool autoGenerateNumber)
+        {
+            AutoGenerateNumber = autoGenerateNumber;
+            return this as TBuilder;
+        }
+
+        /// <summary>
         /// Associates the Id of the <see cref="Domain.Models.Group"/>.
         /// </summary>
         /// <param name="groupId">Id of the <see cref="Domain.Models.Group"/>.</param>

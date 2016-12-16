@@ -47,7 +47,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
                 Meeting = Meeting,
                 Title = Title,
                 UploadedFile = File,
-                PaperDocumentType = _paperDocumentType
+                PaperDocumentType = _paperDocumentType,
+                AutoGenerateSequenceNumber = AutoGenerateNumber,
+                SelectedSequenceNumber = SequenceNumber
             };
 
             return paperModel;

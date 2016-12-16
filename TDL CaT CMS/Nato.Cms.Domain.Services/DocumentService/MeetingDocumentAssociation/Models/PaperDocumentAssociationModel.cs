@@ -18,5 +18,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         /// Gets or sets the type of the file.
         /// </summary>
         public PaperDocumentType PaperDocumentType { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the sequence number should be automatically generated.
+        /// </summary>
+        public bool AutoGenerateSequenceNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected sequence number if the <see cref="AutoGenerateSequenceNumber"/> is set to true.
+        /// </summary>
+        public int? SelectedSequenceNumber { get; set; }
     }
 }
