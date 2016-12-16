@@ -50,7 +50,7 @@
     <div class="col-sm-9">
         <label class="radio-inline">@Html.RadioButtonFor(model => model.AutoGenerateSequenceNumber, true, new { id = "automatic-option", @class = "auto-generate-number-option" })Automatic</label>
         <label class="radio-inline">@Html.RadioButtonFor(model => model.AutoGenerateSequenceNumber, false, new { id = "custom-option", @class = "auto-generate-number-option" })Custom Sequence Number</label>
-        @Html.ValidationMessageFor(model => model.CreateTemplate)
+        @Html.ValidationMessageFor(model => model.AutoGenerateSequenceNumber)
     </div>
 </div>
 
@@ -66,7 +66,7 @@
     @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
         <p class="form-control-static">
-            <span id="DocumentNumberPrefix"></span><span id="DocumentNumberTitle"></span>
+            <span id="DocumentNumberPrefix"></span><span id="DocumentSequenceNumber"></span><span id="DocumentNumberTitle"></span>
         </p>
     </div>
 </div>
@@ -109,7 +109,8 @@
             originatorsChoiceModal: $("#@Html.IdFor(model => model.OriginatorsChoice)-modal"),
             paperDocumentTypeId: '@Model.PaperDocumentTypeId',
             sequenceNumberInput: $("#@Html.IdFor(model => model.SelectedSequenceNumber)"),
-            sequenceGenerationTypeInput: $(".auto-generate-number-option")
+            sequenceGenerationTypeInput: $(".auto-generate-number-option"),
+            sequenceTitleInput: $("#DocumentSequenceNumber"),
         };
 
         paperAssociation.init();
