@@ -36,5 +36,17 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         [DataType(DataType.Upload)]
         [DisplayName("Document File")]
         public HttpPostedFileBase UploadedFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the sequence number for the <see cref="Document.DocumentNumber"/>
+        /// should be automatically generated.
+        /// </summary>
+        public bool AutoGenerateSequenceNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected sequence number, if the <see cref="AutoGenerateSequenceNumber"/>
+        /// has been provided true.
+        /// </summary>
+        public int SelectedSequenceNumber { get; set; }
     }
 }
