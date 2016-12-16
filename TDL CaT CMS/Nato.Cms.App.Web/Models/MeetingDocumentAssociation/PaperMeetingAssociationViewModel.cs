@@ -50,6 +50,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// </summary>
         [Range(1, 999)]
         [DisplayName("Sequence Number")]
-        public int SelectedSequenceNumber { get; set; }
+        public int? SelectedSequenceNumber { get; set; }
     }
 }
