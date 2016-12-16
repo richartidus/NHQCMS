@@ -46,6 +46,23 @@
 </div>
 
 <div class="form-group">
+    @Html.LabelFor(model => model.AutoGenerateSequenceNumber, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
+        <label class="radio-inline">@Html.RadioButtonFor(model => model.AutoGenerateSequenceNumber, true, new { id = "automatic-option", @class = "auto-generate-number-option" })Automatic</label>
+        <label class="radio-inline">@Html.RadioButtonFor(model => model.AutoGenerateSequenceNumber, false, new { id = "custom-option", @class = "auto-generate-number-option" })Custom Sequence Number</label>
+        @Html.ValidationMessageFor(model => model.CreateTemplate)
+    </div>
+</div>
+
+<div class="form-group hide">
+    @Html.LabelFor(model => model.SelectedSequenceNumber, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
+        @Html.TextBoxFor(model => model.SelectedSequenceNumber, new { @type = "number", min = "1", max = "999", @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.SelectedSequenceNumber)
+    </div>
+</div>
+
+<div class="form-group">
     @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
         <p class="form-control-static">
@@ -90,7 +107,9 @@
             meetingInput: $("#@Html.IdFor(model => model.MeetingId)"),
             originatorsChoiceReleasability: @Model.OriginatorsChoiceReleasability.Id,
             originatorsChoiceModal: $("#@Html.IdFor(model => model.OriginatorsChoice)-modal"),
-            paperDocumentTypeId: '@Model.PaperDocumentTypeId'
+            paperDocumentTypeId: '@Model.PaperDocumentTypeId',
+            sequenceNumberInput: $("#@Html.IdFor(model => model.SelectedSequenceNumber)"),
+            sequenceGenerationTypeInput: $(".auto-generate-number-option")
         };
 
         paperAssociation.init();
