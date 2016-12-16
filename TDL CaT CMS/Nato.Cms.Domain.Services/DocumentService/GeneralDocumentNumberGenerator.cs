@@ -21,11 +21,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private DateTimeOffset _date;
 
         /// <summary>
-        /// The title that is used to generate the new document number.
-        /// </summary>
-        private string _title;
-
-        /// <summary>
         /// The participating entity of the user who is generating the number.
         /// </summary>
         private DocumentOwner _participatingEntity;
@@ -64,31 +59,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Set the title for the generator.
-        /// </summary>
-        /// <param name="title">The title to set.</param>
-        /// <returns>Generator with the title set.</returns>
-        public GeneralDocumentNumberGenerator SetTitle(string title)
-        {
-            _title = title;
-            return this;
-        }
-
-        /// <summary>
         /// Returns the next available document number.
         /// </summary>
         /// <returns>The next available document number.</returns>
         public string GetNumber()
         {
             Validate();
-            var documentNumber = $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date.ToString("yyyyMMdd")}";
 
-            if (_title != null)
-            {
-                documentNumber = $"{documentNumber}-{_title}";
-            }
-
-            return documentNumber;
+            return $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date.ToString("yyyyMMdd")}";
         }
 
         /// <summary>
