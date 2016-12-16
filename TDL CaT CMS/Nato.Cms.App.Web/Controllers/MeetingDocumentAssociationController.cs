@@ -226,6 +226,8 @@ namespace Nato.Cms.App.Web.Controllers
                     .WithTitle(viewModel.Title)
                     .WithFile(viewModel.UploadedFile)
                     .WithPaperDocumentTypeId(viewModel.PaperDocumentTypeId)
+                    .WithAutoGenerateNumber(viewModel.AutoGenerateSequenceNumber)
+                    .WithSequenceNumber(viewModel.SelectedSequenceNumber)
                     .Build();
 
                 try
