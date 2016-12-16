@@ -229,11 +229,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
             }
-            catch (InvalidFileTypeException)
+            catch (InvalidFileTypeException exception)
             {
                 AddErrorToModelState<CheckInViewModel>(
                     viewModel => viewModel.UploadedFile,
-                    "Uploaded file is in an invalid format.");
+                    exception.Message);
                 result = View("CheckIn", model);
             }
             catch (UnauthorizedAccessException exception)

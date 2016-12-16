@@ -479,7 +479,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Check the file type is expected.
             if (revision.DraftFile.Type != fileType)
             {
-                throw new InvalidFileTypeException($"File type expected: {revision.DraftFile.Type.Extension}");
+                throw new InvalidFileTypeException($"Not expected file type (Expected: .{revision.DraftFile.Type.Extension})");
             }
 
             // Update the draft file.
