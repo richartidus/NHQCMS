@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
     /// <summary>
     /// Update service for updating the metadata for a <see cref="GeneralDocument"/> entity.
     /// </summary>
-    public class GeneralDocumentMetadataUpdateService : CapabilityTeamMetadataUpdateService<GeneralDocument>
+    public class GeneralDocumentMetadataUpdateService : DocumentMetadataUpdateService<GeneralDocument>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GeneralDocumentMetadataUpdateService"/> class.

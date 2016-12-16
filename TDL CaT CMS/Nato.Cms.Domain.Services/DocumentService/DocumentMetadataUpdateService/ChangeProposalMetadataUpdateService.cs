@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
     /// <summary>
     /// Service for updating the metadata for a <see cref="ChangeProposal"/>.
     /// </summary>
-    public class ChangeProposalMetadataUpdateService : CapabilityTeamMetadataUpdateService<ChangeProposal>
+    public class ChangeProposalMetadataUpdateService : DocumentMetadataUpdateService<ChangeProposal>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalMetadataUpdateService"/> class.
