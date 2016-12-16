@@ -41,12 +41,15 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// Gets or sets a value indicating whether the sequence number for the <see cref="Document.DocumentNumber"/>
         /// should be automatically generated.
         /// </summary>
+        [Display(Name = "Sequence Number Type")]
         public bool AutoGenerateSequenceNumber { get; set; }
 
         /// <summary>
         /// Gets or sets the selected sequence number, if the <see cref="AutoGenerateSequenceNumber"/>
         /// has been provided true.
         /// </summary>
+        [Range(1, 999)]
+        [Display(Name = "Sequence Number")]
         public int SelectedSequenceNumber { get; set; }
     }
 }

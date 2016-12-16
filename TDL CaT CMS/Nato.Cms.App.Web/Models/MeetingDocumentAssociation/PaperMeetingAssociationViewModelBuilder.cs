@@ -60,6 +60,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.CreateTemplate = false;
             viewModel.PaperDocumentTypeId = PaperType.Id;
             viewModel.AutoGenerateSequenceNumber = true;
+            viewModel.SelectedSequenceNumber = 1;
 
             return viewModel;
         }
