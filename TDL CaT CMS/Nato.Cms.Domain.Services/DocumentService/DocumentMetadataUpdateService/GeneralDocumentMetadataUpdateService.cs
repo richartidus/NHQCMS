@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
 
             var modelErrors = new Dictionary<string, string>();
 
-            ValidateDocumentNumberIsUnique(document, user);
+            ValidateDocumentNumberIsUnique(document, user, modelErrors);
 
             if (modelErrors.Any())
             {
@@ -49,22 +49,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// </summary>
         /// <param name="document">Document to validate that its number is unique.</param>
         /// <param name="user">User that is performing the operation.</param>
-        private void ValidateDocumentNumberIsUnique(GeneralDocument document, User user)
+        /// <param name="modelErrors">Model errors to add to.</param>
+        private void ValidateDocumentNumberIsUnique(GeneralDocument document, User user, Dictionary<string, string> modelErrors)
         {
             if (document.DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
             {
                 var containsDocumentNumberBase = UnitOfWork.GetRepository<GeneralDocument>()
                   .Get()
-                  .Where(doc =>
+                  .Any(doc =>
                       doc.DocumentNumberGenerationType == DocumentNumberGenerationType.Generated &&
                       doc.DocumentNumberBase == document.DocumentNumberBase &&
                       doc.Title == document.Title &&
-                      doc.Id != document.Id)
-                  .Any();
+                      doc.Id != document.Id);
 
                 if (containsDocumentNumberBase)
                 {
-                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{document.DocumentNumber}' already exists.");
+                    modelErrors.Add(nameof(Document.DocumentNumber), $"A General Document with a number of '{document.DocumentNumber}' already exists.");
                 }
             }
         }

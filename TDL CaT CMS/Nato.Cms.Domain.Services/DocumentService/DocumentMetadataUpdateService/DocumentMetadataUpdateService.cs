@@ -107,7 +107,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
             var documentFactory = new DocumentPermissionServiceFactory(UnitOfWork, PermissionChecker, SharePointRevisionService);
             var service = documentFactory.GetServiceForDocument(document, user);
             var canEditMetadata = service.CanEditMetadata(document);
-
             if (canEditMetadata == false)
             {
                 throw new UpdateMetadataPermissionException("User does not have the required permissions to update document metadata.");
