@@ -287,10 +287,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ModelInvalidException(nameof(Document.DocumentNumber), $"Document Number cannot be empty.");
             }
 
-            var containsDocumentNumber = _unitOfWork.GetRepository<GeneralDocument>().Get().Where(generalDoc => generalDoc.DocumentNumber == documentNumber).Any();
+            var containsDocumentNumber = _unitOfWork.GetRepository<Document>().Get().Where(document => document.DocumentNumber == documentNumber).Any();
             if (containsDocumentNumber)
             {
-                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{documentNumber}' already exists.");
+                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A Document with a number of '{documentNumber}' already exists.");
             }
         }
 
