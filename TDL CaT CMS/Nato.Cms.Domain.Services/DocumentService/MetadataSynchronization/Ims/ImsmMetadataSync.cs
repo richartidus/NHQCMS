@@ -1,5 +1,4 @@
-﻿using System;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 
@@ -47,11 +46,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
                 document => document.Addressee,
                 openXml => openXml.Addressee,
                 GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
-
-            SetMetadataProperty(
-                Revision.ApprovedDate ?? DateTime.UtcNow,
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentDate);
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",

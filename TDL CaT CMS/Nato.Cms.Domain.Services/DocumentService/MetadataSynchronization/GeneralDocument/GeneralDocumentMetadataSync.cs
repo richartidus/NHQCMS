@@ -38,11 +38,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Gener
 
             var documentOriginator = Revision.Document.Originator;
 
-            SetMetadataProperty(
-                GeneralDocument.Date.Date,
-                OpenXmlWordprocessingMetadataHandler,
-                openXml => openXml.DocumentDate);
-
             SyncMetadataProperty(
                 Revision,
                 revision => revision.DocumentNumberForRevision,
