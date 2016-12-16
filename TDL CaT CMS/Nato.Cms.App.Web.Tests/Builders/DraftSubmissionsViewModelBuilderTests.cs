@@ -6,11 +6,11 @@ using Moq;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Models.DraftSubmissions;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         }
 
         /// <summary>
-        /// Ensures that the draft submissions for the user are returned for the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property.
+        /// Ensures that the draft submissions for the user are returned for the <see cref="DraftSubmissionsViewModel.YourDraftImsSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_ShowsDraftSubmissions()
@@ -97,16 +97,16 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.YourDraftSubmissions.ToList(), submissions.ToList());
+            CollectionAssert.AreEqual(viewModel.YourDraftImsSubmissions.ToList(), submissions.ToList());
         }
 
         /// <summary>
-        /// Ensures that draft submissions for other users are not returned for the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property.
+        /// Ensures that draft submissions for other users are not returned for the <see cref="DraftSubmissionsViewModel.YourDraftImsSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreNotUser()
         {
-            var user = new User(627);
+            var user = UserModels.GetValidUser(627);
 
             var submissions = new List<ImsDocument>
             {
@@ -122,12 +122,12 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            Assert.IsFalse(viewModel.YourDraftSubmissions.Any());
+            Assert.IsFalse(viewModel.YourDraftImsSubmissions.Any());
         }
 
         /// <summary>
         /// Ensures that draft submissions that are not in the <see cref="RevisionStatus.Draft"/> state are not returned for
-        /// the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property.
+        /// the <see cref="DraftSubmissionsViewModel.YourDraftImsSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreNotInDraft()
@@ -149,11 +149,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            Assert.IsFalse(viewModel.YourDraftSubmissions.Any());
+            Assert.IsFalse(viewModel.YourDraftImsSubmissions.Any());
         }
 
         /// <summary>
-        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property if the
+        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.YourDraftImsSubmissions"/> property if the
         /// revision status is set to <see cref="RevisionStatus.UnderReview"/> status.
         /// </summary>
         [TestMethod]
@@ -176,16 +176,16 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.YourDraftSubmissions.ToList(), submissions.ToList());
+            CollectionAssert.AreEqual(viewModel.YourDraftImsSubmissions.ToList(), submissions.ToList());
         }
 
         /// <summary>
-        /// Ensures that the draft submissions are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// Ensures that the draft submissions are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftImsSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_ShowsDraftOtherSubmissions()
         {
-            var user = new User(610);
+            var user = UserModels.GetValidUser(610);
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -200,11 +200,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.OtherDraftSubmissions.ToList(), submissions.ToList());
+            CollectionAssert.AreEqual(viewModel.OtherDraftImsSubmissions.ToList(), submissions.ToList());
         }
 
         /// <summary>
-        /// Ensures that draft submissions for the current user are not returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// Ensures that draft submissions for the current user are not returned for the <see cref="DraftSubmissionsViewModel.OtherDraftImsSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreUser()
@@ -225,17 +225,17 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            Assert.IsFalse(viewModel.OtherDraftSubmissions.Any());
+            Assert.IsFalse(viewModel.OtherDraftImsSubmissions.Any());
         }
 
         /// <summary>
         /// Ensures that draft submissions that are not in the <see cref="RevisionStatus.Draft"/> state are not returned for
-        /// the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// the <see cref="DraftSubmissionsViewModel.OtherDraftImsSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_DoesNotShowOtherDraftSubmissionsThatAreNotInDraft()
         {
-            var user = new User(610);
+            var user = UserModels.GetValidUser(610);
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -252,17 +252,17 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            Assert.IsFalse(viewModel.YourDraftSubmissions.Any());
+            Assert.IsFalse(viewModel.YourDraftImsSubmissions.Any());
         }
 
         /// <summary>
-        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property if the
+        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftImsSubmissions"/> property if the
         /// revision status is set to <see cref="RevisionStatus.UnderReview"/> status.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_ShowsOtherSubmissionsInUnderReview()
         {
-            var user = new User(610);
+            var user = UserModels.GetValidUser(610);
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -279,7 +279,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithUser(user)
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.OtherDraftSubmissions.ToList(), submissions.ToList());
+            CollectionAssert.AreEqual(viewModel.OtherDraftImsSubmissions.ToList(), submissions.ToList());
         }
 
         /// <summary>
@@ -290,6 +290,10 @@ namespace Nato.Cms.App.Web.Tests.Builders
         private Mock<UnitOfWork> GetMockUnitOfWorkWithSamples(IEnumerable<ImsDocument> samples)
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
+
+            var docRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Document>, Document>();
+            mockUnitOfWork.RegisterMockRepository(docRepo.Object);
+
             var imsRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ImsDocument>, ImsDocument>(samples);
             mockUnitOfWork.RegisterMockRepository(imsRepo.Object);
 

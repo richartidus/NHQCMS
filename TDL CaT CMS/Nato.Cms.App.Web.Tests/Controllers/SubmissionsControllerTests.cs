@@ -10,7 +10,9 @@ using Nato.Cms.App.Web.Models.DraftSubmissions;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -27,10 +29,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var returnValue = new List<User>();
 
-            var user = new User(1234);
-            user.Email = "example@example.com";
-
-            returnValue.Add(user);
+            returnValue.Add(UserModels.GetValidUser(1234));
 
             return returnValue;
         }
@@ -113,6 +112,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             // The unit of work
             var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
+            // Setup mocking for the document repository
+            var docRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Document>, Document>();
+            unitOfWork.RegisterMockRepository(docRepo.Object);
+
             // Setup mocking for the Ims document repository
             var mockImsDocument = new Mock<GenericRepository<ImsDocument>>();
             mockImsDocument.Setup(ims => ims.Get(It.IsAny<bool>()))
@@ -148,7 +151,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var result = controller.DraftSubmissions() as ViewResult;
             var model = result.Model as DraftSubmissionsViewModel;
 
-            Assert.IsTrue(model.YourDraftSubmissions.Where(r => r.Id == 123).Any());
+            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 123).Any());
         }
 
         /// <summary>
@@ -163,7 +166,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var result = controller.DraftSubmissions() as ViewResult;
             var model = result.Model as DraftSubmissionsViewModel;
 
-            Assert.IsTrue(model.YourDraftSubmissions.Where(r => r.Id == 456).Any());
+            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 456).Any());
         }
 
         /// <summary>
@@ -178,7 +181,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var model = result.Model as DraftSubmissionsViewModel;
 
             // Check that document 789 DOES NOT exist in the returned list
-            Assert.IsFalse(model.YourDraftSubmissions.Where(r => r.Id == 789).Any());
+            Assert.IsFalse(model.YourDraftImsSubmissions.Where(r => r.Id == 789).Any());
         }
     }
 }
