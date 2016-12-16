@@ -148,7 +148,9 @@ namespace Nato.Cms.App.Web.Controllers
             var json = new JsonContainer()
             {
                 Success = true,
-                Values = paperNumberGenerator.GetNumber()
+                Values = newNumberRequest.GetFullNumber
+                    ? paperNumberGenerator.GetNumber()
+                    : paperNumberGenerator.GetBaseNumber()
             };
 
             return Json(json, JsonRequestBehavior.AllowGet);
