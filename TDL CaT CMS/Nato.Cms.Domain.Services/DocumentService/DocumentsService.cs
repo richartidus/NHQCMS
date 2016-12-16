@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
@@ -126,6 +127,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
             var paper = BuildDomainModel(workingPaperType);
+            GetRepository<Paper>().Save(paper);
+
+            return paper.Id;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="Paper"/>.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the document.</param>
+        /// <returns>Id of the new paper created</returns>
+        /// <remarks>No SharePoint document is created</remarks>
+        public int AssociatePaper(PaperDocumentAssociationModel newDocumentDetails)
+        {
+            var paper = BuildPaperAssociationDomainModel(newDocumentDetails);
+            ValidateDocumentNumberBase(paper);
+
             GetRepository<Paper>().Save(paper);
 
             return paper.Id;
@@ -248,6 +265,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Builds domain model for a <see cref="Paper"/> that is being associated.
+        /// </summary>
+        /// <param name="documentDetails">The details of the document to construct.</param>
+        /// <returns>New paper.</returns>
+        private Paper BuildPaperAssociationDomainModel(PaperDocumentAssociationModel documentDetails)
+        {
+            var documentNumber = CreatePaperAssociationNumber(documentDetails);
+
+            var informationPaper = new Paper(documentNumber, documentDetails.Author.GetParticipatingEntity(), documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
+            {
+                Title = documentDetails.Title
+            };
+            informationPaper.NewRevision(
+                documentDetails.Meeting,
+                documentDetails.Classification,
+                documentDetails.Releasability);
+            return informationPaper;
+        }
+
+        /// <summary>
         /// Builds a <see cref="GeneralDocument"/> from the details provided.
         /// </summary>
         /// <param name="newDocumentDetails">New document details model to construct the <see cref="GeneralDocument"/>.</param>
@@ -344,6 +381,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
             paperNumberGenerator.SetPaperType(paperType)
                 .SetOriginator(originator)
                 .SetMeeting(meeting);
+
+            return paperNumberGenerator.GetNumber();
+        }
+
+        /// <summary>
+        /// Creates new document number for the specified paper type.
+        /// </summary>
+        /// <param name="details">Details to associate the paper with.</param>
+        /// <returns>Document number</returns>
+        private string CreatePaperAssociationNumber(PaperDocumentAssociationModel details)
+        {
+            var paperNumberGenerator = new PaperNumberGenerator(_unitOfWork);
+
+            paperNumberGenerator.SetPaperType(details.PaperDocumentType)
+                .SetOriginator(details.Author.GetParticipatingEntity())
+                .SetMeeting(details.Meeting)
+                .SetSequenceNumber(details.SelectedSequenceNumber);
 
             return paperNumberGenerator.GetNumber();
         }
