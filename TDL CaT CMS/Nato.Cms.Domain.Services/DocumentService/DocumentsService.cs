@@ -268,14 +268,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Title = newDocumentDetails.Title,
             };
 
-            if (newDocumentDetails.DocumentNumberGenerationType == DocumentNumberGenerationType.Custom)
-            {
-                ValidateDocumentNumberBase(generalDocument.DocumentNumberBase);
-            }
-            else
-            {
-                ValidateGeneralDocumentAutoeGeneratedNumber(generalDocument.DocumentNumberBase, generalDocument.Title);
-            }
+            ValidateGeneralDocumentNumber(generalDocument);
 
             generalDocument.NewRevision(newDocumentDetails.Classification, newDocumentDetails.Releasability);
 
@@ -286,44 +279,50 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Ensures that the provided <see cref="Document.DocumentNumberBase"/> is unique, and does not exist
         /// within the database.
         /// </summary>
-        /// <param name="documentNumberBase">Document number for the <see cref="Document"/>.</param>
-        private void ValidateDocumentNumberBase(string documentNumberBase)
+        /// <param name="document">The <see cref="Document"/> to check.</param>
+        /// <typeparam name="T">The <see cref="Document"/> type.</typeparam>
+        private void ValidateDocumentNumberBase<T>(T document)
+            where T : Document
         {
-            if (string.IsNullOrWhiteSpace(documentNumberBase))
+            if (string.IsNullOrWhiteSpace(document.DocumentNumberBase))
             {
                 throw new ModelInvalidException(nameof(Document.DocumentNumber), $"Document Number cannot be empty.");
             }
 
-            var containsDocumentNumberBase = _unitOfWork.GetRepository<Document>()
+            var containsDocumentNumberBase = _unitOfWork.GetRepository<T>()
                 .Get()
-                .Where(document => document.DocumentNumberBase == documentNumberBase)
+                .Where(doc => doc.DocumentNumberBase == document.DocumentNumberBase)
                 .Any();
             if (containsDocumentNumberBase)
             {
-                throw new ModelInvalidException(nameof(Document.DocumentNumberBase), $"A Document with a number base of '{documentNumberBase}' already exists.");
+                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A Document with a number of '{document.DocumentNumberBase}' already exists.");
             }
         }
 
-        /// <summary>
-        /// Ensures that the provided <see cref="Document.DocumentNumberBase"/> and <see cref="Document.Title"/> is unique, and does not exist
-        /// within the database.
-        /// </summary>
-        /// <param name="documentNumberBase">Document number for the <see cref="GeneralDocument"/>.</param>
-        /// <param name="title">Title for the <see cref="GeneralDocument"/>.</param>
-        private void ValidateGeneralDocumentAutoeGeneratedNumber(string documentNumberBase, string title)
+        private void ValidateGeneralDocumentNumber(GeneralDocument generalDocument)
         {
-            if (string.IsNullOrWhiteSpace(documentNumberBase))
+            if (generalDocument.DocumentNumberGenerationType == DocumentNumberGenerationType.Custom)
             {
-                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"General Document Number cannot be empty.");
+                ValidateDocumentNumberBase(generalDocument);
             }
-
-            var containsDocumentNumberBaseAndTitle = _unitOfWork.GetRepository<Document>()
-                .Get()
-                .Where(document => document.DocumentNumberBase == documentNumberBase && document.Title == title)
-                .Any();
-            if (containsDocumentNumberBaseAndTitle)
+            else
             {
-                throw new ModelInvalidException(nameof(Document.DocumentNumberBase), $"A General Document with a number of '{documentNumberBase}-{title}' already exists.");
+                if (string.IsNullOrWhiteSpace(generalDocument.DocumentNumberBase))
+                {
+                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"General Document Number cannot be empty.");
+                }
+
+                var containsDocumentNumberBase = _unitOfWork.GetRepository<GeneralDocument>()
+                    .Get()
+                    .Where(doc =>
+                        doc.DocumentNumberGenerationType == DocumentNumberGenerationType.Generated &&
+                        doc.DocumentNumberBase == generalDocument.DocumentNumberBase &&
+                        doc.Title == generalDocument.Title)
+                    .Any();
+                if (containsDocumentNumberBase)
+                {
+                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{generalDocument.DocumentNumber}' already exists.");
+                }
             }
         }
 
@@ -365,7 +364,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             else
             {
-                documentNumber = documentDetails.CustomDocumentNumber;
+                documentNumber = $"DOC-{documentDetails.CustomDocumentNumber}";
             }
 
             return documentNumber;

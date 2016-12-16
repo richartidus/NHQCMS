@@ -73,7 +73,10 @@
         <div class="form-group hide">
             @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-3 control-label"})
             <div class="col-sm-9">
-                @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control"})
+                <div class="input-group">
+                    <span class="input-group-addon">DOC-</span>
+                    @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control" })
+                </div>
             </div>
         </div>
 
