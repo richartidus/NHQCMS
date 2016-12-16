@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .Get(
                     changeProposal =>
                         changeProposal.ConfigurationItem.Id == m_configurationItem.Id &&
-                        changeProposal.Revisions.FirstOrDefault().Meeting.Group.Id == Meeting.Group.Id)
+                        changeProposal.Group.Id == Meeting.Group.Id)
                 .OrderByDescending(changeProposal => changeProposal.Number)
                 .FirstOrDefault();
 
