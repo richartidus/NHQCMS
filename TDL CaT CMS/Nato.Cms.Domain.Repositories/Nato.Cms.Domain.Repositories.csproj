@@ -93,33 +93,9 @@
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
     <Compile Include="ITransaction.cs" />
-    <Compile Include="Migrations\201611250013427_Initial.cs" />
-    <Compile Include="Migrations\201611250013427_Initial.Designer.cs">
-      <DependentUpon>201611250013427_Initial.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201611280944422_AddAdditionalRoleToAccount.cs" />
-    <Compile Include="Migrations\201611280944422_AddAdditionalRoleToAccount.Designer.cs">
-      <DependentUpon>201611280944422_AddAdditionalRoleToAccount.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201612071543201_AddInvitedToAc322.cs" />
-    <Compile Include="Migrations\201612071543201_AddInvitedToAc322.Designer.cs">
-      <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.cs" />
-    <Compile Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.Designer.cs">
-      <DependentUpon>201612151049028_RemoveSectionAgendaItemReferenceComments.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.cs" />
-    <Compile Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.Designer.cs">
-      <DependentUpon>201612151404373_AddSeperateEmailNotificationToggles.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201612151803445_FixedEmailReceivedSpelling.cs" />
-    <Compile Include="Migrations\201612151803445_FixedEmailReceivedSpelling.Designer.cs">
-      <DependentUpon>201612151803445_FixedEmailReceivedSpelling.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201612152145594_AddGeneralDocument.cs" />
-    <Compile Include="Migrations\201612152145594_AddGeneralDocument.Designer.cs">
-      <DependentUpon>201612152145594_AddGeneralDocument.cs</DependentUpon>
+    <Compile Include="Migrations\201612161710070_Initial.cs" />
+    <Compile Include="Migrations\201612161710070_Initial.Designer.cs">
+      <DependentUpon>201612161710070_Initial.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -237,26 +213,8 @@
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201611250013427_Initial.resx">
-      <DependentUpon>201611250013427_Initial.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201611280944422_AddAdditionalRoleToAccount.resx">
-      <DependentUpon>201611280944422_AddAdditionalRoleToAccount.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612071543201_AddInvitedToAc322.resx">
-      <DependentUpon>201612071543201_AddInvitedToAc322.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612151049028_RemoveSectionAgendaItemReferenceComments.resx">
-      <DependentUpon>201612151049028_RemoveSectionAgendaItemReferenceComments.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612151404373_AddSeperateEmailNotificationToggles.resx">
-      <DependentUpon>201612151404373_AddSeperateEmailNotificationToggles.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612151803445_FixedEmailReceivedSpelling.resx">
-      <DependentUpon>201612151803445_FixedEmailReceivedSpelling.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201612152145594_AddGeneralDocument.resx">
-      <DependentUpon>201612152145594_AddGeneralDocument.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201612161710070_Initial.resx">
+      <DependentUpon>201612161710070_Initial.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

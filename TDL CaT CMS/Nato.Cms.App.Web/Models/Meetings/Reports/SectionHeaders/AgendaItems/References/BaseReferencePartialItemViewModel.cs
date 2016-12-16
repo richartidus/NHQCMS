@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
 
             Id = reference.Id;
             Position = reference.Position;
-            Group = reference.Revision.Meeting.Group.Name;
+            Group = reference.Revision.Document.Group.Name;
             Type = reference.Revision.Document.Type.Name;
             DocumentNumber = reference.Revision.DocumentNumberForRevision;
         }

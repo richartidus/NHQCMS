@@ -41,11 +41,22 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
             }
 
             var filteredRevisions = new List<Revision>();
-            // @todo: Disable 2 previous meeting filtering for now, replace 'in' with commented block below once go-live.
-            foreach (var meetingToFilterBy in group.Meetings.ToList() /*GetMeetingsToFilterBy(group)*/)
+
+            if (documentType.RequiresMeeting)
+            {
+                // @todo: Disable 2 previous meeting filtering for now, replace 'in' with commented block below once go-live.
+                foreach (var meetingToFilterBy in group.Meetings.ToList() /*GetMeetingsToFilterBy(group)*/)
+                {
+                    filteredRevisions.AddRange(UnitOfWork.GetRepository<Revision>().Get(revision =>
+                        revision.Meeting.Id == meetingToFilterBy.Id
+                        && revision.Status == RevisionStatus.Approved
+                        && revision.Document.Type.Id == documentType.Id));
+                }
+            }
+            else
             {
                 filteredRevisions.AddRange(UnitOfWork.GetRepository<Revision>().Get(revision =>
-                    revision.Meeting.Id == meetingToFilterBy.Id
+                    revision.Document.Group.Id == group.Id
                     && revision.Status == RevisionStatus.Approved
                     && revision.Document.Type.Id == documentType.Id));
             }

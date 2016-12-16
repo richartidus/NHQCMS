@@ -307,7 +307,9 @@
     <Compile Include="UrlService\IUrlService.cs" />
     <Compile Include="NotificationService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserService\AspNet\IUserProfile.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
+    <Compile Include="UserService\AspNet\UserProfile.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRegexStrengthException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumNonAlphaNumericException.cs" />

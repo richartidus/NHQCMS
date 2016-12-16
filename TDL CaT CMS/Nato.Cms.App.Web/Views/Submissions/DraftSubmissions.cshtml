@@ -5,35 +5,54 @@
 
 <div class="panel panel-primary">
     <div class="panel-heading">
-        <h3 class="panel-title">Your Draft Submissions</h3>
+        <h3 class="panel-title">Group Draft Submissions</h3>
     </div>
     <div class="panel-body">
-        @if (Model.YourDraftSubmissions.Any())
+        @if (Model.GroupDraftSubmissions.Any())
         {
-             Html.RenderPartial("~/Views/Submissions/_DraftSubmissions.cshtml", Model.YourDraftSubmissions);
+            Html.RenderPartial("~/Views/Submissions/_GroupDraftSubmissions.cshtml", Model.GroupDraftSubmissions);
         }
         else
         {
-            <i>You have no draft submissions.</i>
+            <i>There are no group draft submissions to show.</i>
         }
     </div>
 </div>
 
-<div class="panel panel-primary">
-    <div class="panel-heading">
-        <h3 class="panel-title">Other Draft Submissions</h3>
+@if (Model.ShowDraftImsSubmissions)
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Your Draft Submissions</h3>
+        </div>
+        <div class="panel-body">
+            @if (Model.YourDraftImsSubmissions.Any())
+            {
+                Html.RenderPartial("~/Views/Submissions/_ImsDraftSubmissions.cshtml", Model.YourDraftImsSubmissions);
+            }
+            else
+            {
+                <i>You have no draft submissions.</i>
+            }
+        </div>
     </div>
-    <div class="panel-body">
-        @if (Model.OtherDraftSubmissions.Any())
-        {
-            Html.RenderPartial("~/views/Submissions/_DraftSubmissions.cshtml", Model.OtherDraftSubmissions);
-        }
-        else
-        {
-            <i>There are no draft submissions to show.</i>
-        }
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Other Draft Submissions</h3>
+        </div>
+        <div class="panel-body">
+            @if (Model.OtherDraftImsSubmissions.Any())
+            {
+                Html.RenderPartial("~/views/Submissions/_ImsDraftSubmissions.cshtml", Model.OtherDraftImsSubmissions);
+            }
+            else
+            {
+                <i>There are no draft submissions to show.</i>
+            }
+        </div>
     </div>
-</div>
+}
 
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")

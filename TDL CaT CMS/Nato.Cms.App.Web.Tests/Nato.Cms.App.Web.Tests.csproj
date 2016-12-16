@@ -129,7 +129,6 @@
     <Compile Include="Controllers\ConfigurationItemControllerTests.cs" />
     <Compile Include="Controllers\ConfigurationItemEditionControllerTests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
-    <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
     <Compile Include="Controllers\NotificationControllerTests.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensionsTests.cs" />
     <Compile Include="Extensions\ICalendarEventExtensionsTests.cs" />

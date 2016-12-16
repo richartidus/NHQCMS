@@ -1230,6 +1230,7 @@
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentFirstRevision.cshtml" />
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
     <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
+    <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -1544,7 +1545,7 @@
     <Content Include="Views\SubmissionLog\Log.cshtml" />
     <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
     <Content Include="Views\Submissions\MeetingList.cshtml" />
-    <Content Include="Views\Submissions\_DraftSubmissions.cshtml" />
+    <Content Include="Views\Submissions\_ImsDraftSubmissions.cshtml" />
     <Content Include="Views\SupportStaff\Index.cshtml" />
     <Content Include="Views\SupportStaff\New.cshtml" />
     <Content Include="Views\SupportStaff\Update.cshtml" />

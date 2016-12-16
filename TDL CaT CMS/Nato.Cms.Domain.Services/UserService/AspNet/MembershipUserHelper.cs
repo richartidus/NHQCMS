@@ -53,8 +53,11 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
 
             if (membershipUser.ProviderUserKey != null)
             {
+                CreateProfileForUser(membershipUser);
+
                 _cmsUser.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
                 _userRepository.Save(_cmsUser);
+
                 ClearCreationToken();
             }
             else
@@ -86,6 +89,23 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
             }
 
             return membershipUser;
+        }
+
+        /// <summary>
+        /// Creates an ASP.NET Profile for a new ASP.NET Membership user.
+        /// </summary>
+        /// <param name="newMembershipUser">Newly create ASP.NET Membership user to create profile for.</param>
+        private void CreateProfileForUser(MembershipUser newMembershipUser)
+        {
+            var userProfile = UserProfile.GetUserProfile(newMembershipUser.UserName);
+
+            userProfile.FirstName = _cmsUser.FirstName;
+            userProfile.LastName = _cmsUser.LastName;
+            userProfile.CompanyName = _cmsUser.Organisation;
+            userProfile.JobTitle = _cmsUser.Position;
+            userProfile.PhoneNumber = _cmsUser.Phone;
+
+            userProfile.Save();
         }
 
         /// <summary>
