@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             _documentService.CheckUploadedFile(documentDetails.UploadedFile);
 
             // Create non-templated document.
-            var documentId = CreatePaper(documentDetails);
+            var documentId = AssociatePaper(documentDetails);
 
             // Check-in the document as draft.
             var document = _unitOfWork.GetRepository<Paper>().Get(documentId);
@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         /// </summary>
         /// <param name="documentDetails">Document Details to construct the <see cref="Paper"/> from.</param>
         /// <returns><see cref="Paper"/> document, constructed from its <see cref="DocumentType"/>.</returns>
-        private int CreatePaper(PaperDocumentAssociationModel documentDetails)
+        private int AssociatePaper(PaperDocumentAssociationModel documentDetails)
         {
             var id = default(int);
             switch (documentDetails.PaperDocumentType.Name)
