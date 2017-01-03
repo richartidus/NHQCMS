@@ -1,5 +1,4 @@
-﻿@using Microsoft.SharePoint.Client
-@using Nato.Cms.App.Web.Extensions
+﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Domain.Models
@@ -93,7 +92,7 @@
     <div class="panel-footer">
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckIn))
         {
-            @Html.ActionLink("Check In", "CheckIn", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Ajax.ModalLink("Check In", "Check In", "CheckInModal", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
         {
