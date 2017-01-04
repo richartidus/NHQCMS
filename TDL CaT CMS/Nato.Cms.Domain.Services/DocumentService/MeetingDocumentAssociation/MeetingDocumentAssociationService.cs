@@ -104,7 +104,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             // Validate the file is of the correct extension.
             _documentService.CheckUploadedFile(documentDetails.UploadedFile);
 
-            var changeProposal = _documentService.GenerateChangeProposal(documentDetails);
+            // Create non-templated document.
+            var documentId = _documentService.AssociateChangeProposal(documentDetails);
+
+            var changeProposal = _unitOfWork.GetRepository<ChangeProposal>().Get(documentId);
             var fileType = _unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(documentDetails.UploadedFile.FileName);
 
             // Check In Change Proposal as draft.
