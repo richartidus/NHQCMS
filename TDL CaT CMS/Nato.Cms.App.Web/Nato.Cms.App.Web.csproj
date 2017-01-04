@@ -1435,7 +1435,7 @@
     <Content Include="Views\DocumentReview\_AddComment.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerContent.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
-    <Content Include="Views\Documents\_CheckInModal.cshtml" />
+    <Content Include="Views\Documents\CheckIn.cshtml" />
     <Content Include="Views\Documents\Extension.cshtml" />
     <Content Include="Views\Documents\NewComment.cshtml" />
     <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />

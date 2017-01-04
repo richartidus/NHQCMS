@@ -118,29 +118,44 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the modal to check a draft in to a <see cref="Document"/>.
+        /// Form to check a draft in to a document.
         /// </summary>
-        /// <param name="id">Database ID of the <see cref="Document"/> to check in to.</param>
-        /// <returns>Check in modal.</returns>
+        /// <param name="id">Database ID of the document to check in to.</param>
+        /// <returns>Draft upload view.</returns>
         [HttpGet]
-        public PartialViewResult CheckInModal(int id)
+        public ActionResult CheckIn(int id)
         {
-            var documentCheckingInTo = GetRepository<Document>().Get(id);
+            var result = default(ActionResult);
 
-            var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
+            try
             {
-                throw new MissingPermissionException(
-                    "User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
+                var documentCheckingInTo = GetRepository<Document>().Get(id);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo, GetCurrentUser());
+                if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
+                }
+
+                if (!documentCheckingInTo.HasDraft)
+                {
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
+                }
+
+                result = View("CheckIn", new CheckInViewModel(documentCheckingInTo));
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Unable to find the requested document to check in to.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
             }
 
-            if (!documentCheckingInTo.HasDraft)
-            {
-                throw new RevisionNotFoundException("Document does not contain a draft revision.");
-            }
-
-            return PartialView("_CheckInModal", new CheckInViewModel(documentCheckingInTo));
+            return result;
         }
 
         /// <summary>
@@ -219,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
                 AddErrorToModelState<CheckInViewModel>(
                     viewModel => viewModel.UploadedFile,
                     exception.Message);
-                result = View("_CheckInModal", model);
+                result = View("CheckIn", model);
             }
             catch (UnauthorizedAccessException exception)
             {
@@ -232,7 +247,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelStateException)
             {
-                result = View("_CheckInModal", model);
+                result = View("CheckIn", model);
             }
 
             return result;
