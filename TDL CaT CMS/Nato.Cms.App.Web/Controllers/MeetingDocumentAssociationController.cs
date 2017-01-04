@@ -185,10 +185,14 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetOriginator(GetCurrentUser().GetParticipatingEntity())
                 .SetMultiDocumentGroup(existingMultiDocumentGroup);
 
+            var documentNumber = newNumberRequest.GetFullNumber
+                    ? changeProposalGenerator.GetNumber()
+                    : changeProposalGenerator.GetTemplatedNumber();
+
             var result = new JsonContainer()
             {
                 Success = true,
-                Values = $"{changeProposalGenerator.GetNumber()}-R0"
+                Values = $"{documentNumber}-R0"
             };
 
             return Json(result);
@@ -292,6 +296,8 @@ namespace Nato.Cms.App.Web.Controllers
                     .WithMultiLinkId(viewModel.ExistingMultilinkId)
                     .WithChangeProposalType(viewModel.Type.Value)
                     .WithTargetEditionId(viewModel.ConfigurationItemEditionId)
+                    .WithAutoGenerateNumber(viewModel.AssociationDetails.AutoGenerateSequenceNumber)
+                    .WithSequenceNumber(viewModel.AssociationDetails.SelectedSequenceNumber)
                     .Build();
 
                 try
