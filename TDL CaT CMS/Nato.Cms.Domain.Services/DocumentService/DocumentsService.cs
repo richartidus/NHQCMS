@@ -281,7 +281,60 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 documentDetails.Meeting,
                 documentDetails.Classification,
                 documentDetails.Releasability);
+
             return informationPaper;
+        }
+
+        /// <summary>
+        /// Builds domain model for a <see cref="ChangeProposal"/> that is being associated.
+        /// </summary>
+        /// <param name="documentDetails">The details of the document to construct.</param>
+        /// <returns>New <see cref="ChangeProposal"/>.</returns>
+        private ChangeProposal BuildChangeProposalAssociationDomainModel(ChangeProposalDocumentAssociationModel documentDetails)
+        {
+            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
+            var numberGenerator = CreateChangeProposalAssociationNumberGenerator(documentDetails);
+            var longNumber = numberGenerator.GetNumber();
+            var number = documentDetails.SelectedSequenceNumber.HasValue
+                ? documentDetails.SelectedSequenceNumber.Value
+                : numberGenerator.GetNextChangeProposalNumber();
+
+            var changeProposal = new ChangeProposal(
+                numberGenerator.GetNumber(),
+                documentDetails.Author.GetParticipatingEntity(),
+                documentDetails.ConfigurationItem,
+                number,
+                changeProposalType,
+                documentDetails.Meeting.Group);
+
+            changeProposal.NewRevision(
+                documentDetails.Meeting,
+                documentDetails.Classification,
+                documentDetails.Releasability);
+
+            changeProposal.CoordinatedImplementationRequired = documentDetails.CoordinatedImplementation;
+            changeProposal.NatoEffectiveDate = documentDetails.Ned;
+            changeProposal.TargetEdition = documentDetails.TargetEdition;
+            changeProposal.Title = documentDetails.Title;
+
+            if (documentDetails.ChangeProposalType == ChangeProposalType.MultiLink)
+            {
+                if (documentDetails.MultiDocumentGroup != null)
+                {
+                    changeProposal.ChangeProposalGroup = documentDetails.MultiDocumentGroup;
+                }
+                else
+                {
+                    var nextDocumentGroupNumber =
+                        numberGenerator.GetNextMultiLinkNumber();
+                    var newDocumentGroup = new MultiDocumentGroup(
+                        documentDetails.Meeting.Group,
+                        nextDocumentGroupNumber);
+                    changeProposal.ChangeProposalGroup = newDocumentGroup;
+                }
+            }
+
+            return changeProposal;
         }
 
         /// <summary>
