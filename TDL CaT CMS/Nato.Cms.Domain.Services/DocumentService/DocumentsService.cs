@@ -133,11 +133,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Creates a new <see cref="Paper"/>.
+        /// Associates a new <see cref="Paper"/>.
         /// </summary>
         /// <param name="newDocumentDetails">Details of the document.</param>
         /// <returns>Id of the new paper created</returns>
-        /// <remarks>No SharePoint document is created</remarks>
+        /// <remarks>No SharePoint document is created.</remarks>
         public int AssociatePaper(PaperDocumentAssociationModel newDocumentDetails)
         {
             var paper = BuildPaperAssociationDomainModel(newDocumentDetails);
