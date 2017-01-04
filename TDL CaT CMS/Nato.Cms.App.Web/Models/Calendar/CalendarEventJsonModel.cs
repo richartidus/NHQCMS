@@ -61,6 +61,18 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public bool IsAllDay { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating the CSS background color value for an event.
+        /// </summary>
+        [DataMember(Name = "textColor")]
+        public string TextColor { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating the CSS color value for an event.
+        /// </summary>
+        [DataMember(Name = "color")]
+        public string Color { get; set; }
+
+        /// <summary>
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <param name="calendarEvent">The <see cref="BaseCalendarEvent"/> to construct the model from.</param>
@@ -74,6 +86,34 @@ namespace Nato.Cms.App.Web.Models.Calendar
             // A day is added in the case of all day events. See https://fullcalendar.io/docs/event_data/Event_Object/.
             EndTime = calendarEvent.IsAllDay ? calendarEvent.EndTime.AddDays(1) : calendarEvent.EndTime;
             IsAllDay = calendarEvent.IsAllDay;
+            AssignColours(calendarEvent.EventType);
+        }
+
+        /// <summary>
+        /// Assign the correct colour to the event.
+        /// </summary>
+        /// <param name="eventType">Event type to assign the colour to.</param>
+        private void AssignColours(CalendarEventType eventType)
+        {
+            switch (eventType)
+            {
+                case CalendarEventType.Leave:
+                    Color = "#87cefa"; // Light Blue
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.Sick:
+                    Color = "#ff7c7c"; // Light Red
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.TDY:
+                    Color = "#ffad33"; // Light Amber
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.Meeting:
+                    Color = "#99e599"; // Light Green
+                    TextColor = "#000000"; // Black
+                    break;
+            }
         }
     }
 }
