@@ -149,6 +149,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Associates a new <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the document.</param>
+        /// <returns>Id of the new <see cref="ChangeProposal"/> created.</returns>
+        public int AssociateChangeProposal(ChangeProposalDocumentAssociationModel newDocumentDetails)
+        {
+            var changeProposal = BuildChangeProposalAssociationDomainModel(newDocumentDetails);
+            ValidateDocumentNumberBase(changeProposal);
+
+            GetRepository<ChangeProposal>().Save(changeProposal);
+
+            return changeProposal.Id;
+        }
+
+        /// <summary>
         /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
         /// </summary>
         /// <param name="file">The uploaded file to verify.</param>
