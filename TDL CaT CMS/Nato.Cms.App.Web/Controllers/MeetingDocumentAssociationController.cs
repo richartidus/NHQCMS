@@ -306,6 +306,10 @@ namespace Nato.Cms.App.Web.Controllers
                     result = PartialView("_RedirectToDocumentPartial", changeProposalId);
                     Response.StatusCode = 200;
                 }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
                 catch (InvalidFileTypeException)
                 {
                     AddErrorToModelState<PaperMeetingAssociationViewModel>(
