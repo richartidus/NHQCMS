@@ -71,7 +71,7 @@
             /// <summary>Return a value indicating whether the sequence number is automatically generated.</summary>
             /// <returns type="boolean">Value indicating whether the sequence number is automatically generated.</returns>
 
-            return isAutomaticallyGenerated = $("#automatic-option").prop("checked") === true;
+            return $("#automatic-option").prop("checked") === true;
         },
 
         canCheckForDocumentNumber: function () {
