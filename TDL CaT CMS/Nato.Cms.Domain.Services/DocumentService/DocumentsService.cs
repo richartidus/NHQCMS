@@ -268,7 +268,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Builds domain model for a <see cref="Paper"/> that is being associated.
         /// </summary>
         /// <param name="documentDetails">The details of the document to construct.</param>
-        /// <returns>New paper.</returns>
+        /// <returns>New <see cref="Paper"/> .</returns>
         private Paper BuildPaperAssociationDomainModel(PaperDocumentAssociationModel documentDetails)
         {
             var documentNumber = CreatePaperAssociationNumber(documentDetails);
@@ -439,7 +439,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Creates new document number for the specified paper type.
+        /// Creates a new document number for the specified paper type.
         /// </summary>
         /// <param name="details">Details to associate the paper with.</param>
         /// <returns>Document number</returns>
