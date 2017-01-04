@@ -82,7 +82,7 @@
                 return input.val() !== "";
             });
 
-            if (canCheck == false) {
+            if (canCheck === false) {
                 documentNumberSet = false;
             }
 
