@@ -43,6 +43,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 
             viewModel.AssociationDetails.Meetings = ConstructMeetingSelectList();
             viewModel.CreateTemplate = false;
+            viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
+            viewModel.AssociationDetails.SelectedSequenceNumber = 1;
             viewModel.ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
 
