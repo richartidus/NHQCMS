@@ -12,7 +12,6 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
@@ -133,37 +132,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Associates a new <see cref="Paper"/>.
-        /// </summary>
-        /// <param name="newDocumentDetails">Details of the document.</param>
-        /// <returns>Id of the new paper created</returns>
-        /// <remarks>No SharePoint document is created.</remarks>
-        public int AssociatePaper(PaperDocumentAssociationModel newDocumentDetails)
-        {
-            var paper = BuildPaperAssociationDomainModel(newDocumentDetails);
-            ValidateDocumentNumberBase(paper);
-
-            GetRepository<Paper>().Save(paper);
-
-            return paper.Id;
-        }
-
-        /// <summary>
-        /// Associates a new <see cref="ChangeProposal"/>.
-        /// </summary>
-        /// <param name="newDocumentDetails">Details of the document.</param>
-        /// <returns>Id of the new <see cref="ChangeProposal"/> created.</returns>
-        public int AssociateChangeProposal(ChangeProposalDocumentAssociationModel newDocumentDetails)
-        {
-            var changeProposal = BuildChangeProposalAssociationDomainModel(newDocumentDetails);
-            ValidateDocumentNumberBase(changeProposal);
-
-            GetRepository<ChangeProposal>().Save(changeProposal);
-
-            return changeProposal.Id;
-        }
-
-        /// <summary>
         /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
         /// </summary>
         /// <param name="file">The uploaded file to verify.</param>
@@ -280,79 +248,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Builds domain model for a <see cref="Paper"/> that is being associated.
-        /// </summary>
-        /// <param name="documentDetails">The details of the document to construct.</param>
-        /// <returns>New <see cref="Paper"/> .</returns>
-        private Paper BuildPaperAssociationDomainModel(PaperDocumentAssociationModel documentDetails)
-        {
-            var documentNumber = CreatePaperAssociationNumber(documentDetails);
-
-            var informationPaper = new Paper(documentNumber, documentDetails.Author.GetParticipatingEntity(), documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
-            {
-                Title = documentDetails.Title
-            };
-            informationPaper.NewRevision(
-                documentDetails.Meeting,
-                documentDetails.Classification,
-                documentDetails.Releasability);
-
-            return informationPaper;
-        }
-
-        /// <summary>
-        /// Builds domain model for a <see cref="ChangeProposal"/> that is being associated.
-        /// </summary>
-        /// <param name="documentDetails">The details of the document to construct.</param>
-        /// <returns>New <see cref="ChangeProposal"/>.</returns>
-        private ChangeProposal BuildChangeProposalAssociationDomainModel(ChangeProposalDocumentAssociationModel documentDetails)
-        {
-            var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
-            var numberGenerator = CreateChangeProposalAssociationNumberGenerator(documentDetails);
-            var longNumber = numberGenerator.GetNumber();
-            var number = documentDetails.SelectedSequenceNumber.HasValue
-                ? documentDetails.SelectedSequenceNumber.Value
-                : numberGenerator.GetNextChangeProposalNumber();
-
-            var changeProposal = new ChangeProposal(
-                numberGenerator.GetNumber(),
-                documentDetails.Author.GetParticipatingEntity(),
-                documentDetails.ConfigurationItem,
-                number,
-                changeProposalType,
-                documentDetails.Meeting.Group);
-
-            changeProposal.NewRevision(
-                documentDetails.Meeting,
-                documentDetails.Classification,
-                documentDetails.Releasability);
-
-            changeProposal.CoordinatedImplementationRequired = documentDetails.CoordinatedImplementation;
-            changeProposal.NatoEffectiveDate = documentDetails.Ned;
-            changeProposal.TargetEdition = documentDetails.TargetEdition;
-            changeProposal.Title = documentDetails.Title;
-
-            if (documentDetails.ChangeProposalType == ChangeProposalType.MultiLink)
-            {
-                if (documentDetails.MultiDocumentGroup != null)
-                {
-                    changeProposal.ChangeProposalGroup = documentDetails.MultiDocumentGroup;
-                }
-                else
-                {
-                    var nextDocumentGroupNumber =
-                        numberGenerator.GetNextMultiLinkNumber();
-                    var newDocumentGroup = new MultiDocumentGroup(
-                        documentDetails.Meeting.Group,
-                        nextDocumentGroupNumber);
-                    changeProposal.ChangeProposalGroup = newDocumentGroup;
-                }
-            }
-
-            return changeProposal;
-        }
-
-        /// <summary>
         /// Builds a <see cref="GeneralDocument"/> from the details provided.
         /// </summary>
         /// <param name="newDocumentDetails">New document details model to construct the <see cref="GeneralDocument"/>.</param>
@@ -386,7 +281,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document">The <see cref="Document"/> to check.</param>
         /// <typeparam name="T">The <see cref="Document"/> type.</typeparam>
-        private void ValidateDocumentNumberBase<T>(T document)
+        public void ValidateDocumentNumberBase<T>(T document)
             where T : Document
         {
             if (string.IsNullOrWhiteSpace(document.DocumentNumberBase))
@@ -451,43 +346,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetMeeting(meeting);
 
             return paperNumberGenerator.GetNumber();
-        }
-
-        /// <summary>
-        /// Creates a new document number for the specified paper type.
-        /// </summary>
-        /// <param name="details">Details to associate the paper with.</param>
-        /// <returns>Document number</returns>
-        private string CreatePaperAssociationNumber(PaperDocumentAssociationModel details)
-        {
-            var paperNumberGenerator = new PaperNumberGenerator(_unitOfWork);
-
-            paperNumberGenerator.SetPaperType(details.PaperDocumentType)
-                .SetOriginator(details.Author.GetParticipatingEntity())
-                .SetMeeting(details.Meeting)
-                .SetSequenceNumber(details.SelectedSequenceNumber);
-
-            return paperNumberGenerator.GetNumber();
-        }
-
-        /// <summary>
-        /// Creates a new <see cref="ChangeProposal"/> document number generator.
-        /// </summary>
-        /// <param name="documentDetails">Details to associate the <see cref="ChangeProposal"/> with.</param>
-        /// <returns>Document number generator for the <see cref="ChangeProposal"/>.</returns>
-        private ChangeProposalNumberGenerator CreateChangeProposalAssociationNumberGenerator(ChangeProposalDocumentAssociationModel documentDetails)
-        {
-            var numberGenerator = new ChangeProposalNumberGenerator(_unitOfWork);
-            var changeProposalLongNumber = numberGenerator
-                .SetChangeProposalType(documentDetails.ChangeProposalType)
-                .SetConfigurationItem(documentDetails.ConfigurationItem)
-                .SetMultiDocumentGroup(documentDetails.MultiDocumentGroup)
-                .SetMeeting(documentDetails.Meeting)
-                .SetOriginator(documentDetails.Author.GetParticipatingEntity())
-                .SetSequenceNumber(documentDetails.SelectedSequenceNumber)
-                .GetNumber();
-
-            return numberGenerator;
         }
 
         /// <summary>
