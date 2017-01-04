@@ -377,7 +377,8 @@
                 Type: typeInput.val(),
                 ConfigurationItemId: configurationItemInput.val(),
                 MultiLinkId: multiLinkNumberInput.val(),
-                MeetingId: meetingInput.val()
+                MeetingId: meetingInput.val(),
+                GetFullNumber: isAutomaticallyGenerated()
             };
 
             documentNumberAjaxRequest = $.ajax("@Url.Action("GetChangeProposalNumber", "MeetingDocumentAssociation")",
@@ -389,64 +390,131 @@
                 .done(function(response) {
                     if (response.Success === true) {
                         documentNumberSpan.text(response.Values);
+                        if (isAutomaticallyGenerated() === false){
+                            documentTitleTemplate = response.Values;
+                            updateManualDocumentNumber();
+                        }
                     } else {
                         alert(response.ErrorMessage);
                     }
                     documentNumberAjaxRequest = null;
                 });
+        } else {
+            documentNumberSpan.empty();
+            documentTitleTemplate = null;
+        }
+    }
+
+    function canRequestNumber(){
+        /// <summary>Returns a value as to whether the user can request the document number.</summary>
+        /// <returns type="Boolean">Boolean value as to whether the user can request the document number.</returns>
+
+        var canRequestNumber = true;
+
+        //Only try if both the type and configuration item fields have been selected.
+        if (typeInput.val() === "" || configurationItemInput.val() === "" || meetingInput.val() === "") {
+            canRequestNumber = false;
         }
 
-        function restoreConfigurationItemsWithoutId(idValuesToRemove) {
-            /// <summary>Restores the initial Configuration Items input and removes any passed IDs.</summary>
-            /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
+        if (inputHelpers.getValueAsInt(typeInput) === Enum.ChangeProposalType.MultiLink) {
+            if (multiLinkInput.val() === "") {
+                canRequestNumber = false;
+            }
 
-            configurationItemInput.empty();
-            configurationItemInput.append($("<option/>"));
-
-            $.each(initialConfigurationItems, function(index, initialItem) {
-                if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
-                    configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
-                }
-            });
+            if (inputHelpers.getValueAsInt(multiLinkInput) === Enum.ChangeProposalExistingMultiLink.Existing
+                && multiLinkNumberInput.val() === "") {
+                canRequestNumber = false;
+            }
         }
 
-        function storeConfigurationItemList() {
-            /// <summary>Stores the values of the Configuration Item input to the global variable.</summary>
+        return canRequestNumber;
+    }
 
-            configurationItemInput.children("option").each(function() {
-                var itemId = inputHelpers.getValueAsInt($(this));
-                if (!isNaN(itemId)) {
-                    initialConfigurationItems.push({
-                        id: itemId,
-                        name: $(this).text()
-                    });
-                }
-            });
+    function updateManualDocumentNumber(){
+        /// <summary>Update the document number using the template provided.</summary>
+        /// <remarks>If the sequence number entered is empty, the document number is removed.</remarks>
+
+        if (documentTitleTemplate) {
+            var documentNumber = sprintf(documentTitleTemplate, sequenceNumberInput.val())
+            documentNumberSpan.text(documentNumber);
         }
+    }
 
-        $(document).ready(function() {
-            /// <summary>Initialise the page once the DOM is ready.</summary>
+    function restoreConfigurationItemsWithoutId(idValuesToRemove) {
+        /// <summary>Restores the initial Configuration Items input and removes any passed IDs.</summary>
+        /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
 
-            $("#@formId").ajaxForm(
-                {
-                    beforeSubmit: onBeginFormAjax,
-                    success: onSuccessFormAjax,
-                    error: onErrorFormAjax
+        configurationItemInput.empty();
+        configurationItemInput.append($("<option/>"));
+
+        $.each(initialConfigurationItems, function(index, initialItem) {
+            if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
+                configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
+            }
+        });
+    }
+
+    function storeConfigurationItemList() {
+        /// <summary>Stores the values of the Configuration Item input to the global variable.</summary>
+
+        configurationItemInput.children("option").each(function() {
+            var itemId = inputHelpers.getValueAsInt($(this));
+            if (!isNaN(itemId)) {
+                initialConfigurationItems.push({
+                    id: itemId,
+                    name: $(this).text()
                 });
-
-            assignInputsToGlobals();
-            changeProposalDetailsHelper = changeProposalDetails(
-        {
-            cirInput: cirInput,
-            nedInput : nedInput,
-            configurationItemInput : configurationItemInput,
-            configurationItemEditionInput: configurationItemEditionInput,
-            configurationItemEditionUrl : configurationItemEditionUrl
+            }
         });
-            storeConfigurationItemList();
-            assignEventHandlers();
-            initDatepicker();
+    }
 
-            updateDocumentNumber();
-        });
-    </script>
+    function isAutomaticallyGenerated() {
+        /// <summary>Return a value indicating whether the sequence number is automatically generated.</summary>
+        /// <returns type="boolean">Value indicating whether the sequence number is automatically generated.</returns>
+
+        return $("#automatic-option").prop("checked") === true;
+    }
+
+    function setGenerationType() {
+        /// <summary>Sets the type of generation.</summary>
+
+        inputHelpers.changeFormGroupVisibility(sequenceNumberInput, isAutomaticallyGenerated() === false);
+    }
+
+    function initDatepicker() {
+        /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
+
+        $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
+
+        //Disables client-side validation because our jquery.validate.js only supports US date formats.
+        $(".datepicker").rules("remove", "date");
+    }
+
+    $(document).ready(function() {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        $("#@formId").ajaxForm(
+            {
+                beforeSubmit: onBeginFormAjax,
+                success: onSuccessFormAjax,
+                error: onErrorFormAjax
+            });
+
+        assignInputsToGlobals();
+        setGenerationType();
+        changeProposalDetailsHelper = changeProposalDetails(
+    {
+        cirInput: cirInput,
+        nedInput : nedInput,
+        configurationItemInput : configurationItemInput,
+        configurationItemEditionInput: configurationItemEditionInput,
+        configurationItemEditionUrl : configurationItemEditionUrl
+    });
+        storeConfigurationItemList();
+        assignEventHandlers();
+        initDatepicker();
+
+        updateDocumentNumber();
+    });
+
+</script>
