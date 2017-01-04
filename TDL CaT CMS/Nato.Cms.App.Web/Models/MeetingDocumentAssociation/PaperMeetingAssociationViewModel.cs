@@ -13,18 +13,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     public class PaperMeetingAssociationViewModel : NewPaperViewModel
     {
         /// <summary>
-        /// Gets or sets a select list of the available <see cref="Meeting"/>s to associate the document with.
-        /// </summary>
-        public SelectList Meetings { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected <see cref="Meeting"/>.
-        /// </summary>
-        [Required]
-        [Display(Name = "Meeting")]
-        public int? MeetingId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Id of the <see cref="PaperDocumentType"/>.
         /// </summary>
         public int PaperDocumentTypeId { get; set; }
@@ -38,18 +26,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         public HttpPostedFileBase UploadedFile { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the sequence number for the <see cref="Document.DocumentNumber"/>
-        /// should be automatically generated.
+        /// Gets or sets the details of the <see cref="Paper"/> association to a <see cref="Meeting"/>.
         /// </summary>
-        [DisplayName("Sequence Number Type")]
-        public bool AutoGenerateSequenceNumber { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected sequence number, if the <see cref="AutoGenerateSequenceNumber"/>
-        /// has been provided true.
-        /// </summary>
-        [Range(1, 999)]
-        [DisplayName("Sequence Number")]
-        public int? SelectedSequenceNumber { get; set; }
+        public MeetingAssociationDetailsViewModel AssociationDetails { get; set; } = new MeetingAssociationDetailsViewModel();
     }
 }

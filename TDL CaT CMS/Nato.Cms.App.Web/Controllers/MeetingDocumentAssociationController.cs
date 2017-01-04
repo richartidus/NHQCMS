@@ -200,8 +200,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
-        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "AssociationDetails.MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("AssociationDetails.MeetingId", MeetingStatus.Closed)]
         [RequireInGroup("GroupId", ResolverIdSource.GroupId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
@@ -224,12 +224,12 @@ namespace Nato.Cms.App.Web.Controllers
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
                     .WithAuthor(GetCurrentUser())
-                    .WithMeetingId(viewModel.MeetingId.Value)
+                    .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithTitle(viewModel.Title)
                     .WithFile(viewModel.UploadedFile)
                     .WithPaperDocumentTypeId(viewModel.PaperDocumentTypeId)
-                    .WithAutoGenerateNumber(viewModel.AutoGenerateSequenceNumber)
-                    .WithSequenceNumber(viewModel.SelectedSequenceNumber)
+                    .WithAutoGenerateNumber(viewModel.AssociationDetails.AutoGenerateSequenceNumber)
+                    .WithSequenceNumber(viewModel.AssociationDetails.SelectedSequenceNumber)
                     .Build();
 
                 try
@@ -259,8 +259,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
-        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "AssociationDetails.MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("AssociationDetails.MeetingId", MeetingStatus.Closed)]
         [RequireInGroup("ConfigurationItemId", ResolverIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociateChangeProposal(ChangeProposalMeetingAssociationViewModel viewModel)
@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalModel = new ChangeProposalDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
-                    .WithMeetingId(viewModel.MeetingId.Value)
+                    .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithAuthor(GetCurrentUser())
                     .WithTitle(viewModel.Title)
                     .WithConfigurationItemId(viewModel.ConfigurationItemId)

@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
 
-            viewModel.Meetings = ConstructMeetingSelectList();
+            viewModel.AssociationDetails.Meetings = ConstructMeetingSelectList();
             viewModel.CreateTemplate = false;
             viewModel.ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();

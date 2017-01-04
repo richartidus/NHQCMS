@@ -38,27 +38,27 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.MeetingId, new { @class = "col-sm-3 control-label" })
+    @Html.LabelFor(model => model.AssociationDetails.MeetingId, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.MeetingId)
+        @Html.DropDownListFor(model => model.AssociationDetails.MeetingId, Model.AssociationDetails.Meetings, string.Empty, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AssociationDetails.MeetingId)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.AutoGenerateSequenceNumber, new { @class = "col-sm-3 control-label" })
+    @Html.LabelFor(model => model.AssociationDetails.AutoGenerateSequenceNumber, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        <label class="radio-inline">@Html.RadioButtonFor(model => model.AutoGenerateSequenceNumber, true, new { id = "automatic-option", @class = "auto-generate-number-option" })Automatic</label>
-        <label class="radio-inline">@Html.RadioButtonFor(model => model.AutoGenerateSequenceNumber, false, new { id = "custom-option", @class = "auto-generate-number-option" })Custom Sequence Number</label>
-        @Html.ValidationMessageFor(model => model.AutoGenerateSequenceNumber)
+        <label class="radio-inline">@Html.RadioButtonFor(model => model.AssociationDetails.AutoGenerateSequenceNumber, true, new { id = "automatic-option", @class = "auto-generate-number-option" })Automatic</label>
+        <label class="radio-inline">@Html.RadioButtonFor(model => model.AssociationDetails.AutoGenerateSequenceNumber, false, new { id = "custom-option", @class = "auto-generate-number-option" })Custom Sequence Number</label>
+        @Html.ValidationMessageFor(model => model.AssociationDetails.AutoGenerateSequenceNumber)
     </div>
 </div>
 
 <div class="form-group hide">
-    @Html.LabelFor(model => model.SelectedSequenceNumber, new { @class = "col-sm-3 control-label" })
+    @Html.LabelFor(model => model.AssociationDetails.SelectedSequenceNumber, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.TextBoxFor(model => model.SelectedSequenceNumber, new { @type = "number", min = "1", max = "999", @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.SelectedSequenceNumber)
+        @Html.TextBoxFor(model => model.AssociationDetails.SelectedSequenceNumber, new { @type = "number", min = "1", max = "999", @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AssociationDetails.SelectedSequenceNumber)
     </div>
 </div>
 
@@ -82,7 +82,7 @@
 
 <div class="form-group">
     <div class="col-sm-offset-3 col-sm-9">
-        <button id="associateDocumentButton" type="submit" class="btn btn-primary">Associate Document</button>
+        <button id="associateDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Processing...">Associate Document</button>
     </div>
 </div>
 
@@ -104,13 +104,13 @@
             originatorsChoiceInput: $("#@Html.IdFor(model => model.OriginatorsChoice)"),
             documentPrefixSpan: $("#DocumentNumberPrefix"),
             documentNumberTitleSpan: $("#DocumentNumberTitle"),
-            meetingInput: $("#@Html.IdFor(model => model.MeetingId)"),
+            meetingInput: $("#@Html.IdFor(model => model.AssociationDetails.MeetingId)"),
             originatorsChoiceReleasability: @Model.OriginatorsChoiceReleasability.Id,
             originatorsChoiceModal: $("#@Html.IdFor(model => model.OriginatorsChoice)-modal"),
             paperDocumentTypeId: '@Model.PaperDocumentTypeId',
-            sequenceNumberInput: $("#@Html.IdFor(model => model.SelectedSequenceNumber)"),
+            sequenceNumberInput: $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)"),
             sequenceGenerationTypeInput: $(".auto-generate-number-option"),
-            sequenceTitleInput: $("#DocumentSequenceNumber"),
+            sequenceTitleInput: $("#DocumentSequenceNumber")
         };
 
         paperAssociation.init();
