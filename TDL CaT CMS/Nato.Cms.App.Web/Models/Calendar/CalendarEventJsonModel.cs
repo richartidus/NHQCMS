@@ -61,6 +61,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public bool IsAllDay { get; set; }
 
         /// <summary>
+        /// Gets or sets a value of the css class for the event.
+        /// </summary>
+        [DataMember(Name = "className")]
+        public string CssClasses { get; set; }
+
+        /// <summary>
         /// Construct the <see cref="CalendarEventJsonModel"/> from a <see cref="BaseCalendarEvent"/>.
         /// </summary>
         /// <param name="calendarEvent">The <see cref="BaseCalendarEvent"/> to construct the model from.</param>
@@ -74,6 +80,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             // A day is added in the case of all day events. See https://fullcalendar.io/docs/event_data/Event_Object/.
             EndTime = calendarEvent.IsAllDay ? calendarEvent.EndTime.AddDays(1) : calendarEvent.EndTime;
             IsAllDay = calendarEvent.IsAllDay;
+            CssClasses = calendarEvent.IsAllDay ? "all-day-event" : string.Empty;
         }
     }
 }
