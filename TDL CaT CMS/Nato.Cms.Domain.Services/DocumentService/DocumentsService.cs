@@ -456,6 +456,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Creates a new <see cref="ChangeProposal"/> document number generator.
+        /// </summary>
+        /// <param name="documentDetails">Details to associate the <see cref="ChangeProposal"/> with.</param>
+        /// <returns>Document number generator for the <see cref="ChangeProposal"/>.</returns>
+        private ChangeProposalNumberGenerator CreateChangeProposalAssociationNumberGenerator(ChangeProposalDocumentAssociationModel documentDetails)
+        {
+            var numberGenerator = new ChangeProposalNumberGenerator(_unitOfWork);
+            var changeProposalLongNumber = numberGenerator
+                .SetChangeProposalType(documentDetails.ChangeProposalType)
+                .SetConfigurationItem(documentDetails.ConfigurationItem)
+                .SetMultiDocumentGroup(documentDetails.MultiDocumentGroup)
+                .SetMeeting(documentDetails.Meeting)
+                .SetOriginator(documentDetails.Author.GetParticipatingEntity())
+                .SetSequenceNumber(documentDetails.SelectedSequenceNumber)
+                .GetNumber();
+
+            return numberGenerator;
+        }
+
+        /// <summary>
         /// Creates a new document number for a General Document type.
         /// </summary>
         /// <param name="documentDetails">The document details used for constructing the new number.</param>
