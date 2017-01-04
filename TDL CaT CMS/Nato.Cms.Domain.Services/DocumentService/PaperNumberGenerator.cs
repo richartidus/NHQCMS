@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -10,12 +10,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class PaperNumberGenerator : CapabilityTeamDocumentNumberGenerator
     {
         /// <summary>
-        /// Paper type being generated
+        /// Paper type being generated.
         /// </summary>
         private PaperDocumentType _paperType;
 
         /// <summary>
-        /// The sequence
+        /// The sequence number, to be used if a value is assigned.
         /// </summary>
         private int? _sequenceNumber;
 
