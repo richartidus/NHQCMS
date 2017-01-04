@@ -64,7 +64,7 @@
                     {
                         data: "Organisation", render: renderMultilineData, width: "25%"
                     },
-                    { data: "EmailAddress", render: renderMultilineData },
+                    { data: "EmailAddress", render: renderEmailAddresses },
                     { data: "PhoneFax", render: renderMultilineData },
                     { data: "ParticipatingEntity", "visible": false }
             ],
@@ -143,11 +143,33 @@
 
     function renderMultilineData(data, type, row) {
         /// <summary>Render multi-line data, appending a html line break where needed.</summary>
+        /// <param name="data" type="Object">The data for the current cell.</param>
+        /// <param name="type" type="Object">The type of data.</param>
+        /// <param name="row" type="Object">The row being handled.</param>
 
         var formattedRows = data.split("\r\n");
         if (formattedRows.length > 0) {
             formattedRows[0] = '<strong>' + formattedRows[0] + '</strong>';
         }
+        return formattedRows.join("<br/>");
+    }
+
+    function renderEmailAddresses(data, type, row) {
+        /// <summary>Render the email addresses, with mailto elements included.<summary>
+        /// <param name="data" type="Object">The data for the current cell.</param>
+        /// <param name="type" type="Object">The type of data.</param>
+        /// <param name="row" type="Object">The row being handled.</param>
+
+        var formattedRows = data.split("\r\n");
+
+        $(formattedRows).each(function (index) {
+            formattedRows[index] = '<a href="mailto:' + formattedRows[index] + '">' + formattedRows[index] + '</a>';
+        })
+
+        if (formattedRows.length > 0) {
+            formattedRows[0] = '<strong>' + formattedRows[0] + '</strong>';
+        }
+
         return formattedRows.join("<br/>");
     }
 </script>
