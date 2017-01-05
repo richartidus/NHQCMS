@@ -83,19 +83,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         }
 
         /// <summary>
-        /// Gets a slide by its position in the presentation.
+        /// Gets a slide by its name.
         /// </summary>
         /// <param name="presentationDocument">The presentation to get the slide from.</param>
-        /// <param name="slidePosition">The position of the slide in the presentation (zero-based index).</param>
+        /// <param name="slideName">Name of the slide in the presentation.</param>
         /// <returns>The requested slide.</returns>
-        public static Slide GetSlideByPosition(
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if slide name doesn't exist or exists more than once.
+        /// </exception>
+        public static Slide GetSlideByName(
             this PresentationDocument presentationDocument,
-            int slidePosition)
+            string slideName)
         {
-            var slideIndex =
-                (SlideId)presentationDocument.PresentationPart.Presentation.SlideIdList.ElementAt(slidePosition);
-            var slidePart = (SlidePart)presentationDocument.PresentationPart.GetPartById(slideIndex.RelationshipId);
-            return slidePart.Slide;
+            return presentationDocument
+                .PresentationPart
+                .SlideParts
+                .Single(slidePart => slidePart.Slide.CommonSlideData.Name == slideName)
+                .Slide;
         }
 
         /// <summary>

@@ -77,8 +77,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <returns>Stream containing generated presentation document.</returns>
         public override Stream GenerateStream()
         {
-            const int titleSlidePosition = 0;
-            const int conclusionSlidePosition = 2;
+            const string titleSlideName = "Title Slide";
+            const string conclusionSlideName = "Conclusion Slide";
 
             var templateStream = GetTemplate();
 
@@ -86,8 +86,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             {
                 PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
 
-                PopulateTitleSlide(presentationDocument.GetSlideByPosition(titleSlidePosition));
-                PopulateConclusionSlide(presentationDocument.GetSlideByPosition(conclusionSlidePosition));
+                PopulateTitleSlide(presentationDocument.GetSlideByName(titleSlideName));
+                PopulateConclusionSlide(presentationDocument.GetSlideByName(conclusionSlideName));
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
