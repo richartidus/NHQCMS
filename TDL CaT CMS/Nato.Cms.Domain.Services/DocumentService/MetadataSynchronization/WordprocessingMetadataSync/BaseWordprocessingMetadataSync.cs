@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// Updates metadata between the CMS data store and an OpenXML document.
     /// </summary>
     /// <typeparam name="TMetadataHandler">The type of metadata handler for the OpenXML document.</typeparam>
-    public abstract class BaseMetadataSync<TMetadataHandler> : IMetadataSync
+    public abstract class BaseWordprocessingMetadataSync<TMetadataHandler> : IMetadataSync
         where TMetadataHandler : BaseOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
-        protected BaseMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
+        protected BaseWordprocessingMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
         {
             Revision = revision;
             OpenXmlWordprocessingMetadataHandler = openXmlWordprocessingMetadataHandler;

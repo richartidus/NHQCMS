@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class Ac322MetadataSync : BaseMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
+    internal class Ac322MetadataSync : BaseWordprocessingMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
     {
         /// <summary>
         /// Service to use to work with header logos.
