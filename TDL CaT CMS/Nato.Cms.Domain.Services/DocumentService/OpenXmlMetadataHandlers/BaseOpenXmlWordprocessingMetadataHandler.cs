@@ -19,8 +19,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         private readonly WordprocessingDocument _wordprocessingDocument;
 
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document.
+        /// Initializes a new instance of the <see cref="BaseOpenXmlWordprocessingMetadataHandler"/> class.
         /// </summary>
+        /// <param name="stream">Steam containing a document.</param>
+        /// <param name="file">SharePoint <see cref="File"/> associated with the document.</param>
         public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
             : base(stream, file)
         {
@@ -28,7 +30,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The title of the documents.
+        /// Gets or sets the title of the document.
         /// </summary>
         /// <remarks>
         /// Title is not a server property.
@@ -41,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The Releasability server property of the document.
+        /// Gets or setse the Releasability server property of the document.
         /// </summary>
         public string Releasability
         {
@@ -50,7 +52,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The Classification server property of the document.
+        /// Gets or sets the Classification server property of the document.
         /// </summary>
         public string Classification
         {
@@ -59,7 +61,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// The DocumentDate server property of the document.
+        /// Gets or sets the DocumentDate server property of the document.
         /// </summary>
         public DateTime DocumentDate
         {
