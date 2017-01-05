@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
 {
     /// <summary>
     /// Updates metadata between a Action Sheet OpenXML Word Processing document and the CMS data store.

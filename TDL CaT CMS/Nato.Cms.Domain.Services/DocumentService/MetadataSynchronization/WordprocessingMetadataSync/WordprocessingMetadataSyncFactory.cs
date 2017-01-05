@@ -1,9 +1,9 @@
 ﻿using System;
 using System.IO;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.CapabilityTeam;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.GeneralDocument;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.GeneralDocument;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using File = Microsoft.SharePoint.Client.File;
 using GeneralDoc = Nato.Cms.Domain.Models.GeneralDocument;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync
 {
     /// <summary>
     /// Gets the correct metadata sync class for given objects.

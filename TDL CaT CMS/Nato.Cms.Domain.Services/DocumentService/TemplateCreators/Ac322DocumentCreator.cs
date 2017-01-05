@@ -1,10 +1,10 @@
 ﻿using System.IO;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {

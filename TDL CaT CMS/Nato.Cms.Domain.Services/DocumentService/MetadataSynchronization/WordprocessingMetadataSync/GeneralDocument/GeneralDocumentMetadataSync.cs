@@ -3,7 +3,7 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
 using GeneralDoc = Nato.Cms.Domain.Models.GeneralDocument;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.GeneralDocument
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.GeneralDocument
 {
     /// <summary>
     /// Updates metadata between the CMS data store and an OpenXML document for a <see cref="GeneralDocument"/>.

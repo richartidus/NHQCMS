@@ -2,6 +2,7 @@
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using File = Microsoft.SharePoint.Client.File;
 

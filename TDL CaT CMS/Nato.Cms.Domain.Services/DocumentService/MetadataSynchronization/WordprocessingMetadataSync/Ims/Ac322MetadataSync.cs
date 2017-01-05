@@ -14,7 +14,7 @@ using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphPrope
 using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
 using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
 {
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.
