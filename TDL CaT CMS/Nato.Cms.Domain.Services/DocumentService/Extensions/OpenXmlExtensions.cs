@@ -19,6 +19,9 @@ using Text = DocumentFormat.OpenXml.Spreadsheet.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Extensions
 {
+    /// <summary>
+    /// Extension methods for the OpenXML SDK.
+    /// </summary>
     internal static class OpenXmlExtensions
     {
         /// <summary>
@@ -57,17 +60,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="element">The element to find the SdtBlock within.</param>
         /// <param name="tagValue">The value of the tag to find.</param>
         /// <returns>SdtBlock containing the tag.</returns>
-        /// <exception cref="InvalidOperationException">Thrown if the tag cannot be found or if more than one instance exists.</exception>
-        public static SdtBlock GetBlockContainingContentControlTag(
-            this OpenXmlElement element,
-            string tagValue)
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if the tag cannot be found or if more than one instance exists.
+        /// </exception>
+        public static SdtBlock GetBlockContainingContentControlTag(this OpenXmlElement element, string tagValue)
         {
-            return element.Descendants<SdtBlock>().Single(
-                sdtBlock =>
-                    sdtBlock.Descendants<SdtProperties>().Single(
-                        sdtProperties =>
-                            sdtProperties.GetFirstChild<Tag>().Val == tagValue) !=
-                    null);
+            return element.Descendants<SdtBlock>().Single(sdtBlock =>
+                sdtBlock.Descendants<SdtProperties>().Single(sdtProperties =>
+                    sdtProperties.GetFirstChild<Tag>().Val == tagValue) != null);
         }
 
         /// <summary>
@@ -75,11 +75,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// </summary>
         /// <param name="presentationDocument">The presentation to get the slide master of.</param>
         /// <returns>The slide master.</returns>
-        /// <exception cref="InvalidOperationException">Thrown if a slide master does not exist or if more than one slide master exists.</exception>
-        public static SlideMaster GetSingleSlideMaster(
-            this PresentationDocument presentationDocument)
+        /// <exception cref="InvalidOperationException">
+        /// Thrown if a slide master does not exist or if more than one slide master exists.
+        /// </exception>
+        public static SlideMaster GetSingleSlideMaster(this PresentationDocument presentationDocument)
         {
-            return presentationDocument.PresentationPart.SlideMasterParts.Single().SlideMaster;
+            return presentationDocument
+                .PresentationPart
+                .SlideMasterParts
+                .Single()
+                .SlideMaster;
         }
 
         /// <summary>
@@ -113,9 +118,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
             this OpenXmlPartRootElement slide,
             string shapeName)
         {
-            return slide.Descendants<Shape>().Single(
-                shape =>
-                    shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
+            return slide.Descendants<Shape>().Single(shape =>
+                shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
         }
 
         /// <summary>
@@ -139,6 +143,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
             shapeProperties.InsertBefore(blipFill, solidFill);
 
             solidFill.Remove();
+        }
+
+        /// <summary>
+        /// Replaces all instances of a string in a string table.
+        /// </summary>
+        /// <param name="stringTable">The string table to replace the string in.</param>
+        /// <param name="oldValue">The old string value.</param>
+        /// <param name="newValue">The new string value.</param>
+        public static void ReplaceString(
+            this SharedStringTable stringTable,
+            string oldValue,
+            string newValue)
+        {
+            var matchingTexts = stringTable
+                .Descendants<Text>()
+                .Where(text => text.Text == oldValue)
+                .ToList();
+
+            if (!matchingTexts.Any())
+            {
+                throw new InvalidOperationException(string.Format("Could not find {0} in string table.", oldValue));
+            }
+
+            foreach (var matchingText in matchingTexts)
+            {
+                matchingText.Text = newValue;
+            }
         }
 
         /// <summary>
@@ -185,33 +216,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         private static Stretch GetStretchFillProperty()
         {
             return new Stretch { FillRectangle = new FillRectangle() };
-        }
-
-        /// <summary>
-        /// Replaces all instances of a string in a string table.
-        /// </summary>
-        /// <param name="stringTable">The string table to replace the string in.</param>
-        /// <param name="oldValue">The old string value.</param>
-        /// <param name="newValue">The new string value.</param>
-        public static void ReplaceString(
-            this SharedStringTable stringTable,
-            string oldValue,
-            string newValue)
-        {
-            var matchingTexts =
-                stringTable.Descendants<Text>()
-                    .Where(text => text.Text == oldValue)
-                    .ToList();
-
-            if (!matchingTexts.Any())
-            {
-                throw new InvalidOperationException(string.Format("Could not find {0} in string table.", oldValue));
-            }
-
-            foreach (var matchingText in matchingTexts)
-            {
-                matchingText.Text = newValue;
-            }
         }
     }
 }
