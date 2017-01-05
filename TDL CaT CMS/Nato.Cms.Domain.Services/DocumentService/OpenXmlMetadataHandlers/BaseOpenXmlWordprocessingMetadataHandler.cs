@@ -1,8 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using File = Microsoft.SharePoint.Client.File;
 
@@ -12,46 +11,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
     /// Class for working with metadata in an OpenXmlWordprocessing object.
     /// Also contains base properties used by all documents.
     /// </summary>
-    public class BaseOpenXmlWordprocessingMetadataHandler
+    internal class BaseOpenXmlWordprocessingMetadataHandler : OpenXmlPackageMetadataHandler
     {
         /// <summary>
-        /// The XML namespace that is used within the Office server properties XML document.
+        /// The OpenXML document containing the metadata to update.
         /// </summary>
-        private const string OFFICE_SERVER_PROPERTIES_XML_NAMESPACE =
-            "http://schemas.microsoft.com/office/2006/metadata/properties";
-
-        /// <summary>
-        /// The XmlPart of the document containing the server properties.
-        /// </summary>
-        private readonly CustomXmlPart m_serverPropertiesPart;
-
-        /// <summary>
-        /// The server properties of the document.
-        /// </summary>
-        protected readonly XDocumentElementDictionary ServerProperties;
-
-        private Stream m_documentStream;
-
-        private File m_sharePointFile;
+        private readonly WordprocessingDocument _wordprocessingDocument;
 
         /// <summary>
         /// Creates a new handler to work with properties within an OpenXML word processing document.
         /// </summary>
         public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
+            : base(stream, file)
         {
-            m_documentStream = stream;
-            m_sharePointFile = file;
-            WordprocessingDocument = WordprocessingDocument.Open(stream, true);
-            m_serverPropertiesPart = WordprocessingDocument.MainDocumentPart.CustomXmlParts
-                .GetCustomXmlPartByNamespace(OFFICE_SERVER_PROPERTIES_XML_NAMESPACE);
-
-            ServerProperties = new XDocumentElementDictionary(XDocument.Load(m_serverPropertiesPart.GetStream()));
+            _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
         }
-
-        /// <summary>
-        /// The OpenXML document containing the metadata to update.
-        /// </summary>
-        public WordprocessingDocument WordprocessingDocument { get; private set; }
 
         /// <summary>
         /// The title of the documents.
@@ -62,8 +36,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </remarks>
         public string Title
         {
-            get { return WordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
-            set { WordprocessingDocument.PackageProperties.Title = value; }
+            get { return _wordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
+            set { _wordprocessingDocument.PackageProperties.Title = value; }
         }
 
         /// <summary>
@@ -94,21 +68,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// Saves server property changes to the documents CustomXmlPart.
-        /// Must be called after changing any metadata properties.
+        /// Gets <see cref="_wordprocessingDocument"/> as a <see cref="OpenXmlPackage"/>.
         /// </summary>
-        public void CommitChanges()
-        {
-            ServerProperties.Save(m_serverPropertiesPart.GetStream(FileMode.OpenOrCreate, FileAccess.ReadWrite));
-            WordprocessingDocument.Close();
+        protected override OpenXmlPackage OpenXmlPackage => _wordprocessingDocument;
 
-            if (m_sharePointFile != null)
-            {
-                m_documentStream.Position = 0;
-                var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = m_documentStream };
-                m_sharePointFile.SaveBinary(fileSaveInformation);
-                m_sharePointFile.Context.ExecuteQuery();
-            }
-        }
+        /// <summary>
+        /// Gets the <see cref="CustomXmlPart"/>s associated with the document.
+        /// </summary>
+        protected override IEnumerable<CustomXmlPart> PackageCustomXmlParts =>
+            _wordprocessingDocument.MainDocumentPart.CustomXmlParts;
     }
 }
