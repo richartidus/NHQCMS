@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
     /// <summary>
     /// Class for working with metadata in an OpenXmlWordProcessing object for a <see cref="GeneralDocument"/>.
     /// </summary>
-    public class GeneralDocumentOpenXmlWordprocessingMetadataHandler
+    internal class GeneralDocumentOpenXmlWordprocessingMetadataHandler
         : BaseOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
