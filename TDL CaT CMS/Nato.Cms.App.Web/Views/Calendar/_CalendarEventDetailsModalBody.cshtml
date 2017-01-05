@@ -36,7 +36,7 @@
 
 <div class="form-group">
     @Html.LabelFor(model => model.StartTime)
-    <div class="input-group date datepicker">
+    <div class="input-group date datepicker" id="startTimeDatePicker">
         @Html.TextBoxFor(model => model.StartTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control" })
         <span class="input-group-addon">
             <span class="fa fa-calendar">
@@ -48,7 +48,7 @@
 
 <div class="form-group">
     @Html.LabelFor(model => model.EndTime)
-    <div class="input-group date datepicker">
+    <div class="input-group date datepicker" id="endTimeDatePicker">
         @Html.TextBoxFor(model => model.EndTime, "{0:dd/MM/yyyy HH:mm}Z", new { @class = "form-control" })
         <span class="input-group-addon">
             <span class="fa fa-calendar">
@@ -76,11 +76,9 @@
         var isChecked = $("#@Html.IdFor(model => model.IsAllDay)").is(":checked");
 
         if (isChecked) {
-            $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY");
-            $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY");
+            $(".datepicker").each(function() { $(this).data("DateTimePicker").format("DD/MM/YYYY")});
         } else {
-            $("#@Html.IdFor(model => model.StartTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
-            $("#@Html.IdFor(model => model.EndTime)").data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]");
+            $(".datepicker").each(function () { $(this).data("DateTimePicker").format("DD/MM/YYYY HH:mm[Z]") });
         }
     }
 </script>
