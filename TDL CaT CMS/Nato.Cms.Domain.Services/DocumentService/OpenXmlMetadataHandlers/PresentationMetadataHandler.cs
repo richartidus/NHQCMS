@@ -114,6 +114,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             foreach (var matchingShape in PresentationDocument.GetShapesWithName(shapeName))
             {
+                // Make a copy of any current styles so they can be re-applied later.
                 var runProperties = matchingShape.TextBody.Descendants<RunProperties>().FirstOrDefault()?.CloneNode(true);
 
                 matchingShape.TextBody.RemoveAllChildren<Paragraph>();
