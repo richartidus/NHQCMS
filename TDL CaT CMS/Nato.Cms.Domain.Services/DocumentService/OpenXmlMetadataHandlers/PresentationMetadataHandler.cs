@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using File = Microsoft.SharePoint.Client.File;
 
@@ -35,7 +37,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             get
             {
-                return PresentationDocument.PackageProperties.Title.GetWhitespaceAsNull();
+                var title = default(string);
+
+                try
+                {
+                    // Try to get the value from the textbox in the presentation.
+                    var titleSlide = PresentationDocument.GetSlideByName("Title Slide");
+                    title = titleSlide.GetShapeByName("Document Title").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
+                }
+                catch (OpenXmlElementNotFoundException)
+                {
+                    // Couldn't find the text box in the presentation, use SharePoint server property instead.
+                    title = PresentationDocument.PackageProperties.Title;
+                }
+
+                return title;
             }
 
             set
