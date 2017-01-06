@@ -11,6 +11,7 @@ using DocumentFormat.OpenXml.Presentation;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml;
 using BlipFill = DocumentFormat.OpenXml.Drawing.BlipFill;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using ShapeProperties = DocumentFormat.OpenXml.Presentation.ShapeProperties;
@@ -93,18 +94,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="presentationDocument">The presentation to get the slide from.</param>
         /// <param name="slideName">Name of the slide in the presentation.</param>
         /// <returns>The requested slide.</returns>
-        /// <exception cref="InvalidOperationException">
+        /// <exception cref="SlideNotFoundException">
         /// Thrown if slide name doesn't exist or exists more than once.
         /// </exception>
+        /// <remarks>
+        /// This method will only get slides in the presentation. It will not include master slides etc.
+        /// </remarks>
         public static Slide GetSlideByName(
             this PresentationDocument presentationDocument,
             string slideName)
         {
-            return presentationDocument
+            var matchingSlidePart = presentationDocument
                 .PresentationPart
                 .SlideParts
-                .Single(slidePart => slidePart.Slide.CommonSlideData.Name == slideName)
-                .Slide;
+                .SingleOrDefault(slidePart => slidePart.Slide.CommonSlideData.Name == slideName);
+
+            if (matchingSlidePart == null)
+            {
+                throw new SlideNotFoundException();
+            }
+
+            return matchingSlidePart.Slide;
         }
 
         /// <summary>
@@ -135,13 +145,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <param name="slide">The slide to find the shape in.</param>
         /// <param name="shapeName">The name of the shape to find.</param>
         /// <returns>The requested shape.</returns>
-        /// <exception cref="InvalidOperationException">Thrown if the shape cannot be found or if more than one instance exists.</exception>
+        /// <exception cref="ShapeNotFoundException">
+        /// Thrown if the shape cannot be found or if more than one instance exists.
+        /// </exception>
         public static Shape GetShapeByName(
             this OpenXmlPartRootElement slide,
             string shapeName)
         {
-            return slide.Descendants<Shape>().Single(shape =>
-                shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
+            var matchingShape = slide
+                .Descendants<Shape>()
+                .SingleOrDefault(shape => shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName);
+
+            if (matchingShape == null)
+            {
+                throw new ShapeNotFoundException();
+            }
+
+            return matchingShape;
         }
 
         /// <summary>
