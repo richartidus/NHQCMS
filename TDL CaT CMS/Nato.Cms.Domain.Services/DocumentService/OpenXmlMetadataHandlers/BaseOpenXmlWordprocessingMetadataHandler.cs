@@ -14,11 +14,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
     internal class BaseOpenXmlWordprocessingMetadataHandler : OpenXmlPackageMetadataHandler
     {
         /// <summary>
-        /// The OpenXML document containing the metadata to update.
-        /// </summary>
-        private readonly WordprocessingDocument _wordprocessingDocument;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="BaseOpenXmlWordprocessingMetadataHandler"/> class.
         /// </summary>
         /// <param name="stream">Steam containing a document.</param>
@@ -26,8 +21,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
             : base(stream, file)
         {
-            _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
+            WordprocessingDocument = WordprocessingDocument.Open(stream, true);
         }
+
+        /// <summary>
+        /// Gets the OpenXML document containing the metadata to update.
+        /// </summary>
+        public WordprocessingDocument WordprocessingDocument { get; }
 
         /// <summary>
         /// Gets or sets the title of the document.
@@ -38,8 +38,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </remarks>
         public string Title
         {
-            get { return _wordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
-            set { _wordprocessingDocument.PackageProperties.Title = value; }
+            get { return WordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
+            set { WordprocessingDocument.PackageProperties.Title = value; }
         }
 
         /// <summary>
@@ -70,14 +70,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// Gets <see cref="_wordprocessingDocument"/> as a <see cref="OpenXmlPackage"/>.
+        /// Gets <see cref="WordprocessingDocument"/> as a <see cref="OpenXmlPackage"/>.
         /// </summary>
-        protected override OpenXmlPackage OpenXmlPackage => _wordprocessingDocument;
+        protected override OpenXmlPackage OpenXmlPackage => WordprocessingDocument;
 
         /// <summary>
         /// Gets the <see cref="CustomXmlPart"/>s associated with the document.
         /// </summary>
         protected override IEnumerable<CustomXmlPart> PackageCustomXmlParts =>
-            _wordprocessingDocument.MainDocumentPart.CustomXmlParts;
+            WordprocessingDocument.MainDocumentPart.CustomXmlParts;
     }
 }
