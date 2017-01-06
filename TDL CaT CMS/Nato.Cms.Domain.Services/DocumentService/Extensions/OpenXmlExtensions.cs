@@ -108,6 +108,29 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         }
 
         /// <summary>
+        /// Gets all <see cref="Shape"/> elements with a matching name within a <see cref="PresentationDocument"/>.
+        /// </summary>
+        /// <param name="presentationDocument">Presentation to find shapes in.</param>
+        /// <param name="shapeName">Name of the shapes to find.</param>
+        /// <returns>Enumerable of found shapes.</returns>
+        public static IEnumerable<Shape> GetShapesWithName(
+            this PresentationDocument presentationDocument,
+            string shapeName)
+        {
+            var matchingShapes = new List<Shape>();
+            var allSlides = presentationDocument.PresentationPart.SlideParts.Select(slidePart => slidePart.Slide);
+
+            foreach (var slide in allSlides)
+            {
+                matchingShapes.AddRange(slide
+                    .Descendants<Shape>()
+                    .Where(shape => shape.NonVisualShapeProperties.NonVisualDrawingProperties.Name == shapeName));
+            }
+
+            return matchingShapes;
+        }
+
+        /// <summary>
         /// Gets a Shape by the Shape's name.
         /// </summary>
         /// <param name="slide">The slide to find the shape in.</param>
