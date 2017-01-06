@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// Gets or setse the Releasability server property of the document.
+        /// Gets or sets the Releasability server property of the document.
         /// </summary>
         public string Releasability
         {
