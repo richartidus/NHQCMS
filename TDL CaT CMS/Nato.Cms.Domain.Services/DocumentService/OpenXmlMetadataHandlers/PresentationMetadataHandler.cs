@@ -56,15 +56,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 
             set
             {
-                // Update all Document Title shapes with the new title.
-                foreach (var titleShape in PresentationDocument.GetShapesWithName("Document Title"))
-                {
-                    titleShape.TextBody.RemoveAllChildren<Paragraph>();
-                    var titleRun = new Run(new Text(value));
-                    titleShape.TextBody.AppendChild(new Paragraph(titleRun));
-                }
-
-                // Update the title in the PowerPoint metadata.
+                // Store value in text boxes in the presentation and in SharePoint metadata.
+                SetValueOfShapesByName("Document Title", value);
                 PresentationDocument.PackageProperties.Title = value;
             }
         }
@@ -79,5 +72,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </summary>
         protected override IEnumerable<CustomXmlPart> PackageCustomXmlParts
             => PresentationDocument.PresentationPart.CustomXmlParts;
+
+        /// <summary>
+        /// Replaces the text within all shapes matching a name.
+        /// </summary>
+        /// <param name="shapeName">Name of the shapes to set the text in.</param>
+        /// <param name="newText">Text to use in matching shapes.</param>
+        private void SetValueOfShapesByName(string shapeName, string newText)
+        {
+            foreach (var matchingShape in PresentationDocument.GetShapesWithName(shapeName))
+            {
+                var runProperties = matchingShape.TextBody.Descendants<RunProperties>().FirstOrDefault()?.CloneNode(true);
+
+                matchingShape.TextBody.RemoveAllChildren<Paragraph>();
+                var valueRun = new Run(runProperties, new Text(newText));
+                matchingShape.TextBody.AppendChild(new Paragraph(valueRun));
+            }
+        }
     }
 }
