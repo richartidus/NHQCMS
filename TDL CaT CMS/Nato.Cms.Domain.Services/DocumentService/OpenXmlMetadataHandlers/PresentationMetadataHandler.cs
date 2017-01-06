@@ -63,6 +63,38 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
+        /// Gets or sets the Document Number of the presentation.
+        /// </summary>
+        public string DocumentNumber
+        {
+            get
+            {
+                var documentNumber = default(string);
+
+                try
+                {
+                    // Try to get the value from the textbox in the presentation.
+                    var slideMaster = PresentationDocument.GetSingleSlideMaster();
+                    documentNumber = slideMaster.GetShapeByName("Document Number").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
+                }
+                catch (OpenXmlElementNotFoundException)
+                {
+                    // Couldn't find the text box in the presentation, use SharePoint server property instead.
+                    documentNumber = ServerProperties["DocumentNumber"];
+                }
+
+                return documentNumber;
+            }
+
+            set
+            {
+                // Store value in text boxes in the presentation and in SharePoint metadata.
+                SetValueOfShapesByName("Document Number", value);
+                ServerProperties["DocumentNumber"] = value;
+            }
+        }
+
+        /// <summary>
         /// Gets <see cref="PresentationDocument"/> as a <see cref="OpenXmlPackage"/>.
         /// </summary>
         protected override OpenXmlPackage OpenXmlPackage => PresentationDocument;
