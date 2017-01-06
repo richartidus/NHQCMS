@@ -118,9 +118,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
             string shapeName)
         {
             var matchingShapes = new List<Shape>();
-            var allSlides = presentationDocument.PresentationPart.SlideParts.Select(slidePart => slidePart.Slide);
 
-            foreach (var slide in allSlides)
+            foreach (var slide in presentationDocument.GetAllSlides())
             {
                 matchingShapes.AddRange(slide
                     .Descendants<Shape>()
@@ -239,6 +238,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         private static Stretch GetStretchFillProperty()
         {
             return new Stretch { FillRectangle = new FillRectangle() };
+        }
+
+        /// <summary>
+        /// Gets all slides (including master slides) in a presentation.
+        /// </summary>
+        /// <param name="presentationDocument">Presentation to get slides from.</param>
+        /// <returns>Enumerable of all slides in a presentation.</returns>
+        private static IEnumerable<OpenXmlPartRootElement> GetAllSlides(this PresentationDocument presentationDocument)
+        {
+            var presentationPart = presentationDocument.PresentationPart;
+
+            var allSlides = new List<OpenXmlPartRootElement>();
+            allSlides.AddRange(presentationPart.SlideParts.Select(slidePart => slidePart.Slide));
+            allSlides.AddRange(presentationPart.SlideMasterParts.Select(slideMasterPart => slideMasterPart.SlideMaster));
+
+            return allSlides;
         }
     }
 }
