@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataPropertyIfNull(
                 "Insert signature here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
@@ -58,17 +58,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataPropertyIfNull(
                 "Insert Seen By here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SeenBy);
 
             SetMetadataPropertyIfNull(
                 "Insert Concurrence By here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.ConcurrenceBy);
 
             SetMetadataPropertyIfNull(
                 "Insert Input From here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.InputFrom);
         }
 
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         {
             SetMetadataProperty(
                 Ac322Document.FormattedActionOfficers(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }
     }

@@ -15,9 +15,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// Initializes a new instance of the <see cref="CapabilityTeamMetadataSync{TMetadataHandler}"/> class.
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
-        /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
-        public CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
-            : base(revision, openXmlWordprocessingMetadataHandler)
+        /// <param name="openXmlMetadataHandler">The handler to use when updating the OpenXML document.</param>
+        public CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlMetadataHandler)
+            : base(revision, openXmlMetadataHandler)
         {
         }
 

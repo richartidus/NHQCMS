@@ -41,12 +41,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataPropertyIfNull(
                 "Insert Document To here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentTo);
 
             SetMetadataPropertyIfNull(
                 "Insert Document From here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentFrom);
 
             SyncMetadataProperty(
@@ -57,27 +57,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentReferences);
 
             SetMetadataPropertyIfNull(
                 "Insert signature here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetMetadataPropertyIfNull(
                 "Insert document enclosures here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
             SetMetadataPropertyIfNull(
                 "Insert document attachments here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentAttachments);
 
             SetMetadataPropertyIfNull(
                 "Insert Copy To here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
         }
     }

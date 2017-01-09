@@ -41,14 +41,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataProperty(
                 ImswmDocument.FormattedAction(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 
             SetActionOfficerMetadata();
 
             SetMetadataPropertyIfNull(
                 "Insert downgrade instructions here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DowngradeInstructions);
 
             SyncMetadataProperty(
@@ -59,27 +59,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentReferences);
 
             SetMetadataPropertyIfNull(
                 "Insert signature here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetMetadataPropertyIfNull(
                 "Insert document enclosures here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
             SetMetadataPropertyIfNull(
                 "Insert document annexes here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentAnnexes);
 
             SetMetadataPropertyIfNull(
                 "Insert Copy To here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
         }
 
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         {
             SetMetadataProperty(
                 ImswmDocument.FormattedActionOfficers(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }
     }

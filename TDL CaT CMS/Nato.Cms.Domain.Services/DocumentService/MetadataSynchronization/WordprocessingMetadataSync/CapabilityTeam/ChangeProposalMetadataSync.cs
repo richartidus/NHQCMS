@@ -73,20 +73,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetContentControlBlockValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.WordprocessingDocument,
                 "AssociatedCPs",
                 GetAssociatedCPsContentBlock(ChangeProposal.ChangeProposalGroup));
             SetContentControlBlockValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.WordprocessingDocument,
                 "Movements",
                 GetMovementsContentBlock());
             SetContentControlRunValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.WordprocessingDocument,
                 "CoordinatedImplementationDisplay",
                 GetCoordinatedImplementationContentRun());
 
             SetContentControlRunValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.WordprocessingDocument,
                 "TotalPages",
                 GetTotalPagesContentBlock());
         }
@@ -188,7 +188,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private SdtContentRun GetTotalPagesContentBlock()
         {
             return new SdtContentRun(new Run(new Text(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.ExtendedFilePropertiesPart.Properties.Pages.Text)));
+                OpenXmlMetadataHandler.WordprocessingDocument.ExtendedFilePropertiesPart.Properties.Pages.Text)));
         }
 
         /// <summary>

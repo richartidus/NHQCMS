@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         {
             SetMetadataProperty(
                 GetAc322DocumentTypeValue(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.Ac322DocumentType);
 
             SyncMetadataProperty(
@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataProperty(
                 GetInvitedSuffix(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentNumberSuffix);
 
             SyncMetadataProperty(
@@ -82,53 +82,53 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             SetMetadataProperty(
                 Ac322Document.FormattedAction(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 
             SetMetadataProperty(
                 Ac322Document.FormattedReferences(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentReferences);
 
             SetContentControlBlockValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.WordprocessingDocument,
                 "DocumentReferencesFormatted",
                 GenerateDocumentReferencesBlock());
 
             SetMetadataProperty(
                 Ac322Document.FormattedAnnexes(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentAnnexes);
 
             SetMetadataProperty(
                 Ac322Document.FormattedEnclosures(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
             SetContentControlBlockValue(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.WordprocessingDocument,
                 "AnnexesEnclosuresFormatted",
                 GenerateDocumentAnnexesEnclosuresBlock());
 
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SignatureHeader);
 
             SetMetadataPropertyIfNull(
                 "English",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.OriginalLanguage);
 
             SetMetadataPropertyIfNull(
                 "Insert signature here...",
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
             SetActionOfficerMetadata();
 
             SetHeaderLogo(
-                OpenXmlWordprocessingMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
+                OpenXmlMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
         }
 
         /// <summary>
@@ -182,7 +182,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         {
             SetMetadataProperty(
                 Ac322Document.FormattedActionOfficers(),
-                OpenXmlWordprocessingMetadataHandler,
+                OpenXmlMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }
 
