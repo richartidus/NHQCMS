@@ -184,7 +184,7 @@
     <Compile Include="DocumentService\Extensions\StringExtensions.cs" />
     <Compile Include="DocumentService\Exceptions\UnPublishedRevisionException.cs" />
     <Compile Include="DocumentService\ImstamDocumentNumberGenerator.cs" />
-    <Compile Include="DocumentService\Extensions\OpenXmlExtensions.cs" />
+    <Compile Include="DocumentService\Extensions\OpenXml\OpenXmlExtensions.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\Ims\ActionSheetMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\Ims\ImsmMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\Ims\McmMetadataSync.cs" />
