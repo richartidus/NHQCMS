@@ -13,6 +13,8 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml;
 using BlipFill = DocumentFormat.OpenXml.Drawing.BlipFill;
+using Paragraph = DocumentFormat.OpenXml.Drawing.Paragraph;
+using Run = DocumentFormat.OpenXml.Drawing.Run;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using ShapeProperties = DocumentFormat.OpenXml.Presentation.ShapeProperties;
 using Tag = DocumentFormat.OpenXml.Wordprocessing.Tag;
@@ -211,6 +213,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
             foreach (var matchingText in matchingTexts)
             {
                 matchingText.Text = newValue;
+            }
+        }
+
+        /// <summary>
+        /// Replaces the text within all shapes matching a name.
+        /// </summary>
+        /// <param name="presentationDocument">Presentation to change.</param>
+        /// <param name="shapeName">Name of the shapes to set the text in.</param>
+        /// <param name="newText">Text to use in matching shapes.</param>
+        public static void SetValueOfShapesByName(this PresentationDocument presentationDocument, string shapeName, string newText)
+        {
+            foreach (var matchingShape in presentationDocument.GetShapesWithName(shapeName))
+            {
+                // Make a copy of any current styles so they can be re-applied later.
+                var runProperties = matchingShape.TextBody.Descendants<DocumentFormat.OpenXml.Drawing.RunProperties>().FirstOrDefault()?.CloneNode(true);
+
+                matchingShape.TextBody.RemoveAllChildren<Paragraph>();
+                var valueRun = new Run(runProperties, new DocumentFormat.OpenXml.Drawing.Text(newText));
+                matchingShape.TextBody.AppendChild(new Paragraph(valueRun));
             }
         }
 
