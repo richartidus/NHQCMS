@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml.Drawing;
@@ -118,6 +119,37 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             get { return ServerProperties["Releasability"]; }
             set { ServerProperties["Releasability"] = value; }
+        }
+
+        /// <summary>
+        /// Gets or sets the Document Date of the presentation.
+        /// </summary>
+        public DateTime DocumentDate
+        {
+            get
+            {
+                var documentDateString = default(string);
+
+                try
+                {
+                    // Try to get the value from the textbox in the presentation.
+                    var slideMaster = PresentationDocument.GetSingleSlideMaster();
+                    documentDateString = slideMaster.GetShapeByName("Document Date").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
+                }
+                catch (OpenXmlElementNotFoundException)
+                {
+                    // Couldn't find the text box in the presentation, use SharePoint server property instead.
+                    documentDateString = ServerProperties["DocumentDate"];
+                }
+
+                return DateTime.Parse(documentDateString);
+            }
+
+            set
+            {
+                PresentationDocument.SetValueOfShapesByName("Document Date", value.ToString("d"));
+                ServerProperties["DocumentDate"] = value.ToString("s") + "Z";
+            }
         }
 
         /// <summary>
