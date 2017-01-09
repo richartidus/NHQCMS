@@ -6,7 +6,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;

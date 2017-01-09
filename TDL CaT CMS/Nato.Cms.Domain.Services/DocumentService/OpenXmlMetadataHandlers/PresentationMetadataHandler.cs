@@ -4,7 +4,7 @@ using System.Linq;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers

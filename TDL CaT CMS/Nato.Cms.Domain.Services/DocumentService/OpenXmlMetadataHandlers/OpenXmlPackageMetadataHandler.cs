@@ -3,7 +3,7 @@ using System.IO;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers

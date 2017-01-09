@@ -112,6 +112,9 @@
     <Compile Include="DocumentService\Exceptions\OpenXml\ShapeNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\OpenXml\SlideNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\OpenXml\OpenXmlElementNotFoundException.cs" />
+    <Compile Include="DocumentService\Extensions\OpenXml\PresentationDocumentExtensions.cs" />
+    <Compile Include="DocumentService\Extensions\OpenXml\SpreadsheetDocumentExtensions.cs" />
+    <Compile Include="DocumentService\Extensions\OpenXml\WordprocessingDocumentExtensions.cs" />
     <Compile Include="DocumentService\GeneralDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\MeetingDocumentAssociationService.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\BaseDocumentAssociationModelBuilder.cs" />

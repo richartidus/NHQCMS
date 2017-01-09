@@ -8,7 +8,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Presentation;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
