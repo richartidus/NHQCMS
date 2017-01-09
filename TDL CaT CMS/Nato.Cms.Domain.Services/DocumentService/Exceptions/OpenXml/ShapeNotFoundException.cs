@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml
         /// <summary>
         /// Initializes a new instance of the <see cref="ShapeNotFoundException"/> class.
         /// </summary>
-        protected ShapeNotFoundException()
+        public ShapeNotFoundException()
         {
         }
 
@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml
         /// Initializes a new instance of the <see cref="ShapeNotFoundException"/> class.
         /// </summary>
         /// <param name="message">Additional details about the exception.</param>
-        protected ShapeNotFoundException(string message)
+        public ShapeNotFoundException(string message)
             : base(message)
         {
         }
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml
         /// </summary>
         /// <param name="message">Additional details about the exception.</param>
         /// <param name="inner">Exception that caused this exception.</param>
-        protected ShapeNotFoundException(string message, Exception inner)
+        public ShapeNotFoundException(string message, Exception inner)
             : base(message, inner)
         {
         }
