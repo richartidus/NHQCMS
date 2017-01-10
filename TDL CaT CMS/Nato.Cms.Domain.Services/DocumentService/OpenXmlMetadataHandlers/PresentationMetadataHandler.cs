@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <summary>
         /// Gets or sets the title of the presentation.
         /// </summary>
-        public string Title
+        public override string Title
         {
             get
             {
@@ -96,53 +96,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        /// Gets or sets the Classification of the presentation.
-        /// </summary>
-        /// <remarks>
-        /// This property only uses ServerProperties, since Classification and Releasability are stored within the same
-        /// textbox in PowerPoint.
-        /// </remarks>
-        public string Classification
-        {
-            get { return ServerProperties["Classification"]; }
-            set { ServerProperties["Classification"] = value; }
-        }
-
-        /// <summary>
-        /// Gets or sets the Releasability of the presentation.
-        /// </summary>
-        /// <remarks>
-        /// This property only uses ServerProperties, since Classification and Releasability are stored within the same
-        /// textbox in PowerPoint.
-        /// </remarks>
-        public string Releasability
-        {
-            get { return ServerProperties["Releasability"]; }
-            set { ServerProperties["Releasability"] = value; }
-        }
-
-        /// <summary>
         /// Gets or sets the Document Date of the presentation.
         /// </summary>
-        public DateTime DocumentDate
+        public override DateTime DocumentDate
         {
             get
             {
-                var documentDateString = default(string);
+                var documentDate = default(DateTime);
 
                 try
                 {
                     // Try to get the value from the textbox in the presentation.
                     var slideMaster = PresentationDocument.GetSingleSlideMaster();
-                    documentDateString = slideMaster.GetShapeByName("Document Date").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
+                    var documentDateString = slideMaster.GetShapeByName("Document Date").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
+                    documentDate = DateTime.Parse(documentDateString);
                 }
                 catch (OpenXmlElementNotFoundException)
                 {
                     // Couldn't find the text box in the presentation, use SharePoint server property instead.
-                    documentDateString = ServerProperties["DocumentDate"];
+                    documentDate = base.DocumentDate;
                 }
 
-                return DateTime.Parse(documentDateString);
+                return documentDate;
             }
 
             set

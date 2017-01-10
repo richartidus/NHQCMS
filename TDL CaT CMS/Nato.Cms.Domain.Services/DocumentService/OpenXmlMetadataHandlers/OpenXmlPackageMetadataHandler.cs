@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
@@ -42,6 +43,42 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         {
             _packageStream = stream;
             _sharePointFile = file;
+        }
+
+        /// <summary>
+        /// Gets or sets the title of the document.
+        /// </summary>
+        /// <remarks>
+        /// Abstract since Title is stored in OpenXML package properties, and the property is accessed differently
+        /// depending on the type of document (Wordprocessing, Presentation etc.)
+        /// </remarks>
+        public abstract string Title { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Classification server property of the document.
+        /// </summary>
+        public string Classification
+        {
+            get { return ServerProperties["Classification"]; }
+            set { ServerProperties["Classification"] = value; }
+        }
+
+        /// <summary>
+        /// Gets or sets the Releasability server property of the document.
+        /// </summary>
+        public string Releasability
+        {
+            get { return ServerProperties["Releasability"]; }
+            set { ServerProperties["Releasability"] = value; }
+        }
+
+        /// <summary>
+        /// Gets or sets the DocumentDate server property of the document.
+        /// </summary>
+        public virtual DateTime DocumentDate
+        {
+            get { return DateTime.Parse(ServerProperties["DocumentDate"]); }
+            set { ServerProperties["DocumentDate"] = value.ToString("s") + "Z"; }
         }
 
         /// <summary>

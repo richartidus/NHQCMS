@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
@@ -36,37 +35,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// Title is not a server property.
         /// It is a core property of OpenXML and is accessed differently to server properties.
         /// </remarks>
-        public string Title
+        public override string Title
         {
             get { return WordprocessingDocument.PackageProperties.Title.GetWhitespaceAsNull(); }
             set { WordprocessingDocument.PackageProperties.Title = value; }
-        }
-
-        /// <summary>
-        /// Gets or sets the Releasability server property of the document.
-        /// </summary>
-        public string Releasability
-        {
-            get { return ServerProperties["Releasability"]; }
-            set { ServerProperties["Releasability"] = value; }
-        }
-
-        /// <summary>
-        /// Gets or sets the Classification server property of the document.
-        /// </summary>
-        public string Classification
-        {
-            get { return ServerProperties["Classification"]; }
-            set { ServerProperties["Classification"] = value; }
-        }
-
-        /// <summary>
-        /// Gets or sets the DocumentDate server property of the document.
-        /// </summary>
-        public DateTime DocumentDate
-        {
-            get { return DateTime.Parse(ServerProperties["DocumentDate"]); }
-            set { ServerProperties["DocumentDate"] = value.ToString("s") + "Z"; }
         }
 
         /// <summary>
