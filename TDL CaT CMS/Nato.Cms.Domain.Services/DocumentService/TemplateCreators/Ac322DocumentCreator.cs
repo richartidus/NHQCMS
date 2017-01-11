@@ -1,10 +1,12 @@
 ﻿using System.IO;
+using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -49,11 +51,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
+            var wordProcessingDocument = WordprocessingDocument.Open(templateStream, true);
+
             var openXmlMetadataHandler = new Ac322MetadataSync(
                 m_unpublishedRevision,
-                new Ac322OpenXmlWordprocessingMetadataHandler(templateStream, null),
+                new Ac322OpenXmlWordprocessingMetadataHandler(new WordprocessingDocumentAdapter(wordProcessingDocument)),
                 m_imsHeaderLogoService);
             openXmlMetadataHandler.Sync();
+
+            wordProcessingDocument.Close();
 
             templateStream.Position = 0;
             return templateStream;

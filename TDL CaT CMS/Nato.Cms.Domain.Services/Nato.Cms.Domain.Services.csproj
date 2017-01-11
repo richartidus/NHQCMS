@@ -123,6 +123,9 @@
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModel.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModelBuilder.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Adapters\CommonOpenXmlAdapter.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Adapters\IOpenXmlMetadataAdapter.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\Adapters\WordprocessingDocumentAdapter.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\PresentationMetadataHandler.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\GeneralDocument\GeneralDocumentMetadataSync.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
@@ -212,7 +215,6 @@
     <Compile Include="DocumentService\Models\NewExternalImsDocumentDetails.cs" />
     <Compile Include="DocumentService\NewExternalImsDocumentType.cs" />
     <Compile Include="DocumentService\Models\NewImsDetails.cs" />
-    <Compile Include="DocumentService\OpenXmlMetadataHandlers\BaseOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\Models\NewNhqc3sDetails.cs" />
     <Compile Include="DocumentService\Nhqc3sDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeam\CapabilityTeamOpenXmlWordprocessingMetadataHandler.cs" />

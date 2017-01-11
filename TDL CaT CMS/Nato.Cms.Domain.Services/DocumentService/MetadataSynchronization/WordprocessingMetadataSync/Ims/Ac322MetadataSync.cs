@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.DocumentReferences);
 
             SetContentControlBlockValue(
-                OpenXmlMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.UnderylingPackage,
                 "DocumentReferencesFormatted",
                 GenerateDocumentReferencesBlock());
 
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.DocumentEnclosures);
 
             SetContentControlBlockValue(
-                OpenXmlMetadataHandler.WordprocessingDocument,
+                OpenXmlMetadataHandler.UnderylingPackage,
                 "AnnexesEnclosuresFormatted",
                 GenerateDocumentAnnexesEnclosuresBlock());
 
@@ -128,7 +128,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             SetActionOfficerMetadata();
 
             SetHeaderLogo(
-                OpenXmlMetadataHandler.WordprocessingDocument.MainDocumentPart.HeaderParts.First());
+                OpenXmlMetadataHandler.UnderylingPackage.MainDocumentPart.HeaderParts.First());
         }
 
         /// <summary>

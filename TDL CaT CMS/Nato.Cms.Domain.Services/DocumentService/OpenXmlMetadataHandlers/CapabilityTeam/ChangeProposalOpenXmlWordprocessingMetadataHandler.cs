@@ -1,6 +1,6 @@
 ﻿using System;
-using System.IO;
-using File = Microsoft.SharePoint.Client.File;
+using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam
 {
@@ -15,8 +15,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         /// <param name="documentStream">The stream for the document.</param>
         /// <param name="sharePointFile">The sharepoint file for the document.</param>
-        public ChangeProposalOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
-            : base(documentStream, sharePointFile)
+        public ChangeProposalOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+            : base(metadataAdapter)
         {
         }
 
@@ -25,8 +25,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public string ConfigurationItemVersion
         {
-            get { return ServerProperties["ConfigurationItemVersion"]; }
-            set { ServerProperties["ConfigurationItemVersion"] = value; }
+            get { return MetadataAdapter.GetServerProperty("ConfigurationItemVersion"); }
+            set { MetadataAdapter.SetServerProperty("ConfigurationItemVersion", value); }
         }
 
         /// <summary>
@@ -34,8 +34,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public bool CoordinatedImplementation
         {
-            get { return ServerProperties["CoordinatedImplementation"] == "true"; }
-            set { ServerProperties["CoordinatedImplementation"] = value.ToString().ToLower(); }
+            get { return MetadataAdapter.GetServerProperty("CoordinatedImplementation") == "true"; }
+            set { MetadataAdapter.SetServerProperty("CoordinatedImplementation", value.ToString().ToLower()); }
         }
 
         /// <summary>
@@ -45,16 +45,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         {
             get
             {
-                return string.IsNullOrWhiteSpace(ServerProperties["NatoEffectiveDate"])
+                return string.IsNullOrWhiteSpace(MetadataAdapter.GetServerProperty("NatoEffectiveDate"))
                     ? (DateTime?)null
-                    : DateTime.Parse(ServerProperties["NatoEffectiveDate"]);
+                    : DateTime.Parse(MetadataAdapter.GetServerProperty("NatoEffectiveDate"));
             }
 
             set
             {
-                ServerProperties["NatoEffectiveDate"] = value != null
+                var dateTimeString = value != null
                     ? ((DateTime)value).ToString("s") + "Z"
                     : string.Empty;
+
+                MetadataAdapter.SetServerProperty("NatoEffectiveDate", dateTimeString);
             }
         }
 
@@ -63,8 +65,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public string NationalCode
         {
-            get { return ServerProperties["NationalCode"]; }
-            set { ServerProperties["NationalCode"] = value; }
+            get { return MetadataAdapter.GetServerProperty("NationalCode"); }
+            set { MetadataAdapter.SetServerProperty("NationalCode", value); }
         }
     }
 }

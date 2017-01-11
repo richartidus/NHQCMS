@@ -1,6 +1,8 @@
 ﻿using System;
 using System.IO;
+using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
@@ -9,15 +11,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
     /// Class for working with metadata in an OpenXmlWordProcessing object for a <see cref="GeneralDocument"/>.
     /// </summary>
     internal class GeneralDocumentOpenXmlWordprocessingMetadataHandler
-        : BaseOpenXmlWordprocessingMetadataHandler
+        : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GeneralDocumentOpenXmlWordprocessingMetadataHandler"/> class.
         /// </summary>
         /// <param name="stream">Stream for the document.</param>
         /// <param name="file">Sharepoint that is being handled.</param>
-        public GeneralDocumentOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
-            : base(stream, file)
+        public GeneralDocumentOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+            : base(metadataAdapter)
         {
         }
 
@@ -26,8 +28,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </summary>
         public string DocumentNumber
         {
-            get { return ServerProperties["DocumentNumber"]; }
-            set { ServerProperties["DocumentNumber"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentNumber"); }
+            set { MetadataAdapter.SetServerProperty("DocumentNumber", value); }
         }
 
         /// <summary>
@@ -35,8 +37,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </summary>
         public int Revision
         {
-            get { return Convert.ToInt32(ServerProperties["Revision"]); }
-            set { ServerProperties["Revision"] = value.ToString(); }
+            get { return Convert.ToInt32(MetadataAdapter.GetServerProperty("Revision")); }
+            set { MetadataAdapter.SetServerProperty("Revision", value.ToString()); }
         }
 
         /// <summary>
@@ -44,8 +46,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </summary>
         public string Originator
         {
-            get { return ServerProperties["Originator"]; }
-            set { ServerProperties["Originator"] = value; }
+            get { return MetadataAdapter.GetServerProperty("Originator"); }
+            set { MetadataAdapter.SetServerProperty("Originator", value); }
         }
 
         /// <summary>
@@ -53,8 +55,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// </summary>
         public string Group
         {
-            get { return ServerProperties["DocumentGroup"]; }
-            set { ServerProperties["DocumentGroup"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentGroup"); }
+            set { MetadataAdapter.SetServerProperty("DocumentGroup", value); }
         }
     }
 }

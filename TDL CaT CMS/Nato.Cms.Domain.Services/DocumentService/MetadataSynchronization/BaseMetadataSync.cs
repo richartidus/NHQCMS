@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq.Expressions;
 using System.Reflection;
+using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
@@ -11,8 +12,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
     /// Base implementation required by all metadata sync classes.
     /// </summary>
     /// <typeparam name="TMetadataHandler">Type of handler to use when working with metadata.</typeparam>
-    internal abstract class BaseMetadataSync<TMetadataHandler> : IMetadataSync
-        where TMetadataHandler : OpenXmlPackageMetadataHandler
+    internal abstract class BaseMetadataSync<TMetadataHandler, TDocumentType> : IMetadataSync
+        where TMetadataHandler : OpenXmlPackageMetadataHandler<TDocumentType>
+        where TDocumentType : OpenXmlPackage
     {
         /// <summary>
         /// The string used by string.Format when formatting the releasability name.
@@ -34,6 +36,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// Gets the OpenXML metadata handler to use when updating the OpenXML document.
         /// </summary>
         protected TMetadataHandler OpenXmlMetadataHandler { get; }
+
+        public TDocumentType UnderlyingPackage
+        {
+            get { return OpenXmlMetadataHandler.UnderylingPackage; }
+        }
 
         /// <summary>
         /// Gets the CMS <see cref="Revision"/> model for the document.

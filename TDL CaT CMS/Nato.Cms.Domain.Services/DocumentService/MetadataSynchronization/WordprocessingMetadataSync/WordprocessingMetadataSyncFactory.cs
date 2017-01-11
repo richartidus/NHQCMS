@@ -1,10 +1,12 @@
 ﻿using System;
 using System.IO;
+using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.GeneralDocument;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -88,6 +90,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private IMetadataSync GetImsMetadataSync()
         {
             var imsMetadataSync = default(IMetadataSync);
+            var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
 
             if (_revision.Document is Ac322Document)
             {
@@ -97,31 +101,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             {
                 imsMetadataSync = new ImstamMetadataSync(
                     _revision,
-                    new ImstamOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new ImstamOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else if (_revision.Document is Nhqc3sDocument)
             {
                 imsMetadataSync = new Nhqc3sMetadataSync(
                     _revision,
-                    new Nhqc3sOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new Nhqc3sOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else if (_revision.Document is ImswmDocument)
             {
                 imsMetadataSync = new ImswmMetadataSync(
                     _revision,
-                    new ImswmOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new ImswmOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else if (_revision.Document is ImsmDocument)
             {
                 imsMetadataSync = new ImsmMetadataSync(
                     _revision,
-                    new ImsmOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new ImsmOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else if (_revision.Document is McmDocument)
             {
                 imsMetadataSync = new McmMetadataSync(
                     _revision,
-                    new McmOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new McmOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else
             {
@@ -139,6 +143,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private IMetadataSync GetAc322MetadataSync()
         {
             var ac322MetadataSync = default(IMetadataSync);
+            var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
 
             var ac322Document = _revision.Document as Ac322Document;
             if (ac322Document == null)
@@ -150,13 +156,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             {
                 ac322MetadataSync = new ActionSheetMetadataSync(
                     _revision,
-                    new ActionSheetOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new ActionSheetOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else
             {
                 ac322MetadataSync = new Ac322MetadataSync(
                     _revision,
-                    new Ac322OpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile),
+                    new Ac322OpenXmlWordprocessingMetadataHandler(adapter),
                     _imsHeaderLogoFileService);
             }
 
@@ -169,9 +175,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <returns><see cref="GeneralDoc"/> metadata sync type.</returns>
         private IMetadataSync GetGeneralDocumentMetadataSync()
         {
+            var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
+
             return new GeneralDocumentMetadataSync(
                 _revision,
-                new GeneralDocumentOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                new GeneralDocumentOpenXmlWordprocessingMetadataHandler(adapter));
         }
 
         /// <summary>
@@ -180,20 +189,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <returns>The correct metadata sync for the document in the factory.</returns>
         private IMetadataSync GetCapabilityTeamMetadataSync()
         {
+            var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
+
             var capabilityTeamMetadataSync = default(IMetadataSync);
 
             if (_revision.Document is ChangeProposal)
             {
                 capabilityTeamMetadataSync = new ChangeProposalMetadataSync(
                     _revision,
-                    new ChangeProposalOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new ChangeProposalOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else if (_revision.Document is CapabilityTeamDocument)
             {
                 capabilityTeamMetadataSync = new CapabilityTeamMetadataSync
                     <CapabilityTeamOpenXmlWordprocessingMetadataHandler>(
                     _revision,
-                    new CapabilityTeamOpenXmlWordprocessingMetadataHandler(_stream, _sharePointFile));
+                    new CapabilityTeamOpenXmlWordprocessingMetadataHandler(adapter));
             }
             else
             {

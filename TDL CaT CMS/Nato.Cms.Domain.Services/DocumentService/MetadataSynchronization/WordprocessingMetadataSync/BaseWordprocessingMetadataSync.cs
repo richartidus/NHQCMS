@@ -13,8 +13,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// Updates metadata between the CMS data store and an OpenXML <see cref="WordprocessingDocument"/>.
     /// </summary>
     /// <typeparam name="TMetadataHandler">The type of metadata handler for the OpenXML document.</typeparam>
-    internal abstract class BaseWordprocessingMetadataSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler>
-        where TMetadataHandler : BaseOpenXmlWordprocessingMetadataHandler
+    internal abstract class BaseWordprocessingMetadataSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler, WordprocessingDocument>
+        where TMetadataHandler : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseWordprocessingMetadataSync{TMetadataHandler}"/> class.

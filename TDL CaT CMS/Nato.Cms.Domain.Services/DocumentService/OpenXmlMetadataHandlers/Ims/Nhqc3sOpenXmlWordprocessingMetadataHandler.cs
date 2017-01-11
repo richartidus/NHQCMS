@@ -1,5 +1,5 @@
-﻿using System.IO;
-using File = Microsoft.SharePoint.Client.File;
+﻿using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
 {
@@ -11,8 +11,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// <summary>
         /// Creates a new handler to work with properties within an OpenXML word processing document for an NHQC3S document.
         /// </summary>
-        public Nhqc3sOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
-            : base(documentStream, sharePointFile)
+        public Nhqc3sOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+            : base(metadataAdapter)
         {
         }
 
@@ -21,8 +21,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentNumber
         {
-            get { return ServerProperties["DocumentNumber"]; }
-            set { ServerProperties["DocumentNumber"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentNumber"); }
+            set { MetadataAdapter.SetServerProperty("DocumentNumber", value); }
         }
 
         /// <summary>
@@ -30,8 +30,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentTo
         {
-            get { return ServerProperties["DocumentTo"]; }
-            set { ServerProperties["DocumentTo"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentTo"); }
+            set { MetadataAdapter.SetServerProperty("DocumentTo", value); }
         }
 
         /// <summary>
@@ -39,8 +39,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentFrom
         {
-            get { return ServerProperties["DocumentFrom"]; }
-            set { ServerProperties["DocumentFrom"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentFrom"); }
+            set { MetadataAdapter.SetServerProperty("DocumentFrom", value); }
         }
 
         /// <summary>
@@ -48,8 +48,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentSubject
         {
-            get { return ServerProperties["DocumentSubject"]; }
-            set { ServerProperties["DocumentSubject"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentSubject"); }
+            set { MetadataAdapter.SetServerProperty("DocumentSubject", value); }
         }
 
         /// <summary>
@@ -57,8 +57,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentReferences
         {
-            get { return ServerProperties["DocumentReferences"]; }
-            set { ServerProperties["DocumentReferences"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentReferences"); }
+            set { MetadataAdapter.SetServerProperty("DocumentReferences", value); }
         }
 
         /// <summary>
@@ -66,8 +66,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string SignatureBlock
         {
-            get { return ServerProperties["SignatureBlock"]; }
-            set { ServerProperties["SignatureBlock"] = value; }
+            get { return MetadataAdapter.GetServerProperty("SignatureBlock"); }
+            set { MetadataAdapter.SetServerProperty("SignatureBlock", value); }
         }
 
         /// <summary>
@@ -75,8 +75,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentEnclosures
         {
-            get { return ServerProperties["DocumentEnclosures"]; }
-            set { ServerProperties["DocumentEnclosures"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentEnclosures"); }
+            set { MetadataAdapter.SetServerProperty("DocumentEnclosures", value); }
         }
 
         /// <summary>
@@ -84,8 +84,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string DocumentAttachments
         {
-            get { return ServerProperties["DocumentAttachments"]; }
-            set { ServerProperties["DocumentAttachments"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentAttachments"); }
+            set { MetadataAdapter.SetServerProperty("DocumentAttachments", value); }
         }
 
         /// <summary>
@@ -93,8 +93,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// </summary>
         public string CopyTo
         {
-            get { return ServerProperties["CopyTo"]; }
-            set { ServerProperties["CopyTo"] = value; }
+            get { return MetadataAdapter.GetServerProperty("CopyTo"); }
+            set { MetadataAdapter.SetServerProperty("CopyTo", value); }
         }
     }
 }

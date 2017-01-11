@@ -1,19 +1,19 @@
 ﻿using System;
-using System.IO;
-using File = Microsoft.SharePoint.Client.File;
+using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam
 {
     /// <summary>
     /// Class for working with metadata in an OpenXmlWordprocessing object for a Capability Team.
     /// </summary>
-    internal class CapabilityTeamOpenXmlWordprocessingMetadataHandler : BaseOpenXmlWordprocessingMetadataHandler
+    internal class CapabilityTeamOpenXmlWordprocessingMetadataHandler : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
         /// Creates a new handler to work with properties within an OpenXML word processing document for a capability team.
         /// </summary>
-        public CapabilityTeamOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
-            : base(documentStream, sharePointFile)
+        public CapabilityTeamOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+            : base(metadataAdapter)
         {
         }
 
@@ -22,8 +22,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public string DocumentNumber
         {
-            get { return ServerProperties["DocumentNumber"]; }
-            set { ServerProperties["DocumentNumber"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentNumber"); }
+            set { MetadataAdapter.SetServerProperty("DocumentNumber", value); }
         }
 
         /// <summary>
@@ -31,8 +31,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public int Meeting
         {
-            get { return Convert.ToInt32(ServerProperties["Meeting"]); }
-            set { ServerProperties["Meeting"] = value.ToString(); }
+            get { return Convert.ToInt32(MetadataAdapter.GetServerProperty("Meeting")); }
+            set { MetadataAdapter.SetServerProperty("Meeting", value.ToString()); }
         }
 
         /// <summary>
@@ -40,8 +40,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public int Revision
         {
-            get { return Convert.ToInt32(ServerProperties["Revision"]); }
-            set { ServerProperties["Revision"] = value.ToString(); }
+            get { return Convert.ToInt32(MetadataAdapter.GetServerProperty("Revision")); }
+            set { MetadataAdapter.SetServerProperty("Revision", value.ToString()); }
         }
 
         /// <summary>
@@ -49,8 +49,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public string Originator
         {
-            get { return ServerProperties["Originator"]; }
-            set { ServerProperties["Originator"] = value; }
+            get { return MetadataAdapter.GetServerProperty("Originator"); }
+            set { MetadataAdapter.SetServerProperty("Originator", value); }
         }
 
         /// <summary>
@@ -58,8 +58,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// </summary>
         public string Group
         {
-            get { return ServerProperties["DocumentGroup"]; }
-            set { ServerProperties["DocumentGroup"] = value; }
+            get { return MetadataAdapter.GetServerProperty("DocumentGroup"); }
+            set { MetadataAdapter.SetServerProperty("DocumentGroup", value); }
         }
     }
 }
