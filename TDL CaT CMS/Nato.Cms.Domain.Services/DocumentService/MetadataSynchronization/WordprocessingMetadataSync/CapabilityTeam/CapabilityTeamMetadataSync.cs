@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam
 {
@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// </summary>
     /// <typeparam name="TMetadataHandler">The type of capability team metadata handler for the OpenXML document.</typeparam>
     internal class CapabilityTeamMetadataSync<TMetadataHandler> : BaseWordprocessingMetadataSync<TMetadataHandler>
-        where TMetadataHandler : CapabilityTeamOpenXmlWordprocessingMetadataHandler
+        where TMetadataHandler : DocumentRevisionMetadata
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="CapabilityTeamMetadataSync{TMetadataHandler}"/> class.

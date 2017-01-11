@@ -1,23 +1,24 @@
 ﻿using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for an NHQC3S document.
+    /// Represents metadata within documents of the NHQC3S Document content type.
     /// </summary>
-    internal class Nhqc3sOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    internal class Nhqc3sDocumentMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an NHQC3S document.
+        /// Initializes a new instance of the <see cref="Nhqc3sDocumentMetadata"/> class.
         /// </summary>
-        public Nhqc3sOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        public Nhqc3sDocumentMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
             : base(metadataAdapter)
         {
         }
 
         /// <summary>
-        /// The DocumentNumber server property of the document.
+        /// Gets or sets the DocumentNumber metadata of a document.
         /// </summary>
         public string DocumentNumber
         {
@@ -26,7 +27,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentTo server property of the document.
+        /// Gets or sets the DocumentTo metadata of a document.
         /// </summary>
         public string DocumentTo
         {
@@ -35,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentFrom server property of the document.
+        /// Gets or sets the DocumentFrom metadata of a document.
         /// </summary>
         public string DocumentFrom
         {
@@ -44,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentSubject server property of the document.
+        /// Gets or sets the DocumentSubject metadata of a document.
         /// </summary>
         public string DocumentSubject
         {
@@ -53,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentReferences server property of the document.
+        /// Gets or sets the DocumentReferences metadata of a document.
         /// </summary>
         public string DocumentReferences
         {
@@ -62,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The SignatureBlock server property of the document.
+        /// Gets or sets the SignatureBlock metadata of a document.
         /// </summary>
         public string SignatureBlock
         {
@@ -71,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentEnclosures server property of the document.
+        /// Gets or sets the DocumentEnclosures metadata of a document.
         /// </summary>
         public string DocumentEnclosures
         {
@@ -80,7 +81,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentAttachments server property of the document.
+        /// Gets or sets the DocumentAttachments metadata of a document.
         /// </summary>
         public string DocumentAttachments
         {
@@ -89,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The CopyTo server property of the document.
+        /// Gets or sets the CopyTo metadata of a document.
         /// </summary>
         public string CopyTo
         {

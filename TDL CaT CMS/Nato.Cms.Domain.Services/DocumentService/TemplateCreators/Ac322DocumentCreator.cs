@@ -2,11 +2,11 @@
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Models;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             var openXmlMetadataHandler = new Ac322MetadataSync(
                 m_unpublishedRevision,
-                new Ac322OpenXmlWordprocessingMetadataHandler(new WordprocessingDocumentAdapter(wordProcessingDocument)),
+                new Ac322DocumentMetadata(new WordprocessingDocumentAdapter(wordProcessingDocument)),
                 m_imsHeaderLogoService);
             openXmlMetadataHandler.Sync();
 

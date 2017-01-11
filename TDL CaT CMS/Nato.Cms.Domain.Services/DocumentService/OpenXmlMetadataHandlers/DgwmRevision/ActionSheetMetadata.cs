@@ -1,23 +1,24 @@
 ﻿using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for an Action Sheet document.
+    /// Represents metadata within documents of the Action Sheet content type.
     /// </summary>
-    internal class ActionSheetOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    internal class ActionSheetMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an Action Sheet document.
+        /// Initializes a new instance of the <see cref="ActionSheetMetadata"/> class.
         /// </summary>
-        public ActionSheetOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        public ActionSheetMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
             : base(metadataAdapter)
         {
         }
 
         /// <summary>
-        /// The SignatureBlock server property of the document.
+        /// Gets or sets the SignatureBlock metadata of a document.
         /// </summary>
         public string SignatureBlock
         {
@@ -26,7 +27,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The ActionOfficerName server property of the document.
+        /// Gets or sets the ActionOfficerName metadata of a document.
         /// </summary>
         public string ActionOfficerName
         {
@@ -35,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The Originator server property of the document.
+        /// Gets or sets the Originator metadata of a document.
         /// </summary>
         public string Originator
         {
@@ -44,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The Addressee server property of the document.
+        /// Gets or sets the Addressee metadata of a document.
         /// </summary>
         public string Addressee
         {
@@ -53,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The SeenBy server property of the document.
+        /// Gets or sets the SeenBy metadata of a document.
         /// </summary>
         public string SeenBy
         {
@@ -62,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The ConcurrenceBy server property of the document.
+        /// Gets or sets the ConcurrenceBy metadata of a document.
         /// </summary>
         public string ConcurrenceBy
         {
@@ -71,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The InputFrom server property of the document.
+        /// Gets or sets the InputFrom metadata of a document.
         /// </summary>
         public string InputFrom
         {

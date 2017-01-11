@@ -2,26 +2,24 @@
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for a Change Proposal.
+    /// Represents metadata within documents of the Change Proposal content type.
     /// </summary>
-    internal class ChangeProposalOpenXmlWordprocessingMetadataHandler
-        : CapabilityTeamOpenXmlWordprocessingMetadataHandler
+    internal class ChangeProposalMetadata : DocumentRevisionMetadata
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ChangeProposalOpenXmlWordprocessingMetadataHandler"/> class.
+        /// Initializes a new instance of the <see cref="ChangeProposalMetadata"/> class.
         /// </summary>
-        /// <param name="documentStream">The stream for the document.</param>
-        /// <param name="sharePointFile">The sharepoint file for the document.</param>
-        public ChangeProposalOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        public ChangeProposalMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
             : base(metadataAdapter)
         {
         }
 
         /// <summary>
-        /// Gets or sets the ConfigurationItemVersion server property of the document.
+        /// Gets or sets the ConfigurationItemVersion metadata of a document.
         /// </summary>
         public string ConfigurationItemVersion
         {
@@ -30,7 +28,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the CoordinatedImplementation server property of the document.
+        /// Gets or sets a value indicating whether the CoordinatedImplementation metadata of a document has been set.
         /// </summary>
         public bool CoordinatedImplementation
         {
@@ -39,7 +37,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         }
 
         /// <summary>
-        /// Gets or sets the the NatoEffectiveDate server property of the document.
+        /// Gets or sets the NatoEffectiveDate metadata of a document.
         /// </summary>
         public DateTime? NatoEffectiveDate
         {
@@ -61,7 +59,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         }
 
         /// <summary>
-        /// Gets or sets the NationalCode server property of the document.
+        /// Gets or sets the NationalCode metadata of a document.
         /// </summary>
         public string NationalCode
         {

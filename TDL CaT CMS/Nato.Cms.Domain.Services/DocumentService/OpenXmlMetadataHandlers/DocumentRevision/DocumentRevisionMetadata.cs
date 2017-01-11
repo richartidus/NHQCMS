@@ -1,30 +1,25 @@
 ﻿using System;
-using System.IO;
 using DocumentFormat.OpenXml.Packaging;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
-using File = Microsoft.SharePoint.Client.File;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordProcessing object for a <see cref="GeneralDocument"/>.
+    /// Represents metadata shared among all documents that extend from the Document Revision content type.
     /// </summary>
-    internal class GeneralDocumentOpenXmlWordprocessingMetadataHandler
-        : OpenXmlPackageMetadataHandler<WordprocessingDocument>
+    internal class DocumentRevisionMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="GeneralDocumentOpenXmlWordprocessingMetadataHandler"/> class.
+        /// Initializes a new instance of the <see cref="DocumentRevisionMetadata"/> class.
         /// </summary>
-        /// <param name="stream">Stream for the document.</param>
-        /// <param name="file">Sharepoint that is being handled.</param>
-        public GeneralDocumentOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        public DocumentRevisionMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
             : base(metadataAdapter)
         {
         }
 
         /// <summary>
-        /// Gets or sets the DocumentNumber server property of the document.
+        /// Gets or sets the DocumentNumber metadata of a document.
         /// </summary>
         public string DocumentNumber
         {
@@ -33,7 +28,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        ///  Gets or sets the Revision server property of the document.
+        /// Gets or sets the Meeting metadata of a document.
+        /// </summary>
+        public int Meeting
+        {
+            get { return Convert.ToInt32(MetadataAdapter.GetServerProperty("Meeting")); }
+            set { MetadataAdapter.SetServerProperty("Meeting", value.ToString()); }
+        }
+
+        /// <summary>
+        /// Gets or sets the Revision metadata of a document.
         /// </summary>
         public int Revision
         {
@@ -42,7 +46,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        ///  Gets or sets the Originator server property of the document.
+        /// Gets or sets the Originator metadata of a document.
         /// </summary>
         public string Originator
         {
@@ -51,7 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         }
 
         /// <summary>
-        ///  Gets or sets the Group server property of the document.
+        /// Gets or sets the DocumentGroup metadata of a document.
         /// </summary>
         public string Group
         {

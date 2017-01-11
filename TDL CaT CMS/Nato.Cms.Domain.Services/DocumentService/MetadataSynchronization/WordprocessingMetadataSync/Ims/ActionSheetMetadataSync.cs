@@ -1,13 +1,13 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
 {
     /// <summary>
     /// Updates metadata between a Action Sheet OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ActionSheetMetadataSync : BaseWordprocessingMetadataSync<ActionSheetOpenXmlWordprocessingMetadataHandler>
+    internal class ActionSheetMetadataSync : BaseWordprocessingMetadataSync<ActionSheetMetadata>
     {
         /// <summary>
         /// Creates a new metadata sync for Action Sheet documents.
@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
         public ActionSheetMetadataSync(
             Revision ac322Revision,
-            ActionSheetOpenXmlWordprocessingMetadataHandler xmlHandler)
+            ActionSheetMetadata xmlHandler)
             : base(ac322Revision, xmlHandler)
         {
         }

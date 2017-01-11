@@ -1,31 +1,22 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
-using GeneralDoc = Nato.Cms.Domain.Models.GeneralDocument;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.GeneralDocument
 {
     /// <summary>
     /// Updates metadata between the CMS data store and an OpenXML document for a <see cref="GeneralDocument"/>.
     /// </summary>
-    internal class GeneralDocumentMetadataSync : BaseWordprocessingMetadataSync<GeneralDocumentOpenXmlWordprocessingMetadataHandler>
+    internal class GeneralDocumentMetadataSync : BaseWordprocessingMetadataSync<DocumentRevisionMetadata>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GeneralDocumentMetadataSync"/> class.
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="handler">The handler to use when updating the OpenXML document.</param>
-        public GeneralDocumentMetadataSync(Revision revision, GeneralDocumentOpenXmlWordprocessingMetadataHandler handler)
+        public GeneralDocumentMetadataSync(Revision revision, DocumentRevisionMetadata handler)
             : base(revision, handler)
         {
-        }
-
-        /// <summary>
-        /// Gets the document model the revision is associated with.
-        /// </summary>
-        private GeneralDoc GeneralDocument
-        {
-            get { return Revision.Document as GeneralDoc; }
         }
 
         /// <summary>

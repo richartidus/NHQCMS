@@ -1,23 +1,24 @@
 ﻿using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for an AC/322 document.
+    /// Represents metadata within documents of the AC322 Document content type.
     /// </summary>
-    internal class Ac322OpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    internal class Ac322DocumentMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an AC/322 document.
+        /// Initializes a new instance of the <see cref="Ac322DocumentMetadata"/> class.
         /// </summary>
-        public Ac322OpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        public Ac322DocumentMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
             : base(metadataAdapter)
         {
         }
 
         /// <summary>
-        /// The Ac322DocumentType server property of the document.
+        /// Gets or sets the Ac322DocumentType metadata of a document.
         /// </summary>
         public string Ac322DocumentType
         {
@@ -26,7 +27,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentNumbers server property of the document.
+        /// Gets or sets the DocumentNumbers metadata of a document.
         /// </summary>
         public string DocumentNumbers
         {
@@ -35,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The GroupIdentification server property of the document.
+        /// Gets or sets the GroupIdentification metadata of a document.
         /// </summary>
         public string GroupIdentification
         {
@@ -44,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentSubject server property of the document.
+        /// Gets or sets the DocumentSubject metadata of a document.
         /// </summary>
         public string DocumentSubject
         {
@@ -53,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The SignatureHeader server property of the document.
+        /// Gets or sets the SignatureHeader metadata of a document.
         /// </summary>
         public string SignatureHeader
         {
@@ -62,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The SignatureBlock server property of the document.
+        /// Gets or sets the SignatureBlock metadata of a document.
         /// </summary>
         public string SignatureBlock
         {
@@ -71,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The ActionOfficerName server property of the document.
+        /// Gets or sets the ActionOfficerName metadata of a document.
         /// </summary>
         public string ActionOfficerName
         {
@@ -80,7 +81,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The OriginalLanguage server property of the document.
+        /// Gets or sets the OriginalLanguage metadata of a document.
         /// </summary>
         public string OriginalLanguage
         {
@@ -89,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// Gets or sets the SilenceProcedure server property of the document.
+        /// Gets or sets the SilenceProcedure metadata of a document.
         /// </summary>
         public string SilenceProcedure
         {
@@ -98,7 +99,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// Gets or sets the DocumentNumberSuffix server property of the document.
+        /// Gets or sets the DocumentNumberSuffix metadata of a document.
         /// </summary>
         public string DocumentNumberSuffix
         {
@@ -107,7 +108,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// Gets or sets the DocumentReferences server property of the document.
+        /// Gets or sets the DocumentReferences metadata of a document.
         /// </summary>
         public string DocumentReferences
         {
@@ -116,7 +117,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// Gets or sets the DocumentEnclosures server property of the document.
+        /// Gets or sets the DocumentEnclosures metadata of a document.
         /// </summary>
         public string DocumentEnclosures
         {
@@ -125,7 +126,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// Gets or sets the DocumentAnnexes server property of the document.
+        /// Gets or sets the DocumentAnnexes metadata of a document.
         /// </summary>
         public string DocumentAnnexes
         {

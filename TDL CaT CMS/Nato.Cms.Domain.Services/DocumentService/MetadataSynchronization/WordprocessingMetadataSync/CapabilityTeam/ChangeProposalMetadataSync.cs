@@ -4,7 +4,7 @@ using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam
 {
@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// Updates metadata between a Change Proposal OpenXML Word Processing document and the CMS data store.
     /// </summary>
     internal class ChangeProposalMetadataSync
-        : CapabilityTeamMetadataSync<ChangeProposalOpenXmlWordprocessingMetadataHandler>
+        : CapabilityTeamMetadataSync<ChangeProposalMetadata>
     {
         /// <summary>
         /// ID of the style in Word to use for content in a Change Proposal list.
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
         public ChangeProposalMetadataSync(
             Revision changeProposalRevision,
-            ChangeProposalOpenXmlWordprocessingMetadataHandler xmlHandler)
+            ChangeProposalMetadata xmlHandler)
             : base(changeProposalRevision, xmlHandler)
         {
         }

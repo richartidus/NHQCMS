@@ -1,23 +1,24 @@
 ﻿using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
-    /// Class for working with metadata in an OpenXmlWordprocessing object for an MCM document.
+    /// Represents metadata within documents of the MCM Document content type.
     /// </summary>
-    internal class McmOpenXmlWordprocessingMetadataHandler : ImsOpenXmlWordprocessingMetadataHandler
+    internal class McmDocumentMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
     {
         /// <summary>
-        /// Creates a new handler to work with properties within an OpenXML word processing document for an MCM document.
+        /// Initializes a new instance of the <see cref="McmDocumentMetadata"/> class.
         /// </summary>
-        public McmOpenXmlWordprocessingMetadataHandler(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        public McmDocumentMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
             : base(metadataAdapter)
         {
         }
 
         /// <summary>
-        /// The DocumentNumber server property of the document.
+        /// Gets or sets the DocumentNumber metadata of a document.
         /// </summary>
         public string DocumentNumber
         {
@@ -26,7 +27,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentReferences server property of the document.
+        /// Gets or sets the DocumentReferences metadata of a document.
         /// </summary>
         public string DocumentReferences
         {
@@ -35,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The SignatureBlock server property of the document.
+        /// Gets or sets the SignatureBlock metadata of a document.
         /// </summary>
         public string SignatureBlock
         {
@@ -44,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentAnnexes server property of the document.
+        /// Gets or sets the DocumentAnnexes metadata of a document.
         /// </summary>
         public string DocumentAnnexes
         {
@@ -53,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The DocumentEnclosures server property of the document.
+        /// Gets or sets the DocumentEnclosures metadata of a document.
         /// </summary>
         public string DocumentEnclosures
         {
@@ -62,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The CopyTo server property of the document.
+        /// Gets or sets the CopyTo metadata of a document.
         /// </summary>
         public string CopyTo
         {
@@ -71,7 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         }
 
         /// <summary>
-        /// The ActionOfficerName server property of the document.
+        /// Gets or sets the ActionOfficerName metadata of a document.
         /// </summary>
         public string ActionOfficerName
         {

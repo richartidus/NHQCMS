@@ -7,7 +7,7 @@ using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class Ac322MetadataSync : BaseWordprocessingMetadataSync<Ac322OpenXmlWordprocessingMetadataHandler>
+    internal class Ac322MetadataSync : BaseWordprocessingMetadataSync<Ac322DocumentMetadata>
     {
         /// <summary>
         /// Service to use to work with header logos.
@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <param name="headerLogoService">Service to use to work with header logos.</param>
         public Ac322MetadataSync(
             Revision ac322Revision,
-            Ac322OpenXmlWordprocessingMetadataHandler xmlHandler,
+            Ac322DocumentMetadata xmlHandler,
             IImsHeaderLogoFileService headerLogoService)
             : base(ac322Revision, xmlHandler)
         {
@@ -133,7 +133,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
         /// <summary>
         /// Gets the string to use for
-        /// <see cref="Ac322OpenXmlWordprocessingMetadataHandler.DocumentNumberSuffix"/>.
+        /// <see cref="Ac322DocumentMetadata.DocumentNumberSuffix"/>.
         /// </summary>
         /// <returns>" (INV)" if document involves invited nations. Blank string otherwise.</returns>
         private string GetInvitedSuffix()

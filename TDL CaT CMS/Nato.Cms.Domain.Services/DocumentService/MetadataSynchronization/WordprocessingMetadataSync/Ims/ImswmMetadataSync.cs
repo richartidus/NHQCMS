@@ -1,20 +1,20 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
 {
     /// <summary>
     /// Updates metadata between a IMSWM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ImswmMetadataSync : BaseWordprocessingMetadataSync<ImswmOpenXmlWordprocessingMetadataHandler>
+    internal class ImswmMetadataSync : BaseWordprocessingMetadataSync<ImswmDocumentMetadata>
     {
         /// <summary>
         /// Creates a new metadata sync for IMSWM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImswmMetadataSync(Revision revision, ImswmOpenXmlWordprocessingMetadataHandler xmlHandler)
+        public ImswmMetadataSync(Revision revision, ImswmDocumentMetadata xmlHandler)
             : base(revision, xmlHandler)
         {
         }
