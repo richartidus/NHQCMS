@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
@@ -9,6 +7,8 @@ using DocumentFormat.OpenXml.Presentation;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
@@ -22,11 +22,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// </summary>
     internal class PresentationCreator : TemplateCreatorBase
     {
-        /// <summary>
-        /// The string used by string.Format when formatting the releasability name.
-        /// </summary>
-        private const string ReleasabilityFormatString = "Releasable to {0}";
-
         /// <summary>
         /// Font size to use for second-level text.
         /// </summary>
@@ -84,15 +79,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             using (var presentationDocument = PresentationDocument.Open(templateStream, true))
             {
-                PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
+                PopulateGroupLogo(presentationDocument.GetSingleSlideMaster());
 
-                PopulateTitleSlide(presentationDocument.GetSlideByName(titleSlideName));
-                PopulateConclusionSlide(presentationDocument.GetSlideByName(conclusionSlideName));
+                const string authorEntityShapeName = "Name / Entity";
+                PopulateAuthorShape(presentationDocument
+                    .GetSlideByName(titleSlideName)
+                    .GetShapeByName(authorEntityShapeName));
+
+                const string contactDetailsShapeName = "Contact Details";
+                PopulateContactShape(presentationDocument
+                    .GetSlideByName(conclusionSlideName)
+                    .GetShapeByName(contactDetailsShapeName));
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
                 presentationDocument.Close();
             }
+
+            var adapterFactory = new AdapterFactory(templateStream, null);
+            var metadataSyncFactory = new MetadataSyncFactory(_unpublishedRevision, adapterFactory);
+            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            metadataSync.Sync();
 
             templateStream.Position = 0;
             return templateStream;
@@ -113,22 +120,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
-        /// Populates the title slide of the template.
-        /// </summary>
-        /// <param name="titleSlide">The title slide to populate.</param>
-        private void PopulateTitleSlide(Slide titleSlide)
-        {
-            const string titleShapeName = "Document Title";
-            const string authorEntityShapeName = "Name / Entity";
-
-            var titleRun = new Run(new Text(_unpublishedRevision.Document.Title));
-            titleSlide.GetShapeByName(titleShapeName)
-                .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
-
-            PopulateAuthorShape(titleSlide.GetShapeByName(authorEntityShapeName));
-        }
-
-        /// <summary>
         /// Populates the author shape on the Title slide.
         /// </summary>
         /// <param name="authorShape">The shape to populate.</param>
@@ -142,23 +133,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             var entityParagraph = new Paragraph(GetAuthorsEntityRun());
             authorBody.AppendChild(entityParagraph);
-        }
-
-        /// <summary>
-        /// Populates the conclusion slide of the template.
-        /// </summary>
-        /// <param name="conclusionSlide">The conclusion slide to populate.</param>
-        private void PopulateConclusionSlide(Slide conclusionSlide)
-        {
-            const string titleShapeName = "Document Title";
-            const string contactDetailsShapeName = "Contact Details";
-
-            // Placeholder already has a paragraph; adding title as a run to it.
-            var titleRun = new Run(new Text(_unpublishedRevision.Document.Title));
-            conclusionSlide.GetShapeByName(titleShapeName)
-                .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
-
-            PopulateContactShape(conclusionSlide.GetShapeByName(contactDetailsShapeName));
         }
 
         /// <summary>
@@ -288,31 +262,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
-        /// Populates the Slide Master of the template.
-        /// </summary>
-        /// <param name="slideMaster">The slide master to populate.</param>
-        private void PopulateSlideMaster(SlideMaster slideMaster)
-        {
-            // The names of the shapes that contains placeholders to update.
-            const string documentNumberShapeName = "Document Number";
-            const string classificationReleasabilityShapeName = "Classification / Releasability";
-            const string documentDateShapeName = "Document Date";
-
-            slideMaster.GetShapeByName(documentNumberShapeName)
-                .Descendants<Run>().Single().Text = new Text(_unpublishedRevision.DocumentNumberForRevision);
-
-            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
-                .Descendants<Run>().First().Text = new Text(_unpublishedRevision.Classification.Name.ToUpper());
-            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
-                .Descendants<Run>().Last().Text = new Text(GetReleasability());
-
-            slideMaster.GetShapeByName(documentDateShapeName)
-                .Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
-
-            PopulateGroupLogo(slideMaster);
-        }
-
-        /// <summary>
         /// Sets the group logo on the slide master.
         /// </summary>
         /// <param name="slideMaster">The master slide to update the logo of.</param>
@@ -327,37 +276,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var groupLogoShape = slideMaster.GetShapeByName(groupLogoShapeName);
 
             groupLogoShape.FillUsingImage(slideMaster.SlideMasterPart, logoStream);
-        }
-
-        /// <summary>
-        /// Gets the releasability string to display in headers.
-        /// </summary>
-        /// <returns>String to display in headers.</returns>
-        private string GetReleasability()
-        {
-            var releasability = string.Empty;
-
-            if (!ReleasabilityIsNone(_unpublishedRevision))
-            {
-                releasability = string.Format(
-                    ReleasabilityFormatString,
-                    _unpublishedRevision.Releasability.DisplayName);
-            }
-
-            return releasability;
-        }
-
-        /// <summary>
-        /// Checks if a revisions releasability is the "None" releasability.
-        /// </summary>
-        /// <param name="revision">The revision to check the releasability of.</param>
-        /// <returns>True if the releasability is None, false otherwise.</returns>
-        private bool ReleasabilityIsNone(Revision revision)
-        {
-            return string.Equals(
-                revision.Releasability.DisplayName,
-                Releasability.NoneReleasabilityName,
-                StringComparison.OrdinalIgnoreCase);
         }
     }
 }

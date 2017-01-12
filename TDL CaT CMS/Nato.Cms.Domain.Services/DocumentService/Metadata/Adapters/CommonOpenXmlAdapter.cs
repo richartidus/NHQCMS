@@ -80,7 +80,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             return Package.PackageProperties.Title.GetWhitespaceAsNull();
         }
 
-        public void SetTitle(string title)
+        public virtual void SetTitle(string title)
         {
             Package.PackageProperties.Title = title;
         }

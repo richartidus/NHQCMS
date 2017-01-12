@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
@@ -13,6 +14,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         public PresentationDocumentAdapter(PresentationDocument document)
             : base(document)
         {
+        }
+
+        public override void SetTitle(string title)
+        {
+            base.SetTitle(title);
+            Package.SetValueOfShapesByName("Document Title", title);
         }
 
         public void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references)
