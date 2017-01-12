@@ -1,8 +1,8 @@
 ﻿using System;
 using DocumentFormat.OpenXml.Packaging;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers
 {
     /// <summary>
     /// Handler for managing metadata stored within an <see cref="OpenXmlPackage"/>.

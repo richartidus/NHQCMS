@@ -3,7 +3,7 @@ using System.IO;
 using System.Xml.Linq;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers
 {
     /// <summary>
     /// Class to allow manipulation of element values in an XDocument using key pairs.

@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+﻿using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
     /// Represents metadata within documents of the Action Sheet content type.

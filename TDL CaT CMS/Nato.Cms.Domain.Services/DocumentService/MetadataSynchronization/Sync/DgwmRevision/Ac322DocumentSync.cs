@@ -1,8 +1,8 @@
 ﻿using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision.thing;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision.thing;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DgwmRevision
 {

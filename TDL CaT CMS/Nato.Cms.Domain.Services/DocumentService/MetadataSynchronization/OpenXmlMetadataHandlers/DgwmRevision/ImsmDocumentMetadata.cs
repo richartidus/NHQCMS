@@ -1,17 +1,17 @@
-﻿using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+﻿using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
-    /// Represents metadata within documents of the MCM Document content type.
+    /// Represents metadata within documents of the IMSM Document content type.
     /// </summary>
-    internal class McmDocumentMetadata : OpenXmlPackageMetadataHandler
+    internal class ImsmDocumentMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="McmDocumentMetadata"/> class.
+        /// Initializes a new instance of the <see cref="ImsmDocumentMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public McmDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
+        public ImsmDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }
@@ -23,6 +23,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmR
         {
             get { return MetadataAdapter.GetServerProperty("DocumentNumber"); }
             set { MetadataAdapter.SetServerProperty("DocumentNumber", value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the ActionOfficerName metadata of a document.
+        /// </summary>
+        public string ActionOfficerName
+        {
+            get { return MetadataAdapter.GetServerProperty("ActionOfficerName"); }
+            set { MetadataAdapter.SetServerProperty("ActionOfficerName", value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the Addressee metadata of a document.
+        /// </summary>
+        public string Addressee
+        {
+            get { return MetadataAdapter.GetServerProperty("Addressee"); }
+            set { MetadataAdapter.SetServerProperty("Addressee", value); }
         }
 
         /// <summary>
@@ -44,15 +62,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmR
         }
 
         /// <summary>
-        /// Gets or sets the DocumentAnnexes metadata of a document.
-        /// </summary>
-        public string DocumentAnnexes
-        {
-            get { return MetadataAdapter.GetServerProperty("DocumentAnnexes"); }
-            set { MetadataAdapter.SetServerProperty("DocumentAnnexes", value); }
-        }
-
-        /// <summary>
         /// Gets or sets the DocumentEnclosures metadata of a document.
         /// </summary>
         public string DocumentEnclosures
@@ -62,21 +71,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmR
         }
 
         /// <summary>
+        /// Gets or sets the DocumentAnnexes metadata of a document.
+        /// </summary>
+        public string DocumentAnnexes
+        {
+            get { return MetadataAdapter.GetServerProperty("DocumentAnnexes"); }
+            set { MetadataAdapter.SetServerProperty("DocumentAnnexes", value); }
+        }
+
+        /// <summary>
         /// Gets or sets the CopyTo metadata of a document.
         /// </summary>
         public string CopyTo
         {
             get { return MetadataAdapter.GetServerProperty("CopyTo"); }
             set { MetadataAdapter.SetServerProperty("CopyTo", value); }
-        }
-
-        /// <summary>
-        /// Gets or sets the ActionOfficerName metadata of a document.
-        /// </summary>
-        public string ActionOfficerName
-        {
-            get { return MetadataAdapter.GetServerProperty("ActionOfficerName"); }
-            set { MetadataAdapter.SetServerProperty("ActionOfficerName", value); }
         }
     }
 }

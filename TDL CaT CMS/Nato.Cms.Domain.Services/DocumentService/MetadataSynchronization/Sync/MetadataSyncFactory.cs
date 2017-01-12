@@ -2,11 +2,11 @@
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DocumentRevision;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DocumentRevision;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync
