@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
@@ -20,6 +22,36 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             base.SetTitle(title);
             Package.SetValueOfShapesByName("Document Title", title);
+        }
+
+        public override void SetDocumentNumber(string documentNumber)
+        {
+            base.SetDocumentNumber(documentNumber);
+            Package.SetValueOfShapesByName("Document Number", documentNumber);
+        }
+
+        public override void SetClassification(string classification)
+        {
+            base.SetClassification(classification);
+            UpdateClassificationReleasabilityShape();
+        }
+
+        public override void SetReleasability(string releasability)
+        {
+            base.SetReleasability(releasability);
+            UpdateClassificationReleasabilityShape();
+        }
+
+        private void UpdateClassificationReleasabilityShape()
+        {
+            const string classificationReleasabilityShapeName = "Classification / Releasability";
+
+            var slideMaster = Package.GetSingleSlideMaster();
+
+            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
+                .Descendants<Run>().First().Text = new Text(GetClassificiation().ToUpper());
+            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
+                .Descendants<Run>().Last().Text = new Text(GetReleasability());
         }
 
         public void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references)

@@ -85,6 +85,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             Package.PackageProperties.Title = title;
         }
 
+        public virtual void SetDocumentNumber(string documentNumber)
+        {
+            SetServerProperty("DocumentNumber", documentNumber);
+        }
+
+        public string GetClassificiation()
+        {
+            return GetServerProperty("Classification");
+        }
+
+        public virtual void SetClassification(string classification)
+        {
+            SetServerProperty("Classification", classification);
+        }
+
+        public string GetReleasability()
+        {
+            return GetServerProperty("Releasability");
+        }
+
+        public virtual void SetReleasability(string releasability)
+        {
+            SetServerProperty("Releasability", releasability);
+        }
+
         /// <summary>
         /// Saves server property changes to the packages <see cref="PackageCustomXmlParts"/>.
         /// </summary>

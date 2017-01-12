@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
         public string DocumentNumber
         {
             get { return MetadataAdapter.GetServerProperty("DocumentNumber"); }
-            set { MetadataAdapter.SetServerProperty("DocumentNumber", value); }
+            set { MetadataAdapter.SetDocumentNumber(value); }
         }
 
         /// <summary>

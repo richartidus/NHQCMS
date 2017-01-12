@@ -37,8 +37,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         /// </summary>
         public string Classification
         {
-            get { return MetadataAdapter.GetServerProperty("Classification"); }
-            set { MetadataAdapter.SetServerProperty("Classification", value); }
+            get { return MetadataAdapter.GetClassificiation(); }
+            set { MetadataAdapter.SetClassification(value); }
         }
 
         /// <summary>
@@ -46,8 +46,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         /// </summary>
         public string Releasability
         {
-            get { return MetadataAdapter.GetServerProperty("Releasability"); }
-            set { MetadataAdapter.SetServerProperty("Releasability", value); }
+            get { return MetadataAdapter.GetReleasability(); }
+            set { MetadataAdapter.SetReleasability(value); }
         }
 
         /// <summary>

@@ -44,6 +44,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="title">New title for the package.</param>
         void SetTitle(string title);
 
+        void SetDocumentNumber(string documentNumber);
+
+        string GetClassificiation();
+
+        void SetClassification(string classification);
+
+        string GetReleasability();
+
+        void SetReleasability(string releasability);
+
         void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references);
 
         void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureHolder annexesEnclosures);
