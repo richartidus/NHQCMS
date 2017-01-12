@@ -4,7 +4,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             var wordProcessingDocument = WordprocessingDocument.Open(templateStream, true);
 
-            var openXmlMetadataHandler = new Ac322MetadataSync(
+            var openXmlMetadataHandler = new Ac322DocumentSync(
                 m_unpublishedRevision,
                 new Ac322DocumentMetadata(new WordprocessingDocumentAdapter(wordProcessingDocument, m_imsHeaderLogoService)));
             openXmlMetadataHandler.Sync();

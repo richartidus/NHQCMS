@@ -2,21 +2,21 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DocumentRevision
 {
     /// <summary>
     /// Updates metadata between the CMS data store and an OpenXML document for a capability team.
     /// </summary>
     /// <typeparam name="TMetadataHandler">The type of capability team metadata handler for the OpenXML document.</typeparam>
-    internal class CapabilityTeamMetadataSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler>
+    internal class DocumentRevisionSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler>
         where TMetadataHandler : DocumentRevisionMetadata
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CapabilityTeamMetadataSync{TMetadataHandler}"/> class.
+        /// Initializes a new instance of the <see cref="DocumentRevisionSync{TMetadataHandler}"/> class.
         /// </summary>
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="openXmlMetadataHandler">The handler to use when updating the OpenXML document.</param>
-        public CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlMetadataHandler)
+        public DocumentRevisionSync(Revision revision, TMetadataHandler openXmlMetadataHandler)
             : base(revision, openXmlMetadataHandler)
         {
         }

@@ -2,19 +2,19 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
 {
     /// <summary>
-    /// Updates metadata between a IMSM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a IMSWM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ImsmMetadataSync : BaseMetadataSync<ImsmDocumentMetadata>
+    internal class ImswmDocumentSync : BaseMetadataSync<ImswmDocumentMetadata>
     {
         /// <summary>
-        /// Creates a new metadata sync for IMSM documents.
+        /// Creates a new metadata sync for IMSWM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImsmMetadataSync(Revision revision, ImsmDocumentMetadata xmlHandler)
+        public ImswmDocumentSync(Revision revision, ImswmDocumentMetadata xmlHandler)
             : base(revision, xmlHandler)
         {
         }
@@ -22,9 +22,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private ImsmDocument ImsmDocument
+        private ImswmDocument ImswmDocument
         {
-            get { return Revision.Document as ImsmDocument; }
+            get { return Revision.Document as ImswmDocument; }
         }
 
         /// <summary>
@@ -39,10 +39,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
+            SetMetadataProperty(
+                ImswmDocument.FormattedAction(),
+                OpenXmlMetadataHandler,
+                openXml => openXml.SilenceProcedure);
+
             SetActionOfficerMetadata();
 
+            SetMetadataPropertyIfNull(
+                "Insert downgrade instructions here...",
+                OpenXmlMetadataHandler,
+                openXml => openXml.DowngradeInstructions);
+
             SyncMetadataProperty(
-                ImsmDocument,
+                ImswmDocument,
                 document => document.Addressee,
                 openXml => openXml.Addressee,
                 GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
@@ -79,7 +89,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private void SetActionOfficerMetadata()
         {
             SetMetadataProperty(
-                ImsmDocument.FormattedActionOfficers(),
+                ImswmDocument.FormattedActionOfficers(),
                 OpenXmlMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }

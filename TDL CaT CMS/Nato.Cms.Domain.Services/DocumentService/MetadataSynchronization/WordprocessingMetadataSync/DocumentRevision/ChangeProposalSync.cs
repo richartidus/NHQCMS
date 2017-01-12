@@ -2,20 +2,20 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DocumentRevision
 {
     /// <summary>
     /// Updates metadata between a Change Proposal OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ChangeProposalMetadataSync
-        : CapabilityTeamMetadataSync<ChangeProposalMetadata>
+    internal class ChangeProposalSync
+        : DocumentRevisionSync<ChangeProposalMetadata>
     {
         /// <summary>
         /// Creates a new metadata sync for Change Proposal documents.
         /// </summary>
         /// <param name="changeProposalRevision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ChangeProposalMetadataSync(
+        public ChangeProposalSync(
             Revision changeProposalRevision,
             ChangeProposalMetadata xmlHandler)
             : base(changeProposalRevision, xmlHandler)

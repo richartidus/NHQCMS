@@ -2,19 +2,19 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
 {
     /// <summary>
-    /// Updates metadata between a IMSTAM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a IMSM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ImstamMetadataSync : BaseMetadataSync<ImstamDocumentMetadata>
+    internal class ImsmDocumentSync : BaseMetadataSync<ImsmDocumentMetadata>
     {
         /// <summary>
-        /// Creates a new metadata sync for IMSTAM documents.
+        /// Creates a new metadata sync for IMSM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImstamMetadataSync(Revision revision, ImstamDocumentMetadata xmlHandler)
+        public ImsmDocumentSync(Revision revision, ImsmDocumentMetadata xmlHandler)
             : base(revision, xmlHandler)
         {
         }
@@ -22,9 +22,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private ImstamDocument ImstamDocument
+        private ImsmDocument ImsmDocument
         {
-            get { return Revision.Document as ImstamDocument; }
+            get { return Revision.Document as ImsmDocument; }
         }
 
         /// <summary>
@@ -42,10 +42,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             SetActionOfficerMetadata();
 
             SyncMetadataProperty(
-                ImstamDocument,
+                ImsmDocument,
                 document => document.Addressee,
                 openXml => openXml.Addressee,
-                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseCmsDataStoreProperty, prioritizeCms));
+                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private void SetActionOfficerMetadata()
         {
             SetMetadataProperty(
-                ImstamDocument.FormattedActionOfficers(),
+                ImsmDocument.FormattedActionOfficers(),
                 OpenXmlMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }

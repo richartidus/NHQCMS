@@ -6,25 +6,24 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision.thing;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
 using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
 using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
 {
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class Ac322MetadataSync : BaseMetadataSync<Ac322DocumentMetadata>
+    internal class Ac322DocumentSync : BaseMetadataSync<Ac322DocumentMetadata>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="Ac322MetadataSync"/> class.
+        /// Initializes a new instance of the <see cref="Ac322DocumentSync"/> class.
         /// </summary>
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public Ac322MetadataSync(Revision ac322Revision, Ac322DocumentMetadata xmlHandler)
+        public Ac322DocumentSync(Revision ac322Revision, Ac322DocumentMetadata xmlHandler)
             : base(ac322Revision, xmlHandler)
         {
         }

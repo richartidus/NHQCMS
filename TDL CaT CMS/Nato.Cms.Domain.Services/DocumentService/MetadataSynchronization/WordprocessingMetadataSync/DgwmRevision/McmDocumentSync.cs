@@ -2,19 +2,19 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
 {
     /// <summary>
-    /// Updates metadata between a IMSWM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a MCM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ImswmMetadataSync : BaseMetadataSync<ImswmDocumentMetadata>
+    internal class McmDocumentSync : BaseMetadataSync<McmDocumentMetadata>
     {
         /// <summary>
-        /// Creates a new metadata sync for IMSWM documents.
+        /// Creates a new metadata sync for MCM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImswmMetadataSync(Revision revision, ImswmDocumentMetadata xmlHandler)
+        public McmDocumentSync(Revision revision, McmDocumentMetadata xmlHandler)
             : base(revision, xmlHandler)
         {
         }
@@ -22,9 +22,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private ImswmDocument ImswmDocument
+        private McmDocument McmDocument
         {
-            get { return Revision.Document as ImswmDocument; }
+            get { return Revision.Document as McmDocument; }
         }
 
         /// <summary>
@@ -39,24 +39,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
-            SetMetadataProperty(
-                ImswmDocument.FormattedAction(),
-                OpenXmlMetadataHandler,
-                openXml => openXml.SilenceProcedure);
-
-            SetActionOfficerMetadata();
-
-            SetMetadataPropertyIfNull(
-                "Insert downgrade instructions here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DowngradeInstructions);
-
-            SyncMetadataProperty(
-                ImswmDocument,
-                document => document.Addressee,
-                openXml => openXml.Addressee,
-                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
-
             SetMetadataPropertyIfNull(
                 "Insert document references here...",
                 OpenXmlMetadataHandler,
@@ -68,19 +50,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.SignatureBlock);
 
             SetMetadataPropertyIfNull(
-                "Insert document enclosures here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentEnclosures);
-
-            SetMetadataPropertyIfNull(
                 "Insert document annexes here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentAnnexes);
 
             SetMetadataPropertyIfNull(
+                "Insert document enclosures here...",
+                OpenXmlMetadataHandler,
+                openXml => openXml.DocumentEnclosures);
+
+            SetMetadataPropertyIfNull(
                 "Insert Copy To here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
+
+            SetActionOfficerMetadata();
         }
 
         /// <summary>
@@ -89,7 +73,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private void SetActionOfficerMetadata()
         {
             SetMetadataProperty(
-                ImswmDocument.FormattedActionOfficers(),
+                McmDocument.FormattedActionOfficers(),
                 OpenXmlMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }

@@ -2,10 +2,8 @@
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.CapabilityTeam;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.GeneralDocument;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.Ims;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DocumentRevision;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
@@ -99,31 +97,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             }
             else if (_revision.Document is ImstamDocument)
             {
-                imsMetadataSync = new ImstamMetadataSync(
+                imsMetadataSync = new ImstamDocumentSync(
                     _revision,
                     new ImstamDocumentMetadata(adapter));
             }
             else if (_revision.Document is Nhqc3sDocument)
             {
-                imsMetadataSync = new Nhqc3sMetadataSync(
+                imsMetadataSync = new Nhqc3sDocumentSync(
                     _revision,
                     new Nhqc3sDocumentMetadata(adapter));
             }
             else if (_revision.Document is ImswmDocument)
             {
-                imsMetadataSync = new ImswmMetadataSync(
+                imsMetadataSync = new ImswmDocumentSync(
                     _revision,
                     new ImswmDocumentMetadata(adapter));
             }
             else if (_revision.Document is ImsmDocument)
             {
-                imsMetadataSync = new ImsmMetadataSync(
+                imsMetadataSync = new ImsmDocumentSync(
                     _revision,
                     new ImsmDocumentMetadata(adapter));
             }
             else if (_revision.Document is McmDocument)
             {
-                imsMetadataSync = new McmMetadataSync(
+                imsMetadataSync = new McmDocumentSync(
                     _revision,
                     new McmDocumentMetadata(adapter));
             }
@@ -154,13 +152,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
             {
-                ac322MetadataSync = new ActionSheetMetadataSync(
+                ac322MetadataSync = new ActionSheetSync(
                     _revision,
                     new ActionSheetMetadata(adapter));
             }
             else
             {
-                ac322MetadataSync = new Ac322MetadataSync(
+                ac322MetadataSync = new Ac322DocumentSync(
                     _revision,
                     new Ac322DocumentMetadata(adapter));
             }
@@ -177,7 +175,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
             var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
 
-            return new GeneralDocumentMetadataSync(
+            return new DocumentRevisionSync<DocumentRevisionMetadata>(
                 _revision,
                 new DocumentRevisionMetadata(adapter));
         }
@@ -195,13 +193,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
 
             if (_revision.Document is ChangeProposal)
             {
-                capabilityTeamMetadataSync = new ChangeProposalMetadataSync(
+                capabilityTeamMetadataSync = new ChangeProposalSync(
                     _revision,
                     new ChangeProposalMetadata(adapter));
             }
             else if (_revision.Document is CapabilityTeamDocument)
             {
-                capabilityTeamMetadataSync = new CapabilityTeamMetadataSync
+                capabilityTeamMetadataSync = new DocumentRevisionSync
                     <DocumentRevisionMetadata>(
                     _revision,
                     new DocumentRevisionMetadata(adapter));
