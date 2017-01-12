@@ -8,7 +8,6 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -38,16 +37,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             : base(document)
         {
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
-        }
-
-        public string GetTitle()
-        {
-            return Package.PackageProperties.Title.GetWhitespaceAsNull();
-        }
-
-        public void SetTitle(string title)
-        {
-            Package.PackageProperties.Title = title;
         }
 
         public void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references)

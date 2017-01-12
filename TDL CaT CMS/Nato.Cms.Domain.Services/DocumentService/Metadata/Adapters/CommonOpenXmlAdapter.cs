@@ -4,6 +4,7 @@ using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers;
 
@@ -72,6 +73,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         public void SetServerProperty(string property, string value)
         {
             _serverProperties[property] = value;
+        }
+
+        public string GetTitle()
+        {
+            return Package.PackageProperties.Title.GetWhitespaceAsNull();
+        }
+
+        public void SetTitle(string title)
+        {
+            Package.PackageProperties.Title = title;
         }
 
         /// <summary>
