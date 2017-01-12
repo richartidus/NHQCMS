@@ -1,5 +1,4 @@
 ﻿using System;
-using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision
@@ -7,13 +6,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Docum
     /// <summary>
     /// Represents metadata shared among all documents that extend from the Document Revision content type.
     /// </summary>
-    internal class DocumentRevisionMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
+    internal class DocumentRevisionMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRevisionMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public DocumentRevisionMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        public DocumentRevisionMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

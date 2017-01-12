@@ -287,31 +287,6 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Generates a formatted references string.
-        /// </summary>
-        /// <returns>Formatted references string.</returns>
-        public string FormattedReferences()
-        {
-            var returnValue = new StringBuilder();
-
-            var references = References.OrderBy(reference => reference.Position);
-            foreach (var reference in references)
-            {
-                if (reference.Id != references.Last().Id)
-                {
-                    returnValue.AppendLine(reference.AttachedRevision.DocumentNumberForRevision);
-                }
-                else
-                {
-                    // This is the last reference, don't append a new line.
-                    returnValue.Append(reference.AttachedRevision.DocumentNumberForRevision);
-                }
-            }
-
-            return returnValue.ToString();
-        }
-
-        /// <summary>
         /// Generates a formatted annexes string.
         /// </summary>
         /// <returns>Formatted annexes string.</returns>

@@ -1,18 +1,17 @@
-﻿using DocumentFormat.OpenXml.Packaging;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+﻿using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
     /// Represents metadata within documents of the IMSWM Document content type.
     /// </summary>
-    internal class ImswmDocumentMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
+    internal class ImswmDocumentMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ImswmDocumentMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ImswmDocumentMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        public ImswmDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

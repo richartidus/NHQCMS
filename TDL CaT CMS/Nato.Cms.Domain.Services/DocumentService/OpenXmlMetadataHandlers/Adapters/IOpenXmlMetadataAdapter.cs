@@ -1,15 +1,15 @@
-﻿using DocumentFormat.OpenXml.Packaging;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision.thing;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters
 {
     /// <summary>
     /// Interface for adapters that work with OpenXML metadata.
     /// </summary>
-    internal interface IOpenXmlMetadataAdapter<T>
-        where T : OpenXmlPackage
+    internal interface IOpenXmlMetadataAdapter
     {
-        T UnderlyingPackage { get; }
-
         /// <summary>
         /// Gets the value of a SharePoint server property.
         /// </summary>
@@ -43,6 +43,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapt
         /// </summary>
         /// <param name="title">New title for the package.</param>
         void SetTitle(string title);
+
+        void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references);
+
+        void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureHolder annexesEnclosures);
+
+        void SetHeaderLogo(ImsHeaderLogo headerLogo);
+
+        void SetAssociatedChangeProposals(ChangeProposal parentChangeProposal);
+
+        void SetMovements(ChangeProposal changeProposal);
+
+        void SetCoordinatedImplementation(bool required);
+
+        void SetPageCount();
 
         void CommitChangesAndClose();
     }

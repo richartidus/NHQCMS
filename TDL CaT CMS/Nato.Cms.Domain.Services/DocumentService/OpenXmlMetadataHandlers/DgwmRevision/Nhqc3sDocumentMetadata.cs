@@ -1,18 +1,17 @@
-﻿using DocumentFormat.OpenXml.Packaging;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+﻿using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
     /// Represents metadata within documents of the NHQC3S Document content type.
     /// </summary>
-    internal class Nhqc3sDocumentMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
+    internal class Nhqc3sDocumentMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Nhqc3sDocumentMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public Nhqc3sDocumentMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        public Nhqc3sDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

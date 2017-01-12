@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         {
             var imsMetadataSync = default(IMetadataSync);
             var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
-            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
 
             if (_revision.Document is Ac322Document)
             {
@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         {
             var ac322MetadataSync = default(IMetadataSync);
             var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
-            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
 
             var ac322Document = _revision.Document as Ac322Document;
             if (ac322Document == null)
@@ -162,8 +162,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             {
                 ac322MetadataSync = new Ac322MetadataSync(
                     _revision,
-                    new Ac322DocumentMetadata(adapter),
-                    _imsHeaderLogoFileService);
+                    new Ac322DocumentMetadata(adapter));
             }
 
             return ac322MetadataSync;
@@ -176,7 +175,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private IMetadataSync GetGeneralDocumentMetadataSync()
         {
             var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
-            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
 
             return new GeneralDocumentMetadataSync(
                 _revision,
@@ -190,7 +189,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         private IMetadataSync GetCapabilityTeamMetadataSync()
         {
             var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
-            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument);
+            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
 
             var capabilityTeamMetadataSync = default(IMetadataSync);
 

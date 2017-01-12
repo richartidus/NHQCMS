@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
@@ -14,14 +12,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
     /// <summary>
     /// Handler for updating metadata in a Presentation document.
     /// </summary>
-    internal class PresentationMetadataHandler : OpenXmlPackageMetadataHandler<PresentationDocument>
+    internal class PresentationMetadataHandler : OpenXmlPackageMetadataHandler
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="PresentationMetadataHandler"/> class.
         /// </summary>
         /// <param name="stream">Steam containing a presentation.</param>
         /// <param name="file">SharePoint <see cref="File"/> associated with the presentation.</param>
-        public PresentationMetadataHandler(IOpenXmlMetadataAdapter<PresentationDocument> metadataAdapter)
+        public PresentationMetadataHandler(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

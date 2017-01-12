@@ -1,5 +1,5 @@
 ﻿using System;
-using DocumentFormat.OpenXml.Packaging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision
@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Docum
         /// Initializes a new instance of the <see cref="ChangeProposalMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ChangeProposalMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        public ChangeProposalMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }
@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Docum
         public bool CoordinatedImplementation
         {
             get { return MetadataAdapter.GetServerProperty("CoordinatedImplementation") == "true"; }
-            set { MetadataAdapter.SetServerProperty("CoordinatedImplementation", value.ToString().ToLower()); }
+            set { MetadataAdapter.SetCoordinatedImplementation(value); }
         }
 
         /// <summary>
@@ -65,6 +65,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Docum
         {
             get { return MetadataAdapter.GetServerProperty("NationalCode"); }
             set { MetadataAdapter.SetServerProperty("NationalCode", value); }
+        }
+
+        public ChangeProposal AssociatedChangeProposals
+        {
+            get { throw new NotImplementedException(); }
+            set { MetadataAdapter.SetAssociatedChangeProposals(value); }
+        }
+
+        public ChangeProposal Movements
+        {
+            get { throw new NotImplementedException(); }
+            set { MetadataAdapter.SetMovements(value); }
+        }
+
+        public int TotalPages
+        {
+            get { throw new NotImplementedException(); }
+            set { MetadataAdapter.SetPageCount(); }
         }
     }
 }

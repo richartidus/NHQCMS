@@ -1,18 +1,17 @@
-﻿using DocumentFormat.OpenXml.Packaging;
-using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
+﻿using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision
 {
     /// <summary>
     /// Represents metadata within documents of the Action Sheet content type.
     /// </summary>
-    internal class ActionSheetMetadata : OpenXmlPackageMetadataHandler<WordprocessingDocument>
+    internal class ActionSheetMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionSheetMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ActionSheetMetadata(IOpenXmlMetadataAdapter<WordprocessingDocument> metadataAdapter)
+        public ActionSheetMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

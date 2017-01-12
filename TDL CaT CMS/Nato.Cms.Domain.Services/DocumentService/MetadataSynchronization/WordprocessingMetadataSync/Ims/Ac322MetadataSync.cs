@@ -1,13 +1,11 @@
 ﻿using System.Linq;
 using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
+using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision.thing;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
@@ -22,23 +20,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     internal class Ac322MetadataSync : BaseWordprocessingMetadataSync<Ac322DocumentMetadata>
     {
         /// <summary>
-        /// Service to use to work with header logos.
-        /// </summary>
-        private readonly IImsHeaderLogoFileService _headerLogoService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="Ac322MetadataSync"/> class.
         /// </summary>
         /// <param name="ac322Revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        /// <param name="headerLogoService">Service to use to work with header logos.</param>
-        public Ac322MetadataSync(
-            Revision ac322Revision,
-            Ac322DocumentMetadata xmlHandler,
-            IImsHeaderLogoFileService headerLogoService)
+        public Ac322MetadataSync(Revision ac322Revision, Ac322DocumentMetadata xmlHandler)
             : base(ac322Revision, xmlHandler)
         {
-            _headerLogoService = headerLogoService;
         }
 
         /// <summary>
@@ -86,14 +74,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.SilenceProcedure);
 
             SetMetadataProperty(
-                Ac322Document.FormattedReferences(),
+                Ac322Document.References,
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentReferences);
-
-            SetContentControlBlockValue(
-                OpenXmlMetadataHandler.UnderylingPackage,
-                "DocumentReferencesFormatted",
-                GenerateDocumentReferencesBlock());
 
             SetMetadataProperty(
                 Ac322Document.FormattedAnnexes(),
@@ -105,10 +88,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
-            SetContentControlBlockValue(
-                OpenXmlMetadataHandler.UnderylingPackage,
-                "AnnexesEnclosuresFormatted",
-                GenerateDocumentAnnexesEnclosuresBlock());
+            SetMetadataProperty(
+                new Ac322AnnexEnclosureHolder(Ac322Document),
+                OpenXmlMetadataHandler,
+                openXml => openXml.DocumentEnclosureAnnex);
+
 
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
@@ -125,10 +109,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 OpenXmlMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
-            SetActionOfficerMetadata();
+            SetMetadataProperty(
+                Ac322Document.FormattedActionOfficers(),
+                OpenXmlMetadataHandler,
+                openXml => openXml.ActionOfficerName);
 
-            SetHeaderLogo(
-                OpenXmlMetadataHandler.UnderylingPackage.MainDocumentPart.HeaderParts.First());
+            SetMetadataProperty(
+                Ac322Document.HeaderLogo,
+                OpenXmlMetadataHandler,
+                openXml => openXml.ImsHeaderLogo);
         }
 
         /// <summary>
@@ -173,75 +162,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             {
                 return GetAc322BaseDocument(ac322Document.RelatedDocument);
             }
-        }
-
-        /// <summary>
-        /// Formats the name of the action officer and updates the metadata.
-        /// </summary>
-        private void SetActionOfficerMetadata()
-        {
-            SetMetadataProperty(
-                Ac322Document.FormattedActionOfficers(),
-                OpenXmlMetadataHandler,
-                openXml => openXml.ActionOfficerName);
-        }
-
-        /// <summary>
-        /// Sets the AC/322 logo in the document header.
-        /// </summary>
-        /// <param name="headerDocumentPart">Header document part to update.</param>
-        private void SetHeaderLogo(HeaderPart headerDocumentPart)
-        {
-            if (Ac322Document.HeaderLogo != null)
-            {
-                // Tag of the content control in the Word template.
-                const string headerLogoTag = "Ac322HeaderLogo";
-
-                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(headerLogoTag);
-
-                var blip = blockContainingLogo
-                    .Descendants<Drawing>().Single()
-                    .Descendants<Blip>().Single();
-
-                var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-                var logoStream = _headerLogoService.GetImsHeaderLogoStream(Ac322Document.HeaderLogo);
-                imagePart.FeedData(logoStream);
-
-                blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
-
-                // Removes placeholder button to insert an image into the content control.
-                blockContainingLogo
-                    .Descendants<SdtProperties>().Single()
-                    .RemoveAllChildren<ShowingPlaceholder>();
-            }
-        }
-
-        /// <summary>
-        /// Generates a Word formatted document references block.
-        /// </summary>
-        /// <returns>The Word formatted document references block.</returns>
-        private SdtContentBlock GenerateDocumentReferencesBlock()
-        {
-            var contentBlock = new SdtContentBlock();
-
-            if (Ac322Document.References.Any())
-            {
-                contentBlock.AppendChild(new Paragraph(new Run(new Text("References:"))));
-
-                foreach (var reference in Ac322Document.References.OrderBy(reference => reference.Position))
-                {
-                    contentBlock.AppendChild(
-                        new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                            new Run(new Text(reference.AttachedRevision.DocumentNumberForRevision))));
-                }
-            }
-            else
-            {
-                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
-            }
-
-            return contentBlock;
         }
 
         /// <summary>

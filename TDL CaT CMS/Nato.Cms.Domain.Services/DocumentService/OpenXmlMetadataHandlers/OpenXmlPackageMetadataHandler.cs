@@ -7,22 +7,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
     /// <summary>
     /// Handler for managing metadata stored within an <see cref="OpenXmlPackage"/>.
     /// </summary>
-    internal abstract class OpenXmlPackageMetadataHandler<T> where T : OpenXmlPackage
+    internal abstract class OpenXmlPackageMetadataHandler
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="OpenXmlPackageMetadataHandler"/> class.
         /// </summary>
-        protected OpenXmlPackageMetadataHandler(IOpenXmlMetadataAdapter<T> metadataAdapter)
+        protected OpenXmlPackageMetadataHandler(IOpenXmlMetadataAdapter metadataAdapter)
         {
             MetadataAdapter = metadataAdapter;
         }
 
-        protected IOpenXmlMetadataAdapter<T> MetadataAdapter { get; }
-
-        public T UnderylingPackage
-        {
-            get { return MetadataAdapter.UnderlyingPackage; }
-        }
+        protected IOpenXmlMetadataAdapter MetadataAdapter { get; }
 
         /// <summary>
         /// Gets or sets the title of the document.
