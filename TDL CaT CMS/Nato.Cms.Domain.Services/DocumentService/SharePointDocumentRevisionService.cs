@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -165,7 +166,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
-                var metadataSyncFactory = new MetadataSyncFactory(revision, revisionStream, _imsHeaderLogoFileService);
+                var adapterFactory = new AdapterFactory(revisionStream, _imsHeaderLogoFileService);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync(prioritizeCms);
                 sharePointFile.SaveBinary(revisionStream);
@@ -356,7 +358,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
-                var metadataSyncFactory = new MetadataSyncFactory(revision, revisionStream, _imsHeaderLogoFileService);
+                var adapterFactory = new AdapterFactory(revisionStream, _imsHeaderLogoFileService);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
                 sharePointFile.SaveBinary(revisionStream);

@@ -1,52 +1,36 @@
 ﻿using System;
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
 {
-    public class MetadataSyncFactory
+    internal class MetadataSyncFactory
     {
         /// <summary>
         /// The revision containing metadata to update.
         /// </summary>
         private readonly Revision _revision;
 
-        /// <summary>
-        /// The OpenXML document containing metadata to update.
-        /// </summary>
-        private readonly Stream m_stream;
-
-        /// <summary>
-        /// Service to use when working with files for <see cref="ImsHeaderLogo"/>s.
-        /// </summary>
-        private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
+        private readonly AdapterFactory _adapterFactory;
 
         /// <summary>
         /// Creates a new MetadataSync factory using the passed objects.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
-        /// <param name="stream">The SharePoint file to updated the metadata of.</param>
-        /// <param name="imsHeaderLogoFileService">Service to use when working with files for <see cref="ImsHeaderLogo"/>s.</param>
-        public MetadataSyncFactory(Revision revision, Stream stream, IImsHeaderLogoFileService imsHeaderLogoFileService)
+        public MetadataSyncFactory(Revision revision, AdapterFactory adapterFactory)
         {
             _revision = revision;
-            m_stream = stream;
-            _imsHeaderLogoFileService = imsHeaderLogoFileService;
+            _adapterFactory = adapterFactory;
         }
 
         public IMetadataSync GetMetadataSyncForDocumentType()
         {
             var metadataSync = default(IMetadataSync);
-
-            var wordprocessingDocument = WordprocessingDocument.Open(m_stream, true);
-            var adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
+            var adapter = _adapterFactory.GetAdapter();
 
             if (_revision.Document is CapabilityTeamDocument || _revision.Document is GeneralDocument)
             {

@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
@@ -34,7 +35,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision, templateStream, null);
+            var adapterFactory = new AdapterFactory(templateStream, null);
+            var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision, adapterFactory);
             var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
             metadataSync.Sync();
 
