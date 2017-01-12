@@ -42,7 +42,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 OpenXmlMetadataHandler,
                 openXml => openXml.SignatureBlock);
 
-            SetActionOfficerMetadata();
+            SetMetadataProperty(
+                Ac322Document.FormattedActionOfficers(),
+                OpenXmlMetadataHandler,
+                openXml => openXml.ActionOfficerName);
 
             SyncMetadataProperty(
                 documentOriginator,
@@ -70,17 +73,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 "Insert Input From here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.InputFrom);
-        }
-
-        /// <summary>
-        /// Formats the name of the action officer and updates the metadata.
-        /// </summary>
-        private void SetActionOfficerMetadata()
-        {
-            SetMetadataProperty(
-                Ac322Document.FormattedActionOfficers(),
-                OpenXmlMetadataHandler,
-                openXml => openXml.ActionOfficerName);
         }
     }
 }

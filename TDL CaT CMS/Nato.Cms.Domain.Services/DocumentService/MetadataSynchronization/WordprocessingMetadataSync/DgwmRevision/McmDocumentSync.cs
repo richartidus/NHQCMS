@@ -64,14 +64,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
 
-            SetActionOfficerMetadata();
-        }
-
-        /// <summary>
-        /// Formats the name of the action officer and updates the metadata.
-        /// </summary>
-        private void SetActionOfficerMetadata()
-        {
             SetMetadataProperty(
                 McmDocument.FormattedActionOfficers(),
                 OpenXmlMetadataHandler,

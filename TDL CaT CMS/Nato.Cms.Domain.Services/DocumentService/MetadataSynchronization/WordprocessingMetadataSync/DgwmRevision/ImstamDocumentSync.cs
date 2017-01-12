@@ -39,7 +39,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
-            SetActionOfficerMetadata();
+            SetMetadataProperty(
+                ImstamDocument.FormattedActionOfficers(),
+                OpenXmlMetadataHandler,
+                openXml => openXml.ActionOfficerName);
 
             SyncMetadataProperty(
                 ImstamDocument,
@@ -71,17 +74,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 "Insert Copy To here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
-        }
-
-        /// <summary>
-        /// Formats the name of the action officer and updates the metadata.
-        /// </summary>
-        private void SetActionOfficerMetadata()
-        {
-            SetMetadataProperty(
-                ImstamDocument.FormattedActionOfficers(),
-                OpenXmlMetadataHandler,
-                openXml => openXml.ActionOfficerName);
         }
     }
 }

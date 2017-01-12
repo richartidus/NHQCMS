@@ -44,7 +44,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 OpenXmlMetadataHandler,
                 openXml => openXml.SilenceProcedure);
 
-            SetActionOfficerMetadata();
+            SetMetadataProperty(
+                ImswmDocument.FormattedActionOfficers(),
+                OpenXmlMetadataHandler,
+                openXml => openXml.ActionOfficerName);
 
             SetMetadataPropertyIfNull(
                 "Insert downgrade instructions here...",
@@ -81,17 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 "Insert Copy To here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
-        }
-
-        /// <summary>
-        /// Formats the name of the action officer and updates the metadata.
-        /// </summary>
-        private void SetActionOfficerMetadata()
-        {
-            SetMetadataProperty(
-                ImswmDocument.FormattedActionOfficers(),
-                OpenXmlMetadataHandler,
-                openXml => openXml.ActionOfficerName);
         }
     }
 }
