@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision.thing
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DgwmRevision.thing
 {
     internal class Ac322AnnexEnclosureHolder
     {

@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DgwmRevision
 {
     /// <summary>
     /// Represents metadata within documents of the MCM Document content type.

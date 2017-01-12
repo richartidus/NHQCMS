@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DocumentRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DocumentRevision
 {
     /// <summary>
     /// Represents metadata within documents of the Change Proposal content type.

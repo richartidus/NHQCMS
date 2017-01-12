@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DocumentRevision;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DocumentRevision;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Syncs;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DocumentRevision

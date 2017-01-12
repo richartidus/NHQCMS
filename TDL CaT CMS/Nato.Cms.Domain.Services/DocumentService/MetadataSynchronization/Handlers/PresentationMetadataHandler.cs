@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 using File = Microsoft.SharePoint.Client.File;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers
 {
     /// <summary>
     /// Handler for updating metadata in a Presentation document.

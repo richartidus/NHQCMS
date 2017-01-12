@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision.thing;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DgwmRevision.thing;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;

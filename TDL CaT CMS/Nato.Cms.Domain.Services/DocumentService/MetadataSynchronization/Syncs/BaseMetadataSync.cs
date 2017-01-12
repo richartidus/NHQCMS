@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Syncs

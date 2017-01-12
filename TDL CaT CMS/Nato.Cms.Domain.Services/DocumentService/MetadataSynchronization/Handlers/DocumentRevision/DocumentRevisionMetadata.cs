@@ -1,7 +1,7 @@
 ﻿using System;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DocumentRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DocumentRevision
 {
     /// <summary>
     /// Represents metadata shared among all documents that extend from the Document Revision content type.

@@ -1,17 +1,17 @@
 ﻿using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DgwmRevision
 {
     /// <summary>
-    /// Represents metadata within documents of the IMSTAM Document content type.
+    /// Represents metadata within documents of the IMSWM Document content type.
     /// </summary>
-    internal class ImstamDocumentMetadata : OpenXmlPackageMetadataHandler
+    internal class ImswmDocumentMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImstamDocumentMetadata"/> class.
+        /// Initializes a new instance of the <see cref="ImswmDocumentMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ImstamDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
+        public ImswmDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }
@@ -26,12 +26,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenX
         }
 
         /// <summary>
+        /// Gets or sets the SilenceProcedure metadata of a document.
+        /// </summary>
+        public string SilenceProcedure
+        {
+            get { return MetadataAdapter.GetServerProperty("SilenceProcedure"); }
+            set { MetadataAdapter.SetServerProperty("SilenceProcedure", value); }
+        }
+
+        /// <summary>
         /// Gets or sets the ActionOfficerName metadata of a document.
         /// </summary>
         public string ActionOfficerName
         {
             get { return MetadataAdapter.GetServerProperty("ActionOfficerName"); }
             set { MetadataAdapter.SetServerProperty("ActionOfficerName", value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the DowngradeInstructions metadata of a document.
+        /// </summary>
+        public string DowngradeInstructions
+        {
+            get { return MetadataAdapter.GetServerProperty("DowngradeInstructions"); }
+            set { MetadataAdapter.SetServerProperty("DowngradeInstructions", value); }
         }
 
         /// <summary>

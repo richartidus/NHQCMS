@@ -1,17 +1,17 @@
 ﻿using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DgwmRevision
 {
     /// <summary>
-    /// Represents metadata within documents of the IMSWM Document content type.
+    /// Represents metadata within documents of the NHQC3S Document content type.
     /// </summary>
-    internal class ImswmDocumentMetadata : OpenXmlPackageMetadataHandler
+    internal class Nhqc3sDocumentMetadata : OpenXmlPackageMetadataHandler
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ImswmDocumentMetadata"/> class.
+        /// Initializes a new instance of the <see cref="Nhqc3sDocumentMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ImswmDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
+        public Nhqc3sDocumentMetadata(IOpenXmlMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }
@@ -26,39 +26,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenX
         }
 
         /// <summary>
-        /// Gets or sets the SilenceProcedure metadata of a document.
+        /// Gets or sets the DocumentTo metadata of a document.
         /// </summary>
-        public string SilenceProcedure
+        public string DocumentTo
         {
-            get { return MetadataAdapter.GetServerProperty("SilenceProcedure"); }
-            set { MetadataAdapter.SetServerProperty("SilenceProcedure", value); }
+            get { return MetadataAdapter.GetServerProperty("DocumentTo"); }
+            set { MetadataAdapter.SetServerProperty("DocumentTo", value); }
         }
 
         /// <summary>
-        /// Gets or sets the ActionOfficerName metadata of a document.
+        /// Gets or sets the DocumentFrom metadata of a document.
         /// </summary>
-        public string ActionOfficerName
+        public string DocumentFrom
         {
-            get { return MetadataAdapter.GetServerProperty("ActionOfficerName"); }
-            set { MetadataAdapter.SetServerProperty("ActionOfficerName", value); }
+            get { return MetadataAdapter.GetServerProperty("DocumentFrom"); }
+            set { MetadataAdapter.SetServerProperty("DocumentFrom", value); }
         }
 
         /// <summary>
-        /// Gets or sets the DowngradeInstructions metadata of a document.
+        /// Gets or sets the DocumentSubject metadata of a document.
         /// </summary>
-        public string DowngradeInstructions
+        public string DocumentSubject
         {
-            get { return MetadataAdapter.GetServerProperty("DowngradeInstructions"); }
-            set { MetadataAdapter.SetServerProperty("DowngradeInstructions", value); }
-        }
-
-        /// <summary>
-        /// Gets or sets the Addressee metadata of a document.
-        /// </summary>
-        public string Addressee
-        {
-            get { return MetadataAdapter.GetServerProperty("Addressee"); }
-            set { MetadataAdapter.SetServerProperty("Addressee", value); }
+            get { return MetadataAdapter.GetServerProperty("DocumentSubject"); }
+            set { MetadataAdapter.SetServerProperty("DocumentSubject", value); }
         }
 
         /// <summary>
@@ -89,12 +80,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenX
         }
 
         /// <summary>
-        /// Gets or sets the DocumentAnnexes metadata of a document.
+        /// Gets or sets the DocumentAttachments metadata of a document.
         /// </summary>
-        public string DocumentAnnexes
+        public string DocumentAttachments
         {
-            get { return MetadataAdapter.GetServerProperty("DocumentAnnexes"); }
-            set { MetadataAdapter.SetServerProperty("DocumentAnnexes", value); }
+            get { return MetadataAdapter.GetServerProperty("DocumentAttachments"); }
+            set { MetadataAdapter.SetServerProperty("DocumentAttachments", value); }
         }
 
         /// <summary>

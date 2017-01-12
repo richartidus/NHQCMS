@@ -5,7 +5,7 @@ using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters
 {

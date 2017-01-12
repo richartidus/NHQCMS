@@ -2,7 +2,7 @@
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers
 {
     /// <summary>
     /// Handler for managing metadata stored within an <see cref="OpenXmlPackage"/>.
