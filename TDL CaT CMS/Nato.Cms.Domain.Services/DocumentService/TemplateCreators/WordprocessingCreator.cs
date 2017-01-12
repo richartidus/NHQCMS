@@ -2,7 +2,6 @@
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -35,7 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var templateStream = GetTemplate();
 
-            var metadataSyncFactory = new WordprocessingMetadataSyncFactory(m_unpublishedRevision, templateStream, null, null);
+            var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision, templateStream, null);
             var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
             metadataSync.Sync();
 

@@ -164,9 +164,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, _imsHeaderLogoFileService);
+                var revisionStream = sharePointFile.LoadToMemoryStream();
+                var metadataSyncFactory = new MetadataSyncFactory(revision, revisionStream, _imsHeaderLogoFileService);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync(prioritizeCms);
+                sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException exception)
             {
@@ -353,9 +355,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, _imsHeaderLogoFileService);
+                var revisionStream = sharePointFile.LoadToMemoryStream();
+                var metadataSyncFactory = new MetadataSyncFactory(revision, revisionStream, _imsHeaderLogoFileService);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();
+                sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException)
             {
