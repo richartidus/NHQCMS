@@ -4,9 +4,9 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Handlers.DgwmRevision;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DgwmRevision;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
