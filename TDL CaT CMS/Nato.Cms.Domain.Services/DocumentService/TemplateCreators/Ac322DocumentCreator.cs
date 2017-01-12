@@ -58,8 +58,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 new Ac322DocumentMetadata(new WordprocessingDocumentAdapter(wordProcessingDocument, m_imsHeaderLogoService)));
             openXmlMetadataHandler.Sync();
 
-            wordProcessingDocument.Close();
-
             templateStream.Position = 0;
             return templateStream;
         }
