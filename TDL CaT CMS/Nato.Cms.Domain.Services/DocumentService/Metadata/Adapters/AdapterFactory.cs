@@ -32,7 +32,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 case AdapterType.Spreadsheet:
                     throw new NotImplementedException();
                 case AdapterType.Presentation:
-                    throw new NotImplementedException();
+                    var presentationDocument = PresentationDocument.Open(_stream, true);
+                    adapter = new PresentationDocumentAdapter(presentationDocument);
+                    break;
                 default:
                     throw new NotImplementedException();
             }
