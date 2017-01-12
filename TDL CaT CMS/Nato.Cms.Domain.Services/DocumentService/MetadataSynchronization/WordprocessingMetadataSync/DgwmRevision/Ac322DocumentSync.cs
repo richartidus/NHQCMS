@@ -1,15 +1,8 @@
-﻿using System.Linq;
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Wordprocessing;
-using Nato.Cms.Common.Helpers;
+﻿using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision.thing;
-using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
-using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
-using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
-using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
 {
@@ -92,7 +85,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentEnclosureAnnex);
 
-
             SetMetadataPropertyIfNull(
                 "Note by the Secretary",
                 OpenXmlMetadataHandler,
@@ -161,66 +153,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
             {
                 return GetAc322BaseDocument(ac322Document.RelatedDocument);
             }
-        }
-
-        /// <summary>
-        /// Generates a Word formatted document annexes / enclosures block.
-        /// </summary>
-        /// <returns>The Word formatted document annexes / enclosures block.</returns>
-        private SdtContentBlock GenerateDocumentAnnexesEnclosuresBlock()
-        {
-            var contentBlock = new SdtContentBlock();
-
-            if (Ac322Document.Annexes.Any() || Ac322Document.Enclosures.Any())
-            {
-                foreach (var annex in Ac322Document.Annexes.OrderBy(annex => annex.Position))
-                {
-                    contentBlock.AppendChild(
-                        new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(
-                                new Text($"Annex {annex.Position}:"),
-                                new TabChar(),
-                                new Text(annex.AttachedRevision.DocumentNumberForRevision))));
-                }
-
-                foreach (var enclosure in Ac322Document.Enclosures.OrderBy(enclosure => enclosure.Position))
-                {
-                    contentBlock.AppendChild(
-                        new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(
-                                new Text($"Enclosure {enclosure.Position}:"),
-                                new TabChar(),
-                                new Text(enclosure.AttachedRevision.DocumentNumberForRevision))));
-                }
-
-                contentBlock.AppendChild(new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
-
-                if (Ac322Document.Annexes.Any())
-                {
-                    var annexLabel = Ac322Document.Annexes.Count > 1 ? "Annexes" : "Annex";
-                    contentBlock.AppendChild(new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text($"{Ac322Document.Annexes.Count} {annexLabel}"))));
-                }
-
-                if (Ac322Document.Enclosures.Any())
-                {
-                    var enclosureLabel = Ac322Document.Enclosures.Count > 1 ? "Enclosures" : "Enclosure";
-                    contentBlock.AppendChild(new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text($"{Ac322Document.Enclosures.Count} {enclosureLabel}"))));
-                }
-            }
-            else
-            {
-                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
-            }
-
-            return contentBlock;
         }
     }
 }
