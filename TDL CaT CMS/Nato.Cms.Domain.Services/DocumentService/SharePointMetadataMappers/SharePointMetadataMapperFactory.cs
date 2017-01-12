@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.GeneralDocumentMappers;

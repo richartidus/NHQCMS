@@ -2,19 +2,19 @@
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DgwmRevision
 {
     /// <summary>
-    /// Updates metadata between a NHQC3S OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a MCM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class Nhqc3sDocumentSync : BaseMetadataSync<Nhqc3sDocumentMetadata>
+    internal class McmDocumentSync : BaseMetadataSync<McmDocumentMetadata>
     {
         /// <summary>
-        /// Creates a new metadata sync for NHQC3S documents.
+        /// Creates a new metadata sync for MCM documents.
         /// </summary>
         /// <param name="revision">The revision of the .docx document.</param>
         /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public Nhqc3sDocumentSync(Revision revision, Nhqc3sDocumentMetadata xmlHandler)
+        public McmDocumentSync(Revision revision, McmDocumentMetadata xmlHandler)
             : base(revision, xmlHandler)
         {
         }
@@ -22,9 +22,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
         /// <summary>
         /// The document domain model the revision is associated with.
         /// </summary>
-        private Nhqc3sDocument Nhqc3sDocument
+        private McmDocument McmDocument
         {
-            get { return Revision.Document as Nhqc3sDocument; }
+            get { return Revision.Document as McmDocument; }
         }
 
         /// <summary>
@@ -40,22 +40,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
-                "Insert Document To here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentTo);
-
-            SetMetadataPropertyIfNull(
-                "Insert Document From here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentFrom);
-
-            SyncMetadataProperty(
-                Nhqc3sDocument,
-                ac322Document => ac322Document.Title,
-                openXml => openXml.DocumentSubject,
-                GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
-
-            SetMetadataPropertyIfNull(
                 "Insert document references here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentReferences);
@@ -66,19 +50,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
                 openXml => openXml.SignatureBlock);
 
             SetMetadataPropertyIfNull(
+                "Insert document annexes here...",
+                OpenXmlMetadataHandler,
+                openXml => openXml.DocumentAnnexes);
+
+            SetMetadataPropertyIfNull(
                 "Insert document enclosures here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentEnclosures);
 
             SetMetadataPropertyIfNull(
-                "Insert document attachments here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentAttachments);
-
-            SetMetadataPropertyIfNull(
                 "Insert Copy To here...",
                 OpenXmlMetadataHandler,
                 openXml => openXml.CopyTo);
+
+            SetMetadataProperty(
+                McmDocument.FormattedActionOfficers(),
+                OpenXmlMetadataHandler,
+                openXml => openXml.ActionOfficerName);
         }
     }
 }

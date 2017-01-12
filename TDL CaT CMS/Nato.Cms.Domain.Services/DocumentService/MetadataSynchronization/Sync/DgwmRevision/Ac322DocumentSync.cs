@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevision.thing;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync.DgwmRevision
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Sync.DgwmRevision
 {
     /// <summary>
     /// Updates metadata between a AC/322 OpenXML Word Processing document and the CMS data store.
