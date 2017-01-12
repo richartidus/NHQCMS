@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync
 {
     /// <summary>
     /// Exception thrown when metadata sync fails.

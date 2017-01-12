@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DgwmRevis
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.DocumentRevision;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync
 {
     public class MetadataSyncFactory
     {

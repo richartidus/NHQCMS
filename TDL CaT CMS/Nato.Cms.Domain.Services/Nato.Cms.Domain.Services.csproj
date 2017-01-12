@@ -122,7 +122,7 @@
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\ChangeProposalDocumentAssociationModelBuilder.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModel.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModelBuilder.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\BaseMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Adapters\CommonOpenXmlAdapter.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Adapters\IOpenXmlMetadataAdapter.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Adapters\WordprocessingDocumentAdapter.cs" />
@@ -159,8 +159,8 @@
     <Compile Include="DocumentService\Exceptions\PublishedPdfNotFoundException.cs" />
     <Compile Include="DocumentService\Extensions\ImageExtensions.cs" />
     <Compile Include="DocumentService\Interfaces\IDocumentRevisionService.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncException.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\MetadataSyncException.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\MetadataSyncFactory.cs" />
     <Compile Include="DocumentService\Models\IMS\NewMcmDocumentDetails.cs" />
     <Compile Include="DocumentService\Models\PresentationModel.cs" />
     <Compile Include="DocumentService\SharePointDocumentRevisionService.cs" />
@@ -199,7 +199,7 @@
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\DgwmRevision\ImstamDocumentSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\DgwmRevision\Ac322DocumentSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\DocumentRevision\DocumentRevisionSync.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\IMetadataSync.cs" />
     <Compile Include="DocumentService\Models\NewAc322Details.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\DgwmRevision\ActionSheetMetadata.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\DgwmRevision\ImsmDocumentMetadata.cs" />

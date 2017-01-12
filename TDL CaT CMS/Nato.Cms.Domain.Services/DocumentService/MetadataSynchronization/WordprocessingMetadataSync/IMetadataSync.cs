@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+﻿namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.WordprocessingMetadataSync
 {
     /// <summary>
     /// Interface that MetadataSync classes must implement.
