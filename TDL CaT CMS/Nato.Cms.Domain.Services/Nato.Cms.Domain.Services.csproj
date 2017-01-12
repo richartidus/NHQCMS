@@ -203,7 +203,6 @@
     <Compile Include="DocumentService\MetadataSynchronization\IMetadataSync.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\WordprocessingMetadataSyncFactory.cs" />
     <Compile Include="DocumentService\Models\NewAc322Details.cs" />
-    <Compile Include="DocumentService\MetadataSynchronization\WordprocessingMetadataSync\BaseWordprocessingMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\DgwmRevision\ActionSheetMetadata.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\DgwmRevision\ImsmDocumentMetadata.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\DgwmRevision\McmDocumentMetadata.cs" />

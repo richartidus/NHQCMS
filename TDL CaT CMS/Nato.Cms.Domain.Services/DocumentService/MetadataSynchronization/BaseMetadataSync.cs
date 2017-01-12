@@ -44,7 +44,50 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// Updates metadata between an OpenXML document and the CMS metadata.
         /// </summary>
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
-        public abstract void Sync(bool prioritizeCms = false);
+        public void Sync(bool prioritizeCms = false)
+        {
+            try
+            {
+                var associatedDocument = Revision.Document;
+                var assignedClassification = Revision.Classification;
+
+                SyncMetadataProperty(
+                    associatedDocument,
+                    document => document.Title,
+                    openXml => openXml.Title,
+                    GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
+
+                SyncMetadataProperty(
+                    assignedClassification,
+                    classification => classification.Name,
+                    openXml => openXml.Classification,
+                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+
+                SetMetadataProperty(
+                    Revision.ApprovedDate ?? DateTime.UtcNow,
+                    OpenXmlMetadataHandler,
+                    openXml => openXml.DocumentDate);
+
+                SetMetadataProperty(
+                    GetReleasability(),
+                    OpenXmlMetadataHandler,
+                    openXml => openXml.Releasability);
+
+                SyncAdditionalMetadata();
+
+                OpenXmlMetadataHandler.CommitChanges();
+            }
+            catch (Exception exception)
+            {
+                throw new MetadataSyncException(exception);
+            }
+        }
+
+        /// <summary>
+        /// Updates additional metadata on top of the base class's metadata.
+        /// </summary>
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
+        protected abstract void SyncAdditionalMetadata(bool prioritizeCms = false);
 
         /// <summary>
         /// Gets the releasability string to display in headers.

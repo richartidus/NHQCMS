@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// <summary>
     /// Updates metadata between a NHQC3S OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class Nhqc3sMetadataSync : BaseWordprocessingMetadataSync<Nhqc3sDocumentMetadata>
+    internal class Nhqc3sMetadataSync : BaseMetadataSync<Nhqc3sDocumentMetadata>
     {
         /// <summary>
         /// Creates a new metadata sync for NHQC3S documents.

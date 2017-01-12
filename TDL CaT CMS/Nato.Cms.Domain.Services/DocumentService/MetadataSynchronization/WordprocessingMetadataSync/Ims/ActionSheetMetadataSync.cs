@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// <summary>
     /// Updates metadata between a Action Sheet OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ActionSheetMetadataSync : BaseWordprocessingMetadataSync<ActionSheetMetadata>
+    internal class ActionSheetMetadataSync : BaseMetadataSync<ActionSheetMetadata>
     {
         /// <summary>
         /// Creates a new metadata sync for Action Sheet documents.

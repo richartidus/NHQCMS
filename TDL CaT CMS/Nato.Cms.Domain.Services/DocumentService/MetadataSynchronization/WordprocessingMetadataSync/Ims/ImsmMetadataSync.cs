@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// <summary>
     /// Updates metadata between a IMSM OpenXML Word Processing document and the CMS data store.
     /// </summary>
-    internal class ImsmMetadataSync : BaseWordprocessingMetadataSync<ImsmDocumentMetadata>
+    internal class ImsmMetadataSync : BaseMetadataSync<ImsmDocumentMetadata>
     {
         /// <summary>
         /// Creates a new metadata sync for IMSM documents.

@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Wordp
     /// <summary>
     /// Updates metadata between the CMS data store and an OpenXML document for a <see cref="GeneralDocument"/>.
     /// </summary>
-    internal class GeneralDocumentMetadataSync : BaseWordprocessingMetadataSync<DocumentRevisionMetadata>
+    internal class GeneralDocumentMetadataSync : BaseMetadataSync<DocumentRevisionMetadata>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GeneralDocumentMetadataSync"/> class.
