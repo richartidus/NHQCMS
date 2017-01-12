@@ -17,7 +17,7 @@ using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphPrope
 using Run = DocumentFormat.OpenXml.Wordprocessing.Run;
 using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.Adapters
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters
 {
     internal class WordprocessingDocumentAdapter
         : CommonOpenXmlAdapter<WordprocessingDocument>, IOpenXmlMetadataAdapter

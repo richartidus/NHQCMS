@@ -5,8 +5,9 @@ using System.Xml.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers;
 
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.OpenXmlMetadataHandlers.Adapters
+namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Adapters
 {
     /// <summary>
     /// Common logic shared between OpenXML metadata adapters.
