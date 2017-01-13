@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
@@ -53,6 +54,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         string GetReleasability();
 
         void SetReleasability(string releasability);
+
+        void SetDocumentDate(DateTime date);
 
         void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references);
 

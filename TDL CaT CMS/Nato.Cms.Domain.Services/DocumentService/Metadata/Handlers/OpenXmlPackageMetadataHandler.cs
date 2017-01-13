@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         public virtual DateTime DocumentDate
         {
             get { return DateTime.Parse(MetadataAdapter.GetServerProperty("DocumentDate")); }
-            set { MetadataAdapter.SetServerProperty("DocumentDate", value.ToString("s") + "Z"); }
+            set { MetadataAdapter.SetDocumentDate(value); }
         }
 
         public void CommitChanges()

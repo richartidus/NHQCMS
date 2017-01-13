@@ -110,6 +110,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             SetServerProperty("Releasability", releasability);
         }
 
+        public virtual void SetDocumentDate(DateTime dateTime)
+        {
+            SetServerProperty("DocumentDate", dateTime.ToString("s") + "Z");
+        }
+
         /// <summary>
         /// Saves server property changes to the packages <see cref="PackageCustomXmlParts"/>.
         /// </summary>

@@ -54,6 +54,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 .Descendants<Run>().Last().Text = new Text(GetReleasability());
         }
 
+        public override void SetDocumentDate(DateTime dateTime)
+        {
+            base.SetDocumentDate(dateTime);
+            Package.SetValueOfShapesByName("Document Date", dateTime.ToString("d"));
+        }
+
         public void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references)
         {
             throw new NotImplementedException();
