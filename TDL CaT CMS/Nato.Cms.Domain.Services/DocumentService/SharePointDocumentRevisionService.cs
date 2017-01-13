@@ -166,10 +166,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
-                var adapterFactory = new AdapterFactory(revisionStream, _imsHeaderLogoFileService);
+                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
                 var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync(prioritizeCms);
+                sharePointFile.Context.ExecuteQuery();
                 sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException exception)
@@ -358,7 +359,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
-                var adapterFactory = new AdapterFactory(revisionStream, _imsHeaderLogoFileService);
+                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
                 var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory);
                 var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
                 metadataSync.Sync();

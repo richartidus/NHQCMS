@@ -2,17 +2,27 @@
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
     internal class AdapterFactory
     {
+        private readonly File _sharePointFile;
+
         private readonly Stream _stream;
 
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         public AdapterFactory(Stream stream, IImsHeaderLogoFileService imsHeaderLogoFileService)
         {
+            _stream = stream;
+            _imsHeaderLogoFileService = imsHeaderLogoFileService;
+        }
+
+        public AdapterFactory(File sharePointFile, Stream stream, IImsHeaderLogoFileService imsHeaderLogoFileService)
+        {
+            _sharePointFile = sharePointFile;
             _stream = stream;
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
         }
@@ -24,7 +34,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             switch (GetAdapterType())
             {
                 case AdapterType.Other:
-                    throw new NotImplementedException();
+                    if (_sharePointFile == null)
+                    {
+                        throw new NotImplementedException(
+                            $"Cannot sync metadata of non-OpenXML documents when {nameof(_sharePointFile)} is null.");
+                    }
+
+                    adapter = new OtherAdapter(_sharePointFile);
+                    break;
                 case AdapterType.Wordprocessing:
                     var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
                     adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
