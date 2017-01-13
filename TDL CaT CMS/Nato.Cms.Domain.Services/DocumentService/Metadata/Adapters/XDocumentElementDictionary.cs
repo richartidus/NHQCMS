@@ -3,7 +3,7 @@ using System.IO;
 using System.Xml.Linq;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 
-namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
+namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
     /// <summary>
     /// Class to allow manipulation of element values in an XDocument using key pairs.
@@ -13,15 +13,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         /// <summary>
         /// The XML document containing the elements.
         /// </summary>
-        private readonly XDocument m_serverPropertiesXDocument;
+        private readonly XDocument _serverPropertiesXDocument;
 
         /// <summary>
-        /// Creates a new XDocumentElementDictionary.
+        /// Initializes a new instance of the <see cref="XDocumentElementDictionary"/> class.
         /// </summary>
         /// <param name="serverPropertiesXDocument">The XDocument backing store.</param>
         public XDocumentElementDictionary(XDocument serverPropertiesXDocument)
         {
-            m_serverPropertiesXDocument = serverPropertiesXDocument;
+            _serverPropertiesXDocument = serverPropertiesXDocument;
         }
 
         /// <summary>
@@ -33,38 +33,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         {
             get
             {
-                return m_serverPropertiesXDocument.GetElementValue(elementName).GetWhitespaceAsNull();
+                return _serverPropertiesXDocument.GetElementValue(elementName).GetWhitespaceAsNull();
             }
 
             set
             {
                 if (value != null)
                 {
-                    m_serverPropertiesXDocument.SetElementValue(elementName, value);
+                    _serverPropertiesXDocument.SetElementValue(elementName, value);
                 }
 
                 RemoveNilAttributeIfValueNotNull(elementName, value);
-            }
-        }
-
-        /// <summary>
-        /// Removes the xsi:nil attribute from an element if the value is not set to null/whitespace.
-        /// </summary>
-        /// <param name="elementName">The element being set.</param>
-        /// <param name="value">The new value being set.</param>
-        private void RemoveNilAttributeIfValueNotNull(string elementName, string value)
-        {
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                var element = m_serverPropertiesXDocument.GetElementByLocalName(elementName);
-                try
-                {
-                    element.SetElementAttribute("nil", null);
-                }
-                catch (InvalidOperationException)
-                {
-                    // Not all will have nil attribute. This is expected.
-                }
             }
         }
 
@@ -74,8 +53,29 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         /// <param name="targetStream">The stream to save the XDocument in.</param>
         public void Save(Stream targetStream)
         {
-            m_serverPropertiesXDocument.Save(targetStream);
+            _serverPropertiesXDocument.Save(targetStream);
             targetStream.SetLength(targetStream.Position);
+        }
+
+        /// <summary>
+        /// Removes the xsi:nil attribute from an element if the value is not set to null or white space.
+        /// </summary>
+        /// <param name="elementName">The element being set.</param>
+        /// <param name="value">The new value being set.</param>
+        private void RemoveNilAttributeIfValueNotNull(string elementName, string value)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                var element = _serverPropertiesXDocument.GetElementByLocalName(elementName);
+                try
+                {
+                    element.SetElementAttribute("nil", null);
+                }
+                catch (InvalidOperationException)
+                {
+                    // Not all will have nil attribute. This is expected.
+                }
+            }
         }
     }
 }

@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
     /// </summary>
     /// <typeparam name="TMetadataHandler">Type of handler to use when working with metadata.</typeparam>
     internal abstract class BaseMetadataSync<TMetadataHandler> : IMetadataSync
-        where TMetadataHandler : OpenXmlPackageMetadataHandler
+        where TMetadataHandler : BaseMetadata
     {
         /// <summary>
         /// The string used by string.Format when formatting the releasability name.
@@ -23,17 +23,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Initializes a new instance of the <see cref="BaseMetadataSync{TMetadataHandler}"/> class.
         /// </summary>
         /// <param name="revision">The CMS <see cref="Revision"/> model to be updated.</param>
-        /// <param name="openXmlMetadataHandler">The handler to use when updating the OpenXML document.</param>
-        protected BaseMetadataSync(Revision revision, TMetadataHandler openXmlMetadataHandler)
+        /// <param name="metadataHandler">The handler to use when updating the document.</param>
+        protected BaseMetadataSync(Revision revision, TMetadataHandler metadataHandler)
         {
             Revision = revision;
-            OpenXmlMetadataHandler = openXmlMetadataHandler;
+            MetadataHandler = metadataHandler;
         }
 
         /// <summary>
-        /// Gets the OpenXML metadata handler to use when updating the OpenXML document.
+        /// Gets the metadata handler to use when updating the document.
         /// </summary>
-        protected TMetadataHandler OpenXmlMetadataHandler { get; }
+        protected TMetadataHandler MetadataHandler { get; }
 
         /// <summary>
         /// Gets the CMS <see cref="Revision"/> model for the document.
@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         protected Revision Revision { get; }
 
         /// <summary>
-        /// Updates metadata between an OpenXML document and the CMS metadata.
+        /// Updates metadata between an document and the CMS metadata.
         /// </summary>
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
         public void Sync(bool prioritizeCms = false)
@@ -54,28 +54,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                 SyncMetadataProperty(
                     associatedDocument,
                     document => document.Title,
-                    openXml => openXml.Title,
+                    handler => handler.Title,
                     GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
 
                 SyncMetadataProperty(
                     assignedClassification,
                     classification => classification.Name,
-                    openXml => openXml.Classification,
+                    handler => handler.Classification,
                     GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
                 SetMetadataProperty(
                     Revision.ApprovedDate ?? DateTime.UtcNow,
-                    OpenXmlMetadataHandler,
-                    openXml => openXml.DocumentDate);
+                    MetadataHandler,
+                    handler => handler.DocumentDate);
 
                 SetMetadataProperty(
                     GetReleasability(),
-                    OpenXmlMetadataHandler,
-                    openXml => openXml.Releasability);
+                    MetadataHandler,
+                    handler => handler.Releasability);
 
                 SyncAdditionalMetadata();
 
-                OpenXmlMetadataHandler.CommitChanges();
+                MetadataHandler.CommitChanges();
             }
             catch (Exception exception)
             {
@@ -110,7 +110,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// if required.
         /// </summary>
         /// <param name="defaultPriority">The priority to use if forcing of priority has not been set.</param>
-        /// <param name="forceCmsPriority">Force the <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>.</param>
+        /// <param name="forceCmsPriority">
+        /// Force the <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>.
+        /// </param>
         /// <returns>
         /// The correct metadata priority, forcing <see cref="MetadataSourcePriority.AlwaysCmsDataStoreProperty"/>
         /// where necessary.
@@ -166,57 +168,57 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// <typeparam name="TProperty">The type of the metadata property.</typeparam>
         /// <param name="cmsModel">The model containing the metadata property in the CMS.</param>
         /// <param name="cmsProperty">The CMS metadata property.</param>
-        /// <param name="openXmlProperty">The metadata property within the OpenXML document.</param>
-        /// <param name="sourcePriority">Whether to prioritise the CMS or OpenXML metadata.</param>
+        /// <param name="handlerProperty">The metadata property within the document.</param>
+        /// <param name="sourcePriority">Whether to prioritise the CMS or document metadata.</param>
         protected void SyncMetadataProperty<TCmsModel, TProperty>(
             TCmsModel cmsModel,
             Expression<Func<TCmsModel, TProperty>> cmsProperty,
-            Expression<Func<TMetadataHandler, TProperty>> openXmlProperty,
+            Expression<Func<TMetadataHandler, TProperty>> handlerProperty,
             MetadataSourcePriority sourcePriority)
         {
             var cmsPropertyExpression = (MemberExpression)cmsProperty.Body;
             var cmsPropertyInfo = (PropertyInfo)cmsPropertyExpression.Member;
             var cmsPropertyValue = (TProperty)cmsPropertyInfo.GetValue(cmsModel);
 
-            var openXmlPropertyExpression = default(MemberExpression);
-            if (openXmlProperty.Body is UnaryExpression)
+            var handlerPropertyExpression = default(MemberExpression);
+            if (handlerProperty.Body is UnaryExpression)
             {
-                openXmlPropertyExpression = (MemberExpression)((UnaryExpression)openXmlProperty.Body).Operand;
+                handlerPropertyExpression = (MemberExpression)((UnaryExpression)handlerProperty.Body).Operand;
             }
             else
             {
-                openXmlPropertyExpression = (MemberExpression)openXmlProperty.Body;
+                handlerPropertyExpression = (MemberExpression)handlerProperty.Body;
             }
 
-            var openXmlPropertyInfo = (PropertyInfo)openXmlPropertyExpression.Member;
-            var openXmlValue = (TProperty)openXmlPropertyInfo.GetValue(OpenXmlMetadataHandler);
+            var handlerPropertyInfo = (PropertyInfo)handlerPropertyExpression.Member;
+            var handlerValue = (TProperty)handlerPropertyInfo.GetValue(MetadataHandler);
 
             switch (sourcePriority)
             {
                 case MetadataSourcePriority.AlwaysCmsDataStoreProperty:
-                    openXmlPropertyInfo.SetValue(OpenXmlMetadataHandler, cmsPropertyValue);
+                    handlerPropertyInfo.SetValue(MetadataHandler, cmsPropertyValue);
                     break;
 
                 case MetadataSourcePriority.PrioritiseCmsDataStoreProperty:
                     if (cmsPropertyValue != null)
                     {
-                        openXmlPropertyInfo.SetValue(OpenXmlMetadataHandler, cmsPropertyValue);
+                        handlerPropertyInfo.SetValue(MetadataHandler, cmsPropertyValue);
                     }
                     else
                     {
-                        cmsPropertyInfo.SetValue(cmsModel, openXmlValue);
+                        cmsPropertyInfo.SetValue(cmsModel, handlerValue);
                     }
 
                     break;
 
                 case MetadataSourcePriority.PrioritiseDocumentProperty:
-                    if (openXmlValue != null)
+                    if (handlerValue != null)
                     {
-                        cmsPropertyInfo.SetValue(cmsModel, openXmlValue);
+                        cmsPropertyInfo.SetValue(cmsModel, handlerValue);
                     }
                     else
                     {
-                        openXmlPropertyInfo.SetValue(OpenXmlMetadataHandler, cmsPropertyValue);
+                        handlerPropertyInfo.SetValue(MetadataHandler, cmsPropertyValue);
                     }
 
                     break;

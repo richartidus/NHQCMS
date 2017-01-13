@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
     /// <summary>
     /// Represents metadata within documents of the Action Sheet content type.
     /// </summary>
-    internal class ActionSheetMetadata : OpenXmlPackageMetadataHandler
+    internal class ActionSheetMetadata : BaseMetadata
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionSheetMetadata"/> class.

@@ -8,6 +8,9 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
 {
+    /// <summary>
+    /// Factory to get the correct <see cref="IMetadataSync"/> for a document.
+    /// </summary>
     internal class MetadataSyncFactory
     {
         /// <summary>
@@ -15,19 +18,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// </summary>
         private readonly Revision _revision;
 
+        /// <summary>
+        /// Adapter factory to get the correct metadata adapter.
+        /// </summary>
         private readonly AdapterFactory _adapterFactory;
 
         /// <summary>
-        /// Creates a new MetadataSync factory using the passed objects.
+        /// Initializes a new instance of the <see cref="MetadataSyncFactory"/> class.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
+        /// <param name="adapterFactory">Adapter factory to get the correct metadata adapter.</param>
         public MetadataSyncFactory(Revision revision, AdapterFactory adapterFactory)
         {
             _revision = revision;
             _adapterFactory = adapterFactory;
         }
 
-        public IMetadataSync GetMetadataSyncForDocumentType()
+        /// <summary>
+        /// Gets the metadata sync for the revision this factory was created with.
+        /// </summary>
+        /// <returns>Created metadata sync for the revision of this factory.</returns>
+        public IMetadataSync GetMetadataSync()
         {
             var metadataSync = default(IMetadataSync);
             var adapter = _adapterFactory.GetAdapter();

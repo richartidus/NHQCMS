@@ -1,6 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
@@ -14,10 +14,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="property">Name of the property to get the value of.</param>
         /// <returns>Value of requested property.</returns>
-        /// <remarks>
-        /// Server properties are the metadata values shown in SharePoint libraries and within the File menu of Office
-        /// applications.
-        /// </remarks>
         string GetServerProperty(string property);
 
         /// <summary>
@@ -25,10 +21,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="property">Name of the property to get the value of.</param>
         /// <param name="value">New value for the property.</param>
-        /// <remarks>
-        /// Server properties are the metadata values shown in SharePoint libraries and within the File menu of Office
-        /// applications.
-        /// </remarks>
         void SetServerProperty(string property, string value);
 
         /// <summary>
@@ -53,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// Gets the Classification metadata.
         /// </summary>
         /// <returns>Value of the metadata.</returns>
-        string GetClassificiation();
+        string GetClassification();
 
         /// <summary>
         /// Sets the Classification metadata.
@@ -91,7 +83,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
         /// <param name="annexesEnclosures">New value for the metadata.</param>
-        void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureHolder annexesEnclosures);
+        void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureModel annexesEnclosures);
 
         /// <summary>
         /// Sets the HeaderLogo metadata.

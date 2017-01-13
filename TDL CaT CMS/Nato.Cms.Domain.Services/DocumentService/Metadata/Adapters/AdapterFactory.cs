@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
-        /// Gets the metadata adapter for the file this factory was create with.
+        /// Gets the metadata adapter for the file this factory was created with.
         /// </summary>
         /// <returns>Created metadata adapter for the file of this factory.</returns>
         public IMetadataAdapter GetAdapter()

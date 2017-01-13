@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
@@ -9,7 +8,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
@@ -18,43 +17,62 @@ using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
-    internal class WordprocessingDocumentAdapter
-        : CommonOpenXmlAdapter<WordprocessingDocument>, IMetadataAdapter
+    /// <summary>
+    /// Adapter to work with metadata within a <see cref="WordprocessingDocument"/>.
+    /// </summary>
+    internal class WordprocessingDocumentAdapter : CommonOpenXmlAdapter<WordprocessingDocument>, IMetadataAdapter
     {
+        /// <summary>
+        /// Text to use for a section which contains no information.
+        /// </summary>
+        private const string NoneContent = "None.";
+
+        /// <summary>
+        /// Service to use when working with <see cref="ImsHeaderLogo"/>s.
+        /// </summary>
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         /// <summary>
-        /// ID of the style in Word to use for content in a Change Proposal list.
+        /// Initializes a new instance of the <see cref="WordprocessingDocumentAdapter"/> class.
         /// </summary>
-        private const string WORD_STYLE_CP_LIST_PARAGRAPH = "CPListParagraph";
-
-        /// <summary>
-        /// Text to use for a section which contains no information in a Change Proposal.
-        /// </summary>
-        private const string NONE_CONTENT = "None.";
-
-        public WordprocessingDocumentAdapter(WordprocessingDocument document, IImsHeaderLogoFileService imsHeaderLogoFileService)
+        /// <param name="document">Document containing metadata to work with.</param>
+        /// <param name="imsHeaderLogoFileService">
+        /// Service to use when working with <see cref="ImsHeaderLogo"/>s.
+        /// </param>
+        public WordprocessingDocumentAdapter(
+            WordprocessingDocument document,
+            IImsHeaderLogoFileService imsHeaderLogoFileService)
             : base(document)
         {
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
         }
 
+        /// <summary>
+        /// Sets the Document References metadata.
+        /// </summary>
+        /// <param name="documentWithReferences">
+        /// Document containing references to get the new value for the metadata from.
+        /// </param>
         public void SetDocumentReferences(Ac322Document documentWithReferences)
         {
             SetServerProperty("DocumentReferences", documentWithReferences.FormattedReferences());
 
             SetContentControlBlockValue(
-                Package,
                 "DocumentReferencesFormatted",
                 GenerateDocumentReferencesBlock(documentWithReferences.References));
         }
 
-        public void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureHolder annexesEnclosures)
+        /// <summary>
+        /// Sets the Document Annexes and Enclosures metadata.
+        /// </summary>
+        /// <param name="annexesEnclosures">New value for the metadata.</param>
+        public void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureModel annexesEnclosures)
         {
+            throw new NotImplementedException();
+
             //SetServerProperty("DocumentAnnexes", FormattedReferences(annexesEnclosures.Annexes));
 
             SetContentControlBlockValue(
-                Package,
                 "AnnexesEnclosuresFormatted",
                 GenerateDocumentAnnexesEnclosuresBlock(annexesEnclosures));
 
@@ -65,10 +83,128 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
-        /// Generates a Word formatted document references block.
+        /// Sets the HeaderLogo metadata.
         /// </summary>
-        /// <returns>The Word formatted document references block.</returns>
-        private SdtContentBlock GenerateDocumentReferencesBlock(IEnumerable<Ac322DocumentReference> references)
+        /// <param name="headerLogo">New value for the metadata.</param>
+        public void SetHeaderLogo(ImsHeaderLogo headerLogo)
+        {
+            var headerDocumentPart = Package.MainDocumentPart.HeaderParts.First();
+
+            if (headerLogo != null)
+            {
+                // Tag of the content control in the Word template.
+                const string headerLogoTag = "Ac322HeaderLogo";
+
+                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(headerLogoTag);
+
+                var blip = blockContainingLogo
+                    .Descendants<Drawing>().Single()
+                    .Descendants<Blip>().Single();
+
+                var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
+                var logoStream = _imsHeaderLogoFileService.GetImsHeaderLogoStream(headerLogo);
+                imagePart.FeedData(logoStream);
+
+                blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
+
+                // Removes placeholder button to insert an image into the content control.
+                blockContainingLogo
+                    .Descendants<SdtProperties>().Single()
+                    .RemoveAllChildren<ShowingPlaceholder>();
+            }
+        }
+
+        /// <summary>
+        /// Sets the AssociatedChangeProposals metadata.
+        /// </summary>
+        /// <param name="parentChangeProposal">Change proposal containing group of change proposals.</param>
+        public void SetAssociatedChangeProposals(ChangeProposal parentChangeProposal)
+        {
+            SetContentControlBlockValue("AssociatedCPs", GetAssociatedCPsContentBlock(parentChangeProposal));
+        }
+
+        /// <summary>
+        /// Sets the Movements metadata.
+        /// </summary>
+        /// <param name="changeProposal">Change proposal to get the new value for the metadata from.</param>
+        public void SetMovements(ChangeProposal changeProposal)
+        {
+            SetContentControlBlockValue("Movements", GetMovementsContentBlock(changeProposal));
+        }
+
+        /// <summary>
+        /// Sets the CoordinatedImplementation metadata.
+        /// </summary>
+        /// <param name="required">New value for the metadata.</param>
+        public void SetCoordinatedImplementation(bool required)
+        {
+            SetServerProperty("CoordinatedImplementation", required.ToString().ToLower());
+            SetContentControlRunValue(
+                "CoordinatedImplementationDisplay",
+                GetCoordinatedImplementationContentRun(required));
+        }
+
+        /// <summary>
+        /// Update the page count.
+        /// </summary>
+        public void UpdatePageCount()
+        {
+            SetContentControlRunValue("TotalPages", GetTotalPagesContentBlock());
+        }
+
+        /// <summary>
+        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
+        /// </summary>
+        /// <param name="controlTag">The <see cref="Tag"/> property of the content control to change.</param>
+        /// <param name="newContent">The new <see cref="SdtContentRun"/> to use for the content control.</param>
+        protected void SetContentControlRunValue(string controlTag, SdtContentRun newContent)
+        {
+            var sdtRuns = Package.MainDocumentPart.Document.Descendants<SdtRun>();
+            var controlRun = sdtRuns.FirstOrDefault(
+                run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+            if (controlRun != null)
+            {
+                controlRun.SdtContentRun = newContent;
+                RemovePlaceholders(controlRun);
+            }
+        }
+
+        /// <summary>
+        /// Sets the value of a content control. Also removes any placeholders from the control.
+        /// </summary>
+        /// <param name="controlTag">The name of the tag property of the content control to change.</param>
+        /// <param name="newContent">The new <see cref="SdtContentBlock"/> to use for the content control.</param>
+        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent)
+        {
+            var sdtBlocks = Package.MainDocumentPart.Document.Descendants<SdtBlock>();
+            var controlBlock = sdtBlocks.FirstOrDefault(
+                block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+            if (controlBlock != null)
+            {
+                controlBlock.SdtContentBlock = newContent;
+                RemovePlaceholders(controlBlock);
+            }
+        }
+
+        /// <summary>
+        /// Removes any <see cref="ShowingPlaceholder"/> elements from the passed element or its descendants.
+        /// </summary>
+        /// <param name="element">The element to remove w:showingPlcHdr tags from.</param>
+        private static void RemovePlaceholders(OpenXmlElement element)
+        {
+            var placeholderElements = element.Descendants<ShowingPlaceholder>();
+            foreach (var placeholderElement in placeholderElements)
+            {
+                placeholderElement.Remove();
+            }
+        }
+
+        /// <summary>
+        /// Generates a formatted document references block.
+        /// </summary>
+        /// <param name="references">References to generate the block from.</param>
+        /// <returns>The formatted document references block.</returns>
+        private static SdtContentBlock GenerateDocumentReferencesBlock(IEnumerable<Ac322DocumentReference> references)
         {
             var contentBlock = new SdtContentBlock();
 
@@ -86,147 +222,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             }
             else
             {
-                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
+                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ")
+                {
+                    Space = SpaceProcessingModeValues.Preserve
+                })));
             }
 
             return contentBlock;
         }
 
         /// <summary>
-        /// Sets the value of a content control in a document. Also removes any placeholders from the control.
+        /// Gets the content block for the Movements section of the document.
         /// </summary>
-        /// <param name="document">The document containing the content control to change.</param>
-        /// <param name="controlTag">The Tag property of the content control to change.</param>
-        /// <param name="newContent">The new SdtContentRun to use for the content control.</param>
-        protected static void SetContentControlRunValue(
-            WordprocessingDocument document,
-            string controlTag,
-            SdtContentRun newContent)
-        {
-            var sdtRuns = document.MainDocumentPart.Document.Descendants<SdtRun>();
-            var controlRun = sdtRuns.FirstOrDefault(
-                run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-            if (controlRun != null)
-            {
-                controlRun.SdtContentRun = newContent;
-                RemovePlaceholders(controlRun);
-            }
-        }
-
-        /// <summary>
-        /// Sets the value of a content control. Also removes any placeholders from the control.
-        /// </summary>
-        /// <param name="document">The document containing the content control to change.</param>
-        /// <param name="controlTag">The Tag property of the content control to change.</param>
-        /// <param name="newContent">The new SdtContentBlock to use for the content control.</param>
-        protected static void SetContentControlBlockValue(
-            WordprocessingDocument document,
-            string controlTag,
-            SdtContentBlock newContent)
-        {
-            var sdtBlocks = document.MainDocumentPart.Document.Descendants<SdtBlock>();
-            var controlBlock = sdtBlocks.FirstOrDefault(
-                block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
-            if (controlBlock != null)
-            {
-                controlBlock.SdtContentBlock = newContent;
-                RemovePlaceholders(controlBlock);
-            }
-        }
-
-        /// <summary>
-        /// Removes any ShowingPlaceholder elements from the passed element or it's descendants.
-        /// </summary>
-        /// <param name="element">The element to remove w:showingPlcHdr tags from.</param>
-        private static void RemovePlaceholders(OpenXmlElement element)
-        {
-            var placeholderElements = element.Descendants<ShowingPlaceholder>();
-            foreach (var placeholderElement in placeholderElements)
-            {
-                placeholderElement.Remove();
-            }
-        }
-
-        /// <summary>
-        /// Sets the AC/322 logo in the document header.
-        /// </summary>
-        /// <param name="headerDocumentPart">Header document part to update.</param>
-        public void SetHeaderLogo(ImsHeaderLogo logo)
-        {
-            var headerDocumentPart = Package.MainDocumentPart.HeaderParts.First();
-
-            if (logo != null)
-            {
-                // Tag of the content control in the Word template.
-                const string headerLogoTag = "Ac322HeaderLogo";
-
-                var blockContainingLogo = headerDocumentPart.Header.GetBlockContainingContentControlTag(headerLogoTag);
-
-                var blip = blockContainingLogo
-                    .Descendants<Drawing>().Single()
-                    .Descendants<Blip>().Single();
-
-                var imagePart = headerDocumentPart.AddImagePart(ImagePartType.Png);
-                var logoStream = _imsHeaderLogoFileService.GetImsHeaderLogoStream(logo);
-                imagePart.FeedData(logoStream);
-
-                blip.Embed = headerDocumentPart.GetIdOfPart(imagePart);
-
-                // Removes placeholder button to insert an image into the content control.
-                blockContainingLogo
-                    .Descendants<SdtProperties>().Single()
-                    .RemoveAllChildren<ShowingPlaceholder>();
-            }
-        }
-
-        public void SetAssociatedChangeProposals(ChangeProposal parentChangeProposal)
-        {
-            SetContentControlBlockValue(
-                Package,
-                "AssociatedCPs",
-                GetAssociatedCPsContentBlock(parentChangeProposal));
-        }
-
-        public void SetMovements(ChangeProposal changeProposal)
-        {
-            SetContentControlBlockValue(
-                Package,
-                "Movements",
-                GetMovementsContentBlock(changeProposal));
-        }
-
-        public void SetCoordinatedImplementation(bool required)
-        {
-            SetServerProperty("CoordinatedImplementation", required.ToString().ToLower());
-            SetContentControlRunValue(
-                Package,
-                "CoordinatedImplementationDisplay",
-                GetCoordinatedImplementationContentRun(required));
-        }
-
-        public void UpdatePageCount()
-        {
-            SetContentControlRunValue(
-                Package,
-                "TotalPages",
-                GetTotalPagesContentBlock());
-        }
-
-        /// <summary>
-        /// Gets the content block for the Associated CPs section of the Change Proposal.
-        /// </summary>
+        /// <param name="changeProposal">Change proposal to get movements from.</param>
         /// <returns>SdtContentBlock containing Movements.</returns>
-        private SdtContentRun GetTotalPagesContentBlock()
-        {
-            return new SdtContentRun(new Run(new Text(
-                Package.ExtendedFilePropertiesPart.Properties.Pages.Text)));
-        }
-
-        /// <summary>
-        /// Gets the content block for the Movements section of the Change Proposal.
-        /// </summary>
-        /// <returns>SdtContentBlock containing Movements.</returns>
-        private SdtContentBlock GetMovementsContentBlock(ChangeProposal changeProposal)
+        private static SdtContentBlock GetMovementsContentBlock(ChangeProposal changeProposal)
         {
             var lines = WriteMovementsContentBlockLines(changeProposal);
 
@@ -243,11 +253,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             }
             else
             {
-                return new SdtContentBlock(GetListParagraph(NONE_CONTENT));
+                return new SdtContentBlock(GetListParagraph(NoneContent));
             }
         }
 
-        private IEnumerable<string> WriteMovementsContentBlockLines(ChangeProposal changeProposal)
+        /// <summary>
+        /// Writes the individual movement lines to a list.
+        /// </summary>
+        /// <param name="changeProposal">Change proposal containing movements.</param>
+        /// <returns>Enumerable of each line for the movements content block.</returns>
+        private static IEnumerable<string> WriteMovementsContentBlockLines(ChangeProposal changeProposal)
         {
             var lines = default(IEnumerable<string>);
 
@@ -265,16 +280,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
-        /// Generates a Word formatted document annexes / enclosures block.
+        /// Generates a formatted document annexes / enclosures block.
         /// </summary>
-        /// <returns>The Word formatted document annexes / enclosures block.</returns>
-        private SdtContentBlock GenerateDocumentAnnexesEnclosuresBlock(Ac322AnnexEnclosureHolder holder)
+        /// <param name="annexesEnclosures">Annexes and Enclosures to use in the block.</param>
+        /// <returns>The formatted document annexes / enclosures block.</returns>
+        private static SdtContentBlock GenerateDocumentAnnexesEnclosuresBlock(
+            Ac322AnnexEnclosureModel annexesEnclosures)
         {
             var contentBlock = new SdtContentBlock();
 
-            if (holder.Annexes.Any() || holder.Enclosures.Any())
+            if (annexesEnclosures.Annexes.Any() || annexesEnclosures.Enclosures.Any())
             {
-                foreach (var annex in holder.Annexes.OrderBy(annex => annex.Position))
+                foreach (var annex in annexesEnclosures.Annexes.OrderBy(annex => annex.Position))
                 {
                     contentBlock.AppendChild(
                         new Paragraph(
@@ -285,7 +302,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                                 new Text(annex.AttachedRevision.DocumentNumberForRevision))));
                 }
 
-                foreach (var enclosure in holder.Enclosures.OrderBy(enclosure => enclosure.Position))
+                foreach (var enclosure in annexesEnclosures.Enclosures.OrderBy(enclosure => enclosure.Position))
                 {
                     contentBlock.AppendChild(
                         new Paragraph(
@@ -300,43 +317,47 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
                             new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
 
-                if (holder.Annexes.Any())
+                if (annexesEnclosures.Annexes.Any())
                 {
-                    var annexLabel = holder.Annexes.Count() > 1 ? "Annexes" : "Annex";
+                    var annexLabel = annexesEnclosures.Annexes.Count() > 1 ? "Annexes" : "Annex";
 
                     contentBlock.AppendChild(new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text($"{holder.Annexes.Count()} {annexLabel}"))));
+                            new Run(new Text($"{annexesEnclosures.Annexes.Count()} {annexLabel}"))));
                 }
 
-                if (holder.Enclosures.Any())
+                if (annexesEnclosures.Enclosures.Any())
                 {
-                    var enclosureLabel = holder.Enclosures.Count() > 1 ? "Enclosures" : "Enclosure";
+                    var enclosureLabel = annexesEnclosures.Enclosures.Count() > 1 ? "Enclosures" : "Enclosure";
                     contentBlock.AppendChild(new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text($"{holder.Enclosures.Count()} {enclosureLabel}"))));
+                            new Run(new Text($"{annexesEnclosures.Enclosures.Count()} {enclosureLabel}"))));
                 }
             }
             else
             {
-                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
+                contentBlock.AppendChild(new Paragraph(new Run(new Text(" ")
+                {
+                    Space = SpaceProcessingModeValues.Preserve
+                })));
             }
 
             return contentBlock;
         }
 
         /// <summary>
-        /// Gets the content block for the Associated CPs section of the Change Proposal.
+        /// Gets the content block for the Associated CPs section of the document.
         /// </summary>
-        /// <param name="multiDocumentGroup">The MultiDocumentGroup the CP belongs to (null for no multi document group).</param>
-        /// <returns>SdtContentBlock containing Movements.</returns>
-        private SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposal parentChangeProposal)
+        /// <param name="parentChangeProposal">Change proposal that belongs to a multi document group.</param>
+        /// <returns><see cref="SdtContentBlock"/> containing Movements.</returns>
+        private static SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposal parentChangeProposal)
         {
             var contentBlock = new SdtContentBlock();
 
-            if (parentChangeProposal.ChangeProposalGroup == null || !parentChangeProposal.ChangeProposalGroup.ChangeProposals.Any())
+            if (parentChangeProposal.ChangeProposalGroup == null
+                || !parentChangeProposal.ChangeProposalGroup.ChangeProposals.Any())
             {
-                contentBlock.AppendChild(GetListParagraph(NONE_CONTENT));
+                contentBlock.AppendChild(GetListParagraph(NoneContent));
             }
             else
             {
@@ -357,33 +378,47 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="content">Text to use in the paragraph.</param>
         /// <returns>Paragraph with styling properties applied to it.</returns>
-        private Paragraph GetListParagraph(string content)
+        private static Paragraph GetListParagraph(string content)
         {
+            const string wordStyleCpListParagraph = "CPListParagraph";
+
             var paragraph = new Paragraph(new Run(new Text(content)));
-            paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = WORD_STYLE_CP_LIST_PARAGRAPH }));
+            paragraph.PrependChild(new ParagraphProperties(new ParagraphStyleId { Val = wordStyleCpListParagraph }));
 
             return paragraph;
         }
 
         /// <summary>
-        /// Gets the content run for the Co-ordinated Implementation section of the Change Proposal.
+        /// Gets the content run for the coordinated implementation section of the document.
         /// </summary>
-        /// <returns>SdtContentRun containing co-ordinated implementation required / not required.</returns>
-        private SdtContentRun GetCoordinatedImplementationContentRun(bool required)
+        /// <param name="required">Whether coordinated implementation is required.</param>
+        /// <returns><see cref="SdtContentRun"/> containing coordinated implementation requirement.</returns>
+        private static SdtContentRun GetCoordinatedImplementationContentRun(bool required)
         {
             return new SdtContentRun(new Run(new Text(GetCoordinatedImplementationDisplayText(required))));
         }
 
         /// <summary>
-        /// Gets the string to show on the Change Proposal for Co-ordinated Implementation.
+        /// Gets the string to show on the document for coordinated implementation.
         /// </summary>
-        /// <returns>Display text for co-ordinated implementation.</returns>
-        private string GetCoordinatedImplementationDisplayText(bool required)
+        /// <param name="required">Whether coordinated implementation is required.</param>
+        /// <returns>Display text for coordinated implementation.</returns>
+        private static string GetCoordinatedImplementationDisplayText(bool required)
         {
-            const string CIR_REQUIRED = "Required.";
-            const string CIR_NOT_REQUIRED = "Not required.";
+            const string cirRequired = "Required.";
+            const string cirNotRequired = "Not required.";
 
-            return required ? CIR_REQUIRED : CIR_NOT_REQUIRED;
+            return required ? cirRequired : cirNotRequired;
+        }
+
+        /// <summary>
+        /// Gets the content block for the Associated CPs section of the document.
+        /// </summary>
+        /// <returns>SdtContentBlock containing Movements.</returns>
+        private SdtContentRun GetTotalPagesContentBlock()
+        {
+            return new SdtContentRun(new Run(new Text(
+                Package.ExtendedFilePropertiesPart.Properties.Pages.Text)));
         }
     }
 }

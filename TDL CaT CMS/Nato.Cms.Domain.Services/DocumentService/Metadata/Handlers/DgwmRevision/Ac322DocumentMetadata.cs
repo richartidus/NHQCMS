@@ -1,16 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision
 {
     /// <summary>
     /// Represents metadata within documents of the AC322 Document content type.
     /// </summary>
-    internal class Ac322DocumentMetadata : OpenXmlPackageMetadataHandler
+    internal class Ac322DocumentMetadata : BaseMetadata
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322DocumentMetadata"/> class.
@@ -138,12 +136,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
             set { MetadataAdapter.SetServerProperty("DocumentAnnexes", value); }
         }
 
-        public Ac322AnnexEnclosureHolder DocumentEnclosureAnnex
+        /// <summary>
+        /// Gets or sets the DocumentEnclosureAnnex metadata of a document.
+        /// </summary>
+        public Ac322AnnexEnclosureModel DocumentEnclosureAnnex
         {
             get { throw new NotImplementedException(); }
             set { MetadataAdapter.SetDocumentAnnexesEnclosurse(value); }
         }
 
+        /// <summary>
+        /// Gets or sets the ImsHeaderLogo metadata of a document.
+        /// </summary>
         public ImsHeaderLogo ImsHeaderLogo
         {
             get { throw new NotImplementedException(); }

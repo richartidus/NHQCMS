@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// Gets the Classification metadata.
         /// </summary>
         /// <returns>Value of the metadata.</returns>
-        public string GetClassificiation()
+        public string GetClassification()
         {
             return GetServerProperty("Classification");
         }
@@ -139,10 +139,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Sets the DocumentDate metadata.
         /// </summary>
-        /// <param name="dateTime">New value for the metadata.</param>
-        public virtual void SetDocumentDate(DateTime dateTime)
+        /// <param name="date">New value for the metadata.</param>
+        public virtual void SetDocumentDate(DateTime date)
         {
-            SetServerProperty("DocumentDate", dateTime.ToString("s") + "Z");
+            SetServerProperty("DocumentDate", date.ToString("s") + "Z");
         }
 
         /// <summary>

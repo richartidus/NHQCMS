@@ -67,18 +67,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
             set { MetadataAdapter.SetServerProperty("NationalCode", value); }
         }
 
+        /// <summary>
+        /// Gets or sets the AssociatedChangeProposals metadata of a document.
+        /// </summary>
         public ChangeProposal AssociatedChangeProposals
         {
             get { throw new NotImplementedException(); }
             set { MetadataAdapter.SetAssociatedChangeProposals(value); }
         }
 
+        /// <summary>
+        /// Gets or sets the Movements metadata of a document.
+        /// </summary>
         public ChangeProposal Movements
         {
             get { throw new NotImplementedException(); }
             set { MetadataAdapter.SetMovements(value); }
         }
 
+        /// <summary>
+        /// Gets or sets the TotalPages metadata of a document.
+        /// </summary>
         public int TotalPages
         {
             get { throw new NotImplementedException(); }

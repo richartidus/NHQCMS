@@ -1,31 +1,25 @@
 ﻿using System;
-using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
 {
     /// <summary>
-    /// Handler for managing metadata stored within an <see cref="OpenXmlPackage"/>.
+    /// Handler containing common metadata.
     /// </summary>
-    internal abstract class OpenXmlPackageMetadataHandler
+    internal abstract class BaseMetadata
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="OpenXmlPackageMetadataHandler"/> class.
+        /// Initializes a new instance of the <see cref="BaseMetadata"/> class.
         /// </summary>
-        protected OpenXmlPackageMetadataHandler(IMetadataAdapter metadataAdapter)
+        /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
+        protected BaseMetadata(IMetadataAdapter metadataAdapter)
         {
             MetadataAdapter = metadataAdapter;
         }
 
-        protected IMetadataAdapter MetadataAdapter { get; }
-
         /// <summary>
-        /// Gets or sets the title of the document.
+        /// Gets or sets the Title metadata.
         /// </summary>
-        /// <remarks>
-        /// Abstract since Title is stored in OpenXML package properties, and the property is accessed differently
-        /// depending on the type of document (Wordprocessing, Presentation etc.)
-        /// </remarks>
         public string Title
         {
             get { return MetadataAdapter.GetTitle(); }
@@ -33,16 +27,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         }
 
         /// <summary>
-        /// Gets or sets the Classification server property of the document.
+        /// Gets or sets the Classification metadata.
         /// </summary>
         public string Classification
         {
-            get { return MetadataAdapter.GetClassificiation(); }
+            get { return MetadataAdapter.GetClassification(); }
             set { MetadataAdapter.SetClassification(value); }
         }
 
         /// <summary>
-        /// Gets or sets the Releasability server property of the document.
+        /// Gets or sets the Releasability metadata.
         /// </summary>
         public string Releasability
         {
@@ -51,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         }
 
         /// <summary>
-        /// Gets or sets the DocumentDate server property of the document.
+        /// Gets or sets the DocumentDate metadata.
         /// </summary>
         public virtual DateTime DocumentDate
         {
@@ -59,6 +53,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
             set { MetadataAdapter.SetDocumentDate(value); }
         }
 
+        /// <summary>
+        /// Gets the adapter to use when reading / writing metadata.
+        /// </summary>
+        protected IMetadataAdapter MetadataAdapter { get; }
+
+        /// <summary>
+        /// Commits any changes made to metadata.
+        /// </summary>
         public void CommitChanges()
         {
             MetadataAdapter.CommitChangesAndClose();

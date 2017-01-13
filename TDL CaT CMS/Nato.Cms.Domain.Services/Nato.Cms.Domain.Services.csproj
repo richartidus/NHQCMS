@@ -130,11 +130,10 @@
     <Compile Include="DocumentService\Metadata\Adapters\CommonOpenXmlAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\IMetadataAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\WordprocessingDocumentAdapter.cs" />
-    <Compile Include="DocumentService\Metadata\Handlers\DgwmRevision\thing\Ac322AnnexEnclosureHolder.cs" />
-    <Compile Include="DocumentService\Metadata\Handlers\PresentationMetadataHandler.cs" />
+    <Compile Include="DocumentService\Metadata\Handlers\DgwmRevision\Models\Ac322AnnexEnclosureModel.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\DocumentRevision\GeneralDocumentSync.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
-    <Compile Include="DocumentService\Metadata\Handlers\OpenXmlPackageMetadataHandler.cs" />
+    <Compile Include="DocumentService\Metadata\Handlers\BaseMetadata.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
@@ -208,7 +207,7 @@
     <Compile Include="DocumentService\Metadata\Handlers\DocumentRevision\DocumentRevisionMetadata.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\DocumentRevision\ChangeProposalMetadata.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\DocumentRevision\ChangeProposalSync.cs" />
-    <Compile Include="DocumentService\Metadata\Handlers\XDocumentElementDictionary.cs" />
+    <Compile Include="DocumentService\Metadata\Adapters\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
     <Compile Include="DocumentService\Enums\CollaborationChangeReason.cs" />

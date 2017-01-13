@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
     public class MetadataSyncException : Exception
     {
         /// <summary>
-        /// Exception thrown when metadata sync fails.
+        /// Initializes a new instance of the <see cref="MetadataSyncException"/> class.
         /// </summary>
         /// <param name="innerException">Exception containing reason sync failed.</param>
         public MetadataSyncException(Exception innerException)

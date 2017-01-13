@@ -5,73 +5,68 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevisio
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision
 {
     /// <summary>
-    /// Updates metadata between a Change Proposal OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between a Change Proposal Document and the CMS data store.
     /// </summary>
     internal class ChangeProposalSync
         : DocumentRevisionSync<ChangeProposalMetadata>
     {
         /// <summary>
-        /// Creates a new metadata sync for Change Proposal documents.
+        /// Initializes a new instance of the <see cref="ChangeProposalSync"/> class.
         /// </summary>
-        /// <param name="changeProposalRevision">The revision of the .docx document.</param>
-        /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ChangeProposalSync(
-            Revision changeProposalRevision,
-            ChangeProposalMetadata xmlHandler)
-            : base(changeProposalRevision, xmlHandler)
+        /// <param name="revision">The revision of the document.</param>
+        /// <param name="metadataHandler">Handler for the metadata in the document.</param>
+        public ChangeProposalSync(Revision revision, ChangeProposalMetadata metadataHandler)
+            : base(revision, metadataHandler)
         {
         }
 
         /// <summary>
-        /// The Change Proposal model the revision is associated with.
+        /// Gets the document model the revision is associated with.
         /// </summary>
-        private ChangeProposal ChangeProposal
-        {
-            get { return Revision.Document as ChangeProposal; }
-        }
+        private ChangeProposal ChangeProposal => Revision.Document as ChangeProposal;
 
         /// <summary>
-        /// Updates metadata between a Change Proposal OpenXML document and the CMS metadata.
+        /// Updates additional metadata on top of the base class's metadata.
         /// </summary>
-        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
-            base.SyncAdditionalMetadata();
+            base.SyncAdditionalMetadata(prioritizeCms);
 
             var associatedConfigurationItem = ChangeProposal.ConfigurationItem;
 
             SyncMetadataProperty(
                 associatedConfigurationItem,
                 configurationItem => configurationItem.Name,
-                openXml => openXml.ConfigurationItemVersion,
+                handler => handler.ConfigurationItemVersion,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 ChangeProposal,
                 changeProposal => changeProposal.CoordinatedImplementationRequired,
-                openXml => openXml.CoordinatedImplementation,
+                handler => handler.CoordinatedImplementation,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SyncMetadataProperty(
                 ChangeProposal,
                 changeProposal => changeProposal.NatoEffectiveDate,
-                openXml => openXml.NatoEffectiveDate,
+                handler => handler.NatoEffectiveDate,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataProperty(
                 ChangeProposal,
-                OpenXmlMetadataHandler,
-                openXml => openXml.AssociatedChangeProposals);
+                MetadataHandler,
+                handler => handler.AssociatedChangeProposals);
 
             SetMetadataProperty(
                 ChangeProposal,
-                OpenXmlMetadataHandler,
-                openXml => openXml.Movements);
+                MetadataHandler,
+                handler => handler.Movements);
 
             SetMetadataProperty(
-                1,
-                OpenXmlMetadataHandler,
-                openXml => openXml.TotalPages);
+                0,
+                MetadataHandler,
+                handler => handler.TotalPages);
         }
     }
 }

@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
     /// <summary>
     /// Represents metadata within documents of the NHQC3S Document content type.
     /// </summary>
-    internal class Nhqc3sDocumentMetadata : OpenXmlPackageMetadataHandler
+    internal class Nhqc3sDocumentMetadata : BaseMetadata
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Nhqc3sDocumentMetadata"/> class.

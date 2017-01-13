@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             var adapterFactory = new AdapterFactory(templateStream, null);
             var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision, adapterFactory);
-            var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+            var metadataSync = metadataSyncFactory.GetMetadataSync();
             metadataSync.Sync();
 
             templateStream.Position = 0;

@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
     /// <summary>
     /// Represents metadata within documents of the IMSWM Document content type.
     /// </summary>
-    internal class ImswmDocumentMetadata : OpenXmlPackageMetadataHandler
+    internal class ImswmDocumentMetadata : BaseMetadata
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ImswmDocumentMetadata"/> class.

@@ -5,75 +5,72 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 {
     /// <summary>
-    /// Updates metadata between a IMSTAM OpenXML Word Processing document and the CMS data store.
+    /// Updates metadata between an IMSTAM Document and the CMS data store.
     /// </summary>
     internal class ImstamDocumentSync : BaseMetadataSync<ImstamDocumentMetadata>
     {
         /// <summary>
-        /// Creates a new metadata sync for IMSTAM documents.
+        /// Initializes a new instance of the <see cref="ImstamDocumentSync"/> class.
         /// </summary>
-        /// <param name="revision">The revision of the .docx document.</param>
-        /// <param name="xmlHandler">Handler for the metadata in the .docx document.</param>
-        public ImstamDocumentSync(Revision revision, ImstamDocumentMetadata xmlHandler)
-            : base(revision, xmlHandler)
+        /// <param name="revision">The revision of the document.</param>
+        /// <param name="metadataHandler">Handler for the metadata in the document.</param>
+        public ImstamDocumentSync(Revision revision, ImstamDocumentMetadata metadataHandler)
+            : base(revision, metadataHandler)
         {
         }
 
         /// <summary>
-        /// The document domain model the revision is associated with.
+        /// Gets the document model the revision is associated with.
         /// </summary>
-        private ImstamDocument ImstamDocument
-        {
-            get { return Revision.Document as ImstamDocument; }
-        }
+        private ImstamDocument ImstamDocument => Revision.Document as ImstamDocument;
 
         /// <summary>
-        /// Updates metadata between the OpenXML document and the CMS metadata.
+        /// Updates additional metadata on top of the base class's metadata.
         /// </summary>
-        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS properties.</param>
+        /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
         {
             SyncMetadataProperty(
                 Revision,
                 revision => revision.DocumentNumberForRevision,
-                openXml => openXml.DocumentNumber,
+                handler => handler.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataProperty(
                 ImstamDocument.FormattedActionOfficers(),
-                OpenXmlMetadataHandler,
-                openXml => openXml.ActionOfficerName);
+                MetadataHandler,
+                handler => handler.ActionOfficerName);
 
             SyncMetadataProperty(
                 ImstamDocument,
                 document => document.Addressee,
-                openXml => openXml.Addressee,
+                handler => handler.Addressee,
                 GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseCmsDataStoreProperty, prioritizeCms));
 
             SetMetadataPropertyIfNull(
                 "Insert document references here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentReferences);
+                MetadataHandler,
+                handler => handler.DocumentReferences);
 
             SetMetadataPropertyIfNull(
                 "Insert signature here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.SignatureBlock);
+                MetadataHandler,
+                handler => handler.SignatureBlock);
 
             SetMetadataPropertyIfNull(
                 "Insert document enclosures here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentEnclosures);
+                MetadataHandler,
+                handler => handler.DocumentEnclosures);
 
             SetMetadataPropertyIfNull(
                 "Insert document annexes here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.DocumentAnnexes);
+                MetadataHandler,
+                handler => handler.DocumentAnnexes);
 
             SetMetadataPropertyIfNull(
                 "Insert Copy To here...",
-                OpenXmlMetadataHandler,
-                openXml => openXml.CopyTo);
+                MetadataHandler,
+                handler => handler.CopyTo);
         }
     }
 }

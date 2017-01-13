@@ -5,23 +5,22 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevisio
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision
 {
     /// <summary>
-    /// Updates metadata between the CMS data store and an OpenXML document for a capability team.
+    /// Updates metadata between a General Document and the CMS data store.
     /// </summary>
     internal class GeneralDocumentSync : BaseMetadataSync<DocumentRevisionMetadata>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GeneralDocumentSync"/> class.
         /// </summary>
-        /// <param name="revision">The CMS revision model to be updated.</param>
-        /// <param name="openXmlMetadataHandler">The handler to use when updating the OpenXML document.</param>
-        public GeneralDocumentSync(Revision revision, DocumentRevisionMetadata openXmlMetadataHandler)
-            : base(revision, openXmlMetadataHandler)
+        /// <param name="revision">The revision of the document.</param>
+        /// <param name="metadataHandler">Handler for the metadata in the document.</param>
+        public GeneralDocumentSync(Revision revision, DocumentRevisionMetadata metadataHandler)
+            : base(revision, metadataHandler)
         {
         }
 
         /// <summary>
-        /// Updates metadata related to all Capability Team documents.
-        /// If overridden by implementations to add more metadata ensure base.SyncAdditionalMetadata() is called.
+        /// Updates additional metadata on top of the base class's metadata.
         /// </summary>
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
         protected override void SyncAdditionalMetadata(bool prioritizeCms = false)
@@ -32,25 +31,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevisi
             SyncMetadataProperty(
                 Revision,
                 revision => revision.DocumentNumberForRevision,
-                openXml => openXml.DocumentNumber,
+                handler => handler.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
                 groupSubmittedTo,
                 group => group.DocumentPrefix,
-                openXml => openXml.Group,
+                handler => handler.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
                 documentOriginator,
                 originator => originator.Abbreviation,
-                openXml => openXml.Originator,
+                handler => handler.Originator,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
             SyncMetadataProperty(
                 Revision,
                 revision => revision.RevisionNumber,
-                openXml => openXml.Revision,
+                handler => handler.Revision,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
         }
     }

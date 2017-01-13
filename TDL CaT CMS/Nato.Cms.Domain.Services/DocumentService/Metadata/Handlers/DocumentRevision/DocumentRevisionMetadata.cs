@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
     /// <summary>
     /// Represents metadata shared among all documents that extend from the Document Revision content type.
     /// </summary>
-    internal class DocumentRevisionMetadata : OpenXmlPackageMetadataHandler
+    internal class DocumentRevisionMetadata : BaseMetadata
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRevisionMetadata"/> class.
