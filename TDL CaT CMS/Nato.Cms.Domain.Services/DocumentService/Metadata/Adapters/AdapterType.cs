@@ -8,9 +8,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
     internal enum AdapterType
     {
         /// <summary>
-        /// Adapter that does not match the other types.
+        /// Adapter for updating metadata within non OpenXML documents
         /// </summary>
-        Other,
+        NonOpenXml,
 
         /// <summary>
         /// Adapter for updating metadata within <see cref="WordprocessingDocument"/>.

@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml;
 using BlipFill = DocumentFormat.OpenXml.Drawing.BlipFill;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using ShapeProperties = DocumentFormat.OpenXml.Presentation.ShapeProperties;
+using Text = DocumentFormat.OpenXml.Drawing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
 {
@@ -47,9 +48,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
         /// <remarks>
         /// This method will only get slides in the presentation. It will not include master slides etc.
         /// </remarks>
-        public static Slide GetSlideByName(
-            this PresentationDocument presentationDocument,
-            string slideName)
+        public static Slide GetSlideByName(this PresentationDocument presentationDocument, string slideName)
         {
             var matchingSlidePart = presentationDocument
                 .PresentationPart
@@ -73,9 +72,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
         /// <exception cref="ShapeNotFoundException">
         /// Thrown if the shape cannot be found or if more than one instance exists.
         /// </exception>
-        public static Shape GetShapeByName(
-            this OpenXmlPartRootElement slide,
-            string shapeName)
+        public static Shape GetShapeByName(this OpenXmlPartRootElement slide, string shapeName)
         {
             var matchingShape = slide
                 .Descendants<Shape>()
@@ -117,15 +114,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
         /// <param name="presentationDocument">Presentation to change.</param>
         /// <param name="shapeName">Name of the shapes to set the text in.</param>
         /// <param name="newText">Text to use in matching shapes.</param>
-        public static void SetValueOfShapesByName(this PresentationDocument presentationDocument, string shapeName, string newText)
+        public static void SetValueOfShapesByName(
+            this PresentationDocument presentationDocument,
+            string shapeName,
+            string newText)
         {
             foreach (var matchingShape in presentationDocument.GetShapesWithName(shapeName))
             {
                 // Make a copy of any current styles so they can be re-applied later.
-                var runProperties = matchingShape.TextBody.Descendants<RunProperties>().FirstOrDefault()?.CloneNode(true);
+                var runProperties = matchingShape
+                    .TextBody
+                    .Descendants<RunProperties>()
+                    .FirstOrDefault()
+                    ?.CloneNode(true);
 
                 matchingShape.TextBody.RemoveAllChildren<Paragraph>();
-                var valueRun = new Run(runProperties, new DocumentFormat.OpenXml.Drawing.Text(newText));
+                var valueRun = new Run(runProperties, new Text(newText));
                 matchingShape.TextBody.AppendChild(new Paragraph(valueRun));
             }
         }
@@ -136,10 +140,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
         /// <param name="shape">The shape to set the fill of.</param>
         /// <param name="containingPart">The OpenXML part containing the shape.</param>
         /// <param name="imageStream">The stream of the image to use as the fill.</param>
-        public static void FillUsingImage(
-            this Shape shape,
-            OpenXmlPart containingPart,
-            Stream imageStream)
+        public static void FillUsingImage(this Shape shape, OpenXmlPart containingPart, Stream imageStream)
         {
             var imagePart = containingPart.CreateImagePartFromStream(imageStream);
 
@@ -163,8 +164,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
             var presentationPart = presentationDocument.PresentationPart;
 
             var allSlides = new List<OpenXmlPartRootElement>();
-            allSlides.AddRange(presentationPart.SlideParts.Select(slidePart => slidePart.Slide));
-            allSlides.AddRange(presentationPart.SlideMasterParts.Select(slideMasterPart => slideMasterPart.SlideMaster));
+            allSlides.AddRange(presentationPart.SlideParts.Select(slidePart =>
+                slidePart.Slide));
+            allSlides.AddRange(presentationPart.SlideMasterParts.Select(slideMasterPart =>
+                slideMasterPart.SlideMaster));
 
             return allSlides;
         }

@@ -16,10 +16,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
         /// <param name="stringTable">The string table to replace the string in.</param>
         /// <param name="oldValue">The old string value.</param>
         /// <param name="newValue">The new string value.</param>
-        public static void ReplaceString(
-            this SharedStringTable stringTable,
-            string oldValue,
-            string newValue)
+        public static void ReplaceString(this SharedStringTable stringTable, string oldValue, string newValue)
         {
             var matchingTexts = stringTable
                 .Descendants<Text>()
