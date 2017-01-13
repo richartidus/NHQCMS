@@ -19,7 +19,7 @@ using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
     internal class WordprocessingDocumentAdapter
-        : CommonOpenXmlAdapter<WordprocessingDocument>, IOpenXmlMetadataAdapter
+        : CommonOpenXmlAdapter<WordprocessingDocument>, IMetadataAdapter
     {
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 

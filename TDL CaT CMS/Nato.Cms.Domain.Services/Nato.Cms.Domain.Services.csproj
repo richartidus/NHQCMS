@@ -127,7 +127,7 @@
     <Compile Include="DocumentService\Metadata\Adapters\PresentationDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\CommonOpenXmlAdapter.cs" />
-    <Compile Include="DocumentService\Metadata\Adapters\IOpenXmlMetadataAdapter.cs" />
+    <Compile Include="DocumentService\Metadata\Adapters\IMetadataAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\WordprocessingDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\DgwmRevision\thing\Ac322AnnexEnclosureHolder.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\PresentationMetadataHandler.cs" />

@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         /// </summary>
         /// <param name="stream">Steam containing a presentation.</param>
         /// <param name="file">SharePoint <see cref="File"/> associated with the presentation.</param>
-        public PresentationMetadataHandler(IOpenXmlMetadataAdapter metadataAdapter)
+        public PresentationMetadataHandler(IMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

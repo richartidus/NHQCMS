@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Gets the metadata sync for a IMS document.
         /// </summary>
         /// <returns>The correct metadata sync for the document in the factory.</returns>
-        private IMetadataSync GetImsMetadataSync(IOpenXmlMetadataAdapter metadataAdapter)
+        private IMetadataSync GetImsMetadataSync(IMetadataAdapter metadataAdapter)
         {
             var imsMetadataSync = default(IMetadataSync);
 
@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Gets the metadata sync for an AC/322 document.
         /// </summary>
         /// <returns>The correct metadata sync for the document in the factory.</returns>
-        private IMetadataSync GetAc322MetadataSync(IOpenXmlMetadataAdapter metadataAdapter)
+        private IMetadataSync GetAc322MetadataSync(IMetadataAdapter metadataAdapter)
         {
             var ac322MetadataSync = default(IMetadataSync);
 
@@ -133,7 +133,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Gets the metadata sync for a CapabilityTeam document.
         /// </summary>
         /// <returns>The correct metadata sync for the document in the factory.</returns>
-        private IMetadataSync GetCapabilityTeamMetadataSync(IOpenXmlMetadataAdapter metadataAdapter)
+        private IMetadataSync GetCapabilityTeamMetadataSync(IMetadataAdapter metadataAdapter)
         {
             var capabilityTeamMetadataSync = default(IMetadataSync);
 

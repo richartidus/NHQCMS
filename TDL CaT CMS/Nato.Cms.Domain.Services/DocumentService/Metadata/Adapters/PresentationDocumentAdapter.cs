@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.th
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
     internal class PresentationDocumentAdapter
-        : CommonOpenXmlAdapter<PresentationDocument>, IOpenXmlMetadataAdapter
+        : CommonOpenXmlAdapter<PresentationDocument>, IMetadataAdapter
     {
         public PresentationDocumentAdapter(PresentationDocument document)
             : base(document)

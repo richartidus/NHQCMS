@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
         /// Initializes a new instance of the <see cref="ChangeProposalMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ChangeProposalMetadata(IOpenXmlMetadataAdapter metadataAdapter)
+        public ChangeProposalMetadata(IMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

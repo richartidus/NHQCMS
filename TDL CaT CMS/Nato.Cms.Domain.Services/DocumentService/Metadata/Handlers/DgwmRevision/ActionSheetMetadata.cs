@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
         /// Initializes a new instance of the <see cref="ActionSheetMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public ActionSheetMetadata(IOpenXmlMetadataAdapter metadataAdapter)
+        public ActionSheetMetadata(IMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }

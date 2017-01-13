@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
     /// <summary>
     /// Interface for adapters that work with OpenXML metadata.
     /// </summary>
-    internal interface IOpenXmlMetadataAdapter
+    internal interface IMetadataAdapter
     {
         /// <summary>
         /// Gets the value of a SharePoint server property.

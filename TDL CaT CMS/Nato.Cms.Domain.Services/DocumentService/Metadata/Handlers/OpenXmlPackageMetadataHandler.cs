@@ -12,12 +12,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         /// <summary>
         /// Initializes a new instance of the <see cref="OpenXmlPackageMetadataHandler"/> class.
         /// </summary>
-        protected OpenXmlPackageMetadataHandler(IOpenXmlMetadataAdapter metadataAdapter)
+        protected OpenXmlPackageMetadataHandler(IMetadataAdapter metadataAdapter)
         {
             MetadataAdapter = metadataAdapter;
         }
 
-        protected IOpenXmlMetadataAdapter MetadataAdapter { get; }
+        protected IMetadataAdapter MetadataAdapter { get; }
 
         /// <summary>
         /// Gets or sets the title of the document.

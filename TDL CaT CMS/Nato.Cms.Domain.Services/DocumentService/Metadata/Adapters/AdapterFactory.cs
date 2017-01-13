@@ -17,9 +17,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
         }
 
-        public IOpenXmlMetadataAdapter GetAdapter()
+        public IMetadataAdapter GetAdapter()
         {
-            var adapter = default(IOpenXmlMetadataAdapter);
+            var adapter = default(IMetadataAdapter);
 
             switch (GetAdapterType())
             {

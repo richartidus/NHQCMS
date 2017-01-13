@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
         /// Initializes a new instance of the <see cref="DocumentRevisionMetadata"/> class.
         /// </summary>
         /// <param name="metadataAdapter">Adapter to access / update metadata with.</param>
-        public DocumentRevisionMetadata(IOpenXmlMetadataAdapter metadataAdapter)
+        public DocumentRevisionMetadata(IMetadataAdapter metadataAdapter)
             : base(metadataAdapter)
         {
         }
