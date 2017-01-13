@@ -204,7 +204,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 GetCoordinatedImplementationContentRun(required));
         }
 
-        public void SetPageCount()
+        public void UpdatePageCount()
         {
             SetContentControlRunValue(
                 Package,

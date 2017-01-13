@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
         public int TotalPages
         {
             get { throw new NotImplementedException(); }
-            set { MetadataAdapter.SetPageCount(); }
+            set { MetadataAdapter.UpdatePageCount(); }
         }
     }
 }

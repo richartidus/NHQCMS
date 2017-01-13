@@ -94,7 +94,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             throw new NotImplementedException();
         }
 
-        public void SetPageCount()
+        public void UpdatePageCount()
         {
             throw new NotImplementedException();
         }
