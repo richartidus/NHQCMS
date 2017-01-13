@@ -111,7 +111,7 @@
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
     <Compile Include="DocumentService\Exceptions\OpenXml\ShapeNotFoundException.cs" />
     <Compile Include="DocumentService\Exceptions\OpenXml\SlideNotFoundException.cs" />
-    <Compile Include="DocumentService\Exceptions\OpenXml\OpenXmlElementNotFoundException.cs" />
+    <Compile Include="DocumentService\Exceptions\OpenXml\BaseOpenXmlElementNotFoundException.cs" />
     <Compile Include="DocumentService\Extensions\OpenXml\PresentationDocumentExtensions.cs" />
     <Compile Include="DocumentService\Extensions\OpenXml\SpreadsheetDocumentExtensions.cs" />
     <Compile Include="DocumentService\Extensions\OpenXml\WordprocessingDocumentExtensions.cs" />

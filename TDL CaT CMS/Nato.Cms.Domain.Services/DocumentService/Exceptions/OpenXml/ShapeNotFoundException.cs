@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml
     /// Exception thrown when a <see cref="Shape"/> cannot be found.
     /// </summary>
     [Serializable]
-    internal class ShapeNotFoundException : OpenXmlElementNotFoundException
+    internal class ShapeNotFoundException : BaseOpenXmlElementNotFoundException
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ShapeNotFoundException"/> class.

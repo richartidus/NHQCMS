@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
                     var slideMaster = PresentationDocument.GetSingleSlideMaster();
                     documentNumber = slideMaster.GetShapeByName("Document Number").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
                 }
-                catch (OpenXmlElementNotFoundException)
+                catch (BaseOpenXmlElementNotFoundException)
                 {
                     // Couldn't find the text box in the presentation, use SharePoint server property instead.
                     documentNumber = MetadataAdapter.GetServerProperty("DocumentNumber");
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
                     var documentDateString = slideMaster.GetShapeByName("Document Date").TextBody.Descendants<Run>().FirstOrDefault()?.Text.Text;
                     documentDate = DateTime.Parse(documentDateString);
                 }
-                catch (OpenXmlElementNotFoundException)
+                catch (BaseOpenXmlElementNotFoundException)
                 {
                     // Couldn't find the text box in the presentation, use SharePoint server property instead.
                     documentDate = base.DocumentDate;

@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml
     /// Exception thrown when a <see cref="Slide"/> cannot be found.
     /// </summary>
     [Serializable]
-    internal class SlideNotFoundException : OpenXmlElementNotFoundException
+    internal class SlideNotFoundException : BaseOpenXmlElementNotFoundException
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SlideNotFoundException"/> class.
