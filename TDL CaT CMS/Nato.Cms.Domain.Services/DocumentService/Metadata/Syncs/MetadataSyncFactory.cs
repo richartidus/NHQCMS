@@ -150,6 +150,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     _revision,
                     new DocumentRevisionMetadata(metadataAdapter));
             }
+            else if (_revision.Document is GeneralDocument)
+            {
+                capabilityTeamMetadataSync = new GeneralDocumentSync(
+                    _revision,
+                    new DocumentRevisionMetadata(metadataAdapter));
+            }
             else
             {
                 throw new NotImplementedException(

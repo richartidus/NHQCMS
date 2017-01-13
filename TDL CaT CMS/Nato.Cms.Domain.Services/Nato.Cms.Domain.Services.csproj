@@ -132,6 +132,7 @@
     <Compile Include="DocumentService\Metadata\Adapters\WordprocessingDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\DgwmRevision\thing\Ac322AnnexEnclosureHolder.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\PresentationMetadataHandler.cs" />
+    <Compile Include="DocumentService\Metadata\Syncs\DocumentRevision\GeneralDocumentSync.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\OpenXmlPackageMetadataHandler.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
