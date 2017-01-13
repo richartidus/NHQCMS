@@ -7,7 +7,7 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Presentation;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions.OpenXml;
-using BlipFill = DocumentFormat.OpenXml.Presentation.BlipFill;
+using BlipFill = DocumentFormat.OpenXml.Drawing.BlipFill;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using ShapeProperties = DocumentFormat.OpenXml.Presentation.ShapeProperties;
 
