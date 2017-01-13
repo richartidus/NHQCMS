@@ -70,9 +70,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             {
                 WordprocessingDocument.Open(_stream, true);
             }
-            catch (OpenXmlPackageException)
+            catch (Exception exception)
             {
-                canOpenAsWord = false;
+                if (exception is OpenXmlPackageException || exception is FileFormatException)
+                {
+                    canOpenAsWord = false;
+                }
             }
 
             return canOpenAsWord;
@@ -102,9 +105,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             {
                 PresentationDocument.Open(_stream, true);
             }
-            catch (OpenXmlPackageException)
+            catch (Exception exception)
             {
-                canOpenAsPresentation = false;
+                if (exception is OpenXmlPackageException || exception is FileFormatException)
+                {
+                    canOpenAsPresentation = false;
+                }
             }
 
             return canOpenAsPresentation;
