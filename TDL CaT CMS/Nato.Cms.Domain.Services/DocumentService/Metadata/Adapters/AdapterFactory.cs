@@ -29,8 +29,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
                     adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
                     break;
-                case AdapterType.Spreadsheet:
-                    throw new NotImplementedException();
                 case AdapterType.Presentation:
                     var presentationDocument = PresentationDocument.Open(_stream, true);
                     adapter = new PresentationDocumentAdapter(presentationDocument);
@@ -49,10 +47,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             if (CanOpenAsWordprocessing())
             {
                 adapterType = AdapterType.Wordprocessing;
-            }
-            else if (CanOpenAsSpreadsheet())
-            {
-                adapterType = AdapterType.Spreadsheet;
             }
             else if (CanOpenAsPresentation())
             {
@@ -79,22 +73,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             }
 
             return canOpenAsWord;
-        }
-
-        private bool CanOpenAsSpreadsheet()
-        {
-            var canOpenAsSpreadsheet = true;
-
-            try
-            {
-                SpreadsheetDocument.Open(_stream, true);
-            }
-            catch (OpenXmlPackageException)
-            {
-                canOpenAsSpreadsheet = false;
-            }
-
-            return canOpenAsSpreadsheet;
         }
 
         private bool CanOpenAsPresentation()

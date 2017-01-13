@@ -18,11 +18,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         Wordprocessing,
 
         /// <summary>
-        /// Adapter for updating metadata within <see cref="SpreadsheetDocument"/>.
-        /// </summary>
-        Spreadsheet,
-
-        /// <summary>
         /// Adapter for updating metadata within <see cref="PresentationDocument"/>.
         /// </summary>
         Presentation
