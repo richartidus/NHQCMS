@@ -1,19 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.thing;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
-    internal class OtherAdapter : IMetadataAdapter
+    internal class NonOpenXmlAdapter : IMetadataAdapter
     {
         private readonly File _sharePointfile;
 
-        public OtherAdapter(File sharePointfile)
+        public NonOpenXmlAdapter(File sharePointfile)
         {
             sharePointfile.Context.Load(sharePointfile.ListItemAllFields);
             sharePointfile.Context.ExecuteQuery();
@@ -101,7 +97,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             SetServerProperty("CoordinatedImplementation", required.ToString().ToLower());
         }
 
-        public void SetPageCount()
+        public void UpdatePageCount()
         {
             // Do nothing; not stored in SharePoint metadata.
         }

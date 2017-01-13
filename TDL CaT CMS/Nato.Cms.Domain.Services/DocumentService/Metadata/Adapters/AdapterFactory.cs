@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             $"Cannot sync metadata of non-OpenXML documents when {nameof(_sharePointFile)} is null.");
                     }
 
-                    adapter = new OtherAdapter(_sharePointFile);
+                    adapter = new NonOpenXmlAdapter(_sharePointFile);
                     break;
                 case AdapterType.Wordprocessing:
                     var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);

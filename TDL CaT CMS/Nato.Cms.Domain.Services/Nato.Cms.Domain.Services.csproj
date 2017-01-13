@@ -124,7 +124,7 @@
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModelBuilder.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\AdapterFactory.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\AdapterType.cs" />
-    <Compile Include="DocumentService\Metadata\Adapters\OtherAdapter.cs" />
+    <Compile Include="DocumentService\Metadata\Adapters\NonOpenXmlAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\PresentationDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\CommonOpenXmlAdapter.cs" />
