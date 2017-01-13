@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
         /// <summary>
         /// Gets or sets the DocumentReferences metadata of a document.
         /// </summary>
-        public IEnumerable<Ac322DocumentReference> DocumentReferences
+        public Ac322Document DocumentReferences
         {
             get { /*return MetadataAdapter.GetServerProperty("DocumentReferences");*/ throw new NotImplementedException(); }
             set { MetadataAdapter.SetDocumentReferences(value); }

@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 
         void SetDocumentDate(DateTime date);
 
-        void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references);
+        void SetDocumentReferences(Ac322Document documentWithReferences);
 
         void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureHolder annexesEnclosures);
 

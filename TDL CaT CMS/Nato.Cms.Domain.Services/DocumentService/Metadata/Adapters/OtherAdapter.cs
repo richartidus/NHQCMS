@@ -70,9 +70,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             SetServerProperty("DocumentDate", date.ToString("s") + "Z");
         }
 
-        public void SetDocumentReferences(IEnumerable<Ac322DocumentReference> references)
+        public void SetDocumentReferences(Ac322Document documentWithReferences)
         {
-            SetServerProperty("DocumentReferences", FormattedReferences(references));
+            SetServerProperty("DocumentReferences", documentWithReferences.FormattedReferences());
         }
 
         public void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureHolder annexesEnclosures)
@@ -110,31 +110,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             _sharePointfile.ListItemAllFields.Update();
             _sharePointfile.Context.ExecuteQuery();
-        }
-
-        /// <summary>
-        /// Generates a formatted references string.
-        /// </summary>
-        /// <returns>Formatted references string.</returns>
-        private string FormattedReferences(IEnumerable<Ac322DocumentReference> references)
-        {
-            var returnValue = new StringBuilder();
-
-            references = references.OrderBy(reference => reference.Position);
-            foreach (var reference in references)
-            {
-                if (reference.Id != references.Last().Id)
-                {
-                    returnValue.AppendLine(reference.AttachedRevision.DocumentNumberForRevision);
-                }
-                else
-                {
-                    // This is the last reference, don't append a new line.
-                    returnValue.Append(reference.AttachedRevision.DocumentNumberForRevision);
-                }
-            }
-
-            return returnValue.ToString();
         }
     }
 }

@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 openXml => openXml.SilenceProcedure);
 
             SetMetadataProperty(
-                Ac322Document.References,
+                Ac322Document,
                 OpenXmlMetadataHandler,
                 openXml => openXml.DocumentReferences);
 
