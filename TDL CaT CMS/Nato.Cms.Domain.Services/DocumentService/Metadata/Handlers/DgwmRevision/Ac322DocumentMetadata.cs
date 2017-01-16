@@ -1,7 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision
 {
@@ -139,7 +138,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
         /// <summary>
         /// Gets or sets the DocumentEnclosureAnnex metadata of a document.
         /// </summary>
-        public Ac322AnnexEnclosureModel DocumentEnclosureAnnex
+        public Ac322Document DocumentEnclosureAnnex
         {
             get { throw new NotImplementedException(); }
             set { MetadataAdapter.SetDocumentAnnexesEnclosurse(value); }

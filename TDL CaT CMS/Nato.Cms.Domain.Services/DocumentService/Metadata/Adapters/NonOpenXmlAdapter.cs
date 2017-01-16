@@ -1,7 +1,6 @@
 ﻿using System;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
@@ -136,8 +135,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
-        /// <param name="annexesEnclosures">New value for the metadata.</param>
-        public void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureModel annexesEnclosures)
+        /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
+        public void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures)
         {
             throw new NotImplementedException();
         }

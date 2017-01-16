@@ -2,7 +2,6 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 {
@@ -81,7 +80,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 handler => handler.DocumentEnclosures);
 
             SetMetadataProperty(
-                new Ac322AnnexEnclosureModel(Ac322Document),
+                Ac322Document,
                 MetadataHandler,
                 handler => handler.DocumentEnclosureAnnex);
 

@@ -130,7 +130,6 @@
     <Compile Include="DocumentService\Metadata\Adapters\CommonOpenXmlAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\IMetadataAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\WordprocessingDocumentAdapter.cs" />
-    <Compile Include="DocumentService\Metadata\Handlers\DgwmRevision\Models\Ac322AnnexEnclosureModel.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\DocumentRevision\GeneralDocumentSync.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\BaseMetadata.cs" />

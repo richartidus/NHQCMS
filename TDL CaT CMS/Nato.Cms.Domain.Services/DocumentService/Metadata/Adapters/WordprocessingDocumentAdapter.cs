@@ -8,7 +8,6 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
@@ -65,21 +64,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
-        /// <param name="annexesEnclosures">New value for the metadata.</param>
-        public void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureModel annexesEnclosures)
+        /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
+        public void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures)
         {
-            throw new NotImplementedException();
+            SetServerProperty("DocumentAnnexes", documentWithAnnexesEnclosures.FormattedAnnexes());
+            SetServerProperty("DocumentEnclosures", documentWithAnnexesEnclosures.FormattedEnclosures());
 
-            //SetServerProperty("DocumentAnnexes", FormattedReferences(annexesEnclosures.Annexes));
-
-            SetContentControlBlockValue(
-                "AnnexesEnclosuresFormatted",
-                GenerateDocumentAnnexesEnclosuresBlock(annexesEnclosures));
-
-            //SetContentControlBlockValue(
-            //    Package,
-            //    "DocumentReferencesFormatted",
-            //    GenerateDocumentReferencesBlock(references));
+            SetContentControlBlockValue("AnnexesEnclosuresFormatted", GenerateDocumentAnnexesEnclosuresBlock(
+                documentWithAnnexesEnclosures.Annexes,
+                documentWithAnnexesEnclosures.Enclosures));
         }
 
         /// <summary>
@@ -282,16 +275,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Generates a formatted document annexes / enclosures block.
         /// </summary>
-        /// <param name="annexesEnclosures">Annexes and Enclosures to use in the block.</param>
+        /// <param name="annexes">Annexes to use in the block.</param>
+        /// <param name="enclosures">Enclosures to use in the block.</param>
         /// <returns>The formatted document annexes / enclosures block.</returns>
         private static SdtContentBlock GenerateDocumentAnnexesEnclosuresBlock(
-            Ac322AnnexEnclosureModel annexesEnclosures)
+            IEnumerable<Ac322DocumentAnnex> annexes,
+            IEnumerable<Ac322DocumentEnclosure> enclosures)
         {
             var contentBlock = new SdtContentBlock();
 
-            if (annexesEnclosures.Annexes.Any() || annexesEnclosures.Enclosures.Any())
+            if (annexes.Any() || enclosures.Any())
             {
-                foreach (var annex in annexesEnclosures.Annexes.OrderBy(annex => annex.Position))
+                foreach (var annex in annexes.OrderBy(annex => annex.Position))
                 {
                     contentBlock.AppendChild(
                         new Paragraph(
@@ -302,7 +297,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                                 new Text(annex.AttachedRevision.DocumentNumberForRevision))));
                 }
 
-                foreach (var enclosure in annexesEnclosures.Enclosures.OrderBy(enclosure => enclosure.Position))
+                foreach (var enclosure in enclosures.OrderBy(enclosure => enclosure.Position))
                 {
                     contentBlock.AppendChild(
                         new Paragraph(
@@ -317,21 +312,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
                             new Run(new Text(" ") { Space = SpaceProcessingModeValues.Preserve })));
 
-                if (annexesEnclosures.Annexes.Any())
+                if (annexes.Any())
                 {
-                    var annexLabel = annexesEnclosures.Annexes.Count() > 1 ? "Annexes" : "Annex";
+                    var annexLabel = annexes.Count() > 1 ? "Annexes" : "Annex";
 
                     contentBlock.AppendChild(new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text($"{annexesEnclosures.Annexes.Count()} {annexLabel}"))));
+                            new Run(new Text($"{annexes.Count()} {annexLabel}"))));
                 }
 
-                if (annexesEnclosures.Enclosures.Any())
+                if (enclosures.Any())
                 {
-                    var enclosureLabel = annexesEnclosures.Enclosures.Count() > 1 ? "Enclosures" : "Enclosure";
+                    var enclosureLabel = enclosures.Count() > 1 ? "Enclosures" : "Enclosure";
                     contentBlock.AppendChild(new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "AnnexesandEnclosures" }),
-                            new Run(new Text($"{annexesEnclosures.Enclosures.Count()} {enclosureLabel}"))));
+                            new Run(new Text($"{enclosures.Count()} {enclosureLabel}"))));
                 }
             }
             else

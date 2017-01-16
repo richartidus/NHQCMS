@@ -4,7 +4,6 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
@@ -86,8 +85,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
-        /// <param name="annexesEnclosures">New value for the metadata.</param>
-        public void SetDocumentAnnexesEnclosurse(Ac322AnnexEnclosureModel annexesEnclosures)
+        /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
+        public void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures)
         {
             throw new NotImplementedException();
         }
