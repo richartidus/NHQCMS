@@ -162,10 +162,26 @@
 
             if (paperAssociation.isAutomaticallyGenerated() === false)
             {
-                inputs.sequenceTitleInput.text("-IP" + inputs.sequenceNumberInput.val());
+                inputs.sequenceTitleInput.text(
+                    "-"
+                    + options.paperTypeAbbreviation
+                    + paperAssociation.leftPad(inputs.sequenceNumberInput.val(), 2));
             }
 
             inputs.documentNumberTitleSpan.text("-" + inputs.titleInput.val());
+        },
+
+        leftPad: function (number, targetLength) {
+            /// <summary>Pads a number to a specified length.</summary>
+            /// <param name="number" type="Number">Number to pad.</param>
+            /// <param name="targetLength" type="Number">Digits to pad to.</param>
+            /// <remarks>Based on http://stackoverflow.com/a/8043254 </remarks>
+
+            var output = number + '';
+            while (output.length < targetLength) {
+                output = '0' + output;
+            }
+            return output;
         }
     };
 }();

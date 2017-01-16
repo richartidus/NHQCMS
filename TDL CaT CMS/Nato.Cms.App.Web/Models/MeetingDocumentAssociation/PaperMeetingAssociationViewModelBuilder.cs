@@ -59,6 +59,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.AssociationDetails.Meetings = ConstructMeetingSelectList();
             viewModel.CreateTemplate = false;
             viewModel.PaperDocumentTypeId = PaperType.Id;
+            viewModel.PaperTypeAbbreviation = PaperType.PaperTypeAbbreviaton;
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
 

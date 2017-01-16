@@ -95,7 +95,8 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         paperAssociation.options = {
-            paperNumberUrl : "@Url.Action("GetPaperNumber", "MeetingDocumentAssociation")"
+            paperNumberUrl : "@Url.Action("GetPaperNumber", "MeetingDocumentAssociation")",
+            paperTypeAbbreviation: "@Model.PaperTypeAbbreviation"
         };
 
         paperAssociation.options.inputs = {
