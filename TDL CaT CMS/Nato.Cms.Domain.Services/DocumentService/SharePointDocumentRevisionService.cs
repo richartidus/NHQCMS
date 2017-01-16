@@ -18,7 +18,6 @@ using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.SharePoint.ContentTypes;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Nato.Cms.Domain.Models.File;
@@ -170,7 +169,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync(prioritizeCms);
-                sharePointFile.Context.ExecuteQuery();
                 sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException exception)
