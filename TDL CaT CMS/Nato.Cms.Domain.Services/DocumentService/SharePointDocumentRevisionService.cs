@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
                 var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
-                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync(prioritizeCms);
                 sharePointFile.Context.ExecuteQuery();
@@ -360,7 +360,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
                 var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
-                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync();
                 sharePointFile.SaveBinary(revisionStream);

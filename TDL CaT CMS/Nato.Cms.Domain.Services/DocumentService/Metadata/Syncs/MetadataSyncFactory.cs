@@ -19,19 +19,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         private readonly Revision _revision;
 
         /// <summary>
-        /// Adapter factory to get the correct metadata adapter.
+        /// Adapter to use to work with metadata.
         /// </summary>
-        private readonly AdapterFactory _adapterFactory;
+        private readonly IMetadataAdapter _metadataAdapter;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MetadataSyncFactory"/> class.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
-        /// <param name="adapterFactory">Adapter factory to get the correct metadata adapter.</param>
-        public MetadataSyncFactory(Revision revision, AdapterFactory adapterFactory)
+        /// <param name="metadataAdapter">Adapter to use to work with metadata.</param>
+        public MetadataSyncFactory(Revision revision, IMetadataAdapter metadataAdapter)
         {
             _revision = revision;
-            _adapterFactory = adapterFactory;
+            _metadataAdapter = metadataAdapter;
         }
 
         /// <summary>
@@ -41,15 +41,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         public IMetadataSync GetMetadataSync()
         {
             var metadataSync = default(IMetadataSync);
-            var adapter = _adapterFactory.GetAdapter();
 
             if (_revision.Document is CapabilityTeamDocument || _revision.Document is GeneralDocument)
             {
-                metadataSync = GetCapabilityTeamMetadataSync(adapter);
+                metadataSync = GetCapabilityTeamMetadataSync();
             }
             else if (_revision.Document is ImsDocument)
             {
-                metadataSync = GetImsMetadataSync(adapter);
+                metadataSync = GetImsMetadataSync();
             }
             else
             {
@@ -63,43 +62,43 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Gets the metadata sync for a IMS document.
         /// </summary>
         /// <returns>The correct metadata sync for the document in the factory.</returns>
-        private IMetadataSync GetImsMetadataSync(IMetadataAdapter metadataAdapter)
+        private IMetadataSync GetImsMetadataSync()
         {
             var imsMetadataSync = default(IMetadataSync);
 
             if (_revision.Document is Ac322Document)
             {
-                imsMetadataSync = GetAc322MetadataSync(metadataAdapter);
+                imsMetadataSync = GetAc322MetadataSync();
             }
             else if (_revision.Document is ImstamDocument)
             {
                 imsMetadataSync = new ImstamDocumentSync(
                     _revision,
-                    new ImstamDocumentMetadata(metadataAdapter));
+                    new ImstamDocumentMetadata(_metadataAdapter));
             }
             else if (_revision.Document is Nhqc3sDocument)
             {
                 imsMetadataSync = new Nhqc3sDocumentSync(
                     _revision,
-                    new Nhqc3sDocumentMetadata(metadataAdapter));
+                    new Nhqc3sDocumentMetadata(_metadataAdapter));
             }
             else if (_revision.Document is ImswmDocument)
             {
                 imsMetadataSync = new ImswmDocumentSync(
                     _revision,
-                    new ImswmDocumentMetadata(metadataAdapter));
+                    new ImswmDocumentMetadata(_metadataAdapter));
             }
             else if (_revision.Document is ImsmDocument)
             {
                 imsMetadataSync = new ImsmDocumentSync(
                     _revision,
-                    new ImsmDocumentMetadata(metadataAdapter));
+                    new ImsmDocumentMetadata(_metadataAdapter));
             }
             else if (_revision.Document is McmDocument)
             {
                 imsMetadataSync = new McmDocumentSync(
                     _revision,
-                    new McmDocumentMetadata(metadataAdapter));
+                    new McmDocumentMetadata(_metadataAdapter));
             }
             else
             {
@@ -114,7 +113,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Gets the metadata sync for an AC/322 document.
         /// </summary>
         /// <returns>The correct metadata sync for the document in the factory.</returns>
-        private IMetadataSync GetAc322MetadataSync(IMetadataAdapter metadataAdapter)
+        private IMetadataSync GetAc322MetadataSync()
         {
             var ac322MetadataSync = default(IMetadataSync);
 
@@ -128,13 +127,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             {
                 ac322MetadataSync = new ActionSheetSync(
                     _revision,
-                    new ActionSheetMetadata(metadataAdapter));
+                    new ActionSheetMetadata(_metadataAdapter));
             }
             else
             {
                 ac322MetadataSync = new Ac322DocumentSync(
                     _revision,
-                    new Ac322DocumentMetadata(metadataAdapter));
+                    new Ac322DocumentMetadata(_metadataAdapter));
             }
 
             return ac322MetadataSync;
@@ -144,7 +143,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// Gets the metadata sync for a CapabilityTeam document.
         /// </summary>
         /// <returns>The correct metadata sync for the document in the factory.</returns>
-        private IMetadataSync GetCapabilityTeamMetadataSync(IMetadataAdapter metadataAdapter)
+        private IMetadataSync GetCapabilityTeamMetadataSync()
         {
             var capabilityTeamMetadataSync = default(IMetadataSync);
 
@@ -152,20 +151,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             {
                 capabilityTeamMetadataSync = new ChangeProposalSync(
                     _revision,
-                    new ChangeProposalMetadata(metadataAdapter));
+                    new ChangeProposalMetadata(_metadataAdapter));
             }
             else if (_revision.Document is CapabilityTeamDocument)
             {
                 capabilityTeamMetadataSync = new DocumentRevisionSync
                     <DocumentRevisionMetadata>(
                     _revision,
-                    new DocumentRevisionMetadata(metadataAdapter));
+                    new DocumentRevisionMetadata(_metadataAdapter));
             }
             else if (_revision.Document is GeneralDocument)
             {
                 capabilityTeamMetadataSync = new GeneralDocumentSync(
                     _revision,
-                    new DocumentRevisionMetadata(metadataAdapter));
+                    new DocumentRevisionMetadata(_metadataAdapter));
             }
             else
             {

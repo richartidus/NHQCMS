@@ -97,7 +97,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             }
 
             var adapterFactory = new AdapterFactory(templateStream, null);
-            var metadataSyncFactory = new MetadataSyncFactory(_unpublishedRevision, adapterFactory);
+            var metadataSyncFactory = new MetadataSyncFactory(_unpublishedRevision, adapterFactory.GetAdapter());
             var metadataSync = metadataSyncFactory.GetMetadataSync();
             metadataSync.Sync();
 
