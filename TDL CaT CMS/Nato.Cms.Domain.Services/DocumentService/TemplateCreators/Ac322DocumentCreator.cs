@@ -46,10 +46,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             var wordProcessingDocument = WordprocessingDocument.Open(templateStream, true);
 
-            var metadataHandler = new Ac322DocumentSync(
-                m_unpublishedRevision,
-                new Ac322DocumentMetadata(new WordprocessingDocumentAdapter(wordProcessingDocument, _imsHeaderLogoService)));
-            metadataHandler.Sync();
+            var documentMetadata = new Ac322DocumentMetadata(
+                new WordprocessingDocumentAdapter(wordProcessingDocument, _imsHeaderLogoService));
+            var metadataSync = new Ac322DocumentSync(UnpublishedRevision, documentMetadata);
+            metadataSync.Sync();
 
             templateStream.Position = 0;
             return templateStream;

@@ -8,7 +8,8 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevision;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
@@ -93,13 +94,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
-                presentationDocument.Close();
-            }
 
-            var adapterFactory = new AdapterFactory(templateStream, null);
-            var metadataSyncFactory = new MetadataSyncFactory(_unpublishedRevision, adapterFactory.GetAdapter());
-            var metadataSync = metadataSyncFactory.GetMetadataSync();
-            metadataSync.Sync();
+                var documentMetadata = new DocumentRevisionMetadata(
+                    new PresentationDocumentAdapter(presentationDocument));
+                var metadataSync = new DocumentRevisionSync<DocumentRevisionMetadata>(
+                    _unpublishedRevision,
+                    documentMetadata);
+                metadataSync.Sync();
+            }
 
             templateStream.Position = 0;
             return templateStream;

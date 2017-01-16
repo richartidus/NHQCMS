@@ -11,21 +11,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// </summary>
     public class WordprocessingCreator : TemplateCreatorBase
     {
-        protected readonly Revision m_unpublishedRevision;
-
         /// <summary>
-        /// Get a new Document factory.
+        /// Initializes a new instance of the <see cref="WordprocessingCreator"/> class.
         /// </summary>
         /// <param name="sharePointContext">The SharePoint context to use in SharePoint operations.</param>
         /// <param name="sharePointContentTypeId">The Content Type of the document within SharePoint.</param>
+        /// <param name="unpublishedRevision">Revision to create a document for.</param>
         public WordprocessingCreator(
             ClientContext sharePointContext,
             string sharePointContentTypeId,
             Revision unpublishedRevision)
             : base(sharePointContext, sharePointContentTypeId)
         {
-            m_unpublishedRevision = unpublishedRevision;
+            UnpublishedRevision = unpublishedRevision;
         }
+
+        /// <summary>
+        /// Gets the revision to create a document for.
+        /// </summary>
+        protected Revision UnpublishedRevision { get; }
 
         /// <summary>
         /// Gets a stream containing a generated document as a Word document file.
@@ -36,7 +40,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var templateStream = GetTemplate();
 
             var adapterFactory = new AdapterFactory(templateStream, null);
-            var metadataSyncFactory = new MetadataSyncFactory(m_unpublishedRevision, adapterFactory.GetAdapter());
+            var metadataSyncFactory = new MetadataSyncFactory(UnpublishedRevision, adapterFactory.GetAdapter());
             var metadataSync = metadataSyncFactory.GetMetadataSync();
             metadataSync.Sync();
 
