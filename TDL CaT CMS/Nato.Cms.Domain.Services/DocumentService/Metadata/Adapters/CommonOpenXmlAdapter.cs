@@ -6,7 +6,6 @@ using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
-using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 {
