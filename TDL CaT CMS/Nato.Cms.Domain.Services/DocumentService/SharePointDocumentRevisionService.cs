@@ -645,43 +645,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
             switch (revision.Document.Type.Name)
             {
                 case DocumentTypeRepository.WorkingPaper:
-                    contentTypeId = DocumentRevisionContentTypeIds.WorkingPaperContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.WorkingPaper;
                     break;
                 case DocumentTypeRepository.InformationPaper:
-                    contentTypeId = DocumentRevisionContentTypeIds.InformationPaperContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.InformationPaper;
                     break;
                 case DocumentTypeRepository.CommentSheet:
-                    contentTypeId = DocumentRevisionContentTypeIds.CommentSheetContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.CommentSheet;
                     break;
                 case DocumentTypeRepository.GeneralDocument:
-                    contentTypeId = DocumentRevisionContentTypeIds.DocumentPaperContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.DocumentPaper;
                     break;
                 case DocumentTypeRepository.Presentation:
-                    contentTypeId = DocumentRevisionContentTypeIds.PresentationContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.Presentation;
                     break;
                 case DocumentTypeRepository.ChangeProposal:
-                    contentTypeId = DocumentRevisionContentTypeIds.ChangeProposalContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.ChangeProposal;
                     break;
                 case DocumentTypeRepository.Ac322Document:
-                    contentTypeId = DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.Ac322Document;
                     break;
                 case DocumentTypeRepository.ActionSheet:
-                    contentTypeId = DgwmRevisionContentTypeIds.ActionSheetContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.ActionSheet;
                     break;
                 case DocumentTypeRepository.McmDocument:
-                    contentTypeId = DgwmRevisionContentTypeIds.McmDocumentContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.McmDocument;
                     break;
                 case DocumentTypeRepository.ImswmDocument:
-                    contentTypeId = DgwmRevisionContentTypeIds.ImswmDocumentContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImswmDocument;
                     break;
                 case DocumentTypeRepository.ImsmDocument:
-                    contentTypeId = DgwmRevisionContentTypeIds.ImsmContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImsmDocument;
                     break;
                 case DocumentTypeRepository.Nhqc3sDocument:
-                    contentTypeId = DgwmRevisionContentTypeIds.Nhqc3SDocumentContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.Nhqc3sDocument;
                     break;
                 case DocumentTypeRepository.ImstamDocument:
-                    contentTypeId = DgwmRevisionContentTypeIds.ImstamDocumentContentTypeId;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImstamDocument;
                     break;
                 default:
                     throw new NotImplementedException("Document type is not implemented.");

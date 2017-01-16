@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             Revision revision,
             IGroupLogoService groupLogoService,
             User creatingUser)
-            : base(sharePointContext, DocumentRevisionContentTypeIds.PresentationContentTypeId)
+            : base(sharePointContext, DocumentRevisionContentTypeIds.Presentation)
         {
             _unpublishedRevision = revision;
             _groupLogoService = groupLogoService;

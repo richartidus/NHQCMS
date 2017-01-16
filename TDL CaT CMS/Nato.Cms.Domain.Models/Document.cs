@@ -211,22 +211,22 @@ namespace Nato.Cms.Domain.Models
                 switch (Type.Name)
                 {
                     case "Change Proposal":
-                        contentType = DocumentRevisionContentTypeIds.ChangeProposalContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.ChangeProposal;
                         break;
                     case "Information Paper":
-                        contentType = DocumentRevisionContentTypeIds.InformationPaperContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.InformationPaper;
                         break;
                     case "Working Paper":
-                        contentType = DocumentRevisionContentTypeIds.WorkingPaperContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.WorkingPaper;
                         break;
                     case "Comment Sheet":
-                        contentType = DocumentRevisionContentTypeIds.CommentSheetContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.CommentSheet;
                         break;
                     case "Document":
-                        contentType = DocumentRevisionContentTypeIds.DocumentPaperContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.DocumentPaper;
                         break;
                     case "Presentation":
-                        contentType = DocumentRevisionContentTypeIds.PresentationContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.Presentation;
                         break;
                     default:
                         throw new NotImplementedException(

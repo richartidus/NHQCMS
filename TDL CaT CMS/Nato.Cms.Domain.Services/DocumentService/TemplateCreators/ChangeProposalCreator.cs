@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="unpublishedRevision">Data to use when creating the Change Proposal.</param>
         public ChangeProposalCreator(ClientContext sharePointContext, Revision unpublishedRevision)
-            : base(sharePointContext, DocumentRevisionContentTypeIds.ChangeProposalContentTypeId, unpublishedRevision)
+            : base(sharePointContext, DocumentRevisionContentTypeIds.ChangeProposal, unpublishedRevision)
         {
         }
 

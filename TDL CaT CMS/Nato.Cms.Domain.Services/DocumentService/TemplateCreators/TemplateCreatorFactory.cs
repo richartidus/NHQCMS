@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 {
                     templateCreator = new Ac322DocumentCreator(
                         m_sharePointContext,
-                        DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId,
+                        DgwmRevisionContentTypeIds.Ac322Document,
                         m_unpublishedRevision,
                         m_imsHeaderLogoService);
                 }
