@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
     /// <summary>
     /// Factory to get the correct <see cref="IMetadataSync"/> for a document.
     /// </summary>
-    internal class MetadataSyncFactory
+    public class MetadataSyncFactory
     {
         /// <summary>
         /// The revision containing metadata to update.

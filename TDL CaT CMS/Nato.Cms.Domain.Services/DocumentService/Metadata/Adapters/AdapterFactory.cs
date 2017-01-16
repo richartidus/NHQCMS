@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
     /// <summary>
     /// Factory to get the correct <see cref="IMetadataAdapter"/> for a file.
     /// </summary>
-    internal class AdapterFactory
+    public class AdapterFactory
     {
         /// <summary>
         /// SharePoint file containing metadata to be updated.
