@@ -1,12 +1,11 @@
 ﻿using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.Models;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -16,11 +15,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     internal class Ac322DocumentCreator : WordprocessingCreator
     {
         /// <summary>
-        /// The header logo that will be used on the template.
-        /// </summary>
-        private readonly ImsHeaderLogo m_headerLogo;
-
-        /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
         private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
@@ -29,18 +23,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// Creates a new creator for AC/322 documents.
         /// </summary>
         /// <param name="sharePointContext">SharePoint context to use when working with SharePoint.</param>
-        /// <param name="documentModel">Document to use for metadata.</param>
         /// <param name="imsHeaderLogoService">Service to use for IMS header logos.</param>
         public Ac322DocumentCreator(
             ClientContext sharePointContext,
             string contentTypeId,
-            NewAc322Details documentModel,
             Revision unpublishedRevision,
             IImsHeaderLogoFileService imsHeaderLogoService)
             : base(sharePointContext, contentTypeId, unpublishedRevision)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
-            m_headerLogo = documentModel.ImsHeaderLogo;
         }
 
         /// <summary>

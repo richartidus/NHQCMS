@@ -767,7 +767,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 paperCreator = new Ac322DocumentCreator(
                     sharePointContext,
                     Ac322ContentType.CONTENT_TYPE_ID,
-                    details,
                     revision,
                     _imsHeaderLogoService);
             }
@@ -1050,7 +1049,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     paperCreator = new Ac322DocumentCreator(
                         sharePointContext,
                         Ac322ContentType.CONTENT_TYPE_ID,
-                        details,
                         revision,
                         _imsHeaderLogoService);
                 }

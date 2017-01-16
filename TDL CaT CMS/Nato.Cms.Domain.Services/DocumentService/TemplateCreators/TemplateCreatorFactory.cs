@@ -83,14 +83,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             }
             else if (m_documentModel is NewAc322Details)
             {
-                var ac322Model = m_documentModel as NewAc322Details;
-
                 if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
                 {
                     templateCreator = new Ac322DocumentCreator(
                         m_sharePointContext,
                         Ac322ContentType.CONTENT_TYPE_ID,
-                        ac322Model,
                         m_unpublishedRevision,
                         m_imsHeaderLogoService);
                 }
