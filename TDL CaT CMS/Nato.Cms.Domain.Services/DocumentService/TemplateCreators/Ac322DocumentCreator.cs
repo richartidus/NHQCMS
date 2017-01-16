@@ -17,12 +17,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Service to use when working with IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoFileService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
-        /// Creates a new creator for AC/322 documents.
+        /// Initializes a new instance of the <see cref="Ac322DocumentCreator"/> class.
         /// </summary>
         /// <param name="sharePointContext">SharePoint context to use when working with SharePoint.</param>
+        /// <param name="contentTypeId">ID of the content type to get the template from in SharePoint.</param>
+        /// <param name="unpublishedRevision">Revision to create a document for.</param>
         /// <param name="imsHeaderLogoService">Service to use for IMS header logos.</param>
         public Ac322DocumentCreator(
             ClientContext sharePointContext,
@@ -31,7 +33,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             IImsHeaderLogoFileService imsHeaderLogoService)
             : base(sharePointContext, contentTypeId, unpublishedRevision)
         {
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -44,10 +46,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             var wordProcessingDocument = WordprocessingDocument.Open(templateStream, true);
 
-            var openXmlMetadataHandler = new Ac322DocumentSync(
+            var metadataHandler = new Ac322DocumentSync(
                 m_unpublishedRevision,
-                new Ac322DocumentMetadata(new WordprocessingDocumentAdapter(wordProcessingDocument, m_imsHeaderLogoService)));
-            openXmlMetadataHandler.Sync();
+                new Ac322DocumentMetadata(new WordprocessingDocumentAdapter(wordProcessingDocument, _imsHeaderLogoService)));
+            metadataHandler.Sync();
 
             templateStream.Position = 0;
             return templateStream;
