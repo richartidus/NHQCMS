@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Linq;
-using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
@@ -142,12 +140,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             const string classificationReleasabilityShapeName = "Classification / Releasability";
 
-            var slideMaster = Package.GetSingleSlideMaster();
-
-            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
-                .Descendants<Run>().First().Text = new Text(GetClassification().ToUpper());
-            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
-                .Descendants<Run>().Last().Text = new Text(GetReleasability());
+            var classificationReleasabilityText = $"{GetClassification().ToUpper()}\n{GetReleasability()}";
+            Package.SetValueOfShapesByName(classificationReleasabilityShapeName, classificationReleasabilityText);
         }
     }
 }
