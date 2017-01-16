@@ -8,8 +8,8 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
@@ -43,11 +43,6 @@ namespace DocumentMigrationTool.SharePointHelpers
         private readonly ILogger m_logger;
 
         /// <summary>
-        /// Service to use when checking permissions.
-        /// </summary>
-        private readonly IPermissionChecker m_permissionChecker;
-
-        /// <summary>
         /// Unit of Work to use for repository access.
         /// </summary>
         private readonly UnitOfWork m_unitOfWork;
@@ -63,9 +58,6 @@ namespace DocumentMigrationTool.SharePointHelpers
             m_context = context;
             m_unitOfWork = unitOfWork;
             m_logger = logger;
-            m_permissionChecker = new PermissionChecker(
-                m_unitOfWork.GetRepository<GlobalPermission>(),
-                m_unitOfWork.GetRepository<AccountPermission>());
         }
 
         /// <summary>
@@ -262,8 +254,9 @@ namespace DocumentMigrationTool.SharePointHelpers
 
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, publishedFile, null);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                var metadataAdapterFactory = new AdapterFactory(publishedFile, stream, null);
+                var metadataSyncFactory = new MetadataSyncFactory(draftRevision, metadataAdapterFactory.GetAdapter());
+                var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync();
             }
             catch (MetadataSyncException exception)
