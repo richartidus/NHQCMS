@@ -66,23 +66,8 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposalContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaperSpreadsheetContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperSpreadsheetContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\Ac322SpreadsheetContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\ActionSheetContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\Nhqc3sDocumentSpreadsheetContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\Nhqc3sDocumentContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\McmDocumentContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\ImswmDocumentContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\ImstamDocumentContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\ImsmDocumentContentType.cs" />
-    <Compile Include="ContentTypes\DgwmTypes\Ac322ContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\GeneralDocumentContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaperContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\PresentationContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheetContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperContentType.cs" />
+    <Compile Include="ContentTypes\DgwmRevisionContentTypeIds.cs" />
+    <Compile Include="ContentTypes\DocumentRevisionContentTypeIds.cs" />
     <Compile Include="Exceptions\DocumentAlreadyExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />

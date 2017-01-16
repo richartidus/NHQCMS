@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision;
 using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using Text = DocumentFormat.OpenXml.Drawing.Text;
 using User = Nato.Cms.Domain.Models.User;
@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             Revision revision,
             IGroupLogoService groupLogoService,
             User creatingUser)
-            : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
+            : base(sharePointContext, DocumentRevisionContentTypeIds.PresentationContentTypeId)
         {
             _unpublishedRevision = revision;
             _groupLogoService = groupLogoService;

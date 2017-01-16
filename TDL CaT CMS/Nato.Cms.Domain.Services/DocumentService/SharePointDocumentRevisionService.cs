@@ -18,8 +18,7 @@ using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using User = Nato.Cms.Domain.Models.User;
@@ -646,43 +645,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
             switch (revision.Document.Type.Name)
             {
                 case DocumentTypeRepository.WorkingPaper:
-                    contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.WorkingPaperContentTypeId;
                     break;
                 case DocumentTypeRepository.InformationPaper:
-                    contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.InformationPaperContentTypeId;
                     break;
                 case DocumentTypeRepository.CommentSheet:
-                    contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.CommentSheetContentTypeId;
                     break;
                 case DocumentTypeRepository.GeneralDocument:
-                    contentTypeId = GeneralDocumentContentType.ContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.DocumentPaperContentTypeId;
                     break;
                 case DocumentTypeRepository.Presentation:
-                    contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.PresentationContentTypeId;
                     break;
                 case DocumentTypeRepository.ChangeProposal:
-                    contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.ChangeProposalContentTypeId;
                     break;
                 case DocumentTypeRepository.Ac322Document:
-                    contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId;
                     break;
                 case DocumentTypeRepository.ActionSheet:
-                    contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ActionSheetContentTypeId;
                     break;
                 case DocumentTypeRepository.McmDocument:
-                    contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.McmDocumentContentTypeId;
                     break;
                 case DocumentTypeRepository.ImswmDocument:
-                    contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImswmDocumentContentTypeId;
                     break;
                 case DocumentTypeRepository.ImsmDocument:
-                    contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImsmContentTypeId;
                     break;
                 case DocumentTypeRepository.Nhqc3sDocument:
-                    contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.Nhqc3SDocumentContentTypeId;
                     break;
                 case DocumentTypeRepository.ImstamDocument:
-                    contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImstamDocumentContentTypeId;
                     break;
                 default:
                     throw new NotImplementedException("Document type is not implemented.");

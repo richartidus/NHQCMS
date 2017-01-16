@@ -18,8 +18,7 @@ using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
 
@@ -92,10 +91,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var informationPaperType = GetRepository<PaperDocumentType>().GetInformationPaperType();
 
-            var targetContentType = InformationPaperContentType.CONTENT_TYPE_ID;
+            var targetContentType = DocumentRevisionContentTypeIds.InformationPaperContentTypeId;
             if (newDocumentDetails.TemplateType == TemplateType.Spreadsheet)
             {
-                targetContentType = InformationPaperSpreadsheetContentType.CONTENT_TYPE_ID;
+                targetContentType = DocumentRevisionContentTypeIds.InformationPaperSpreadsheet;
             }
 
             return GenerateNewPaper(informationPaperType, newDocumentDetails, sharePointContext, targetContentType);
@@ -109,7 +108,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the generated document.</returns>
         public int GenerateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
-            var targetContentType = GeneralDocumentContentType.ContentTypeId;
+            var targetContentType = DocumentRevisionContentTypeIds.DocumentPaperContentTypeId;
 
             return GenerateNewGeneralDocument(newDocumentDetails, sharePointContext, targetContentType);
         }
@@ -165,10 +164,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
 
-            var targetContentType = WorkingPaperContentType.CONTENT_TYPE_ID;
+            var targetContentType = DocumentRevisionContentTypeIds.WorkingPaperContentTypeId;
             if (newDocumentDetails.TemplateType == TemplateType.Spreadsheet)
             {
-                targetContentType = WorkingPaperSpreadsheetContentType.CONTENT_TYPE_ID;
+                targetContentType = DocumentRevisionContentTypeIds.WorkingPaperSpreadsheetContentTypeId;
             }
 
             return GenerateNewPaper(workingPaperType, newDocumentDetails, sharePointContext, targetContentType);
@@ -618,7 +617,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 classification,
                 releasability,
                 sharePointContext,
-                CommentSheetContentType.CONTENT_TYPE_ID);
+                DocumentRevisionContentTypeIds.CommentSheetContentTypeId);
         }
 
         /// <summary>
@@ -696,7 +695,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 classification,
                 releasability,
                 sharePointContext,
-                CommentSheetContentType.CONTENT_TYPE_ID);
+                DocumentRevisionContentTypeIds.CommentSheetContentTypeId);
         }
 
         /// <summary>
@@ -766,7 +765,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 paperCreator = new Ac322DocumentCreator(
                     sharePointContext,
-                    Ac322ContentType.CONTENT_TYPE_ID,
+                    DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId,
                     revision,
                     _imsHeaderLogoService);
             }
@@ -774,7 +773,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 paperCreator = new SpreadsheetCreator(
                     sharePointContext,
-                    Ac322SpreadsheetContentType.CONTENT_TYPE_ID,
+                    DgwmRevisionContentTypeIds.Ac322SpreadsheetContentTypeId,
                     revision);
             }
             else
@@ -920,7 +919,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var paperCreator = new WordprocessingCreator(
                 sharePointContext,
-                ImstamDocumentContentType.CONTENT_TYPE_ID,
+                DgwmRevisionContentTypeIds.ImstamDocumentContentTypeId,
                 revision);
 
             GetRepository<ImstamDocument>().Save(imstamDocument);
@@ -1041,14 +1040,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     paperCreator = new WordprocessingCreator(
                         sharePointContext,
-                        ActionSheetContentType.CONTENT_TYPE_ID,
+                        DgwmRevisionContentTypeIds.ActionSheetContentTypeId,
                         revision);
                 }
                 else
                 {
                     paperCreator = new Ac322DocumentCreator(
                         sharePointContext,
-                        Ac322ContentType.CONTENT_TYPE_ID,
+                        DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId,
                         revision,
                         _imsHeaderLogoService);
                 }
@@ -1095,10 +1094,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             switch (document.SubType)
             {
                 case Ac322DocumentSubType.ActionSheet:
-                    id = ActionSheetContentType.CONTENT_TYPE_ID;
+                    id = DgwmRevisionContentTypeIds.ActionSheetContentTypeId;
                     break;
                 default:
-                    id = Ac322ContentType.CONTENT_TYPE_ID;
+                    id = DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId;
                     break;
             }
 
@@ -1287,15 +1286,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (documentType.Id == GetRepository<ImsDocumentType>().GetMcmDocumentType().Id)
             {
-                contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                contentTypeId = DgwmRevisionContentTypeIds.McmDocumentContentTypeId;
             }
             else if (documentType.Id == GetRepository<ImsDocumentType>().GetImswmDocumentType().Id)
             {
-                contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                contentTypeId = DgwmRevisionContentTypeIds.ImswmDocumentContentTypeId;
             }
             else if (documentType.Id == GetRepository<ImsDocumentType>().GetImsmDocumentType().Id)
             {
-                contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                contentTypeId = DgwmRevisionContentTypeIds.ImsmContentTypeId;
             }
             else
             {
@@ -1368,14 +1367,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 paperCreator = new WordprocessingCreator(
                     sharePointContext,
-                    Nhqc3sDocumentContentType.CONTENT_TYPE_ID,
+                    DgwmRevisionContentTypeIds.Nhqc3SDocumentContentTypeId,
                     revision);
             }
             else if (details.TemplateType == TemplateType.Spreadsheet)
             {
                 paperCreator = new SpreadsheetCreator(
                     sharePointContext,
-                    Nhqc3sDocumentSpreadsheetContentType.CONTENT_TYPE_ID,
+                    DgwmRevisionContentTypeIds.Nhqc3SDocumentSpreadsheetContentTypeId,
                     revision);
             }
             else
@@ -1461,7 +1460,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 presentationType,
                 newDocumentDetails,
                 sharePointContext,
-                PresentationContentType.CONTENT_TYPE_ID);
+                DocumentRevisionContentTypeIds.PresentationContentTypeId);
         }
 
         /// <summary>

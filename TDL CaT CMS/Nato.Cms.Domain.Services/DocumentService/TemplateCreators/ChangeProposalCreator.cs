@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevision;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="unpublishedRevision">Data to use when creating the Change Proposal.</param>
         public ChangeProposalCreator(ClientContext sharePointContext, Revision unpublishedRevision)
-            : base(sharePointContext, ChangeProposalContentType.CONTENT_TYPE_ID, unpublishedRevision)
+            : base(sharePointContext, DocumentRevisionContentTypeIds.ChangeProposalContentTypeId, unpublishedRevision)
         {
         }
 

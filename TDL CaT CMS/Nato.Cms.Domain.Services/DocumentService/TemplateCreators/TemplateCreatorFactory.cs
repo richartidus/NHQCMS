@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 {
                     templateCreator = new Ac322DocumentCreator(
                         m_sharePointContext,
-                        Ac322ContentType.CONTENT_TYPE_ID,
+                        DgwmRevisionContentTypeIds.Ac322DocumentContentTypeId,
                         m_unpublishedRevision,
                         m_imsHeaderLogoService);
                 }
