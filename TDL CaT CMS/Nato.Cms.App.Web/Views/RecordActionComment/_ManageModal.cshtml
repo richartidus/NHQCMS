@@ -1,3 +1,35 @@
 ﻿<div class="modal-body">
-    <p>Manage modal contents</p>
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th style="width: 80px;">Position</th>
+            <th>Comment</th>
+            <th style="width: 285px;"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>1</td>
+            <td>This is a really long comment. Look how long it is. I should probably use some lorem ipsum instead of thinking of things to type here.</td>
+            <td class="text-right">
+                <div class="btn-group reorder-group">
+                    <button class="btn btn-default" disabled="disabled">
+                        <span class="glyphicon glyphicon-arrow-up"></span>
+                    </button>
+
+                    <button data-direction="down" class="btn btn-default reorder-btn">
+                        <span class="glyphicon glyphicon-arrow-down"></span>
+                    </button>
+                </div>
+
+                <button class="btn btn-default">Update</button>
+                <button class="btn btn-danger">Delete</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 </div>
