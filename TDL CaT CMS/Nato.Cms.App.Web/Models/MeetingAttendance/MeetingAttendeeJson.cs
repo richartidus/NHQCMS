@@ -133,11 +133,12 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         {
             var stringBuilder = new StringBuilder();
 
-            stringBuilder.AppendLine(user.Email);
+            stringBuilder.Append(user.Email);
 
             if (string.IsNullOrWhiteSpace(user.AdditionalEmail) == false)
             {
-                stringBuilder.AppendLine(user.AdditionalEmail);
+                stringBuilder.AppendLine();
+                stringBuilder.Append(user.AdditionalEmail);
             }
 
             return stringBuilder.ToString();

@@ -11,6 +11,11 @@ namespace Nato.Cms.App.Web.Models.Calendar
     public class CalendarEventJsonModel
     {
         /// <summary>
+        /// The Css class that is applied when the event is an all-day event.
+        /// </summary>
+        private const string AllDayEventCssClass = "all-day-event";
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CalendarEventJsonModel"/> class.
         /// </summary>
         /// <param name="calendarEvent">Calendar event to construct the view model from.</param>
@@ -61,6 +66,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public bool IsAllDay { get; set; }
 
         /// <summary>
+        /// Gets or sets a value of the css class for the event.
+        /// </summary>
+        [DataMember(Name = "className")]
+        public string CssClasses { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating the CSS background color value for an event.
         /// </summary>
         [DataMember(Name = "textColor")]
@@ -86,6 +97,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             // A day is added in the case of all day events. See https://fullcalendar.io/docs/event_data/Event_Object/.
             EndTime = calendarEvent.IsAllDay ? calendarEvent.EndTime.AddDays(1) : calendarEvent.EndTime;
             IsAllDay = calendarEvent.IsAllDay;
+            CssClasses = calendarEvent.IsAllDay ? AllDayEventCssClass : string.Empty;
             AssignColours(calendarEvent.EventType);
         }
 
