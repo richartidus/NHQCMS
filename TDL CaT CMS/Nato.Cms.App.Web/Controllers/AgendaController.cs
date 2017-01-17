@@ -966,7 +966,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Number = agendaActionItem.Number,
                 Description = agendaActionItem.Description,
                 Deadline = agendaActionItem.Deadline,
-                SilentProcedure = agendaActionItem.SilentProcedure,
+                SilenceProcedure = agendaActionItem.SilenceProcedure,
                 IncludeAllActionees = agendaActionItem.IncludeAllActionees
             };
 

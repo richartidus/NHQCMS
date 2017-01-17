@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             Assert.AreEqual(viewModel.Description, recordActionItem.Description);
             Assert.AreEqual(viewModel.Deadline, recordActionItem.Deadline);
-            Assert.AreEqual(viewModel.SilentProcedure, recordActionItem.SilentProcedure);
+            Assert.AreEqual(viewModel.SilenceProcedure, recordActionItem.SilenceProcedure);
         }
 
         /// <summary>
@@ -268,7 +268,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 Description = "Test Action",
                 Deadline = DateTimeOffset.UtcNow.AddDays(1),
                 Actionees = actioneesModel,
-                SilentProcedure = true
+                SilenceProcedure = true
             };
         }
 
