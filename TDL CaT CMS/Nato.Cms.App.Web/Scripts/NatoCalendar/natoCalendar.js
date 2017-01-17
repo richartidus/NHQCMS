@@ -16,6 +16,7 @@
             eventClick: function (event) {
                 options.eventClickCallback(event.id, event.eventScope);
             },
+            timeFormat: 'H:mm',
             defaultView: 'month',
             customButtons: {
                 todayBtn: {
