@@ -1,11 +1,13 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
     /// <summary>
     /// A comment for an item.
     /// </summary>
-    public abstract class BaseComment : DataStoreEntityBase
+    public abstract class BaseComment : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Comment"/>.
@@ -16,7 +18,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         /// Initializes a new instance of the <see cref="BaseComment"/> class.
         /// </summary>
         /// <param name="id">Database ID for the item.</param>
-        public BaseComment(int id = default(int))
+        protected BaseComment(int id = default(int))
             : base(id)
         {
         }
@@ -57,5 +59,15 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
                 _comment = value;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the position of the comment within the <see cref="RecordAction"/>.
+        /// </summary>
+        public int Position { get; set; }
+
+        /// <summary>
+        /// Gets the positional context (entity the comment belongs to).
+        /// </summary>
+        public abstract IDataStoreEntity PositionContext { get; }
     }
 }

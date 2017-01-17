@@ -39,5 +39,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// </summary>
         public AgendaItemElementState RecordActionItemState { get; set; }
             = AgendaItemElementState.Open;
+
+        /// <summary>
+        /// Gets the positional context (<see cref="RecordAction"/>) the comment belongs to.
+        /// </summary>
+        public override IDataStoreEntity PositionContext => RecordAction;
     }
 }
