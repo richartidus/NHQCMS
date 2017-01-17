@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         /// <summary>
         /// Seeds the database.
         /// </summary>
-        /// <param name="context">The databsae context to use.</param>
+        /// <param name="context">The database context to use.</param>
         protected override void Seed(CmsDbContext context)
         {
             // Add initial Military Services to DB.
