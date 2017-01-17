@@ -203,6 +203,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\RecordActionCommentController.cs" />
     <Compile Include="Controllers\DistributionListController.cs" />
     <Compile Include="Controllers\DocumentUpdateController.cs" />
     <Compile Include="Controllers\LogsController.cs" />
@@ -1231,6 +1232,7 @@
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
     <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
     <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
+    <Content Include="Views\RecordActionComment\_ManageModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

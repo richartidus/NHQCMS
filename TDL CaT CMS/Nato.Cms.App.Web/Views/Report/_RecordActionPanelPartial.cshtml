@@ -69,12 +69,13 @@ else
                             }
                         </div>
                         @Ajax.ModalLink(
-                            "Comment",
-                            "Add Action Comment",
-                            "CommentRecordActionModal",
-                            "Report",
+                            "Comments",
+                            "Manage Action Comments",
+                            "ManageModal",
+                            "RecordActionComment",
                             new { id = recordAction.Id },
-                            new { @class = "btn btn-default" })
+                            new { @class = "btn btn-default" },
+                            AjaxModalSize.Large)
                         @Ajax.ModalLink(
                             "Update",
                             "Update Action",
