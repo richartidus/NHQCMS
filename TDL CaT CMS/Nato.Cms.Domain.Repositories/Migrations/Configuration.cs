@@ -74,10 +74,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         /// </remarks>
         private static void UpdateUnsetCommentPositions(DbContext context)
         {
+            const int unsetPositionValue = 0;
+
             // Look for any comments with a Position of 0 and group by the entity they belong to.
             var unsetCommentContexts = context
                 .Set<RecordActionComment>()
-                .Where(comment => comment.Position == 0)
+                .Where(comment => comment.Position == unsetPositionValue)
                 .OrderBy(comment => comment.Id)
                 .ToList()
                 .GroupBy(comment => comment.PositionContext.Id);
