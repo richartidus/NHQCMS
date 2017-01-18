@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.RecordActionComments.ManageModal.ManageModalViewModel
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.RecordActionComments.ManageModal.ManageModalViewModel
 <div class="modal-body">
     <p>Editing comments for action: <strong>@Model.ActionDescription</strong></p>
 
@@ -29,8 +30,20 @@
 
                     @if (comment.IsEditable)
                     {
-                        <button class="btn btn-default">Update</button>
-                        <button class="btn btn-danger">Delete</button>
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Comment",
+                            "UpdateModal",
+                            "RecordActionComment",
+                            new { id = comment.Id },
+                            new { @class = "btn btn-default" })
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Comment",
+                            "DeleteModal",
+                            "RecordActionComment",
+                            new { id = comment.Id },
+                            new { @class = "btn btn-danger" })
                     }
                 </td>
             </tr>
@@ -40,6 +53,12 @@
 </div>
 
 <div class="modal-footer">
-    <button type="button" class="btn btn-primary">New Comment</button>
+    @Ajax.ModalLink(
+        "New Comment",
+        "New Comment",
+        "NewModal",
+        "RecordActionComment",
+        new { id = Model.ActionId },
+        new { @class = "btn btn-primary" })
     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 </div>
