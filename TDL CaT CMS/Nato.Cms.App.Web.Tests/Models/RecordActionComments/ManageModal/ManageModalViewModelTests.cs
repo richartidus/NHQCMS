@@ -33,6 +33,20 @@ namespace Nato.Cms.App.Web.Tests.Models.RecordActionComments.ManageModal
 
         /// <summary>
         /// Ensures the constructor of <see cref="ManageModalViewModel"/> correctly sets
+        /// <see cref="ManageModalViewModel.ActionId"/>.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_Valid_SetsActionId()
+        {
+            var recordAction = RecordActionModels.GetValidRecordAction();
+
+            var viewModel = new ManageModalViewModel(recordAction);
+
+            Assert.AreEqual(recordAction.Id, viewModel.ActionId);
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="ManageModalViewModel"/> correctly sets
         /// <see cref="ManageModalViewModel.ActionDescription"/>.
         /// </summary>
         [TestMethod]

@@ -21,9 +21,16 @@ namespace Nato.Cms.App.Web.Models.RecordActionComments.ManageModal
                 throw new ArgumentNullException(nameof(recordAction));
             }
 
+            ActionId = recordAction.Id;
             ActionDescription = recordAction.Description;
+
             Comments = recordAction.Comments.Select(comment => new CommentViewModel(comment));
         }
+
+        /// <summary>
+        /// Gets the ID of the action having it's comments managed.
+        /// </summary>
+        public int ActionId { get; }
 
         /// <summary>
         /// Gets the description of the action that is having it's comments managed.
