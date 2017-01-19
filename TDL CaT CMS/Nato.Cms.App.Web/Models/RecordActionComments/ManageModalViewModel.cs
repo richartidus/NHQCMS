@@ -24,7 +24,10 @@ namespace Nato.Cms.App.Web.Models.RecordActionComments.ManageModal
             ActionId = recordAction.Id;
             ActionDescription = recordAction.Description;
 
-            Comments = recordAction.Comments.Select(comment => new CommentViewModel(comment));
+            Comments = recordAction
+                .Comments
+                .Select(comment => new CommentViewModel(comment))
+                .OrderBy(viewModel => viewModel.Position);
         }
 
         /// <summary>

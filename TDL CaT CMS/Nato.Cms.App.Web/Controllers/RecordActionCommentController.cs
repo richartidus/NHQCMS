@@ -81,5 +81,24 @@ namespace Nato.Cms.App.Web.Controllers
 
             return ManageModal(actionId);
         }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="RecordActionComment"/> entities.
+        /// </summary>
+        /// <param name="commentAId">Id of the first <see cref="RecordActionComment"/> to swap.</param>
+        /// <param name="commentBId">Id of the second <see cref="RecordActionComment"/> to swap.</param>
+        /// <returns><see cref="ManageModal"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "commentAId", ResolverIdSource.RecordActionCommentId)]
+        public PartialViewResult SwapCommentPositions(int commentAId, int commentBId)
+        {
+            var commentA = _recordActionCommentService.Get(commentAId);
+            var commentB = _recordActionCommentService.Get(commentBId);
+
+            _recordActionCommentService.SwapPositions(commentA, commentB);
+
+            return ManageModal(commentA.RecordAction.Id);
+        }
     }
 }

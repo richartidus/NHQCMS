@@ -14,18 +14,36 @@
         <tbody>
         @foreach (var comment in Model.Comments)
         {
-            <tr>
+            <tr data-comment-id="@comment.Id">
                 <td>@comment.Position</td>
                 <td>@comment.Comment</td>
                 <td class="text-right">
                     <div class="btn-group reorder-group">
-                        <button class="btn btn-default" disabled="disabled">
-                            <span class="glyphicon glyphicon-arrow-up"></span>
-                        </button>
+                        @if (comment.Id == Model.Comments.First().Id)
+                        {
+                            <button class="btn btn-default" disabled="disabled">
+                                <span class="glyphicon glyphicon-arrow-up"></span>
+                            </button>
+                        }
+                        else
+                        {
+                            <button data-direction="up" class="btn btn-default reorder-btn">
+                                <span class="glyphicon glyphicon-arrow-up"></span>
+                            </button>
+                        }
 
-                        <button data-direction="down" class="btn btn-default reorder-btn">
-                            <span class="glyphicon glyphicon-arrow-down"></span>
-                        </button>
+                        @if (comment.Id == Model.Comments.Last().Id)
+                        {
+                            <button class="btn btn-default" disabled="disabled">
+                                <span class="glyphicon glyphicon-arrow-down"></span>
+                            </button>
+                        }
+                        else
+                        {
+                            <button data-direction="down" class="btn btn-default reorder-btn">
+                                <span class="glyphicon glyphicon-arrow-down"></span>
+                            </button>
+                        }
                     </div>
 
                     @if (comment.IsEditable)
@@ -63,3 +81,52 @@
         new { @class = "btn btn-primary" })
     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 </div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $('#ajaxModal .modal-body .reorder-btn').click(onCommentReorderButtonClick);
+    });
+
+    function disableManageCommentsButtons() {
+        /// <summary>Disables all buttons / links within the manage comments modal.</summary>
+
+        $('#ajaxModal .modal-body').find('a, :button, :input').attr('disabled', 'disabled');
+    }
+
+    function onCommentReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disableManageCommentsButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingActionRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingActionRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row the comment is being swapped with, based on the arrow that was clicked.
+        var swappingActionRow;
+        if (direction === 'up') {
+            swappingActionRow = movingActionRow.prev();
+        } else {
+            swappingActionRow = movingActionRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            commentAId: movingActionRow.data('commentId'),
+            commentBId: swappingActionRow.data('commentId')
+        };
+
+        // Begin the request to swap the actions. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapCommentPositions")", postData, function (response) {
+            $('#ajaxModalContent').html(response);
+        });
+    }
+</script>
