@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.RecordActionComments.ManageModal
             Id = comment.Id;
             Position = comment.Position;
             Comment = GetCommentDisplayText(comment);
-            IsEditable = comment.RecordActionItem == null;
+            IsEditable = comment.IsEditable;
         }
 
         /// <summary>
