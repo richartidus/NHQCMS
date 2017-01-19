@@ -1175,7 +1175,7 @@
     <Content Include="Views\ImsHeaderLogo\Archive.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Reinstate.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Update.cshtml" />
-    <Content Include="Views\RecordActionComment\_CommentRecordActionModal.cshtml" />
+    <Content Include="Views\RecordActionComment\_NewRecordActionCommentModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordActionModal.cshtml" />
     <Content Include="Views\Report\_NewRecordActionModal.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatusResponses.cshtml" />
@@ -1237,8 +1237,8 @@
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
     <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
     <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
-    <Content Include="Views\RecordActionComment\_ManageModal.cshtml" />
-    <Content Include="Views\RecordActionComment\_DeleteModal.cshtml" />
+    <Content Include="Views\RecordActionComment\_ManageRecordActionCommentModal.cshtml" />
+    <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

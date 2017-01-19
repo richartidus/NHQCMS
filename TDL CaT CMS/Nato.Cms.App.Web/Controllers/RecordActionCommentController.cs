@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult ManageModal(int id)
         {
             var viewModel = new ManageModalViewModel(_recordActionService.Get(id));
-            return PartialView("_ManageModal", viewModel);
+            return PartialView("_ManageRecordActionCommentModal", viewModel);
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult DeleteModal(int id)
         {
             var viewModel = new DeleteCommentModalViewModel(_recordActionCommentService.Get(id));
-            return PartialView("_DeleteModal", viewModel);
+            return PartialView("_DeleteRecordActionCommentModal", viewModel);
         }
 
         /// <summary>
@@ -114,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult CommentRecordActionModal(int id)
         {
             var viewModel = new CommentRecordActionViewModel(_recordActionService.Get(id));
-            return PartialView("_CommentRecordActionModal", viewModel);
+            return PartialView("_NewRecordActionCommentModal", viewModel);
         }
 
         /// <summary>
@@ -146,7 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_CommentRecordActionModal", viewModel);
+                result = PartialView("_NewRecordActionCommentModal", viewModel);
             }
 
             return result;
