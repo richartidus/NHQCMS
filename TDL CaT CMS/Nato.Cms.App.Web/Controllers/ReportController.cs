@@ -468,50 +468,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the modal contents for commenting on a <see cref="RecordAction"/>.
-        /// </summary>
-        /// <param name="id">ID of the <see cref="RecordAction"/> to comment on.</param>
-        /// <returns>Modal contents with form to comment on a <see cref="RecordAction"/>.</returns>
-        [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
-        public PartialViewResult CommentRecordActionModal(int id)
-        {
-            var viewModel = new CommentRecordActionViewModel(_recordActionService.Get(id));
-            return PartialView("_CommentRecordActionModal", viewModel);
-        }
-
-        /// <summary>
-        /// Processes a request to update an existing <see cref="RecordAction"/>.
-        /// </summary>
-        /// <param name="viewModel">Details of the action and comment.</param>
-        /// <returns>200 on success, 400 and form view on model error.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
-        public PartialViewResult CommentRecordActionModal(CommentRecordActionViewModel viewModel)
-        {
-            var result = default(PartialViewResult);
-            var actionToComment = _recordActionService.Get(viewModel.Id);
-
-            try
-            {
-                actionToComment.Comments.Add(new RecordActionComment { Comment = viewModel.Comment });
-                _recordActionService.Save(actionToComment);
-            }
-            catch (ModelInvalidException exception)
-            {
-                viewModel = new CommentRecordActionViewModel(actionToComment);
-                ModelState.AddModelErrors(exception.ModelErrors);
-
-                // Set HTTP response to Bad Request to allow handling on client side.
-                Response.StatusCode = 400;
-                result = PartialView("_CommentRecordActionModal", viewModel);
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Gets the modal contents for updating a <see cref="RecordAction"/>.
         /// </summary>
         /// <param name="id">ID of the <see cref="RecordAction"/> to update.</param>

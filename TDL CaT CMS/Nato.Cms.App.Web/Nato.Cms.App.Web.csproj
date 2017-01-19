@@ -1175,7 +1175,7 @@
     <Content Include="Views\ImsHeaderLogo\Archive.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Reinstate.cshtml" />
     <Content Include="Views\ImsHeaderLogo\Update.cshtml" />
-    <Content Include="Views\Report\_CommentRecordActionModal.cshtml" />
+    <Content Include="Views\RecordActionComment\_CommentRecordActionModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordActionModal.cshtml" />
     <Content Include="Views\Report\_NewRecordActionModal.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemStatusResponses.cshtml" />

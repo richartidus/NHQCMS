@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
@@ -8,6 +9,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     /// </summary>
     public class RecordAction : BaseAction
     {
+        /// <summary>
+        /// Value to use for the initial comment in the action.
+        /// </summary>
+        private const int StartingCommentPosition = 1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordAction"/> class.
         /// </summary>
@@ -73,5 +79,22 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Gets a value indicating whether item has been discussed.
         /// </summary>
         public bool Discussed => Status == DiscussionStatus.Discussed;
+
+        /// <summary>
+        /// Gets the next <see cref="RecordActionComment.Position"/> for a new comment being added to
+        /// <see cref="Comments"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="RecordActionComment"/> within this action.</returns>
+        public int GetNextActionPosition()
+        {
+            var nextCommentPosition = StartingCommentPosition;
+
+            if (Comments.Any())
+            {
+                nextCommentPosition = Comments.Max(comment => comment.Position) + 1;
+            }
+
+            return nextCommentPosition;
+        }
     }
 }
