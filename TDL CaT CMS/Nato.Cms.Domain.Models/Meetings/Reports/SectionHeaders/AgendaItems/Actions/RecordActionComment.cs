@@ -77,6 +77,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
+        /// Gets the <see cref="Meeting"/> the comment was raised at.
+        /// </summary>
+        public Meeting Meeting => RecordAction.Meeting;
+
+        /// <summary>
+        /// Gets a value indicating whether the comment can be edited.
+        /// </summary>
+        public bool IsEditable => RecordActionItem == null;
+
+        /// <summary>
         /// Gets or sets the position of the comment within the <see cref="RecordAction"/>.
         /// </summary>
         public int Position { get; set; }

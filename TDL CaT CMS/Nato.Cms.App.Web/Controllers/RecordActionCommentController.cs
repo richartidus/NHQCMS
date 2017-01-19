@@ -1,7 +1,7 @@
-﻿using System;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.RecordActionComments;
 using Nato.Cms.App.Web.Models.RecordActionComments.ManageModal;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -22,6 +22,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RecordActionService _recordActionService;
 
         /// <summary>
+        /// Service to use when working with <see cref="RecordActionComment"/> entities.
+        /// </summary>
+        private readonly RecordActionCommentService _recordActionCommentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RecordActionCommentController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -30,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _recordActionService = new RecordActionService(unitOfWork);
+            _recordActionCommentService = new RecordActionCommentService(unitOfWork);
         }
 
         /// <summary>
@@ -43,6 +49,37 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ManageModalViewModel(_recordActionService.Get(id));
             return PartialView("_ManageModal", viewModel);
+        }
+
+        /// <summary>
+        /// Gets a modal to delete a <see cref="RecordActionComment"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordActionComment"/> to delete.</param>
+        /// <returns>Modal confirmation to delete comment.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordActionCommentId)]
+        public PartialViewResult DeleteModal(int id)
+        {
+            var viewModel = new DeleteCommentModalViewModel(_recordActionCommentService.Get(id));
+            return PartialView("_DeleteModal", viewModel);
+        }
+
+        /// <summary>
+        /// Deletes a <see cref="RecordActionComment"/> from a modal.
+        /// </summary>
+        /// <param name="viewModel">Details of comment to delete.</param>
+        /// <returns><see cref="ManageModal"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordActionCommentId)]
+        public PartialViewResult DeleteModal(DeleteCommentModalViewModel viewModel)
+        {
+            var commentToDelete = _recordActionCommentService.Get(viewModel.Id);
+            var actionId = commentToDelete.RecordAction.Id;
+
+            _recordActionCommentService.Delete(commentToDelete);
+
+            return ManageModal(actionId);
         }
     }
 }
