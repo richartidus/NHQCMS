@@ -127,6 +127,7 @@
         // Begin the request to swap the actions. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapCommentPositions")", postData, function (response) {
             $('#ajaxModalContent').html(response);
+            getPreview();
         });
     }
 </script>
