@@ -1,9 +1,9 @@
 ﻿@using System.Linq
 @using Nato.Cms.Common
 @using Nato.Cms.Domain.Models
-@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 @using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 @using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions
 @model Nato.Cms.Domain.Models.Meetings.Reports.Record
 
 @helper PopulateGroupHeader(Group group)
@@ -42,7 +42,7 @@
     <span>@actionees</span>
 }
 
-@helper WriteComments(IEnumerable<BaseComment> comments)
+@helper WriteComments(IEnumerable<RecordActionComment> comments)
 {
     if (comments.Any())
     {
