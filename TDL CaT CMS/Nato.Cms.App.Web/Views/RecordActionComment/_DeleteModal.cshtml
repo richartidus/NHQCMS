@@ -1,0 +1,72 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.RecordActionComments.DeleteCommentModalViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "deleteCommentModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "ajaxModalHelpers.onBegin(xhr, \"Manage Comments\", \"modal-lg\")",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "ajaxModalHelpers.onFailure"
+    };
+}
+
+@using (Ajax.BeginForm("DeleteModal", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        <p>Are you sure you want to delete this comment?</p>
+
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary()
+        @Html.HiddenFor(model => model.Id)
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2" />
+                <col class="col-xs-6" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Comment)</td>
+                    <td>@Html.DisplayFor(item => item.Comment)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal-footer">
+        @Ajax.ModalLink(
+            "Cancel",
+            "Manage Comments",
+            "ManageModal",
+            "RecordActionComment",
+            new { id = Model.ActionId },
+            new { @class = "btn btn-default" },
+            AjaxModalSize.Large)
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </div>
+
+    <script type="text/javascript">
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax(response) {
+            /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+            $("#ajaxModal .modal-body").replaceWith(response);
+        }
+    </script>
+}

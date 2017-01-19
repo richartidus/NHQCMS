@@ -350,8 +350,10 @@
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
+    <Compile Include="Models\RecordActionComments\DeleteCommentModalViewModel.cs" />
     <Compile Include="Models\RecordActionComments\CommentViewModel.cs" />
     <Compile Include="Models\RecordActionComments\ManageModalViewModel.cs" />
+    <Compile Include="Models\RecordActionComments\NonEditableCommentException.cs" />
     <Compile Include="Models\ReferenceableRevisionQueryModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModel.cs" />
@@ -1236,6 +1238,7 @@
     <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
     <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
     <Content Include="Views\RecordActionComment\_ManageModal.cshtml" />
+    <Content Include="Views\RecordActionComment\_DeleteModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

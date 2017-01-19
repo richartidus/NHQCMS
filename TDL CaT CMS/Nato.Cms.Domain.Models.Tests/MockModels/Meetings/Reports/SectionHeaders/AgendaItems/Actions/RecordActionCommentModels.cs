@@ -18,7 +18,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             return new RecordActionComment(validId)
             {
                 Position = 1,
-                Comment = "Test comment."
+                Comment = "Test comment.",
+                RecordAction = RecordActionModels.GetValidRecordAction()
             };
         }
     }
