@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             var viewModel = new CommentRecordActionViewModel(action);
 
-            Assert.AreEqual(action.Id, viewModel.Id);
+            Assert.AreEqual(action.Id, viewModel.RecordActionId);
             Assert.AreEqual(action.Description, viewModel.Description);
         }
 

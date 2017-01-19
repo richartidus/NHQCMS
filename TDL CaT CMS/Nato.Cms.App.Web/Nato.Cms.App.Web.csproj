@@ -1239,6 +1239,7 @@
     <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
     <Content Include="Views\RecordActionComment\_ManageRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
+    <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

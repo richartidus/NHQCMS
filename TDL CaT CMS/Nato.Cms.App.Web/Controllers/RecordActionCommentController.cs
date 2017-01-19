@@ -124,10 +124,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>ManageModal on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, nameof(CommentRecordActionViewModel.RecordActionId), ResolverIdSource.BaseActionId)]
         public PartialViewResult CommentRecordActionModal(CommentRecordActionViewModel viewModel)
         {
-            var actionToComment = _recordActionService.Get(viewModel.Id);
+            var actionToComment = _recordActionService.Get(viewModel.RecordActionId);
             var result = ManageModal(actionToComment.Id);
 
             try
@@ -147,6 +147,50 @@ namespace Nato.Cms.App.Web.Controllers
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
                 result = PartialView("_NewRecordActionCommentModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating a <see cref="RecordActionComment"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordActionComment"/> to update.</param>
+        /// <returns>Modal contents with form to update a <see cref="RecordActionComment"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        public PartialViewResult UpdateCommentRecordActionModal(int id)
+        {
+            var viewModel = new CommentRecordActionViewModel(_recordActionCommentService.Get(id));
+            return PartialView("_UpdateRecordActionCommentModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordActionComment"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the comment.</param>
+        /// <returns>ManageModal on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordActionCommentId)]
+        public PartialViewResult UpdateCommentRecordActionModal(CommentRecordActionViewModel viewModel)
+        {
+            var commentToUpdate = _recordActionCommentService.Get(viewModel.Id);
+            var result = ManageModal(commentToUpdate.RecordAction.Id);
+
+            try
+            {
+                commentToUpdate.Comment = viewModel.Comment;
+                _recordActionCommentService.Save(commentToUpdate);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new CommentRecordActionViewModel(commentToUpdate);
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordActionCommentModal", viewModel);
             }
 
             return result;
