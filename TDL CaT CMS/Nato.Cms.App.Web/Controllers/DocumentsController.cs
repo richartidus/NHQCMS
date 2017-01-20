@@ -195,7 +195,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _documentsService.CheckUploadedFile(model.UploadedFile);
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
-                _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), model.CheckInMessage);
+                _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), "Checked in via the NATO CMS.");
                 UnitOfWork.GetRepository<Revision>().Save(documentCheckingIn.Draft);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);

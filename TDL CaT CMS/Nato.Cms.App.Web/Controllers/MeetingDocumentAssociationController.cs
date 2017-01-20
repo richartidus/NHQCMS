@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
@@ -10,6 +11,7 @@ using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -148,7 +150,9 @@ namespace Nato.Cms.App.Web.Controllers
             var json = new JsonContainer()
             {
                 Success = true,
-                Values = paperNumberGenerator.GetNumber()
+                Values = newNumberRequest.GetFullNumber
+                    ? paperNumberGenerator.GetNumber()
+                    : paperNumberGenerator.GetBaseNumber()
             };
 
             return Json(json, JsonRequestBehavior.AllowGet);
@@ -181,10 +185,14 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetOriginator(GetCurrentUser().GetParticipatingEntity())
                 .SetMultiDocumentGroup(existingMultiDocumentGroup);
 
+            var documentNumber = newNumberRequest.GetFullNumber
+                    ? changeProposalGenerator.GetNumber()
+                    : changeProposalGenerator.GetTemplatedNumber();
+
             var result = new JsonContainer()
             {
                 Success = true,
-                Values = $"{changeProposalGenerator.GetNumber()}-R0"
+                Values = $"{documentNumber}-R0"
             };
 
             return Json(result);
@@ -196,8 +204,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
-        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "AssociationDetails.MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("AssociationDetails.MeetingId", MeetingStatus.Closed)]
         [RequireInGroup("GroupId", ResolverIdSource.GroupId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociatePaper(PaperMeetingAssociationViewModel viewModel)
@@ -220,10 +228,12 @@ namespace Nato.Cms.App.Web.Controllers
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
                     .WithAuthor(GetCurrentUser())
-                    .WithMeetingId(viewModel.MeetingId.Value)
+                    .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithTitle(viewModel.Title)
                     .WithFile(viewModel.UploadedFile)
                     .WithPaperDocumentTypeId(viewModel.PaperDocumentTypeId)
+                    .WithAutoGenerateNumber(viewModel.AssociationDetails.AutoGenerateSequenceNumber)
+                    .WithSequenceNumber(viewModel.AssociationDetails.SelectedSequenceNumber)
                     .Build();
 
                 try
@@ -231,6 +241,10 @@ namespace Nato.Cms.App.Web.Controllers
                     var paper = service.AssociatePaperDocument(paperModel);
                     result = PartialView("_RedirectToDocumentPartial", paper.Id);
                     Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
                 catch (InvalidFileTypeException)
                 {
@@ -249,8 +263,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model for requesting the association of a Information Paper.</param>
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "MeetingId", ResolverIdSource.MeetingId)]
-        [RequireMeetingInState("MeetingId", MeetingStatus.Closed)]
+        [RequireInGroupWithPermission(Permission.DocumentsUploadLegacyDocuments, "AssociationDetails.MeetingId", ResolverIdSource.MeetingId)]
+        [RequireMeetingInState("AssociationDetails.MeetingId", MeetingStatus.Closed)]
         [RequireInGroup("ConfigurationItemId", ResolverIdSource.ConfigurationItemId)]
         [ValidateAntiForgeryToken]
         public ActionResult AssociateChangeProposal(ChangeProposalMeetingAssociationViewModel viewModel)
@@ -272,7 +286,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalModel = new ChangeProposalDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
-                    .WithMeetingId(viewModel.MeetingId.Value)
+                    .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithAuthor(GetCurrentUser())
                     .WithTitle(viewModel.Title)
                     .WithConfigurationItemId(viewModel.ConfigurationItemId)
@@ -282,6 +296,8 @@ namespace Nato.Cms.App.Web.Controllers
                     .WithMultiLinkId(viewModel.ExistingMultilinkId)
                     .WithChangeProposalType(viewModel.Type.Value)
                     .WithTargetEditionId(viewModel.ConfigurationItemEditionId)
+                    .WithAutoGenerateNumber(viewModel.AssociationDetails.AutoGenerateSequenceNumber)
+                    .WithSequenceNumber(viewModel.AssociationDetails.SelectedSequenceNumber)
                     .Build();
 
                 try
@@ -289,6 +305,10 @@ namespace Nato.Cms.App.Web.Controllers
                     var changeProposalId = service.AssociateChangeProposalDocument(changeProposalModel).Id;
                     result = PartialView("_RedirectToDocumentPartial", changeProposalId);
                     Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
                 catch (InvalidFileTypeException)
                 {

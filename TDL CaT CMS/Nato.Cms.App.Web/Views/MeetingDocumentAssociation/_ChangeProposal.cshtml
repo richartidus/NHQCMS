@@ -7,7 +7,7 @@
     }
     @using (Html.BeginForm("AssociateChangeProposal", "MeetingDocumentAssociation", FormMethod.Post, new { id = formId, enctype = "multipart/form-data", @class = "form-horizontal" }))
     {
-        @Html.ValidationSummary(true, "Unable to associate Change Proposal to meeting.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Unable to associate Change Proposal to meeting.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.GroupId)
@@ -102,10 +102,27 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.MeetingId, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.AssociationDetails.MeetingId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.MeetingId)
+                @Html.DropDownListFor(model => model.AssociationDetails.MeetingId, Model.AssociationDetails.Meetings, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AssociationDetails.MeetingId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.AssociationDetails.AutoGenerateSequenceNumber, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.AssociationDetails.AutoGenerateSequenceNumber, true, new { id = "automatic-option", @class = "auto-generate-number-option" })Automatic</label>
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.AssociationDetails.AutoGenerateSequenceNumber, false, new { id = "custom-option", @class = "auto-generate-number-option" })Custom Sequence Number</label>
+                @Html.ValidationMessageFor(model => model.AssociationDetails.AutoGenerateSequenceNumber)
+            </div>
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.AssociationDetails.SelectedSequenceNumber, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.TextBoxFor(model => model.AssociationDetails.SelectedSequenceNumber, new { @type = "number", min = "1", max = "999", @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AssociationDetails.SelectedSequenceNumber)
             </div>
         </div>
 
@@ -129,242 +146,226 @@
 
         <div class="form-group">
             <div class="col-sm-offset-3 col-sm-9">
-                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating...">Associate Document</button>
+                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Processing...">Associate Document</button>
             </div>
         </div>
     }
 </div>
 
-    @Scripts.Render("~/bundles/jqueryval")
-    <script src="~/Scripts/Helpers/inputHelpers.js"></script>
+@Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/sprintfjs")
+<script src="~/Scripts/Helpers/inputHelpers.js"></script>
 
-    @(Html.GetEnums<ChangeProposalType>())
-    @(Html.GetEnums<ChangeProposalExistingMultiLink>())
+@(Html.GetEnums<ChangeProposalType>())
+@(Html.GetEnums<ChangeProposalExistingMultiLink>())
 
-    <script type="text/javascript">
-        /// <field name="configurationItemEditionUrl" type="String">URL to retrieve Configuration Item Editions from.
-        var configurationItemEditionUrl = "@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")";
+<script type="text/javascript">
+    /// <field name="configurationItemEditionUrl" type="String">URL to retrieve Configuration Item Editions from.
+    var configurationItemEditionUrl = "@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")";
 
-        /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
-        var typeInput;
+    /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
+    var typeInput;
 
-        /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Link input element.</field>
-        var multiLinkInput;
+    /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Link input element.</field>
+    var multiLinkInput;
 
-        /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Link Number input element.</field>
-        var multiLinkNumberInput;
+    /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Link Number input element.</field>
+    var multiLinkNumberInput;
 
-        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-        var titleInput;
+    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+    var titleInput;
 
-        /// <field name="configurationItemInput" type="Object">jQuery object of the Configuration Item input element.</field>
-        var configurationItemInput;
+    /// <field name="configurationItemInput" type="Object">jQuery object of the Configuration Item input element.</field>
+    var configurationItemInput;
 
-        /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Configuration Item Edition input element.</field>
-        var configurationItemEditionInput;
+    /// <field name="configurationItemEditionInput" type="Object">jQuery object of the Configuration Item Edition input element.</field>
+    var configurationItemEditionInput;
 
-        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-        var releasabilityInput;
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
 
-        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-        var originatorsChoiceInput;
+    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+    var originatorsChoiceInput;
 
-        /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
-        var cirInput;
+    /// <field name="cirInput" type="Object">jQuery object of the CIR check box element.</field>
+    var cirInput;
 
-        /// <field name="nedInput" type="Object">jQuery object of the NED input element.</field>
-        var nedInput;
+    /// <field name="nedInput" type="Object">jQuery object of the NED input element.</field>
+    var nedInput;
 
-        /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the Document Number span element.</field>
-        var documentNumberSpan;
+    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the Document Number span element.</field>
+    var documentNumberSpan;
 
-        /// <field name="documentNumberAjaxRequest" type="Object">jQuery AJAX object used when getting document numbers.</field>
-        var documentNumberAjaxRequest = null;
+    /// <field name="documentNumberAjaxRequest" type="Object">jQuery AJAX object used when getting document numbers.</field>
+    var documentNumberAjaxRequest = null;
 
-        /// <field name="multiDocumentDetailsAjaxRequest" type="Object">jQuery AJAX object used when getting details for a multi document group.</field>
-        var multiDocumentDetailsAjaxRequest = null;
+    /// <field name="multiDocumentDetailsAjaxRequest" type="Object">jQuery AJAX object used when getting details for a multi document group.</field>
+    var multiDocumentDetailsAjaxRequest = null;
 
-        /// <field name="newCpForm" type="Object">jQuery object of the New Change Proposal form element.</field>
-        var newCpForm;
+    /// <field name="newCpForm" type="Object">jQuery object of the New Change Proposal form element.</field>
+    var newCpForm;
 
-        /// <field name="initialConfigurationItems" type="Array">Array of initial Configuration Item values. Used to restore the input after changes.</field>
-        var initialConfigurationItems = [];
+    /// <field name="initialConfigurationItems" type="Array">Array of initial Configuration Item values. Used to restore the input after changes.</field>
+    var initialConfigurationItems = [];
 
-        /// <field name="changeProposalDetailsHelper" type="Object">Object for interacting with the user interface.</field>
-        var changeProposalDetailsHelper;
+    /// <field name="changeProposalDetailsHelper" type="Object">Object for interacting with the user interface.</field>
+    var changeProposalDetailsHelper;
 
-        /// <field name="meetingInput" type="ObjecT">jQuery object of the id of the meeting.</field>
-        var meetingInput;
+    /// <field name="meetingInput" type="ObjecT">jQuery object of the id of the meeting.</field>
+    var meetingInput;
 
-        function assignInputsToGlobals() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+    /// <field name="sequenceNumberInput" type="Object">jQuery object of the input for entering a new sequence number.</field>
+    var sequenceNumberInput;
 
-            typeInput = $("#@Html.IdFor(model => model.Type)");
-            multiLinkInput = $("#@Html.IdFor(model => model.ExistingMultiLink)");
-            multiLinkNumberInput = $("#@Html.IdFor(model => model.ExistingMultilinkId)");
-            titleInput = $("#@Html.IdFor(model => model.Title)");
-            configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
-            configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
-            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-            cirInput = $("#@Html.IdFor(model => model.Cir)");
-            nedInput = $("#@Html.IdFor(model => model.Ned)");
-            documentNumberSpan = $("#DocumentNumber");
-            newCpForm = $("#new-cp-form");
-            meetingInput = $("#@Html.IdFor(model => model.MeetingId)");
+    /// <field name="sequenceGenerationTypeInput" type="Object">jQuery object of the input that selects the number generation type.</field>
+    var sequenceGenerationTypeInput;
+
+    /// <field name="sequenceTitleInput" type="Object">jQuery object of the input that shows the document number.</field>
+    var sequenceTitleInput;
+
+    /// <field name="documentTitleTemplate" type="String">The templated document number, for non-generated document numbers.</field>
+    var documentTitleTemplate;
+
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        typeInput = $("#@Html.IdFor(model => model.Type)");
+        multiLinkInput = $("#@Html.IdFor(model => model.ExistingMultiLink)");
+        multiLinkNumberInput = $("#@Html.IdFor(model => model.ExistingMultilinkId)");
+        titleInput = $("#@Html.IdFor(model => model.Title)");
+        configurationItemInput = $("#@Html.IdFor(model => model.ConfigurationItemId)");
+        configurationItemEditionInput = $("#@Html.IdFor(model => model.ConfigurationItemEditionId)");
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+        cirInput = $("#@Html.IdFor(model => model.Cir)");
+        nedInput = $("#@Html.IdFor(model => model.Ned)");
+        documentNumberSpan = $("#DocumentNumber");
+        newCpForm = $("#new-cp-form");
+        meetingInput = $("#@Html.IdFor(model => model.AssociationDetails.MeetingId)");
+        sequenceNumberInput = $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)");
+        sequenceGenerationTypeInput = $(".auto-generate-number-option");
+        sequenceTitleInput = $("#DocumentSequenceNumber");
+    }
+
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+        typeInput.change(onTypeChange);
+        multiLinkInput.change(onMultiLinkChange);
+        multiLinkNumberInput.change(onMultiLinkNumberChange);
+        releasabilityInput.change(onReleasabilityChange);
+        meetingInput.change(onMeetingChange);
+        configurationItemInput.change(onConfigurationItemChange);
+        newCpForm.submit(onFormSubmit);
+        sequenceGenerationTypeInput.change(onSequenceGenerationTypeInputChange);
+        sequenceNumberInput.bind("propertychange change click keyup input paste", updateManualDocumentNumber);
+    }
+
+    function onReleasabilityChange() {
+        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+            inputHelpers.showInput(originatorsChoiceInput, false);
+            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
+        } else {
+            inputHelpers.hideInput(originatorsChoiceInput);
+        }
+    }
+
+    function onMeetingChange() {
+        /// <summary>Updates the document number on the meeting input change.</summary>
+
+        updateDocumentNumber();
+    }
+
+    function onFormSubmit() {
+        /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
+
+        if (inputHelpers.formIsValid(newCpForm)) {
+            var submitButton = newCpForm.find(":submit");
+            submitButton.attr("disabled", "disabled").button("creating");
+        }
+    }
+
+    function onTypeChange() {
+        /// <summary>Updates required fields depending on selected type.</summary>
+
+        var selectedType = inputHelpers.getValueAsInt(typeInput);
+
+        if (selectedType === Enum.ChangeProposalType.MultiLink) {
+            inputHelpers.showAndRequireInput(multiLinkInput);
+        } else {
+            var inputsToHide = [multiLinkInput, multiLinkNumberInput];
+            inputHelpers.hideInputs(inputsToHide);
         }
 
-        function assignEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+        updateDocumentNumber();
+    }
 
-            $(typeInput).change(function() {
-                onTypeChange();
-            });
+    function onConfigurationItemChange() {
+        /// <summary>Event handler for when the Configuration Item value is changed.</summary>
 
-            $(multiLinkInput).change(function() {
-                onMultiLinkChange();
-            });
+        changeProposalDetailsHelper.onConfigurationItemChange();
+        updateDocumentNumber();
+    }
 
-            $(multiLinkNumberInput).change(function() {
-                onMultiLinkNumberChange();
-            });
+    function onMultiLinkChange() {
+        /// <summary>Updates required fields depending on selected multi link existence.</summary>
 
-            releasabilityInput.change(onReleasabilityChange);
+        var selectedMultiLink = inputHelpers.getValueAsInt(multiLinkInput);
 
-            meetingInput.change(onMeetingChange);
-
-            $(configurationItemInput).change(function() {
-                onConfigurationItemChange();
-            });
-
-            $(newCpForm).submit(function() {
-                onFormSubmit();
-            });
+        if (selectedMultiLink === Enum.ChangeProposalExistingMultiLink.Existing) {
+            inputHelpers.showAndRequireInput(multiLinkNumberInput);
+        } else {
+            inputHelpers.hideInput(multiLinkNumberInput);
         }
 
-        function onReleasabilityChange() {
-            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+        updateDocumentNumber();
+    }
 
-            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+    function onSequenceGenerationTypeInputChange() {
+        /// <summary>Show/Hide the Document number, depending on the user's selection.</summary>
 
-            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+        updateDocumentNumber();
+        inputHelpers.changeFormGroupVisibility(sequenceNumberInput, $(this).val() === "False");
+    }
 
-            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-                inputHelpers.showInput(originatorsChoiceInput, false);
-                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-            } else {
-                inputHelpers.hideInput(originatorsChoiceInput);
-            }
+    function onMultiLinkNumberChange() {
+        /// <summary>Updates required fields depending on selected multi link number.</summary>
+
+        if (multiDocumentDetailsAjaxRequest !== null) {
+            multiDocumentDetailsAjaxRequest.abort();
         }
 
-        function onMeetingChange() {
+        titleInput.val("");
 
-            updateDocumentNumber();
-        }
-
-        function onFormSubmit() {
-            /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
-
-            if (inputHelpers.formIsValid(newCpForm)) {
-                var submitButton = newCpForm.find(":submit");
-                submitButton.attr("disabled", "disabled").button("creating");
-            }
-        }
-
-        function onTypeChange() {
-            /// <summary>Updates required fields depending on selected type.</summary>
-
-            var selectedType = inputHelpers.getValueAsInt(typeInput);
-
-            if (selectedType === Enum.ChangeProposalType.MultiLink) {
-                inputHelpers.showAndRequireInput(multiLinkInput);
-            } else {
-                var inputsToHide = [multiLinkInput, multiLinkNumberInput];
-                inputHelpers.hideInputs(inputsToHide);
-            }
-
-            updateDocumentNumber();
-        }
-
-        function onConfigurationItemChange() {
-            /// <summary>Event handler for when the Configuration Item value is changed.</summary>
-
-            changeProposalDetailsHelper.onConfigurationItemChange();
-            updateDocumentNumber();
-        }
-
-        function onMultiLinkChange() {
-            /// <summary>Updates required fields depending on selected multi link existence.</summary>
-
-            var selectedMultiLink = inputHelpers.getValueAsInt(multiLinkInput);
-
-            if (selectedMultiLink === Enum.ChangeProposalExistingMultiLink.Existing) {
-                inputHelpers.showAndRequireInput(multiLinkNumberInput);
-            } else {
-                inputHelpers.hideInput(multiLinkNumberInput);
-            }
-
-            updateDocumentNumber();
-        }
-
-        function onMultiLinkNumberChange() {
-            /// <summary>Updates required fields depending on selected multi link number.</summary>
-
-            if (multiDocumentDetailsAjaxRequest !== null) {
-                multiDocumentDetailsAjaxRequest.abort();
-            }
-
-            titleInput.val("");
-
-            multiDocumentDetailsAjaxRequest = $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
-                {
-                    data: JSON.stringify({ id: multiLinkNumberInput.val() }),
-                    contentType: "application/json",
-                    method: "POST"
-                })
-                .done(function(response) {
-                    if (response.Success === true) {
-                        if (titleInput.val() === "") {
-                            titleInput.val(response.Values.LatestTitle);
-                        }
-
-                        restoreConfigurationItemsWithoutId(response.Values.ExistingConfigurationItems);
+        multiDocumentDetailsAjaxRequest = $.ajax("@Url.Action("GetMultiDocumentGroupDetails", "DocumentGeneration")",
+            {
+                data: JSON.stringify({ id: multiLinkNumberInput.val() }),
+                contentType: "application/json",
+                method: "POST"
+            })
+            .done(function(response) {
+                if (response.Success === true) {
+                    if (titleInput.val() === "") {
+                        titleInput.val(response.Values.LatestTitle);
                     }
-                });
 
-            updateDocumentNumber();
-        }
-
-        function initDatepicker() {
-            /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
-
-            $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
-
-            //Disables client-side validation because our jquery.validate.js only supports US date formats.
-            $(".datepicker").rules("remove", "date");
-        }
-
-        function updateDocumentNumber() {
-            /// <summary>Updates the document number element.</summary>
-
-            //Only try if both the type and configuration item fields have been selected.
-            if (typeInput.val() === "" || configurationItemInput.val() === "" || meetingInput.val() === "") {
-                documentNumberSpan.empty();
-                return;
-            }
-
-            if (inputHelpers.getValueAsInt(typeInput) === Enum.ChangeProposalType.MultiLink) {
-                if (multiLinkInput.val() === "") {
-                    documentNumberSpan.empty();
-                    return;
+                    restoreConfigurationItemsWithoutId(response.Values.ExistingConfigurationItems);
                 }
+            });
 
-                if (inputHelpers.getValueAsInt(multiLinkInput) === Enum.ChangeProposalExistingMultiLink.Existing
-                    && multiLinkNumberInput.val() === "") {
-                    documentNumberSpan.empty();
-                    return;
-                }
-            }
+        updateDocumentNumber();
+    }
+
+    function updateDocumentNumber() {
+        /// <summary>Updates the document number element.</summary>
+
+        if (canRequestNumber()) {
 
             documentNumberSpan.text("Loading...");
 
@@ -376,7 +377,8 @@
                 Type: typeInput.val(),
                 ConfigurationItemId: configurationItemInput.val(),
                 MultiLinkId: multiLinkNumberInput.val(),
-                MeetingId: meetingInput.val()
+                MeetingId: meetingInput.val(),
+                GetFullNumber: isAutomaticallyGenerated()
             };
 
             documentNumberAjaxRequest = $.ajax("@Url.Action("GetChangeProposalNumber", "MeetingDocumentAssociation")",
@@ -388,64 +390,131 @@
                 .done(function(response) {
                     if (response.Success === true) {
                         documentNumberSpan.text(response.Values);
+                        if (isAutomaticallyGenerated() === false){
+                            documentTitleTemplate = response.Values;
+                            updateManualDocumentNumber();
+                        }
                     } else {
                         alert(response.ErrorMessage);
                     }
                     documentNumberAjaxRequest = null;
                 });
+        } else {
+            documentNumberSpan.empty();
+            documentTitleTemplate = null;
+        }
+    }
+
+    function canRequestNumber(){
+        /// <summary>Returns a value as to whether the user can request the document number.</summary>
+        /// <returns type="Boolean">Boolean value as to whether the user can request the document number.</returns>
+
+        var canRequestNumber = true;
+
+        //Only try if both the type and configuration item fields have been selected.
+        if (typeInput.val() === "" || configurationItemInput.val() === "" || meetingInput.val() === "") {
+            canRequestNumber = false;
         }
 
-        function restoreConfigurationItemsWithoutId(idValuesToRemove) {
-            /// <summary>Restores the initial Configuration Items input and removes any passed IDs.</summary>
-            /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
+        if (inputHelpers.getValueAsInt(typeInput) === Enum.ChangeProposalType.MultiLink) {
+            if (multiLinkInput.val() === "") {
+                canRequestNumber = false;
+            }
 
-            configurationItemInput.empty();
-            configurationItemInput.append($("<option/>"));
-
-            $.each(initialConfigurationItems, function(index, initialItem) {
-                if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
-                    configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
-                }
-            });
+            if (inputHelpers.getValueAsInt(multiLinkInput) === Enum.ChangeProposalExistingMultiLink.Existing
+                && multiLinkNumberInput.val() === "") {
+                canRequestNumber = false;
+            }
         }
 
-        function storeConfigurationItemList() {
-            /// <summary>Stores the values of the Configuration Item input to the global variable.</summary>
+        return canRequestNumber;
+    }
 
-            configurationItemInput.children("option").each(function() {
-                var itemId = inputHelpers.getValueAsInt($(this));
-                if (!isNaN(itemId)) {
-                    initialConfigurationItems.push({
-                        id: itemId,
-                        name: $(this).text()
-                    });
-                }
-            });
+    function updateManualDocumentNumber(){
+        /// <summary>Update the document number using the template provided.</summary>
+        /// <remarks>If the sequence number entered is empty, the document number is removed.</remarks>
+
+        if (documentTitleTemplate) {
+            var documentNumber = sprintf(documentTitleTemplate, sequenceNumberInput.val())
+            documentNumberSpan.text(documentNumber);
         }
+    }
 
-        $(document).ready(function() {
-            /// <summary>Initialise the page once the DOM is ready.</summary>
+    function restoreConfigurationItemsWithoutId(idValuesToRemove) {
+        /// <summary>Restores the initial Configuration Items input and removes any passed IDs.</summary>
+        /// <param name="idValuesToRemove" type="Array">Array of IDs to remove from the Configuration Items.</param>
 
-            $("#@formId").ajaxForm(
-                {
-                    beforeSubmit: onBeginFormAjax,
-                    success: onSuccessFormAjax,
-                    error: onErrorFormAjax
+        configurationItemInput.empty();
+        configurationItemInput.append($("<option/>"));
+
+        $.each(initialConfigurationItems, function(index, initialItem) {
+            if ($.inArray(initialItem.id, idValuesToRemove) === -1) {
+                configurationItemInput.append($("<option/>").attr("value", initialItem.id).text(initialItem.name));
+            }
+        });
+    }
+
+    function storeConfigurationItemList() {
+        /// <summary>Stores the values of the Configuration Item input to the global variable.</summary>
+
+        configurationItemInput.children("option").each(function() {
+            var itemId = inputHelpers.getValueAsInt($(this));
+            if (!isNaN(itemId)) {
+                initialConfigurationItems.push({
+                    id: itemId,
+                    name: $(this).text()
                 });
-
-            assignInputsToGlobals();
-            changeProposalDetailsHelper = changeProposalDetails(
-        {
-            cirInput: cirInput,
-            nedInput : nedInput,
-            configurationItemInput : configurationItemInput,
-            configurationItemEditionInput: configurationItemEditionInput,
-            configurationItemEditionUrl : configurationItemEditionUrl
+            }
         });
-            storeConfigurationItemList();
-            assignEventHandlers();
-            initDatepicker();
+    }
 
-            updateDocumentNumber();
-        });
-    </script>
+    function isAutomaticallyGenerated() {
+        /// <summary>Return a value indicating whether the sequence number is automatically generated.</summary>
+        /// <returns type="boolean">Value indicating whether the sequence number is automatically generated.</returns>
+
+        return $("#automatic-option").prop("checked") === true;
+    }
+
+    function setGenerationType() {
+        /// <summary>Sets the type of generation.</summary>
+
+        inputHelpers.changeFormGroupVisibility(sequenceNumberInput, isAutomaticallyGenerated() === false);
+    }
+
+    function initDatepicker() {
+        /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
+
+        $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
+
+        //Disables client-side validation because our jquery.validate.js only supports US date formats.
+        $(".datepicker").rules("remove", "date");
+    }
+
+    $(document).ready(function() {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        $("#@formId").ajaxForm(
+            {
+                beforeSubmit: onBeginFormAjax,
+                success: onSuccessFormAjax,
+                error: onErrorFormAjax
+            });
+
+        assignInputsToGlobals();
+        setGenerationType();
+        changeProposalDetailsHelper = changeProposalDetails(
+    {
+        cirInput: cirInput,
+        nedInput : nedInput,
+        configurationItemInput : configurationItemInput,
+        configurationItemEditionInput: configurationItemEditionInput,
+        configurationItemEditionUrl : configurationItemEditionUrl
+    });
+        storeConfigurationItemList();
+        assignEventHandlers();
+        initDatepicker();
+
+        updateDocumentNumber();
+    });
+
+</script>
