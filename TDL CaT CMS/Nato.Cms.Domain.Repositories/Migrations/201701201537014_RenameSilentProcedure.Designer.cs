@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201701170949125_RenameSilentProcedure"; }
+            get { return "201701201537014_RenameSilentProcedure"; }
         }
         
         string IMigrationMetadata.Source

@@ -101,9 +101,9 @@
     <Compile Include="Migrations\201701171321177_AddPositionToComments.Designer.cs">
       <DependentUpon>201701171321177_AddPositionToComments.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201701170949125_RenameSilentProcedure.cs" />
-    <Compile Include="Migrations\201701170949125_RenameSilentProcedure.Designer.cs">
-      <DependentUpon>201701170949125_RenameSilentProcedure.cs</DependentUpon>
+    <Compile Include="Migrations\201701201537014_RenameSilentProcedure.cs" />
+    <Compile Include="Migrations\201701201537014_RenameSilentProcedure.Designer.cs">
+      <DependentUpon>201701201537014_RenameSilentProcedure.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -227,8 +227,8 @@
     <EmbeddedResource Include="Migrations\201701171321177_AddPositionToComments.resx">
       <DependentUpon>201701171321177_AddPositionToComments.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201701170949125_RenameSilentProcedure.resx">
-      <DependentUpon>201701170949125_RenameSilentProcedure.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201701201537014_RenameSilentProcedure.resx">
+      <DependentUpon>201701201537014_RenameSilentProcedure.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
