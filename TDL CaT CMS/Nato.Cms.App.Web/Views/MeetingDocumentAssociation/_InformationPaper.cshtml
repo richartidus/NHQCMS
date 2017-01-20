@@ -5,7 +5,7 @@
     }
     @using (Html.BeginForm("AssociatePaper", "MeetingDocumentAssociation", FormMethod.Post, new { id = formId, enctype = "multipart/form-data", @class = "form-horizontal" }))
     {
-        @Html.ValidationSummary(true, "Unable to associate Information Paper to meeting.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Unable to associate Information Paper to meeting.", new { @class = "alert alert-danger" }, "strong")
 
         { Html.RenderPartial("_PaperDetails", Model); }
     }
