@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
                 actionToComment.Comments.Add(new RecordActionComment
                 {
                     Comment = viewModel.Comment,
-                    Position = actionToComment.GetNextActionPosition()
+                    Position = actionToComment.GetNextCommentPosition()
                 });
                 _recordActionService.Save(actionToComment);
             }

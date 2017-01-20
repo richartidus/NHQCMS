@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <see cref="Comments"/>.
         /// </summary>
         /// <returns>Number to use for a new <see cref="RecordActionComment"/> within this action.</returns>
-        public int GetNextActionPosition()
+        public int GetNextCommentPosition()
         {
             var nextCommentPosition = StartingCommentPosition;
 
