@@ -158,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="RecordActionComment"/> to update.</param>
         /// <returns>Modal contents with form to update a <see cref="RecordActionComment"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordActionCommentId)]
         public PartialViewResult UpdateCommentRecordActionModal(int id)
         {
             var viewModel = new CommentRecordActionViewModel(_recordActionCommentService.Get(id));
