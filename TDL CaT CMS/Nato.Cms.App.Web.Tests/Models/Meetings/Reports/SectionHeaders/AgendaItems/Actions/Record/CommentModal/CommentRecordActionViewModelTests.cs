@@ -32,11 +32,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="RecordAction"/>.
         /// </summary>
         [TestMethod]
-        public void Constructor_Null_Throws()
+        public void Constructor_NullRecordAction_Throws()
         {
             try
             {
-                new CommentRecordActionViewModel(null);
+                new CommentRecordActionViewModel((RecordAction)null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
