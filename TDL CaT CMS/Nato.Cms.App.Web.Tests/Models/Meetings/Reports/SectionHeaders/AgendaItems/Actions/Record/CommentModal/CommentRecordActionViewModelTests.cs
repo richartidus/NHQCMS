@@ -44,5 +44,23 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 Assert.AreEqual("actionToComment", exception.ParamName);
             }
         }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="CommentRecordActionViewModel"/> throws if provided a null
+        /// <see cref="RecordActionComment"/>.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullRecordActionComment_Throws()
+        {
+            try
+            {
+                new CommentRecordActionViewModel((RecordActionComment)null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("commentToUpdate", exception.ParamName);
+            }
+        }
     }
 }
