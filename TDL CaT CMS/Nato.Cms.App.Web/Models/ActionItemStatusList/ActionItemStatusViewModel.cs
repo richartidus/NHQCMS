@@ -56,9 +56,9 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         public DateTimeOffset Deadline { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the item is under a silent procedure.
+        /// Gets or sets a value indicating whether the item is under a silence procedure.
         /// </summary>
-        public bool SilentProcedure { get; set; }
+        public bool SilenceProcedure { get; set; }
 
         /// <summary>
         /// Gets or sets a list of <see cref="Meeting"/> entities that have received responses to the <see cref="BaseActionItem"/>.

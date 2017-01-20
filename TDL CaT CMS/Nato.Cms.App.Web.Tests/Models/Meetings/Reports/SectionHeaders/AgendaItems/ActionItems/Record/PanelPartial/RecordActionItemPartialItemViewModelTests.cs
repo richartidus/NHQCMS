@@ -92,17 +92,17 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures the constructor of <see cref="RecordActionItemPartialItemViewModel"/> correctly sets the
-        /// <see cref="RecordActionItemPartialItemViewModel.SilentProcedure"/> property.
+        /// <see cref="RecordActionItemPartialItemViewModel.SilenceProcedure"/> property.
         /// </summary>
         [TestMethod]
-        public void Constructor_ValidRecordActionItem_SetsSilentProcedure()
+        public void Constructor_ValidRecordActionItem_SetsSilenceProcedure()
         {
             var validRecordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedSilentProcedure = validRecordActionItem.SilentProcedure;
+            var expectedSilenceProcedure = validRecordActionItem.SilenceProcedure;
 
             var viewModel = new RecordActionItemPartialItemViewModel(validRecordActionItem);
 
-            Assert.AreEqual(expectedSilentProcedure, viewModel.SilentProcedure);
+            Assert.AreEqual(expectedSilenceProcedure, viewModel.SilenceProcedure);
         }
     }
 }

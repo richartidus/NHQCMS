@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             FormattedNumber = agendaActionItem.FormattedNumber;
             Description = agendaActionItem.Description;
             Deadline = agendaActionItem.Deadline;
-            SilentProcedure = agendaActionItem.SilentProcedure;
+            SilenceProcedure = agendaActionItem.SilenceProcedure;
         }
 
         /// <summary>
@@ -53,9 +53,9 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         public DateTimeOffset Deadline { get; private set; }
 
         /// <summary>
-        /// Gets a value indicating whether the item is under a silent procedure.
+        /// Gets a value indicating whether the item is under a silence procedure.
         /// </summary>
-        [DisplayName("Silent Procedure")]
-        public bool SilentProcedure { get; private set; }
+        [DisplayName("Silence Procedure")]
+        public bool SilenceProcedure { get; private set; }
     }
 }

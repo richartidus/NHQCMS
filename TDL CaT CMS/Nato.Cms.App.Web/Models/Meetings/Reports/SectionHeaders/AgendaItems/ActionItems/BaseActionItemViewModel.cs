@@ -30,10 +30,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             = new Editors.ActioneeList.ActioneeViewModel();
 
         /// <summary>
-        /// Gets or sets a value indicating whether the item is a silent procedure.
+        /// Gets or sets a value indicating whether the item is a silence procedure.
         /// </summary>
         [Required]
-        [DisplayName("Silent Procedure")]
-        public bool SilentProcedure { get; set; }
+        [DisplayName("Silence Procedure")]
+        public bool SilenceProcedure { get; set; }
     }
 }

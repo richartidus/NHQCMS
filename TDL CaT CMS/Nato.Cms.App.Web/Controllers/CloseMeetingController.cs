@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Number = recordActionItem.Number,
                 Description = recordActionItem.Description,
                 Deadline = recordActionItem.Deadline,
-                SilentProcedure = recordActionItem.SilentProcedure,
+                SilenceProcedure = recordActionItem.SilenceProcedure,
                 IncludeAllActionees = recordActionItem.IncludeAllActionees
             };
 
