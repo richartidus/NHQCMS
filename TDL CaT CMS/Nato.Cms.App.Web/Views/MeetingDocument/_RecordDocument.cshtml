@@ -189,7 +189,7 @@
                             {
                                 <p>The @Model.Meeting.Group.Name:</p>
 
-                                foreach (var actionComment in recordAction.Comments)
+                                foreach (var actionComment in recordAction.Comments.OrderBy(comment => comment.Position))
                                 {
                                     // Is the comment related to an action item?
                                     if (actionComment.RecordActionItem != null)

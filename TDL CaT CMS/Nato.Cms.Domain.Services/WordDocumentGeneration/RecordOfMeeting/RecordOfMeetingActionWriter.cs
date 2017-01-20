@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 actionParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreate($"The {recordAction.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Group.Name}:"));
 
                 // Add each comment paragraph.
-                foreach (var actionComment in recordAction.Comments)
+                foreach (var actionComment in recordAction.Comments.OrderBy(comment => comment.Position))
                 {
                     // Add the comment if not related to an action item.
                     if (actionComment.RecordActionItem == null)
