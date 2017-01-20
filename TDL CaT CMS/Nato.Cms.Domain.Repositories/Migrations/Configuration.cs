@@ -1,5 +1,8 @@
-﻿using System.Data.Entity.Migrations;
+﻿using System.Data.Entity;
+using System.Data.Entity.Migrations;
+using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.Migrations.Operation;
 
 namespace Nato.Cms.Domain.Repositories.Migrations
@@ -22,7 +25,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         /// <summary>
         /// Seeds the database.
         /// </summary>
-        /// <param name="context">The databsae context to use.</param>
+        /// <param name="context">The database context to use.</param>
         protected override void Seed(CmsDbContext context)
         {
             // Add initial Military Services to DB.
@@ -57,6 +60,46 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 new OfficeSymbol("NHQC3S-IACDB", 18),
                 new OfficeSymbol("NHQC3S-ORPB", 19),
                 new OfficeSymbol("NHQC3S-PPAB", 20));
+
+            UpdateUnsetCommentPositions(context);
+        }
+
+        /// <summary>
+        /// Check for and update any <see cref="RecordActionComment"/> entities that have an unset position (0).
+        /// </summary>
+        /// <param name="context">Database context to check.</param>
+        /// <remarks>
+        /// Entities can have an unset position since a migration can add the Position column with existing data. This
+        /// column is required and cannot be set to null, so EF adds a default value of 0.
+        /// </remarks>
+        private static void UpdateUnsetCommentPositions(DbContext context)
+        {
+            const int unsetPositionValue = 0;
+
+            // Look for any comments with a Position of 0 and group by the entity they belong to.
+            var unsetCommentContexts = context
+                .Set<RecordActionComment>()
+                .Where(comment => comment.Position == unsetPositionValue)
+                .OrderBy(comment => comment.Id)
+                .ToList()
+                .GroupBy(comment => comment.PositionContext.Id);
+
+            foreach (var unsetCommentContext in unsetCommentContexts)
+            {
+                // Find the current highest comment position (usually 0, but do this check in case any unset positions
+                // have become mixed in with set positions).
+                var highestPosition = unsetCommentContext.Max(comment => comment.Position);
+
+                // Loop through each comment and set its position up by 1.
+                foreach (var comment in unsetCommentContext)
+                {
+                    highestPosition++;
+                    comment.Position = highestPosition;
+                }
+            }
+
+            // Commit the changes to the database.
+            context.SaveChanges();
         }
     }
 }

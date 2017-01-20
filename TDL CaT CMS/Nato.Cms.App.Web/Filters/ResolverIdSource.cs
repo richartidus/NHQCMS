@@ -44,6 +44,11 @@ namespace Nato.Cms.App.Web.Filters
         BaseActionItemId,
 
         /// <summary>
+        /// Resolves from a <see cref="RecordActionComment"/> ID.
+        /// </summary>
+        RecordActionCommentId,
+
+        /// <summary>
         /// Resolves from a <see cref="ChangeProposalGroupBase"/> ID.
         /// </summary>
         ChangeProposalGroupId,
