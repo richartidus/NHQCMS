@@ -21,7 +21,7 @@
     @foreach (var revision in Model.FileStates)
     {
         <tr>
-            <td>@revision.DocumentNumber</td>
+            <td>@Html.ActionLink(revision.DocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
 
             @if (revision.HasDraftDatabase)
             {

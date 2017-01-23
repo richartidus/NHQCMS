@@ -135,7 +135,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var listedItem in listed)
             {
-                viewModels.Single(vm => vm.Id == listedItem.Id).DocumentNumber = listedItem.DocumentNumberForRevision;
+                var associatedViewModel = viewModels.Single(vm => vm.Id == listedItem.Id);
+                associatedViewModel.DocumentNumber = listedItem.DocumentNumberForRevision;
+                associatedViewModel.DocumentId = listedItem.Document.Id;
             }
 
             var viewModel = new RevisionFileStatesViewModel

@@ -4,6 +4,8 @@
     {
         public int Id { get; set; }
 
+        public int DocumentId { get; set; }
+
         public string DocumentNumber { get; set; }
 
         public bool HasDraftDatabase { get; set; }
