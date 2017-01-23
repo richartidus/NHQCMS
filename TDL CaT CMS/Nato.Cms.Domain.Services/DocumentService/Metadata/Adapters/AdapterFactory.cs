@@ -124,6 +124,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 {
                     canOpenAsWord = false;
                 }
+                else
+                {
+                    throw;
+                }
             }
 
             return canOpenAsWord;
@@ -146,6 +150,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 if (exception is OpenXmlPackageException || exception is FileFormatException)
                 {
                     canOpenAsPresentation = false;
+                }
+                else
+                {
+                    throw;
                 }
             }
 
