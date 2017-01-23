@@ -28,5 +28,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets list of <see cref="RecordAction"/>s associated with the <see cref="RecordAgendaItem"/>.
         /// </summary>
         public SelectList AvailableRecordActions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the next action item number to be created.
+        /// </summary>
+        [DisplayName("Next Action Item Number")]
+        public string NextActionItemNumber { get; set; }
     }
 }

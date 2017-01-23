@@ -86,6 +86,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 _recordAgendaItem.RecordActions.OrderBy(recordAction => recordAction.Position),
                 "Id",
                 "Description");
+
+            var nextNumber = _recordAgendaItem.RecordSectionHeader.Record.GetNextRecordActionItemNumber(Meeting);
+            _viewModel.NextActionItemNumber = $"{Meeting.Number:D2}/{nextNumber:D2}";
+
             PopulateActionees();
 
             return _viewModel;
