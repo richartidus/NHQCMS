@@ -1,0 +1,85 @@
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.RevisionFileState>
+
+<table class="table table-bordered table-condensed table-hover table-middle">
+    <thead>
+    <tr>
+        <th rowspan="2">Document Number</th>
+        <th colspan="2">Draft</th>
+        <th colspan="2">Published</th>
+        <th colspan="2">Published Original</th>
+    </tr>
+    <tr>
+        <th style="width: 80px;">Database</th>
+        <th style="width: 80px;">File</th>
+        <th style="width: 80px;">Database</th>
+        <th style="width: 80px;">File</th>
+        <th style="width: 80px;">Database</th>
+        <th style="width: 80px;">File</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var revision in Model)
+    {
+        <tr>
+            <td>@revision.DocumentNumber</td>
+
+            @if (revision.HasDraftDatabase)
+            {
+                <td class="bg-success">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </td>
+            }
+            else
+            {
+                <td></td>
+            }
+
+            <td></td>
+
+            @if (revision.HasPublishedDatabase)
+            {
+                <td class="bg-success">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </td>
+            }
+            else
+            {
+                <td></td>
+            }
+
+            @if (revision.HasPublishedFile)
+            {
+                <td class="bg-success">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </td>
+            }
+            else
+            {
+                <td></td>
+            }
+
+            @if (revision.HasPublishedOriginalDatabase)
+            {
+                <td class="bg-success">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </td>
+            }
+            else
+            {
+                <td></td>
+            }
+
+            @if (revision.HasPublishedOriginalFile)
+            {
+                <td class="bg-success">
+                    <span class="glyphicon glyphicon-ok"></span>
+                </td>
+            }
+            else
+            {
+                <td></td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>

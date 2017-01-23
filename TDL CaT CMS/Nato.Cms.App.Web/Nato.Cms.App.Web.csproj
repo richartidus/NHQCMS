@@ -212,6 +212,7 @@
     <Compile Include="Controllers\OfficeSymbolController.cs" />
     <Compile Include="Controllers\OtherDocumentSearchController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
+    <Compile Include="Controllers\TestController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
@@ -368,6 +369,7 @@
     <Compile Include="Models\OfficeSymbols\NonNatoOrganisationException.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
+    <Compile Include="Models\RevisionFileStateViewModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -1231,6 +1233,7 @@
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
     <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
     <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
+    <Content Include="Views\Test\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

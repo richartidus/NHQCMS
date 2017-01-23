@@ -1,0 +1,17 @@
+﻿namespace Nato.Cms.App.Web.Models
+{
+    public class RevisionFileState
+    {
+        public string DocumentNumber { get; set; }
+
+        public bool HasDraftDatabase { get; set; }
+
+        public bool HasPublishedDatabase { get; set; }
+
+        public bool HasPublishedFile { get; set; }
+
+        public bool HasPublishedOriginalDatabase { get; set; }
+
+        public bool HasPublishedOriginalFile { get;set; }
+    }
+}
