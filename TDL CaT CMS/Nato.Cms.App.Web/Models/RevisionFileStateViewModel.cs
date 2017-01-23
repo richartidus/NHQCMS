@@ -2,9 +2,13 @@
 {
     public class RevisionFileState
     {
+        public int Id { get; set; }
+
         public string DocumentNumber { get; set; }
 
         public bool HasDraftDatabase { get; set; }
+
+        public bool HasDraftFile { get; set; }
 
         public bool HasPublishedDatabase { get; set; }
 

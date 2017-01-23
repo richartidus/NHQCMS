@@ -1,17 +1,16 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.ServiceModel.Configuration;
 using System.Web.Mvc;
-using Microsoft.Ajax.Utilities;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
-using Ninject.Infrastructure.Language;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -26,29 +25,61 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var fileCollections = new List<FileCollection>();
+            var publishedFileCollections = new List<FileCollection>();
+            var draftFileCollections = new List<FileCollection>();
             var tdlCat = GetRepository<Domain.Models.Group>().GetTdlCat();
 
             var sharePointWebService = new SharePointWebService(GetSharePointContext());
             var containerWeb = sharePointWebService.GetGroupWeb(tdlCat);
-            var publishedLists = containerWeb.Context.LoadQuery(containerWeb.Lists.Where(list => list.BaseTemplate == 15002));
+            var publishedLists =
+                containerWeb.Context.LoadQuery(containerWeb.Lists.Where(list => list.BaseTemplate == 15002));
+
+            var draftLists = new List<List>();
+            foreach (var documentOwner in GetRepository<DocumentOwner>().Get())
+            {
+                try
+                {
+                    var documentOwnerWeb = sharePointWebService.GetDocumentOwnerWeb(documentOwner);
+                    documentOwnerWeb.Context.Load(documentOwnerWeb, web => web.Lists);
+                    documentOwnerWeb.Context.ExecuteQuery();
+                    draftLists.AddRange(documentOwnerWeb.Lists.Where(list => list.Title.Contains(tdlCat.Name)));
+                }
+                catch (InvalidOperationException)
+                {
+                }
+            }
+
             containerWeb.Context.ExecuteQuery();
 
             foreach (var publishedList in publishedLists)
             {
                 containerWeb.Context.Load(publishedList.RootFolder.Files);
-                fileCollections.Add(publishedList.RootFolder.Files);
+                publishedFileCollections.Add(publishedList.RootFolder.Files);
+            }
+
+            foreach (var draftList in draftLists)
+            {
+                containerWeb.Context.Load(draftList.RootFolder.Files);
+                draftFileCollections.Add(draftList.RootFolder.Files);
+                containerWeb.Context.ExecuteQuery();
             }
 
             containerWeb.Context.ExecuteQuery();
 
-            var allFiles = new List<File>();
-            foreach (var fileCollection in fileCollections)
+            var allPublishedFiles = new List<File>();
+            foreach (var fileCollection in publishedFileCollections)
             {
-                allFiles.AddRange(fileCollection);
+                allPublishedFiles.AddRange(fileCollection);
             }
 
-            var allFileNames = allFiles.Select(file => file.Name).ToList();
+            var allDraftFiles = new List<File>();
+            foreach (var fileCollection in draftFileCollections)
+            {
+                allDraftFiles.AddRange(fileCollection);
+            }
+
+            var allPublishedFileNames = allPublishedFiles.Select(file => file.Name).ToList();
+            var allDraftFileNames = allDraftFiles.Select(file => file.Name).ToList();
 
             var allRevisions = GetRepository<Revision>()
                 .UnderlyingDbSet()
@@ -61,32 +92,60 @@ namespace Nato.Cms.App.Web.Controllers
                 .Include(revision => revision.PublishedOriginalFile.Type);
 
             var viewModels = new List<RevisionFileState>();
+            var matchingIds = new List<int>();
             foreach (var revision in allRevisions)
             {
-                var viewModel = new RevisionFileState
+                var revisionFileState = new RevisionFileState
                 {
-                    DocumentNumber = revision.Id.ToString(),
+                    Id = revision.Id,
                     HasDraftDatabase = revision.DraftFile != null,
                     HasPublishedDatabase = revision.PublishedFile != null,
                     HasPublishedOriginalDatabase = revision.PublishedOriginalFile != null
                 };
 
-                if (revision.PublishedFile != null && allFileNames.Contains(revision.PublishedFile.FullFileName))
+                if (revision.DraftFile != null && allDraftFileNames.Contains(revision.DraftFile.FullFileName))
                 {
-                    viewModel.HasPublishedFile = true;
-                    allFileNames.Remove(revision.PublishedFile.FullFileName);
+                    revisionFileState.HasDraftFile = true;
+                    allDraftFileNames.Remove(revision.DraftFile.FullFileName);
                 }
 
-                if (revision.PublishedOriginalFile != null && allFileNames.Contains(revision.PublishedOriginalFile.FullFileName))
+                if (revision.PublishedFile != null && allPublishedFileNames.Contains(revision.PublishedFile.FullFileName))
                 {
-                    viewModel.HasPublishedOriginalFile = true;
-                    allFileNames.Remove(revision.PublishedOriginalFile.FullFileName);
+                    revisionFileState.HasPublishedFile = true;
+                    allPublishedFileNames.Remove(revision.PublishedFile.FullFileName);
                 }
 
-                viewModels.Add(viewModel);
+                if (revision.PublishedOriginalFile != null && allPublishedFileNames.Contains(revision.PublishedOriginalFile.FullFileName))
+                {
+                    revisionFileState.HasPublishedOriginalFile = true;
+                    allPublishedFileNames.Remove(revision.PublishedOriginalFile.FullFileName);
+                }
+
+                if ((revisionFileState.HasDraftDatabase && revisionFileState.HasDraftFile == false)
+                    || (revisionFileState.HasPublishedDatabase && revisionFileState.HasPublishedFile == false)
+                    || (revisionFileState.HasPublishedOriginalDatabase && revisionFileState.HasPublishedOriginalFile == false))
+                {
+                    matchingIds.Add(revision.Id);
+                    viewModels.Add(revisionFileState);
+                }
             }
 
-            return View(viewModels);
+            allRevisions = allRevisions.Where(revision => matchingIds.Contains(revision.Id));
+            var listed = allRevisions.ToList();
+
+            foreach (var listedItem in listed)
+            {
+                viewModels.Single(vm => vm.Id == listedItem.Id).DocumentNumber = listedItem.DocumentNumberForRevision;
+            }
+
+            var viewModel = new RevisionFileStatesViewModel
+            {
+                FileStates = viewModels,
+                RemainingDraftFiles = allDraftFileNames,
+                RemainingPublishedFiles = allPublishedFileNames
+            };
+
+            return View(viewModel);
         }
     }
 }
