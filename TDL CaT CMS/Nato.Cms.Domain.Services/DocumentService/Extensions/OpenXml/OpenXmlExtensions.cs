@@ -27,9 +27,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml
             {
                 using (var xmlPartStream = xmlPart.GetStream(FileMode.Open, FileAccess.Read))
                 {
-                    var xDocument = XDocument.Load(xmlPartStream);
+                    var xmlDocument = XDocument.Load(xmlPartStream);
 
-                    if (xDocument.Root != null && xDocument.Root.Name.Namespace == namespaceUri)
+                    if (xmlDocument.Root != null && xmlDocument.Root.Name.Namespace == namespaceUri)
                     {
                         return xmlPart;
                     }
