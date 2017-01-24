@@ -284,12 +284,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <returns>The <see cref="Web"/> for the <see cref="Group"/>.</returns>
         public Web GetGroupWeb(Group group)
         {
-            var groupWeb = GetContainerWeb(group.GetType());
+            var containerWeb = GetContainerWeb(group.GetType());
 
-            _sharePointContext.Load(groupWeb, web => web.Webs);
-            _sharePointContext.ExecuteQuery();
+            var groupName = group.Name;
 
-            return groupWeb.Webs.First(web => web.Title == group.Name);
+            var matchingGroupWebs = containerWeb.Context.LoadQuery(
+                containerWeb.Webs.Where(web => web.Title == groupName));
+            containerWeb.Context.ExecuteQuery();
+
+            return matchingGroupWebs.Single();
         }
 
         /// <summary>
@@ -426,13 +429,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <returns>Container <see cref="Web"/> for provided type.</returns>
         private Web GetContainerWeb(Type entityType)
         {
-            var containerWebs = _sharePointContext.Web.Webs;
+            var containerTitle = GetContainerTitle(entityType);
 
-            _sharePointContext.Load(containerWebs);
+            var containerWebForType = _sharePointContext.LoadQuery(
+                _sharePointContext.Web.Webs.Where(web => web.Title == containerTitle));
             _sharePointContext.ExecuteQuery();
 
-            var containerTitle = GetContainerTitle(entityType);
-            return containerWebs.First(web => web.Title == containerTitle);
+            return containerWebForType.Single();
         }
 
         /// <summary>
