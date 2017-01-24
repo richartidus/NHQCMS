@@ -4,8 +4,11 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -23,7 +26,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        public ActionResult Index()
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id")]
+        public ActionResult Index(int id)
+        {
+            return View();
+        }
+
+        [HttpGet]
+        public PartialViewResult GetPartial()
         {
             var publishedFileCollections = new List<FileCollection>();
             var draftFileCollections = new List<FileCollection>();
@@ -147,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
                 RemainingPublishedFiles = allPublishedFileNames
             };
 
-            return View(viewModel);
+            return PartialView("_RevisionFileStateResults", viewModel);
         }
     }
 }

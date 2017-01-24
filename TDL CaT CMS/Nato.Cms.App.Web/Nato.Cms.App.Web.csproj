@@ -1234,6 +1234,7 @@
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentExistingRevision.cshtml" />
     <Content Include="Views\OtherDocumentSearch\OtherDocuments.cshtml" />
     <Content Include="Views\Submissions\_GroupDraftSubmissions.cshtml" />
+    <Content Include="Views\Test\_RevisionFileStateResults.cshtml" />
     <Content Include="Views\Test\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
