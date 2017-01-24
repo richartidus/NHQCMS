@@ -41,40 +41,43 @@ namespace Nato.Cms.App.Web.Controllers
 
             var sharePointWebService = new SharePointWebService(GetSharePointContext());
             var containerWeb = sharePointWebService.GetGroupWeb(tdlCat);
-            var publishedLists =
-                containerWeb.Context.LoadQuery(containerWeb.Lists.Where(list => list.BaseTemplate == 15002));
+            containerWeb.Context.Load(containerWeb.Lists);
+            containerWeb.Context.ExecuteQuery();
+            var publishedLists = containerWeb.Lists.Where(list => list.BaseTemplate == 15002);
 
             var draftLists = new List<List>();
-            foreach (var documentOwner in GetRepository<DocumentOwner>().Get())
-            {
-                try
+            GetRepository<DocumentOwner>().Get().AsParallel().ForAll(
+                owner =>
                 {
-                    var documentOwnerWeb = sharePointWebService.GetDocumentOwnerWeb(documentOwner);
-                    documentOwnerWeb.Context.Load(documentOwnerWeb, web => web.Lists);
-                    documentOwnerWeb.Context.ExecuteQuery();
-                    draftLists.AddRange(documentOwnerWeb.Lists.Where(list => list.Title.Contains(tdlCat.Name)));
-                }
-                catch (InvalidOperationException)
+                    try
+                    {
+                        var context = GetSharePointContext();
+                        var localService = new SharePointWebService(context);
+                        var documentOwnerWeb = localService.GetDocumentOwnerWeb(owner);
+                        context.Load(documentOwnerWeb, web => web.Lists);
+                        context.ExecuteQuery();
+                        draftLists.AddRange(documentOwnerWeb.Lists.Where(list => list.Title.Contains(tdlCat.Name)));
+                    }
+                    catch (InvalidOperationException)
+                    {
+                    }
+                });
+
+            publishedLists.AsParallel().ForAll(
+                publishedList =>
                 {
-                }
-            }
+                    publishedList.Context.Load(publishedList.RootFolder.Files);
+                    publishedList.Context.ExecuteQuery();
+                    publishedFileCollections.Add(publishedList.RootFolder.Files);
+                });
 
-            containerWeb.Context.ExecuteQuery();
-
-            foreach (var publishedList in publishedLists)
-            {
-                containerWeb.Context.Load(publishedList.RootFolder.Files);
-                publishedFileCollections.Add(publishedList.RootFolder.Files);
-            }
-
-            foreach (var draftList in draftLists)
-            {
-                containerWeb.Context.Load(draftList.RootFolder.Files);
-                draftFileCollections.Add(draftList.RootFolder.Files);
-                containerWeb.Context.ExecuteQuery();
-            }
-
-            containerWeb.Context.ExecuteQuery();
+            draftLists.AsParallel().ForAll(
+                list =>
+                {
+                    list.Context.Load(list.RootFolder.Files);
+                    list.Context.ExecuteQuery();
+                    draftFileCollections.Add(list.RootFolder.Files);
+                });
 
             var allPublishedFiles = new List<File>();
             foreach (var fileCollection in publishedFileCollections)
