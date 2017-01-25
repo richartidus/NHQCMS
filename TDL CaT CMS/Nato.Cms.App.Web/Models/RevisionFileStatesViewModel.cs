@@ -1,16 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using Nato.Cms.Domain.Services.DocumentService.FileStates;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class RevisionFileStatesViewModel
     {
-        public IEnumerable<string> RemainingPublishedFiles { get; set; }
+        public RevisionFileStatesViewModel(MissingFileStates missingfileStates)
+        {
+            FileStates = missingfileStates.RevisionsMissingFiles.Select(
+                revisionFileState => new RevisionFileStateViewModel(revisionFileState));
 
-        public IEnumerable<string> RemainingDraftFiles { get; set; }
+            RemainingPublishedFiles = missingfileStates.RemainingPublishedFileNames;
+            RemainingDraftFiles = missingfileStates.RemainingDraftFileNames;
+        }
 
-        public IEnumerable<RevisionFileState> FileStates { get; set; }
+        public IEnumerable<string> RemainingPublishedFiles { get; }
+
+        public IEnumerable<string> RemainingDraftFiles { get; }
+
+        public IEnumerable<RevisionFileStateViewModel> FileStates { get; }
     }
 }

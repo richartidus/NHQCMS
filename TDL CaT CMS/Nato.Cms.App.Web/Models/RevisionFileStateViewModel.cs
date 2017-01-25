@@ -1,23 +1,41 @@
-﻿namespace Nato.Cms.App.Web.Models
+﻿using Nato.Cms.Domain.Services.DocumentService.FileStates;
+
+namespace Nato.Cms.App.Web.Models
 {
-    public class RevisionFileState
+    public class RevisionFileStateViewModel
     {
-        public int Id { get; set; }
+        public RevisionFileStateViewModel(RevisionFileState revisionFileState)
+        {
+            Id = revisionFileState.Revision.Id;
+            DocumentId = revisionFileState.Revision.Document.Id;
+            DocumentNumber = revisionFileState.Revision.DocumentNumberForRevision;
 
-        public int DocumentId { get; set; }
+            HasDraftDatabase = revisionFileState.HasDraftDatabase;
+            HasDraftFile = revisionFileState.HasDraftFile;
 
-        public string DocumentNumber { get; set; }
+            HasPublishedDatabase = revisionFileState.HasPublishedDatabase;
+            HasPublishedFile = revisionFileState.HasPublishedFile;
 
-        public bool HasDraftDatabase { get; set; }
+            HasPublishedOriginalDatabase = revisionFileState.HasPublishedOriginalDatabase;
+            HasPublishedOriginalFile = revisionFileState.HasPublishedOriginalFile;
+        }
 
-        public bool HasDraftFile { get; set; }
+        public int Id { get; }
 
-        public bool HasPublishedDatabase { get; set; }
+        public int DocumentId { get; }
 
-        public bool HasPublishedFile { get; set; }
+        public string DocumentNumber { get; }
 
-        public bool HasPublishedOriginalDatabase { get; set; }
+        public bool HasDraftDatabase { get; }
 
-        public bool HasPublishedOriginalFile { get;set; }
+        public bool HasDraftFile { get; }
+
+        public bool HasPublishedDatabase { get; }
+
+        public bool HasPublishedFile { get; }
+
+        public bool HasPublishedOriginalDatabase { get; }
+
+        public bool HasPublishedOriginalFile { get; }
     }
 }
