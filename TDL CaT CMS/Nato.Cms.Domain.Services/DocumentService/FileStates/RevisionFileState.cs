@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// Gets or sets a value indicating whether the draft <see cref="CmsFile"/> has a matching
         /// <see cref="SharePointFile"/>.
         /// </summary>
-        public bool HasDraftFile { get; set; }
+        public bool HasDraftSharePointFile { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether <see cref="Revision"/> has a published <see cref="CmsFile"/>.
@@ -35,18 +35,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// Gets or sets a value indicating whether the published <see cref="CmsFile"/> has a matching
         /// <see cref="SharePointFile"/>.
         /// </summary>
-        public bool HasPublishedFile { get; set; }
-
-        /// <summary>
-        /// Gets a value indicating whether <see cref="Revision"/> has a published original <see cref="CmsFile"/>.
-        /// </summary>
-        public bool HasPublishedOriginalDatabase => Revision.PublishedOriginalFile != null;
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the published original <see cref="CmsFile"/> has a matching
-        /// <see cref="SharePointFile"/>.
-        /// </summary>
-        public bool HasPublishedOriginalFile { get; set; }
+        public bool HasPublishedSharePointFile { get; set; }
 
         /// <summary>
         /// Checks if any <see cref="CmsFile"/> entities for the <see cref="Revision"/> have a missing
@@ -55,9 +44,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// <returns>True if one or more files are missing from SharePoint.</returns>
         public bool IsMissingFiles()
         {
-            return (HasDraftDatabase && HasDraftFile == false)
-                || (HasPublishedDatabase && HasPublishedFile == false)
-                || (HasPublishedOriginalDatabase && HasPublishedOriginalFile == false);
+            return
+                (HasDraftDatabase == false) ||
+                (HasDraftDatabase && HasDraftSharePointFile == false) ||
+                (Revision.Status == RevisionStatus.Approved && HasPublishedDatabase == false) ||
+                (Revision.Status == RevisionStatus.Approved && HasPublishedDatabase && HasPublishedSharePointFile == false);
         }
     }
 }

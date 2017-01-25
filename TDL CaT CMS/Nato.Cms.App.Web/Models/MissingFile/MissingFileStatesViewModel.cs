@@ -17,25 +17,12 @@ namespace Nato.Cms.App.Web.Models.MissingFile
         {
             RevisionsMissingFiles = missingfileStates.RevisionsMissingFiles
                 .Select(revisionFileState => new RevisionFileStateViewModel(revisionFileState))
-                .OrderBy(viewModel => viewModel.DocumentNumber);
-
-            RemainingPublishedFileNames = missingfileStates.RemainingPublishedFileNames.OrderBy(fileName => fileName);
-            RemainingDraftFileNames = missingfileStates.RemainingDraftFileNames.OrderBy(fileName => fileName);
+                .OrderBy(viewModel => viewModel.RevisionDocumentNumber);
         }
 
         /// <summary>
         /// Gets the view models containing file state information.
         /// </summary>
         public IEnumerable<RevisionFileStateViewModel> RevisionsMissingFiles { get; }
-
-        /// <summary>
-        /// Gets a list of file names that are in published SharePoint lists but do not have an entry in the CMS.
-        /// </summary>
-        public IEnumerable<string> RemainingPublishedFileNames { get; }
-
-        /// <summary>
-        /// Gets a list of file names that are in draft SharePoint lists but do not have an entry in the CMS.
-        /// </summary>
-        public IEnumerable<string> RemainingDraftFileNames { get; }
     }
 }

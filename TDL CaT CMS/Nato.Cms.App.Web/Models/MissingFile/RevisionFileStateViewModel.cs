@@ -14,34 +14,42 @@ namespace Nato.Cms.App.Web.Models.MissingFile
         /// <param name="revisionFileState">Details model to create view model from.</param>
         public RevisionFileStateViewModel(RevisionFileState revisionFileState)
         {
-            Id = revisionFileState.Revision.Id;
+            RevisionId = revisionFileState.Revision.Id;
+            RevisionStatus = revisionFileState.Revision.Status;
+            RevisionDocumentNumber = revisionFileState.Revision.DocumentNumberForRevision;
             DocumentId = revisionFileState.Revision.Document.Id;
-            DocumentNumber = revisionFileState.Revision.DocumentNumberForRevision;
 
             HasDraftDatabase = revisionFileState.HasDraftDatabase;
-            HasDraftFile = revisionFileState.HasDraftFile;
+            HasDraftFile = revisionFileState.HasDraftSharePointFile;
 
             HasPublishedDatabase = revisionFileState.HasPublishedDatabase;
-            HasPublishedFile = revisionFileState.HasPublishedFile;
+            HasPublishedFile = revisionFileState.HasPublishedSharePointFile;
 
-            HasPublishedOriginalDatabase = revisionFileState.HasPublishedOriginalDatabase;
-            HasPublishedOriginalFile = revisionFileState.HasPublishedOriginalFile;
+            if (string.IsNullOrEmpty(RevisionDocumentNumber))
+            {
+                RevisionDocumentNumber = "N/A";
+            }
         }
 
         /// <summary>
         /// Gets the ID of the <see cref="Revision"/> this model is for.
         /// </summary>
-        public int Id { get; }
+        public int RevisionId { get; }
+
+        /// <summary>
+        /// Gets the revision status.
+        /// </summary>
+        public RevisionStatus RevisionStatus { get; }
+
+        /// <summary>
+        /// Gets the document number for the revision.
+        /// </summary>
+        public string RevisionDocumentNumber { get; }
 
         /// <summary>
         /// Gets the ID of the <see cref="Document"/> the revision belongs to.
         /// </summary>
         public int DocumentId { get; }
-
-        /// <summary>
-        /// Gets the document number for the revision.
-        /// </summary>
-        public string DocumentNumber { get; }
 
         /// <summary>
         /// Gets a value indicating whether the revision has a draft entry in the database.
@@ -62,15 +70,5 @@ namespace Nato.Cms.App.Web.Models.MissingFile
         /// Gets a value indicating whether the revision has a published entry in SharePoint.
         /// </summary>
         public bool HasPublishedFile { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether the revision has a published original entry in the database.
-        /// </summary>
-        public bool HasPublishedOriginalDatabase { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether the revision has a published original entry in SharePoint.
-        /// </summary>
-        public bool HasPublishedOriginalFile { get; }
     }
 }

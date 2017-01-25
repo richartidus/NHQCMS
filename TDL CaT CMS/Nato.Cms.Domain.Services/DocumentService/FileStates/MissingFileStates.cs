@@ -14,17 +14,5 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// <see cref="SharePointFile"/>.
         /// </summary>
         public IEnumerable<RevisionFileState> RevisionsMissingFiles { get; set; }
-
-        /// <summary>
-        /// Gets or sets a list of file names that are in SharePoint Published Revisions lists but do not match any
-        /// <see cref="SharePointFile"/>.
-        /// </summary>
-        public IEnumerable<string> RemainingPublishedFileNames { get; set; }
-
-        /// <summary>
-        /// Gets or sets a list of file names that are in SharePoint Draft Revisions lists but do not match any
-        /// <see cref="SharePointFile"/>.
-        /// </summary>
-        public IEnumerable<string> RemainingDraftFileNames { get; set; }
     }
 }

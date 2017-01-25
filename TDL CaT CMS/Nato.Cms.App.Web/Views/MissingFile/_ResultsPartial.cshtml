@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.MissingFile.MissingFileStatesViewModel
+﻿@using Nato.Cms.Domain.Models.Extensions
+@model Nato.Cms.App.Web.Models.MissingFile.MissingFileStatesViewModel
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -12,17 +13,15 @@
             <thead>
                 <tr>
                     <th rowspan="2">Document Number</th>
+                    <th rowspan="2">Status</th>
                     <th colspan="2">Draft</th>
                     <th colspan="2">Published</th>
-                    <th colspan="2">Published Original</th>
                 </tr>
                 <tr>
-                    <th class="dt-no-sort" style="width: 80px;">Database</th>
-                    <th class="dt-no-sort" style="width: 80px;">File</th>
-                    <th class="dt-no-sort" style="width: 80px;">Database</th>
-                    <th class="dt-no-sort" style="width: 80px;">File</th>
-                    <th class="dt-no-sort" style="width: 80px;">Database</th>
-                    <th class="dt-no-sort" style="width: 80px;">File</th>
+                    <th style="width: 80px;">Database</th>
+                    <th style="width: 80px;">File</th>
+                    <th style="width: 80px;">Database</th>
+                    <th style="width: 80px;">File</th>
                 </tr>
             </thead>
 
@@ -30,137 +29,89 @@
                 @foreach (var revision in Model.RevisionsMissingFiles)
                 {
                     <tr>
-                        <td>@Html.ActionLink(revision.DocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
+                        <td>@Html.ActionLink(revision.RevisionDocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
+                        <td>@revision.RevisionStatus</td>
 
-                        @if (revision.HasDraftDatabase)
+                        @if (revision.HasDraftDatabase == false)
                         {
-                            <td class="bg-success">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </td>
-                        }
-                        else
-                        {
-                            <td></td>
-                        }
-
-                        @if (revision.HasDraftFile)
-                        {
-                            <td class="bg-success">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </td>
-                        }
-                        else if (revision.HasDraftDatabase && revision.HasDraftFile == false)
-                        {
-                            <td class="bg-warning">
+                            <td class="warning">
                                 <span class="glyphicon glyphicon-alert"></span>
+                                <span class="hidden">2</span>
                             </td>
-                        }
-                        else
-                        {
-                            <td></td>
-                        }
 
-                        @if (revision.HasPublishedDatabase)
-                        {
-                            <td class="bg-success">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </td>
+                            <td class="active"><span class="hidden">1</span></td>
+                            <td class="active"><span class="hidden">1</span></td>
+                            <td class="active"><span class="hidden">1</span></td>
                         }
                         else
                         {
-                            <td></td>
-                        }
+                            <td class="success">
+                                <span class="glyphicon glyphicon-ok"></span>
+                                <span class="hidden">3</span>
+                            </td>
 
-                        @if (revision.HasPublishedFile)
-                        {
-                            <td class="bg-success">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </td>
-                        }
-                        else if (revision.HasPublishedDatabase && revision.HasPublishedFile == false)
-                        {
-                            <td class="bg-warning">
-                                <span class="glyphicon glyphicon-alert"></span>
-                            </td>
-                        }
-                        else
-                        {
-                            <td></td>
-                        }
+                            if (revision.HasDraftFile == false)
+                            {
+                                <td class="warning">
+                                    <span class="glyphicon glyphicon-alert"></span>
+                                    <span class="hidden">2</span>
+                                </td>
 
-                        @if (revision.HasPublishedOriginalDatabase)
-                        {
-                            <td class="bg-success">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </td>
-                        }
-                        else
-                        {
-                            <td></td>
-                        }
+                                <td class="active"><span class="hidden">1</span></td>
+                                <td class="active"><span class="hidden">1</span></td>
+                            }
+                            else
+                            {
+                                <td class="success">
+                                    <span class="glyphicon glyphicon-ok"></span>
+                                    <span class="hidden">3</span>
+                                </td>
 
-                        @if (revision.HasPublishedOriginalFile)
-                        {
-                            <td class="bg-success">
-                                <span class="glyphicon glyphicon-ok"></span>
-                            </td>
-                        }
-                        else if (revision.HasPublishedOriginalDatabase && revision.HasPublishedOriginalFile == false)
-                        {
-                            <td class="bg-warning">
-                                <span class="glyphicon glyphicon-alert"></span>
-                            </td>
-                        }
-                        else
-                        {
-                            <td></td>
+                                if (revision.RevisionStatus.IsDraft())
+                                {
+                                    <td class="active">N/A</td>
+                                    <td class="active">N/A</td>
+                                }
+                                else
+                                {
+                                    if (revision.HasPublishedDatabase == false)
+                                    {
+                                        <td class="warning">
+                                            <span class="glyphicon glyphicon-alert"></span>
+                                            <span class="hidden">2</span>
+                                        </td>
+
+                                        <td class="active"><span class="hidden">1</span></td>
+                                    }
+                                    else
+                                    {
+                                        <td class="success">
+                                            <span class="glyphicon glyphicon-ok"></span>
+                                            <span class="hidden">3</span>
+                                        </td>
+
+                                        if (revision.HasPublishedFile == false)
+                                        {
+                                            <td class="warning">
+                                                <span class="glyphicon glyphicon-alert"></span>
+                                                <span class="hidden">2</span>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="success">
+                                                <span class="glyphicon glyphicon-ok"></span>
+                                                <span class="hidden">3</span>
+                                            </td>
+                                        }
+                                    }
+                                }
+                            }
                         }
                     </tr>
                 }
             </tbody>
         </table>
-    </div>
-</div>
-
-<div class="panel panel-primary">
-    <div class="panel-heading">
-        <h3 class="panel-title">Unmatched Published Files</h3>
-    </div>
-
-    <div class="panel-body">
-        <p>The following files were found in SharePoint as published documents,
-            however they could not be matched to a document within the CMS.</p>
-
-        <ul>
-            @foreach (var remainingPublishedFileName in Model.RemainingPublishedFileNames)
-            {
-                <li>@remainingPublishedFileName</li>
-            }
-        </ul>
-
-        <p>Total: @Model.RemainingPublishedFileNames.Count() published files</p>
-    </div>
-</div>
-
-<div class="panel panel-primary">
-    <div class="panel-heading">
-        <h3 class="panel-title">Unmatched Draft Files</h3>
-    </div>
-
-    <div class="panel-body">
-        <p>
-            The following files were found in SharePoint as draft documents,
-            however they could not be matched to a document within the CMS.
-        </p>
-
-        <ul>
-            @foreach (var remainingDraftFileName in Model.RemainingDraftFileNames)
-            {
-                <li>@remainingDraftFileName</li>
-            }
-        </ul>
-
-        <p>Total: @Model.RemainingDraftFileNames.Count() draft files</p>
     </div>
 </div>
 

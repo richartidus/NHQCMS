@@ -87,9 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
 
             return new MissingFileStates
             {
-                RevisionsMissingFiles = _revisionFileStates,
-                RemainingDraftFileNames = _draftFileNames,
-                RemainingPublishedFileNames = _publishedFileNames
+                RevisionsMissingFiles = _revisionFileStates
             };
         }
 
@@ -112,7 +110,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
             var publishedFiles = GetPublishedLists().SelectMany(publishedList => publishedList.GetRootFiles());
             _publishedFileNames = publishedFiles.Select(file => file.Name).ToList();
 
-            var draftFiles = GetDraftLists().SelectMany(publishedList => publishedList.GetRootFiles());
+            var draftFiles = GetDraftLists().SelectMany(draftList => draftList.GetRootFiles());
             _draftFileNames = draftFiles.Select(file => file.Name).ToList();
         }
 
@@ -182,31 +180,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
                     Revision = revision
                 };
 
-                // Check if document has a draft file within the database. If it does, check if it has a matching file
-                // within SharePoint.
-                if (revision.DraftFile != null
-                    && _draftFileNames.Contains(revision.DraftFile.FullFileName))
+                // Do we have a draft file in the database?
+                if (revisionFileState.HasDraftDatabase)
                 {
-                    revisionFileState.HasDraftFile = true;
-                    _draftFileNames.Remove(revision.DraftFile.FullFileName);
-                }
+                    // Check if document has a draft file within the database. If it does, check if it has a matching file
+                    // within SharePoint.
+                    if (_draftFileNames.Contains(revision.DraftFile.FullFileName))
+                    {
+                        revisionFileState.HasDraftSharePointFile = true;
+                    }
 
-                // Check if document has a published file within the database. If it does, check if it has a matching
-                // file within SharePoint.
-                if (revision.PublishedFile != null
-                    && _publishedFileNames.Contains(revision.PublishedFile.FullFileName))
-                {
-                    revisionFileState.HasPublishedFile = true;
-                    _publishedFileNames.Remove(revision.PublishedFile.FullFileName);
-                }
-
-                // Check if document has a published original file within the database. If it does, check if it has a
-                // matching file within SharePoint.
-                if (revision.PublishedOriginalFile != null
-                    && _publishedFileNames.Contains(revision.PublishedOriginalFile.FullFileName))
-                {
-                    revisionFileState.HasPublishedOriginalFile = true;
-                    _publishedFileNames.Remove(revision.PublishedOriginalFile.FullFileName);
+                    // Is the revision approved?
+                    if (revision.Status == RevisionStatus.Approved)
+                    {
+                        // Check if document has a published file within the database. If it does, check if it has a matching
+                        // file within SharePoint.
+                        if (revisionFileState.HasPublishedDatabase
+                            && _publishedFileNames.Contains(revision.PublishedFile.FullFileName))
+                        {
+                            revisionFileState.HasPublishedSharePointFile = true;
+                        }
+                    }
                 }
 
                 // Check if any of the above checks had a missing file. If any of them did, add this model to the
@@ -229,12 +223,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
             var revisionsQuery = _unitOfWork.GetRepository<Revision>()
                 .UnderlyingDbSet()
                 .Where(revision => revision.Document.Group.Id == _group.Id);
-
-            // Filter to only include revisions which have at least one File.
-            revisionsQuery = revisionsQuery.Where(revision =>
-                revision.DraftFile != null
-                || revision.PublishedFile != null
-                || revision.PublishedOriginalFile != null);
 
             // Include File navigation properties as they will be needed in future queries (this prevents database
             // querying for each file in each revision).
