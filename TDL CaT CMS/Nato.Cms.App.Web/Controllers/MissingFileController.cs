@@ -11,7 +11,10 @@ using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    public class TestController : CmsController
+    /// <summary>
+    /// Controller for working with missing files within SharePoint.
+    /// </summary>
+    public class MissingFileController : CmsController
     {
         /// <summary>
         /// Service to use when working with <see cref="Group"/> entities.
@@ -19,11 +22,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GroupService _groupService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TestController"/> class.
+        /// Initializes a new instance of the <see cref="MissingFileController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public TestController(ILogger logger, UnitOfWork unitOfWork)
+        public MissingFileController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
             _groupService = new GroupService(unitOfWork);
