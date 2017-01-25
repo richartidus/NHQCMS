@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Data store ID of the <see cref="Group"/> to find missing files for.</param>
         /// <returns>View containing link to search for missing files.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "id")]
+        [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id")]
         public ActionResult Index(int id)
         {
             return View();
@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Data store ID of the <see cref="Group"/> to find missing files for.</param>
         /// <returns>Partial view containing missing file results.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "id")]
+        [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id")]
         public PartialViewResult GetPartial(int id)
         {
             var missingFileBuilder = new MissingFileStatesBuilder(
