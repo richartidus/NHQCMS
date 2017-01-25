@@ -15,11 +15,12 @@ namespace Nato.Cms.App.Web.Models.MissingFile
         /// <param name="missingfileStates">Details to create view model from.</param>
         public MissingFileStatesViewModel(MissingFileStates missingfileStates)
         {
-            RevisionsMissingFiles = missingfileStates.RevisionsMissingFiles.Select(
-                revisionFileState => new RevisionFileStateViewModel(revisionFileState));
+            RevisionsMissingFiles = missingfileStates.RevisionsMissingFiles
+                .Select(revisionFileState => new RevisionFileStateViewModel(revisionFileState))
+                .OrderBy(viewModel => viewModel.DocumentNumber);
 
-            RemainingPublishedFileNames = missingfileStates.RemainingPublishedFileNames;
-            RemainingDraftFileNames = missingfileStates.RemainingDraftFileNames;
+            RemainingPublishedFileNames = missingfileStates.RemainingPublishedFileNames.OrderBy(fileName => fileName);
+            RemainingDraftFileNames = missingfileStates.RemainingDraftFileNames.OrderBy(fileName => fileName);
         }
 
         /// <summary>
