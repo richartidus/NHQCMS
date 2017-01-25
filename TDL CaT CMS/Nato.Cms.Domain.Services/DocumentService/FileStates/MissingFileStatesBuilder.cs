@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// <summary>
         /// Service to work with SharePoint <see cref="Web"/>s.
         /// </summary>
-        private readonly SharePointWebService _sharePointWebService;
+        private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
         /// <see cref="Group"/> to build a <see cref="MissingFileStates"/> for.
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// </summary>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         /// <param name="sharePointWebService">Service to work with SharePoint <see cref="Web"/>s.</param>
-        public MissingFileStatesBuilder(UnitOfWork unitOfWork, SharePointWebService sharePointWebService)
+        public MissingFileStatesBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
             _unitOfWork = unitOfWork;
             _sharePointWebService = sharePointWebService;

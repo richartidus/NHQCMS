@@ -18,6 +18,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class MissingFileController : CmsController
     {
         /// <summary>
+        /// Service for working with SharePoint webs.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Service to use when working with <see cref="Group"/> entities.
         /// </summary>
         private readonly GroupService _groupService;
@@ -25,11 +30,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Initializes a new instance of the <see cref="MissingFileController"/> class.
         /// </summary>
+        /// <param name="sharePointWebService">Service to work with SharePoint webs.</param>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public MissingFileController(ILogger logger, UnitOfWork unitOfWork)
+        public MissingFileController(ISharePointWebService sharePointWebService, ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _sharePointWebService = sharePointWebService;
             _groupService = new GroupService(unitOfWork);
         }
 
@@ -55,8 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id")]
         public PartialViewResult ResultsPartial(int id)
         {
-            var missingFileBuilder = new MissingFileStatesBuilder(
-                UnitOfWork, new SharePointWebService(GetSharePointContext()));
+            var missingFileBuilder = new MissingFileStatesBuilder(UnitOfWork, _sharePointWebService);
 
             var missingFileStates = missingFileBuilder
                 .SetGroup(_groupService.GetActiveGroup(id))
