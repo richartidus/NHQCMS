@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Domain.Services.DocumentService.FileStates;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.MissingFile
 {
     public class RevisionFileStateViewModel
     {
