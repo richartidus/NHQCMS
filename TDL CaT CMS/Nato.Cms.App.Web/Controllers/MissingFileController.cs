@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Partial view containing missing file results.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id")]
-        public PartialViewResult GetPartial(int id)
+        public PartialViewResult ResultsPartial(int id)
         {
             var missingFileBuilder = new MissingFileStatesBuilder(
                 UnitOfWork, new SharePointWebService(GetSharePointContext()));
@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetGroup(_groupService.GetActiveGroup(id))
                 .Build();
 
-            return PartialView("_MissingFileStatesResults", new MissingFileStatesViewModel(missingFileStates));
+            return PartialView("_ResultsPartial", new MissingFileStatesViewModel(missingFileStates));
         }
     }
 }
