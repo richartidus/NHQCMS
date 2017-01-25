@@ -1,4 +1,5 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
@@ -39,6 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing link to search for missing files.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id")]
+        [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
             return View();
