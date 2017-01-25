@@ -1,0 +1,57 @@
+﻿@model int
+@{
+    ViewBag.Title = "Missing File Management";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div id="SearchPanel" class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Search for Missing Files</h3>
+    </div>
+
+    <div class="panel-body">
+        <p>This function searches all documents within the group to ensure that they have a file associated with them.</p>
+
+        <div class="alert alert-warning">
+            <span class="glyphicon glyphicon-alert"></span>
+            This process will take some time to complete.
+            Do not navigate away from the page while the search is processing.
+        </div>
+
+        <p class="text-center">
+            @Ajax.ActionLink(
+                "Search for Missing Files",
+                "ResultsPartial",
+                new { id = Model },
+                new AjaxOptions
+                {
+                    UpdateTargetId = "SearchPanel",
+                    InsertionMode = InsertionMode.ReplaceWith,
+                    OnBegin = "onSearchBegin",
+                    OnFailure = "onSearchFailure"
+                },
+                new
+                {
+                    id = "SearchButton",
+                    @class = "btn btn-primary btn-lg"
+                })
+        </p>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        function onSearchBegin() {
+            /// <summary>Callback for when a missing file search is started.</summary>
+
+            inputHelpers.setButtonProcessingState($("#SearchButton"), true);
+        }
+
+        function onSearchFailure() {
+            /// <summary>Callback for when a missing file search fails.</summary>
+
+            alert("An unknown error occurred. If problems persist contact system support.");
+        }
+    </script>
+}

@@ -177,6 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CanManageMeetings = CurrentUserHasPermission(group, Permission.MeetingsManage),
                 CanManageVotingPeriods = CurrentUserHasPermission(group, Permission.VotingManagePeriods),
                 CanManageManageGroups = CurrentUserHasPermission(group, Permission.GroupsManage),
+                CanManageMissingFiles = CurrentUserHasPermission(group, Permission.GroupsManageMissingFiles),
                 CanUploadLegacyDocuments = CurrentUserHasPermission(group, Permission.DocumentsUploadLegacyDocuments),
                 NtdlipActive = group.Id == 3 && currentUserRoleInGroup != null
             };

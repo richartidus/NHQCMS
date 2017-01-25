@@ -107,6 +107,12 @@ else
                         <a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a>
                     </li>
                 }
+                @if (Model.CanManageMissingFiles)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", "MissingFile", new { id = Model.GroupId })">Missing File Management</a>
+                    </li>
+                }
             </ul>
         }
 
