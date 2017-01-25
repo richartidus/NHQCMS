@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetGroup(_groupService.GetActiveGroup(id))
                 .Build();
 
-            return PartialView("_RevisionFileStateResults", new MissingFileStatesViewModel(missingFileStates));
+            return PartialView("_MissingFileStatesResults", new MissingFileStatesViewModel(missingFileStates));
         }
     }
 }
