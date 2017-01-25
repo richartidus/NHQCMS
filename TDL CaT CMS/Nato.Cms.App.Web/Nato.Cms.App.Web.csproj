@@ -369,7 +369,7 @@
     <Compile Include="Models\OfficeSymbols\NonNatoOrganisationException.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
-    <Compile Include="Models\MissingFile\RevisionFileStatesViewModel.cs" />
+    <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
