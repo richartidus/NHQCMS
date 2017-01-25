@@ -1,41 +1,57 @@
-﻿@{
+﻿@model int
+@{
     ViewBag.Title = "Missing File Management";
 }
 
 <h2>@ViewBag.Title</h2>
 
-<div id="replaceme" class="panel panel-primary">
+<div id="SearchPanel" class="panel panel-primary">
     <div class="panel-heading">
-        <h3 class="panel-title">Search for missing files</h3>
+        <h3 class="panel-title">Search for Missing Files</h3>
     </div>
+
     <div class="panel-body">
-        <div id="hidethis">
-            <p>This function searches all documents within the group to ensure that they have a file associated with them.</p>
+        <p>This function searches all documents within the group to ensure that they have a file associated with them.</p>
 
-            <div class="alert alert-warning">
-                <span class="glyphicon glyphicon-alert"></span> This process will take some time to complete.
-            </div>
-
-            <p class="text-center">
-                @Ajax.ActionLink("Search for missing files", "GetPartial", null, new AjaxOptions { UpdateTargetId = "replaceme", InsertionMode = InsertionMode.ReplaceWith, OnBegin = "onBeginSearch" }, new { @class = "btn btn-primary btn-lg" })
-            </p>
+        <div class="alert alert-warning">
+            <span class="glyphicon glyphicon-alert"></span>
+            This process will take some time to complete.
+            Do not navigate away from the page while the search is processing.
         </div>
 
-        <div id="loadingbar" class="hidden">
-            <div class="text-center"><i class="fa fa-spinner fa-spin"></i> Processing...
-            </div>
-            <div class="progress">
-                <div class="progress-bar progress-bar-striped active" role="progressbar" style="width: 100%"></div>
-            </div>
-        </div>
+        <p class="text-center">
+            @Ajax.ActionLink(
+                "Search for Missing Files",
+                "GetPartial",
+                new { id = Model },
+                new AjaxOptions
+                {
+                    UpdateTargetId = "SearchPanel",
+                    InsertionMode = InsertionMode.ReplaceWith,
+                    OnBegin = "onSearchBegin",
+                    OnFailure = "onSearchFailure"
+                },
+                new
+                {
+                    id = "SearchButton",
+                    @class = "btn btn-primary btn-lg"
+                })
+        </p>
     </div>
 </div>
 
 @section Scripts {
     <script type="text/javascript">
-        function onBeginSearch() {
-            $('#loadingbar').removeClass('hidden');
-            $('#hidethis').addClass('hidden');
+        function onSearchBegin() {
+            /// <summary>Callback for when a missing file search is started.</summary>
+
+            inputHelpers.setButtonProcessingState($("#SearchButton"), true);
+        }
+
+        function onSearchFailure() {
+            /// <summary>Callback for when a missing file search fails.</summary>
+
+            alert("An unknown error occurred. If problems persist contact system support.");
         }
     </script>
 }

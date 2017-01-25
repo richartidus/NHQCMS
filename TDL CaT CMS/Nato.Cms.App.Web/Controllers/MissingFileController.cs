@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-            return View();
+            return View(id);
         }
 
         /// <summary>
