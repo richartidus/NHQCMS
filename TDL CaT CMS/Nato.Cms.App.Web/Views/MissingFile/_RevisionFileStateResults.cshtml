@@ -2,131 +2,132 @@
 
 <table class="table table-bordered table-condensed table-hover table-middle">
     <thead>
-    <tr>
-        <th rowspan="2">Document Number</th>
-        <th colspan="2">Draft</th>
-        <th colspan="2">Published</th>
-        <th colspan="2">Published Original</th>
-    </tr>
-    <tr>
-        <th style="width: 80px;">Database</th>
-        <th style="width: 80px;">File</th>
-        <th style="width: 80px;">Database</th>
-        <th style="width: 80px;">File</th>
-        <th style="width: 80px;">Database</th>
-        <th style="width: 80px;">File</th>
-    </tr>
-    </thead>
-    <tbody>
-    @foreach (var revision in Model.FileStates)
-    {
         <tr>
-            <td>@Html.ActionLink(revision.DocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
-
-            @if (revision.HasDraftDatabase)
-            {
-                <td class="bg-success">
-                    <span class="glyphicon glyphicon-ok"></span>
-                </td>
-            }
-            else
-            {
-                <td></td>
-            }
-
-            @if (revision.HasDraftFile)
-            {
-                <td class="bg-success">
-                    <span class="glyphicon glyphicon-ok"></span>
-                </td>
-            }
-            else if (revision.HasDraftDatabase && revision.HasDraftFile == false)
-            {
-                <td class="bg-warning">
-                    <span class="glyphicon glyphicon-alert"></span>
-                </td>
-            }
-            else
-            {
-                <td></td>
-            }
-
-                @if (revision.HasPublishedDatabase)
-            {
-                <td class="bg-success">
-                    <span class="glyphicon glyphicon-ok"></span>
-                </td>
-            }
-            else
-            {
-                <td></td>
-            }
-
-            @if (revision.HasPublishedFile)
-            {
-                <td class="bg-success">
-                    <span class="glyphicon glyphicon-ok"></span>
-                </td>
-            }
-            else if (revision.HasPublishedDatabase && revision.HasPublishedFile == false)
-            {
-                <td class="bg-warning">
-                    <span class="glyphicon glyphicon-alert"></span>
-                </td>
-            }
-            else
-            {
-                <td></td>
-            }
-
-            @if (revision.HasPublishedOriginalDatabase)
-            {
-                <td class="bg-success">
-                    <span class="glyphicon glyphicon-ok"></span>
-                </td>
-            }
-            else
-            {
-                <td></td>
-            }
-
-            @if (revision.HasPublishedOriginalFile)
-            {
-                <td class="bg-success">
-                    <span class="glyphicon glyphicon-ok"></span>
-                </td>
-            }
-            else if (revision.HasPublishedOriginalDatabase && revision.HasPublishedOriginalFile == false)
-            {
-                <td class="bg-warning">
-                    <span class="glyphicon glyphicon-alert"></span>
-                </td>
-            }
-            else
-            {
-                <td></td>
-            }
+            <th rowspan="2">Document Number</th>
+            <th colspan="2">Draft</th>
+            <th colspan="2">Published</th>
+            <th colspan="2">Published Original</th>
         </tr>
-    }
+        <tr>
+            <th style="width: 80px;">Database</th>
+            <th style="width: 80px;">File</th>
+            <th style="width: 80px;">Database</th>
+            <th style="width: 80px;">File</th>
+            <th style="width: 80px;">Database</th>
+            <th style="width: 80px;">File</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var revision in Model.RevisionsMissingFiles)
+        {
+            <tr>
+                <td>@Html.ActionLink(revision.DocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
+
+                @if (revision.HasDraftDatabase)
+                {
+                    <td class="bg-success">
+                        <span class="glyphicon glyphicon-ok"></span>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+                @if (revision.HasDraftFile)
+                {
+                    <td class="bg-success">
+                        <span class="glyphicon glyphicon-ok"></span>
+                    </td>
+                }
+                else if (revision.HasDraftDatabase && revision.HasDraftFile == false)
+                {
+                    <td class="bg-warning">
+                        <span class="glyphicon glyphicon-alert"></span>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+                    @if (revision.HasPublishedDatabase)
+                {
+                    <td class="bg-success">
+                        <span class="glyphicon glyphicon-ok"></span>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+                @if (revision.HasPublishedFile)
+                {
+                    <td class="bg-success">
+                        <span class="glyphicon glyphicon-ok"></span>
+                    </td>
+                }
+                else if (revision.HasPublishedDatabase && revision.HasPublishedFile == false)
+                {
+                    <td class="bg-warning">
+                        <span class="glyphicon glyphicon-alert"></span>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+                @if (revision.HasPublishedOriginalDatabase)
+                {
+                    <td class="bg-success">
+                        <span class="glyphicon glyphicon-ok"></span>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+                @if (revision.HasPublishedOriginalFile)
+                {
+                    <td class="bg-success">
+                        <span class="glyphicon glyphicon-ok"></span>
+                    </td>
+                }
+                else if (revision.HasPublishedOriginalDatabase && revision.HasPublishedOriginalFile == false)
+                {
+                    <td class="bg-warning">
+                        <span class="glyphicon glyphicon-alert"></span>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+            </tr>
+        }
     </tbody>
 </table>
 
-<p>Total: @Model.FileStates.Count() documents with 1 or more missing files</p>
+<p>Total: @Model.RevisionsMissingFiles.Count() documents with 1 or more missing files</p>
 
 <h2>Remaining published files</h2>
 <ul>
-    @foreach (var remainingPublished in Model.RemainingPublishedFiles)
+    @foreach (var remainingPublished in Model.RemainingPublishedFileNames)
     {
         <li>@remainingPublished</li>
     }
 </ul>
-<p>Total: @Model.RemainingPublishedFiles.Count() files</p>
+<p>Total: @Model.RemainingPublishedFileNames.Count() files</p>
 
 <h2>Remaining draft files</h2>
 <ul>
-    @foreach (var remainingDraft in Model.RemainingDraftFiles)
+    @foreach (var remainingDraft in Model.RemainingDraftFileNames)
     {
         <li>@remainingDraft</li>
     }
 </ul>
-<p>Total: @Model.RemainingDraftFiles.Count() files</p>
+<p>Total: @Model.RemainingDraftFileNames.Count() files</p>
