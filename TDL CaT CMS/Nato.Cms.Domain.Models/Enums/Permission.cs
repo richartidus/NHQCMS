@@ -305,6 +305,9 @@ namespace Nato.Cms.Domain.Models.Enums
         [Display(Name = "Groups: Manage Group")]
         GroupsManage = 1000,
 
+        /// <summary>
+        /// Groups: Manage Missing Files
+        /// </summary>
         [Display(Name = "Groups: Manage Missing Files")]
         GroupsManageMissingFiles = 1001,
 
