@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             Assert.AreEqual(domainModel.FormattedNumber, viewModel.FormattedNumber);
             Assert.AreEqual(domainModel.Description, viewModel.Description);
             Assert.AreEqual(domainModel.Deadline, viewModel.Deadline);
-            Assert.AreEqual(domainModel.SilentProcedure, viewModel.SilentProcedure);
+            Assert.AreEqual(domainModel.SilenceProcedure, viewModel.SilenceProcedure);
             Assert.AreEqual(domainModel.State, viewModel.State);
             Assert.AreEqual(domainModel.Meeting.Id, viewModel.MeetingId);
         }

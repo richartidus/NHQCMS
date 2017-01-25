@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         {
             ViewModel.Description = ActionItem.Description;
             ViewModel.Deadline = ActionItem.Deadline;
-            ViewModel.SilentProcedure = ActionItem.SilentProcedure;
+            ViewModel.SilenceProcedure = ActionItem.SilenceProcedure;
 
             PopulateAdditionalProperties();
         }

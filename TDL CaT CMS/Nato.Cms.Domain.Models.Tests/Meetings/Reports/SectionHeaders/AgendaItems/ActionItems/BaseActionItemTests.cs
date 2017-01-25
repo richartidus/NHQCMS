@@ -149,27 +149,27 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.SilentProcedure"/> defaults to false for a new item.
+        /// Ensures that <see cref="BaseActionItem.SilenceProcedure"/> defaults to false for a new item.
         /// </summary>
         [TestMethod]
-        public void SilentProcedure_NewActionItem_False()
+        public void SilenceProcedure_NewActionItem_False()
         {
             var actionItem = GetDerivedBaseActionItem();
 
-            Assert.IsFalse(actionItem.SilentProcedure);
+            Assert.IsFalse(actionItem.SilenceProcedure);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.SilentProcedure"/> stores if a valid value is provided.
+        /// Ensures that <see cref="BaseActionItem.SilenceProcedure"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
-        public void SilentProcedure_Valid_Stores()
+        public void SilenceProcedure_Valid_Stores()
         {
             var actionItem = GetDerivedBaseActionItem();
 
-            actionItem.SilentProcedure = true;
+            actionItem.SilenceProcedure = true;
 
-            Assert.IsTrue(actionItem.SilentProcedure);
+            Assert.IsTrue(actionItem.SilenceProcedure);
         }
 
         /// <summary>

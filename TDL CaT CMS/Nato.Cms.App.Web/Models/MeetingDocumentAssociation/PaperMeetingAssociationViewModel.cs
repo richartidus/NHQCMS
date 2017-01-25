@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
 
@@ -13,21 +12,14 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     public class PaperMeetingAssociationViewModel : NewPaperViewModel
     {
         /// <summary>
-        /// Gets or sets a select list of the available <see cref="Meeting"/>s to associate the document with.
-        /// </summary>
-        public SelectList Meetings { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected <see cref="Meeting"/>.
-        /// </summary>
-        [Required]
-        [Display(Name = "Meeting")]
-        public int? MeetingId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Id of the <see cref="PaperDocumentType"/>.
         /// </summary>
         public int PaperDocumentTypeId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the abbreviation of the <see cref="PaperDocumentType"/> being associated.
+        /// </summary>
+        public string PaperTypeAbbreviation { get; set; }
 
         /// <summary>
         /// Gets or sets the file that the user will upload for association to a <see cref="Meeting"/>.
@@ -36,5 +28,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         [DataType(DataType.Upload)]
         [DisplayName("Document File")]
         public HttpPostedFileBase UploadedFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets the details of the <see cref="Paper"/> association to a <see cref="Meeting"/>.
+        /// </summary>
+        public MeetingAssociationDetailsViewModel AssociationDetails { get; set; } = new MeetingAssociationDetailsViewModel();
     }
 }

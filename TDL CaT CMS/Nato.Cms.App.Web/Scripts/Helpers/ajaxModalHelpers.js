@@ -21,7 +21,8 @@ var ajaxModalHelpers = {
         // Update the title of the modal.
         $('#ajaxModal .modal-title').text(modalTitle);
 
-        // Apply CSS classes to the dialog.
+        // Reset and apply CSS classes to the dialog.
+        $('#ajaxModal .modal-dialog').attr('class', 'modal-dialog');
         $('#ajaxModal .modal-dialog').addClass(modalDialogCss);
 
         // Add a loading message to the modal and show it.

@@ -109,6 +109,7 @@
     <Compile Include="MockModels\Meetings\Reports\AgendaModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionCommentModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemModels.cs" />

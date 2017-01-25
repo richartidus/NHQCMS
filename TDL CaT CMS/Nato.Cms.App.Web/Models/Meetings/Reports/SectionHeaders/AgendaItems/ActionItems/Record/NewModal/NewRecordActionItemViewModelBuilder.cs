@@ -82,7 +82,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _viewModel.RecordAgendaItemId = _recordAgendaItem.Id;
-            _viewModel.AvailableRecordActions = new SelectList(_recordAgendaItem.RecordActions, "Id", "Description");
+            _viewModel.AvailableRecordActions = new SelectList(
+                _recordAgendaItem.RecordActions.OrderBy(recordAction => recordAction.Position),
+                "Id",
+                "Description");
             PopulateActionees();
 
             return _viewModel;

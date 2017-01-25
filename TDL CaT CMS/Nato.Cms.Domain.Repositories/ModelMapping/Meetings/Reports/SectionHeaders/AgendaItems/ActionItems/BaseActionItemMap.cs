@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
                 .IsRequired()
                 .HasPrecision(0);
 
-            Property(actionItem => actionItem.SilentProcedure)
+            Property(actionItem => actionItem.SilenceProcedure)
                 .IsRequired();
 
             Property(actionItem => actionItem.IncludeAllActionees)
