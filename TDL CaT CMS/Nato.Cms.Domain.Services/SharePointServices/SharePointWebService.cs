@@ -482,14 +482,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         private List CreateDraftRevisionList(Web web, string listName)
         {
             const string documentRevisionListFeatureId = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
-            const int documentRevisionListTemplateType = 15001;
 
             var listCreationInformation = new ListCreationInformation
             {
                 Title = listName,
                 Url = SharePointHelper.GetUrlOfString(listName),
                 TemplateFeatureId = Guid.Parse(documentRevisionListFeatureId),
-                TemplateType = documentRevisionListTemplateType
+                TemplateType = SharePointListDefinitions.DraftRevisionsTypeId
             };
 
             var createdList = web.Lists.Add(listCreationInformation);

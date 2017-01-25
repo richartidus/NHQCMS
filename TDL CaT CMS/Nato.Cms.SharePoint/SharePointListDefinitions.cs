@@ -8,6 +8,11 @@ namespace Nato.Cms.SharePoint
     public static class SharePointListDefinitions
     {
         /// <summary>
+        /// Type ID for a Draft Revisions list.
+        /// </summary>
+        public const int DraftRevisionsTypeId = 15001;
+
+        /// <summary>
         /// Type ID for a Published Revisions list.
         /// </summary>
         public const int PublishedRevisionsTypeId = 15002;
