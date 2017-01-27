@@ -1,0 +1,29 @@
+﻿@model Nato.Cms.App.Web.Models.SystemInfo.SystemInfoViewModel
+@{
+    ViewBag.Title = "System Information";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">SharePoint</h3>
+    </div>
+
+    <table class="table">
+        <tbody>
+        <tr>
+            <th>SharePoint.Client Version</th>
+            <td>@Model.SharePointClientVersion</td>
+        </tr>
+        <tr>
+            <th>SharePoint.Client.Runtime Version</th>
+            <td>@Model.SharePointClientRuntimeVersion</td>
+        </tr>
+        <tr>
+            <th>SharePoint Server Version</th>
+            <td>@Model.SharePointServerVersion</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
