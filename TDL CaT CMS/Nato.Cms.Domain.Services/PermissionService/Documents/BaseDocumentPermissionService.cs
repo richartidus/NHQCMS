@@ -158,7 +158,23 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 userCanViewDraft = true;
             }
 
+            if (CanManageMissingFilesOfDocument(documentWithDraft))
+            {
+                userCanViewDraft = true;
+            }
+
             return userCanViewDraft;
+        }
+
+        /// <summary>
+        /// Checks if the user can manage missing files within the documents <see cref="Group"/>.
+        /// </summary>
+        /// <param name="document">Document to check if user can manage missing files on.</param>
+        /// <returns>True if user can manage missing files associated with the document.</returns>
+        private bool CanManageMissingFilesOfDocument(IDocument document)
+        {
+            var userGroupAccount = GetUserGroupAccountForDocument(document);
+            return _permissionChecker.HasPermission(userGroupAccount, Permission.GroupsManageMissingFiles);
         }
 
         /// <summary>
