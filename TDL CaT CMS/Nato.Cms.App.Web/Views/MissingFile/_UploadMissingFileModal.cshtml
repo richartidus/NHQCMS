@@ -1,6 +1,13 @@
 ﻿@model Nato.Cms.App.Web.Models.MissingFile.UploadMissingFileViewModel
+@{
+    const string formId = "uploadMissingFileForm";
+}
 
-@using (Html.BeginForm("UploadMissingFileModal", "MissingFile", FormMethod.Post, new { enctype = "multipart/form-data" }))
+@using (Html.BeginForm(
+    "UploadMissingFileModal",
+    "MissingFile",
+    FormMethod.Post,
+    new { id = formId, enctype = "multipart/form-data" }))
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()
@@ -25,7 +32,47 @@
     </div>
 
     @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/AjaxForm")
 
     <script type="text/javascript">
+        $(document).ready(function () {
+            /// <summary>Initialises JS once the DOM is ready.</summary>
+
+            // Initialise the AjaxForm.
+            initializeAjaxForm();
+
+            // Place cursor no the Upload box ready for user to input.
+            $('#@Html.IdFor(model => model.UploadedFile)').focus();
+        });
+
+        function initializeAjaxForm() {
+            /// <summary>Initialize AjaxForm on the form.</summary>
+            /// <remarks>AjaxForm has to be used since MVC's Ajax.BeginForm cannot post files via AJAX.</remarks>
+
+            $('#@formId').ajaxForm({
+                beforeSubmit: onBeginFormAjax,
+                error: onFailureFormAjax,
+                success: onSuccessFormAjax
+            });
+        }
+
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $('#@formId').replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Reloads the page on successful creation.</summary>
+
+            $('#ajaxModal').modal('hide');
+        }
     </script>
 }

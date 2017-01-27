@@ -83,5 +83,27 @@ namespace Nato.Cms.App.Web.Controllers
             var revision = GetRepository<Revision>().Get(id);
             return PartialView("_UploadMissingFileModal", new UploadMissingFileViewModel(revision));
         }
+
+        /// <summary>
+        /// Processes a submitted missing file upload from a modal.
+        /// </summary>
+        /// <param name="viewModel">Details of the missing file being uploaded.</param>
+        /// <returns>200 OK on success, modal with errors otherwise.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.GroupsManageMissingFiles,
+            nameof(UploadMissingFileViewModel.RevisionId),
+            ResolverIdSource.RevisionId)]
+        public PartialViewResult UploadMissingfileModal(UploadMissingFileViewModel viewModel)
+        {
+            if (ModelState.IsValid == false)
+            {
+                Response.StatusCode = 400;
+            }
+
+            var revision = GetRepository<Revision>().Get(viewModel.RevisionId);
+            return PartialView("_UploadMissingFileModal", new UploadMissingFileViewModel(revision));
+        }
     }
 }
