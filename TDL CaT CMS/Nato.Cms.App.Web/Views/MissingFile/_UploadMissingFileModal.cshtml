@@ -72,7 +72,15 @@
         function onSuccessFormAjax() {
             /// <summary>Remove the revision from the table and close the modal on success.</summary>
 
-            $('tr[data-revision-id="@Model.RevisionId"]').remove();
+            // Since DataTables has an internal cache of data, we need to remove the row from the DataTable object
+            // instead of the DOM.
+            var dataTable = $('table').DataTable();
+            dataTable.rows('tr[data-revision-id="@Model.RevisionId"]').remove();
+
+            // Redraw the DataTable to update the DOM.
+            dataTable.draw();
+
+            // Close the modal.
             $('#ajaxModal').modal('hide');
         }
     </script>
