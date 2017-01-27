@@ -70,8 +70,9 @@
         }
 
         function onSuccessFormAjax() {
-            /// <summary>Reloads the page on successful creation.</summary>
+            /// <summary>Remove the revision from the table and close the modal on success.</summary>
 
+            $('tr[data-revision-id="@Model.RevisionId"]').remove();
             $('#ajaxModal').modal('hide');
         }
     </script>

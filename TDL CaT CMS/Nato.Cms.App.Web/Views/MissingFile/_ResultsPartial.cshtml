@@ -30,7 +30,7 @@
             <tbody>
                 @foreach (var revision in Model.RevisionsMissingFiles)
                 {
-                    <tr>
+                    <tr data-revision-id="@revision.RevisionId">
                         <td>@Html.ActionLink(revision.RevisionDocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
                         <td>@revision.RevisionStatus</td>
 
