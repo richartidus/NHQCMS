@@ -349,6 +349,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
+    <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
@@ -1246,6 +1247,7 @@
     <Content Include="Views\RecordActionComment\_ManageRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
+    <Content Include="Views\MissingFile\_UploadMissingFileModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

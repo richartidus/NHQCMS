@@ -70,5 +70,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             return PartialView("_ResultsPartial", new MissingFileStatesViewModel(missingFileStates));
         }
+
+        /// <summary>
+        /// Gets a modal to upload a missing file for a <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="id">Data store ID of the revision to upload a missing file to.</param>
+        /// <returns>Modal form to upload missing file.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id", ResolverIdSource.RevisionId)]
+        public PartialViewResult UploadMissingFileModal(int id)
+        {
+            var revision = GetRepository<Revision>().Get(id);
+            return PartialView("_UploadMissingFileModal", new UploadMissingFileViewModel(revision));
+        }
     }
 }
