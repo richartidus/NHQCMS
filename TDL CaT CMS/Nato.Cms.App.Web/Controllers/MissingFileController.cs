@@ -7,7 +7,6 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.FileStates;
 using Nato.Cms.Domain.Services.EntityServices;
-using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -18,25 +17,25 @@ namespace Nato.Cms.App.Web.Controllers
     public class MissingFileController : CmsController
     {
         /// <summary>
-        /// Service for working with SharePoint webs.
+        /// Service to work with missing files.
         /// </summary>
-        private readonly ISharePointWebService _sharePointWebService;
+        private readonly IMissingFileService _missingFileService;
 
         /// <summary>
-        /// Service to use when working with <see cref="Group"/> entities.
+        /// Service to work with <see cref="Group"/> entities.
         /// </summary>
         private readonly GroupService _groupService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MissingFileController"/> class.
         /// </summary>
-        /// <param name="sharePointWebService">Service to work with SharePoint webs.</param>
+        /// <param name="missingFileService">Service to work with missing files.</param>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public MissingFileController(ISharePointWebService sharePointWebService, ILogger logger, UnitOfWork unitOfWork)
+        public MissingFileController(IMissingFileService missingFileService, ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _sharePointWebService = sharePointWebService;
+            _missingFileService = missingFileService;
             _groupService = new GroupService(unitOfWork);
         }
 
@@ -62,12 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.GroupsManageMissingFiles, "id")]
         public PartialViewResult ResultsPartial(int id)
         {
-            var missingFileBuilder = new MissingFileStatesBuilder(UnitOfWork, _sharePointWebService);
-
-            var missingFileStates = missingFileBuilder
-                .SetGroup(_groupService.GetActiveGroup(id))
-                .Build();
-
+            var missingFileStates = _missingFileService.GetMissingFileStates(_groupService.Get(id));
             return PartialView("_ResultsPartial", new MissingFileStatesViewModel(missingFileStates));
         }
 
