@@ -1,6 +1,7 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.MissingFile;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -91,13 +92,25 @@ namespace Nato.Cms.App.Web.Controllers
             ResolverIdSource.RevisionId)]
         public PartialViewResult UploadMissingfileModal(UploadMissingFileViewModel viewModel)
         {
-            if (ModelState.IsValid == false)
+            var result = default(PartialViewResult);
+            var revision = GetRepository<Revision>().Get(viewModel.RevisionId);
+
+            try
+            {
+                if (ModelState.IsValid == false)
+                {
+                    throw new ModelStateException();
+                }
+
+                _missingFileService.ProvideMissingFile(revision, viewModel.UploadedFile, GetCurrentUser());
+            }
+            catch (ModelStateException)
             {
                 Response.StatusCode = 400;
+                result = PartialView("_UploadMissingFileModal", new UploadMissingFileViewModel(revision));
             }
 
-            var revision = GetRepository<Revision>().Get(viewModel.RevisionId);
-            return PartialView("_UploadMissingFileModal", new UploadMissingFileViewModel(revision));
+            return result;
         }
     }
 }

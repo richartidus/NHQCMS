@@ -1,5 +1,9 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System;
+using System.Web;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.DocumentService.FileStates
@@ -20,16 +24,34 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Service to use when working with <see cref="Document"/>.
+        /// </summary>
+        private readonly DocumentsService _documentsService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="Revision"/>.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MissingFileService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="sharePointWebService">
         /// Service to use when working with SharePoint <see cref="Microsoft.SharePoint.Client.Web"/>s.
         /// </param>
-        public MissingFileService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="documentsService">Service to use when working with <see cref="Document"/>.</param>
+        /// <param name="documentRevisionService">Service to use when working with <see cref="Revision"/>.</param>
+        public MissingFileService(
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            DocumentsService documentsService,
+            IDocumentRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
             _sharePointWebService = sharePointWebService;
+            _documentsService = documentsService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -44,6 +66,36 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
             return missingFileBuilder
                 .SetGroup(group)
                 .Build();
+        }
+
+        /// <summary>
+        /// Provides a file to use as a missing file.
+        /// </summary>
+        /// <param name="revision">Revision containing a missing file.</param>
+        /// <param name="uploadedFile">File to use for the missing file.</param>
+        /// <param name="user">User uploading the missing file.</param>
+        public void ProvideMissingFile(Revision revision, HttpPostedFileBase uploadedFile, User user)
+        {
+            // Check that the uploaded file is a valid file for the CMS.
+            _documentsService.CheckUploadedFile(uploadedFile);
+            var fileType = _unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(uploadedFile.FileName);
+
+            // Check in the draft file provided.
+            _documentRevisionService.DraftCheckIn(
+                revision,
+                uploadedFile.InputStream,
+                fileType,
+                user,
+                "Missing file check-in.");
+
+            if (revision.Status == RevisionStatus.Approved)
+            {
+                // Document is approved, publish the draft that has just been uploaded.
+                _documentRevisionService.DraftPublish(revision, user);
+            }
+
+            // Update the database.
+            _unitOfWork.GetRepository<Revision>().Save(revision);
         }
     }
 }
