@@ -176,8 +176,32 @@ else
 
 <script>
     $(function () {
-        $(".collapse-panel").on("shown.bs.collapse hidden.bs.collapse", function () {
+
+        $(".collapse-panel").on("shown.bs.collapse ", function () {
+            /// <summary>When a panel is shown, store its value in local storage.</summary>
+
             $(this).prev().find(".fa").toggleClass("fa-chevron-right fa-chevron-down");
-        })
+            localStorage.setItem($(this).prev().data("target"), true);
+        });
+
+        $(".collapse-panel").on("hidden.bs.collapse", function () {
+            /// <summary>When a panel is hidden, store its value in local storage.</summary>
+
+            $(this).prev().find(".fa").toggleClass("fa-chevron-right fa-chevron-down");
+            localStorage.setItem($(this).prev().data("target"), false);
+        });
+
+
+        $(".dropdown-panel-header").each(function () {
+            /// <summary>
+            /// For each dropdown panel header, retrieve its bootstrap collapse value and show/hide.
+            /// </summary>
+
+            var targetId = $(this).data("target");
+            var keyValue = localStorage.getItem(targetId);
+            if (keyValue && keyValue === 'true') {
+                $(targetId).collapse('show');
+            }
+        });
     });
 </script>
