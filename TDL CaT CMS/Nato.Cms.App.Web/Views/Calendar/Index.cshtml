@@ -2,12 +2,29 @@
 @{
     ViewBag.Title = "NHQC3S Calendar";
 }
-<div class="row-fluid">
+<div class="row-fluid clearfix">
     <h2 class="inline-block">@ViewBag.Title</h2>
+
+    @if (Model.IsNato)
+    {
+        <div class="pull-right">
+            <table class="table table-bordered" style="width: auto;">
+                <tr>
+                    <td>Key:</td>
+                    <td style="background-color: #99e599;">Meeting</td>
+                    <td style="background-color: #ffad33;">TDY</td>
+                    <td style="background-color: #87cefa;">Leave</td>
+                    <td style="background-color: #ff7c7c;">Sick</td>
+                </tr>
+            </table>
+        </div>
+    }
+
     <div class="pull-right">
         <span id="processing" style="font-size: 16px" class="text-center"></span>
     </div>
 </div>
+
 <div id="calendar"></div>
 
 @section styles{

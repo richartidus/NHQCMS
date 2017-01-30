@@ -29,14 +29,6 @@
                                 <p class="help-block">Select the revised document file to check in.</p>
                             </div>
                         </div>
-
-                        <div class="form-group">
-                            @Html.LabelFor(model => model.CheckInMessage, new { @class = "control-label col-md-2" })
-                            <div class="col-md-10">
-                                @Html.TextAreaFor(model => model.CheckInMessage, new { @class = "form-control" })
-                                @Html.ValidationMessageFor(model => model.CheckInMessage)
-                            </div>
-                        </div>
                     </div>
                 </div>
 

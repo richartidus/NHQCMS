@@ -2,7 +2,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -47,14 +46,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         [DataType(DataType.Upload)]
         [DisplayName("Document File")]
         public HttpPostedFileBase UploadedFile { get; set; }
-
-        /// <summary>
-        /// Check in message provided by the user describing their changes.
-        /// </summary>
-        [Required]
-        [DisplayName("Check In Message")]
-        [MaxLength(SharePointValidation.CHECK_IN_MAX_LENGTH, ErrorMessage = "{0} cannot exceed {1} characters.")]
-        public string CheckInMessage { get; set; }
 
         /// <summary>
         /// Populates properties which used for displaying information in views.

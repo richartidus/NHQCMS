@@ -19,7 +19,7 @@ else
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().FormattedNumber)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Description)</th>
             <th style="width: 165px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().Deadline)</th>
-            <th style="width: 125px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().SilentProcedure)</th>
+            <th style="width: 125px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().SilenceProcedure)</th>
             <th style="width: 75px;">@Html.DisplayNameFor(model => model.RecordActionItems.First().State)</th>
             <th></th>
         </tr>
@@ -32,12 +32,12 @@ else
                     <td>@Html.DisplayFor(model => recordActionItem.FormattedNumber)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.Description)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.Deadline)</td>
-                    <td>@Html.DisplayFor(model => recordActionItem.SilentProcedure)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.SilenceProcedure)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.State)</td>
                     <td class="text-right">
                         @Ajax.ModalLink(
                             "Update",
-                            "Update Action Item",
+                            $"Update Action Item for {recordActionItem.FormattedNumber}",
                             "UpdateRecordActionItemModal",
                             "Report",
                             new { id = recordActionItem.Id },

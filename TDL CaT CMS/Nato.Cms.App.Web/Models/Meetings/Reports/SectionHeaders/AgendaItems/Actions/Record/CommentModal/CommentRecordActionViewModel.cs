@@ -20,8 +20,25 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 throw new ArgumentNullException(nameof(actionToComment));
             }
 
-            Id = actionToComment.Id;
+            RecordActionId = actionToComment.Id;
             Description = actionToComment.Description;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CommentRecordActionViewModel"/> class.
+        /// </summary>
+        /// <param name="commentToUpdate"><see cref="RecordActionComment"/> to update.</param>
+        public CommentRecordActionViewModel(RecordActionComment commentToUpdate)
+        {
+            if (commentToUpdate == null)
+            {
+                throw new ArgumentNullException(nameof(commentToUpdate));
+            }
+
+            Id = commentToUpdate.Id;
+            RecordActionId = commentToUpdate.RecordAction.Id;
+            Description = commentToUpdate.RecordAction.Description;
+            Comment = commentToUpdate.Comment;
         }
 
         /// <summary>
@@ -33,10 +50,15 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
+        /// Gets or sets the ID of the comment (when being updated).
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
         /// Gets or sets the ID of the <see cref="RecordAction"/> being commented on.
         /// </summary>
         [Required]
-        public int Id { get; set; }
+        public int RecordActionId { get; set; }
 
         /// <summary>
         /// Gets the description of the <see cref="RecordAction"/> being commented on.

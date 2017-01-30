@@ -44,6 +44,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                     return new BaseActionResolver(_unitOfWork);
                 case ResolverIdSource.BaseActionItemId:
                     return new BaseActionItemResolver(_unitOfWork);
+                case ResolverIdSource.RecordActionCommentId:
+                    return new RecordActionCommentResolver(_unitOfWork);
                 case ResolverIdSource.ChangeProposalGroupId:
                     return new ChangeProposalGroupResolver(_unitOfWork);
                 case ResolverIdSource.ChangeProposalId:

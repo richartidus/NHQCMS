@@ -14,5 +14,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         /// Gets or sets File that has been uploaded for Association.
         /// </summary>
         public HttpPostedFileBase UploadedFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected sequence number.
+        /// </summary>
+        public int? SelectedSequenceNumber { get; set; }
     }
 }

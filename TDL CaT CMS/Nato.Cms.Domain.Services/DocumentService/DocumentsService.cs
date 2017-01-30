@@ -280,7 +280,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document">The <see cref="Document"/> to check.</param>
         /// <typeparam name="T">The <see cref="Document"/> type.</typeparam>
-        private void ValidateDocumentNumberBase<T>(T document)
+        public void ValidateDocumentNumberBase<T>(T document)
             where T : Document
         {
             if (string.IsNullOrWhiteSpace(document.DocumentNumberBase))

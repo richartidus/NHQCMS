@@ -5,10 +5,9 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
-using Nato.Cms.Domain.Services.DocumentService.Models;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
 {
@@ -72,7 +71,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             _documentService.CheckUploadedFile(documentDetails.UploadedFile);
 
             // Create non-templated document.
-            var documentId = CreatePaper(documentDetails);
+            var documentId = AssociatePaperFromType(documentDetails);
 
             // Check-in the document as draft.
             var document = _unitOfWork.GetRepository<Paper>().Get(documentId);
@@ -104,7 +103,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             // Validate the file is of the correct extension.
             _documentService.CheckUploadedFile(documentDetails.UploadedFile);
 
-            var changeProposal = _documentService.GenerateChangeProposal(documentDetails);
+            // Create non-templated document.
+            var documentId = AssociateChangeProposal(documentDetails);
+
+            var changeProposal = _unitOfWork.GetRepository<ChangeProposal>().Get(documentId);
             var fileType = _unitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(documentDetails.UploadedFile.FileName);
 
             // Check In Change Proposal as draft.
@@ -126,29 +128,166 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         }
 
         /// <summary>
+        /// Associates a new <see cref="Paper"/>.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the document.</param>
+        /// <returns>Id of the new paper created</returns>
+        /// <remarks>No SharePoint document is created.</remarks>
+        public int AssociatePaper(PaperDocumentAssociationModel newDocumentDetails)
+        {
+            var paper = BuildPaperAssociationDomainModel(newDocumentDetails);
+            _documentService.ValidateDocumentNumberBase(paper);
+
+            _unitOfWork.GetRepository<Paper>().Save(paper);
+
+            return paper.Id;
+        }
+
+        /// <summary>
+        /// Associates a new <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="newDocumentDetails">Details of the document.</param>
+        /// <returns>Id of the new <see cref="ChangeProposal"/> created.</returns>
+        private int AssociateChangeProposal(ChangeProposalDocumentAssociationModel newDocumentDetails)
+        {
+            var changeProposal = BuildChangeProposalAssociationDomainModel(newDocumentDetails);
+            _documentService.ValidateDocumentNumberBase(changeProposal);
+
+            _unitOfWork.GetRepository<ChangeProposal>().Save(changeProposal);
+
+            return changeProposal.Id;
+        }
+
+        /// <summary>
+        /// Builds domain model for a <see cref="Paper"/> that is being associated.
+        /// </summary>
+        /// <param name="documentDetails">The details of the document to construct.</param>
+        /// <returns>New <see cref="Paper"/> .</returns>
+        private Paper BuildPaperAssociationDomainModel(PaperDocumentAssociationModel documentDetails)
+        {
+            var documentNumber = CreatePaperAssociationNumber(documentDetails);
+
+            var informationPaper = new Paper(documentNumber, documentDetails.Author.GetParticipatingEntity(), documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
+            {
+                Title = documentDetails.Title
+            };
+            informationPaper.NewRevision(
+                documentDetails.Meeting,
+                documentDetails.Classification,
+                documentDetails.Releasability);
+
+            return informationPaper;
+        }
+
+        /// <summary>
+        /// Builds domain model for a <see cref="ChangeProposal"/> that is being associated.
+        /// </summary>
+        /// <param name="documentDetails">The details of the document to construct.</param>
+        /// <returns>New <see cref="ChangeProposal"/>.</returns>
+        private ChangeProposal BuildChangeProposalAssociationDomainModel(ChangeProposalDocumentAssociationModel documentDetails)
+        {
+            var changeProposalType = _unitOfWork.GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
+            var numberGenerator = CreateChangeProposalAssociationNumberGenerator(documentDetails);
+            var longNumber = numberGenerator.GetNumber();
+            var number = documentDetails.SelectedSequenceNumber.HasValue
+                ? documentDetails.SelectedSequenceNumber.Value
+                : numberGenerator.GetNextChangeProposalNumber();
+
+            var changeProposal = new ChangeProposal(
+                numberGenerator.GetNumber(),
+                documentDetails.Author.GetParticipatingEntity(),
+                documentDetails.ConfigurationItem,
+                number,
+                changeProposalType,
+                documentDetails.Meeting.Group);
+
+            changeProposal.NewRevision(
+                documentDetails.Meeting,
+                documentDetails.Classification,
+                documentDetails.Releasability);
+
+            changeProposal.CoordinatedImplementationRequired = documentDetails.CoordinatedImplementation;
+            changeProposal.NatoEffectiveDate = documentDetails.Ned;
+            changeProposal.TargetEdition = documentDetails.TargetEdition;
+            changeProposal.Title = documentDetails.Title;
+
+            if (documentDetails.ChangeProposalType == ChangeProposalType.MultiLink)
+            {
+                if (documentDetails.MultiDocumentGroup != null)
+                {
+                    changeProposal.ChangeProposalGroup = documentDetails.MultiDocumentGroup;
+                }
+                else
+                {
+                    var nextDocumentGroupNumber =
+                        numberGenerator.GetNextMultiLinkNumber();
+                    var newDocumentGroup = new MultiDocumentGroup(
+                        documentDetails.Meeting.Group,
+                        nextDocumentGroupNumber);
+                    changeProposal.ChangeProposalGroup = newDocumentGroup;
+                }
+            }
+
+            return changeProposal;
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="ChangeProposal"/> document number generator.
+        /// </summary>
+        /// <param name="documentDetails">Details to associate the <see cref="ChangeProposal"/> with.</param>
+        /// <returns>Document number generator for the <see cref="ChangeProposal"/>.</returns>
+        private ChangeProposalNumberGenerator CreateChangeProposalAssociationNumberGenerator(ChangeProposalDocumentAssociationModel documentDetails)
+        {
+            var numberGenerator = new ChangeProposalNumberGenerator(_unitOfWork);
+            var changeProposalLongNumber = numberGenerator
+                .SetChangeProposalType(documentDetails.ChangeProposalType)
+                .SetConfigurationItem(documentDetails.ConfigurationItem)
+                .SetMultiDocumentGroup(documentDetails.MultiDocumentGroup)
+                .SetMeeting(documentDetails.Meeting)
+                .SetOriginator(documentDetails.Author.GetParticipatingEntity())
+                .SetSequenceNumber(documentDetails.SelectedSequenceNumber)
+                .GetNumber();
+
+            return numberGenerator;
+        }
+
+        /// <summary>
         /// Create a <see cref="Paper"/> document from its <see cref="DocumentType"/>.
         /// </summary>
         /// <param name="documentDetails">Document Details to construct the <see cref="Paper"/> from.</param>
         /// <returns><see cref="Paper"/> document, constructed from its <see cref="DocumentType"/>.</returns>
-        private int CreatePaper(PaperDocumentAssociationModel documentDetails)
+        private int AssociatePaperFromType(PaperDocumentAssociationModel documentDetails)
         {
             var id = default(int);
             switch (documentDetails.PaperDocumentType.Name)
             {
                 case DocumentTypeRepository.WorkingPaper:
-                    id = _documentService.CreateNewWorkingPaper(documentDetails);
-                    break;
                 case DocumentTypeRepository.InformationPaper:
-                    id = _documentService.CreateNewInformationPaper(documentDetails);
-                    break;
                 case DocumentTypeRepository.Presentation:
-                    id = _documentService.CreateNewPresentation(documentDetails);
+                    id = AssociatePaper(documentDetails);
                     break;
                 default:
                     throw new InvalidDocumentTypeException("Document type is not a Paper.");
             }
 
             return id;
+        }
+
+        /// <summary>
+        /// Creates a new document number for the specified paper type.
+        /// </summary>
+        /// <param name="details">Details to associate the paper with.</param>
+        /// <returns>Document number</returns>
+        private string CreatePaperAssociationNumber(PaperDocumentAssociationModel details)
+        {
+            var paperNumberGenerator = new PaperNumberGenerator(_unitOfWork);
+
+            paperNumberGenerator.SetPaperType(details.PaperDocumentType)
+                .SetOriginator(details.Author.GetParticipatingEntity())
+                .SetMeeting(details.Meeting)
+                .SetSequenceNumber(details.SelectedSequenceNumber);
+
+            return paperNumberGenerator.GetNumber();
         }
     }
 }

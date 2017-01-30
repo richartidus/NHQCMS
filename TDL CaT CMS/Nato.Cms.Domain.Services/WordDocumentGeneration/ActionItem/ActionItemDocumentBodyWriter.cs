@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     {
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(actionItem.Deadline.ToString("dd-MMM-yyyy"), StandardDocumentStyleInformation.TableCellCenteredBoldStyleId)
                     };
-                    if (actionItem.SilentProcedure)
+                    if (actionItem.SilenceProcedure)
                     {
                         deadlineParagraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle("Silence Procedure", StandardDocumentStyleInformation.TableCellCenteredBoldStyleId));
                     }

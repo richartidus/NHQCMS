@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets a value indicating whether this item is under a silence procedure.
         /// </summary>
-        public bool SilentProcedure { get; set; }
+        public bool SilenceProcedure { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether all actionees are included.

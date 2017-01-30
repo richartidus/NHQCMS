@@ -9,3 +9,7 @@
 .fc-content {
    font-size: 13px;
 }
+
+.fc-event.fc-not-end, .fc-event.all-day-event {
+    text-align: center;
+}

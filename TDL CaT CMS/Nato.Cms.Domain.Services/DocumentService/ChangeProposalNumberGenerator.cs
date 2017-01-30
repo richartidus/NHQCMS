@@ -13,22 +13,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Type of change proposal
         /// </summary>
-        private ChangeProposalType m_changeProposalTypetype;
+        private ChangeProposalType _changeProposalType;
 
         /// <summary>
         /// Configuration item change proposal is for
         /// </summary>
-        private ConfigurationItem m_configurationItem;
+        private ConfigurationItem _configurationItem;
 
         /// <summary>
         /// Multi document group.
         /// </summary>
-        private MultiDocumentGroup m_multiDocumentGroup;
+        private MultiDocumentGroup _multiDocumentGroup;
 
         /// <summary>
-        /// Generates change proposal numbers
+        /// The sequence number, to be used if a value is assigned.
         /// </summary>
-        /// <param name="unitOfWork"></param>
+        private int? _sequenceNumber;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ChangeProposalNumberGenerator"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public ChangeProposalNumberGenerator(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
@@ -41,7 +46,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>This number generator</returns>
         public ChangeProposalNumberGenerator SetChangeProposalType(ChangeProposalType changeProposalType)
         {
-            m_changeProposalTypetype = changeProposalType;
+            _changeProposalType = changeProposalType;
 
             return this;
         }
@@ -53,7 +58,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>This number generator</returns>
         public ChangeProposalNumberGenerator SetConfigurationItem(ConfigurationItem configurationItem)
         {
-            m_configurationItem = configurationItem;
+            _configurationItem = configurationItem;
+
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the sequence number to generate the number for.
+        /// </summary>
+        /// <param name="sequenceNumber">Sequence number to generate.</param>
+        /// <returns>The number generator.</returns>
+        public ChangeProposalNumberGenerator SetSequenceNumber(int? sequenceNumber)
+        {
+            _sequenceNumber = sequenceNumber;
 
             return this;
         }
@@ -65,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>This number generator</returns>
         public ChangeProposalNumberGenerator SetMultiDocumentGroup(MultiDocumentGroup multiDocumentGroup)
         {
-            m_multiDocumentGroup = multiDocumentGroup;
+            _multiDocumentGroup = multiDocumentGroup;
 
             return this;
         }
@@ -77,47 +94,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public override string GetNumber()
         {
             var documentRelevancy = GetDocumentRelevancyNumber();
-            var nextChangeProposalNumber = GetNextChangeProposalNumber();
+            var nextChangeProposalNumber = _sequenceNumber.HasValue ? _sequenceNumber.Value : GetNextChangeProposalNumber();
 
             var documentNumber = string.Format(
                 "{0}-{1}-{2:D3}-{3}-{4}-M{5:D2}",
-                m_configurationItem.Group.DocumentPrefix,
+                _configurationItem.Group.DocumentPrefix,
                 documentRelevancy,
                 nextChangeProposalNumber,
-                m_configurationItem.Abbreviation,
+                _configurationItem.Abbreviation,
                 Originator.Abbreviation,
                 Meeting.Number);
 
             return documentNumber;
         }
 
-        private string GetDocumentRelevancyNumber()
+        /// <summary>
+        /// Generates a templated Change Proposal number, leaving a placeholder for the sequence number.
+        /// </summary>
+        /// <returns>Change Proposal number, with a placeholder for the sequence number.</returns>
+        public string GetTemplatedNumber()
         {
-            var documentRelevancyNumber = default(string);
+            var documentRelevancy = GetDocumentRelevancyNumber();
 
-            switch (m_changeProposalTypetype)
-            {
-                case ChangeProposalType.SingleLink:
-                    documentRelevancyNumber = "SD";
-                    break;
-                case ChangeProposalType.MultiLink:
-                    var multiLinkNumber = 1;
-                    if (m_multiDocumentGroup != null)
-                    {
-                        multiLinkNumber = m_multiDocumentGroup.Number;
-                    }
-                    else
-                    {
-                        multiLinkNumber = GetNextMultiLinkNumber();
-                    }
+            var documentNumber = string.Format(
+                "{0}-{1}-%s-{2}-{3}-M{4:D2}",
+                _configurationItem.Group.DocumentPrefix,
+                documentRelevancy,
+                _configurationItem.Abbreviation,
+                Originator.Abbreviation,
+                Meeting.Number);
 
-                    documentRelevancyNumber = string.Format("MD{0:D3}", multiLinkNumber);
-                    break;
-            }
-
-            return documentRelevancyNumber;
+            return documentNumber;
         }
 
+        /// <summary>
+        /// Gets the next <see cref="ChangeProposalType.MultiLink"/> document number.
+        /// </summary>
+        /// <returns>The next <see cref="ChangeProposalType.MultiLink"/> document number.</returns>
         public int GetNextMultiLinkNumber()
         {
             var nextMultiLinkNumber = 1;
@@ -135,6 +148,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return nextMultiLinkNumber;
         }
 
+        /// <summary>
+        /// Gets the next <see cref="ChangeProposalType.SingleLink"/> document number.
+        /// </summary>
+        /// <returns>The next <see cref="ChangeProposalType.SingleLink"/> document number.</returns>
         public int GetNextChangeProposalNumber()
         {
             var nextChangeProposalNumber = 1;
@@ -148,17 +165,52 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return nextChangeProposalNumber;
         }
 
+        /// <summary>
+        /// Gets the <see cref="ChangeProposal"/> with the highest <see cref="ChangeProposal.Number"/>.
+        /// </summary>
+        /// <returns>The <see cref="ChangeProposal"/> with the highest <see cref="ChangeProposal.Number"/>.</returns>
         private ChangeProposal GetHighestChangeProposal()
         {
             var highestChangeProposal = GetRepository<ChangeProposal>()
                 .Get(
                     changeProposal =>
-                        changeProposal.ConfigurationItem.Id == m_configurationItem.Id &&
-                        changeProposal.Revisions.FirstOrDefault().Meeting.Group.Id == Meeting.Group.Id)
+                        changeProposal.ConfigurationItem.Id == _configurationItem.Id &&
+                        changeProposal.Group.Id == Meeting.Group.Id)
                 .OrderByDescending(changeProposal => changeProposal.Number)
                 .FirstOrDefault();
 
             return highestChangeProposal;
+        }
+
+        /// <summary>
+        /// Get the document relevancy number.
+        /// </summary>
+        /// <returns>The next document relevancy number.</returns>
+        private string GetDocumentRelevancyNumber()
+        {
+            var documentRelevancyNumber = default(string);
+
+            switch (_changeProposalType)
+            {
+                case ChangeProposalType.SingleLink:
+                    documentRelevancyNumber = "SD";
+                    break;
+                case ChangeProposalType.MultiLink:
+                    var multiLinkNumber = 1;
+                    if (_multiDocumentGroup != null)
+                    {
+                        multiLinkNumber = _multiDocumentGroup.Number;
+                    }
+                    else
+                    {
+                        multiLinkNumber = GetNextMultiLinkNumber();
+                    }
+
+                    documentRelevancyNumber = string.Format("MD{0:D3}", multiLinkNumber);
+                    break;
+            }
+
+            return documentRelevancyNumber;
         }
     }
 }

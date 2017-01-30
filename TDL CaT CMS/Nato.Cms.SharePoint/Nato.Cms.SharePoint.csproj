@@ -70,6 +70,8 @@
     <Compile Include="ContentTypes\DocumentRevisionContentTypeIds.cs" />
     <Compile Include="Exceptions\DocumentAlreadyExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
+    <Compile Include="Extensions\FileCollectionExtensions.cs" />
+    <Compile Include="Extensions\ListExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SharePointAdmin.cs" />
@@ -78,8 +80,8 @@
     <Compile Include="SharePointContextFactory.cs" />
     <Compile Include="SharePointFilenameValidator.cs" />
     <Compile Include="SharePointHelper.cs" />
+    <Compile Include="SharePointListDefinitions.cs" />
     <Compile Include="SharePointSiteDefinitions.cs" />
-    <Compile Include="SharePointValidation.cs" />
     <Compile Include="WasValidator.cs" />
   </ItemGroup>
   <ItemGroup>

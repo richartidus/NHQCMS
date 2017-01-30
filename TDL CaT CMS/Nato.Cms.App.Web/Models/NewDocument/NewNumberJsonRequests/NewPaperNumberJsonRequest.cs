@@ -16,5 +16,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
         /// Gets or sets the Id of the <see cref="Meeting"/> for the <see cref="Paper"/>.
         /// </summary>
         public int MeetingId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether to retrieve the full number.
+        /// </summary>
+        public bool GetFullNumber { get; set; }
     }
 }

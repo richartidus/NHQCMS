@@ -138,7 +138,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
                 MultiDocumentGroup = _multiDocumentGroup,
                 ChangeProposalType = _type,
                 TargetEdition = _targetEdition,
-                UploadedFile = File
+                UploadedFile = File,
+                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber
             };
 
             return changeProposalModel;

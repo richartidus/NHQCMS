@@ -131,8 +131,14 @@
     <Compile Include="DocumentService\Metadata\Adapters\IMetadataAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\WordprocessingDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\DocumentRevision\GeneralDocumentSync.cs" />
+    <Compile Include="DocumentService\MetadataSynchronization\GeneralDocument\GeneralDocumentMetadataSync.cs" />
+    <Compile Include="DocumentService\FileStates\MissingFileStatesBuilder.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\BaseMetadata.cs" />
+    <Compile Include="DocumentService\FileStates\MissingFileStates.cs" />
+    <Compile Include="DocumentService\FileStates\RevisionFileState.cs" />
+    <Compile Include="DocumentService\OpenXmlMetadataHandlers\GeneralDocumentOpenXmlWordprocessingMetadataHandler.cs" />
+    <Compile Include="DocumentService\SharePointMetadataMappers\GeneralDocumentMappers\GeneralDocumentMapper.cs" />
     <Compile Include="EntityServices\AccountService.cs" />
     <Compile Include="EntityServices\DistributionLists\DistributionListService.cs" />
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
@@ -143,6 +149,7 @@
     <Compile Include="EntityServices\Interfaces\IBaseDbEntityService.cs" />
     <Compile Include="EntityServices\Interfaces\IUserService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemService.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionCommentService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\RecordActionService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionService.cs" />
     <Compile Include="EntityServices\DifferentPositionContextException.cs" />

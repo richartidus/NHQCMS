@@ -16,24 +16,36 @@
             options = paperAssociation.options;
             inputs = paperAssociation.options.inputs;
 
-            inputs.documentNumberInputs = [inputs.titleInput, inputs.meetingInput]
+            inputs.documentNumberInputs = [inputs.titleInput, inputs.meetingInput, inputs.sequenceNumberInput];
             $(inputs.titleInput).focus();
             paperAssociation.bindEventHandlers();
             paperAssociation.updatePrefix();
+
+            paperAssociation.setGenerationType();
         },
 
         bindEventHandlers: function () {
             /// <summary>Bind the event handlers for the form.</summary>
 
             inputs.releasabilityInput.change(paperAssociation.onReleasabilityChange);
+            inputs.sequenceGenerationTypeInput.change(paperAssociation.onSequenceGenerationTypeInputChange);
+
+            $(inputs.sequenceNumberInput).bind("propertychange change click keyup input paste", paperAssociation.updateTitleAndSequenceNumber);
 
             $(inputs.titleInput).bind("propertychange change click keyup input paste", function () {
-                paperAssociation.updateTitle();
+                paperAssociation.updateTitleAndSequenceNumber();
             });
 
             $(inputs.meetingInput).bind("change", function () {
                 paperAssociation.updatePrefix();
             });
+        },
+
+        onSequenceGenerationTypeInputChange: function (){
+            /// <summary>Show/Hide the Document number, depending on the user's selection.</summary>
+
+            paperAssociation.updatePrefix();
+            inputHelpers.changeFormGroupVisibility(inputs.sequenceNumberInput, $(this).val() === "False");
         },
 
         onReleasabilityChange: function () {
@@ -49,6 +61,19 @@
             }
         },
 
+        setGenerationType: function() {
+                /// <summary>Sets the type of generation.</summary>
+
+                inputHelpers.changeFormGroupVisibility(inputs.sequenceNumberInput, paperAssociation.isAutomaticallyGenerated() === false);
+        },
+
+        isAutomaticallyGenerated: function () {
+            /// <summary>Return a value indicating whether the sequence number is automatically generated.</summary>
+            /// <returns type="boolean">Value indicating whether the sequence number is automatically generated.</returns>
+
+            return $("#automatic-option").prop("checked") === true;
+        },
+
         canCheckForDocumentNumber: function () {
             /// <summary>Returns a boolean value as to whether the conditions have been met to request a new document number.</summary>
             /// <returns type="Boolean">Value as to whether the conditions have been met to request a new document number.</returns>
@@ -57,7 +82,7 @@
                 return input.val() !== "";
             });
 
-            if (canCheck == false) {
+            if (canCheck === false) {
                 documentNumberSet = false;
             }
 
@@ -68,12 +93,14 @@
             /// <summary>Retrieve and append the document prefix.</summary>
 
             documentNumberSet = true;
+
+            paperAssociation.clearDocumentNumber();
             inputs.documentNumberTitleSpan.text("Loading...");
-            inputs.documentPrefixSpan.empty();
 
             var jsonData = {
                 MeetingId: inputs.meetingInput.val(),
-                PaperDocumentTypeId: inputs.paperDocumentTypeId
+                PaperDocumentTypeId: inputs.paperDocumentTypeId,
+                GetFullNumber: paperAssociation.isAutomaticallyGenerated()
             }
 
             $.ajax(options.paperNumberUrl,
@@ -85,11 +112,12 @@
             .done(function (response) {
                 if (response.Success === true) {
                     inputs.documentPrefixSpan.text(response.Values);
-                    paperAssociation.appendDocumentTitle();
+                    paperAssociation.appendDocumentNumberAndTitle();
                 }
             })
             .fail(function () {
                 documentNumberSet = false;
+                paperAssociation.clearDocumentNumber();
                 inputs.documentNumberTitleSpan.text("Error Loading Document Number");
             });
         },
@@ -100,33 +128,60 @@
             if(paperAssociation.canCheckForDocumentNumber()){
                 paperAssociation.getDocumentPrefix();
             } else {
-                inputs.documentPrefixSpan.empty();
-                inputs.documentNumberTitleSpan.empty();
+                paperAssociation.clearDocumentNumber();
             }
         },
 
-        updateTitle: function () {
+        updateTitleAndSequenceNumber: function () {
             /// <summary>Update the document number title element.</summary>
 
             if (paperAssociation.canCheckForDocumentNumber()) {
                 if ($(inputs.documentPrefixSpan).text() === '') {
-                    if (documentNumberSet == false)
+                    if (documentNumberSet === false)
                     {
                         paperAssociation.getDocumentPrefix();
                     }
                 } else {
-                    paperAssociation.appendDocumentTitle();
+                    paperAssociation.appendDocumentNumberAndTitle();
                 }
             } else {
-                inputs.documentPrefixSpan.empty();
-                inputs.documentNumberTitleSpan.empty();
+                paperAssociation.clearDocumentNumber();
             }
         },
 
-        appendDocumentTitle: function () {
+        clearDocumentNumber: function () {
+            ///<summary>Clear the document number fields.</summary>
+
+            inputs.documentPrefixSpan.empty();
+            inputs.documentNumberTitleSpan.empty();
+            inputs.sequenceTitleInput.empty();
+        },
+
+        appendDocumentNumberAndTitle: function () {
             /// <summary>Append the document title to the document number.</summary>
 
+            if (paperAssociation.isAutomaticallyGenerated() === false)
+            {
+                inputs.sequenceTitleInput.text(
+                    "-"
+                    + options.paperTypeAbbreviation
+                    + paperAssociation.leftPad(inputs.sequenceNumberInput.val(), 2));
+            }
+
             inputs.documentNumberTitleSpan.text("-" + inputs.titleInput.val());
+        },
+
+        leftPad: function (number, targetLength) {
+            /// <summary>Pads a number to a specified length.</summary>
+            /// <param name="number" type="Number">Number to pad.</param>
+            /// <param name="targetLength" type="Number">Digits to pad to.</param>
+            /// <remarks>Based on http://stackoverflow.com/a/8043254 </remarks>
+
+            var output = number + '';
+            while (output.length < targetLength) {
+                output = '0' + output;
+            }
+            return output;
         }
     };
 }();
