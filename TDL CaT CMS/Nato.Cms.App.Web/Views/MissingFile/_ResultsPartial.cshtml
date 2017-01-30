@@ -1,0 +1,140 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.Domain.Models.Extensions
+@model Nato.Cms.App.Web.Models.MissingFile.MissingFileStatesViewModel
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Documents with Missing Files</h3>
+    </div>
+
+    <div class="panel-body">
+        <p>The following documents have at least one missing file.</p>
+
+        <table class="table table-bordered table-hover table-middle sortable-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">Document Number</th>
+                    <th rowspan="2">Status</th>
+                    <th colspan="2">Draft</th>
+                    <th colspan="2">Published</th>
+                    <th rowspan="2" class="dt-no-sort"></th>
+                </tr>
+                <tr>
+                    <th style="width: 80px;">Database</th>
+                    <th style="width: 80px;">File</th>
+                    <th style="width: 80px;">Database</th>
+                    <th style="width: 80px;">File</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var revision in Model.RevisionsMissingFiles)
+                {
+                    <tr data-revision-id="@revision.RevisionId">
+                        <td>@Html.ActionLink(revision.RevisionDocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
+                        <td>@revision.RevisionStatus</td>
+
+                        @if (revision.HasDraftDatabase == false)
+                        {
+                            <td class="warning">
+                                <span class="glyphicon glyphicon-alert"></span>
+                                <span class="hidden">2</span>
+                            </td>
+
+                            <td class="active"><span class="hidden">1</span></td>
+                            <td class="active"><span class="hidden">1</span></td>
+                            <td class="active"><span class="hidden">1</span></td>
+                            <td class="text-center">
+                                @Ajax.ModalLink(
+                                "Upload",
+                                "Upload Missing File",
+                                "UploadMissingFileModal",
+                                "MissingFile",
+                                new { id = revision.RevisionId },
+                                new { @class = "btn btn-primary" })
+                            </td>
+                        }
+                        else
+                        {
+                            <td class="success">
+                                <span class="glyphicon glyphicon-ok"></span>
+                                <span class="hidden">3</span>
+                            </td>
+
+                            if (revision.HasDraftFile == false)
+                            {
+                                <td class="warning">
+                                    <span class="glyphicon glyphicon-alert"></span>
+                                    <span class="hidden">2</span>
+                                </td>
+
+                                <td class="active"><span class="hidden">1</span></td>
+                                <td class="active"><span class="hidden">1</span></td>
+                                <td class="text-center">
+                                    @Ajax.ModalLink(
+                                        "Upload",
+                                        "Upload Missing File",
+                                        "UploadMissingFileModal",
+                                        "MissingFile",
+                                        new { id = revision.RevisionId },
+                                        new { @class = "btn btn-primary" })
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="success">
+                                    <span class="glyphicon glyphicon-ok"></span>
+                                    <span class="hidden">3</span>
+                                </td>
+
+                                if (revision.RevisionStatus.IsDraft())
+                                {
+                                    <td class="active">N/A</td>
+                                    <td class="active">N/A</td>
+                                }
+                                else
+                                {
+                                    if (revision.HasPublishedDatabase == false)
+                                    {
+                                        <td class="warning">
+                                            <span class="glyphicon glyphicon-alert"></span>
+                                            <span class="hidden">2</span>
+                                        </td>
+
+                                        <td class="active"><span class="hidden">1</span></td>
+                                    }
+                                    else
+                                    {
+                                        <td class="success">
+                                            <span class="glyphicon glyphicon-ok"></span>
+                                            <span class="hidden">3</span>
+                                        </td>
+
+                                        if (revision.HasPublishedFile == false)
+                                        {
+                                            <td class="warning">
+                                                <span class="glyphicon glyphicon-alert"></span>
+                                                <span class="hidden">2</span>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="success">
+                                                <span class="glyphicon glyphicon-ok"></span>
+                                                <span class="hidden">3</span>
+                                            </td>
+                                        }
+                                    }
+                                }
+
+                                <td></td>
+                            }
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/DataTables-Generic")

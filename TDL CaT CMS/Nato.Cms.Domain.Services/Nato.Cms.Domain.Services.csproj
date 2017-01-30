@@ -109,6 +109,8 @@
     <Compile Include="DocumentService\DocumentMetadataUpdateService\UpdateMetadataPermissionException.cs" />
     <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
+    <Compile Include="DocumentService\FileStates\IMissingFileService.cs" />
+    <Compile Include="DocumentService\FileStates\MissingFileService.cs" />
     <Compile Include="DocumentService\GeneralDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\MeetingDocumentAssociationService.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\BaseDocumentAssociationModelBuilder.cs" />
@@ -117,7 +119,10 @@
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModel.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\PaperDocumentAssociationModelBuilder.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\GeneralDocument\GeneralDocumentMetadataSync.cs" />
+    <Compile Include="DocumentService\FileStates\MissingFileStatesBuilder.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
+    <Compile Include="DocumentService\FileStates\MissingFileStates.cs" />
+    <Compile Include="DocumentService\FileStates\RevisionFileState.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\GeneralDocumentOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\GeneralDocumentMappers\GeneralDocumentMapper.cs" />
     <Compile Include="EntityServices\AccountService.cs" />

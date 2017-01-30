@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -97,7 +98,26 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> returns a view model with the
-        /// <see cref="NewRecordActionItemViewModel.Actionees"/> property set.
+        /// <see cref="NewRecordActionItemViewModel.NextActionItemNumber"/> property propulated.
+        /// </summary>
+        [TestMethod]
+        public void Build_Valid_SetsNextActionItemNumber()
+        {
+            var recordAgendaItem = RecordAgendaItemModels.GetValidRecordAgendaItem();
+            var builder = GetBuilderWithMocks();
+
+            var returnedModel = builder
+                .SetRecordAgendaItem(recordAgendaItem)
+                .Build();
+
+            var expectedNextActionItemNumber = "01/01";
+
+            Assert.AreEqual(expectedNextActionItemNumber, returnedModel.NextActionItemNumber);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> returns a view model with the
+        /// <see cref="BaseActionItemViewModel.Actionees"/> property set.
         /// </summary>
         [TestMethod]
         public void Build_Valid_SetsActionees()

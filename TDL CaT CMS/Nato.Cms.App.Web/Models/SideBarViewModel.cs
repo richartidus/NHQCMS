@@ -59,6 +59,11 @@ namespace Nato.Cms.App.Web.Models
         public bool CanManageManageGroups { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user can manage missing <see cref="File"/>s.
+        /// </summary>
+        public bool CanManageMissingFiles { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the user has the <see cref="Permission.DocumentsUploadLegacyDocuments"/>
         /// permission.
         /// </summary>
@@ -67,7 +72,14 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets a value indicating whether the user can manage something.
         /// </summary>
-        public bool CanManage => CanCastVotes || CanManagePendingAccess || CanManageConfigurationItems || CanManageMeetings || CanManageVotingPeriods || CanManageManageGroups;
+        public bool CanManage =>
+            CanCastVotes
+            || CanManagePendingAccess
+            || CanManageConfigurationItems
+            || CanManageMeetings
+            || CanManageVotingPeriods
+            || CanManageManageGroups
+            || CanManageMissingFiles;
 
         /// <summary>
         /// Gets or sets a value indicating whether NTDLIP link should be displayed.
