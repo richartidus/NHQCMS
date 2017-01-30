@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </param>
         public void SetDocumentReferences(Ac322Document documentWithReferences)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
         public void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>
@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="headerLogo">New value for the metadata.</param>
         public void SetHeaderLogo(ImsHeaderLogo headerLogo)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="parentChangeProposal">Change proposal containing group of change proposals.</param>
         public void SetAssociatedChangeProposals(ChangeProposal parentChangeProposal)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="changeProposal">Change proposal to get the new value for the metadata from.</param>
         public void SetMovements(ChangeProposal changeProposal)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="required">New value for the metadata.</param>
         public void SetCoordinatedImplementation(bool required)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>
@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         public void UpdatePageCount()
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in presentation.
         }
 
         /// <summary>

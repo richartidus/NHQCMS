@@ -138,7 +138,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
         public void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures)
         {
-            throw new NotImplementedException();
+            // Do nothing; not stored in SharePoint metadata.
         }
 
         /// <summary>
