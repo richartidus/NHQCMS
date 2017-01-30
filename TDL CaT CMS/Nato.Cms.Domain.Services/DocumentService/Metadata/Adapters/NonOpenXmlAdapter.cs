@@ -22,6 +22,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="sharePointFile">SharePoint file containing metadata to work with.</param>
         public NonOpenXmlAdapter(File sharePointFile)
         {
+            if (sharePointFile == null)
+            {
+                throw new NotSupportedException(
+                    $"Cannot sync metadata of non-OpenXML documents when {nameof(_sharePointFile)} is null.");
+            }
+
             // Load the metadata (ListItemAllFields) from the SharePoint file so it can be manipulated.
             sharePointFile.Context.Load(sharePointFile.ListItemAllFields);
             sharePointFile.Context.ExecuteQuery();
