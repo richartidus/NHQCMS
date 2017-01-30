@@ -16,7 +16,6 @@ using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint.ContentTypes;
 using Group = Nato.Cms.Domain.Models.Group;
@@ -33,11 +32,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Service to use when working with group logos.
         /// </summary>
         private readonly IGroupLogoService _groupLogoService;
-
-        /// <summary>
-        /// Service to use when working with IMS header logos.
-        /// </summary>
-        private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
         /// Logger used by the service.
@@ -64,19 +58,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="unitOfWork">Data store this service will use</param>
         /// <param name="logger">Logger this service will use</param>
-        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
-            IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
             _logger = logger;
-            _imsHeaderLogoService = imsHeaderLogoService;
             _groupLogoService = groupLogoService;
             _documentRevisionService = documentRevisionService;
         }
@@ -395,7 +386,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 contentTypeId,
                 newDocumentDetails,
                 revision,
-                _imsHeaderLogoService,
                 _groupLogoService);
 
             var generalDocumentCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
@@ -441,7 +431,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 contentTypeId,
                 newDocumentDetails,
                 revision,
-                _imsHeaderLogoService,
                 _groupLogoService);
             var paperCreator = templateCreatorFactory.GetTemplateCreatorForDocumentType();
 
@@ -503,7 +492,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var changeProposal = GenerateChangeProposal(changeProposalDetails);
 
             var revision = changeProposal.GetUnpublishedRevision();
-            var changeProposalCreator = new ChangeProposalCreator(sharePointContext, revision);
+            var changeProposalCreator = new WordprocessingCreator(
+                sharePointContext,
+                DocumentRevisionContentTypeIds.ChangeProposal,
+                revision);
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -763,11 +755,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var paperCreator = default(TemplateCreatorBase);
             if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
             {
-                paperCreator = new Ac322DocumentCreator(
+                paperCreator = new WordprocessingCreator(
                     sharePointContext,
                     DgwmRevisionContentTypeIds.Ac322Document,
-                    revision,
-                    _imsHeaderLogoService);
+                    revision);
             }
             else if (details.TemplateType == TemplateType.Spreadsheet)
             {
@@ -1045,11 +1036,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
                 else
                 {
-                    paperCreator = new Ac322DocumentCreator(
+                    paperCreator = new WordprocessingCreator(
                         sharePointContext,
                         DgwmRevisionContentTypeIds.Ac322Document,
-                        revision,
-                        _imsHeaderLogoService);
+                        revision);
                 }
 
                 repo.Save(ac322Document);

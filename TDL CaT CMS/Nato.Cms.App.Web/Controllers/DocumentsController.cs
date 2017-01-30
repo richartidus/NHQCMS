@@ -104,7 +104,6 @@ namespace Nato.Cms.App.Web.Controllers
             _documentsService = new DocumentsService(
                 UnitOfWork,
                 Logger,
-                imsHeaderLogoService,
                 groupLogoService,
                 documentRevisionService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
