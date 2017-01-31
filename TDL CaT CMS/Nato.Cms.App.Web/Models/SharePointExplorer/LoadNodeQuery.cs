@@ -1,7 +1,7 @@
 ﻿using System;
 using Nato.Cms.SharePoint;
 
-namespace Nato.Cms.App.Web.Models.SharePointDiagnostics
+namespace Nato.Cms.App.Web.Models.SharePointExplorer
 {
     /// <summary>
     /// Model for querying a node.

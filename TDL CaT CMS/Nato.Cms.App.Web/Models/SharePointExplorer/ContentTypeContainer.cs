@@ -2,7 +2,7 @@
 using Microsoft.SharePoint.Client;
 using Nato.Cms.SharePoint;
 
-namespace Nato.Cms.App.Web.Models.SharePointDiagnostics
+namespace Nato.Cms.App.Web.Models.SharePointExplorer
 {
     public class ContentTypeContainer
     {

@@ -380,7 +380,7 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
-    <Compile Include="Models\SharePointDiagnostics\ContentTypeContainer.cs" />
+    <Compile Include="Models\SharePointExplorer\ContentTypeContainer.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -459,7 +459,7 @@
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
-    <Compile Include="Models\SharePointDiagnostics\LoadNodeQuery.cs" />
+    <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />

@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models.SharePointDiagnostics;
+using Nato.Cms.App.Web.Models.SharePointExplorer;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
