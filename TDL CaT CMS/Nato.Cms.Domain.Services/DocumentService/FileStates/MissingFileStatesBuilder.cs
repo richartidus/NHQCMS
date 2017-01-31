@@ -185,7 +185,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
                 {
                     // Check if document has a draft file within the database. If it does, check if it has a matching file
                     // within SharePoint.
-                    if (_draftFileNames.Contains(revision.DraftFile.FullFileName))
+                    if (_draftFileNames.Contains(SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName)))
                     {
                         revisionFileState.HasDraftSharePointFile = true;
                     }
@@ -196,7 +196,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
                         // Check if document has a published file within the database. If it does, check if it has a matching
                         // file within SharePoint.
                         if (revisionFileState.HasPublishedDatabase
-                            && _publishedFileNames.Contains(revision.PublishedFile.FullFileName))
+                            && _publishedFileNames.Contains(SharePointFilenameValidator.GetValidSharePointFilename(revision.PublishedFile.FullFileName)))
                         {
                             revisionFileState.HasPublishedSharePointFile = true;
                         }

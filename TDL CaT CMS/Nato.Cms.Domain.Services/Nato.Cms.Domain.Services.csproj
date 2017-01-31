@@ -115,6 +115,8 @@
     <Compile Include="DocumentService\Extensions\OpenXml\PresentationDocumentExtensions.cs" />
     <Compile Include="DocumentService\Extensions\OpenXml\SpreadsheetDocumentExtensions.cs" />
     <Compile Include="DocumentService\Extensions\OpenXml\WordprocessingDocumentExtensions.cs" />
+    <Compile Include="DocumentService\FileStates\IMissingFileService.cs" />
+    <Compile Include="DocumentService\FileStates\MissingFileService.cs" />
     <Compile Include="DocumentService\GeneralDocumentNumberGenerator.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\MeetingDocumentAssociationService.cs" />
     <Compile Include="DocumentService\MeetingDocumentAssociation\Models\BaseDocumentAssociationModelBuilder.cs" />
