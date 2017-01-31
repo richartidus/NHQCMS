@@ -10,7 +10,7 @@
         <ul>
             @foreach (var contentType in Model.ContentTypes)
             {
-                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.ContentType" data-webId="@Model.ParentWeb.Id" data-listId="@Model.Id" data-content-type-id="@contentType.Id">@contentType.Name</li>
+                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.ListContentType" data-webId="@Model.ParentWeb.Id" data-listId="@Model.Id" data-content-type-id="@contentType.Id">@contentType.Name</li>
             }
         </ul>
     </li>

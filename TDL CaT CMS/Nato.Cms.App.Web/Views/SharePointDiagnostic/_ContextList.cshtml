@@ -24,7 +24,7 @@
             <li data-jstree='{"icon":"fa fa-list-alt"}'>Trace Correlation Id: @Model.TraceCorrelationId</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>URL: @Model.Url</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>Validate on Client: @Model.ValidateOnClient</li>
-            <li data-jstree='{"icon":"fa fa-globe"}' class="jstree-closed" data-type="@SharePointType.Web" data-id="@Model.Web.Id">Web</li>
+            <li data-jstree='{"icon":"fa fa-globe"}' class="jstree-closed" data-type="@SharePointType.Web" data-id="@Model.Web.Id">Web: @Model.Web.Title</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>Web Request Executor Factory: @Model.WebRequestExecutorFactory</li>
         </ul>
     </li>

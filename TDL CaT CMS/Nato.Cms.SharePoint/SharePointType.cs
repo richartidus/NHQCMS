@@ -21,15 +21,24 @@
         Web = 3,
 
         /// <summary>
-        /// Represents a <see cref="Microsoft.SharePoint.Client.ContentType"/>.
+        /// Represents a <see cref="Microsoft.SharePoint.Client.ContentType"/> in a
+        /// <see cref="Microsoft.SharePoint.Client.List"/>.
         /// </summary>
-        ContentType = 4,
+        ListContentType = 4,
 
         /// <summary>
         /// Represents a <see cref="Microsoft.SharePoint.Client.List"/>.
         /// </summary>
         List = 5,
 
-        Field = 6
+        Field = 6,
+
+        /// <summary>
+        /// Represents a <see cref="Microsoft.SharePoint.Client.ContentType"/> in a
+        /// <see cref="Microsoft.SharePoint.Client.Web"/>.
+        /// </summary>
+        WebContentType = 7,
+
+        AvailableWebContentType = 8
     }
 }

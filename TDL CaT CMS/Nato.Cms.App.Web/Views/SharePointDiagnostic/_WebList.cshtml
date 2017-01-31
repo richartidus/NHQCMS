@@ -1,7 +1,5 @@
-﻿@using Nato.Cms.App.Web.Controllers
-@using Nato.Cms.SharePoint
+﻿@using Nato.Cms.SharePoint
 @model Microsoft.SharePoint.Client.Web
-
 <ul>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowCreateDeclarativeWorkflowForCurrentUser: @Model.AllowCreateDeclarativeWorkflowForCurrentUser</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowDesignerForCurrentUser: @Model.AllowDesignerForCurrentUser</li>
@@ -16,100 +14,11 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>AssociatedMemberGroup: @Model.AssociatedMemberGroup</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>AssociatedOwnerGroup: @Model.AssociatedOwnerGroup</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>AssociatedVisitorGroup: @Model.AssociatedVisitorGroup</li>
-    <li data-jstree='{"icon":"fa fa-files-o"}'>
-        AvailableContentTypes
+    <li data-jstree='{"icon":"fa fa-files-o"}'>AvailableContentTypes
         <ul>
-            @foreach (var contentType in Model.AvailableContentTypes)
+            @foreach (var availableContentType in Model.AvailableContentTypes)
             {
-                <li data-jstree='{"icon":"fa fa-file-o"}'>
-                    @contentType.Name
-                    <ul>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @contentType.Description</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DisplayFormTemplateName: @contentType.DisplayFormTemplateName</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DisplayFormUrl: @contentType.DisplayFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplate: @contentType.DocumentTemplate</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplateUrl: @contentType.DocumentTemplateUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>EditFormTemplateName: @contentType.EditFormTemplateName</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>EditFormUrl: @contentType.EditFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-files-o"}'>
-                            FieldLinks
-                            <ul>
-                                @foreach (var fieldLink in contentType.FieldLinks)
-                                {
-                                    <li data-jstree='{"icon":"fa fa-file-o"}'>
-                                        @fieldLink.Name
-                                        <ul>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Hidden: @fieldLink.Hidden</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @fieldLink.Id</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @fieldLink.Name</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Required: @fieldLink.Required</li>
-                                        </ul>
-                                    </li>
-                                }
-                            </ul>
-                        </li>
-                        <li data-jstree='{"icon":"fa fa-files-o"}'>
-                            Fields
-                            <ul>
-                                @foreach (var field in contentType.Fields)
-                                {
-                                    <li data-jstree='{"icon":"fa fa-file-o"}'>
-                                        @field.Title
-                                        <ul>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>CanBeDeleted: @field.CanBeDeleted</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultValue: @field.DefaultValue</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @field.Description</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Direction: @field.Direction</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>EnforceUniqueValues: @field.EnforceUniqueValues</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>EntityPropertyName: @field.EntityPropertyName</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>FieldTypeKind: @field.FieldTypeKind</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Filterable: @field.Filterable</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>FromBaseType: @field.FromBaseType</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Group: @field.Group</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Hidden: @field.Hidden</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @field.Id</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Indexed: @field.Indexed</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>InternalName: @field.InternalName</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>JSLink: @field.JSLink</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>ReadOnlyField: @field.ReadOnlyField</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Required: @field.Required</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXml: @field.SchemaXml</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXmlWithResourceTokens: @field.SchemaXmlWithResourceTokens</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Scope: @field.Scope</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Sealed: @field.Sealed</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Sortable: @field.Sortable</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>StaticName: @field.StaticName</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>Title: @field.Title</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>TypeAsString: @field.TypeAsString</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>TypeDisplayName: @field.TypeDisplayName</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>TypeShortDescription: @field.TypeShortDescription</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>ValidationFormula: @field.ValidationFormula</li>
-                                            <li data-jstree='{"icon":"fa fa-list-alt"}'>ValidationMessage: @field.ValidationMessage</li>
-                                        </ul>
-                                    </li>
-                                }
-                            </ul>
-                        </li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Group: @contentType.Group</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Hidden: @contentType.Hidden</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @contentType.Id</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>JSLink: @contentType.JSLink</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileDisplayFormUrl: @contentType.MobileDisplayFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileEditFormUrl: @contentType.MobileEditFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileNewFormUrl: @contentType.MobileNewFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @contentType.Name</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>NewFormTemplateName: @contentType.NewFormTemplateName</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>NewFormUrl: @contentType.NewFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Parent: @contentType.Parent</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>ReadOnly: @contentType.ReadOnly</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXml: @contentType.SchemaXml</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXmlWithResourceTokens: @contentType.SchemaXmlWithResourceTokens</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Scope: @contentType.Scope</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Sealed: @contentType.Sealed</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>StringId: @contentType.StringId</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>WorkflowAssociations: @contentType.WorkflowAssociations</li>
-                    </ul>
-                </li>
+                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.AvailableWebContentType" data-webId="@Model.Id" data-content-type-id="@availableContentType.Id">@availableContentType.Name</li>
             }
         </ul>
     </li>
@@ -119,38 +28,7 @@
         <ul>
             @foreach (var contentType in Model.ContentTypes)
             {
-                <li data-jstree='{"icon":"fa fa-file-o"}'>
-                    @contentType.Name
-                    <ul>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @contentType.Description</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DisplayFormTemplateName: @contentType.DisplayFormTemplateName</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DisplayFormUrl: @contentType.DisplayFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplate: @contentType.DocumentTemplate</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplateUrl: @contentType.DocumentTemplateUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>EditFormTemplateName: @contentType.EditFormTemplateName</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>EditFormUrl: @contentType.EditFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>FieldLinks: @contentType.FieldLinks</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Fields: @contentType.Fields</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Group: @contentType.Group</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Hidden: @contentType.Hidden</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @contentType.Id</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>JSLink: @contentType.JSLink</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileDisplayFormUrl: @contentType.MobileDisplayFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileEditFormUrl: @contentType.MobileEditFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileNewFormUrl: @contentType.MobileNewFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @contentType.Name</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>NewFormTemplateName: @contentType.NewFormTemplateName</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>NewFormUrl: @contentType.NewFormUrl</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Parent: @contentType.Parent</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>ReadOnly: @contentType.ReadOnly</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXml: @contentType.SchemaXml</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXmlWithResourceTokens: @contentType.SchemaXmlWithResourceTokens</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Scope: @contentType.Scope</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>Sealed: @contentType.Sealed</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>StringId: @contentType.StringId</li>
-                        <li data-jstree='{"icon":"fa fa-list-alt"}'>WorkflowAssociations: @contentType.WorkflowAssociations</li>
-                    </ul>
-                </li>
+                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.WebContentType" data-webId="@Model.Id" data-content-type-id="@contentType.Id">@contentType.Name</li>
             }
         </ul>
     </li>
