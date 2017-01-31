@@ -170,10 +170,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 metadataSync.Sync(prioritizeCms);
                 sharePointFile.SaveBinary(revisionStream);
             }
-            catch (MetadataSyncException exception)
+            catch (MetadataSyncException)
             {
-                // Log that metadata sync failed, but do not stop the process from continuing.
-                _logger.Warn(exception.Message);
+                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
+                throw;
             }
 
             // Check in the draft file.

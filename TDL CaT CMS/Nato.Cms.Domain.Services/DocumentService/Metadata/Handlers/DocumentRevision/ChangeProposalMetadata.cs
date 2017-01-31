@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
             {
                 var dateTimeString = value != null
                     ? ((DateTime)value).ToString("s") + "Z"
-                    : string.Empty;
+                    : null;
 
                 MetadataAdapter.SetServerProperty("NatoEffectiveDate", dateTimeString);
             }
