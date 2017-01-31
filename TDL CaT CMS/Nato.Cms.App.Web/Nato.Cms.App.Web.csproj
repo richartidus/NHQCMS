@@ -214,7 +214,7 @@
     <Compile Include="Controllers\OtherDocumentSearchController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Controllers\MissingFileController.cs" />
-    <Compile Include="Controllers\SharePointDiagnosticController.cs" />
+    <Compile Include="Controllers\SharePointExplorerController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
@@ -460,8 +460,8 @@
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointDiagnostics\LoadNodeQuery.cs" />
-    <Content Include="Views\SharePointDiagnostic\_FieldList.cshtml" />
-    <None Include="Views\SharePointDiagnostic\_ContextList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
+    <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\images\ui-icons_444444_256x240.png" />
@@ -1265,13 +1265,13 @@
     <Content Include="Views\RecordActionComment\_ManageRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
-    <Content Include="Views\SharePointDiagnostic\Index.cshtml" />
+    <Content Include="Views\SharePointExplorer\Index.cshtml" />
     <Content Include="Views\MissingFile\_UploadMissingFileModal.cshtml" />
-    <Content Include="Views\SharePointDiagnostic\_WebList.cshtml" />
-    <Content Include="Views\SharePointDiagnostic\_SiteList.cshtml" />
-    <Content Include="Views\SharePointDiagnostic\_ListList.cshtml" />
-    <Content Include="Views\SharePointDiagnostic\_ContentTypeList.cshtml" />
-    <Content Include="Views\SharePointDiagnostic\_FieldLinkList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_WebList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_SiteList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_ListList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_ContentTypeList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_FieldLinkList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

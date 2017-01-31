@@ -9,10 +9,13 @@ using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for exploring the contents of a SharePoint <see cref="ClientContext"/>.
+    /// </summary>
     [RequireSuperUser]
-    public class SharePointDiagnosticController : CmsController
+    public class SharePointExplorerController : CmsController
     {
-        public SharePointDiagnosticController(ILogger logger, UnitOfWork unitOfWork)
+        public SharePointExplorerController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
         }
