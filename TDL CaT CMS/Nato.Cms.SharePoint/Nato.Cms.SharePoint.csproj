@@ -101,6 +101,7 @@
     <Compile Include="SharePointHelper.cs" />
     <Compile Include="SharePointListDefinitions.cs" />
     <Compile Include="SharePointSiteDefinitions.cs" />
+    <Compile Include="SharePointType.cs" />
     <Compile Include="WasValidator.cs" />
   </ItemGroup>
   <ItemGroup>
