@@ -28,6 +28,8 @@
         /// <summary>
         /// Represents a <see cref="Microsoft.SharePoint.Client.List"/>.
         /// </summary>
-        List = 5
+        List = 5,
+
+        Field = 6
     }
 }

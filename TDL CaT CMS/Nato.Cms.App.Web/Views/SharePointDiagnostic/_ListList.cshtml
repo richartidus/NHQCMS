@@ -1,0 +1,82 @@
+﻿@using Nato.Cms.SharePoint
+@model Microsoft.SharePoint.Client.List
+
+<ul>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowContentTypes: @Model.AllowContentTypes</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>BaseTemplate: @Model.BaseTemplate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>BaseType: @Model.BaseType</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>BrowserFileHandling: @Model.BrowserFileHandling</li>
+    <li data-jstree='{"icon":"fa fa-files-o"}'>ContentTypes
+        <ul>
+            @foreach (var contentType in Model.ContentTypes)
+            {
+                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.ContentType" data-listId="@Model.Id" data-content-type-id="@contentType.Id">@contentType.Name</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ContentTypesEnabled: @Model.ContentTypesEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Created: @Model.Created</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DataSource: @Model.DataSource</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultContentApprovalWorkflowId: @Model.DefaultContentApprovalWorkflowId</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultDisplayFormUrl: @Model.DefaultDisplayFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultEditFormUrl: @Model.DefaultEditFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultNewFormUrl: @Model.DefaultNewFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultView: @Model.DefaultView</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DefaultViewUrl: @Model.DefaultViewUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @Model.Description</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Direction: @Model.Direction</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplateUrl: @Model.DocumentTemplateUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DraftVersionVisibility: @Model.DraftVersionVisibility</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EffectiveBasePermissions: @Model.EffectiveBasePermissions</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EffectiveBasePermissionsForUI: @Model.EffectiveBasePermissionsForUI</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EnableAttachments: @Model.EnableAttachments</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EnableFolderCreation: @Model.EnableFolderCreation</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EnableMinorVersions: @Model.EnableMinorVersions</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EnableModeration: @Model.EnableModeration</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EnableVersioning: @Model.EnableVersioning</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EntityTypeName: @Model.EntityTypeName</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EventReceivers: @Model.EventReceivers</li>
+    <li data-jstree='{"icon":"fa fa-files-o"}'>Fields
+        <ul>
+            @foreach (var field in Model.Fields)
+            {
+                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.Field" data-listId="@Model.Id" data-field-id="@field.Id">@field.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ForceCheckout: @Model.ForceCheckout</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Forms: @Model.Forms</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>HasExternalDataSource: @Model.HasExternalDataSource</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Hidden: @Model.Hidden</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @Model.Id</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ImageUrl: @Model.ImageUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>InformationRightsManagementSettings: @Model.InformationRightsManagementSettings</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IrmEnabled: @Model.IrmEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IrmExpire: @Model.IrmExpire</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IrmReject: @Model.IrmReject</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IsApplicationList: @Model.IsApplicationList</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IsCatalog: @Model.IsCatalog</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IsPrivate: @Model.IsPrivate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IsSiteAssetsLibrary: @Model.IsSiteAssetsLibrary</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ItemCount: @Model.ItemCount</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>LastItemDeletedDate: @Model.LastItemDeletedDate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>LastItemModifiedDate: @Model.LastItemModifiedDate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ListItemEntityTypeFullName: @Model.ListItemEntityTypeFullName</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MajorVersionLimit: @Model.MajorVersionLimit</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MajorWithMinorVersionsLimit: @Model.MajorWithMinorVersionsLimit</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MultipleDataList: @Model.MultipleDataList</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>NoCrawl: @Model.NoCrawl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>OnQuickLaunch: @Model.OnQuickLaunch</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ParentWeb: @Model.ParentWeb</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ParentWebUrl: @Model.ParentWebUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RootFolder: @Model.RootFolder</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXml: @Model.SchemaXml</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerTemplateCanCreateFolders: @Model.ServerTemplateCanCreateFolders</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>TemplateFeatureId: @Model.TemplateFeatureId</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Title: @Model.Title</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UserCustomActions: @Model.UserCustomActions</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ValidationFormula: @Model.ValidationFormula</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ValidationMessage: @Model.ValidationMessage</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Views: @Model.Views</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>WorkflowAssociations: @Model.WorkflowAssociations</li>
+</ul>

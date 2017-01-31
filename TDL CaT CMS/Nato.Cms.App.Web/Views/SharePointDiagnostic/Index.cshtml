@@ -33,6 +33,14 @@
                                 if (node.data['id'] != null) {
                                     data['WebId'] = node.data.id;
                                 }
+
+                                if (node.data['webid'] != null) {
+                                    data['WebId'] = node.data['webid'];
+                                }
+
+                                if (node.data['listid'] != null) {
+                                    data['ListId'] = node.data['listid'];
+                                }
                             }
 
                             return data;

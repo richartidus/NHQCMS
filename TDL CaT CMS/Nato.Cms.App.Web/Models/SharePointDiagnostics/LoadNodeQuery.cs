@@ -17,5 +17,7 @@ namespace Nato.Cms.App.Web.Models.SharePointDiagnostics
         /// Gets or sets the ID of a <see cref="Microsoft.SharePoint.Client.Web"/> to load.
         /// </summary>
         public Guid WebId { get; set; }
+
+        public Guid ListId { get; set; }
     }
 }
