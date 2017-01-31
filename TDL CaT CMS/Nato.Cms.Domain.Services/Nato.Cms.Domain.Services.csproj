@@ -126,6 +126,7 @@
     <Compile Include="DocumentService\Metadata\Adapters\AdapterType.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\NonOpenXmlAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\PresentationDocumentAdapter.cs" />
+    <Compile Include="DocumentService\Metadata\Adapters\SpreadsheetDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\BaseMetadataSync.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\CommonOpenXmlAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Adapters\IMetadataAdapter.cs" />

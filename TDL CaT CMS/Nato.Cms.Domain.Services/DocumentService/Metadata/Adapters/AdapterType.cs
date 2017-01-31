@@ -20,6 +20,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Adapter for updating metadata within <see cref="PresentationDocument"/>.
         /// </summary>
-        Presentation
+        Presentation,
+
+        /// <summary>
+        /// Adapter for updating metadata within <see cref="SpreadsheetDocument"/>.
+        /// </summary>
+        Spreadsheet
     }
 }

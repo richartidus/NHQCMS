@@ -73,6 +73,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     var presentationDocument = PresentationDocument.Open(_stream, true);
                     adapter = new PresentationDocumentAdapter(presentationDocument);
                     break;
+                case AdapterType.Spreadsheet:
+                    var spreadsheetDocument = SpreadsheetDocument.Open(_stream, true);
+                    adapter = new SpreadsheetDocumentAdapter(spreadsheetDocument);
+                    break;
                 default:
                     throw new NotImplementedException($"{nameof(AdapterType)} not implemented.");
             }
@@ -95,6 +99,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             else if (CanOpenAsPresentation())
             {
                 adapterType = AdapterType.Presentation;
+            }
+            else if (CanOpenAsSpreadsheet())
+            {
+                adapterType = AdapterType.Spreadsheet;
             }
 
             return adapterType;
@@ -152,6 +160,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             }
 
             return canOpenAsPresentation;
+        }
+
+        /// <summary>
+        /// Check if the file this factory is for can be opened as a <see cref="SpreadsheetDocument"/>.
+        /// </summary>
+        /// <returns>True if file is a <see cref="SpreadsheetDocument"/>, false otherwise.</returns>
+        private bool CanOpenAsSpreadsheet()
+        {
+            var canOpenAsSpreadsheet = true;
+
+            try
+            {
+                SpreadsheetDocument.Open(_stream, true);
+            }
+            catch (Exception exception)
+            {
+                if (exception is OpenXmlPackageException || exception is FileFormatException)
+                {
+                    canOpenAsSpreadsheet = false;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return canOpenAsSpreadsheet;
         }
     }
 }
