@@ -350,6 +350,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
+    <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
@@ -453,6 +454,7 @@
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="Ninject\CalendarServiceResolver.cs" />
+    <Compile Include="Ninject\MissingFileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UserServiceResolver.cs" />
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
@@ -1264,6 +1266,7 @@
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
     <Content Include="Views\SharePointDiagnostic\Index.cshtml" />
+    <Content Include="Views\MissingFile\_UploadMissingFileModal.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_WebList.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_SiteList.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_ListList.cshtml" />

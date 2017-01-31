@@ -8,7 +8,7 @@
     background: url("img/nato_compass.png") no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
     border-bottom: 3px solid #07B2EA;
     font-size: 18px;
-    min-height: 73px;
+    min-height: 80px;
     margin-bottom: 0;
 }
 
@@ -35,7 +35,7 @@
             }
 
     .navbar-nato .navbar-brand {
-        padding: 5px;
+        padding: 9px;
     }
 
     .navbar-nato a {

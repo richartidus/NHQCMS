@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.Domain.Models.Extensions
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.Domain.Models.Extensions
 @model Nato.Cms.App.Web.Models.MissingFile.MissingFileStatesViewModel
 
 <div class="panel panel-primary">
@@ -16,6 +17,7 @@
                     <th rowspan="2">Status</th>
                     <th colspan="2">Draft</th>
                     <th colspan="2">Published</th>
+                    <th rowspan="2" class="dt-no-sort"></th>
                 </tr>
                 <tr>
                     <th style="width: 80px;">Database</th>
@@ -28,7 +30,7 @@
             <tbody>
                 @foreach (var revision in Model.RevisionsMissingFiles)
                 {
-                    <tr>
+                    <tr data-revision-id="@revision.RevisionId">
                         <td>@Html.ActionLink(revision.RevisionDocumentNumber, "Document", "Documents", new { id = revision.DocumentId }, null)</td>
                         <td>@revision.RevisionStatus</td>
 
@@ -42,6 +44,15 @@
                             <td class="active"><span class="hidden">1</span></td>
                             <td class="active"><span class="hidden">1</span></td>
                             <td class="active"><span class="hidden">1</span></td>
+                            <td class="text-center">
+                                @Ajax.ModalLink(
+                                "Upload",
+                                "Upload Missing File",
+                                "UploadMissingFileModal",
+                                "MissingFile",
+                                new { id = revision.RevisionId },
+                                new { @class = "btn btn-primary" })
+                            </td>
                         }
                         else
                         {
@@ -59,6 +70,15 @@
 
                                 <td class="active"><span class="hidden">1</span></td>
                                 <td class="active"><span class="hidden">1</span></td>
+                                <td class="text-center">
+                                    @Ajax.ModalLink(
+                                        "Upload",
+                                        "Upload Missing File",
+                                        "UploadMissingFileModal",
+                                        "MissingFile",
+                                        new { id = revision.RevisionId },
+                                        new { @class = "btn btn-primary" })
+                                </td>
                             }
                             else
                             {
@@ -106,6 +126,8 @@
                                         }
                                     }
                                 }
+
+                                <td></td>
                             }
                         }
                     </tr>
