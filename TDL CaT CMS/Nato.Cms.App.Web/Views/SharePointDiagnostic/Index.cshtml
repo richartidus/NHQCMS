@@ -1,0 +1,46 @@
+﻿@using Nato.Cms.App.Web.Controllers
+@using Nato.Cms.SharePoint
+@{
+    ViewBag.Title = "SharePoint Diagnostics";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div id="jsTree">
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/jsTree")
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jsTree")
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#jsTree').jstree({
+                'core': {
+                    'data': {
+                        'url': '@Url.Action("LoadNode")',
+                        'data': function(node) {
+                            var data = {};
+
+                            data['type'] = '@SharePointType.ClientContext';
+
+                            if (node !== undefined && node !== null && node.data !== null && node.data !== undefined) {
+                                if (node.data['type'] != null) {
+                                    data['type'] = node.data.type;
+                                }
+
+                                if (node.data['id'] != null) {
+                                    data['id'] = node.data.id;
+                                }
+                            }
+
+                            return data;
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

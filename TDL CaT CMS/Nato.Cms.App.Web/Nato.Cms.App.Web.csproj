@@ -214,6 +214,7 @@
     <Compile Include="Controllers\OtherDocumentSearchController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Controllers\MissingFileController.cs" />
+    <Compile Include="Controllers\SharePointDiagnosticController.cs" />
     <Compile Include="Controllers\SystemInfoController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
@@ -457,6 +458,7 @@
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <None Include="Views\SharePointDiagnostic\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\images\ui-icons_444444_256x240.png" />
@@ -1261,6 +1263,9 @@
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
     <Content Include="Views\SystemInfo\Index.cshtml" />
+    <Content Include="Views\SharePointDiagnostic\Index.cshtml" />
+    <Content Include="Views\SharePointDiagnostic\_WebList.cshtml" />
+    <Content Include="Views\SharePointDiagnostic\_SiteList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

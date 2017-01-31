@@ -1,0 +1,46 @@
+﻿@using Nato.Cms.App.Web.Controllers
+@using Nato.Cms.SharePoint
+@model Microsoft.SharePoint.Client.Site
+
+<ul>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Create Declarative Workflow: @Model.AllowCreateDeclarativeWorkflow</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Designer: @Model.AllowDesigner</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Master Page Editing: @Model.AllowMasterPageEditing</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Revert From Template: @Model.AllowRevertFromTemplate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Save Declarative Workflow as Template: @Model.AllowSaveDeclarativeWorkflowAsTemplate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Save Publish Declarative Workflow: @Model.AllowSavePublishDeclarativeWorkflow</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Self Service Upgrade: @Model.AllowSelfServiceUpgrade</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Allow Self Service Upgrade Evaluation: @Model.AllowSelfServiceUpgradeEvaluation</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Audit: @Model.Audit</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Audit Log Trimming Retention: @Model.AuditLogTrimmingRetention</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Can Upgrade: @Model.CanUpgrade</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Compatibility Level: @Model.CompatibilityLevel</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Event Receivers: @Model.EventReceivers</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Features: @Model.Features</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @Model.Id</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Lock Issue: @Model.LockIssue</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Max Items Per Throttled Operation: @Model.MaxItemsPerThrottledOperation</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Object Version: @Model.ObjectVersion</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Owner: @Model.Owner</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Path: @Model.Path</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Primary URI: @Model.PrimaryUri</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Read Only: @Model.ReadOnly</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Recycle Bin: @Model.RecycleBin</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Required Designer Version: @Model.RequiredDesignerVersion</li>
+    <li data-jstree='{"icon":"fa fa-globe"}' class="jstree-closed" data-type="@SharePointType.Web" data-id="@Model.RootWeb.Id">Root Web</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Secondary Contact: @Model.SecondaryContact</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Server Object is Null: @Model.ServerObjectIsNull</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Server Relative URL: @Model.ServerRelativeUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Share by Link Enabled: @Model.ShareByLinkEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Show URL Structure: @Model.ShowUrlStructure</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Tag: @Model.Tag</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Trim Audit Log: @Model.TrimAuditLog</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Typed Object: @Model.TypedObject</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UI Version Configuration Enabled: @Model.UIVersionConfigurationEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Upgrade Info: @Model.UpgradeInfo</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Upgrade Reminder Date: @Model.UpgradeReminderDate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Upgrading: @Model.Upgrading</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>URL: @Model.Url</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Usage: @Model.Usage</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>User Custom Actions: @Model.UserCustomActions</li>
+</ul>
