@@ -13,12 +13,16 @@ namespace Nato.Cms.App.Web.Models.SharePointDiagnostics
         /// </summary>
         public SharePointType NodeType { get; set; }
 
+        public SharePointType FieldParentType { get; set; }
+
         /// <summary>
         /// Gets or sets the ID of a <see cref="Microsoft.SharePoint.Client.Web"/> to load.
         /// </summary>
         public Guid WebId { get; set; }
 
         public Guid ListId { get; set; }
+
+        public Guid FieldId { get; set; }
 
         public string ContentTypeId { get; set; }
     }

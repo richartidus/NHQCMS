@@ -49,7 +49,14 @@
             }
         </ul>
     </li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>Fields: @Model.Fields</li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>Fields
+        <ul>
+            @foreach (var field in Model.Fields)
+            {
+                <li data-jstree='{"icon":"fa fa-list"}' class="jstree-closed" data-type="@SharePointType.Field" data-field-parent-type="@SharePointType.Web" data-webId="@Model.Id" data-field-id="@field.Id">@field.Title</li>
+            }
+        </ul>
+    </li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Folders: @Model.Folders</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @Model.Id</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>IsMultilingual: @Model.IsMultilingual</li>

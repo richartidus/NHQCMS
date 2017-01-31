@@ -45,6 +45,14 @@
                                 if (node.data['contentTypeId'] != null) {
                                     data['ContentTypeId'] = node.data['contentTypeId'];
                                 }
+
+                                if (node.data['fieldId'] != null) {
+                                    data['FieldId'] = node.data['fieldId'];
+                                }
+
+                                if (node.data['fieldParentType'] != null) {
+                                    data['FieldParentType'] = node.data['fieldParentType'];
+                                }
                             }
 
                             return data;

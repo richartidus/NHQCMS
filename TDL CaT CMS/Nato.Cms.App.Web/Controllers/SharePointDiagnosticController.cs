@@ -49,11 +49,61 @@ namespace Nato.Cms.App.Web.Controllers
                 case SharePointType.AvailableWebContentType:
                     partialView = LoadAvailableWebContentTypeNode(query);
                     break;
+                case SharePointType.Field:
+                    partialView = LoadFieldNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
 
             return partialView;
+        }
+
+        private PartialViewResult LoadFieldNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var requestedField = default(Field);
+            var webContainingFields = default(Microsoft.SharePoint.Client.Web);
+            var requestedList = default(List);
+            var requestedContentType = default(ContentType);
+
+            switch (query.FieldParentType)
+            {
+                case SharePointType.ListContentType:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedList = webContainingFields.Lists.GetById(query.ListId);
+                    requestedContentType = requestedList.ContentTypes.GetById(query.ContentTypeId);
+                    requestedField = requestedContentType.Fields.GetById(query.FieldId);
+                    break;
+                case SharePointType.Web:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedField = webContainingFields.Fields.GetById(query.FieldId);
+                    break;
+                case SharePointType.WebContentType:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedContentType = webContainingFields.ContentTypes.GetById(query.ContentTypeId);
+                    requestedField = requestedContentType.Fields.GetById(query.FieldId);
+                    break;
+                case SharePointType.AvailableWebContentType:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedContentType = webContainingFields.AvailableContentTypes.GetById(query.ContentTypeId);
+                    requestedField = requestedContentType.Fields.GetById(query.FieldId);
+                    break;
+                case SharePointType.List:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedList = webContainingFields.Lists.GetById(query.ListId);
+                    requestedField = requestedList.Fields.GetById(query.FieldId);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            context.Load(requestedField);
+            context.Load(requestedField, field => field.SchemaXmlWithResourceTokens);
+            context.ExecuteQuery();
+
+            return PartialView("_FieldList", requestedField);
         }
 
         private PartialViewResult LoadListContentTypeNode(LoadNodeQuery query)
@@ -65,10 +115,15 @@ namespace Nato.Cms.App.Web.Controllers
             var requestedContentType = requestedList.ContentTypes.GetById(query.ContentTypeId);
 
             context.Load(requestedContentType);
-            context.Load(requestedContentType, contentType => contentType.SchemaXmlWithResourceTokens);
+            context.Load(
+                requestedContentType,
+                contentType => contentType.Fields.Include(
+                    field => field.Id,
+                    field => field.Title),
+                contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
-            return PartialView("_ContentTypeList", requestedContentType);
+            return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.ListContentType, ListId = query.ListId, WebId = query.WebId });
         }
 
         private PartialViewResult LoadWebContentTypeNode(LoadNodeQuery query)
@@ -79,10 +134,15 @@ namespace Nato.Cms.App.Web.Controllers
             var requestedContentType = webContainingContentType.ContentTypes.GetById(query.ContentTypeId);
 
             context.Load(requestedContentType);
-            context.Load(requestedContentType, contentType => contentType.SchemaXmlWithResourceTokens);
+            context.Load(
+                requestedContentType,
+                contentType => contentType.Fields.Include(
+                    field => field.Id,
+                    field => field.Title),
+                contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
-            return PartialView("_ContentTypeList", requestedContentType);
+            return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.WebContentType, WebId = query.WebId });
         }
 
         private PartialViewResult LoadAvailableWebContentTypeNode(LoadNodeQuery query)
@@ -93,10 +153,15 @@ namespace Nato.Cms.App.Web.Controllers
             var requestedContentType = webContainingContentType.AvailableContentTypes.GetById(query.ContentTypeId);
 
             context.Load(requestedContentType);
-            context.Load(requestedContentType, contentType => contentType.SchemaXmlWithResourceTokens);
+            context.Load(
+                requestedContentType,
+                contentType => contentType.Fields.Include(
+                    field => field.Id,
+                    field => field.Title),
+                contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
-            return PartialView("_ContentTypeList", requestedContentType);
+            return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.AvailableWebContentType, WebId = query.WebId });
         }
 
         private PartialViewResult LoadListNode(LoadNodeQuery query)
@@ -146,13 +211,7 @@ namespace Nato.Cms.App.Web.Controllers
             var context = GetSharePointContext();
 
             context.Load(context.Site);
-            context.Load(
-                context.Site,
-                site => site.CanUpgrade,
-                site => site.UpgradeInfo,
-                site => site.Usage,
-                site => site.RootWeb.Id,
-                site => site.RootWeb.Title);
+            context.Load(context.Site, site => site.CanUpgrade, site => site.UpgradeInfo, site => site.Usage, site => site.RootWeb.Id, site => site.RootWeb.Title);
 
             context.ExecuteQuery();
 
@@ -165,34 +224,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var requestedWeb = context.Site.OpenWebById(query.WebId);
             context.Load(requestedWeb);
-            context.Load(
-                requestedWeb,
-                web => web.AllowCreateDeclarativeWorkflowForCurrentUser,
-                web => web.AllowDesignerForCurrentUser,
-                web => web.AllowMasterPageEditingForCurrentUser,
-                web => web.AllowRevertFromTemplateForCurrentUser,
-                web => web.AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser,
-                web => web.AllowSavePublishDeclarativeWorkflowForCurrentUser,
-                web => web.DesignerDownloadUrlForCurrentUser,
-                web => web.EffectiveBasePermissions,
-                web => web.RequestAccessEmail,
-                web => web.HasUniqueRoleAssignments,
-                web => web.SaveSiteAsTemplateEnabled,
-                web => web.ShowUrlStructureForCurrentUser,
-                web => web.SupportedUILanguageIds,
-                web => web.Features,
-                web => web.AvailableContentTypes.Include(
-                    availableContentType => availableContentType.Id,
-                    availableContentType => availableContentType.Name),
-                web => web.ContentTypes.Include(
-                    contentType => contentType.Id,
-                    contentType => contentType.Name),
-                web => web.Lists.Include(
-                    list => list.Id,
-                    list => list.Title),
-                web => web.Webs.Include(
-                    subWeb => subWeb.Id,
-                    subWeb => subWeb.Title));
+            context.Load(requestedWeb, web => web.AllowCreateDeclarativeWorkflowForCurrentUser, web => web.AllowDesignerForCurrentUser, web => web.AllowMasterPageEditingForCurrentUser, web => web.AllowRevertFromTemplateForCurrentUser, web => web.AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser, web => web.AllowSavePublishDeclarativeWorkflowForCurrentUser, web => web.DesignerDownloadUrlForCurrentUser, web => web.EffectiveBasePermissions, web => web.RequestAccessEmail, web => web.HasUniqueRoleAssignments, web => web.SaveSiteAsTemplateEnabled, web => web.ShowUrlStructureForCurrentUser, web => web.SupportedUILanguageIds, web => web.Features, web => web.AvailableContentTypes.Include(availableContentType => availableContentType.Id, availableContentType => availableContentType.Name), web => web.ContentTypes.Include(contentType => contentType.Id, contentType => contentType.Name), web => web.Fields.Include(field => field.Id, field => field.Title), web => web.Lists.Include(list => list.Id, list => list.Title), web => web.Webs.Include(subWeb => subWeb.Id, subWeb => subWeb.Title));
 
             context.ExecuteQuery();
 
