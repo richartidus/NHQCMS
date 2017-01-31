@@ -73,28 +73,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return partialView;
         }
-
-        public PartialViewResult LoadWeb(string wid)
-        {
-            var context = GetSharePointContext();
-
-            var web = context.Site.OpenWebById(new Guid(wid));
-            context.Load(web);
-            context.ExecuteQuery();
-
-            return PartialView("_WebList", web);
-        }
-
-        private void LoadWebs(Microsoft.SharePoint.Client.Web web)
-        {
-            web.Context.Load(web);
-            web.Context.Load(web, w => w.Webs);
-            web.Context.ExecuteQuery();
-
-            //foreach (var subWeb in web.Webs)
-            //{
-            //    LoadWebs(subWeb);
-            //}
-        }
     }
 }
