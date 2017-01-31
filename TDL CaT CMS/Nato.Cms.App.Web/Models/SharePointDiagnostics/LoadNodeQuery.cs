@@ -19,5 +19,7 @@ namespace Nato.Cms.App.Web.Models.SharePointDiagnostics
         public Guid WebId { get; set; }
 
         public Guid ListId { get; set; }
+
+        public string ContentTypeId { get; set; }
     }
 }

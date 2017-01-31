@@ -40,11 +40,29 @@ namespace Nato.Cms.App.Web.Controllers
                 case SharePointType.List:
                     partialView = LoadListNode(query);
                     break;
+                case SharePointType.ContentType:
+                    partialView = LoadContentTypeNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
 
             return partialView;
+        }
+
+        private PartialViewResult LoadContentTypeNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingList = context.Site.OpenWebById(query.WebId);
+            var requestedList = webContainingList.Lists.GetById(query.ListId);
+            var requestedContentType = requestedList.ContentTypes.GetById(query.ContentTypeId);
+
+            context.Load(requestedContentType);
+            context.Load(requestedContentType, contentType => contentType.SchemaXmlWithResourceTokens);
+            context.ExecuteQuery();
+
+            return PartialView("_ContentTypeList", requestedContentType);
         }
 
         private PartialViewResult LoadListNode(LoadNodeQuery query)
@@ -70,6 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
                 list => list.HasUniqueRoleAssignments,
                 list => list.IsSiteAssetsLibrary,
                 list => list.OnQuickLaunch,
+                list => list.ParentWeb.Id,
                 list => list.SchemaXml,
                 list => list.ValidationFormula,
                 list => list.ValidationMessage);

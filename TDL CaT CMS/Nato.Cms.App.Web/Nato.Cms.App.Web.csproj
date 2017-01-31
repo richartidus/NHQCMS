@@ -1265,6 +1265,7 @@
     <Content Include="Views\SharePointDiagnostic\_WebList.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_SiteList.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_ListList.cshtml" />
+    <Content Include="Views\SharePointDiagnostic\_ContentTypeList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
