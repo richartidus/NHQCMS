@@ -93,6 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
                 web => web.ShowUrlStructureForCurrentUser,
                 web => web.SupportedUILanguageIds,
                 web => web.Features,
+                web => web.Lists.Include(list => list.Id, list => list.Title),
                 web => web.AvailableContentTypes,
                 web => web.AvailableContentTypes.Include(ct => ct.SchemaXmlWithResourceTokens),
                 web => web.AvailableContentTypes.Include(ct => ct.Fields, ct => ct.Fields.Include(field => field.SchemaXmlWithResourceTokens)),

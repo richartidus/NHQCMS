@@ -23,6 +23,11 @@
         /// <summary>
         /// Represents a <see cref="Microsoft.SharePoint.Client.ContentType"/>.
         /// </summary>
-        ContentType = 4
+        ContentType = 4,
+
+        /// <summary>
+        /// Represents a <see cref="Microsoft.SharePoint.Client.List"/>.
+        /// </summary>
+        List = 5
     }
 }

@@ -177,7 +177,14 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>IsMultilingual: @Model.IsMultilingual</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Language: @Model.Language</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>LastItemModifiedDate: @Model.LastItemModifiedDate</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>Lists: @Model.Lists</li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>Lists
+        <ul>
+            @foreach (var list in Model.Lists)
+            {
+                <li data-jstree='{"icon":"fa fa-list"}' class="jstree-closed" data-type="@SharePointType.List" data-webId="@Model.Id" data-listId="@list.Id">@list.Title</li>
+            }
+        </ul>
+    </li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>ListTemplates: @Model.ListTemplates</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>MasterUrl: @Model.MasterUrl</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Navigation: @Model.Navigation</li>
