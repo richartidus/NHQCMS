@@ -215,7 +215,6 @@
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Controllers\MissingFileController.cs" />
     <Compile Include="Controllers\SharePointDiagnosticController.cs" />
-    <Compile Include="Controllers\SystemInfoController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
@@ -380,7 +379,6 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
-    <Compile Include="Models\SystemInfo\SystemInfoViewModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -1262,7 +1260,6 @@
     <Content Include="Views\RecordActionComment\_ManageRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
-    <Content Include="Views\SystemInfo\Index.cshtml" />
     <Content Include="Views\SharePointDiagnostic\Index.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_WebList.cshtml" />
     <Content Include="Views\SharePointDiagnostic\_SiteList.cshtml" />
