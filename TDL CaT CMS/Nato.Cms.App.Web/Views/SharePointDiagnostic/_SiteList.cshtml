@@ -15,7 +15,14 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Can Upgrade: @Model.CanUpgrade</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Compatibility Level: @Model.CompatibilityLevel</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Event Receivers: @Model.EventReceivers</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>Features: @Model.Features</li>
+    <li data-jstree='{"icon":"fa fa-puzzle-piece"}'>Features
+        <ul>
+            @foreach (var feature in Model.Features)
+            {
+                <li data-jstree='{"icon":"fa fa-plug"}'>@feature.DefinitionId</li>
+            }
+        </ul>
+    </li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @Model.Id</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Lock Issue: @Model.LockIssue</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Max Items Per Throttled Operation: @Model.MaxItemsPerThrottledOperation</li>

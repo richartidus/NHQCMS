@@ -259,7 +259,7 @@ namespace Nato.Cms.App.Web.Controllers
             var context = GetSharePointContext();
 
             context.Load(context.Site);
-            context.Load(context.Site, site => site.CanUpgrade, site => site.UpgradeInfo, site => site.Usage, site => site.RootWeb.Id, site => site.RootWeb.Title);
+            context.Load(context.Site, site => site.CanUpgrade, site => site.UpgradeInfo, site => site.Usage, site => site.RootWeb.Id, site => site.RootWeb.Title, site => site.Features.Include(feature => feature.DefinitionId));
 
             context.ExecuteQuery();
 
