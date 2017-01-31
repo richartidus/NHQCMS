@@ -39,6 +39,8 @@
         /// </summary>
         WebContentType = 7,
 
-        AvailableWebContentType = 8
+        AvailableWebContentType = 8,
+
+        FieldLink = 9
     }
 }

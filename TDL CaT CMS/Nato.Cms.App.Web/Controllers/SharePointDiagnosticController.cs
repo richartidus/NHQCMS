@@ -52,11 +52,50 @@ namespace Nato.Cms.App.Web.Controllers
                 case SharePointType.Field:
                     partialView = LoadFieldNode(query);
                     break;
+                case SharePointType.FieldLink:
+                    partialView = LoadFieldLinkNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
 
             return partialView;
+        }
+
+        private PartialViewResult LoadFieldLinkNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var requestedFieldLink = default(FieldLink);
+            var webContainingFields = default(Microsoft.SharePoint.Client.Web);
+            var requestedContentType = default(ContentType);
+
+            switch (query.FieldParentType)
+            {
+                case SharePointType.ListContentType:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    var requestedList = webContainingFields.Lists.GetById(query.ListId);
+                    requestedContentType = requestedList.ContentTypes.GetById(query.ContentTypeId);
+                    requestedFieldLink = requestedContentType.FieldLinks.GetById(query.FieldId);
+                    break;
+                case SharePointType.WebContentType:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedContentType = webContainingFields.ContentTypes.GetById(query.ContentTypeId);
+                    requestedFieldLink = requestedContentType.FieldLinks.GetById(query.FieldId);
+                    break;
+                case SharePointType.AvailableWebContentType:
+                    webContainingFields = context.Site.OpenWebById(query.WebId);
+                    requestedContentType = webContainingFields.AvailableContentTypes.GetById(query.ContentTypeId);
+                    requestedFieldLink = requestedContentType.FieldLinks.GetById(query.FieldId);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            context.Load(requestedFieldLink);
+            context.ExecuteQuery();
+
+            return PartialView("_FieldLinkList", requestedFieldLink);
         }
 
         private PartialViewResult LoadFieldNode(LoadNodeQuery query)
@@ -120,6 +159,9 @@ namespace Nato.Cms.App.Web.Controllers
                 contentType => contentType.Fields.Include(
                     field => field.Id,
                     field => field.Title),
+                contentType => contentType.FieldLinks.Include(
+                    fieldLink => fieldLink.Id,
+                    fieldLink => fieldLink.Name),
                 contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
@@ -139,6 +181,9 @@ namespace Nato.Cms.App.Web.Controllers
                 contentType => contentType.Fields.Include(
                     field => field.Id,
                     field => field.Title),
+                contentType => contentType.FieldLinks.Include(
+                    fieldLink => fieldLink.Id,
+                    fieldLink => fieldLink.Name),
                 contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
@@ -158,6 +203,9 @@ namespace Nato.Cms.App.Web.Controllers
                 contentType => contentType.Fields.Include(
                     field => field.Id,
                     field => field.Title),
+                contentType => contentType.FieldLinks.Include(
+                    fieldLink => fieldLink.Id,
+                    fieldLink => fieldLink.Name),
                 contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
