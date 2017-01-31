@@ -15,16 +15,30 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class SharePointExplorerController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharePointExplorerController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
         public SharePointExplorerController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
         }
 
+        /// <summary>
+        /// Gets the initial page for the controller.
+        /// </summary>
+        /// <returns>View containing logic to AJAX load further contents.</returns>
         public ActionResult Index()
         {
             return View();
         }
 
+        /// <summary>
+        /// Loads the content for a node in the explorer tree.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         public PartialViewResult LoadNode(LoadNodeQuery query)
         {
             var partialView = default(PartialViewResult);
@@ -65,6 +79,11 @@ namespace Nato.Cms.App.Web.Controllers
             return partialView;
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="FieldLink"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadFieldLinkNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
@@ -101,6 +120,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_FieldLinkList", requestedFieldLink);
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="FieldLink"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadFieldNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
@@ -148,6 +172,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_FieldList", requestedField);
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="ContentType"/> that is in <see cref="List.ContentTypes"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadListContentTypeNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
@@ -171,6 +200,12 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.ListContentType, ListId = query.ListId, WebId = query.WebId });
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="ContentType"/> that is in
+        /// <see cref="Microsoft.SharePoint.Client.Web.ContentTypes"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadWebContentTypeNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
@@ -193,6 +228,12 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.WebContentType, WebId = query.WebId });
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="ContentType"/> that is in
+        /// <see cref="Microsoft.SharePoint.Client.Web.AvailableContentTypes"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadAvailableWebContentTypeNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
@@ -215,6 +256,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.AvailableWebContentType, WebId = query.WebId });
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="List"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadListNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
@@ -247,6 +293,10 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_ListList", requestedList);
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="ClientContext"/>.
+        /// </summary>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadClientContextNode()
         {
             var context = GetSharePointContext();
@@ -257,6 +307,10 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_ContextList", context);
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="Site"/>.
+        /// </summary>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadSiteNode()
         {
             var context = GetSharePointContext();
@@ -269,6 +323,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_SiteList", context.Site);
         }
 
+        /// <summary>
+        /// Loads a node representing a <see cref="Microsoft.SharePoint.Client.Web"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
         private PartialViewResult LoadWebNode(LoadNodeQuery query)
         {
             var context = GetSharePointContext();
