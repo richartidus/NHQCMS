@@ -46,10 +46,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
         /// <exception cref="InvalidOperationException">
         /// Thrown if the XML attribute cannot be found or if there is more than one instance of the element.
         /// </exception>
-        public static void SetElementAttribute(this XElement xElement, string attributeName, object value)
+        public static void SetElementAttribute(this XElement xElement, string attributeName, string namespaceName, object value)
         {
-            var attribute = xElement.Attributes().Single(xAttribute => xAttribute.Name.LocalName == attributeName);
-            xElement.SetAttributeValue(attribute.Name, value);
+            var attribute = xElement
+                .Attributes()
+                .SingleOrDefault(xAttribute => xAttribute.Name.LocalName == attributeName);
+
+            if (attribute == null && value != null)
+            {
+                attribute = new XAttribute($"{{{namespaceName}}}{attributeName}", value);
+            }
+
+            if (attribute != null)
+            {
+                xElement.SetAttributeValue(attribute.Name, value);
+            }
         }
 
         /// <summary>

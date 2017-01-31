@@ -42,8 +42,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 {
                     _serverPropertiesXDocument.SetElementValue(elementName, value);
                 }
+                else
+                {
+                    _serverPropertiesXDocument.SetElementValue(elementName, string.Empty);
+                }
 
-                RemoveNilAttributeIfValueNotNull(elementName, value);
+                UpdateNilAttribute(elementName, value);
             }
         }
 
@@ -62,19 +66,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="elementName">The element being set.</param>
         /// <param name="value">The new value being set.</param>
-        private void RemoveNilAttributeIfValueNotNull(string elementName, string value)
+        private void UpdateNilAttribute(string elementName, string value)
         {
-            if (!string.IsNullOrWhiteSpace(value))
+            var element = _serverPropertiesXDocument.GetElementByLocalName(elementName);
+
+            try
             {
-                var element = _serverPropertiesXDocument.GetElementByLocalName(elementName);
-                try
+                if (string.IsNullOrWhiteSpace(value))
                 {
-                    element.SetElementAttribute("nil", null);
+                    element.SetElementAttribute("nil", "http://www.w3.org/2001/XMLSchema-instance", true);
                 }
-                catch (InvalidOperationException)
+                else
                 {
-                    // Not all will have nil attribute. This is expected.
+                    element.SetElementAttribute("nil", "http://www.w3.org/2001/XMLSchema-instance", null);
                 }
+            }
+            catch (InvalidOperationException)
+            {
+                // Not all will have nil attribute. This is expected.
             }
         }
     }
