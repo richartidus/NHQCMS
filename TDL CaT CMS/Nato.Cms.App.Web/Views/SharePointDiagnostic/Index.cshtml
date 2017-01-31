@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.App.Web.Controllers
-@using Nato.Cms.SharePoint
+﻿@using Nato.Cms.SharePoint
 @{
     ViewBag.Title = "SharePoint Diagnostics";
 }
@@ -24,15 +23,15 @@
                         'data': function(node) {
                             var data = {};
 
-                            data['type'] = '@SharePointType.ClientContext';
+                            data['NodeType'] = '@SharePointType.ClientContext';
 
                             if (node !== undefined && node !== null && node.data !== null && node.data !== undefined) {
                                 if (node.data['type'] != null) {
-                                    data['type'] = node.data.type;
+                                    data['NodeType'] = node.data.type;
                                 }
 
                                 if (node.data['id'] != null) {
-                                    data['id'] = node.data.id;
+                                    data['WebId'] = node.data.id;
                                 }
                             }
 

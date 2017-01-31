@@ -2,6 +2,7 @@
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.SharePointDiagnostics;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
@@ -21,57 +22,88 @@ namespace Nato.Cms.App.Web.Controllers
             return View();
         }
 
-        public PartialViewResult LoadNode(SharePointType type, string id)
+        public PartialViewResult LoadNode(LoadNodeQuery query)
         {
-            var context = GetSharePointContext();
             var partialView = default(PartialViewResult);
 
-            switch (type)
+            switch (query.NodeType)
             {
                 case SharePointType.ClientContext:
-                    context.Load(context.Web, web => web.Id);
-                    partialView = PartialView("_ContextList", context);
+                    partialView = LoadClientContextNode();
                     break;
                 case SharePointType.Site:
-                    context.Load(context.Site);
-                    context.Load(context.Site, site => site.CanUpgrade, site => site.UpgradeInfo, site => site.Usage, site => site.RootWeb.Id);
-                    partialView = PartialView("_SiteList", context.Site);
+                    partialView = LoadSiteNode();
                     break;
                 case SharePointType.Web:
-                    var requestedWeb = context.Site.OpenWebById(new Guid(id));
-                    context.Load(requestedWeb);
-                    context.Load(
-                        requestedWeb,
-                        web => web.AllowCreateDeclarativeWorkflowForCurrentUser,
-                        web => web.AllowDesignerForCurrentUser,
-                        web => web.AllowMasterPageEditingForCurrentUser,
-                        web => web.AllowRevertFromTemplateForCurrentUser,
-                        web => web.AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser,
-                        web => web.AllowSavePublishDeclarativeWorkflowForCurrentUser,
-                        web => web.DesignerDownloadUrlForCurrentUser,
-                        web => web.EffectiveBasePermissions,
-                        web => web.RequestAccessEmail,
-                        web => web.HasUniqueRoleAssignments,
-                        web => web.SaveSiteAsTemplateEnabled,
-                        web => web.ShowUrlStructureForCurrentUser,
-                        web => web.SupportedUILanguageIds,
-                        web => web.Features,
-                        web => web.AvailableContentTypes,
-                        web => web.AvailableContentTypes.Include(ct => ct.SchemaXmlWithResourceTokens),
-                        web => web.AvailableContentTypes.Include(ct => ct.Fields, ct => ct.Fields.Include(field => field.SchemaXmlWithResourceTokens)),
-                        web => web.AvailableContentTypes.Include(ct => ct.FieldLinks),
-                        web => web.ContentTypes,
-                        web => web.ContentTypes.Include(ct => ct.SchemaXmlWithResourceTokens),
-                        web => web.Webs.Include(wb => wb.Id, wb => wb.Title));
-                    partialView = PartialView("_WebList", requestedWeb);
+                    partialView = LoadWebNode(query);
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(type), type, null);
+                    throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
+
+            return partialView;
+        }
+
+        private PartialViewResult LoadClientContextNode()
+        {
+            var context = GetSharePointContext();
+
+            context.Load(context.Web, web => web.Id);
+            context.ExecuteQuery();
+
+            return PartialView("_ContextList", context);
+        }
+
+        private PartialViewResult LoadSiteNode()
+        {
+            var context = GetSharePointContext();
+
+            context.Load(context.Site);
+            context.Load(
+                context.Site,
+                site => site.CanUpgrade,
+                site => site.UpgradeInfo,
+                site => site.Usage,
+                site => site.RootWeb.Id);
 
             context.ExecuteQuery();
 
-            return partialView;
+            return PartialView("_SiteList", context.Site);
+        }
+
+        private PartialViewResult LoadWebNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var requestedWeb = context.Site.OpenWebById(query.WebId);
+            context.Load(requestedWeb);
+            context.Load(
+                requestedWeb,
+                web => web.AllowCreateDeclarativeWorkflowForCurrentUser,
+                web => web.AllowDesignerForCurrentUser,
+                web => web.AllowMasterPageEditingForCurrentUser,
+                web => web.AllowRevertFromTemplateForCurrentUser,
+                web => web.AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser,
+                web => web.AllowSavePublishDeclarativeWorkflowForCurrentUser,
+                web => web.DesignerDownloadUrlForCurrentUser,
+                web => web.EffectiveBasePermissions,
+                web => web.RequestAccessEmail,
+                web => web.HasUniqueRoleAssignments,
+                web => web.SaveSiteAsTemplateEnabled,
+                web => web.ShowUrlStructureForCurrentUser,
+                web => web.SupportedUILanguageIds,
+                web => web.Features,
+                web => web.AvailableContentTypes,
+                web => web.AvailableContentTypes.Include(ct => ct.SchemaXmlWithResourceTokens),
+                web => web.AvailableContentTypes.Include(ct => ct.Fields, ct => ct.Fields.Include(field => field.SchemaXmlWithResourceTokens)),
+                web => web.AvailableContentTypes.Include(ct => ct.FieldLinks),
+                web => web.ContentTypes,
+                web => web.ContentTypes.Include(ct => ct.SchemaXmlWithResourceTokens),
+                web => web.Webs.Include(wb => wb.Id, wb => wb.Title));
+
+            context.ExecuteQuery();
+
+            return PartialView("_WebList", requestedWeb);
         }
     }
 }
