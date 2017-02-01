@@ -20,7 +20,7 @@
             <li
                 data-jstree='{"icon":"fa fa-map"}'
                 class="jstree-closed"
-                data-type="@SharePointType.Site">Site</li>
+                data-node-type="@SharePointType.Site">Site</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>StaticObjects: @Model.StaticObjects</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>Tag: @Model.Tag</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>TraceCorrelationId: @Model.TraceCorrelationId</li>
@@ -29,7 +29,7 @@
             <li
                 data-jstree='{"icon":"fa fa-globe"}'
                 class="jstree-closed"
-                data-type="@SharePointType.Web"
+                data-node-type="@SharePointType.Web"
                 data-web-id="@Model.Web.Id">Web</li>
             <li data-jstree='{"icon":"fa fa-list-alt"}'>WebRequestExecutorFactory: @Model.WebRequestExecutorFactory</li>
         </ul>

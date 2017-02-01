@@ -13,7 +13,7 @@
                 <li
                     data-jstree='{"icon":"fa fa-file-o"}'
                     class="jstree-closed"
-                    data-type="@SharePointType.ListContentType"
+                    data-node-type="@SharePointType.ListContentType"
                     data-web-id="@Model.ParentWeb.Id"
                     data-list-id="@Model.Id"
                     data-content-type-id="@contentType.Id">@contentType.Name</li>
@@ -50,7 +50,7 @@
                     data-jstree='{"icon":"fa fa-file-o"}'
                     class="jstree-closed"
                     data-field-parent-type="@SharePointType.List"
-                    data-type="@SharePointType.Field"
+                    data-node-type="@SharePointType.Field"
                     data-web-id="@Model.ParentWeb.Id"
                     data-list-id="@Model.Id"
                     data-field-id="@field.Id">@field.Title</li>
