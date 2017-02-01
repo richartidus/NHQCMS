@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -76,11 +77,36 @@ namespace Nato.Cms.App.Web.Controllers
                 case NodeType.RootFolder:
                     partialView = LoadRootFolderNode(query);
                     break;
+                case NodeType.File:
+                    partialView = LoadFileNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
 
             return partialView;
+        }
+
+        /// <summary>
+        /// Discards a check out on a file.
+        /// </summary>
+        /// <param name="serverRelativeUrl">Server relative URL to the file.</param>
+        /// <param name="webId">ID of the web containing the file.</param>
+        /// <returns>Confirmation that check out has completed.</returns>
+        public ActionResult DiscardCheckOutOnFile(string serverRelativeUrl, Guid webId)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingFile = context.Site.OpenWebById(webId);
+
+            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeUrl);
+            context.Load(file);
+            context.ExecuteQuery();
+
+            file.UndoCheckOut();
+            context.ExecuteQuery();
+
+            return View();
         }
 
         /// <summary>
@@ -440,6 +466,33 @@ namespace Nato.Cms.App.Web.Controllers
                     ListId = query.ListId,
                     RootFolder = requestedList.RootFolder
                 });
+        }
+
+        /// <summary>
+        /// Loads a node representing a <see cref="File"/> in the root folder of a <see cref="List"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
+        private PartialViewResult LoadFileNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingList = context.Site.OpenWebById(query.WebId);
+            var listContainingFile = webContainingList.Lists.GetById(query.ListId);
+
+            var fileName = query.FileName;
+            var fileQuery = context
+                .LoadQuery(listContainingFile.RootFolder.Files.Where(file => file.Name == fileName));
+            context.ExecuteQuery();
+
+            var requestedFile = fileQuery.Single();
+            context.Load(requestedFile);
+            context.Load(
+                requestedFile,
+                file => file.ListItemAllFields);
+            context.ExecuteQuery();
+
+            return PartialView("_FileList", new FileWrapper { File = requestedFile, WebId = query.WebId });
         }
     }
 }

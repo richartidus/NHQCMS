@@ -1,0 +1,45 @@
+﻿@using Microsoft.SharePoint.Client
+@model Nato.Cms.App.Web.Models.SharePointExplorer.FileWrapper
+<ul>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Author: @Model.File.Author</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>CheckedOutByUser: @Model.File.CheckedOutByUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>CheckInComment: @Model.File.CheckInComment</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>CheckOutType: @Model.File.CheckOutType</li>
+    @if (Model.File.CheckOutType != CheckOutType.None)
+    {
+        <li data-jstree='{"icon":"fa fa-trash"}' data-endpoint="@Url.Action(
+            "DiscardCheckOutOnFile",
+            new
+            {
+                serverRelativeUrl = Model.File.ServerRelativeUrl,
+                webId = Model.WebId
+            })">Click to Discard Check Out</li>
+    }
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ContentTag: @Model.File.ContentTag</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>CustomizedPageStatus: @Model.File.CustomizedPageStatus</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ETag: @Model.File.ETag</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Exists: @Model.File.Exists</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Length: @Model.File.Length</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Level: @Model.File.Level</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ListItemAllFields: @Model.File.ListItemAllFields</li>
+    <li data-jstree='{"icon":"fa fa-files-o"}'>ListItemAllFields.FieldValues
+        <ul>
+            @foreach (var field in Model.File.ListItemAllFields.FieldValues)
+            {
+                <li data-jstree='{"icon":"fa fa-list-alt"}'>@field.Key: @field.Value</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>LockedByUser: @Model.File.LockedByUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MajorVersion: @Model.File.MajorVersion</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MinorVersion: @Model.File.MinorVersion</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ModifiedBy: @Model.File.ModifiedBy</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @Model.File.Name</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerRelativeUrl: @Model.File.ServerRelativeUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>TimeCreated: @Model.File.TimeCreated</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>TimeLastModified: @Model.File.TimeLastModified</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Title: @Model.File.Title</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersion: @Model.File.UIVersion</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersionLabel: @Model.File.UIVersionLabel</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Versions: @Model.File.Versions</li>
+</ul>

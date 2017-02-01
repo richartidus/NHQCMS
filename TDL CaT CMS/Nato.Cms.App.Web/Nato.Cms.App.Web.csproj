@@ -380,6 +380,7 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
+    <Compile Include="Models\SharePointExplorer\FileWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\NodeType.cs" />
@@ -463,6 +464,7 @@
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
+    <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1275,6 +1277,7 @@
     <Content Include="Views\SharePointExplorer\_ContentTypeList.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldLinkList.cshtml" />
     <Content Include="Views\SharePointExplorer\_RootFolderList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_FileList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

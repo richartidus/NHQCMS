@@ -23,15 +23,28 @@
         function initialiseExplorer() {
             /// <summary>Initialises and configures jstree on the tree.</summary>
 
-            $('#explorerTree').jstree({
-                core: {
-                    data: {
-                        type: 'POST',
-                        url: '@Url.Action("LoadNode")',
-                        data: getQueryDataFromNode
+            $('#explorerTree')
+                .on('changed.jstree', onChangedJsTree)
+                .jstree({
+                    core: {
+                        data: {
+                            type: 'POST',
+                            url: '@Url.Action("LoadNode")',
+                            data: getQueryDataFromNode
+                        }
                     }
-                }
             });
+        }
+
+        function onChangedJsTree(event, details) {
+            /// <summary>Event handler for change.jstree.</summary>
+            /// <param name="event">Details of the event that triggered this handler.</param>
+            /// <param name="details">jsTree details on the event.</param>
+
+            // Check if the selected node has data-endpoint. If it does, navigate to the endpoint.
+            if (details.node.data !== undefined && details.node.data['endpoint'] !== undefined) {
+                window.open(details.node.data['endpoint'], '_self');
+            }
         }
 
         function getQueryDataFromNode(node) {
