@@ -181,6 +181,7 @@
 /// <reference path="jquery-1.12.4.min.js" />
 /// <reference path="jquery-ui-1.12.1/external/jquery/jquery.js" />
 /// <reference path="jquery-ui-1.12.1/jquery-ui.js" />
+/// <reference path="jstree.min.js" />
 /// <reference path="meetingdocumentassociation/paper-association.js" />
 /// <reference path="modernizr-2.8.3.js" />
 /// <reference path="moment.min.js" />

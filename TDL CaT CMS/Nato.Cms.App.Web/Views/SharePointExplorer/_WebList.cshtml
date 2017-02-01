@@ -1,0 +1,163 @@
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
+@model Microsoft.SharePoint.Client.Web
+<ul>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowCreateDeclarativeWorkflowForCurrentUser: @Model.AllowCreateDeclarativeWorkflowForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowDesignerForCurrentUser: @Model.AllowDesignerForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowMasterPageEditingForCurrentUser: @Model.AllowMasterPageEditingForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowRevertFromTemplateForCurrentUser: @Model.AllowRevertFromTemplateForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowRssFeeds: @Model.AllowRssFeeds</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser: @Model.AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllowSavePublishDeclarativeWorkflowForCurrentUser: @Model.AllowSavePublishDeclarativeWorkflowForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AllProperties: @Model.AllProperties</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AlternateCssUrl: @Model.AlternateCssUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AppInstanceId: @Model.AppInstanceId</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AssociatedMemberGroup: @Model.AssociatedMemberGroup</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AssociatedOwnerGroup: @Model.AssociatedOwnerGroup</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>AssociatedVisitorGroup: @Model.AssociatedVisitorGroup</li>
+    <li data-jstree='{"icon":"fa fa-files-o"}'>AvailableContentTypes
+        <ul>
+            @foreach (var availableContentType in Model.AvailableContentTypes)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-file-o"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.AvailableWebContentType"
+                    data-web-id="@Model.Id"
+                    data-content-type-id="@availableContentType.Id">@availableContentType.Name</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>AvailableFields
+        <ul>
+            @foreach (var availableField in Model.AvailableFields)
+            {
+                <li data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.AvailableField"
+                    data-web-id="@Model.Id"
+                    data-field-id="@availableField.Id">@availableField.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Configuration: @Model.Configuration</li>
+    <li data-jstree='{"icon":"fa fa-files-o"}'>ContentTypes
+        <ul>
+            @foreach (var contentType in Model.ContentTypes)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-file-o"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.WebContentType"
+                    data-web-id="@Model.Id"
+                    data-content-type-id="@contentType.Id">@contentType.Name</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Created: @Model.Created</li>
+    <li data-jstree='{"icon":"fa fa-user"}'
+        class="jstree-closed"
+        data-node-type="@NodeType.User"
+        data-user-id="@Model.CurrentUser.Id">Current User</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>CustomMasterUrl: @Model.CustomMasterUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @Model.Description</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DesignerDownloadUrlForCurrentUser: @Model.DesignerDownloadUrlForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentLibraryCalloutOfficeWebAppPreviewersDisabled: @Model.DocumentLibraryCalloutOfficeWebAppPreviewersDisabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EffectiveBasePermissions: @Model.EffectiveBasePermissions</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EnableMinimalDownload: @Model.EnableMinimalDownload</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EventReceivers: @Model.EventReceivers</li>
+    <li data-jstree='{"icon":"fa fa-puzzle-piece"}'>Features
+        <ul>
+            @foreach (var feature in Model.Features)
+            {
+                <li data-jstree='{"icon":"fa fa-plug"}'>@feature.DefinitionId</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>Fields
+        <ul>
+            @foreach (var field in Model.Fields)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.Field"
+                    data-field-parent-type="@NodeType.Web"
+                    data-web-id="@Model.Id"
+                    data-field-id="@field.Id">@field.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Folders: @Model.Folders</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @Model.Id</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>IsMultilingual: @Model.IsMultilingual</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Language: @Model.Language</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>LastItemModifiedDate: @Model.LastItemModifiedDate</li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>Lists
+        <ul>
+            @foreach (var list in Model.Lists)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.List"
+                    data-web-id="@Model.Id"
+                    data-list-id="@list.Id">@list.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ListTemplates: @Model.ListTemplates</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MasterUrl: @Model.MasterUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Navigation: @Model.Navigation</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>OverwriteTranslationsOnChange: @Model.OverwriteTranslationsOnChange</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ParentWeb: @Model.ParentWeb</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>PushNotificationSubscribers: @Model.PushNotificationSubscribers</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>QuickLaunchEnabled: @Model.QuickLaunchEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RecycleBin: @Model.RecycleBin</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RecycleBinEnabled: @Model.RecycleBinEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RegionalSettings: @Model.RegionalSettings</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RequestAccessEmail: @Model.RequestAccessEmail</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RoleDefinitions: @Model.RoleDefinitions</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>RootFolder: @Model.RootFolder</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SaveSiteAsTemplateEnabled: @Model.SaveSiteAsTemplateEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerRelativeUrl: @Model.ServerRelativeUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ShowUrlStructureForCurrentUser: @Model.ShowUrlStructureForCurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteGroups: @Model.SiteGroups</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteLogoUrl: @Model.SiteLogoUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteUserInfoList: @Model.SiteUserInfoList</li>
+    <li data-jstree='{"icon":"fa fa-users"}'>SiteUsers
+        <ul>
+            @foreach (var user in Model.SiteUsers)
+            {
+                <li data-jstree='{"icon":"fa fa-user"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.User"
+                    data-user-id="@user.Id">@user.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SupportedUILanguageIds: @Model.SupportedUILanguageIds</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SyndicationEnabled: @Model.SyndicationEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ThemedCssFolderUrl: @Model.ThemedCssFolderUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ThemeInfo: @Model.ThemeInfo</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Title: @Model.Title</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>TreeViewEnabled: @Model.TreeViewEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersion: @Model.UIVersion</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersionConfigurationEnabled: @Model.UIVersionConfigurationEnabled</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Url: @Model.Url</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UserCustomActions: @Model.UserCustomActions</li>
+    <li data-jstree='{"icon":"fa fa-sitemap"}'>Webs
+        <ul>
+            @foreach (var web in Model.Webs)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-globe"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.Web"
+                    data-web-id="@web.Id">@web.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>WebTemplate: @Model.WebTemplate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>WorkflowAssociations: @Model.WorkflowAssociations</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>WorkflowTemplates: @Model.WorkflowTemplates</li>
+</ul>

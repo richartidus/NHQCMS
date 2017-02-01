@@ -1,0 +1,37 @@
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
+@model Microsoft.SharePoint.Client.ClientContext
+
+<ul>
+    <li data-jstree='{"icon":"fa fa-server"}' class="jstree-open">Client Context
+        <ul>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>ApplicationName: @Model.ApplicationName</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>AuthenticationMode: @Model.AuthenticationMode</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>ClientTag: @Model.ClientTag</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>Credentials: @Model.Credentials</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>FormDigestHandlingEnabled: @Model.FormDigestHandlingEnabled</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>FormsAuthenticationLoginInfo: @Model.FormsAuthenticationLoginInfo</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>HasPendingRequest: @Model.HasPendingRequest</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>PendingRequest: @Model.PendingRequest</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>RequestSchemaVersion: @Model.RequestSchemaVersion</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>RequestTimeout: @Model.RequestTimeout</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerLibraryVersion: @Model.ServerLibraryVersion</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerSchemaVersion: @Model.ServerSchemaVersion</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerVersion: @Model.ServerVersion</li>
+            <li
+                data-jstree='{"icon":"fa fa-map"}'
+                class="jstree-closed"
+                data-node-type="@NodeType.Site">Site</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>StaticObjects: @Model.StaticObjects</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>Tag: @Model.Tag</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>TraceCorrelationId: @Model.TraceCorrelationId</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>URL: @Model.Url</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>ValidateOnClient: @Model.ValidateOnClient</li>
+            <li
+                data-jstree='{"icon":"fa fa-globe"}'
+                class="jstree-closed"
+                data-node-type="@NodeType.Web"
+                data-web-id="@Model.Web.Id">Web</li>
+            <li data-jstree='{"icon":"fa fa-list-alt"}'>WebRequestExecutorFactory: @Model.WebRequestExecutorFactory</li>
+        </ul>
+    </li>
+</ul>

@@ -1,0 +1,102 @@
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
+@{
+    ViewBag.Title = "SharePoint Explorer";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div id="explorerTree">@* Contents loaded via AJAX. *@</div>
+
+@section Styles {
+    @Styles.Render("~/bundles/jsTree-css")
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jsTree")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            /// <summary>Initialise JavaScript once the DOM is ready.</summary>
+
+            initialiseExplorer();
+        });
+
+        function initialiseExplorer() {
+            /// <summary>Initialises and configures jstree on the tree.</summary>
+
+            $('#explorerTree')
+                .on('changed.jstree', onChangedJsTree)
+                .jstree({
+                    core: {
+                        data: {
+                            type: 'POST',
+                            url: '@Url.Action("LoadNode")',
+                            data: getQueryDataFromNode
+                        }
+                    }
+            });
+        }
+
+        function onChangedJsTree(event, details) {
+            /// <summary>Event handler for change.jstree.</summary>
+            /// <param name="event">Details of the event that triggered this handler.</param>
+            /// <param name="details">jsTree details on the event.</param>
+
+            // Check if the selected node has data-endpoint. If it does, navigate to the endpoint.
+            if (details.node.data !== undefined && details.node.data['endpoint'] !== undefined) {
+                window.open(details.node.data['endpoint'], '_self');
+            }
+        }
+
+        function getQueryDataFromNode(node) {
+            /// <summary>Gets the query data from a node in the tree.</summary>
+            /// <param name="node">Node to get query data from.</param>
+            /// <returns type="Object">Data to query server with.</returns>
+
+            var queryData = {};
+
+            if (nodeDataIsUndefined(node)) {
+                // Node is not defined meaning tree needs to be initialised. Load root node type.
+                queryData['NodeType'] = '@NodeType.ClientContext';
+            } else {
+                // Node has query data, convert data to server-friendly format.
+                queryData = objectKeysToPascalCase(node.data);
+            }
+
+            return queryData;
+        }
+
+        function nodeDataIsUndefined(node) {
+            /// <summary>Checks if a node and it's data is undefined.</summary>
+            /// <param name="node">Node to check if undefined.</param>
+            /// <returns type="Boolean">True if node and/or data is undefined.</returns>
+
+            return node === undefined || node === null || node.data === undefined || node.data === null;
+        }
+
+        function objectKeysToPascalCase(objectWithCamelKeys) {
+            /// <summary>Converts the keys of an object using camelCase to PascalCase.</summary>
+            /// <param name="objectWithCamelKeys">Object containing keys in camelCase.</param>
+            /// <returns type="Object">New object with same values but keys in PascalCase.</returns>
+
+            var objectWithPascalKeys = {};
+
+            for (var key in objectWithCamelKeys) {
+                // Check hasOwnProperty to prevent prototype keys being included.
+                // See: http://stackoverflow.com/a/559002
+                if (objectWithCamelKeys.hasOwnProperty(key)) {
+                    objectWithPascalKeys[camelToPascalCase(key)] = objectWithCamelKeys[key];
+                }
+            }
+
+            return objectWithPascalKeys;
+        }
+
+        function camelToPascalCase(camelCaseString) {
+            /// <summary>Converts a camelCase string to PascalCase.</summary>
+            /// <param name="camelCaseString">String in camelCase.</param>
+            /// <returns type="String">PascalCase version of provided camelCase string.</returns>
+
+            return camelCaseString.charAt(0).toUpperCase() + camelCaseString.substr(1);
+        }
+    </script>
+}

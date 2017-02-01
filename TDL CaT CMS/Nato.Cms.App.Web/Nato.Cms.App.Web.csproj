@@ -214,6 +214,7 @@
     <Compile Include="Controllers\OtherDocumentSearchController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Controllers\MissingFileController.cs" />
+    <Compile Include="Controllers\SharePointExplorerController.cs" />
     <Compile Include="Extensions\AjaxHelperExtensions.cs" />
     <Compile Include="Extensions\AjaxModalSize.cs" />
     <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
@@ -379,6 +380,10 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
+    <Compile Include="Models\SharePointExplorer\FileWrapper.cs" />
+    <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
+    <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
+    <Compile Include="Models\SharePointExplorer\NodeType.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -457,6 +462,10 @@
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
+    <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
+    <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
     <Content Include="Content\images\ui-icons_444444_256x240.png" />
@@ -467,6 +476,16 @@
     <Content Include="Content\images\ui-icons_ffffff_256x240.png" />
     <Content Include="Content\MeetingDocument.css" />
     <Content Include="Content\PeoplePicker\people-picker.css" />
+    <Content Include="Content\themes\default-dark\32px.png" />
+    <Content Include="Content\themes\default-dark\40px.png" />
+    <Content Include="Content\themes\default-dark\style.css" />
+    <Content Include="Content\themes\default-dark\style.min.css" />
+    <Content Include="Content\themes\default-dark\throbber.gif" />
+    <Content Include="Content\themes\default\32px.png" />
+    <Content Include="Content\themes\default\40px.png" />
+    <Content Include="Content\themes\default\style.css" />
+    <Content Include="Content\themes\default\style.min.css" />
+    <Content Include="Content\themes\default\throbber.gif" />
     <Content Include="Scripts\ajax-form.js" />
     <Content Include="Scripts\AjaxPanel.js" />
     <Content Include="Scripts\DocumentGeneration\document-generation-helpers.js" />
@@ -558,6 +577,8 @@
     <Content Include="Scripts\FullCalendar\locale\vi.js" />
     <Content Include="Scripts\FullCalendar\locale\zh-cn.js" />
     <Content Include="Scripts\FullCalendar\locale\zh-tw.js" />
+    <Content Include="Scripts\jstree.js" />
+    <Content Include="Scripts\jstree.min.js" />
     <Content Include="Scripts\MeetingDocumentAssociation\paper-association.js" />
     <Content Include="Scripts\NatoCalendar\natoCalendar.js" />
     <Content Include="Scripts\Editors\PeoplePickerEditor.js" />
@@ -1248,7 +1269,16 @@
     <Content Include="Views\RecordActionComment\_ManageRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_DeleteRecordActionCommentModal.cshtml" />
     <Content Include="Views\RecordActionComment\_UpdateRecordActionCommentModal.cshtml" />
+    <Content Include="Views\SharePointExplorer\Index.cshtml" />
     <Content Include="Views\MissingFile\_UploadMissingFileModal.cshtml" />
+    <Content Include="Views\SharePointExplorer\_WebList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_SiteList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_ListList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_ContentTypeList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_FieldLinkList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_RootFolderList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_FileList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_UserList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

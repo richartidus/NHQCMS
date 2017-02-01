@@ -1,0 +1,62 @@
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
+@model ContentTypeWrapper
+
+<ul>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @Model.ContentType.Description</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DisplayFormTemplateName: @Model.ContentType.DisplayFormTemplateName</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DisplayFormUrl: @Model.ContentType.DisplayFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplate: @Model.ContentType.DocumentTemplate</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>DocumentTemplateUrl: @Model.ContentType.DocumentTemplateUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EditFormTemplateName: @Model.ContentType.EditFormTemplateName</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>EditFormUrl: @Model.ContentType.EditFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>FieldLinks
+        <ul>
+            @foreach (var field in Model.ContentType.FieldLinks)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.FieldLink"
+                    data-field-parent-type="@Model.ContentTypeType"
+                    data-content-type-id="@Model.ContentType.Id"
+                    data-web-id="@Model.WebId"
+                    data-list-id="@Model.ListId"
+                    data-field-id="@field.Id">@field.Name</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>Fields
+        <ul>
+            @foreach (var field in Model.ContentType.Fields)
+            {
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.Field"
+                    data-field-parent-type="@Model.ContentTypeType"
+                    data-content-type-id="@Model.ContentType.Id"
+                    data-web-id="@Model.WebId"
+                    data-list-id="@Model.ListId"
+                    data-field-id="@field.Id">@field.Title</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Group: @Model.ContentType.Group</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Hidden: @Model.ContentType.Hidden</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Id: @Model.ContentType.Id</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>JSLink: @Model.ContentType.JSLink</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileDisplayFormUrl: @Model.ContentType.MobileDisplayFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileEditFormUrl: @Model.ContentType.MobileEditFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>MobileNewFormUrl: @Model.ContentType.MobileNewFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @Model.ContentType.Name</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>NewFormTemplateName: @Model.ContentType.NewFormTemplateName</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>NewFormUrl: @Model.ContentType.NewFormUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Parent: @Model.ContentType.Parent</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ReadOnly: @Model.ContentType.ReadOnly</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXml: @Model.ContentType.SchemaXml</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXmlWithResourceTokens: @Model.ContentType.SchemaXmlWithResourceTokens</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Scope: @Model.ContentType.Scope</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Sealed: @Model.ContentType.Sealed</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>StringId: @Model.ContentType.StringId</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>WorkflowAssociations: @Model.ContentType.WorkflowAssociations</li>
+</ul>
