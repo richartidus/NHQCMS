@@ -1,0 +1,27 @@
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
+@model RootFolderWrapper
+
+<ul>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ContentTypeOrder: @Model.RootFolder.ContentTypeOrder</li>
+    <li data-jstree='{"icon":"fa fa-files-o"}'>Files
+        <ul>
+            @foreach (var file in Model.RootFolder.Files)
+            {
+                <li data-jstree='{"icon":"fa fa-file-o"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.File"
+                    data-web-id="@Model.WebId"
+                    data-list-id="@Model.ListId">@file.Name</li>
+            }
+        </ul>
+    </li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Folders: @Model.RootFolder.Folders</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ItemCount: @Model.RootFolder.ItemCount</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ListItemAllFields: @Model.RootFolder.ListItemAllFields</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @Model.RootFolder.Name</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ParentFolder: @Model.RootFolder.ParentFolder</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>Properties: @Model.RootFolder.Properties</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerRelativeUrl: @Model.RootFolder.ServerRelativeUrl</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>UniqueContentTypeOrder: @Model.RootFolder.UniqueContentTypeOrder</li>
+    <li data-jstree='{"icon":"fa fa-list-alt"}'>WelcomePage: @Model.RootFolder.WelcomePage</li>
+</ul>

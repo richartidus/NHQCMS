@@ -82,7 +82,12 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>OnQuickLaunch: @Model.OnQuickLaunch</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>ParentWeb: @Model.ParentWeb</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>ParentWebUrl: @Model.ParentWebUrl</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>RootFolder: @Model.RootFolder</li>
+    <li
+        data-jstree='{"icon":"fa fa-folder"}'
+        class="jstree-closed"
+        data-node-type="@NodeType.RootFolder"
+        data-web-id="@Model.ParentWeb.Id"
+        data-list-id="@Model.Id">RootFolder</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>SchemaXml: @Model.SchemaXml</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerTemplateCanCreateFolders: @Model.ServerTemplateCanCreateFolders</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>TemplateFeatureId: @Model.TemplateFeatureId</li>

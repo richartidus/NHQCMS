@@ -52,6 +52,16 @@ namespace Nato.Cms.App.Web.Models.SharePointExplorer
         /// <summary>
         /// Represents a <see cref="Microsoft.SharePoint.Client.FieldLink"/>.
         /// </summary>
-        FieldLink = 9
+        FieldLink = 9,
+
+        /// <summary>
+        /// Represents a <see cref="Folder"/> in the root of a <see cref="Microsoft.SharePoint.Client.List"/>.
+        /// </summary>
+        RootFolder = 10,
+
+        /// <summary>
+        /// Represents a <see cref="Microsoft.SharePoint.Client.File"/>.
+        /// </summary>
+        File = 11
     }
 }

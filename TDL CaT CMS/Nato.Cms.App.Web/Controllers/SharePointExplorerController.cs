@@ -73,6 +73,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case NodeType.FieldLink:
                     partialView = LoadFieldLinkNode(query);
                     break;
+                case NodeType.RootFolder:
+                    partialView = LoadRootFolderNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
@@ -406,6 +409,37 @@ namespace Nato.Cms.App.Web.Controllers
             context.ExecuteQuery();
 
             return PartialView("_WebList", requestedWeb);
+        }
+
+        /// <summary>
+        /// Loads a node representing a <see cref="Folder"/> in the root of a <see cref="List"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
+        private PartialViewResult LoadRootFolderNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingList = context.Site.OpenWebById(query.WebId);
+            var requestedList = webContainingList.Lists.GetById(query.ListId);
+
+            context.Load(requestedList.RootFolder);
+            context.Load(
+                requestedList.RootFolder,
+                rootFolder => rootFolder.ContentTypeOrder,
+                rootFolder => rootFolder.Files.Include(
+                    file => file.Name),
+                rootFolder => rootFolder.UniqueContentTypeOrder);
+            context.ExecuteQuery();
+
+            return PartialView(
+                "_RootFolderList",
+                new RootFolderWrapper
+                {
+                    WebId = query.WebId,
+                    ListId = query.ListId,
+                    RootFolder = requestedList.RootFolder
+                });
         }
     }
 }
