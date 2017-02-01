@@ -10,7 +10,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -18,8 +19,6 @@ using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using User = Nato.Cms.Domain.Models.User;
@@ -164,14 +163,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, _imsHeaderLogoFileService);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                var revisionStream = sharePointFile.LoadToMemoryStream();
+                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync(prioritizeCms);
+                sharePointFile.SaveBinary(revisionStream);
             }
-            catch (MetadataSyncException exception)
+            catch (MetadataSyncException)
             {
-                // Log that metadata sync failed, but do not stop the process from continuing.
-                _logger.Warn(exception.Message);
+                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
+                throw;
             }
 
             // Check in the draft file.
@@ -353,9 +355,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, _imsHeaderLogoFileService);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                var revisionStream = sharePointFile.LoadToMemoryStream();
+                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
+                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync();
+                sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException)
             {
@@ -640,43 +645,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
             switch (revision.Document.Type.Name)
             {
                 case DocumentTypeRepository.WorkingPaper:
-                    contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.WorkingPaper;
                     break;
                 case DocumentTypeRepository.InformationPaper:
-                    contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.InformationPaper;
                     break;
                 case DocumentTypeRepository.CommentSheet:
-                    contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.CommentSheet;
                     break;
                 case DocumentTypeRepository.GeneralDocument:
-                    contentTypeId = GeneralDocumentContentType.ContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.DocumentPaper;
                     break;
                 case DocumentTypeRepository.Presentation:
-                    contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.Presentation;
                     break;
                 case DocumentTypeRepository.ChangeProposal:
-                    contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.ChangeProposal;
                     break;
                 case DocumentTypeRepository.Ac322Document:
-                    contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.Ac322Document;
                     break;
                 case DocumentTypeRepository.ActionSheet:
-                    contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ActionSheet;
                     break;
                 case DocumentTypeRepository.McmDocument:
-                    contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.McmDocument;
                     break;
                 case DocumentTypeRepository.ImswmDocument:
-                    contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImswmDocument;
                     break;
                 case DocumentTypeRepository.ImsmDocument:
-                    contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImsmDocument;
                     break;
                 case DocumentTypeRepository.Nhqc3sDocument:
-                    contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.Nhqc3sDocument;
                     break;
                 case DocumentTypeRepository.ImstamDocument:
-                    contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImstamDocument;
                     break;
                 default:
                     throw new NotImplementedException("Document type is not implemented.");

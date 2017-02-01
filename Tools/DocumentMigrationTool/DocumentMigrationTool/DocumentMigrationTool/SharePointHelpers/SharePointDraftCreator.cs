@@ -3,13 +3,11 @@ using System.IO;
 using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
+using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
 using Nato.Cms.Domain.Services.SharePointServices;
-using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 using Nato.Cms.SharePoint.Exceptions;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -23,11 +21,6 @@ namespace DocumentMigrationTool.SharePointHelpers
         private readonly ClientContext m_context;
 
         /// <summary>
-        /// Logger to write messages to.
-        /// </summary>
-        private readonly ILogger m_logger;
-
-        /// <summary>
         /// Service for working with SharePoint <see cref="Web"/>s.
         /// </summary>
         private readonly SharePointWebService _sharePointWebService;
@@ -37,10 +30,9 @@ namespace DocumentMigrationTool.SharePointHelpers
         /// </summary>
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
         /// <param name="logger">Logger to write messages to.</param>
-        public SharePointDraftCreator(ClientContext context, ILogger logger)
+        public SharePointDraftCreator(ClientContext context)
         {
             m_context = context;
-            m_logger = logger;
             _sharePointWebService = new SharePointWebService(context);
         }
 
@@ -56,22 +48,10 @@ namespace DocumentMigrationTool.SharePointHelpers
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
-            try
-            {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, null);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
-            }
-            catch (MetadataSyncException exception)
-            {
-                m_logger.Warn(exception.Message);
-
-                // Could not update metadata using standard factory, use SharePointMetadataMapper instead.
-                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                    revision,
-                    sharePointFile);
-                sharepointMapper.Sync();
-            }
+            var adapterFactory = new AdapterFactory(sharePointFile, sharePointFile.LoadToMemoryStream(), null);
+            var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+            var metadataSync = metadataSyncFactory.GetMetadataSync();
+            metadataSync.Sync();
 
             sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
@@ -111,23 +91,10 @@ namespace DocumentMigrationTool.SharePointHelpers
             sharePointFile.ListItemAllFields.Update();
             m_context.ExecuteQuery();
 
-            try
-            {
-                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile, null);
-                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                metadataSync.Sync();
-                m_context.ExecuteQuery();
-            }
-            catch (MetadataSyncException exception)
-            {
-                m_logger.Warn(exception.Message);
-
-                // Could not update metadata using standard factory, use SharePointMetadataMapper instead.
-                var sharepointMapper = SharePointMetadataMapperFactory.GetMapperForDocumentType(
-                    revision,
-                    sharePointFile);
-                sharepointMapper.Sync();
-            }
+            var adapterFactory = new AdapterFactory(sharePointFile, sharePointFile.LoadToMemoryStream(), null);
+            var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+            var metadataSync = metadataSyncFactory.GetMetadataSync();
+            metadataSync.Sync();
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();
@@ -147,43 +114,43 @@ namespace DocumentMigrationTool.SharePointHelpers
             switch (documentType.Name)
             {
                 case "Working Paper":
-                    contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.WorkingPaper;
                     break;
                 case "Information Paper":
-                    contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.InformationPaper;
                     break;
                 case "Comment Sheet":
-                    contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.CommentSheet;
                     break;
                 case "General Document":
-                    contentTypeId = GeneralDocumentContentType.ContentTypeId;
+                    contentTypeId = DocumentRevisionContentTypeIds.DocumentPaper;
                     break;
                 case "Presentation":
-                    contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.Presentation;
                     break;
                 case "Change Proposal":
-                    contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DocumentRevisionContentTypeIds.ChangeProposal;
                     break;
                 case "AC/322":
-                    contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.Ac322Document;
                     break;
                 case "Action Sheet":
-                    contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ActionSheet;
                     break;
                 case "MCM":
-                    contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.McmDocument;
                     break;
                 case "IMSWM":
-                    contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImswmDocument;
                     break;
                 case "IMSM":
-                    contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImsmDocument;
                     break;
                 case "NHQC3S":
-                    contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.Nhqc3sDocument;
                     break;
                 case "IMSTAM":
-                    contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
+                    contentTypeId = DgwmRevisionContentTypeIds.ImstamDocument;
                     break;
                 default:
                     throw new NotImplementedException("Document type is not implemented.");

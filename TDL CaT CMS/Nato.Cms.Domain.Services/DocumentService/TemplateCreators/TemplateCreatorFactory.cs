@@ -1,11 +1,11 @@
 ﻿using System;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private readonly Revision m_unpublishedRevision;
 
         /// <summary>
-        /// Creates a new TemplateCreator factory using the passed objects.
+        /// Initializes a new instance of the <see cref="TemplateCreatorFactory"/> class.
         /// </summary>
         /// <param name="sharePointContext">Context the returned template creator will use to access SharePoint.</param>
         /// <param name="contentTypeId">The SharePoint ID of the content type the document will have.</param>
@@ -79,18 +79,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
             if (m_documentModel is ChangeProposalModel)
             {
-                templateCreator = new ChangeProposalCreator(m_sharePointContext, m_unpublishedRevision);
+                templateCreator = new WordprocessingCreator(
+                    m_sharePointContext,
+                    DocumentRevisionContentTypeIds.ChangeProposal,
+                    m_unpublishedRevision,
+                    m_imsHeaderLogoService);
             }
             else if (m_documentModel is NewAc322Details)
             {
-                var ac322Model = m_documentModel as NewAc322Details;
-
                 if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
                 {
-                    templateCreator = new Ac322DocumentCreator(
+                    templateCreator = new WordprocessingCreator(
                         m_sharePointContext,
-                        Ac322ContentType.CONTENT_TYPE_ID,
-                        ac322Model,
+                        DgwmRevisionContentTypeIds.Ac322Document,
                         m_unpublishedRevision,
                         m_imsHeaderLogoService);
                 }
@@ -112,7 +113,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             }
             else if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
             {
-                templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
+                templateCreator = new WordprocessingCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision, m_imsHeaderLogoService);
             }
             else if (m_documentModel.TemplateType == TemplateType.Spreadsheet)
             {

@@ -88,8 +88,7 @@ namespace DocumentMigrationTool.Migration
                                     using (clientContext)
                                     {
                                         var sharePointDraftCreator = new SharePointDraftCreator(
-                                            clientContext,
-                                            new Mock<ILogger>().Object);
+                                            clientContext);
 
                                         sharePointDraftCreator.SaveDraftAndCheckIn(
                                             "Migration from CMDB.",

@@ -6,7 +6,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -211,22 +211,22 @@ namespace Nato.Cms.Domain.Models
                 switch (Type.Name)
                 {
                     case "Change Proposal":
-                        contentType = ChangeProposalContentType.CONTENT_TYPE_ID;
+                        contentType = DocumentRevisionContentTypeIds.ChangeProposal;
                         break;
                     case "Information Paper":
-                        contentType = InformationPaperContentType.CONTENT_TYPE_ID;
+                        contentType = DocumentRevisionContentTypeIds.InformationPaper;
                         break;
                     case "Working Paper":
-                        contentType = WorkingPaperContentType.CONTENT_TYPE_ID;
+                        contentType = DocumentRevisionContentTypeIds.WorkingPaper;
                         break;
                     case "Comment Sheet":
-                        contentType = CommentSheetContentType.CONTENT_TYPE_ID;
+                        contentType = DocumentRevisionContentTypeIds.CommentSheet;
                         break;
                     case "Document":
-                        contentType = GeneralDocumentContentType.ContentTypeId;
+                        contentType = DocumentRevisionContentTypeIds.DocumentPaper;
                         break;
                     case "Presentation":
-                        contentType = PresentationContentType.CONTENT_TYPE_ID;
+                        contentType = DocumentRevisionContentTypeIds.Presentation;
                         break;
                     default:
                         throw new NotImplementedException(
