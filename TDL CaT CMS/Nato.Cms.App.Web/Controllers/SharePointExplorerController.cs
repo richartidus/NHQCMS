@@ -80,6 +80,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case NodeType.File:
                     partialView = LoadFileNode(query);
                     break;
+                case NodeType.AvailableField:
+                    partialView = LoadAvailableFieldNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
@@ -202,6 +205,27 @@ namespace Nato.Cms.App.Web.Controllers
             context.ExecuteQuery();
 
             return PartialView("_FieldList", requestedField);
+        }
+
+        /// <summary>
+        /// Loads a node representing a <see cref="Field"/> in AvailableFields.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
+        private PartialViewResult LoadAvailableFieldNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingField = context.Site.OpenWebById(query.WebId);
+            var requestedAvailableField = webContainingField.AvailableFields.GetById(query.FieldId);
+
+            context.Load(requestedAvailableField);
+            context.Load(
+                requestedAvailableField,
+                field => field.SchemaXmlWithResourceTokens);
+            context.ExecuteQuery();
+
+            return PartialView("_FieldList", requestedAvailableField);
         }
 
         /// <summary>
@@ -431,7 +455,10 @@ namespace Nato.Cms.App.Web.Controllers
                     list => list.Title),
                 web => web.Webs.Include(
                     subWeb => subWeb.Id,
-                    subWeb => subWeb.Title));
+                    subWeb => subWeb.Title),
+                web => web.AvailableFields.Include(
+                    availableField => availableField.Id,
+                    availableField => availableField.Title));
             context.ExecuteQuery();
 
             return PartialView("_WebList", requestedWeb);

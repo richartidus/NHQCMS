@@ -27,7 +27,18 @@
             }
         </ul>
     </li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>AvailableFields: @Model.AvailableFields</li>
+    <li data-jstree='{"icon":"fa fa-th-list"}'>AvailableFields
+        <ul>
+            @foreach (var availableField in Model.AvailableFields)
+            {
+                <li data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.AvailableField"
+                    data-web-id="@Model.Id"
+                    data-field-id="@availableField.Id">@availableField.Title</li>
+            }
+        </ul>
+    </li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Configuration: @Model.Configuration</li>
     <li data-jstree='{"icon":"fa fa-files-o"}'>ContentTypes
         <ul>
