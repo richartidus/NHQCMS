@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
             _documentsService = new DocumentsService(
                 unitOfWork,
                 logger,
-                imsHeaderLogoService,
+                _imsHeaderLogoService,
                 groupLogoService,
                 documentRevisionService);
             _groupService = new GroupService(unitOfWork);
