@@ -191,7 +191,7 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/ajax-form.js"));
 
             bundles.Add(
-                new ScriptBundle("~/Content/jsTree").Include(
+                new StyleBundle("~/bundles/jsTree-css").Include(
                     "~/Content/themes/default/style.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/jsTree").Include(
