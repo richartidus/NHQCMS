@@ -80,3 +80,12 @@
 #navBarContainer{
     margin-top: -10px;
 }
+
+.dropdown-panel-header {
+    cursor: pointer;
+}
+
+.dropdown-panel-header > .arrow {
+    line-height: 19px;
+    min-width: 15px;
+}
