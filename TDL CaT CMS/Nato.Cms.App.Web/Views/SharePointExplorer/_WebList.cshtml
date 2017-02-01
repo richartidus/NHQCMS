@@ -22,7 +22,7 @@
                     data-jstree='{"icon":"fa fa-file-o"}'
                     class="jstree-closed"
                     data-type="@SharePointType.AvailableWebContentType"
-                    data-webId="@Model.Id"
+                    data-web-id="@Model.Id"
                     data-content-type-id="@availableContentType.Id">@availableContentType.Name</li>
             }
         </ul>
@@ -37,7 +37,7 @@
                     data-jstree='{"icon":"fa fa-file-o"}'
                     class="jstree-closed"
                     data-type="@SharePointType.WebContentType"
-                    data-webId="@Model.Id"
+                    data-web-id="@Model.Id"
                     data-content-type-id="@contentType.Id">@contentType.Name</li>
             }
         </ul>
@@ -68,7 +68,7 @@
                     class="jstree-closed"
                     data-type="@SharePointType.Field"
                     data-field-parent-type="@SharePointType.Web"
-                    data-webId="@Model.Id"
+                    data-web-id="@Model.Id"
                     data-field-id="@field.Id">@field.Title</li>
             }
         </ul>
@@ -86,8 +86,8 @@
                     data-jstree='{"icon":"fa fa-list"}'
                     class="jstree-closed"
                     data-type="@SharePointType.List"
-                    data-webId="@Model.Id"
-                    data-listId="@list.Id">@list.Title</li>
+                    data-web-id="@Model.Id"
+                    data-list-id="@list.Id">@list.Title</li>
             }
         </ul>
     </li>
@@ -129,7 +129,7 @@
                     data-jstree='{"icon":"fa fa-globe"}'
                     class="jstree-closed"
                     data-type="@SharePointType.Web"
-                    data-id="@web.Id">@web.Title</li>
+                    data-web-id="@web.Id">@web.Title</li>
             }
         </ul>
     </li>

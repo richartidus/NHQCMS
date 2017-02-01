@@ -29,16 +29,12 @@
                                     data['NodeType'] = node.data.type;
                                 }
 
-                                if (node.data['id'] != null) {
-                                    data['WebId'] = node.data.id;
+                                if (node.data['webId'] != null) {
+                                    data['WebId'] = node.data['webId'];
                                 }
 
-                                if (node.data['webid'] != null) {
-                                    data['WebId'] = node.data['webid'];
-                                }
-
-                                if (node.data['listid'] != null) {
-                                    data['ListId'] = node.data['listid'];
+                                if (node.data['listId'] != null) {
+                                    data['ListId'] = node.data['listId'];
                                 }
 
                                 if (node.data['contentTypeId'] != null) {
