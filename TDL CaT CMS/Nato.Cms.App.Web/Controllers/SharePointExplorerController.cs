@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
                 contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
-            return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.ListContentType, ListId = query.ListId, WebId = query.WebId });
+            return PartialView("_ContentTypeList", new ContentTypeWrapper { ContentType = requestedContentType, ContentTypeType = SharePointType.ListContentType, ListId = query.ListId, WebId = query.WebId });
         }
 
         /// <summary>
@@ -225,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
                 contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
-            return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.WebContentType, WebId = query.WebId });
+            return PartialView("_ContentTypeList", new ContentTypeWrapper { ContentType = requestedContentType, ContentTypeType = SharePointType.WebContentType, WebId = query.WebId });
         }
 
         /// <summary>
@@ -253,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
                 contentType => contentType.SchemaXmlWithResourceTokens);
             context.ExecuteQuery();
 
-            return PartialView("_ContentTypeList", new ContentTypeContainer { ContentType = requestedContentType, ContentTypeType = SharePointType.AvailableWebContentType, WebId = query.WebId });
+            return PartialView("_ContentTypeList", new ContentTypeWrapper { ContentType = requestedContentType, ContentTypeType = SharePointType.AvailableWebContentType, WebId = query.WebId });
         }
 
         /// <summary>
