@@ -18,7 +18,12 @@
         <ul>
             @foreach (var availableContentType in Model.AvailableContentTypes)
             {
-                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.AvailableWebContentType" data-webId="@Model.Id" data-content-type-id="@availableContentType.Id">@availableContentType.Name</li>
+                <li
+                    data-jstree='{"icon":"fa fa-file-o"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.AvailableWebContentType"
+                    data-webId="@Model.Id"
+                    data-content-type-id="@availableContentType.Id">@availableContentType.Name</li>
             }
         </ul>
     </li>
@@ -28,7 +33,12 @@
         <ul>
             @foreach (var contentType in Model.ContentTypes)
             {
-                <li data-jstree='{"icon":"fa fa-file-o"}' class="jstree-closed" data-type="@SharePointType.WebContentType" data-webId="@Model.Id" data-content-type-id="@contentType.Id">@contentType.Name</li>
+                <li
+                    data-jstree='{"icon":"fa fa-file-o"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.WebContentType"
+                    data-webId="@Model.Id"
+                    data-content-type-id="@contentType.Id">@contentType.Name</li>
             }
         </ul>
     </li>
@@ -53,7 +63,13 @@
         <ul>
             @foreach (var field in Model.Fields)
             {
-                <li data-jstree='{"icon":"fa fa-list"}' class="jstree-closed" data-type="@SharePointType.Field" data-field-parent-type="@SharePointType.Web" data-webId="@Model.Id" data-field-id="@field.Id">@field.Title</li>
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.Field"
+                    data-field-parent-type="@SharePointType.Web"
+                    data-webId="@Model.Id"
+                    data-field-id="@field.Id">@field.Title</li>
             }
         </ul>
     </li>
@@ -66,7 +82,12 @@
         <ul>
             @foreach (var list in Model.Lists)
             {
-                <li data-jstree='{"icon":"fa fa-list"}' class="jstree-closed" data-type="@SharePointType.List" data-webId="@Model.Id" data-listId="@list.Id">@list.Title</li>
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.List"
+                    data-webId="@Model.Id"
+                    data-listId="@list.Id">@list.Title</li>
             }
         </ul>
     </li>
@@ -104,7 +125,11 @@
         <ul>
             @foreach (var web in Model.Webs)
             {
-                <li data-jstree='{"icon":"fa fa-globe"}' class="jstree-closed" data-type="@SharePointType.Web" data-id="@web.Id">@web.Title</li>
+                <li
+                    data-jstree='{"icon":"fa fa-globe"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.Web"
+                    data-id="@web.Id">@web.Title</li>
             }
         </ul>
     </li>

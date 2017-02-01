@@ -13,7 +13,15 @@
         <ul>
             @foreach (var field in Model.ContentType.FieldLinks)
             {
-                <li data-jstree='{"icon":"fa fa-list"}' class="jstree-closed" data-type="@SharePointType.FieldLink" data-field-parent-type="@Model.ContentTypeType" data-content-type-id="@Model.ContentType.Id" data-webId="@Model.WebId" data-listId="@Model.ListId" data-field-id="@field.Id">@field.Name</li>
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.FieldLink"
+                    data-field-parent-type="@Model.ContentTypeType"
+                    data-content-type-id="@Model.ContentType.Id"
+                    data-webId="@Model.WebId"
+                    data-listId="@Model.ListId"
+                    data-field-id="@field.Id">@field.Name</li>
             }
         </ul>
     </li>
@@ -21,7 +29,15 @@
         <ul>
             @foreach (var field in Model.ContentType.Fields)
             {
-                <li data-jstree='{"icon":"fa fa-list"}' class="jstree-closed" data-type="@SharePointType.Field" data-field-parent-type="@Model.ContentTypeType" data-content-type-id="@Model.ContentType.Id" data-webId="@Model.WebId" data-listId="@Model.ListId" data-field-id="@field.Id">@field.Title</li>
+                <li
+                    data-jstree='{"icon":"fa fa-list"}'
+                    class="jstree-closed"
+                    data-type="@SharePointType.Field"
+                    data-field-parent-type="@Model.ContentTypeType"
+                    data-content-type-id="@Model.ContentType.Id"
+                    data-webId="@Model.WebId"
+                    data-listId="@Model.ListId"
+                    data-field-id="@field.Id">@field.Title</li>
             }
         </ul>
     </li>

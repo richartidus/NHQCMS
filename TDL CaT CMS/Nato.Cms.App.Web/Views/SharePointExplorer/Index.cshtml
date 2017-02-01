@@ -1,12 +1,11 @@
 ﻿@using Nato.Cms.SharePoint
 @{
-    ViewBag.Title = "SharePoint Diagnostics";
+    ViewBag.Title = "SharePoint Explorer";
 }
 
 <h2>@ViewBag.Title</h2>
 
-<div id="jsTree">
-</div>
+<div id="jsTree">@* Contents loaded via AJAX. *@</div>
 
 @section Styles {
     @Styles.Render("~/Content/jsTree")
