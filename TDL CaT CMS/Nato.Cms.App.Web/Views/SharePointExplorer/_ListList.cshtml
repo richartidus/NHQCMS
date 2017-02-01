@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.SharePoint
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
 @model Microsoft.SharePoint.Client.List
 
 <ul>
@@ -13,7 +13,7 @@
                 <li
                     data-jstree='{"icon":"fa fa-file-o"}'
                     class="jstree-closed"
-                    data-node-type="@SharePointType.ListContentType"
+                    data-node-type="@NodeType.ListContentType"
                     data-web-id="@Model.ParentWeb.Id"
                     data-list-id="@Model.Id"
                     data-content-type-id="@contentType.Id">@contentType.Name</li>
@@ -49,8 +49,8 @@
                 <li
                     data-jstree='{"icon":"fa fa-file-o"}'
                     class="jstree-closed"
-                    data-field-parent-type="@SharePointType.List"
-                    data-node-type="@SharePointType.Field"
+                    data-field-parent-type="@NodeType.List"
+                    data-node-type="@NodeType.Field"
                     data-web-id="@Model.ParentWeb.Id"
                     data-list-id="@Model.Id"
                     data-field-id="@field.Id">@field.Title</li>

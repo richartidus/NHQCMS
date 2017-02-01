@@ -1,5 +1,5 @@
-﻿@using Nato.Cms.SharePoint
-@model Nato.Cms.App.Web.Models.SharePointExplorer.ContentTypeWrapper
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
+@model ContentTypeWrapper
 
 <ul>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @Model.ContentType.Description</li>
@@ -16,7 +16,7 @@
                 <li
                     data-jstree='{"icon":"fa fa-list"}'
                     class="jstree-closed"
-                    data-node-type="@SharePointType.FieldLink"
+                    data-node-type="@NodeType.FieldLink"
                     data-field-parent-type="@Model.ContentTypeType"
                     data-content-type-id="@Model.ContentType.Id"
                     data-web-id="@Model.WebId"
@@ -32,7 +32,7 @@
                 <li
                     data-jstree='{"icon":"fa fa-list"}'
                     class="jstree-closed"
-                    data-node-type="@SharePointType.Field"
+                    data-node-type="@NodeType.Field"
                     data-field-parent-type="@Model.ContentTypeType"
                     data-content-type-id="@Model.ContentType.Id"
                     data-web-id="@Model.WebId"

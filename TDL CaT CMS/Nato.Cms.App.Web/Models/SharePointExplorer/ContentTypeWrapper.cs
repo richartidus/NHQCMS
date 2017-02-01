@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Models.SharePointExplorer
 {
@@ -11,12 +10,12 @@ namespace Nato.Cms.App.Web.Models.SharePointExplorer
     public class ContentTypeWrapper
     {
         /// <summary>
-        /// Gets or sets the location type of <see cref="ContentType"/>.
+        /// Gets or sets the type of node containing the <see cref="ContentType"/>.
         /// </summary>
-        public SharePointType ContentTypeType { get; set; }
+        public NodeType ContentTypeType { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="Web"/> containing the content type.
+        /// Gets or sets the ID of the <see cref="Microsoft.SharePoint.Client.Web"/> containing the content type.
         /// </summary>
         public Guid WebId { get; set; }
 
@@ -24,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.SharePointExplorer
         /// Gets or sets the ID of the <see cref="List"/> containing the content type.
         /// </summary>
         /// <remarks>
-        /// Nullable since <see cref="SharePointType.WebContentType"/> won't be associated with a list.
+        /// Nullable since <see cref="NodeType.WebContentType"/> won't be associated with a list.
         /// </remarks>
         public Guid? ListId { get; set; }
 

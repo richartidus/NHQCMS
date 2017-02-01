@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.SharePoint
+﻿@using Nato.Cms.App.Web.Models.SharePointExplorer
 @{
     ViewBag.Title = "SharePoint Explorer";
 }
@@ -43,7 +43,7 @@
 
             if (nodeDataIsUndefined(node)) {
                 // Node is not defined meaning tree needs to be initialised. Load root node type.
-                queryData['NodeType'] = '@SharePointType.ClientContext';
+                queryData['NodeType'] = '@NodeType.ClientContext';
             } else {
                 // Node has query data, convert data to server-friendly format.
                 queryData = objectKeysToPascalCase(node.data);

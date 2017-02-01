@@ -381,6 +381,7 @@
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
+    <Compile Include="Models\SharePointExplorer\NodeType.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
