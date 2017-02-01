@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
-            _documentService = new DocumentsService(unitOfWork, logger, groupLogoService, documentRevisionService);
+            _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService);
             _documentRevisionService = documentRevisionService;
         }
 

@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Models.Tests
@@ -147,6 +148,7 @@ namespace Nato.Cms.Domain.Models.Tests
             DocumentsService = new DocumentsService(
                 unitOfWorkMock.Object,
                 mockLogger.Object,
+                new Mock<IImsHeaderLogoFileService>().Object,
                 new Mock<IGroupLogoService>().Object,
                 new Mock<IDocumentRevisionService>().Object);
 
