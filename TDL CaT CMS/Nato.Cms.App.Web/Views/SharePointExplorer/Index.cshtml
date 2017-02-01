@@ -5,7 +5,7 @@
 
 <h2>@ViewBag.Title</h2>
 
-<div id="jsTree">@* Contents loaded via AJAX. *@</div>
+<div id="explorerTree">@* Contents loaded via AJAX. *@</div>
 
 @section Styles {
     @Styles.Render("~/Content/jsTree")
@@ -14,48 +14,76 @@
     @Scripts.Render("~/bundles/jsTree")
 
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('#jsTree').jstree({
+        $(document).ready(function () {
+            /// <summary>Initialise JavaScript once the DOM is ready.</summary>
+
+            initialiseExplorer();
+        });
+
+        function initialiseExplorer() {
+            /// <summary>Initialises and configures jstree on the tree.</summary>
+
+            $('#explorerTree').jstree({
                 core: {
                     data: {
                         type: 'POST',
                         url: '@Url.Action("LoadNode")',
-                        data: function(node) {
-                            var data = {};
-
-                            data['NodeType'] = '@SharePointType.ClientContext';
-
-                            if (node !== undefined && node !== null && node.data !== null && node.data !== undefined) {
-                                if (node.data['nodeType'] != null) {
-                                    data['NodeType'] = node.data['nodeType'];
-                                }
-
-                                if (node.data['webId'] != null) {
-                                    data['WebId'] = node.data['webId'];
-                                }
-
-                                if (node.data['listId'] != null) {
-                                    data['ListId'] = node.data['listId'];
-                                }
-
-                                if (node.data['contentTypeId'] != null) {
-                                    data['ContentTypeId'] = node.data['contentTypeId'];
-                                }
-
-                                if (node.data['fieldId'] != null) {
-                                    data['FieldId'] = node.data['fieldId'];
-                                }
-
-                                if (node.data['fieldParentType'] != null) {
-                                    data['FieldParentType'] = node.data['fieldParentType'];
-                                }
-                            }
-
-                            return data;
-                        }
+                        data: getQueryDataFromNode
                     }
                 }
             });
-        });
+        }
+
+        function getQueryDataFromNode(node) {
+            /// <summary>Gets the query data from a node in the tree.</summary>
+            /// <param name="node">Node to get query data from.</param>
+            /// <returns type="Object">Data to query server with.</returns>
+
+            var queryData = {};
+
+            if (nodeDataIsUndefined(node)) {
+                // Node is not defined meaning tree needs to be initialised. Load root node type.
+                queryData['NodeType'] = '@SharePointType.ClientContext';
+            } else {
+                // Node has query data, convert data to server-friendly format.
+                queryData = objectKeysToPascalCase(node.data);
+            }
+
+            return queryData;
+        }
+
+        function nodeDataIsUndefined(node) {
+            /// <summary>Checks if a node and it's data is undefined.</summary>
+            /// <param name="node">Node to check if undefined.</param>
+            /// <returns type="Boolean">True if node and/or data is undefined.</returns>
+
+            return node === undefined || node === null || node.data === undefined || node.data === null;
+        }
+
+        function objectKeysToPascalCase(objectWithCamelKeys) {
+            /// <summary>Converts the keys of an object using camelCase to PascalCase.</summary>
+            /// <param name="objectWithCamelKeys">Object containing keys in camelCase.</param>
+            /// <returns type="Object">New object with same values but keys in PascalCase.</returns>
+
+            var objectWithPascalKeys = {};
+
+            for (var key in objectWithCamelKeys) {
+                // Check hasOwnProperty to prevent prototype keys being included.
+                // See: http://stackoverflow.com/a/559002
+                if (objectWithCamelKeys.hasOwnProperty(key)) {
+                    objectWithPascalKeys[camelToPascalCase(key)] = objectWithCamelKeys[key];
+                }
+            }
+
+            return objectWithPascalKeys;
+        }
+
+        function camelToPascalCase(camelCaseString) {
+            /// <summary>Converts a camelCase string to PascalCase.</summary>
+            /// <param name="camelCaseString">String in camelCase.</param>
+            /// <returns type="String">PascalCase version of provided camelCase string.</returns>
+
+            return camelCaseString.charAt(0).toUpperCase() + camelCaseString.substr(1);
+        }
     </script>
 }
