@@ -1278,6 +1278,7 @@
     <Content Include="Views\SharePointExplorer\_FieldLinkList.cshtml" />
     <Content Include="Views\SharePointExplorer\_RootFolderList.cshtml" />
     <Content Include="Views\SharePointExplorer\_FileList.cshtml" />
+    <Content Include="Views\SharePointExplorer\_UserList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

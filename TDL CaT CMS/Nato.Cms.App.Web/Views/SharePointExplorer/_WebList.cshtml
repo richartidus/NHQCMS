@@ -54,7 +54,10 @@
         </ul>
     </li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Created: @Model.Created</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>CurrentUser: @Model.CurrentUser</li>
+    <li data-jstree='{"icon":"fa fa-user"}'
+        class="jstree-closed"
+        data-node-type="@NodeType.User"
+        data-user-id="@Model.CurrentUser.Id">Current User</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>CustomMasterUrl: @Model.CustomMasterUrl</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Description: @Model.Description</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>DesignerDownloadUrlForCurrentUser: @Model.DesignerDownloadUrlForCurrentUser</li>
@@ -121,7 +124,17 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteGroups: @Model.SiteGroups</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteLogoUrl: @Model.SiteLogoUrl</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteUserInfoList: @Model.SiteUserInfoList</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>SiteUsers: @Model.SiteUsers</li>
+    <li data-jstree='{"icon":"fa fa-users"}'>SiteUsers
+        <ul>
+            @foreach (var user in Model.SiteUsers)
+            {
+                <li data-jstree='{"icon":"fa fa-user"}'
+                    class="jstree-closed"
+                    data-node-type="@NodeType.User"
+                    data-user-id="@user.Id">@user.Title</li>
+            }
+        </ul>
+    </li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>SupportedUILanguageIds: @Model.SupportedUILanguageIds</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>SyndicationEnabled: @Model.SyndicationEnabled</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>ThemedCssFolderUrl: @Model.ThemedCssFolderUrl</li>

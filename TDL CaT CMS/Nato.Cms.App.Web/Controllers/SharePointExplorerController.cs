@@ -83,6 +83,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case NodeType.AvailableField:
                     partialView = LoadAvailableFieldNode(query);
                     break;
+                case NodeType.User:
+                    partialView = LoadUserNode(query);
+                    break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(query.NodeType), query.NodeType, null);
             }
@@ -433,6 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
                 web => web.AllowRevertFromTemplateForCurrentUser,
                 web => web.AllowSaveDeclarativeWorkflowAsTemplateForCurrentUser,
                 web => web.AllowSavePublishDeclarativeWorkflowForCurrentUser,
+                web => web.CurrentUser.Id,
                 web => web.DesignerDownloadUrlForCurrentUser,
                 web => web.EffectiveBasePermissions,
                 web => web.RequestAccessEmail,
@@ -458,7 +462,10 @@ namespace Nato.Cms.App.Web.Controllers
                     subWeb => subWeb.Title),
                 web => web.AvailableFields.Include(
                     availableField => availableField.Id,
-                    availableField => availableField.Title));
+                    availableField => availableField.Title),
+                web => web.SiteUsers.Include(
+                    user => user.Id,
+                    user => user.Title));
             context.ExecuteQuery();
 
             return PartialView("_WebList", requestedWeb);
@@ -516,10 +523,30 @@ namespace Nato.Cms.App.Web.Controllers
             context.Load(requestedFile);
             context.Load(
                 requestedFile,
-                file => file.ListItemAllFields);
+                file => file.ListItemAllFields,
+                file => file.Author.Id,
+                file => file.CheckedOutByUser.Id,
+                file => file.LockedByUser.Id,
+                file => file.ModifiedBy.Id);
             context.ExecuteQuery();
 
             return PartialView("_FileList", new FileWrapper { File = requestedFile, WebId = query.WebId });
+        }
+
+        /// <summary>
+        /// Loads a node representing a <see cref="User"/>.
+        /// </summary>
+        /// <param name="query">Query for node to load.</param>
+        /// <returns>Node results.</returns>
+        private PartialViewResult LoadUserNode(LoadNodeQuery query)
+        {
+            var context = GetSharePointContext();
+            var user = context.Web.GetUserById(query.UserId);
+
+            context.Load(user);
+            context.ExecuteQuery();
+
+            return PartialView("_UserList", user);
         }
     }
 }

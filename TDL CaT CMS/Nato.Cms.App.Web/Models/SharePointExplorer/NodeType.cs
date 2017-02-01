@@ -65,8 +65,14 @@ namespace Nato.Cms.App.Web.Models.SharePointExplorer
         File = 11,
 
         /// <summary>
-        /// Represents a <see cref="Field"/> in <see cref="Microsoft.SharePoint.Client.Web.AvailableFields"/>.
+        /// Represents a <see cref="Microsoft.SharePoint.Client.Field"/> in
+        /// <see cref="Microsoft.SharePoint.Client.Web.AvailableFields"/>.
         /// </summary>
-        AvailableField = 12
+        AvailableField = 12,
+
+        /// <summary>
+        /// Represents a <see cref="Microsoft.SharePoint.Client.User"/>.
+        /// </summary>
+        User = 13
     }
 }

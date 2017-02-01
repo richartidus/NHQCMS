@@ -1,8 +1,22 @@
 ﻿@using Microsoft.SharePoint.Client
-@model Nato.Cms.App.Web.Models.SharePointExplorer.FileWrapper
+@using Nato.Cms.App.Web.Models.SharePointExplorer
+@model FileWrapper
 <ul>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>Author: @Model.File.Author</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>CheckedOutByUser: @Model.File.CheckedOutByUser</li>
+    <li data-jstree='{"icon":"fa fa-user"}'
+        class="jstree-closed"
+        data-node-type="@NodeType.User"
+        data-user-id="@Model.File.Author.Id">Author</li>
+    @try
+    {
+        <li data-jstree='{"icon":"fa fa-user"}'
+            class="jstree-closed"
+            data-node-type="@NodeType.User"
+            data-user-id="@Model.File.CheckedOutByUser.Id">CheckedOutByUser</li>
+    }
+    catch (ServerObjectNullReferenceException)
+    {
+        <li data-jstree='{"icon":"fa fa-user"}'>CheckedOutByUser: null</li>
+    }
     <li data-jstree='{"icon":"fa fa-list-alt"}'>CheckInComment: @Model.File.CheckInComment</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>CheckOutType: @Model.File.CheckOutType</li>
     @if (Model.File.CheckOutType != CheckOutType.None)
@@ -30,10 +44,30 @@
             }
         </ul>
     </li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>LockedByUser: @Model.File.LockedByUser</li>
+    @try
+    {
+        <li data-jstree='{"icon":"fa fa-user"}'
+            class="jstree-closed"
+            data-node-type="@NodeType.User"
+            data-user-id="@Model.File.LockedByUser.Id">LockedByUser</li>
+    }
+    catch (ServerObjectNullReferenceException)
+    {
+        <li data-jstree='{"icon":"fa fa-user"}'>LockedByUser: null</li>
+    }
     <li data-jstree='{"icon":"fa fa-list-alt"}'>MajorVersion: @Model.File.MajorVersion</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>MinorVersion: @Model.File.MinorVersion</li>
-    <li data-jstree='{"icon":"fa fa-list-alt"}'>ModifiedBy: @Model.File.ModifiedBy</li>
+    @try
+    {
+        <li data-jstree='{"icon":"fa fa-user"}'
+            class="jstree-closed"
+            data-node-type="@NodeType.User"
+            data-user-id="@Model.File.ModifiedBy.Id">ModifiedBy</li>
+    }
+    catch (ServerObjectNullReferenceException)
+    {
+        <li data-jstree='{"icon":"fa fa-user"}'>ModifiedBy: null</li>
+    }
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Name: @Model.File.Name</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>ServerRelativeUrl: @Model.File.ServerRelativeUrl</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>TimeCreated: @Model.File.TimeCreated</li>

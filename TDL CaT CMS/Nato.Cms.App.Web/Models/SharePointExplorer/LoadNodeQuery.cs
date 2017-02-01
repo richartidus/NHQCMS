@@ -45,5 +45,10 @@ namespace Nato.Cms.App.Web.Models.SharePointExplorer
         /// Gets or sets the name of a <see cref="Microsoft.SharePoint.Client.File"/> to load.
         /// </summary>
         public string FileName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of a <see cref="Microsoft.SharePoint.Client.User"/> to load.
+        /// </summary>
+        public int UserId { get; set; }
     }
 }
