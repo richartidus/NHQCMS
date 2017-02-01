@@ -16,17 +16,18 @@
     <script type="text/javascript">
         $(document).ready(function() {
             $('#jsTree').jstree({
-                'core': {
-                    'data': {
-                        'url': '@Url.Action("LoadNode")',
-                        'data': function(node) {
+                core: {
+                    data: {
+                        type: 'POST',
+                        url: '@Url.Action("LoadNode")',
+                        data: function(node) {
                             var data = {};
 
                             data['NodeType'] = '@SharePointType.ClientContext';
 
                             if (node !== undefined && node !== null && node.data !== null && node.data !== undefined) {
                                 if (node.data['type'] != null) {
-                                    data['NodeType'] = node.data.type;
+                                    data['NodeType'] = node.data['type'];
                                 }
 
                                 if (node.data['webId'] != null) {

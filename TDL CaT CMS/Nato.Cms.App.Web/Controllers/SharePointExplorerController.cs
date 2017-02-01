@@ -39,6 +39,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="query">Query for node to load.</param>
         /// <returns>Node results.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public PartialViewResult LoadNode(LoadNodeQuery query)
         {
             var partialView = default(PartialViewResult);
