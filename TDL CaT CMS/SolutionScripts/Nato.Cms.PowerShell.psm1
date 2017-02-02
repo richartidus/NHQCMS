@@ -24,11 +24,11 @@ function Restore-Database
 
 	Write-Host "Restoring database... " -NoNewline
 	Restore-SqlDatabase `
-		-ServerInstance "DEV-MSSQL16" `
-		-Database "NAT001_BN_DEV" `
-		-BackupFile "C:\Database Backups\NAT001\CMS2017_01_25.bak" `
-		-ReplaceDatabase `
-		-RelocateFile @($RelocateData, $RelocateLog)
+		-ServerInstance $instance `
+		-Database $targetDatabaseName `
+		-BackupFile $backupPath `
+		-RelocateFile @($RelocateData, $RelocateLog) `
+		-ReplaceDatabase
 	Write-Host "Done"
 }
 
