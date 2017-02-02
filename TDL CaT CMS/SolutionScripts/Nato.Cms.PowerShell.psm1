@@ -75,9 +75,14 @@ function Rebuild-Database
     Import-Module "SQLPS"
     pop-location
 
-    $targetServerName = 'localhost'
-    $targetDbName = 'CMS'
-    $scriptsLocation = 'C:\Users\chris\Desktop\workspace\NAT001-CMS\SQL';
+	$scriptDirectory = Get-ScriptDirectory
+	[xml]$configFile = Get-Content "$scriptDirectory\DatabaseConfiguration.xml"
+
+    $targetServerName = $configFile.Database.Restore.Instance
+    $targetDbName = $configFile.Database.Restore.TargetDatabaseName
+
+	$scriptDirectory = Get-ScriptDirectory
+	$scriptsLocation = "$scriptDirectory\..\..\SQL";
 
     $sqlServer = New-Object Microsoft.SqlServer.Management.Smo.Server($targetServerName)
 
@@ -86,14 +91,14 @@ function Rebuild-Database
 
     Update-Database -ProjectName "Nato.Cms.Domain.Repositories"
 
-    (Get-Content '..\SQL\1 InstallationAndMigrationScript.sql').Replace('[cms]', $targetDbName) | Set-Content '..\SQL\1 InstallationAndMigrationScript.sql.tmp'
-    (Get-Content '..\SQL\2 NTDLIPMigrationScript.sql').Replace('[cms]', $targetDbName) | Set-Content '..\SQL\2 NTDLIPMigrationScript.sql.tmp'
-    (Get-Content '..\SQL\3 DGWMUpdateScript.sql').Replace('[cms]', $targetDbName) | Set-Content '..\SQL\3 DGWMUpdateScript.sql.tmp'
-    (Get-Content '..\SQL\Development Users.sql').Replace('[cms]', $targetDbName) | Set-Content '..\SQL\Development Users.sql.tmp'
-    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile '..\SQL\1 InstallationAndMigrationScript.sql.tmp'
-    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile '..\SQL\2 NTDLIPMigrationScript.sql.tmp'
-    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile '..\SQL\3 DGWMUpdateScript.sql.tmp'
-    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile '..\SQL\Development Users.sql.tmp'
+    (Get-Content "$scriptsLocation\1 InstallationAndMigrationScript.sql").Replace('[cms]', $targetDbName) | Set-Content "$scriptsLocation\1 InstallationAndMigrationScript.sql.tmp"
+    (Get-Content "$scriptsLocation\2 NTDLIPMigrationScript.sql").Replace('[cms]', $targetDbName) | Set-Content "$scriptsLocation\2 NTDLIPMigrationScript.sql.tmp"
+    (Get-Content "$scriptsLocation\3 DGWMUpdateScript.sql").Replace('[cms]', $targetDbName) | Set-Content "$scriptsLocation\3 DGWMUpdateScript.sql.tmp"
+    (Get-Content "$scriptsLocation\Development Users.sql").Replace('[cms]', $targetDbName) | Set-Content "$scriptsLocation\Development Users.sql.tmp"
+    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile "$scriptsLocation\1 InstallationAndMigrationScript.sql.tmp"
+    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile "$scriptsLocation\2 NTDLIPMigrationScript.sql.tmp"
+    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile "$scriptsLocation\3 DGWMUpdateScript.sql.tmp"
+    Invoke-Sqlcmd -Server $targetServerName -Database $targetDbName -Verbose -inputFile "$scriptsLocation\Development Users.sql.tmp"
 
     Write-Host 'Done'
 }
