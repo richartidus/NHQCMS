@@ -274,10 +274,16 @@ namespace Nato.Cms.Domain.Models.Enums
         NtdlipViewExport = 700,
 
         /// <summary>
-        /// NTDLIP: List Management
+        /// NTDLIP: Platform Management
         /// </summary>
-        [Display(Name = "NTDLIP: List Management")]
-        NtdlipListManagement = 701,
+        [Display(Name = "NTDLIP: Platform Management")]
+        NtdlipPlatformManagement = 701,
+
+        /// <summary>
+        /// NTDLIP: Data Link Management
+        /// </summary>
+        [Display(Name = "NTDLIP: Data Link Management")]
+        NtdlipDataLinkManagement = 702,
 
         #endregion
 
