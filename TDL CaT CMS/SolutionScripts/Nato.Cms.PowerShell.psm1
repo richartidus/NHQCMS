@@ -5,6 +5,10 @@ if (!(Get-Module SqlServer)) {
     Import-Module SqlServer -ErrorAction Stop
 }
 
+<#
+.SYNOPSIS
+Restores a backup of the CMS database using the settings defined in Private.ScriptConfiguration.xml.
+#>
 function Restore-Database
 {
 	$scriptDirectory = Get-ScriptDirectory
@@ -44,6 +48,10 @@ function Restore-Database
 	Add-DevelopmentUsers
 }
 
+<#
+.SYNOPSIS
+Adds development users to the database defined in Private.ScriptConfiguration.xml.
+#>
 function Add-DevelopmentUsers
 {
 	$scriptDirectory = Get-ScriptDirectory
@@ -60,6 +68,10 @@ function Add-DevelopmentUsers
 	Write-Host "Done"
 }
 
+<#
+.SYNOPSIS
+Closes existing connections to a SQL database.
+#>
 function Close-DatabaseConnections
 {
 	param(
@@ -76,6 +88,10 @@ function Close-DatabaseConnections
 	Write-Host "Done"
 }
 
+<#
+.SYNOPSIS
+Rebuilds the CMS database from scratch.
+#>
 function Rebuild-Database
 {
 	$scriptDirectory = Get-ScriptDirectory
@@ -106,6 +122,10 @@ function Rebuild-Database
     Write-Host 'Done'
 }
 
+<#
+.SYNOPSIS
+Re-scaffolds the latest migration.
+#>
 function Rescaffold-Migration
 {
     $allMigrations = Get-ChildItem "Nato.Cms.Domain.Repositories\Migrations\*.cs" -Exclude *.Designer.cs,Configuration.cs | Sort-Object Name -descending
@@ -117,9 +137,12 @@ function Rescaffold-Migration
     Update-Database -ProjectName "Nato.Cms.Domain.Repositories"
 }
 
+<#
+.SYNOPSIS
+Gets the path this script is located in (not the working directory).
+Taken from http://stackoverflow.com/a/15402264
+#>
 function Get-ScriptDirectory {
-	# Taken from http://stackoverflow.com/a/15402264
-
     Split-Path -Parent $PSCommandPath
 }
 
