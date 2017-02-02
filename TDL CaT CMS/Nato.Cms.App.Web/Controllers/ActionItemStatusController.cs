@@ -392,7 +392,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var latestRevision = document.GetLatestPublishedRevision();
                 if (latestRevision != null)
                 {
-                    if (latestRevision.Meeting.Group.Id == filter.DocumentGroup &&
+                    if (latestRevision.Document.Group.Id == filter.DocumentGroup &&
                         document.Type.Id == filter.DocumentType)
                     {
                         documentsViewModel.Add(
