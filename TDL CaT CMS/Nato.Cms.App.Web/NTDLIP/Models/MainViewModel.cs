@@ -10,9 +10,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SearchBarViewModel SearchModel { get; set; }
 
         /// <summary>
-        /// Boolean value as to whether the user can manage NTDLIP Lists such as Platforms and Data Links
+        /// Gets or sets a value indicating whether the user can manage NTDLIP Platforms.
         /// </summary>
-        public bool CanManageLists { get; set; }
+        public bool CanManagePlatforms { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the Manage Data Links button should be shown.

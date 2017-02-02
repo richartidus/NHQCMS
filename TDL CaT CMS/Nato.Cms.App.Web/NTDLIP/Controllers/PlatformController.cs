@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Model with data</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
@@ -286,7 +286,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         [HttpPost]
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
         public void Delete(PlatformDetailsViewModel model)
         {
@@ -324,7 +324,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
         [HttpPost]
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
         [TdlCatGroupSideBar]
         public PartialViewResult AddLink(PlatformDetailsViewModel model)
@@ -418,7 +418,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model containing the data link implementation id</param>
         /// <param name="dataLinkId">Data link Id of the data link to delete</param>
         /// <returns>View of Platform Details</returns>
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAjaxAntiForgeryToken]
@@ -458,7 +458,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         public ActionResult New()
         {
             var viewModel = NewPlatformDetailsViewModel();
@@ -486,7 +486,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View after saving</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAntiForgeryToken]
         public ActionResult New(PlatformDetailsViewModel model)
         {
@@ -538,7 +538,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkRef">A guid of a data link</param>
         /// <returns>Partial view result containing new model data</returns>
         [HttpPost]
-        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
         {
@@ -600,7 +600,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
 
                 if (UserIsOfPlatformNation(model.ID) &&
-                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement))
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement))
                 {
                     result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
                 }
@@ -825,8 +825,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             MainViewModel mainModel = new MainViewModel()
             {
                 SearchModel = searchBarModel,
-                CanManageLists =
-                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement),
+                CanManagePlatforms =
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement),
                 CanManageDataLinks =
                     CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipDataLinkManagement)
             };
