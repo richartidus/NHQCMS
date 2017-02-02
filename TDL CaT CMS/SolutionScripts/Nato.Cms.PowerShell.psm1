@@ -12,10 +12,10 @@ function Restore-Database
 	$sourceDatabaseName = $configFile.Database.Restore.SourceDatabaseDataName
 	$sourceDatabaseLogName = $configFile.Database.Restore.SourceDatabaseLogName
 
-	Close-DatabaseConnections -Instance "DEV-MSSQL16" -Database "NAT001_BN_DEV"
+	Close-DatabaseConnections -Instance $instance -Database $targetDatabaseName
 
-	$RelocateData = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile("CMS", "c:\Database Backups\inDB.mdf")
-	$RelocateLog = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile("CMS_Log", "c:\Database Backups\inDB.ldf")
+	$relocateData = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile($sourceDatabaseName, $targetDatabaseDataFile)
+	$relocateLog = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile($sourceDatabaseLogName, $targetDatabaseLogFile)
 
 	Write-Host "Database will be restored using the following parameters:`n" `
 		"-ServerInstance: $instance`n" `
@@ -30,8 +30,26 @@ function Restore-Database
 		-ServerInstance $instance `
 		-Database $targetDatabaseName `
 		-BackupFile $backupPath `
-		-RelocateFile @($RelocateData, $RelocateLog) `
+		-RelocateFile @($relocateData, $relocateLog) `
 		-ReplaceDatabase
+	Write-Host "Done"
+
+	Add-DevelopmentUsers
+}
+
+function Add-DevelopmentUsers
+{
+	$scriptDirectory = Get-ScriptDirectory
+
+	$sqlFolder = "$scriptDirectory\..\..\SQL";
+
+	[xml]$configFile = Get-Content "$scriptDirectory\DatabaseConfiguration.xml"
+	$instance = $configFile.Database.Restore.Instance
+	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
+
+	Write-Host "Adding development users... " -NoNewline
+	(Get-Content "$sqlFolder\Development Users.sql").Replace('[cms]', $targetDatabaseName) | Set-Content "$sqlFolder\Development Users.sql.tmp"
+	Invoke-Sqlcmd -Server $instance -Database $targetDatabaseName -Verbose -InputFile "$sqlFolder\Development Users.sql.tmp"
 	Write-Host "Done"
 }
 
