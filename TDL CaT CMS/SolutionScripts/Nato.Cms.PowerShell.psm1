@@ -1,5 +1,10 @@
 $ErrorActionPreference = "Stop"
 
+# Import SqlServer if not already loaded.
+if (!(Get-Module SqlServer)) {
+    Import-Module SqlServer -ErrorAction Stop
+}
+
 function Restore-Database
 {
 	$scriptDirectory = Get-ScriptDirectory
@@ -73,10 +78,6 @@ function Close-DatabaseConnections
 
 function Rebuild-Database
 {
-    push-location
-    Import-Module "SQLPS"
-    pop-location
-
 	$scriptDirectory = Get-ScriptDirectory
 	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
 
