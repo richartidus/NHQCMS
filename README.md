@@ -21,6 +21,7 @@ Before you can build/test/run the project, you will need to configure the follow
   - `CMS_DB_NAME` set to `CMS`
   - `EXTRANET_DB_SERVER` set to `DEV-MSSQL14`
 
+To use the Package Manager Console cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.
 ### How to build
 #### Web Application and Tooling
 The project's Web Application and Tooling can be built using Visual Studio's built-in tooling.

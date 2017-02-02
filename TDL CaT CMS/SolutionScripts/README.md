@@ -2,6 +2,10 @@
 
 PowerShell modules and scripts in this directory are automatically loaded into Visual Studio's Package Manager Console.
 
+To use the cmdlets provided by these scripts a configuration file is required. The file must be stored in the
+`SolutionScripts` folder and be named `Private.ScriptConfiguration.xml`. A sample file is provided called
+`Private.ScriptConfiguration.xml`.
+
 The [SolutionScripts](https://github.com/mhinze/solutionscripts) NuGet package installed in `Nato.Cms.Common`
 automatically scans and loads PowerShell files from this directory. The name of this folder / project should not be
 changed or moved, as the package expects to find it at `SolutionScripts`.
