@@ -279,6 +279,12 @@ namespace Nato.Cms.Domain.Models.Enums
         [Display(Name = "NTDLIP: List Management")]
         NtdlipListManagement = 701,
 
+        /// <summary>
+        /// NTDLIP: Data Link Management
+        /// </summary>
+        [Display(Name = "NTDLIP: Data Link Management")]
+        NtdlipDataLinkManagement = 702,
+
         #endregion
 
         #region Meetings

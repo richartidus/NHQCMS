@@ -15,6 +15,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public bool CanManageLists { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the Manage Data Links button should be shown.
+        /// </summary>
+        public bool CanManageDataLinks { get; set; }
+
+        /// <summary>
         /// Model for the Platform data
         /// </summary>
         public List<PlatformDisplayTableViewModel> TableModels { get; set; }

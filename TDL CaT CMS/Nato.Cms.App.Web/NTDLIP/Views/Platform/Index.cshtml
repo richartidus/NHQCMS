@@ -12,9 +12,12 @@
             <div class="btn-group">
                 @Html.ActionLink("New Platform", "New", "Platform", null, new { @class = "btn btn-primary" })
             </div>
-            <div class="btn-group">
-                @Html.ActionLink("Manage Data Links", "Manage", "DataLink", null, new { @class = "btn btn-primary" })
-            </div>
+            @if (Model.CanManageDataLinks)
+            {
+                <div class="btn-group">
+                    @Html.ActionLink("Manage Data Links", "Manage", "DataLink", null, new { @class = "btn btn-primary" })
+                </div>
+            }
         </div>
     }
 </div>

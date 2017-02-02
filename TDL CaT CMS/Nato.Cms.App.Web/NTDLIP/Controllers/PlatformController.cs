@@ -826,7 +826,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 SearchModel = searchBarModel,
                 CanManageLists =
-                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement)
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipListManagement),
+                CanManageDataLinks =
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipDataLinkManagement)
             };
             return mainModel;
         }
