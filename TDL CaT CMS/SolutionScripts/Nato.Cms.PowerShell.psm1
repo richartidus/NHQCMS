@@ -1,13 +1,16 @@
 function Restore-Database
 {
-	$instance = "DEV-MSSQL16"
-	$targetDatabaseName = "NAT001_BN_DEV"
-	$targetDatabaseDataFile = "c:\Database Backups\bn_test.mdf"
-	$targetDatabaseLogFile = "c:\Database Backups\bn_test.ldf"
+	$scriptDirectory = Get-ScriptDirectory
+	[xml]$configFile = Get-Content "$scriptDirectory\DatabaseConfiguration.xml"
 
-	$backupPath = "C:\Database Backups\NAT001\CMS2017_01_25.bak"
-	$sourceDatabaseName = "CMS"
-	$sourceDatabaseLogName = "CMS_Log"
+	$instance = $configFile.Database.Restore.Instance
+	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
+	$targetDatabaseDataFile = $configFile.Database.Restore.TargetDatabaseDataFile
+	$targetDatabaseLogFile = $configFile.Database.Restore.TargetDatabaseLogFile
+
+	$backupPath = $configFile.Database.Restore.BackupPath
+	$sourceDatabaseName = $configFile.Database.Restore.SourceDatabaseDataName
+	$sourceDatabaseLogName = $configFile.Database.Restore.SourceDatabaseLogName
 
 	Close-DatabaseConnections -Instance "DEV-MSSQL16" -Database "NAT001_BN_DEV"
 
@@ -18,9 +21,9 @@ function Restore-Database
 		"-ServerInstance: $instance`n" `
 		"-Database: $targetDatabaseName`n" `
 		"-BackupFile: $backupPath`n" `
-		"-ReplaceDatabase`n" `
 		"-RelocateFile (Data): $sourceDatabaseName > $targetDatabaseDataFile`n"`
-		"-RelocateFile (Log): $sourceDatabaseLogName > $targetDatabaseLogFile"
+		"-RelocateFile (Log): $sourceDatabaseLogName > $targetDatabaseLogFile`n"`
+		"-ReplaceDatabase"
 
 	Write-Host "Restoring database... " -NoNewline
 	Restore-SqlDatabase `
@@ -86,6 +89,12 @@ function Rescaffold-Migration
     Update-Database -ProjectName "Nato.Cms.Domain.Repositories" -TargetMigration $secondLatestMigrationName
     Add-Migration $latestMigrationName -ProjectName "Nato.Cms.Domain.Repositories"
     Update-Database -ProjectName "Nato.Cms.Domain.Repositories"
+}
+
+function Get-ScriptDirectory {
+	# Taken from http://stackoverflow.com/a/15402264
+
+    Split-Path -Parent $PSCommandPath
 }
 
 Export-ModuleMember @( 'Rebuild-Database', 'Rescaffold-Migration', 'Restore-Database' )

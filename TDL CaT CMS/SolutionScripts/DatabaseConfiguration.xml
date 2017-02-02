@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<Database>
+  <Restore>
+    <Instance>DEV-MSSQL16</Instance>
+    <TargetDatabaseName>NAT001_BN_DEV</TargetDatabaseName>
+    <TargetDatabaseDataFile>C:\Database Backups\bn_test.mdf</TargetDatabaseDataFile>
+    <TargetDatabaseLogFile>C:\Database Backups\bn_test.ldf</TargetDatabaseLogFile>
+    <BackupPath>C:\Database Backups\NAT001\CMS2017_01_25.bak</BackupPath>
+    <SourceDatabaseDataName>CMS</SourceDatabaseDataName>
+    <SourceDatabaseLogName>CMS_Log</SourceDatabaseLogName>
+  </Restore>
+</Database>

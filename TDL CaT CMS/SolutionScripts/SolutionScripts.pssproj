@@ -31,6 +31,7 @@
     <Compile Include="Nato.Cms.PowerShell.psm1" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="DatabaseConfiguration.xml" />
     <Content Include="README.md" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
