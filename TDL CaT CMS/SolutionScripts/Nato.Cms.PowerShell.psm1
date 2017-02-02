@@ -1,3 +1,53 @@
+function Restore-Database
+{
+	$instance = "DEV-MSSQL16"
+	$targetDatabaseName = "NAT001_BN_DEV"
+	$targetDatabaseDataFile = "c:\Database Backups\bn_test.mdf"
+	$targetDatabaseLogFile = "c:\Database Backups\bn_test.ldf"
+
+	$backupPath = "C:\Database Backups\NAT001\CMS2017_01_25.bak"
+	$sourceDatabaseName = "CMS"
+	$sourceDatabaseLogName = "CMS_Log"
+
+	Close-DatabaseConnections -Instance "DEV-MSSQL16" -Database "NAT001_BN_DEV"
+
+	$RelocateData = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile("CMS", "c:\Database Backups\inDB.mdf")
+	$RelocateLog = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile("CMS_Log", "c:\Database Backups\inDB.ldf")
+
+	Write-Host "Database will be restored using the following parameters:`n" `
+		"-ServerInstance: $instance`n" `
+		"-Database: $targetDatabaseName`n" `
+		"-BackupFile: $backupPath`n" `
+		"-ReplaceDatabase`n" `
+		"-RelocateFile (Data): $sourceDatabaseName > $targetDatabaseDataFile`n"`
+		"-RelocateFile (Log): $sourceDatabaseLogName > $targetDatabaseLogFile"
+
+	Write-Host "Restoring database... " -NoNewline
+	Restore-SqlDatabase `
+		-ServerInstance "DEV-MSSQL16" `
+		-Database "NAT001_BN_DEV" `
+		-BackupFile "C:\Database Backups\NAT001\CMS2017_01_25.bak" `
+		-ReplaceDatabase `
+		-RelocateFile @($RelocateData, $RelocateLog)
+	Write-Host "Done"
+}
+
+function Close-DatabaseConnections
+{
+	param(
+		[Parameter(Position = 0, Mandatory = $true)]
+		[string] $Instance,
+		[Parameter(Position = 1, Mandatory = $true)]
+		[string] $Database
+	)
+
+	$sqlServer = New-Object Microsoft.SqlServer.Management.Smo.Server($Instance)
+
+	Write-Host "Closing all connections to database '$Database' on instance '$Instance'... " -NoNewline
+	$sqlServer.KillAllProcesses($Database)
+	Write-Host "Done"
+}
+
 function Rebuild-Database
 {
     push-location
@@ -38,4 +88,4 @@ function Rescaffold-Migration
     Update-Database -ProjectName "Nato.Cms.Domain.Repositories"
 }
 
-Export-ModuleMember @( 'Rebuild-Database', 'Rescaffold-Migration' )
+Export-ModuleMember @( 'Rebuild-Database', 'Rescaffold-Migration', 'Restore-Database' )
