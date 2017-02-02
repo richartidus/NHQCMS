@@ -6,20 +6,20 @@
 <div class="row-fluid">
     <h2 class="inline-block">@ViewBag.Title</h2>
 
-    @if (Model.CanManagePlatforms)
-    {
-        <div class="pull-right btn-toolbar">
+    <div class="pull-right btn-toolbar">
+        @if (Model.CanManagePlatforms)
+        {
             <div class="btn-group">
                 @Html.ActionLink("New Platform", "New", "Platform", null, new { @class = "btn btn-primary" })
             </div>
-            @if (Model.CanManageDataLinks)
-            {
-                <div class="btn-group">
-                    @Html.ActionLink("Manage Data Links", "Manage", "DataLink", null, new { @class = "btn btn-primary" })
-                </div>
-            }
-        </div>
-    }
+        }
+        @if (Model.CanManageDataLinks)
+        {
+            <div class="btn-group">
+                @Html.ActionLink("Manage Data Links", "Manage", "DataLink", null, new { @class = "btn btn-primary" })
+            </div>
+        }
+    </div>
 </div>
 
 <div class="row">
