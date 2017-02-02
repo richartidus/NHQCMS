@@ -30,6 +30,9 @@
     <Compile Include="Nato.Cms.PowerShell.psd1" />
     <Compile Include="Nato.Cms.PowerShell.psm1" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="README.md" />
+  </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Target Name="Build" />
 </Project>
