@@ -1,3 +1,5 @@
+$ErrorActionPreference = "Stop"
+
 function Restore-Database
 {
 	$scriptDirectory = Get-ScriptDirectory
