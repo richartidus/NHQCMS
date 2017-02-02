@@ -1,7 +1,7 @@
 function Restore-Database
 {
 	$scriptDirectory = Get-ScriptDirectory
-	[xml]$configFile = Get-Content "$scriptDirectory\DatabaseConfiguration.xml"
+	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
 
 	$instance = $configFile.Database.Restore.Instance
 	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
@@ -43,7 +43,7 @@ function Add-DevelopmentUsers
 
 	$sqlFolder = "$scriptDirectory\..\..\SQL";
 
-	[xml]$configFile = Get-Content "$scriptDirectory\DatabaseConfiguration.xml"
+	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
 	$instance = $configFile.Database.Restore.Instance
 	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
 
@@ -76,7 +76,7 @@ function Rebuild-Database
     pop-location
 
 	$scriptDirectory = Get-ScriptDirectory
-	[xml]$configFile = Get-Content "$scriptDirectory\DatabaseConfiguration.xml"
+	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
 
     $targetServerName = $configFile.Database.Restore.Instance
     $targetDbName = $configFile.Database.Restore.TargetDatabaseName
