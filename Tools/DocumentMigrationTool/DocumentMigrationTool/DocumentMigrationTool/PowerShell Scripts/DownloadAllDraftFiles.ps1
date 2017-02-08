@@ -36,6 +36,31 @@ function GetListsOfTemplateType([Microsoft.SharePoint.SPList[]]$lists, [int]$tem
     return $listsOfType
 }
 
+function GetAllRootFiles([Microsoft.SharePoint.SPList[]]$Lists) {
+    $allFiles = New-Object System.Collections.ArrayList
+
+    foreach ($list in $Lists) {
+        $allFiles.AddRange(@($list.RootFolder.Files)) > $null
+    }
+
+    return $allFiles
+}
+
+function DownloadFiles([Microsoft.SharePoint.SPFile[]]$Files){
+    $downloadFolder = New-Item "C:\DownloadedFiles" -ItemType Directory -Force
+
+    foreach ($file in $Files) {
+        Write-Host "Downloading file $file"
+        $destinationFile = ($downloadFolder.FullName + "\" + $file.Name)
+        $fileBinary = $file.OpenBinary()
+        $fileStream = New-Object System.IO.FileStream($destinationFile), Create
+        $writer = New-Object System.IO.BinaryWriter($fileStream)
+        $writer.write($fileBinary)
+        $writer.Close()
+        Write-Host "Done"
+    }
+}
+
 $rootWebUrl = 'http://nat001-sp-dev/nhqc3s'
 
 $rootWeb = Get-SPWeb -Identity $rootWebUrl
@@ -55,4 +80,10 @@ Write-Host "Looking for draft lists in $($allLists.Count) lists..."
 $draftLists = GetListsOfTemplateType -lists $allLists -templateType $draftRevisionsTypeId
 Write-Host "Found $($draftLists.Count) draft lists."
 
-$a = "a"
+Write-Host "Looking for root level files in $($draftLists.Count) draft lists..."
+$draftFiles = GetAllRootFiles -Lists $draftLists
+Write-Host "Found $($draftFiles.Count) draft files..."
+
+DownloadFiles($draftFiles)
+
+Write-Host "Finished"
