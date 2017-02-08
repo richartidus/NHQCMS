@@ -1,6 +1,9 @@
 $ErrorActionPreference = 'Stop'
 Add-PSSnapin -Name 'Microsoft.SharePoint.PowerShell'
 
+# URL to NHQC3S site (e.g. http://nat001-sp-dev/nhqc3s)
+$rootWebUrl = 'URL TO NHQC3S SITE'
+
 function GetAllWebs ([Microsoft.SharePoint.SPWeb]$rootWeb) {
     $allWebs = New-Object System.Collections.ArrayList
     $allWebs.Add($rootWeb) > $null
@@ -60,8 +63,6 @@ function DownloadFiles([Microsoft.SharePoint.SPFile[]]$Files){
         Write-Host "Done"
     }
 }
-
-$rootWebUrl = 'http://nat001-sp-dev/nhqc3s'
 
 $rootWeb = Get-SPWeb -Identity $rootWebUrl
 Write-Host "Using root web '$($rootWeb.Name)' ($($rootWeb.Url))"
