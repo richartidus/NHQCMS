@@ -95,10 +95,15 @@ namespace DocumentMigrationTool.SharePointHelpers
             sharePointFile.ListItemAllFields.Update();
             m_context.ExecuteQuery();
 
-            var adapterFactory = new AdapterFactory(sharePointFile, sharePointFile.LoadToMemoryStream(), null);
+            var streamForMetadataSync = sharePointFile.LoadToMemoryStream();
+            var adapterFactory = new AdapterFactory(sharePointFile, streamForMetadataSync, null);
             var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
             var metadataSync = metadataSyncFactory.GetMetadataSync();
             metadataSync.Sync();
+
+            streamForMetadataSync.Position = 0;
+            sharePointFile.SaveBinary(streamForMetadataSync);
+            m_context.ExecuteQuery();
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();

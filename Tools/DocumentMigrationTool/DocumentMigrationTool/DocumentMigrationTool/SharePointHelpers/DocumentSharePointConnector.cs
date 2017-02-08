@@ -263,6 +263,10 @@ namespace DocumentMigrationTool.SharePointHelpers
                 var metadataSyncFactory = new MetadataSyncFactory(draftRevision, metadataAdapterFactory.GetAdapter());
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync();
+
+                streamForMetadataSync.Position = 0;
+                publishedFile.SaveBinary(streamForMetadataSync);
+                m_context.ExecuteQuery();
             }
             catch (MetadataSyncException exception)
             {
