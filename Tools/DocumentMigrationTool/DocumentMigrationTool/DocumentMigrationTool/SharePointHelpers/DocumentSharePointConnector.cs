@@ -254,10 +254,19 @@ namespace DocumentMigrationTool.SharePointHelpers
 
             try
             {
-                var metadataAdapterFactory = new AdapterFactory(publishedFile, stream, null);
+                var streamForMetadataSync = new MemoryStream();
+                sharePointStream.Value.Position = 0;
+                sharePointStream.Value.CopyTo(streamForMetadataSync);
+                m_context.ExecuteQuery();
+
+                var metadataAdapterFactory = new AdapterFactory(publishedFile, streamForMetadataSync, null);
                 var metadataSyncFactory = new MetadataSyncFactory(draftRevision, metadataAdapterFactory.GetAdapter());
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync();
+
+                streamForMetadataSync.Position = 0;
+                publishedFile.SaveBinary(streamForMetadataSync);
+                m_context.ExecuteQuery();
             }
             catch (MetadataSyncException exception)
             {

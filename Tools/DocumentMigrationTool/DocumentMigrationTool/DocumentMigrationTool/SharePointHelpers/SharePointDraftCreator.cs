@@ -48,10 +48,14 @@ namespace DocumentMigrationTool.SharePointHelpers
         {
             var sharePointFile = SaveDraft(revision, stream, fileType);
 
-            var adapterFactory = new AdapterFactory(sharePointFile, sharePointFile.LoadToMemoryStream(), null);
+            var sharePointFileStream = sharePointFile.LoadToMemoryStream();
+            var adapterFactory = new AdapterFactory(sharePointFile, sharePointFileStream, null);
             var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
             var metadataSync = metadataSyncFactory.GetMetadataSync();
             metadataSync.Sync();
+
+            sharePointFileStream.Position = 0;
+            sharePointFile.SaveBinary(sharePointFileStream);
 
             sharePointFile.CheckIn(message, CheckinType.MinorCheckIn);
             m_context.ExecuteQuery();
@@ -91,10 +95,15 @@ namespace DocumentMigrationTool.SharePointHelpers
             sharePointFile.ListItemAllFields.Update();
             m_context.ExecuteQuery();
 
-            var adapterFactory = new AdapterFactory(sharePointFile, sharePointFile.LoadToMemoryStream(), null);
+            var streamForMetadataSync = sharePointFile.LoadToMemoryStream();
+            var adapterFactory = new AdapterFactory(sharePointFile, streamForMetadataSync, null);
             var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
             var metadataSync = metadataSyncFactory.GetMetadataSync();
             metadataSync.Sync();
+
+            streamForMetadataSync.Position = 0;
+            sharePointFile.SaveBinary(streamForMetadataSync);
+            m_context.ExecuteQuery();
 
             sharePointFile.CheckOut();
             m_context.ExecuteQuery();
