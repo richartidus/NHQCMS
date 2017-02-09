@@ -105,8 +105,11 @@
     <div class="col-sm-8" id="manageWindow">
         @{
             Html.RenderPartial("_SectionHeaders");
-            Html.RenderPartial("_AgendaItems");
         }
+
+        <div id="agendaAgendaItemPanel" class="panel panel-success hide">
+            @* Populated via AJAX once an Agenda Section Header has been selected. *@
+        </div>
 
         <div id="agendaReferencePanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
@@ -130,6 +133,9 @@
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
+        /// <field name="agendaAgendaItemAjaxPanel" type="Object">AjaxPanel for the Agenda Agenda Item panel.</field>
+        var agendaAgendaItemAjaxPanel;
+
         /// <field name="agendaReferenceAjaxPanel" type="Object">AjaxPanel for the Agenda Reference panel.</field>
         var agendaReferenceAjaxPanel;
 
@@ -141,10 +147,42 @@
 
         $(document).ready(function () {
             // Initialise AjaxPanels.
+            agendaAgendaItemAjaxPanel = new AjaxPanel($('#agendaAgendaItemPanel'), 'Agenda Items');
             agendaReferenceAjaxPanel = new AjaxPanel($('#agendaReferencePanel'), 'References');
             agendaActionAjaxPanel = new AjaxPanel($('#agendaActionPanel'), 'Actions');
             agendaActionItemAjaxPanel = new AjaxPanel($('#agendaActionItemPanel'), 'Previous Meeting Action Items');
         });
+
+        function loadAgendaAgendaItemPanel() {
+            /// <summary>Populates the Agenda Agenda Item partial panel.</summary>
+
+            if ($('#dropDownHeader').val() !== null) {
+                // Display the panel and show a processing indicator for the user.
+                agendaAgendaItemAjaxPanel.showPanel();
+                agendaAgendaItemAjaxPanel.setProcessingState();
+
+                var requestData = {
+                    // Get the currently selected Agenda Section Header ID from the dropdown.
+                    agendaSectionHeaderId: $('#dropDownHeader').val()
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("AgendaAgendaItemPanel")', requestData, onLoadAgendaAgendaItemPanelAjaxSuccess);
+                getPreview();
+            } else {
+                // No Section Header is selected, so ensure the panel isn't shown.
+                agendaAgendaItemAjaxPanel.hidePanel();
+            }
+        }
+
+        function onLoadAgendaAgendaItemPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Agenda Agenda Item panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            agendaAgendaItemAjaxPanel.setPanelHtml(response);
+        }
 
         function loadAgendaReferencePanel() {
             /// <summary>Populates the Agenda Reference partial panel.</summary>

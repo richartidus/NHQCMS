@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal;
@@ -27,6 +28,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -42,6 +44,11 @@ namespace Nato.Cms.App.Web.Controllers
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class AgendaController : CmsController
     {
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaSectionHeader"/> entities.
+        /// </summary>
+        private readonly AgendaSectionHeaderService _agendaSectionHeaderService;
+
         /// <summary>
         /// Service to use when working with <see cref="AgendaAgendaItem"/> entities.
         /// </summary>
@@ -76,6 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
         public AgendaController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _agendaSectionHeaderService = new AgendaSectionHeaderService(unitOfWork);
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
             _agendaReferenceService = new AgendaReferenceService(unitOfWork);
             _agendaActionService = new AgendaActionService(unitOfWork);
@@ -335,6 +343,26 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="AgendaAgendaItem"/> entities associated with an
+        /// <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="agendaSectionHeaderId">Data store ID of the <see cref="AgendaSectionHeader"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="AgendaAgendaItem"/> for the <see cref="AgendaSectionHeader"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            "agendaSectionHeaderId",
+            ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult AgendaAgendaItemPanel(int agendaSectionHeaderId)
+        {
+            var viewModel = new AgendaAgendaItemPartialViewModel(
+                _agendaSectionHeaderService.Get(agendaSectionHeaderId));
+            return PartialView("_AgendaAgendaItemPanelPartial", viewModel);
         }
 
         /// <summary>
