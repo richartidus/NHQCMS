@@ -63,7 +63,7 @@ function Add-DevelopmentUsers
 	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
 
 	Write-Host "Adding development users... " -NoNewline
-	(Get-Content "$sqlFolder\Development Users.sql").Replace('[cms]', $targetDatabaseName) | Set-Content "$sqlFolder\Development Users.sql.tmp"
+	(Get-Content "$sqlFolder\Development Users.sql").Replace('[cms]', "[$targetDatabaseName]") | Set-Content "$sqlFolder\Development Users.sql.tmp"
 	Invoke-Sqlcmd -Server $instance -Database $targetDatabaseName -Verbose -InputFile "$sqlFolder\Development Users.sql.tmp"
 	Write-Host "Done"
 }
