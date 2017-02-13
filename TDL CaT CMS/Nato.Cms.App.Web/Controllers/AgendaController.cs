@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.DeleteModal;
@@ -382,6 +383,33 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaAgendaItemService.SwapPositions(agendaItemA, agendaItemB);
 
             return AgendaAgendaItemPanel(agendaItemA.AgendaSectionHeader.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting an <see cref="AgendaAgendaItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaAgendaItem"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="AgendaAgendaItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult DeleteAgendaAgendaItemModal(int id)
+        {
+            var viewModel = new DeleteAgendaAgendaItemViewModel(_agendaAgendaItemService.Get(id));
+            return PartialView("_DeleteAgendaAgendaItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="AgendaAgendaItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult DeleteAgendaAgendaItemModal(DeleteAgendaAgendaItemViewModel viewModel)
+        {
+            _agendaAgendaItemService.Delete(_agendaAgendaItemService.Get(viewModel.Id));
+            return default(PartialViewResult);
         }
 
         /// <summary>
