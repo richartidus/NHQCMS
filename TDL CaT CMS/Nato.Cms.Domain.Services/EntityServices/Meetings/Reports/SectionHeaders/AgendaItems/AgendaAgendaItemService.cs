@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="AgendaAgendaItem"/> entities.
     /// </summary>
-    public class AgendaAgendaItemService : BaseDbEntityService<AgendaAgendaItem>
+    public class AgendaAgendaItemService : PositionalEntityService<AgendaAgendaItem>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="AgendaAgendaItemService"/> class.

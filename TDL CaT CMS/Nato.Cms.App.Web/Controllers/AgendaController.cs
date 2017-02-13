@@ -366,6 +366,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Swaps the positions of two <see cref="AgendaAgendaItem"/> entities.
+        /// </summary>
+        /// <param name="agendaItemAId">Id of the first <see cref="AgendaAgendaItem"/> to swap.</param>
+        /// <param name="agendaItemBId">Id of the second <see cref="AgendaAgendaItem"/> to swap.</param>
+        /// <returns><see cref="AgendaAgendaItemPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemAId", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult SwapAgendaAgendaItemPositions(int agendaItemAId, int agendaItemBId)
+        {
+            var agendaItemA = _agendaAgendaItemService.Get(agendaItemAId);
+            var agendaItemB = _agendaAgendaItemService.Get(agendaItemBId);
+
+            _agendaAgendaItemService.SwapPositions(agendaItemA, agendaItemB);
+
+            return AgendaAgendaItemPanel(agendaItemA.AgendaSectionHeader.Id);
+        }
+
+        /// <summary>
         /// Gets the partial panel used to display <see cref="AgendaReference"/> entities associated with a
         /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
