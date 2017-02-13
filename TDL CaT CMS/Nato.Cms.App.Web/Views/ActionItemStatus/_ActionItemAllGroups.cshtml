@@ -1,0 +1,14 @@
+﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@model IEnumerable<Nato.Cms.App.Web.Models.ActionItemListViewModel>
+@if (Model.Any())
+{
+    foreach (var list in Model)
+    {
+        Html.RenderPartial("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", list);
+    }
+}
+else
+{
+    <h1>Meeting Action Item Status List</h1>
+    <div class="alert alert-info" role="alert">No Action Items have been associated to a meeting.</div>
+}
