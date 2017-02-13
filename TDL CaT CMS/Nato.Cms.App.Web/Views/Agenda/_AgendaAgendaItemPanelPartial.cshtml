@@ -56,6 +56,14 @@ else
                                 </button>
                             }
                         </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-default manage-btn"
+                            data-agenda-item-id="@agendaAgendaItem.Id">
+                            Manage
+                        </button>
+
                         @Ajax.ModalLink(
                             "Delete",
                             "Delete Agenda Item",
@@ -84,13 +92,18 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
+        $("#agendaAgendaItemPanel .manage-btn").click(onAgendaAgendaItemManageButtonClick);
         $("#agendaAgendaItemPanel .reorder-btn").click(onAgendaAgendaItemReorderButtonClick);
     });
 
-    function disableAgendaAgendaItemPanelButtons() {
-        /// <summary>Disables all buttons / links within the panel.</summary>
+    function onAgendaAgendaItemManageButtonClick() {
+        /// <summary>Event handler for when the manage buttons are clicked.</summary>
 
-        $("#agendaAgendaItemPanel").find('a, :button').attr('disabled', 'disabled');
+        var agendaItemToManage = $(this).data('agendaItemId');
+
+        loadAgendaReferencePanel(agendaItemToManage);
+        loadAgendaActionPanel(agendaItemToManage);
+        loadAgendaActionItemPanel(agendaItemToManage);
     }
 
     function onAgendaAgendaItemReorderButtonClick() {
@@ -127,5 +140,11 @@ else
             $("#agendaAgendaItemPanel").html(response);
             getPreview();
         });
+    }
+
+    function disableAgendaAgendaItemPanelButtons() {
+        /// <summary>Disables all buttons / links within the panel.</summary>
+
+        $("#agendaAgendaItemPanel").find('a, :button').attr('disabled', 'disabled');
     }
 </script>

@@ -184,26 +184,20 @@
             agendaAgendaItemAjaxPanel.setPanelHtml(response);
         }
 
-        function loadAgendaReferencePanel() {
+        function loadAgendaReferencePanel(agendaItemId) {
             /// <summary>Populates the Agenda Reference partial panel.</summary>
 
-            if ($('#dropDownAgenda').val() !== null) {
-                // Display the panel and show a processing indicator for the user.
-                agendaReferenceAjaxPanel.showPanel();
-                agendaReferenceAjaxPanel.setProcessingState();
+            agendaReferenceAjaxPanel.showPanel();
+            agendaReferenceAjaxPanel.setProcessingState();
 
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    agendaAgendaItemId: $('#dropDownAgenda').val()
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("AgendaReferencePanel")', requestData, onLoadAgendaReferencePanelAjaxSuccess);
-                getPreview();
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                agendaReferenceAjaxPanel.hidePanel();
+            var requestData = {
+                // Get the currently selected Agenda Item ID from the dropdown.
+                agendaAgendaItemId: agendaItemId
             }
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("AgendaReferencePanel")', requestData, onLoadAgendaReferencePanelAjaxSuccess);
+            getPreview();
         }
 
         function onLoadAgendaReferencePanelAjaxSuccess(response) {
@@ -215,26 +209,21 @@
             agendaReferenceAjaxPanel.setPanelHtml(response);
         }
 
-        function loadAgendaActionPanel() {
+        function loadAgendaActionPanel(agendaItemId) {
             /// <summary>Populates the Agenda Action partial panel.</summary>
 
-            if ($('#dropDownAgenda').val() !== null) {
-                // Display the panel and show a processing indicator for the user.
-                agendaActionAjaxPanel.showPanel();
-                agendaActionAjaxPanel.setProcessingState();
+            // Display the panel and show a processing indicator for the user.
+            agendaActionAjaxPanel.showPanel();
+            agendaActionAjaxPanel.setProcessingState();
 
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    agendaAgendaItemId: $('#dropDownAgenda').val()
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("AgendaActionPanel")', requestData, onLoadAgendaActionPanelAjaxSuccess);
-                getPreview();
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                agendaActionAjaxPanel.hidePanel();
+            var requestData = {
+                // Get the currently selected Agenda Item ID from the dropdown.
+                agendaAgendaItemId: agendaItemId
             }
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("AgendaActionPanel")', requestData, onLoadAgendaActionPanelAjaxSuccess);
+            getPreview();
         }
 
         function onLoadAgendaActionPanelAjaxSuccess(response) {
@@ -246,26 +235,21 @@
             agendaActionAjaxPanel.setPanelHtml(response);
         }
 
-        function loadAgendaActionItemPanel() {
+        function loadAgendaActionItemPanel(agendaItemId) {
             /// <summary>Populates the Agenda Action Items partial panel.</summary>
 
-            if ($('#dropDownAgenda').val() !== null) {
-                // Display the panel and show a processing indicator for the user.
-                agendaActionItemAjaxPanel.showPanel();
-                agendaActionItemAjaxPanel.setProcessingState();
+            // Display the panel and show a processing indicator for the user.
+            agendaActionItemAjaxPanel.showPanel();
+            agendaActionItemAjaxPanel.setProcessingState();
 
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    agendaAgendaItemId: $('#dropDownAgenda').val()
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
-                getPreview();
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                agendaActionItemAjaxPanel.hidePanel();
+            var requestData = {
+                // Get the currently selected Agenda Item ID from the dropdown.
+                agendaAgendaItemId: agendaItemId
             }
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
+            getPreview();
         }
 
         function onLoadAgendaActionItemPanelAjaxSuccess(response) {
