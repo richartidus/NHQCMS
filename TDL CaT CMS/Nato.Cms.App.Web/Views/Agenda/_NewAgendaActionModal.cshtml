@@ -59,7 +59,7 @@
             /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
 
             $('#ajaxModal').modal('hide');
-            loadAgendaActionPanel();
+            loadAgendaActionPanel(@Model.AgendaItemId);
         }
     </script>
 }
