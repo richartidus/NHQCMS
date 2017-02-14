@@ -14,6 +14,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.DeleteModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.DeleteModal;
@@ -383,6 +384,57 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaAgendaItemService.SwapPositions(agendaItemA, agendaItemB);
 
             return AgendaAgendaItemPanel(agendaItemA.AgendaSectionHeader.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="AgendaAgendaItem"/>.
+        /// </summary>
+        /// <param name="agendaSectionHeaderId">
+        /// ID of the <see cref="AgendaSectionHeader"/> to raise the <see cref="AgendaAgendaItem"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="AgendaAgendaItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaSectionHeaderId", ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult NewAgendaAgendaItemModal(int agendaSectionHeaderId)
+        {
+            var viewModel = new NewAgendaAgendaItemViewModelBuilder(UnitOfWork)
+                .SetAgendaSectionHeader(_agendaSectionHeaderService.Get(agendaSectionHeaderId))
+                .Build();
+            return PartialView("_NewAgendaAgendaItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="AgendaAgendaItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaSectionHeaderId", ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult NewAgendaAgendaItemModal(NewAgendaAgendaItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newAgendaAgendaItem = new NewAgendaAgendaItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaAgendaItemService.Save(newAgendaAgendaItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewAgendaAgendaItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAgendaAgendaItemModal", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>

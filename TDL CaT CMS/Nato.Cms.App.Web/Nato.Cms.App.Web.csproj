@@ -342,6 +342,9 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Record\UpdateRecordActionStatusViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\AgendaAgendaItemPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\DeleteModal\DeleteAgendaAgendaItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\NewModal\NewAgendaAgendaItemDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\NewModal\NewAgendaAgendaItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\NewModal\NewAgendaAgendaItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\PanelPartial\AgendaAgendaItemPartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\CommentModal\CommentRecordReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\NewModal\NewRecordReferenceDomainModelBuilder.cs" />
@@ -470,6 +473,7 @@
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\Agenda\_AgendaAgendaItemPanelPartial.cshtml" />
     <Content Include="Views\Agenda\_DeleteAgendaAgendaItemModal.cshtml" />
+    <Content Include="Views\Agenda\_NewAgendaAgendaItemModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
