@@ -163,7 +163,6 @@
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="LogEntry.cs" />
     <Compile Include="McmDocument.cs" />
-    <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="MilitaryService.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="Paper.cs" />
@@ -209,7 +208,6 @@
     <Compile Include="DataStoreEntityBase.cs" />
     <Compile Include="NatoRankTitle.cs" />
     <Compile Include="Releasability.cs" />
-    <Compile Include="SharepointActionEnum.cs" />
     <Compile Include="NatoWorkingStructures\SupportStaff.cs" />
     <Compile Include="User.cs" />
     <Compile Include="Notification.cs" />
