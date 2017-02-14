@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -53,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             availableActionees.AddRange(UnitOfWork.GetRepository<NatoBody>().Get());
             availableActionees.Add(Meeting.Group.SupportStaff);
-            availableActionees.AddRange(Meeting.Releasability.AllNations);
+            availableActionees.AddRange(Meeting.Releasability.AllNations.Where(nation => nation.Archived == false));
 
             return availableActionees;
         }
