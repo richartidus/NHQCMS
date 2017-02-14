@@ -15,12 +15,6 @@
         Html.RenderPartial("DisplayTemplates/MyCollaborationsPartial", Model.CollaborationsViewModel);
     }
 
-    <br/>
-
-    <div class="row">
-        <p class="text-center">@Html.ActionLink("Create Document", "Index", "DocumentGeneration", null, new { @class = "btn btn-primary btn-lg" })</p>
-    </div>
-
     @{
         Html.RenderAction("ActionItemAllGroupsPartial", "ActionItemStatus");
     }
