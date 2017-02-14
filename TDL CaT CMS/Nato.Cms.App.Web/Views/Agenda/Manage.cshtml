@@ -200,7 +200,7 @@
                 $.get('@Url.Action("AgendaReferencePanel")', requestData, onLoadAgendaReferencePanelAjaxSuccess);
                 getPreview();
             } else {
-                // No agenda item is selected, so ensure the panel isn't shown.
+                // No Agenda Item is selected, so ensure the panel isn't shown.
                 agendaReferenceAjaxPanel.hidePanel();
             }
         }
@@ -231,7 +231,7 @@
                 $.get('@Url.Action("AgendaActionPanel")', requestData, onLoadAgendaActionPanelAjaxSuccess);
                 getPreview();
             } else {
-                // No agenda item is selected, so ensure the panel isn't shown.
+                // No Agenda Item is selected, so ensure the panel isn't shown.
                 agendaActionAjaxPanel.hidePanel();
             }
         }
@@ -262,6 +262,7 @@
                 $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
                 getPreview();
             } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
                 agendaActionItemAjaxPanel.hidePanel();
             }
         }
