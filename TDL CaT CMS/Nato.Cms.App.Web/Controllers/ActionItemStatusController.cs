@@ -473,9 +473,15 @@ namespace Nato.Cms.App.Web.Controllers
             // Update title if filter specific to user.
             if (filterByUser)
             {
-                actionItemListViewModel.DocumentTitle = "Your Action Items";
-            }
+                actionItemListViewModel.DocumentTitle = "My Action Items";
 
+                if (currentMeeting != null)
+                {
+                    var meetingNumber = currentMeeting.Number;
+                    var meetingGroup = currentMeeting.Group.Name;
+                    actionItemListViewModel.DocumentTitle = $"My Action Items for the {NumberOrdinal.Ordinal(meetingNumber)} {meetingGroup} Meeting";
+                }
+            }
             return actionItemListViewModel;
         }
 
