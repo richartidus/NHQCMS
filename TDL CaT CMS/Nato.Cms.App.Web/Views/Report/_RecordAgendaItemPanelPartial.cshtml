@@ -1,0 +1,149 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Record.PanelPartial.RecordAgendaItemPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Agenda Items</h3>
+</div>
+
+@if (Model.RecordAgendaItems.Any() == false)
+{
+    <div class="panel-body">
+        <p>No agenda items exist for the selected section.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.RecordAgendaItems.First().Position)</th>
+                <th>@Html.DisplayNameFor(model => model.RecordAgendaItems.First().Name)</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody id="recordAgendaItemTableContent">
+            @foreach (var recordAgendaItem in Model.RecordAgendaItems)
+            {
+                <tr data-agenda-item-id="@recordAgendaItem.Id">
+                    <td style="width: 80px;">@Html.DisplayFor(model => recordAgendaItem.Position)</td>
+                    <td>@Html.DisplayFor(model => recordAgendaItem.Name)</td>
+                    <td class="text-right" style="width: 325px;">
+                        <div class="btn-group reorder-group">
+                            @if (recordAgendaItem.Id == Model.RecordAgendaItems.First().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (recordAgendaItem.Id == Model.RecordAgendaItems.Last().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
+
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Agenda Item",
+                            "UpdateRecordAgendaItemModal",
+                            "Report",
+                            new { id = recordAgendaItem.Id },
+                            new { @class = "btn btn-default" })
+
+                        <button type="button"
+                                class="btn btn-primary manage-btn"
+                                data-agenda-item-id="@recordAgendaItem.Id">
+                            Manage
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Agenda Item",
+        "NewRecordAgendaItemModal",
+        "Report",
+        new { recordSectionHeaderId = Model.RecordSectionHeaderId },
+        new { @class = "btn btn-primary" })
+</div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $("#recordAgendaItemPanel .manage-btn").click(onRecordAgendaItemManageButtonClick);
+        $("#recordAgendaItemPanel .reorder-btn").click(onRecordAgendaItemReorderButtonClick);
+    });
+
+    function onRecordAgendaItemManageButtonClick() {
+        /// <summary>Event handler for when the manage buttons are clicked.</summary>
+
+        var agendaItemToManage = $(this).data('agendaItemId');
+
+        loadRecordReferencePanel(agendaItemToManage);
+        loadRecordActionPanel(agendaItemToManage);
+        loadRecordActionItemPanel(agendaItemToManage);
+    }
+
+    function onRecordAgendaItemReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disableRecordAgendaItemPanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row being swapped with, based on the arrow that was clicked.
+        var swappingRow;
+        if (direction === 'up') {
+            swappingRow = movingRow.prev();
+        } else {
+            swappingRow = movingRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            agendaItemAId: movingRow.data('agendaItemId'),
+            agendaItemBId: swappingRow.data('agendaItemId')
+        };
+
+        // Begin the request to swap the items. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapRecordAgendaItemPositions")", postData, function(response) {
+            $("#recordAgendaItemPanel").html(response);
+            getPreview();
+        });
+    }
+
+    function disableRecordAgendaItemPanelButtons() {
+        /// <summary>Disables all buttons / links within the panel.</summary>
+
+        $("#recordAgendaItemPanel").find('a, :button').attr('disabled', 'disabled');
+    };
+</script>

@@ -160,113 +160,10 @@
             </ul>
         </div>
         <!--End Section Header-->
-        <!--======================================================================================-->
-        <!--             Contains all the DOM elements to do with the Agenda Item.                -->
-        <!------------------------------------------------------------------------------------------>
-        <div id="recordAgendaItem" class="panel panel-default panel-warning">
-            <div class="panel-heading">
-                <h3 class="panel-title">Agenda Item</h3>
-            </div>
-            <div class="panel-body">
 
-                <div id="recordAgendaItemTitle">
-                    <!--{Populated by the recordAgendaItemTemplate}-->
-                </div>
-                <div id="recordAgendaItemDropDown" class="pull-left" hidden>
-                    <form class="form-inline">
-                        <select id="dropDownAgenda" class="form-control ">
-                            <!--{Populated by the recordAgendaItemDropDownTemplate}-->
-                        </select>
-                    </form>
-                </div>
-                <div id="recordAgendaItemButtons" class="pull-right">
-                    <button id="recordAgendaItemEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
-                    <button id="recordAgendaItemAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
-                </div>
-            </div>
-
-            <!--Add Section-->
-            <ul class="list-group" id="agendaItemAddAgenda" hidden>
-                <li class="list-group-item" style="display: block">
-                    <section>
-                        <button type="button" class="close" id="addAgendaItemCloseButton"><strong>×</strong></button>
-                    </section>
-                    <div id="agendaItemTitle">
-                        <h4><u>Add Agenda Item:</u></h4>
-                    </div>
-
-                    <form id="addNewAgendaItemForm" class="form-horizontal" role="form">
-                        <div class="form-group" id="agendaItemFormGroup">
-                            <label for="newAgendaItem" class="col-sm-2 control-label">Agenda Item:</label>
-                            <div class="col-sm-8">
-                                <input class="form-control" id="newAgendaItem" name="newAgendaItem" maxlength="@MeetingManagementConstants.MaximumLength">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="newAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
-                            <div class="col-sm-4">
-                                <input class="form-control" id="newAgendaItemPosition" name="newAgendaItemPosition" readonly>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="addAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
-                            <div class="col-sm-4">
-                                <input type="checkbox" checked id="addAgendaItemToNextAgenda" name="addAgendaItemToNextAgenda">
-                            </div>
-                        </div>
-
-                    </form>
-                    <button class="btn btn-info" id="saveAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
-                    <br>
-                    <br>
-                </li>
-
-            </ul>
-
-            <!--Edit Section-->
-            <ul class="list-group" id="agendaItemEditAgenda" hidden>
-                <li class="list-group-item" style="display: block">
-                    <section>
-                        <button type="button" class="close" id="editAgendaItemCloseButton"><strong>×</strong></button>
-                    </section>
-                    <div id="editAgendaItemTitle">
-                        <h4>
-                            <!--Populated using jQuery.-->
-                        </h4>
-                    </div>
-
-                    <form id="agendaItemEditForm" class="form-horizontal" role="form">
-                        <div class="form-group" id="addAgendaItemFormGroup">
-                            <label for="modifyAgendaItemTitle" class="col-sm-2 control-label">Agenda Item Title:</label>
-                            <div class="col-sm-8">
-                                <input id="modifyAgendaItemTitle" name="modifyAgendaItemTitle" class="form-control" placeholder="Enter Agenda Item Title" maxlength="@MeetingManagementConstants.MaximumLength" />
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="modifyAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
-                            <div class="col-sm-8">
-                                <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" readonly />
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="editAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
-                            <div class="col-sm-4">
-                                <input type="checkbox" id="editAgendaItemToNextAgenda" name="editAgendaItemToNextAgenda">
-                            </div>
-                        </div>
-
-                    </form>
-                    <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <br>
-                    <br>
-                </li>
-            </ul>
+        <div id="recordAgendaItemPanel" class="panel panel-success hide">
+            @* Populated via AJAX once a Section Header has been selected. *@
         </div>
-        <!--End Agenda Item-->
 
         <div id="recordReferencePanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
@@ -646,7 +543,10 @@
             var id = $(this).val();
             $("#updateSectionHeader").data("report-section-header-id", id);
             UpdateEditSectionHeaderData();
-            UpdateAgendaItemDropDown();
+            loadRecordAgendaItemPanel();
+            loadRecordReferencePanel();
+            loadRecordActionPanel();
+            loadRecordActionItemPanel();
             $("#agendaItemEditAgenda").hide();
             $("#agendaItemAddAgenda").hide();
             $("#sectionHeaderFreeText .btn").attr("id", id);
@@ -698,7 +598,11 @@
                         if (currentlySelectedId != null) {
                             $("#dropDownHeader").val(currentlySelectedId);
                         }
-                        UpdateAgendaItemDropDown();
+
+                        loadRecordAgendaItemPanel();
+                        loadRecordReferencePanel();
+                        loadRecordActionPanel();
+                        loadRecordActionItemPanel();
                     } else {
                         var message = "No Sections Found!";
                         SectionHeadersNonexistent(message);
@@ -963,6 +867,9 @@
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
+        /// <field name="recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
+        var recordAgendaItemAjaxPanel;
+
         /// <field name="recordReferenceAjaxPanel" type="Object">AjaxPanel for the Record References panel.</field>
         var recordReferenceAjaxPanel;
 
@@ -972,27 +879,65 @@
         /// <field name="recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
         var recordActionItemAjaxPanel;
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Initialise AjaxPanels.
+            recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
             recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References');
             recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
             recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
         });
 
-        function loadRecordReferencePanel() {
+
+        function loadRecordAgendaItemPanel() {
+            /// <summary>Populates the Record Agenda Item partial panel.</summary>
+
+            if ($('#dropDownHeader').val() !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordAgendaItemAjaxPanel.showPanel();
+                recordAgendaItemAjaxPanel.setProcessingState();
+
+                var requestData = {
+                    // Get the currently selected Record Section Header ID from the dropdown.
+                    recordSectionHeaderId: $('#dropDownHeader').val()
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordAgendaItemPanel")', requestData, onLoadRecordAgendaItemPanelAjaxSuccess);
+                getPreview();
+            } else {
+                // No Section Header is selected, so ensure the panel isn't shown.
+                recordAgendaItemAjaxPanel.hidePanel();
+            }
+        }
+
+        function onLoadRecordAgendaItemPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Record Agenda Item panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            recordAgendaItemAjaxPanel.setPanelHtml(response);
+        }
+
+        function loadRecordReferencePanel(agendaItemId) {
             /// <summary>Populates the Record References partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            recordReferenceAjaxPanel.showPanel();
-            recordReferenceAjaxPanel.setProcessingState();
+            if (agendaItemId !== undefined && agendaItemId !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordReferenceAjaxPanel.showPanel();
+                recordReferenceAjaxPanel.setProcessingState();
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                recordAgendaItemId: $('#dropDownAgenda').val()
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    recordAgendaItemId: agendaItemId
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordReferencePanel")', requestData, onLoadRecordReferencePanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                recordReferenceAjaxPanel.hidePanel();
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordReferencePanel")', requestData, onLoadRecordReferencePanelAjaxSuccess);
         }
 
         function onLoadRecordReferencePanelAjaxSuccess(response) {
@@ -1007,20 +952,25 @@
             getPreview();
         }
 
-        function loadRecordActionPanel() {
+        function loadRecordActionPanel(agendaItemId) {
             /// <summary>Populates the Record Actions partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            recordActionAjaxPanel.showPanel();
-            recordActionAjaxPanel.setProcessingState();
+            if (agendaItemId !== undefined && agendaItemId !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordActionAjaxPanel.showPanel();
+                recordActionAjaxPanel.setProcessingState();
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                recordAgendaItemId: $('#dropDownAgenda').val()
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    recordAgendaItemId: agendaItemId
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordActionPanel")', requestData, onLoadRecordActionPanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                recordActionAjaxPanel.hidePanel();
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordActionPanel")', requestData, onLoadRecordActionPanelAjaxSuccess);
         }
 
         function onLoadRecordActionPanelAjaxSuccess(response) {
@@ -1035,20 +985,25 @@
             getPreview();
         }
 
-        function loadRecordActionItemPanel() {
+        function loadRecordActionItemPanel(agendaItemId) {
             /// <summary>Populates the Record Action Items partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            recordActionItemAjaxPanel.showPanel();
-            recordActionItemAjaxPanel.setProcessingState();
+            if (agendaItemId !== undefined && agendaItemId !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordActionItemAjaxPanel.showPanel();
+                recordActionItemAjaxPanel.setProcessingState();
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                recordAgendaItemId: $('#dropDownAgenda').val()
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    recordAgendaItemId: agendaItemId
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                recordActionItemAjaxPanel.hidePanel();
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
         }
 
         function onLoadRecordActionItemPanelAjaxSuccess(response) {

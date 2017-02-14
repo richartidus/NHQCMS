@@ -11,10 +11,12 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record;
-using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.CommentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Record.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Record.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.PanelPartial;
@@ -29,6 +31,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -44,6 +47,11 @@ namespace Nato.Cms.App.Web.Controllers
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class ReportController : CmsController
     {
+        /// <summary>
+        /// Service to use when working with <see cref="RecordSectionHeader"/> entities.
+        /// </summary>
+        private readonly RecordSectionHeaderService _recordSectionHeaderService;
+
         /// <summary>
         /// Service to use when working with <see cref="RecordAgendaItem"/> entities.
         /// </summary>
@@ -83,6 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _recordSectionHeaderService = new RecordSectionHeaderService(unitOfWork);
             _recordAgendaItemService = new RecordAgendaItemService(unitOfWork);
             _recordReferenceService = new RecordReferenceService(unitOfWork);
             _recordActionService = new RecordActionService(unitOfWork);
@@ -124,6 +133,146 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = meetingId
             };
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="RecordAgendaItem"/> entities associated with an
+        /// <see cref="RecordSectionHeader"/>.
+        /// </summary>
+        /// <param name="recordSectionHeaderId">Data store ID of the <see cref="RecordSectionHeader"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="RecordAgendaItem"/> for the <see cref="RecordSectionHeader"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            "recordSectionHeaderId",
+            ResolverIdSource.RecordSectionHeaderId)]
+        public PartialViewResult RecordAgendaItemPanel(int recordSectionHeaderId)
+        {
+            var viewModel = new RecordAgendaItemPartialViewModel(
+                _recordSectionHeaderService.Get(recordSectionHeaderId));
+            return PartialView("_RecordAgendaItemPanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="RecordAgendaItem"/> entities.
+        /// </summary>
+        /// <param name="agendaItemAId">Id of the first <see cref="RecordAgendaItem"/> to swap.</param>
+        /// <param name="agendaItemBId">Id of the second <see cref="RecordAgendaItem"/> to swap.</param>
+        /// <returns><see cref="RecordAgendaItemPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemAId", ResolverIdSource.RecordAgendaItemId)]
+        public PartialViewResult SwapRecordAgendaItemPositions(int agendaItemAId, int agendaItemBId)
+        {
+            var agendaItemA = _recordAgendaItemService.Get(agendaItemAId);
+            var agendaItemB = _recordAgendaItemService.Get(agendaItemBId);
+
+            _recordAgendaItemService.SwapPositions(agendaItemA, agendaItemB);
+
+            return RecordAgendaItemPanel(agendaItemA.RecordSectionHeader.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="RecordAgendaItem"/>.
+        /// </summary>
+        /// <param name="recordSectionHeaderId">
+        /// ID of the <see cref="RecordSectionHeader"/> to raise the <see cref="RecordAgendaItem"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="RecordAgendaItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordSectionHeaderId", ResolverIdSource.RecordSectionHeaderId)]
+        public PartialViewResult NewRecordAgendaItemModal(int recordSectionHeaderId)
+        {
+            var viewModel = new NewRecordAgendaItemViewModelBuilder(UnitOfWork)
+                .SetRecordSectionHeader(_recordSectionHeaderService.Get(recordSectionHeaderId))
+                .Build();
+            return PartialView("_NewRecordAgendaItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="RecordAgendaItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            nameof(NewRecordAgendaItemViewModel.RecordSectionHeaderId),
+            ResolverIdSource.RecordSectionHeaderId)]
+        public PartialViewResult NewRecordAgendaItemModal(NewRecordAgendaItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newRecordAgendaItem = new NewRecordAgendaItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordAgendaItemService.Save(newRecordAgendaItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewRecordAgendaItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewRecordAgendaItemModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an <see cref="RecordAgendaItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordAgendaItem"/> to update.</param>
+        /// <returns>Modal contents with form to update an <see cref="RecordAgendaItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordAgendaItemId)]
+        public PartialViewResult UpdateRecordAgendaItemModal(int id)
+        {
+            var viewModel = new UpdateRecordAgendaItemViewModel(_recordAgendaItemService.Get(id));
+            return PartialView("_UpdateRecordAgendaItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="RecordAgendaItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            nameof(UpdateRecordAgendaItemViewModel.Id),
+            ResolverIdSource.RecordAgendaItemId)]
+        public PartialViewResult UpdateRecordAgendaItemModal(UpdateRecordAgendaItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingRecordAgendaItem = new UpdateRecordAgendaItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordAgendaItemService.Save(updatingRecordAgendaItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordAgendaItemModal", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>

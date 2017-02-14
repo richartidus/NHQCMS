@@ -348,6 +348,14 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\PanelPartial\AgendaAgendaItemPartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\UpdateModal\UpdateAgendaAgendaItemDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Agenda\UpdateModal\UpdateAgendaAgendaItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\RecordAgendaItemPartialItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\DeleteModal\DeleteRecordAgendaItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\NewModal\NewRecordAgendaItemDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\NewModal\NewRecordAgendaItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\NewModal\NewRecordAgendaItemViewModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\PanelPartial\RecordAgendaItemPartialViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\UpdateModal\UpdateRecordAgendaItemDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Record\UpdateModal\UpdateRecordAgendaItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\CommentModal\CommentRecordReferenceViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\NewModal\NewRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\NewModal\NewRecordReferenceViewModel.cs" />
@@ -477,6 +485,9 @@
     <Content Include="Views\Agenda\_DeleteAgendaAgendaItemModal.cshtml" />
     <Content Include="Views\Agenda\_NewAgendaAgendaItemModal.cshtml" />
     <Content Include="Views\Agenda\_UpdateAgendaAgendaItemModal.cshtml" />
+    <Content Include="Views\Report\_RecordAgendaItemPanelPartial.cshtml" />
+    <Content Include="Views\Report\_NewRecordAgendaItemModal.cshtml" />
+    <Content Include="Views\Report\_UpdateRecordAgendaItemModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
