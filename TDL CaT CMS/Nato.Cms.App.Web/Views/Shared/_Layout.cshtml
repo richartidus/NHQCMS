@@ -85,14 +85,20 @@
     @Scripts.Render("~/bundles/notifications")
     <script type="text/javascript">
         ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
-
-        var userIsAuthenticated = '@User.Identity.IsAuthenticated';
-        if(userIsAuthenticated === 'True')
-        {
-            var notificationsManager = new NotificationManager('@Url.Action("Notifications", "Navigation")')
-            setInterval(notificationsManager.getNotifications, @WebConfigurationManager.AppSettings["NotificationsRequestInterval"]);
-        }
     </script>
-    @RenderSection("scripts", false)
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        @* User is logged in. Create notification manager and start pinging server for notifications. *@
+        <script type="text/javascript">
+            var notificationsManager = new NotificationManager(
+                '@Url.Action("Notifications", "Navigation")',
+                @WebConfigurationManager.AppSettings["NotificationsRequestInterval"]);
+
+            notificationsManager.getNotifications();
+        </script>
+    }
+
+@RenderSection("scripts", false)
 </body>
 </html>

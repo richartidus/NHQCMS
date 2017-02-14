@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Database>
+  <Restore>
+    <!-- SQL Server host to restore to. -->
+    <Instance>DEV-MSSQL16</Instance>
+
+    <!-- Name of the database to restore to (will be overwritten if already exists). -->
+    <TargetDatabaseName>NAT001_INITIALS_DEV</TargetDatabaseName>
+
+    <!-- Path to files to store the database in (usually in SQL Servers program files). -->
+    <TargetDatabaseDataFile>C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_INITIALS_DEV.mdf</TargetDatabaseDataFile>
+    <TargetDatabaseLogFile>C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_INITIALS_DEV_Log.ldf</TargetDatabaseLogFile>
+
+    <!-- Path to .bak file containing database backup to restore from. -->
+    <BackupPath>C:\Database Backups\NAT001\CMS2017_01_25.bak</BackupPath>
+
+    <!-- Names of the databases to restore from the backup file. -->
+    <SourceDatabaseDataName>CMS</SourceDatabaseDataName>
+    <SourceDatabaseLogName>CMS_Log</SourceDatabaseLogName>
+  </Restore>
+</Database>

@@ -61,6 +61,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 new OfficeSymbol("NHQC3S-ORPB", 19),
                 new OfficeSymbol("NHQC3S-PPAB", 20));
 
+            context.Set<FileType>().AddOrUpdate(
+                fileType => new { fileType.Extension, fileType.ContentType },
+                new FileType("Compressed Archive", "zip", "application/x-zip-compressed"));
+
             UpdateUnsetCommentPositions(context);
         }
 

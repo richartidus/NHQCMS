@@ -18,6 +18,7 @@
 # PRIVATE CONFIGURATION FILES
 [Pp]rivate.AppSettings.config
 [Pp]rivate.ConnectionStrings.config
+[Pp]rivate.ScriptConfiguration.xml
 ###########################################################
 # End of borwell customisation
 ###########################################################
