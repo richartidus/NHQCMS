@@ -236,77 +236,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Based on the Section Header Id, we return the pertaining Agenda Items.
-        /// </summary>
-        /// <param name="Id"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaSectionHeaderId)]
-        public JsonResult GetAgendaItems(int Id)
-        {
-            var agendaItems = GetRepository<AgendaAgendaItem>().Get()
-                .Where(agendas => agendas.AgendaSectionHeader.Id == Id);
-            var FormattedAgendaItems = new List<GetAgendaItemsViewModel>();
-
-            foreach (var item in agendaItems)
-            {
-                FormattedAgendaItems.Add(
-                    new GetAgendaItemsViewModel
-                    {
-                        Id = item.Id,
-                        Name = item.Name,
-                        Position = item.Position,
-                    });
-            }
-
-            FormattedAgendaItems = FormattedAgendaItems
-                .OrderBy(x => x.Position)
-                .ToList();
-
-            return Json(FormattedAgendaItems, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// When we want to save a new Agenda Item within the database, we pass the correct values in the Agenda Item
-        /// object and then attempt to save it within the database.
-        /// </summary>
-        /// <param name="newAgendaItem">The new Agenda Item that we want to save in the database.</param>
-        /// <returns>
-        /// In a JSON representation:
-        /// Success = true if the new Agenda Item was saved without incident in the database (else false).
-        /// Exception = null if Success = true. Else, the exception message and validation message.
-        /// </returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", ResolverIdSource.AgendaSectionHeaderId)]
-        public JsonResult SaveAgendaItem(AgendaItemSaveViewModel newAgendaItem)
-        {
-            var success = default(bool);
-            var exception = default(string);
-            var agendaSectionHeader = GetRepository<AgendaSectionHeader>().Get(newAgendaItem.SectionHeaderId);
-
-            var agendaAgendaItem = new AgendaAgendaItem
-            {
-                AgendaSectionHeader = agendaSectionHeader,
-                Name = newAgendaItem.Name,
-                Position = newAgendaItem.Position,
-            };
-
-            try
-            {
-                GetRepository<AgendaAgendaItem>().Save(agendaAgendaItem);
-                success = true;
-            }
-            catch (Exception ex)
-            {
-                exception = ex.Message; // We don't need to set success to false as this is defaulted to false.
-            }
-
-            return Json(
-                new { Success = success, Exception = exception, Id = agendaAgendaItem.Id },
-                JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
@@ -314,27 +243,6 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetNextSectionHeaderPosition(int id)
         {
             var model = GetRepository<AgendaSectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
-            }
-
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Get the next position for the Agenda Item.
-        /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaSectionHeaderId)]
-        public JsonResult GetNextAgendaItemPosition(int id)
-        {
-            var model = GetRepository<AgendaAgendaItem>().Get(ai => ai.AgendaSectionHeader.Id == id);
             var nextPosition = default(int);
             if (model.Count() == 0)
             {
@@ -910,44 +818,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Allows for an existing Agenda Item to be updated.
-        /// </summary>
-        /// <param name="updatedAgendaItem">The values passed in from the view.</param>
-        /// <returns>A JSON object representation with information on the success of the update operation.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "AgendaItemId", ResolverIdSource.AgendaAgendaItemId)]
-        public JsonResult UpdateAgendaItems(AgendaItemSaveViewModel updatedAgendaItem)
-        {
-            var success = default(bool);
-            var exception = default(string);
-            var agendaAgendaItem = default(AgendaAgendaItem);
-            var agendaSectionHeader = GetRepository<AgendaSectionHeader>().Get(updatedAgendaItem.SectionHeaderId);
-
-            try
-            {
-                agendaAgendaItem = new AgendaAgendaItem(updatedAgendaItem.AgendaItemId)
-                {
-                    Name = updatedAgendaItem.Name,
-                    Position = updatedAgendaItem.Position,
-                    AgendaSectionHeader = agendaSectionHeader
-                };
-
-                GetRepository<AgendaAgendaItem>().Save(agendaAgendaItem);
-                success = true; // We were able to save, thus we were successful.
-            }
-            catch (Exception ex)
-            {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
-                success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
-            }
-
-            return Json(
-                new { Success = success, Exception = exception, Selected = updatedAgendaItem.AgendaItemId },
-                JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Calling this method with a Section Header Id will cause that Section
         /// Header to be deleted by means of setting the Archive to true.
         /// This affects the GET method which means that the item is actually soft deleted
@@ -972,31 +842,6 @@ namespace Nato.Cms.App.Web.Controllers
                 // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
                 success = false;
                 exception = ex.Message; // Add the error message to the JSON result.
-            }
-
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Calling this method with an Agenda Id will cause that Agenda to be deleted.
-        /// </summary>
-        /// <param name="Id">The Id of the Agenda that we want to delete.</param>
-        /// <returns>A JSON result containing whether the action was successful or not.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaAgendaItemId)]
-        public JsonResult DeleteAgendaItem(int Id)
-        {
-            var success = default(bool);
-            var exception = default(string);
-
-            try
-            {
-                GetRepository<AgendaAgendaItem>().Delete(Id);
-                success = true;
-            }
-            catch (Exception ex)
-            {
-                exception = ex.Message;
             }
 
             return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);

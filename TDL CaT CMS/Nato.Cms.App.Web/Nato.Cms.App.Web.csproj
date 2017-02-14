@@ -1006,7 +1006,6 @@
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
-    <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
     <Compile Include="Models\AgendaReferenceViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
@@ -1031,7 +1030,6 @@
     <Compile Include="Models\PaperViewModel.cs" />
     <Compile Include="Models\RevisionViewModel.cs" />
     <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
-    <Compile Include="Models\GetAgendaItemsViewModel.cs" />
     <Compile Include="Models\GetSectionHeadersViewModel.cs" />
     <Compile Include="Models\JsonContainer.cs" />
     <Compile Include="Models\HomeGroupLinkViewModel.cs" />
