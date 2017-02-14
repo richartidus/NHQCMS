@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (group.HasCurrentMeeting)
                 {
                     var meetingId = group.CurrentMeeting.Id;
-                    actionItemViewModels.Add(GetActionItems(meetingId, false));
+                    actionItemViewModels.Add(GetActionItems(meetingId, true));
                 }
             }
 
