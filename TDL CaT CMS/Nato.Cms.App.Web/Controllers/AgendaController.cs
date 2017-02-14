@@ -16,6 +16,7 @@ using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Action
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal;
@@ -432,6 +433,53 @@ namespace Nato.Cms.App.Web.Controllers
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
                 result = PartialView("_NewAgendaAgendaItemModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an <see cref="AgendaAgendaItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaAgendaItem"/> to update.</param>
+        /// <returns>Modal contents with form to update an <see cref="AgendaAgendaItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult UpdateAgendaAgendaItemModal(int id)
+        {
+            var viewModel = new UpdateAgendaAgendaItemViewModel(_agendaAgendaItemService.Get(id));
+            return PartialView("_UpdateAgendaAgendaItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="AgendaAgendaItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            nameof(UpdateAgendaAgendaItemViewModel.Id),
+            ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult UpdateAgendaAgendaItemModal(UpdateAgendaAgendaItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingAgendaAgendaItem = new UpdateAgendaAgendaItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaAgendaItemService.Save(updatingAgendaAgendaItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateAgendaAgendaItemModal", viewModel);
             }
 
             return result;

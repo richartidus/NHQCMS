@@ -28,7 +28,7 @@ else
                 <tr data-agenda-item-id="@agendaAgendaItem.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAgendaItem.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAgendaItem.Name)</td>
-                    <td class="text-right" style="width: 275px;">
+                    <td class="text-right" style="width: 325px;">
                         <div class="btn-group reorder-group">
                             @if (agendaAgendaItem.Id == Model.AgendaAgendaItems.First().Id)
                             {
@@ -57,12 +57,13 @@ else
                             }
                         </div>
 
-                        <button
-                            type="button"
-                            class="btn btn-default manage-btn"
-                            data-agenda-item-id="@agendaAgendaItem.Id">
-                            Manage
-                        </button>
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Agenda Item",
+                            "UpdateAgendaAgendaItemModal",
+                            "Agenda",
+                            new { id = agendaAgendaItem.Id },
+                            new { @class = "btn btn-default" })
 
                         @Ajax.ModalLink(
                             "Delete",
@@ -71,6 +72,12 @@ else
                             "Agenda",
                             new { id = agendaAgendaItem.Id },
                             new { @class = "btn btn-danger" })
+
+                        <button type="button"
+                                class="btn btn-primary manage-btn"
+                                data-agenda-item-id="@agendaAgendaItem.Id">
+                            Manage
+                        </button>
                     </td>
                 </tr>
             }
