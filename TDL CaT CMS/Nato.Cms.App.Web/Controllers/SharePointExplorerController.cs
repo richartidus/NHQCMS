@@ -439,7 +439,6 @@ namespace Nato.Cms.App.Web.Controllers
                 web => web.CurrentUser.Id,
                 web => web.DesignerDownloadUrlForCurrentUser,
                 web => web.EffectiveBasePermissions,
-                web => web.RequestAccessEmail,
                 web => web.HasUniqueRoleAssignments,
                 web => web.SaveSiteAsTemplateEnabled,
                 web => web.ShowUrlStructureForCurrentUser,
