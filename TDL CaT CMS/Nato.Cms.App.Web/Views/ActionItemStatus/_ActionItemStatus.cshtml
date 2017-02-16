@@ -3,7 +3,7 @@
 
 @if (Model == null)
 {
-    <h1>Meeting Action Item Status List</h1>
+    <h2>Meeting Action Item Status List</h2>
 
     <div class="alert alert-info" role="alert">
         No Meeting is currently open for this group.
@@ -11,7 +11,7 @@
 }
 else
 {
-    <h1>@Model.DocumentTitle</h1>
+    <h2>@Model.DocumentTitle</h2>
 
     if (Model.ActionItems.Any() == false)
     {
