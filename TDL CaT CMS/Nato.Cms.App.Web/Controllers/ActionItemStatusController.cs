@@ -28,11 +28,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class ActionItemStatusController : CmsController
     {
         /// <summary>
-        /// List of meetings that have meeting action items still open.
-        /// </summary>
-        private readonly List<Meeting> _meetingsWithOpenActionItems = new List<Meeting>();
-
-        /// <summary>
         /// Builder for <see cref="ActionItemStatusViewModel"/> entities.
         /// </summary>
         private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
@@ -98,6 +93,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Retrieve all of the active action items for the current user's groups.
+        /// </summary>
+        /// <returns>Partial view result with all of the active action items for the current user's groups.</returns>
+        [HttpGet]
+        public PartialViewResult ActionItemAllGroupsPartial()
+        {
+            var groupsForUser = GetCurrentUser().Accounts.Select(account => account.Group);
+            List<ActionItemListViewModel> actionItemViewModels = new List<ActionItemListViewModel>();
+
+            foreach (var group in groupsForUser)
+            {
+                if (group.HasCurrentMeeting)
+                {
+                    var meetingId = group.CurrentMeeting.Id;
+                    actionItemViewModels.Add(GetActionItems(meetingId, true));
+                }
+            }
+
+            return PartialView("~/Views/ActionItemStatus/_ActionItemAllGroups.cshtml", actionItemViewModels);
         }
 
         /// <summary>
@@ -298,7 +315,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems,
-                MeetingsWithOpenActionItems = _meetingsWithOpenActionItems,
+                MeetingsWithOpenActionItems = actionItemsForMeeting.Select(actionItem => actionItem.GetMeetingRaisedAt()).Distinct(),
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
                 MeetingBeingViewed = meeting
@@ -323,8 +340,6 @@ namespace Nato.Cms.App.Web.Controllers
                     .Build();
 
                 actionItemStatusListViewModels.Add(viewModel);
-
-                KeepTrackOfMeetingsWithOpenActionItems(actionItem.GetMeetingRaisedAt());
             }
 
             return actionItemStatusListViewModels;
@@ -458,9 +473,15 @@ namespace Nato.Cms.App.Web.Controllers
             // Update title if filter specific to user.
             if (filterByUser)
             {
-                actionItemListViewModel.DocumentTitle = "Your Action Items";
-            }
+                actionItemListViewModel.DocumentTitle = "My Action Items";
 
+                if (currentMeeting != null)
+                {
+                    var meetingNumber = currentMeeting.Number;
+                    var meetingGroup = currentMeeting.Group.Name;
+                    actionItemListViewModel.DocumentTitle = $"My Action Items for the {NumberOrdinal.Ordinal(meetingNumber)} {meetingGroup} Meeting";
+                }
+            }
             return actionItemListViewModel;
         }
 
@@ -566,18 +587,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 IsHeadOfDelegation = true;
                 DocumentOwner = currentUser.GetParticipatingEntity();
-            }
-        }
-
-        /// <summary>
-        /// Keeps track of the meetings with action items that open
-        /// </summary>
-        /// <param name="meeting">A meeting from an Action Item.</param>
-        private void KeepTrackOfMeetingsWithOpenActionItems(Meeting meeting)
-        {
-            if (!_meetingsWithOpenActionItems.Contains(meeting))
-            {
-                _meetingsWithOpenActionItems.Add(meeting);
             }
         }
 

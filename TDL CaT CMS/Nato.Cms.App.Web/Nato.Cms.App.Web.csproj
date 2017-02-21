@@ -462,6 +462,7 @@
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
+    <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

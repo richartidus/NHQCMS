@@ -11,41 +11,41 @@ Restores a backup of the CMS database using the settings defined in Private.Scri
 #>
 function Restore-Database
 {
-	$scriptDirectory = Get-ScriptDirectory
-	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
+    $scriptDirectory = Get-ScriptDirectory
+    [xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
 
-	$instance = $configFile.Database.Restore.Instance
-	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
-	$targetDatabaseDataFile = $configFile.Database.Restore.TargetDatabaseDataFile
-	$targetDatabaseLogFile = $configFile.Database.Restore.TargetDatabaseLogFile
+    $instance = $configFile.Database.Restore.Instance
+    $targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
+    $targetDatabaseDataFile = $configFile.Database.Restore.TargetDatabaseDataFile
+    $targetDatabaseLogFile = $configFile.Database.Restore.TargetDatabaseLogFile
 
-	$backupPath = $configFile.Database.Restore.BackupPath
-	$sourceDatabaseName = $configFile.Database.Restore.SourceDatabaseDataName
-	$sourceDatabaseLogName = $configFile.Database.Restore.SourceDatabaseLogName
+    $backupPath = $configFile.Database.Restore.BackupPath
+    $sourceDatabaseName = $configFile.Database.Restore.SourceDatabaseDataName
+    $sourceDatabaseLogName = $configFile.Database.Restore.SourceDatabaseLogName
 
-	Close-DatabaseConnections -Instance $instance -Database $targetDatabaseName
+    Close-DatabaseConnections -Instance $instance -Database $targetDatabaseName
 
-	$relocateData = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile($sourceDatabaseName, $targetDatabaseDataFile)
-	$relocateLog = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile($sourceDatabaseLogName, $targetDatabaseLogFile)
+    $relocateData = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile($sourceDatabaseName, $targetDatabaseDataFile)
+    $relocateLog = New-Object Microsoft.SqlServer.Management.Smo.RelocateFile($sourceDatabaseLogName, $targetDatabaseLogFile)
 
-	Write-Host "Database will be restored using the following parameters:`n" `
-		"-ServerInstance: $instance`n" `
-		"-Database: $targetDatabaseName`n" `
-		"-BackupFile: $backupPath`n" `
-		"-RelocateFile (Data): $sourceDatabaseName > $targetDatabaseDataFile`n"`
-		"-RelocateFile (Log): $sourceDatabaseLogName > $targetDatabaseLogFile`n"`
-		"-ReplaceDatabase"
+    Write-Host "Database will be restored using the following parameters:`n" `
+        "-ServerInstance: $instance`n" `
+        "-Database: $targetDatabaseName`n" `
+        "-BackupFile: $backupPath`n" `
+        "-RelocateFile (Data): $sourceDatabaseName > $targetDatabaseDataFile`n"`
+        "-RelocateFile (Log): $sourceDatabaseLogName > $targetDatabaseLogFile`n"`
+        "-ReplaceDatabase"
 
-	Write-Host "Restoring database... " -NoNewline
-	Restore-SqlDatabase `
-		-ServerInstance $instance `
-		-Database $targetDatabaseName `
-		-BackupFile $backupPath `
-		-RelocateFile @($relocateData, $relocateLog) `
-		-ReplaceDatabase
-	Write-Host "Done"
+    Write-Host "Restoring database... " -NoNewline
+    Restore-SqlDatabase `
+        -ServerInstance $instance `
+        -Database $targetDatabaseName `
+        -BackupFile $backupPath `
+        -RelocateFile @($relocateData, $relocateLog) `
+        -ReplaceDatabase
+    Write-Host "Done"
 
-	Add-DevelopmentUsers
+    Add-DevelopmentUsers
 }
 
 <#
@@ -54,18 +54,18 @@ Adds development users to the database defined in Private.ScriptConfiguration.xm
 #>
 function Add-DevelopmentUsers
 {
-	$scriptDirectory = Get-ScriptDirectory
+    $scriptDirectory = Get-ScriptDirectory
 
-	$sqlFolder = "$scriptDirectory\..\..\SQL";
+    $sqlFolder = "$scriptDirectory\..\..\SQL";
 
-	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
-	$instance = $configFile.Database.Restore.Instance
-	$targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
+    [xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
+    $instance = $configFile.Database.Restore.Instance
+    $targetDatabaseName = $configFile.Database.Restore.TargetDatabaseName
 
-	Write-Host "Adding development users... " -NoNewline
-	(Get-Content "$sqlFolder\Development Users.sql").Replace('[cms]', "[$targetDatabaseName]") | Set-Content "$sqlFolder\Development Users.sql.tmp"
-	Invoke-Sqlcmd -Server $instance -Database $targetDatabaseName -Verbose -InputFile "$sqlFolder\Development Users.sql.tmp"
-	Write-Host "Done"
+    Write-Host "Adding development users... " -NoNewline
+    (Get-Content "$sqlFolder\Development Users.sql").Replace('[cms]', "[$targetDatabaseName]") | Set-Content "$sqlFolder\Development Users.sql.tmp"
+    Invoke-Sqlcmd -Server $instance -Database $targetDatabaseName -Verbose -InputFile "$sqlFolder\Development Users.sql.tmp"
+    Write-Host "Done"
 }
 
 <#
@@ -74,18 +74,18 @@ Closes existing connections to a SQL database.
 #>
 function Close-DatabaseConnections
 {
-	param(
-		[Parameter(Position = 0, Mandatory = $true)]
-		[string] $Instance,
-		[Parameter(Position = 1, Mandatory = $true)]
-		[string] $Database
-	)
+    param(
+        [Parameter(Position = 0, Mandatory = $true)]
+        [string] $Instance,
+        [Parameter(Position = 1, Mandatory = $true)]
+        [string] $Database
+    )
 
-	$sqlServer = New-Object Microsoft.SqlServer.Management.Smo.Server($Instance)
+    $sqlServer = New-Object Microsoft.SqlServer.Management.Smo.Server($Instance)
 
-	Write-Host "Closing all connections to database '$Database' on instance '$Instance'... " -NoNewline
-	$sqlServer.KillAllProcesses($Database)
-	Write-Host "Done"
+    Write-Host "Closing all connections to database '$Database' on instance '$Instance'... " -NoNewline
+    $sqlServer.KillAllProcesses($Database)
+    Write-Host "Done"
 }
 
 <#
@@ -94,14 +94,14 @@ Rebuilds the CMS database from scratch.
 #>
 function Rebuild-Database
 {
-	$scriptDirectory = Get-ScriptDirectory
-	[xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
+    $scriptDirectory = Get-ScriptDirectory
+    [xml]$configFile = Get-Content "$scriptDirectory\Private.ScriptConfiguration.xml"
 
     $targetServerName = $configFile.Database.Restore.Instance
     $targetDbName = $configFile.Database.Restore.TargetDatabaseName
 
-	$scriptDirectory = Get-ScriptDirectory
-	$scriptsLocation = "$scriptDirectory\..\..\SQL";
+    $scriptDirectory = Get-ScriptDirectory
+    $scriptsLocation = "$scriptDirectory\..\..\SQL";
 
     $sqlServer = New-Object Microsoft.SqlServer.Management.Smo.Server($targetServerName)
 
