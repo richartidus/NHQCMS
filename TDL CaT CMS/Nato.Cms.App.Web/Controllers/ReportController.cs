@@ -732,18 +732,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Processes the data from the view.
-        /// </summary>
-        /// <param name="recordAgendaItemViewModel">Data from the view, this is converted to a Domain Model.</param>
-        /// <returns>Returns a JSON result containing the successfulness of the transaction</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "SectionHeaderId", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult SaveReportAgendaItem(RecordAgendaItemViewModel recordAgendaItemViewModel)
-        {
-            return SaveAgendaItem(recordAgendaItemViewModel);
-        }
-
-        /// <summary>
         /// Method responsible for actually saving the section header. Performs validation on the view model
         /// to ensure that the data is valid.
         /// </summary>
@@ -758,43 +746,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<RecordSectionHeader>().Save(sectionHeader);
                 AddMeetingSectionHeaderToNextAgenda(sectionHeader.Id, reportSectionHeaderViewModel.NextAgenda);
                 returnable.Id = sectionHeader.Id;
-                returnable.Success = true;
-            }
-            catch (DbUpdateException)
-            {
-                returnable.ExceptionMessage = "There was an error whilst trying to save the item.";
-            }
-            catch (ArgumentNullException)
-            {
-                returnable.ExceptionMessage = "Name cannot be null";
-            }
-            catch (ArgumentOutOfRangeException)
-            {
-                returnable.ExceptionMessage = "Name cannot be greater than 256 characters";
-            }
-            catch (ArgumentException)
-            {
-                returnable.ExceptionMessage = "Name cannot be white space";
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Saves the agenda item, also passes back the Id of the newly created Agenda Item
-        /// So that the list can be updated to the item that was just added.
-        /// </summary>
-        /// <param name="recordAgendaItemViewModel"></param>
-        /// <returns></returns>
-        private JsonResult SaveAgendaItem(RecordAgendaItemViewModel recordAgendaItemViewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                var agendaItem = ConvertAgendaItemToDomainModel(recordAgendaItemViewModel);
-                GetRepository<RecordAgendaItem>().Save(agendaItem);
-                AddMeetingAgendaItemToNextAgenda(agendaItem.Id, recordAgendaItemViewModel.NextAgenda);
-                returnable.Id = agendaItem.Id;
                 returnable.Success = true;
             }
             catch (DbUpdateException)
@@ -904,62 +855,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Changes a Report Agenda Item view model to a domain model.
-        /// </summary>
-        /// <param name="recordAgendaItemViewModel">The data from the view.</param>
-        /// <returns>Domain Model.</returns>
-        private RecordAgendaItem ConvertAgendaItemToDomainModel(RecordAgendaItemViewModel recordAgendaItemViewModel)
-        {
-            var recordSectionHeader = GetRepository<RecordSectionHeader>().Get(recordAgendaItemViewModel.SectionHeaderId);
-
-            var agendaItem = new RecordAgendaItem(recordAgendaItemViewModel.Id)
-            {
-                Name = recordAgendaItemViewModel.Name,
-                Position = recordAgendaItemViewModel.Position,
-                RecordSectionHeader = recordSectionHeader
-            };
-            return agendaItem;
-        }
-
-        /// <summary>
-        /// Order the Agenda Items based on the position.
-        /// </summary>
-        /// <param name="unorderedAgendaItems"></param>
-        /// <returns></returns>
-        private List<RecordAgendaItemViewModel> OrderAgendaItems(
-            IEnumerable<RecordAgendaItemViewModel> unorderedAgendaItems)
-        {
-            var orderedAgendaItems = unorderedAgendaItems
-                .OrderBy(sh => sh.Position);
-            return orderedAgendaItems.ToList();
-        }
-
-        /// <summary>
-        /// Given a Section Header, return all the Agenda Items pertaining to that Section Header.
-        /// </summary>
-        /// <param name="viewModel">Id of the Section Header from the view.</param>
-        /// <returns>List of View Model Agenda Items.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult GetAgendaItems(RecordSectionHeaderViewModel viewModel)
-        {
-            var agendaItems = default(IEnumerable<RecordAgendaItemViewModel>);
-
-            var sectionHeader = GetRepository<RecordSectionHeader>()
-                .Get((reportSectionHeader) => reportSectionHeader.Id == viewModel.Id)
-                .FirstOrDefault();
-
-            if (sectionHeader != null)
-            {
-                var agendaItem = GetRepository<RecordAgendaItem>()
-                    .Get((recordAgendaItem) => recordAgendaItem.RecordSectionHeader.Id == sectionHeader.Id);
-                agendaItems = convertListOfAgendaItemsToViewModel(agendaItem);
-            }
-
-            return Json(agendaItems, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Get the next position for the Section Headers.
         /// </summary>
         /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
@@ -981,53 +876,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get the next position for the Agenda Item.
-        /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult GetNextAgendaItemPosition(int id)
-        {
-            var model = GetRepository<RecordAgendaItem>().Get(ai => ai.RecordSectionHeader.Id == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
-            }
-
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Given a list of Report Agenda Items from the database, convert these to the view model.
-        /// </summary>
-        /// <param name="listOfAgendaItems"></param>
-        /// <returns></returns>
-        private IEnumerable<RecordAgendaItemViewModel> convertListOfAgendaItemsToViewModel(
-            IEnumerable<RecordAgendaItem> listOfAgendaItems)
-        {
-            var recordAgendaItemViewModel = new List<RecordAgendaItemViewModel>();
-            foreach (var agendaItem in listOfAgendaItems)
-            {
-                var viewModel = new RecordAgendaItemViewModel
-                {
-                    Id = agendaItem.Id,
-                    Name = agendaItem.Name,
-                    Position = agendaItem.Position,
-                    AllDiscussed = agendaItem.AllDiscussed,
-                    SectionHeaderId = agendaItem.RecordSectionHeader.Id,
-                    NextAgenda = agendaItem.State == AgendaItemElementState.Open
-                };
-                recordAgendaItemViewModel.Add(viewModel);
-            }
-
-            return OrderAgendaItems(recordAgendaItemViewModel);
-        }
-
-        /// <summary>
         /// Given the Id of a Meeting Action Item/Report Section header, set the bit to
         /// ensure that this item is moved over to the next Agenda.
         /// </summary>
@@ -1045,30 +893,6 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<RecordSectionHeader>().Save(sectionHeader);
                     saveResult.Success = true;
                 }
-            }
-            catch (DbUpdateException ex)
-            {
-                saveResult.ExceptionMessage = ex.Message;
-            }
-
-            return Json(saveResult, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Given the Id of a Meeting Action Item/Report Agenda Item, set the bit to
-        /// ensure that this item is moved over to the next Agenda.
-        /// </summary>
-        /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordAgendaItemId)]
-        public JsonResult AddMeetingAgendaItemToNextAgenda(int id, bool set)
-        {
-            var saveResult = new SaveResultViewModel();
-            try
-            {
-                var agendaItem = GetRepository<RecordAgendaItem>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                agendaItem.State = set ? AgendaItemElementState.Open : AgendaItemElementState.Closed;
-                GetRepository<RecordAgendaItem>().Save(agendaItem);
-                saveResult.Success = true;
             }
             catch (DbUpdateException ex)
             {
