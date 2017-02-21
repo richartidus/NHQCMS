@@ -1049,7 +1049,6 @@
     <Compile Include="Models\MeetingDocumentViewModel.cs" />
     <Compile Include="Models\DocumentSearchHitViewModel.cs" />
     <Compile Include="Models\DocumentSearchViewModel.cs" />
-    <Compile Include="Models\RecordAgendaItemViewModel.cs" />
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
