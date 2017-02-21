@@ -27,7 +27,7 @@ else
             {
                 <tr data-agenda-item-id="@agendaAgendaItem.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAgendaItem.Position)</td>
-                    <td>@Html.DisplayFor(model => agendaAgendaItem.Name)</td>
+                    <td class="agenda-item-name">@Html.DisplayFor(model => agendaAgendaItem.Name)</td>
                     <td class="text-right" style="width: 345px;">
                         <div class="btn-group reorder-group">
                             @if (agendaAgendaItem.Id == Model.AgendaAgendaItems.First().Id)
@@ -111,6 +111,32 @@ else
         loadAgendaReferencePanel(agendaItemToManage);
         loadAgendaActionPanel(agendaItemToManage);
         loadAgendaActionItemPanel(agendaItemToManage);
+
+        // Update styling to show which agenda item is being managed.
+        var agendaItemRow = $(this).closest('tr');
+        setAgendaItemRowManaging(agendaItemRow);
+    }
+
+    function setAgendaItemRowManaging(agendaItemRowManaging) {
+        /// <summary>Sets the row in a table that represents the agenda item currently being managed.</summary>
+        /// <param name="agendaItemRowManaging" type="Object">jQuery object of the row that is being managed.</param>
+
+        var agendaItemTable = agendaItemRowManaging.closest('table');
+
+        // Remove manage styling from all existing rows.
+        agendaItemTable.find('.managing-label').remove();
+        agendaItemTable.find('.info').removeClass('info');
+        agendaItemTable.find('.manage-btn').removeAttr('disabled');
+
+        // Add manage styling to row being managed.
+        agendaItemRowManaging
+            .addClass('info');
+        agendaItemRowManaging
+            .children('.agenda-item-name')
+            .append('<span class="label label-primary managing-label">Managing</span>');
+        agendaItemRowManaging
+            .find('.manage-btn')
+            .attr('disabled', 'disabled');
     }
 
     function onAgendaAgendaItemReorderButtonClick() {

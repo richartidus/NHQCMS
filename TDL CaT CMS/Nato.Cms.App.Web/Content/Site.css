@@ -489,6 +489,12 @@ input[type=file] {
     margin-bottom: 0;
 }
 
+/* Report management styles */
+.managing-label {
+    margin: 0 5px;
+}
+/* End report management styles */
+
 /* Actionee list styles */
 .actionee-editor {
     max-height: 300px;
