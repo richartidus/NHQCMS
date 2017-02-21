@@ -481,6 +481,7 @@
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
+    <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
     <Content Include="Views\Agenda\_AgendaAgendaItemPanelPartial.cshtml" />
     <Content Include="Views\Agenda\_DeleteAgendaAgendaItemModal.cshtml" />
     <Content Include="Views\Agenda\_NewAgendaAgendaItemModal.cshtml" />
