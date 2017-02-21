@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 
             if (AgendaAgendaItems.Any())
             {
-                nextAgendaItemPosition = AgendaAgendaItems.Max(agendaAction => agendaAction.Position) + 1;
+                nextAgendaItemPosition = AgendaAgendaItems.Max(agendaItem => agendaItem.Position) + 1;
             }
 
             return nextAgendaItemPosition;
