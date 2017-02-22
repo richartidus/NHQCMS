@@ -1013,9 +1013,6 @@
     <Compile Include="Helpers\NinjectHelper.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserAttribute.cs" />
     <Compile Include="Models\AgendaActionViewModel.cs" />
-    <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
-    <Compile Include="Models\AgendaReferenceViewModel.cs" />
-    <Compile Include="Models\AgendaItemSaveViewModel.cs" />
     <Compile Include="Models\AgendaViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewChangeProposalJsonDocumentNumberRequest.cs" />
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
