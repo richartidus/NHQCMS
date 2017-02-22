@@ -5,7 +5,6 @@ using DocumentMigrationTool.SharePointHelpers;
 using Microsoft.SharePoint.Client;
 using Moq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using File = Nato.Cms.Domain.Models.File;

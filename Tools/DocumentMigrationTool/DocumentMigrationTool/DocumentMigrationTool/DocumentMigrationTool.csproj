@@ -99,6 +99,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Common\ConsoleHelpers.cs" />
+    <Compile Include="SharePointHelpers\PublishedPdfNotFoundException.cs" />
     <Compile Include="SharePointHelpers\DocumentSharePointConnector.cs" />
     <Compile Include="Migration\Documents.cs" />
     <Compile Include="Migration\MigrationMode.cs" />

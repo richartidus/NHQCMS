@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
+namespace DocumentMigrationTool.SharePointHelpers
 {
     /// <summary>
     /// Exception thrown when a published revisions cannot be found as a PDF file.
