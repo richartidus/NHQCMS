@@ -221,7 +221,10 @@
         DisplayEditSectionElement();
         $('#AgendaItems').show(); // This is found in the other partial view.        } Both are shown when a
         $('#Actions').show(); // This is found in the other partial view too.    } section header is chosen.
-        GetListOfAgendas();
+        loadAgendaAgendaItemPanel();
+        loadAgendaReferencePanel();
+        loadAgendaActionPanel();
+        loadAgendaActionItemPanel();
         $(".close").click();
     }
 
@@ -296,7 +299,7 @@
                     }
                     $('#AgendaItems').show(); // This is found in the other partial view.        } Both are shown when a
                     //$('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
-                    GetListOfAgendas();
+                    loadAgendaAgendaItemPanel();
                     $("#sectionHeaderContainer .panel").removeClass("panel-warning");
                     $("#sectionHeaderContainer .panel").addClass("panel-success");
                 } else {

@@ -27,14 +27,6 @@
     <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
 </script>
 <!--End templates for the Section Header-->
-<!--Template for the Agenda Item-->
-<script id="recordAgendaItemTemplate" type="application/html-template">
-    <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
-</script>
-<script id="recordAgendaItemMessageTemplate" type="application/html-template">
-    <p class="text-warning">{{report-agenda-item-message}}</p>
-</script>
-<!--End Template for the Agenda Item-->
 
 <header class="clearfix">
     <h2 class="pull-left">Record of the Meeting Management</h2>
@@ -160,113 +152,10 @@
             </ul>
         </div>
         <!--End Section Header-->
-        <!--======================================================================================-->
-        <!--             Contains all the DOM elements to do with the Agenda Item.                -->
-        <!------------------------------------------------------------------------------------------>
-        <div id="recordAgendaItem" class="panel panel-default panel-warning">
-            <div class="panel-heading">
-                <h3 class="panel-title">Agenda Item</h3>
-            </div>
-            <div class="panel-body">
 
-                <div id="recordAgendaItemTitle">
-                    <!--{Populated by the recordAgendaItemTemplate}-->
-                </div>
-                <div id="recordAgendaItemDropDown" class="pull-left" hidden>
-                    <form class="form-inline">
-                        <select id="dropDownAgenda" class="form-control ">
-                            <!--{Populated by the recordAgendaItemDropDownTemplate}-->
-                        </select>
-                    </form>
-                </div>
-                <div id="recordAgendaItemButtons" class="pull-right">
-                    <button id="recordAgendaItemEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
-                    <button id="recordAgendaItemAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
-                </div>
-            </div>
-
-            <!--Add Section-->
-            <ul class="list-group" id="agendaItemAddAgenda" hidden>
-                <li class="list-group-item" style="display: block">
-                    <section>
-                        <button type="button" class="close" id="addAgendaItemCloseButton"><strong>×</strong></button>
-                    </section>
-                    <div id="agendaItemTitle">
-                        <h4><u>Add Agenda Item:</u></h4>
-                    </div>
-
-                    <form id="addNewAgendaItemForm" class="form-horizontal" role="form">
-                        <div class="form-group" id="agendaItemFormGroup">
-                            <label for="newAgendaItem" class="col-sm-2 control-label">Agenda Item:</label>
-                            <div class="col-sm-8">
-                                <input class="form-control" id="newAgendaItem" name="newAgendaItem" maxlength="@MeetingManagementConstants.MaximumLength">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="newAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
-                            <div class="col-sm-4">
-                                <input class="form-control" id="newAgendaItemPosition" name="newAgendaItemPosition" readonly>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="addAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
-                            <div class="col-sm-4">
-                                <input type="checkbox" checked id="addAgendaItemToNextAgenda" name="addAgendaItemToNextAgenda">
-                            </div>
-                        </div>
-
-                    </form>
-                    <button class="btn btn-info" id="saveAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
-                    <br>
-                    <br>
-                </li>
-
-            </ul>
-
-            <!--Edit Section-->
-            <ul class="list-group" id="agendaItemEditAgenda" hidden>
-                <li class="list-group-item" style="display: block">
-                    <section>
-                        <button type="button" class="close" id="editAgendaItemCloseButton"><strong>×</strong></button>
-                    </section>
-                    <div id="editAgendaItemTitle">
-                        <h4>
-                            <!--Populated using jQuery.-->
-                        </h4>
-                    </div>
-
-                    <form id="agendaItemEditForm" class="form-horizontal" role="form">
-                        <div class="form-group" id="addAgendaItemFormGroup">
-                            <label for="modifyAgendaItemTitle" class="col-sm-2 control-label">Agenda Item Title:</label>
-                            <div class="col-sm-8">
-                                <input id="modifyAgendaItemTitle" name="modifyAgendaItemTitle" class="form-control" placeholder="Enter Agenda Item Title" maxlength="@MeetingManagementConstants.MaximumLength" />
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="modifyAgendaItemPosition" class="col-sm-2 control-label">Position within Section:</label>
-                            <div class="col-sm-8">
-                                <input id="modifyAgendaItemPosition" name="modifyAgendaItemPosition" class="form-control" readonly />
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="editAgendaItemToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
-                            <div class="col-sm-4">
-                                <input type="checkbox" id="editAgendaItemToNextAgenda" name="editAgendaItemToNextAgenda">
-                            </div>
-                        </div>
-
-                    </form>
-                    <button class="btn btn-info" id="updateAgendaItem" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <br>
-                    <br>
-                </li>
-            </ul>
+        <div id="recordAgendaItemPanel" class="panel panel-success hide">
+            @* Populated via AJAX once a Section Header has been selected. *@
         </div>
-        <!--End Agenda Item-->
 
         <div id="recordReferencePanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
@@ -314,7 +203,6 @@
 
         // Hide on initial setup.
         $("#reportSectionHeaderException").hide();
-        $("#recordAgendaItem").hide();
 
         // [Generic Exception Message From Ajax]
         // The Response is passed, and the exception is extracted.
@@ -360,64 +248,6 @@
                     },
                     modifySectionHeaderPosition: {
                         required: "A Position for the Section is required!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#agendaItemEditForm").validate({
-                rules: {
-                    modifyAgendaItemTitle: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    modifyAgendaItemPosition: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    modifyAgendaItemTitle: {
-                        required: "An Agenda Item Title is required!",
-                        maxlength: "Agenda Item cannot be longer than 256 characters!",
-                    },
-                    modifyAgendaItemPosition: {
-                        required: "A Position for the Agenda Item is required!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#addNewAgendaItemForm").validate({
-                rules: {
-                    newAgendaItem: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    newAgendaItemPosition: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    newAgendaItem: {
-                        required: "An Agenda Item Title is required!",
-                        maxlength: "Agenda Item cannot be longer than 256 characters!",
-                    },
-                    newAgendaItemPosition: {
-                        required: "A Position for the Agenda Item is required!",
                         number: "Please enter a valid position (number)",
                     },
                 }, highlight: function (element) {
@@ -496,22 +326,6 @@
             $("#sectionHeaderEditSection").hide();
         });
 
-
-        // [Edit Agenda Item Close]
-        // When the red "X" is pressed to close the Edit window for Agenda Item,
-        // the console should log the event and the edit section should become hidden.
-        $("#editAgendaItemCloseButton").on('click', function () {
-            $("#agendaItemEditAgenda").hide();
-        });
-
-        // [Add Agenda Item Close]
-        // When the red "X" is pressed to close the Edit window for Agenda Item,
-        // the console should log the event and the edit section should become hidden.
-        $("#addAgendaItemCloseButton").on('click', function () {
-            $("#agendaItemAddAgenda").hide();
-        });
-
-
         // [Edit pop-up Section Header Show]
         // When the "Edit" button for Section Header is clicked, the event should be logged,
         // the "Add" section should be hidden and the "Edit" section should be shown.
@@ -519,15 +333,6 @@
             $("#sectionHeaderAddSection").hide();
             $("#sectionHeaderEditSection").show();
             UpdateEditSectionHeaderData();
-        });
-
-        // [Edit pop-up Agenda Item Show]
-        // When the "Edit" button for Agenda Item is clicked, the event should be logged,
-        // the "Add" section should be hidden and the "Edit" section should be shown.
-        $("#recordAgendaItemEditButton").on('click', function () {
-            $("#agendaItemAddAgenda").hide();
-            $("#agendaItemEditAgenda").show();
-            UpdateEditAgendaItemData();
         });
 
         // [Add Section Header Close]
@@ -555,23 +360,6 @@
             };
         });
 
-        // [Agenda Item Add Save]
-        // When the save button is pressed, the form is checked for a valid state, if valid, then
-        // the SaveSectionHeader method is called, else a warning is sent to the console with the
-        // jQuery Validator taking over - displaying red warnings where the items are invalid.
-        $("#saveAgendaItem").on('click', function () {
-            if ($("#addNewAgendaItemForm").valid()) {
-                var data = {
-                    SectionHeaderId: $("#dropDownHeader :selected").val(),
-                    Position: $("#newAgendaItemPosition").val(),
-                    Name: $("#newAgendaItem").val(),
-                    NextAgenda: $('#addAgendaItemToNextAgenda').prop('checked')
-                };
-                SaveAgendaItem(data);
-            };
-        });
-
-
         // [Edit Section Data Population]
         // The Edit Section needs to display the data pertaining to the currently selected Section Header.
         // It also ensures that the cursor is focused on the Section Header's title.
@@ -583,19 +371,6 @@
             $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
             $("#modifySectionHeaderTitle").focus();
             $('#editSectionHeaderToNextAgenda').prop('checked', $('#dropDownHeader :selected').data('next-agenda'));
-        };
-
-        // [Edit Agenda Item Population]
-        // The Edit Section needs to display the data pertaining to the currently selected Agenda Item.
-        // It also ensures that the cursor is focused on the Agenda Item's title.
-        function UpdateEditAgendaItemData() {
-            $("#editAgendaItemTitle").empty();
-            var title = $("#dropDownAgenda :selected").data("report-agenda-item-name");
-            $("#editAgendaItemTitle").append("<h4><u>Edit: " + title + "</u></h4>");
-            $("#modifyAgendaItemTitle").val(title);
-            $("#modifyAgendaItemPosition").val($("#dropDownAgenda :selected").data("report-agenda-item-order"));
-            $('#editAgendaItemToNextAgenda').prop('checked', $('#dropDownAgenda :selected').data('next-agenda'));
-            $("#modifyAgendaItemTitle").focus();
         };
 
         // [Add Section Header Show]
@@ -617,28 +392,6 @@
             });
         });
 
-        // [Add Agenda Item Show]
-        // When the Section Header "Add" button is clicked, the "Edit" Section should be hidden and the
-        // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
-        // The button click event should be logged in the console window.
-        $("#recordAgendaItemAddButton").on('click', function () {
-            $("#agendaItemEditAgenda").hide();
-            $("#agendaItemAddAgenda").show();
-            $("#newAgendaItem").focus();
-
-            $("#newAgendaItemPosition").val('');
-            $('#saveAgendaItem').prop("disabled", true);
-            var data = {
-                id: $('#dropDownHeader :selected').val()
-            };
-            $.getJSON('@Url.Action("GetNextAgendaItemPosition", "Report")', data, function(response) {
-                $("#newAgendaItemPosition").val(response.Position);
-                $("#newAgendaItem").focus();
-
-                $('#saveAgendaItem').prop("disabled", false);
-            });
-        });
-
         // [Section Header Drop Down Change]
         // The Id of the current selected Section Header is stored within the Edit Section Header button.
         // The UpdateEditSectionHeaderData method is then called. The drop down change event is logged to the console.
@@ -646,21 +399,11 @@
             var id = $(this).val();
             $("#updateSectionHeader").data("report-section-header-id", id);
             UpdateEditSectionHeaderData();
-            UpdateAgendaItemDropDown();
-            $("#agendaItemEditAgenda").hide();
-            $("#agendaItemAddAgenda").hide();
-            $("#sectionHeaderFreeText .btn").attr("id", id);
-        });
-
-        // [Agenda Item Drop Down Change]
-        $('select[id="dropDownAgenda"]').change(function () {
-            var id = $(this).val();
-            $("#updateAgendaItem").data("report-agenda-item-id", id);
+            loadRecordAgendaItemPanel();
             loadRecordReferencePanel();
             loadRecordActionPanel();
             loadRecordActionItemPanel();
-            UpdateEditAgendaItemData();
-            $("#agendaItemFreeText .btn").attr("id", id);
+            $("#sectionHeaderFreeText .btn").attr("id", id);
         });
 
         // [Populate the Section Header drop down]
@@ -698,7 +441,11 @@
                         if (currentlySelectedId != null) {
                             $("#dropDownHeader").val(currentlySelectedId);
                         }
-                        UpdateAgendaItemDropDown();
+
+                        loadRecordAgendaItemPanel();
+                        loadRecordReferencePanel();
+                        loadRecordActionPanel();
+                        loadRecordActionItemPanel();
                     } else {
                         var message = "No Sections Found!";
                         SectionHeadersNonexistent(message);
@@ -707,65 +454,6 @@
                 fail: function (response) {
                     var message = "Failed to load Section!";
                     SectionHeadersNonexistent(message);
-                }
-            });
-        };
-
-        // [Populate the Agenda Item drop down]
-        // Gets a JSON list of all the current Agenda Items for the currently selected Section Header.
-        // Checks for no Agenda Items.
-        function UpdateAgendaItemDropDown(currentlySelectedId) {
-            data = {
-                Id: $("#dropDownHeader :selected").val()
-            };
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("GetAgendaItems", "Report")',
-                data: data,
-                success: function (response) {
-                    ProcessExceptionMessage(response);
-                    if (response[0] != null) {
-                        AgendaItemsExist();
-                        var firstRun = false;
-                        $.each(response, function (key, value) {
-                            if (firstRun === false) {
-                                var id = value.Id;
-                                $("#updateAgendaItem").data("report-agenda-item-id", id);
-                                firstRun = true;
-                            }
-                            if (value.NextAgenda == false) {
-                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
-                            } else if (value.AllDiscussed) {
-                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
-                            } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-agenda-item-name', value.Name).data('report-agenda-item-order', value.Position).data('next-agenda', value.NextAgenda);
-                            };
-                            $("#dropDownAgenda").append(option);
-                        });
-                        $("#dropDownAgenda").show();
-
-                        $("#reportSectionHeaders").show();
-                        $("#manageWindow").show();
-                        // Anything that belongs to an Agenda should now become visible within the DOM.
-                        if (currentlySelectedId != null) {
-                            $("#dropDownAgenda").val(currentlySelectedId);
-
-                        }
-                        loadRecordReferencePanel();
-                        loadRecordActionPanel();
-                        loadRecordActionItemPanel();
-                    } else {
-                        var message = "No Agenda Items Found!";
-                        AgendaItemsNonexistent(message);
-                        $("#dropDownAgenda").hide();
-                        recordReferenceAjaxPanel.hidePanel();
-                        recordActionAjaxPanel.hidePanel();
-                        recordActionItemAjaxPanel.hidePanel();
-                    }
-                },
-                fail: function (response) {
-                    var message = "Failed to load Agenda Items!";
-                    AgendaItemsNonexistent(message);
                 }
             });
         };
@@ -783,7 +471,6 @@
             var sectionHeaderMessage = templateMessage
                 .replace("{{report-section-header-message}}", message);
             $("#reportSectionHeaderTitle").append(sectionHeaderMessage);
-            $("#recordAgendaItem").attr("hidden", "hidden");
         };
 
         // [Called by UpdateSectionHeaderDropDown()]
@@ -795,38 +482,7 @@
             $("#reportSectionHeaderDropDown").removeAttr("hidden");
             $("#reportSectionHeaderTitle").empty();
             $("#dropDownHeader").empty();
-            $("#recordAgendaItem").removeAttr("hidden");
 
-        };
-
-        // [Called by UpdateSectionHeaderDropDown()]
-        // if Section Headers exist, then run this method to format the Section Header Section view.
-        function AgendaItemsNonexistent(message) {
-            $("#recordAgendaItem").show();
-            $("#recordAgendaItemTitle").empty();
-            $("#dropDownAgenda").empty();
-            $("#recordAgendaItem").removeClass("panel-success");
-            $("#recordAgendaItem").addClass("panel-warning");
-            $("#recordAgendaItemEditButton").attr("disabled", "disabled");
-            $("#recordAgendaItemDropDown").attr("hidden");
-            var templateMessage = $("#recordAgendaItemMessageTemplate").clone().html();
-            var sectionHeaderMessage = templateMessage
-                .replace("{{report-agenda-item-message}}", message);
-            $("#recordAgendaItemTitle").append(sectionHeaderMessage);
-            $("#recordAgendaItem").attr("hidden", "hidden");
-        };
-
-        // [Called by UpdateSectionHeaderDropDown()]
-        // if Section Headers DO NOT exist, then run this method to format the Section Header Section view.
-        function AgendaItemsExist() {
-            $("#recordAgendaItem").show();
-            $("#recordAgendaItem").removeClass("panel-warning");
-            $("#recordAgendaItem").addClass("panel-success");
-            $("#recordAgendaItemEditButton").removeAttr("disabled");
-            $("#recordAgendaItemDropDown").removeAttr("hidden");
-            $("#recordAgendaItemTitle").empty();
-            $("#dropDownAgenda").empty();
-            $("#recordAgendaItem").removeAttr("hidden");
         };
 
         // [Save Section Header]
@@ -851,29 +507,6 @@
             });
         };
 
-        // [Save Agenda Item]
-        // Sends a new or edited Agenda Item back to the Server.
-        function SaveAgendaItem(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("SaveReportAgendaItem", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success === true) {
-                        $("#newAgendaItem").val("");
-                        $("#newAgendaItemPosition").val("");
-                        $("#addAgendaItemCloseButton").click();
-                        UpdateAgendaItemDropDown(response.Id);
-                    } else {
-                        ProcessExceptionMessage(response);
-                    };
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response);
-                }
-            });
-        };
-
         // [Update Section Header button click]
         // On click, validate the inputs and then run the "update section header" method.
         $("#updateSectionHeader").on('click', function () {
@@ -886,21 +519,6 @@
             };
             if ($("#reportSectionHeaderEditForm").valid()) {
                 UpdateSectionHeader(data);
-            };
-        });
-
-        // [Update Agenda Item button click]
-        // On click, validate the inputs and then run the "update section header" method.
-        $("#updateAgendaItem").on('click', function () {
-            var data = {
-                Id: $("#dropDownAgenda :selected").val(),
-                SectionHeaderId: $("#dropDownHeader :selected").val(),
-                Position: $("#modifyAgendaItemPosition").val(),
-                Name: $("#modifyAgendaItemTitle").val(),
-                NextAgenda: $('#editAgendaItemToNextAgenda').prop('checked')
-            };
-            if ($("#agendaItemEditForm").valid()) {
-                UpdateAgendaItem(data);
             };
         });
 
@@ -927,35 +545,8 @@
             });
         };
 
-        // [Update Agenda Item]
-        // On Editing an existing Section Header, when the "Update" button is pressed, the data within the Edit section
-        // is sent to the server and the existing Section Header is updated.
-        function UpdateAgendaItem(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("SaveReportAgendaItem", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success == true) {
-                        UpdateAgendaItemDropDown(data.Id);
-                        $("#editAgendaItemCloseButton").click();
-                    }
-                    else {
-                        ProcessExceptionMessage(response);
-                    }
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response)
-                }
-            });
-        };
-
         $("#sectionHeaderFreeText .btn").on("click", function () {
             $('#dropDownHeader').trigger('change');
-        });
-
-        $("#agendaItemFreeText .btn").on("click", function () {
-            $('#dropDownAgenda').trigger('change');
         });
     }());
 </script>
@@ -963,6 +554,9 @@
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
+        /// <field name="recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
+        var recordAgendaItemAjaxPanel;
+
         /// <field name="recordReferenceAjaxPanel" type="Object">AjaxPanel for the Record References panel.</field>
         var recordReferenceAjaxPanel;
 
@@ -972,27 +566,65 @@
         /// <field name="recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
         var recordActionItemAjaxPanel;
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             // Initialise AjaxPanels.
+            recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
             recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References');
             recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
             recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
         });
 
-        function loadRecordReferencePanel() {
+
+        function loadRecordAgendaItemPanel() {
+            /// <summary>Populates the Record Agenda Item partial panel.</summary>
+
+            if ($('#dropDownHeader').val() !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordAgendaItemAjaxPanel.showPanel();
+                recordAgendaItemAjaxPanel.setProcessingState();
+
+                var requestData = {
+                    // Get the currently selected Record Section Header ID from the dropdown.
+                    recordSectionHeaderId: $('#dropDownHeader').val()
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordAgendaItemPanel")', requestData, onLoadRecordAgendaItemPanelAjaxSuccess);
+                getPreview();
+            } else {
+                // No Section Header is selected, so ensure the panel isn't shown.
+                recordAgendaItemAjaxPanel.hidePanel();
+            }
+        }
+
+        function onLoadRecordAgendaItemPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Record Agenda Item panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            recordAgendaItemAjaxPanel.setPanelHtml(response);
+        }
+
+        function loadRecordReferencePanel(agendaItemId) {
             /// <summary>Populates the Record References partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            recordReferenceAjaxPanel.showPanel();
-            recordReferenceAjaxPanel.setProcessingState();
+            if (agendaItemId !== undefined && agendaItemId !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordReferenceAjaxPanel.showPanel();
+                recordReferenceAjaxPanel.setProcessingState();
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                recordAgendaItemId: $('#dropDownAgenda').val()
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    recordAgendaItemId: agendaItemId
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordReferencePanel")', requestData, onLoadRecordReferencePanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                recordReferenceAjaxPanel.hidePanel();
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordReferencePanel")', requestData, onLoadRecordReferencePanelAjaxSuccess);
         }
 
         function onLoadRecordReferencePanelAjaxSuccess(response) {
@@ -1007,20 +639,25 @@
             getPreview();
         }
 
-        function loadRecordActionPanel() {
+        function loadRecordActionPanel(agendaItemId) {
             /// <summary>Populates the Record Actions partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            recordActionAjaxPanel.showPanel();
-            recordActionAjaxPanel.setProcessingState();
+            if (agendaItemId !== undefined && agendaItemId !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordActionAjaxPanel.showPanel();
+                recordActionAjaxPanel.setProcessingState();
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                recordAgendaItemId: $('#dropDownAgenda').val()
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    recordAgendaItemId: agendaItemId
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordActionPanel")', requestData, onLoadRecordActionPanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                recordActionAjaxPanel.hidePanel();
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordActionPanel")', requestData, onLoadRecordActionPanelAjaxSuccess);
         }
 
         function onLoadRecordActionPanelAjaxSuccess(response) {
@@ -1035,20 +672,25 @@
             getPreview();
         }
 
-        function loadRecordActionItemPanel() {
+        function loadRecordActionItemPanel(agendaItemId) {
             /// <summary>Populates the Record Action Items partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            recordActionItemAjaxPanel.showPanel();
-            recordActionItemAjaxPanel.setProcessingState();
+            if (agendaItemId !== undefined && agendaItemId !== null) {
+                // Display the panel and show a processing indicator for the user.
+                recordActionItemAjaxPanel.showPanel();
+                recordActionItemAjaxPanel.setProcessingState();
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                recordAgendaItemId: $('#dropDownAgenda').val()
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    recordAgendaItemId: agendaItemId
+                }
+
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
+            } else {
+                // No Agenda Item is selected, so ensure the panel isn't shown.
+                recordActionItemAjaxPanel.hidePanel();
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
         }
 
         function onLoadRecordActionItemPanelAjaxSuccess(response) {
