@@ -67,7 +67,13 @@ else
                                         "Agenda",
                                         new { id = agendaAction.Id },
                                         new { @class = $"btn btn-default {disabledCss}" })
-
+                            <span>
+                                @*
+                                    Span to prevent buttons being too close to each other.
+                                    Needed because Razor strips white-space while in C# code, causing the space between
+                                    buttons to be stripped out.
+                                *@
+                            </span>
                             @Ajax.ModalLink(
                                 "Delete",
                                 "Delete Action",

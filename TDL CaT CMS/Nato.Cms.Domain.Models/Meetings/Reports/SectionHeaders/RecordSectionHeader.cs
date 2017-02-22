@@ -12,6 +12,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
     public class RecordSectionHeader : DataStoreEntityBase
     {
         /// <summary>
+        /// <see cref="RecordAgendaItem.Position"/> to use for the first <see cref="RecordAgendaItem"/> added to
+        /// <see cref="RecordAgendaItems"/>.
+        /// </summary>
+        public const int StartingAgendaItemPosition = 1;
+
+        /// <summary>
         /// Member variable for <see cref="Position"/>.
         /// </summary>
         private int _position;
@@ -107,5 +113,22 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         /// Gets a value indicating whether all <see cref="RecordAgendaItem"/>s have been discussed.
         /// </summary>
         public bool AllDiscussed => RecordAgendaItems.All(recordAgendaItem => recordAgendaItem.AllDiscussed);
+
+        /// <summary>
+        /// Gets the next <see cref="RecordAgendaItem.Position"/> for a new item being added to
+        /// <see cref="RecordAgendaItems"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="RecordAgendaItem"/> within this header.</returns>
+        public int GetNextAgendaItemPosition()
+        {
+            var nextAgendaItemPosition = StartingAgendaItemPosition;
+
+            if (RecordAgendaItems.Any())
+            {
+                nextAgendaItemPosition = RecordAgendaItems.Max(agendaItem => agendaItem.Position) + 1;
+            }
+
+            return nextAgendaItemPosition;
+        }
     }
 }

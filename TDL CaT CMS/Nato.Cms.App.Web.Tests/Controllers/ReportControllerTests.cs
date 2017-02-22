@@ -6,7 +6,6 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -199,63 +198,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ISharePointWebService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
-
-            Assert.AreEqual(expected, actual);
-        }
-
-        /// <summary>
-        /// Given a Section Header Id, we should be able to return all the Agenda Items for that particular item.
-        /// </summary>
-        [TestMethod]
-        public void Get_Agenda_Items_Returns_Agenda_Items_Based_On_Section_Header_Id()
-        {
-            var json = new JavaScriptSerializer();
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-
-            var recordSectionHeader = new RecordSectionHeader(2)
-            {
-                Name = "Section Header",
-                Position = 2
-            };
-            var listOfReportSectionHeaders = new List<RecordSectionHeader>
-            {
-                recordSectionHeader
-            };
-
-            var listOfRecordAgendaItems = new List<RecordAgendaItem>
-            {
-                new RecordAgendaItem(3)
-                {
-                    RecordSectionHeader = recordSectionHeader,
-                    Position = 1,
-                    Name = "Agenda Item",
-                    State = AgendaItemElementState.Closed
-                }
-            };
-
-            // This must be the same as the id within the mockReportRepository.
-            var reportSectionHeaderViewModel = new RecordSectionHeaderViewModel { Id = 2 };
-
-            // Mock items within the Facade.
-            var mockReportSectionHeader =
-                RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<RecordSectionHeader>, RecordSectionHeader>(
-                        listOfReportSectionHeaders);
-            var mockRecordAgendaItems =
-                RepositoryMockingHelpers
-                    .GetMockedRepositoryWithSamples<GenericRepository<RecordAgendaItem>, RecordAgendaItem>(
-                        listOfRecordAgendaItems);
-
-            mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
-            mockFacade.RegisterMockRepository(mockRecordAgendaItems.Object);
-            var controller = new ReportController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-
-            var actual = json.Serialize(controller.GetAgendaItems(reportSectionHeaderViewModel).Data);
-            var expected =
-                "[{\"Id\":3,\"Name\":\"Agenda Item\",\"Position\":1,\"AllDiscussed\":true,\"SectionHeaderId\":2,\"NextAgenda\":false}]";
 
             Assert.AreEqual(expected, actual);
         }

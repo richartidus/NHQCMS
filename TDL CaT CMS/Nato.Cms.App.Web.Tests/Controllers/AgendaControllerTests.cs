@@ -9,7 +9,6 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
@@ -122,58 +121,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.AreNotEqual(nonOrdered, result);
 
             // Because this shouldn't be ordered - checks the test data is not in order.
-        }
-
-        /// <summary>
-        /// Checks that we are returning a descending list of section headers based on their relative order.
-        /// </summary>
-        [TestMethod]
-        public void Getting_Agenda_Item_Returned_In_Asscending_Order()
-        {
-            var json = new JavaScriptSerializer();
-
-            // Non-ordered test data. Typical result from _repositoryFacade.SectionHeaderRepository.Get();
-            var agendaSectionHeader = new AgendaSectionHeader(8);
-            var testInputData = new List<AgendaAgendaItem>
-            {
-                new AgendaAgendaItem { Position = 1, AgendaSectionHeader = agendaSectionHeader, Name = "a" },
-                new AgendaAgendaItem { Position = 3, AgendaSectionHeader = agendaSectionHeader, Name = "a" },
-                new AgendaAgendaItem { Position = 2, AgendaSectionHeader = agendaSectionHeader, Name = "a" }
-            };
-
-            var expected =
-                "[{\"Id\":0,\"Name\":\"a\",\"Position\":1,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":2,\"Use_Next_Agenda\":false},{\"Id\":0,\"Name\":\"a\",\"Position\":3,\"Use_Next_Agenda\":false}]";
-
-            var mockRepository = new Mock<GenericRepository<AgendaAgendaItem>>();
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockRepository.Setup(context => context.Get(false)).Returns(() => testInputData);
-
-            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                MockObject.Get<ISharePointWebService>());
-            var result = json.Serialize(controller.GetAgendaItems(8).Data);
-
-            Assert.AreEqual(expected, result);
-        }
-
-        /// <summary>
-        /// We need to be sure that given an Id of a Section Header, that we are returned
-        /// all the Agenda Items that pertain to that Section Header.
-        /// </summary>
-        [TestMethod]
-        public void Get_Json_Result_From_Controller_For_Agenda_Items()
-        {
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-            var result = controller.GetAgendaItems(8);
-
-            Assert.IsInstanceOfType(result, typeof(JsonResult));
         }
 
         /// <summary>
@@ -294,100 +241,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Check that we are returned the Json "yep! everything is okay!" response (true)
-        /// as we mock the storage procedure with valid data.
-        /// </summary>
-        [TestMethod]
-        public void Save_New_Agenda_Item_Returns_Correct_Json()
-        {
-            var json = new JavaScriptSerializer();
-            var expected = "{\"Success\":true,\"Exception\":null,\"Id\":0}";
-
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-            var newAgendaItem = new AgendaItemSaveViewModel { Name = "George", Position = 1 };
-
-            var result = controller.SaveAgendaItem(newAgendaItem).Data; // Grab the json data result.
-            var actual = json.Serialize(result);
-
-            Assert.AreEqual(expected, actual);
-        }
-
-        /// <summary>
-        /// Tests that we are catching exceptions on Saving, and that we fail gracefully.
-        /// </summary>
-        [TestMethod]
-        public void Saving_New_Invalid_Agenda_Item_Throws_Exception()
-        {
-            var newAgendaItem = new AgendaItemSaveViewModel();
-            var agendaItem = new AgendaAgendaItem();
-            var mockContext = new Mock<GenericRepository<AgendaAgendaItem>>();
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-
-            mockContext.Setup(context => context.Save(agendaItem))
-                .Throws<Exception>();
-
-            // Now pass our new mockd up and setup repository to the facade.
-            mockFacade.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<ISharePointWebService>());
-
-            try
-            {
-                controller.SaveAgendaItem(newAgendaItem);
-                Assert.Fail();
-            }
-            catch (Exception)
-            {
-                // Nothing to do here, expected behavior was observed.
-                // Why are we catching exception? Well, whilst the DbEntityValidationException
-                // inherits from System.Exception, I was getting an "does not inherit from System.Exception" error.
-            }
-        }
-
-        /// <summary>
-        /// Even though we throw an exception on save failure, we want to make sure the
-        /// error is reflected in the json message that is returned.
-        /// </summary>
-        [TestMethod]
-        public void Saving_New_Invalid_Agenda_Returns_Correct_Json()
-        {
-            var newAgendaItem = new AgendaAgendaItem();
-            var mockRepository = new Mock<GenericRepository<AgendaAgendaItem>>();
-            var agendaItem = new AgendaItemSaveViewModel { Name = "George", Position = 5, SectionHeaderId = 1 };
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var result = default(JsonResult);
-
-            mockRepository.Setup(context => context.Save(newAgendaItem))
-                .Throws(new Exception()); // Test that we are returning that message too.
-            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                MockObject.Get<ISharePointWebService>());
-
-            try
-            {
-                result = controller.SaveAgendaItem(agendaItem);
-                Assert.Fail();
-            }
-            catch (Exception)
-            {
-                // Nothing to do here, expected behavior was observerd.
-            }
-            finally
-            {
-                // Just make sure that we are getting the correct json back.
-                Assert.IsInstanceOfType(result, typeof(JsonResult));
-            }
-        }
-
-        /// <summary>
         /// When we have a successful save from the database, ensure that the returned json illustrates this.
         /// </summary>
         [TestMethod]
@@ -460,92 +313,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             try
             {
                 result = controller.DeleteSectionHeader(8);
-                Assert.Fail();
-            }
-            catch (Exception)
-            {
-                // Nothing to do here, expected behavior observed.
-            }
-            finally
-            {
-                var actual = result;
-                Assert.IsInstanceOfType(actual, typeof(JsonResult));
-            }
-        }
-
-        /// <summary>
-        /// When we have a successful save from the database, ensure that the returned json illustrates this.
-        /// </summary>
-        [TestMethod]
-        public void Delete_Agenda_Item_Returns_Correct_Json()
-        {
-            var json = new JavaScriptSerializer();
-            var expected = "{\"Success\":true,\"Exception\":null}";
-
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockFacade,
-                MockObject.Get<ISharePointWebService>());
-            var result = controller.DeleteAgendaItem(8).Data; // Grab the json data result.
-            var actual = json.Serialize(result);
-
-            Assert.AreEqual(expected, actual);
-        }
-
-        /// <summary>
-        /// When something goes wrong with the delete, we expect that this will be caught
-        /// and that the
-        /// </summary>
-        [TestMethod]
-        public void Deleting_Invalid_Agenda_Item_Results_In_Exception_Thrown()
-        {
-            var mockRepository = new Mock<GenericRepository<AgendaAgendaItem>>();
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-
-            mockRepository.Setup(context => context.Delete(8))
-                .Throws<Exception>();
-
-            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                MockObject.Get<ISharePointWebService>());
-
-            try
-            {
-                controller.DeleteAgendaItem(8);
-                Assert.Fail();
-            }
-            catch (Exception)
-            {
-                // Nothing to do here, expected behavior observed.
-            }
-        }
-
-        /// <summary>
-        /// Even though we throw an exception on delete faulure, we need to know that we have failed!
-        /// Thus, as a result we want to ensure that we are returned the correct json message.
-        /// </summary>
-        [TestMethod]
-        public void Deleting_Invalid_Agenda_Item_Results_In_Correct_Json()
-        {
-            var mockContext = new Mock<GenericRepository<AgendaAgendaItem>>();
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var result = default(JsonResult);
-
-            mockContext.Setup(context => context.Delete(8))
-                .Throws(new Exception());
-
-            mockUnitOfWork.RegisterMockRepository(mockContext.Object);
-            var controller = new AgendaController(
-                MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                MockObject.Get<ISharePointWebService>());
-
-            try
-            {
-                result = controller.DeleteAgendaItem(8);
                 Assert.Fail();
             }
             catch (Exception)
