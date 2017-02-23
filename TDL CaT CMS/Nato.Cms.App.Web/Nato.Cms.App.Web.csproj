@@ -416,6 +416,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Record\UpdateModal\UpdateRecordReferenceViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\AgendaSectionHeaderPartialItemViewModel.cs" />
     <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
@@ -538,6 +539,7 @@
     <Content Include="Views\Report\_RecordAgendaItemPanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordAgendaItemModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordAgendaItemModal.cshtml" />
+    <Content Include="Views\Agenda\_AgendaSectionHeaderPanelPartial.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
