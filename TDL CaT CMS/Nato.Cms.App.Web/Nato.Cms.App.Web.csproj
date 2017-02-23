@@ -421,6 +421,8 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\NewModal\NewAgendaSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\NewModal\NewAgendaSectionHeaderViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\NewModal\NewAgendaSectionHeaderViewModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderViewModel.cs" />
     <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
@@ -543,6 +545,7 @@
     <Content Include="Views\Report\_RecordAgendaItemPanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordAgendaItemModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordAgendaItemModal.cshtml" />
+    <Content Include="Views\Agenda\_UpdateAgendaSectionHeaderModal.cshtml" />
     <Content Include="Views\Agenda\_NewAgendaSectionHeaderModal.cshtml" />
     <Content Include="Views\Agenda\_AgendaSectionHeaderPanelPartial.cshtml" />
     <Content Include="Views\Agenda\_DeleteAgendaSectionHeaderModal.cshtml" />
