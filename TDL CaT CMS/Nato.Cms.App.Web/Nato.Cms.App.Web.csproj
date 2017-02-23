@@ -1523,7 +1523,6 @@
     <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
     <Content Include="Views\Agenda\Manage.cshtml" />
     <Content Include="Views\Agenda\_EditAction.cshtml" />
-    <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
     <Content Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
     <Content Include="Views\Classification\Index.cshtml" />
     <Content Include="Views\Classification\New.cshtml" />
