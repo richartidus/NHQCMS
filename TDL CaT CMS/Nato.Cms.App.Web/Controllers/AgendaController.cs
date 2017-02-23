@@ -31,6 +31,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -47,6 +48,11 @@ namespace Nato.Cms.App.Web.Controllers
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class AgendaController : CmsController
     {
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaService"/> entities.
+        /// </summary>
+        private readonly AgendaService _agendaService;
+
         /// <summary>
         /// Service to use when working with <see cref="AgendaSectionHeader"/> entities.
         /// </summary>
@@ -86,6 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
         public AgendaController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _agendaService = new AgendaService(unitOfWork);
             _agendaSectionHeaderService = new AgendaSectionHeaderService(unitOfWork);
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
             _agendaReferenceService = new AgendaReferenceService(unitOfWork);
