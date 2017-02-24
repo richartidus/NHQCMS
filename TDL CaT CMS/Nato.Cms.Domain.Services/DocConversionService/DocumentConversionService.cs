@@ -42,9 +42,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             var newMlGroup = new MultiDocumentGroup(changeProposal.GetLatestPublishedRevision().Meeting.Group, nextDocumentGroupNumber);
             _unitOfWork.GetRepository<MultiDocumentGroup>().Save(newMlGroup);
 
-            var newChangeProposalDocumentNumber = generator.GetNumber();
-            changeProposal.ConvertToMultiLinkDocument(newMlGroup, newChangeProposalDocumentNumber);
-            _unitOfWork.GetRepository<ChangeProposal>().Save(changeProposal);
+            ConvertSingleChangeProposalToExistingMultiGroup(changeProposal, newMlGroup);
         }
 
         /// <summary>
