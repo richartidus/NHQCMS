@@ -869,36 +869,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Calling this method with a Section Header Id will cause that Section
-        /// Header to be deleted by means of setting the Archive to true.
-        /// This affects the GET method which means that the item is actually soft deleted
-        /// i.e still exists in the database but is ignored by the GET method.
-        /// </summary>
-        /// <param name="Id">The Id of the Section Header that you want to delete.</param>
-        /// <returns>A JSON result containing whether the action was successful or not.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaSectionHeaderId)]
-        public JsonResult DeleteSectionHeader(int Id)
-        {
-            var success = default(bool);
-            var exception = default(string);
-
-            try
-            {
-                GetRepository<AgendaSectionHeader>().Delete(Id);
-                success = true; // We were able to save, thus we were successful.
-            }
-            catch (Exception ex)
-            {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
-                success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
-            }
-
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// View for agreeing the <see cref="Agenda"/>.
         /// </summary>
         /// <param name="id">The <see cref="Meeting"/> to agree the <see cref="Agenda"/> for.</param>
