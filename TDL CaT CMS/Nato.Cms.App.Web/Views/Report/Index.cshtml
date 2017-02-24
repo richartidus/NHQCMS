@@ -1,32 +1,10 @@
-﻿@using Nato.Cms.Domain.Repositories.Constants
-@model Nato.Cms.App.Web.Models.ReportViewModel
+﻿@model Nato.Cms.App.Web.Models.ReportViewModel
 
 @{
     ViewBag.Title = "Record of the Meeting Management";
 }
 
 @Scripts.Render("~/bundles/jqueryval")
-
-<!--The Ajax warning message-->
-<div id="message" class="alert alert-danger" role="alert" hidden>
-    <!--Any Ajax messages will appear here.-->
-</div>
-
-<!--Templates for the Section Header-->
-<script id="reportSectionHeaderMessageTemplate" type="application/html-template">
-    <p class="text-warning">{{report-section-header-message}}</p>
-</script>
-<script id="reportSectionHeaderDropDownTemplate" type="application/html-template">
-    <option>{{report-section-header-dropdown-elements}}</option>
-</script>
-<script id="reportSectionHeaderTitleTemplate" type="application/html-template">
-    <h4><u>Edit {{report-section-header-title}}:</u></h4>
-</script>
-
-<script id="reportSectionHeaderEditPositionTemplate" type="application/html-template">
-    <input class="form-control" id="positionInAgenda" value="{{report-section-header-current-position}}">
-</script>
-<!--End templates for the Section Header-->
 
 <header class="clearfix">
     <h2 class="pull-left">Record of the Meeting Management</h2>
@@ -39,119 +17,12 @@
 
 <hr />
 
-<!--Repose Exception Messages end up here.-->
-<div id="reportSectionHeaderException" class="alert alert-warning" role="alert"></div>
-
 <div class="row">
 
     <div class="col-md-8" id="manageWindow">
-
-        <!--======================================================================================-->
-        <!--             Contains all the DOM elements to do with the Section Header.             -->
-        <!------------------------------------------------------------------------------------------>
-        <div id="reportSectionHeaders" class="panel panel-default panel-warning">
-            <div class="panel-heading">
-                <h3 class="panel-title">Sections</h3>
-            </div>
-            <div class="panel-body">
-
-                <div id="reportSectionHeaderTitle">
-                    <!--{Populated by the reportSectionHeaderTemplate}-->
-                </div>
-                <div id="reportSectionHeaderDropDown" class="pull-left" hidden>
-                    <form class="form-inline">
-                        <select id="dropDownHeader" class="form-control ">
-                            <!--{Populated by the reportSectionHeaderDropDownTemplate}-->
-                        </select>
-                    </form>
-                </div>
-                <div id="reportSectionHeaderButtons" class="pull-right">
-                    <button id="reportSectionHeaderEditButton" class="btn btn-default"><span class="glyphicon glyphicon-wrench"></span> Edit</button>
-                    <button id="reportSectionHeaderAddButton" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Add</button>
-                </div>
-            </div>
-
-            <!--Add Section-->
-            <ul class="list-group" id="sectionHeaderAddSection" hidden>
-                <li class="list-group-item" style="display: block">
-                    <section>
-                        <button type="button" class="close" id="addSectionHeaderCloseButton"><strong>×</strong></button>
-                    </section>
-                    <div id="sectionHeaderTitle">
-                        <h4><u>Add New Section:</u></h4>
-                    </div>
-
-                    <form id="addNewSectionHeaderForm" class="form-horizontal" role="form">
-                        <div class="form-group" id="sectionHeaderFormGroup">
-                            <label for="newSectionTitle" class="col-sm-2 control-label">Section Title:</label>
-                            <div class="col-sm-8">
-                                <input class="form-control" id="newSectionTitle" name="newSectionTitle" maxlength="@MeetingManagementConstants.MaximumLength">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="newSectionTitlePosition" class="col-sm-2 control-label">Position in Report:</label>
-                            <div class="col-sm-4">
-                                <input class="form-control" id="newSectionTitlePosition" name="newSectionTitlePosition" readonly>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="addSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
-                            <div class="col-sm-4">
-                                <input type="checkbox" checked id="addSectionHeaderToNextAgenda" name="addSectionHeaderToNextAgenda">
-                            </div>
-                        </div>
-
-                    </form>
-                    <button class="btn btn-info" id="saveSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Save</button>
-                    <br>
-                    <br>
-                </li>
-            </ul>
-
-            <!--Edit Section-->
-            <ul class="list-group" id="sectionHeaderEditSection" hidden>
-                <li class="list-group-item" style="display: block">
-                    <section>
-                        <button type="button" class="close" id="editSectionHeaderCloseButton"><strong>×</strong></button>
-                    </section>
-                    <div id="editSectionHeaderTitle">
-                        <h4>
-                            <!--Populated using jQuery.-->
-                        </h4>
-                    </div>
-
-                    <form id="reportSectionHeaderEditForm" class="form-horizontal" role="form">
-                        <div class="form-group" id="addSectionHeaderFormGroup">
-                            <label for="modifySectionHeaderTitle" class="col-sm-2 control-label">Section Title:</label>
-                            <div class="col-sm-10">
-                                <input id="modifySectionHeaderTitle" name="modifySectionHeaderTitle" class="form-control" placeholder="Enter Section Title" maxlength="@MeetingManagementConstants.MaximumLength" />
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="modifySectionHeaderPosition" class="col-sm-2 control-label">Position in Agenda:</label>
-                            <div class="col-sm-10">
-                                <input id="modifySectionHeaderPosition" name="modifySectionHeaderPosition" class="form-control" readonly />
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="editSectionHeaderToNextAgenda" class="col-sm-2 control-label">Add to Next Agenda:</label>
-                            <div class="col-sm-4">
-                                <input type="checkbox" id="editSectionHeaderToNextAgenda" name="editSectionHeaderToNextAgenda">
-                            </div>
-                        </div>
-
-                    </form>
-                    <button class="btn btn-info" id="updateSectionHeader" data-agenda-item-id=""><span class="glyphicon glyphicon-ok" aria-hidden="true"></span> Update</button>
-                    <br>
-                    <br>
-                </li>
-            </ul>
+        <div id="recordSectionHeaderPanel" class="panel panel-success">
+            @* Populated via AJAX once DOM is ready. *@
         </div>
-        <!--End Section Header-->
 
         <div id="recordAgendaItemPanel" class="panel panel-success hide">
             @* Populated via AJAX once a Section Header has been selected. *@
@@ -180,7 +51,6 @@
 <!--             Contains all the JavaScript for manipulating the DOM and AJAX            -->
 <!------------------------------------------------------------------------------------------>
 <script>
-
     function getPreview() {
         var data = {
             id: '@Model.MeetingId'
@@ -190,370 +60,14 @@
             $('#previewWindow').empty().append(response);
         });
     };
-
-    (function () {
-        /* ==================================================================================
-         * General setup.
-         * ----------------------------------------------------------------------------------
-         */
-
-        $("#manageWindow").on("click", function () {
-            getPreview();
-        });
-
-        // Hide on initial setup.
-        $("#reportSectionHeaderException").hide();
-
-        // [Generic Exception Message From Ajax]
-        // The Response is passed, and the exception is extracted.
-        function ProcessExceptionMessage(response) {
-            $("#reportSectionHeaderException").empty();
-            if (response.ExceptionMessage == null) {
-                $("#reportSectionHeaderException").hide();
-            } else {
-                $("#reportSectionHeaderException").show();
-                $("#reportSectionHeaderException").append(response.ExceptionMessage);
-            };
-
-        };
-
-        /* ==================================================================================
-         * JavaScript methods for the Section Header.
-         * ----------------------------------------------------------------------------------
-         */
-
-        $(document).ready(function () {
-            // Initial load (fetches the list of drop down headers and then populates the drop-down box if successful.
-            UpdateSectionHeaderDropDown();
-
-            getPreview();
-
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#reportSectionHeaderEditForm").validate({
-                rules: {
-                    modifySectionHeaderTitle: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    modifySectionHeaderPosition: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    modifySectionHeaderTitle: {
-                        required: "A Section Title is required!",
-                        maxlength: "Section Title cannot be longer than 256 characters!",
-                    },
-                    modifySectionHeaderPosition: {
-                        required: "A Position for the Section is required!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#addActionSectionForm").validate({
-                rules: {
-                    newSectionTitleName: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    newSectionTitlePosition: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    newSectionTitleName: {
-                        required: "Required!",
-                        maxlength: "Agenda Item cannot be longer than 256 characters!",
-                    },
-                    newSectionTitlePosition: {
-                        required: "You cannot leave this blank!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-            // jQuery Validator rules are specified here. Change these to change what is displayed on the view when a
-            // non valid input is detected. I.e. this is client side validation before it is passed to the server for the same validation.
-            $("#addNewSectionHeaderForm").validate({
-                rules: {
-                    newSectionTitle: {
-                        required: true,
-                        maxlength: 256,
-                    },
-                    newSectionTitlePosition: {
-                        required: true,
-                        number: true,
-                    }
-                },
-                messages: {
-                    newSectionTitle: {
-                        required: "A Section Title is required!",
-                        maxlength: "Section Title cannot be longer than 256 characters!",
-                    },
-                    newSectionTitlePosition: {
-                        required: "A Position for the Section is required!",
-                        number: "Please enter a valid position (number)",
-                    },
-                }, highlight: function (element) {
-                    $(element).parent().addClass('has-error has-feedback');
-                }, unhighlight: function (element) {
-                    $(element).parent().removeClass('has-error has-feedback');
-                },
-            });
-
-        }); // End document.ready
-
-
-
-        // [Edit Section Header Close]
-        // When the red "X" is pressed to close the Edit window for Section Header,
-        // the console should log the event and the edit section should become hidden.
-        $("#editSectionHeaderCloseButton").on('click', function () {
-            $("#sectionHeaderEditSection").hide();
-        });
-
-        // [Edit pop-up Section Header Show]
-        // When the "Edit" button for Section Header is clicked, the event should be logged,
-        // the "Add" section should be hidden and the "Edit" section should be shown.
-        $("#reportSectionHeaderEditButton").on('click', function () {
-            $("#sectionHeaderAddSection").hide();
-            $("#sectionHeaderEditSection").show();
-            UpdateEditSectionHeaderData();
-        });
-
-        // [Add Section Header Close]
-        // When the red "X" is closed on the "Add" window, the Title and the Position text boxes
-        // are cleared and the add section becomes hidden. The button press is also logged to the console.
-        $("#addSectionHeaderCloseButton").on('click', function () {
-            $("#newSectionTitle").val("");
-            $("#newSectionTitlePosition").val("");
-            $("#sectionHeaderAddSection").hide();
-        });
-
-        // [Add pop-up Section Save]
-        // When the save button is pressed, the form is checked for a valid state, if valid, then
-        // the SaveSectionHeader method is called, else a warning is sent to the console with the
-        // jQuery Validator taking over - displaying red warnings where the items are invalid.
-        $("#saveSectionHeader").on('click', function () {
-            if ($("#addNewAgendaItemForm").valid()) {
-                var data = {
-                    ReportId: '@Model.Id',
-                    Position: $("#newSectionTitlePosition").val(),
-                    Name: $("#newSectionTitle").val(),
-                    NextAgenda: $('#addSectionHeaderToNextAgenda').prop('checked')
-                };
-                SaveSectionHeader(data);
-            };
-        });
-
-        // [Edit Section Data Population]
-        // The Edit Section needs to display the data pertaining to the currently selected Section Header.
-        // It also ensures that the cursor is focused on the Section Header's title.
-        function UpdateEditSectionHeaderData() {
-            $("#editSectionHeaderTitle").empty();
-            var title = $("#dropDownHeader :selected").data("report-section-header-name");
-            $("#editSectionHeaderTitle").append("<h4><u>Edit: " + title + "</u></h4>");
-            $("#modifySectionHeaderTitle").val(title);
-            $("#modifySectionHeaderPosition").val($("#dropDownHeader :selected").data("report-section-header-order"));
-            $("#modifySectionHeaderTitle").focus();
-            $('#editSectionHeaderToNextAgenda').prop('checked', $('#dropDownHeader :selected').data('next-agenda'));
-        };
-
-        // [Add Section Header Show]
-        // When the Section Header "Add" button is clicked, the "Edit" Section should be hidden and the
-        // "Add" Section should be shown. Cursor focus should be drawn to the Title text box.
-        // The button click event should be logged in the console window.
-        $("#reportSectionHeaderAddButton").on('click', function () {
-            $("#sectionHeaderAddSection").show();
-            $("#sectionHeaderEditSection").hide();
-            $("#newSectionTitle").focus();
-
-            $("#newSectionTitlePosition").val('');
-            $('#saveSectionHeader').prop("disabled", true);
-            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Report", new { id = Model.MeetingId })', function(response) {
-                $("#newSectionTitlePosition").val(response.Position);
-                $("#newSectionTitle").focus();
-
-                $('#saveSectionHeader').prop("disabled", false);
-            });
-        });
-
-        // [Section Header Drop Down Change]
-        // The Id of the current selected Section Header is stored within the Edit Section Header button.
-        // The UpdateEditSectionHeaderData method is then called. The drop down change event is logged to the console.
-        $('select[id="dropDownHeader"]').change(function () {
-            var id = $(this).val();
-            $("#updateSectionHeader").data("report-section-header-id", id);
-            UpdateEditSectionHeaderData();
-            loadRecordAgendaItemPanel();
-            loadRecordReferencePanel();
-            loadRecordActionPanel();
-            loadRecordActionItemPanel();
-            $("#sectionHeaderFreeText .btn").attr("id", id);
-        });
-
-        // [Populate the Section Header drop down]
-        // Gets a JSON list of all the current Section Headers for the Report.
-        // Checks for no Section Headers.
-        function UpdateSectionHeaderDropDown(currentlySelectedId) {
-            reportViewModel = {
-                Id: '@Model.Id',
-            };
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("GetReportSectionHeaders", "Report")',
-                data: reportViewModel,
-                success: function (response) {
-                    ProcessExceptionMessage(response);
-                    if (response[0] != null) {
-                        SectionHeadersExist();
-                        var firstRun = false;
-                        $.each(response, function (key, value) {
-                            if (firstRun === false) {
-                                var id = value.Id;
-                                $("#updateSectionHeader").data("report-section-header-id", id);
-                                firstRun = true;
-                            }
-                            if (value.NextAgenda == false) {
-                                var option = $('<option/>').val(value.Id).text("(Delete) " + value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
-                            } else if (value.AllDiscussed) {
-                                var option = $('<option/>').val(value.Id).text("(Discussed) " + value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
-                            } else {
-                                var option = $('<option/>').val(value.Id).text(value.Name).data('report-section-header-name', value.Name).data('report-section-header-order', value.Position).data('next-agenda', value.NextAgenda);
-                            };
-
-                            $("#dropDownHeader").append(option);
-                        });
-                        if (currentlySelectedId != null) {
-                            $("#dropDownHeader").val(currentlySelectedId);
-                        }
-
-                        loadRecordAgendaItemPanel();
-                        loadRecordReferencePanel();
-                        loadRecordActionPanel();
-                        loadRecordActionItemPanel();
-                    } else {
-                        var message = "No Sections Found!";
-                        SectionHeadersNonexistent(message);
-                    }
-                },
-                fail: function (response) {
-                    var message = "Failed to load Section!";
-                    SectionHeadersNonexistent(message);
-                }
-            });
-        };
-
-        // [Called by UpdateSectionHeaderDropDown()]
-        // if Section Headers exist, then run this method to format the Section Header Section view.
-        function SectionHeadersNonexistent(message) {
-            $("#reportSectionHeaderTitle").empty();
-            $("#dropDownHeader").empty();
-            $("#reportSectionHeaders").removeClass("panel-success");
-            $("#reportSectionHeaders").addClass("panel-warning");
-            $("#reportSectionHeaderEditButton").attr("disabled", "disabled");
-            $("#reportSectionHeaderDropDown").attr("hidden");
-            var templateMessage = $("#reportSectionHeaderMessageTemplate").clone().html();
-            var sectionHeaderMessage = templateMessage
-                .replace("{{report-section-header-message}}", message);
-            $("#reportSectionHeaderTitle").append(sectionHeaderMessage);
-        };
-
-        // [Called by UpdateSectionHeaderDropDown()]
-        // if Section Headers DO NOT exist, then run this method to format the Section Header Section view.
-        function SectionHeadersExist() {
-            $("#reportSectionHeaders").removeClass("panel-warning");
-            $("#reportSectionHeaders").addClass("panel-success");
-            $("#reportSectionHeaderEditButton").removeAttr("disabled");
-            $("#reportSectionHeaderDropDown").removeAttr("hidden");
-            $("#reportSectionHeaderTitle").empty();
-            $("#dropDownHeader").empty();
-
-        };
-
-        // [Save Section Header]
-        // Sends a new or edited Section Header back to the Server.
-        function SaveSectionHeader(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("SaveReportSectionHeader", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success === true) {
-                        $("#addSectionHeaderCloseButton").click();
-                        UpdateSectionHeaderDropDown(response.Id);
-
-                    } else {
-                        ProcessExceptionMessage(response);
-                    };
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response);
-                }
-            });
-        };
-
-        // [Update Section Header button click]
-        // On click, validate the inputs and then run the "update section header" method.
-        $("#updateSectionHeader").on('click', function () {
-            var data = {
-                Id: $("#dropDownHeader :selected").val(),
-                ReportId: '@Model.Id',
-                Position: $("#modifySectionHeaderPosition").val(),
-                Name: $("#modifySectionHeaderTitle").val(),
-                NextAgenda: $('#editSectionHeaderToNextAgenda').prop('checked')
-            };
-            if ($("#reportSectionHeaderEditForm").valid()) {
-                UpdateSectionHeader(data);
-            };
-        });
-
-        // [Update Section Header]
-        // On Editing an existing Section Header, when the "Update" button is pressed, the data within the Edit section
-        // is sent to the server and the existing Section Header is updated.
-        function UpdateSectionHeader(data) {
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("SaveReportSectionHeader", "Report")',
-                data: data,
-                success: function (response) {
-                    if (response.Success == true) {
-                        UpdateSectionHeaderDropDown(data.Id);
-                        $("#editSectionHeaderCloseButton").click();
-                    }
-                    else {
-                        ProcessExceptionMessage(response);
-                    }
-                },
-                fail: function (response) {
-                    ProcessExceptionMessage(response)
-                }
-            });
-        };
-
-        $("#sectionHeaderFreeText .btn").on("click", function () {
-            $('#dropDownHeader').trigger('change');
-        });
-    }());
 </script>
 @section Scripts {
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
+        /// <field name="recordSectionHeaderAjaxPanel" type="Object">AjaxPanel for the Record Section Header panel.</field>
+        var recordSectionHeaderAjaxPanel;
+
         /// <field name="recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
         var recordAgendaItemAjaxPanel;
 
@@ -568,24 +82,50 @@
 
         $(document).ready(function() {
             // Initialise AjaxPanels.
+            recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections');
             recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
             recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References');
             recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
             recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
+
+            // Load section header panel.
+            loadRecordSectionHeaderPanel();
         });
 
+        function loadRecordSectionHeaderPanel() {
+            /// <summary>Populates the Record Section Header partial panel.</summary>
 
-        function loadRecordAgendaItemPanel() {
+            recordSectionHeaderAjaxPanel.setProcessingState();
+
+            var requestData = {
+                recordId: '@Model.Id'
+            }
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("RecordSectionHeaderPanel")', requestData, onLoadRecordSectionHeaderPanelAjaxSuccess);
+            getPreview();
+        }
+
+        function onLoadRecordSectionHeaderPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Record Section Header panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            recordSectionHeaderAjaxPanel.setPanelHtml(response);
+        }
+
+        function loadRecordAgendaItemPanel(sectionHeaderId) {
             /// <summary>Populates the Record Agenda Item partial panel.</summary>
 
-            if ($('#dropDownHeader').val() !== null) {
+            if (sectionHeaderId !== undefined && sectionHeaderId !== null) {
                 // Display the panel and show a processing indicator for the user.
                 recordAgendaItemAjaxPanel.showPanel();
                 recordAgendaItemAjaxPanel.setProcessingState();
 
                 var requestData = {
                     // Get the currently selected Record Section Header ID from the dropdown.
-                    recordSectionHeaderId: $('#dropDownHeader').val()
+                    recordSectionHeaderId: sectionHeaderId
                 }
 
                 // Start the AJAX request to update the panel.

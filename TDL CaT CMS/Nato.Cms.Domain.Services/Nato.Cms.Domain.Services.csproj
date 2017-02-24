@@ -201,6 +201,7 @@
     <Compile Include="EntityServices\Documents\Ac322DocumentReferenceService.cs" />
     <Compile Include="EntityServices\Interfaces\IBaseDbEntityService.cs" />
     <Compile Include="EntityServices\Interfaces\IUserService.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\RecordService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\AgendaService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\RecordSectionHeaderService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaSectionHeaderService.cs" />
