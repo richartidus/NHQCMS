@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="RecordSectionHeader"/> entities.
     /// </summary>
-    public class RecordSectionHeaderService : BaseDbEntityService<RecordSectionHeader>
+    public class RecordSectionHeaderService : PositionalEntityService<RecordSectionHeader>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordSectionHeaderService"/> class.

@@ -11,6 +11,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
     public class Record : DataStoreEntityBase
     {
         /// <summary>
+        /// <see cref="RecordSectionHeader.Position"/> to use for the first <see cref="RecordSectionHeader"/> added to
+        /// <see cref="RecordSectionHeaders"/>.
+        /// </summary>
+        public const int StartingSectionHeaderPosition = 1;
+
+        /// <summary>
         /// <see cref="BaseActionItem.Number"/> to use for the first <see cref="RecordActionItem"/> added to
         /// <see cref="Record"/>.
         /// </summary>
@@ -43,6 +49,23 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         /// </summary>
         public virtual ICollection<RecordSectionHeader> RecordSectionHeaders { get; set; }
             = new List<RecordSectionHeader>();
+
+        /// <summary>
+        /// Gets the next <see cref="RecordSectionHeader.Position"/> for a new header being added to
+        /// <see cref="RecordSectionHeaders"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="RecordSectionHeader"/> within this record.</returns>
+        public int GetNextSectionHeaderPosition()
+        {
+            var nextSectionHeaderPosition = StartingSectionHeaderPosition;
+
+            if (RecordSectionHeaders.Any())
+            {
+                nextSectionHeaderPosition = RecordSectionHeaders.Max(sectionHeader => sectionHeader.Position) + 1;
+            }
+
+            return nextSectionHeaderPosition;
+        }
 
         /// <summary>
         /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to

@@ -19,6 +19,11 @@ namespace Nato.Cms.App.Web.Filters
         AccountId,
 
         /// <summary>
+        /// Resolves from a <see cref="Agenda"/> ID.
+        /// </summary>
+        AgendaId,
+
+        /// <summary>
         /// Resolves from a <see cref="AgendaAgendaItem"/> ID.
         /// </summary>
         AgendaAgendaItemId,

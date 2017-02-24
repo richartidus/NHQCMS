@@ -189,7 +189,6 @@
     <Compile Include="ConfigurationItemEditionModelConverter_Tests.cs" />
     <Compile Include="Controllers\ReleasabilityControllerTests.cs" />
     <Compile Include="Controllers\MeetingControllerTests.cs" />
-    <Compile Include="Controllers\AgendaControllerTests.cs" />
     <Compile Include="Controllers\GroupControllerTests.cs" />
     <Compile Include="Controllers\SupportStaffControllerTests.cs" />
     <Compile Include="Controllers\NavigationControllerTests.cs" />

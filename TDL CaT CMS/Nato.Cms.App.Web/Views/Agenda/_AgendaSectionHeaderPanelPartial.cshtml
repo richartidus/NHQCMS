@@ -1,0 +1,180 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.PanelPartial.AgendaSectionHeaderPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Sections</h3>
+</div>
+
+@if (Model.AgendaSectionHeaders.Any() == false)
+{
+    <div class="panel-body">
+        <p>No sections exist for the agenda.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.AgendaSectionHeaders.First().Position)</th>
+                <th>@Html.DisplayNameFor(model => model.AgendaSectionHeaders.First().Name)</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody id="agendaSectionHeaderTableContent">
+            @foreach (var agendaSectionHeader in Model.AgendaSectionHeaders)
+            {
+                <tr data-section-header-id="@agendaSectionHeader.Id">
+                    <td style="width: 80px;">@Html.DisplayFor(model => agendaSectionHeader.Position)</td>
+                    <td class="section-header-name">@Html.DisplayFor(model => agendaSectionHeader.Name)</td>
+                    <td class="text-right" style="width: 345px;">
+                        <div class="btn-group reorder-group">
+                            @if (agendaSectionHeader.Id == Model.AgendaSectionHeaders.First().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (agendaSectionHeader.Id == Model.AgendaSectionHeaders.Last().Id)
+                            {
+                                <button class="btn btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
+
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Section Header",
+                            "UpdateAgendaSectionHeaderModal",
+                            "Agenda",
+                            new { id = agendaSectionHeader.Id },
+                            new { @class = "btn btn-default" })
+
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Section Header",
+                            "DeleteAgendaSectionHeaderModal",
+                            "Agenda",
+                            new { id = agendaSectionHeader.Id },
+                            new { @class = "btn btn-danger" })
+
+                        <button type="button" class="btn btn-primary manage-btn">Manage</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Section Header",
+        "NewAgendaSectionHeaderModal",
+        "Agenda",
+        new { agendaId = Model.AgendaId },
+        new { @class = "btn btn-primary" })
+</div>
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $("#agendaSectionHeaderPanel .manage-btn").click(onAgendaSectionHeaderManageButtonClick);
+        $("#agendaSectionHeaderPanel .reorder-btn").click(onAgendaSectionHeaderReorderButtonClick);
+    });
+
+    function onAgendaSectionHeaderManageButtonClick() {
+        /// <summary>Event handler for when the manage buttons are clicked.</summary>
+
+        var sectionHeaderRow = $(this).closest('tr');
+
+        var sectionHeaderToManage = sectionHeaderRow.data('sectionHeaderId');
+        loadAgendaAgendaItemPanel(sectionHeaderToManage);
+        loadAgendaReferencePanel();
+        loadAgendaActionPanel();
+        loadAgendaActionItemPanel();
+
+        // Update styling to show which section header is being managed.
+        setSectionHeaderRowManaging(sectionHeaderRow);
+    }
+
+    function setSectionHeaderRowManaging(sectionHeaderRowManaging) {
+        /// <summary>Sets the row in a table that represents the section header currently being managed.</summary>
+        /// <param name="sectionHeaderRowManaging" type="Object">jQuery object of the row that is being managed.</param>
+
+        var sectionHeaderTable = sectionHeaderRowManaging.closest('table');
+
+        // Remove manage styling from all existing rows.
+        sectionHeaderTable.find('.managing-label').remove();
+        sectionHeaderTable.find('.info').removeClass('info');
+        sectionHeaderTable.find('.manage-btn').removeAttr('disabled');
+
+        // Add manage styling to row being managed.
+        sectionHeaderRowManaging
+            .addClass('info');
+        sectionHeaderRowManaging
+            .children('.section-header-name')
+            .append('<span class="label label-primary managing-label">Managing</span>');
+        sectionHeaderRowManaging
+            .find('.manage-btn')
+            .attr('disabled', 'disabled');
+    }
+
+    function onAgendaSectionHeaderReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disableAgendaSectionHeaderPanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingRow
+            .find('.btn-group')
+            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+
+        // Get the row being swapped with, based on the arrow that was clicked.
+        var swappingRow;
+        if (direction === 'up') {
+            swappingRow = movingRow.prev();
+        } else {
+            swappingRow = movingRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            sectionHeaderAId: movingRow.data('sectionHeaderId'),
+            sectionHeaderBId: swappingRow.data('sectionHeaderId')
+        };
+
+        // Begin the request to swap the items. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapAgendaSectionHeaderPositions")", postData, function(response) {
+            $("#agendaSectionHeaderPanel").html(response);
+            getPreview();
+        });
+    }
+
+    function disableAgendaSectionHeaderPanelButtons() {
+        /// <summary>Disables all buttons / links within the panel.</summary>
+
+        $("#agendaSectionHeaderPanel").find('a, :button').attr('disabled', 'disabled');
+    }
+</script>

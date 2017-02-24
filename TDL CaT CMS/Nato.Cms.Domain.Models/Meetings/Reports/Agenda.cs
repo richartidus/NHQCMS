@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports
@@ -8,6 +9,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
     /// </summary>
     public class Agenda : DataStoreEntityBase
     {
+        /// <summary>
+        /// <see cref="AgendaSectionHeader.Position"/> to use for the first <see cref="AgendaSectionHeader"/> added to
+        /// <see cref="AgendaSectionHeaders"/>.
+        /// </summary>
+        public const int StartingSectionHeaderPosition = 1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Agenda"/> class.
         /// </summary>
@@ -40,5 +47,22 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
         /// </summary>
         public virtual ICollection<AgendaSectionHeader> AgendaSectionHeaders { get; set; }
             = new List<AgendaSectionHeader>();
+
+        /// <summary>
+        /// Gets the next <see cref="AgendaSectionHeader.Position"/> for a new header being added to
+        /// <see cref="AgendaSectionHeaders"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="AgendaSectionHeader"/> within this agenda.</returns>
+        public int GetNextSectionHeaderPosition()
+        {
+            var nextSectionHeaderPosition = StartingSectionHeaderPosition;
+
+            if (AgendaSectionHeaders.Any())
+            {
+                nextSectionHeaderPosition = AgendaSectionHeaders.Max(sectionHeader => sectionHeader.Position) + 1;
+            }
+
+            return nextSectionHeaderPosition;
+        }
     }
 }
