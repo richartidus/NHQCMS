@@ -98,8 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Meeting view model</returns>
         protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
-            var report = GetRepository<Record>().Get(r => r.Meeting.Id == meeting.Id);
-            return m_meetingModelConverter.ConvertToViewModel(meeting, report);
+            return m_meetingModelConverter.ConvertToViewModel(meeting);
         }
 
         /// <summary>
