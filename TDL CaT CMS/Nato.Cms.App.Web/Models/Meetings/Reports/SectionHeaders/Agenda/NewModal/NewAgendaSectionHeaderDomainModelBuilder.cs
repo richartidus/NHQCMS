@@ -1,15 +1,13 @@
 ﻿using System;
-using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.NewModal;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.NewModal
 {
     /// <summary>
-    /// Builder to populate a <see cref="AgendaAgendaItem"/> from a <see cref="NewAgendaAgendaItemViewModel"/>.
+    /// Builder to populate a <see cref="AgendaSectionHeader"/> from a <see cref="NewAgendaSectionHeaderViewModel"/>.
     /// </summary>
     public class NewAgendaSectionHeaderDomainModelBuilder
     {
