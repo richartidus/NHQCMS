@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
@@ -9,7 +10,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
     /// <summary>
     /// A <see cref="RecordSectionHeader"/> that has been raised within an <see cref="Reports.Record"/>.
     /// </summary>
-    public class RecordSectionHeader : DataStoreEntityBase
+    public class RecordSectionHeader : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
         /// <see cref="RecordAgendaItem.Position"/> to use for the first <see cref="RecordAgendaItem"/> added to
@@ -66,6 +67,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
                 _position = value;
             }
         }
+
+        /// <summary>
+        /// Gets the positional context (<see cref="Record"/>) the header belongs to.
+        /// </summary>
+        public IDataStoreEntity PositionContext => Record;
 
         /// <summary>
         /// Gets or sets the name of the <see cref="RecordSectionHeader"/>.

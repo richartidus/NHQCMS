@@ -1,11 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.DeleteModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.NewModal;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal;
@@ -31,6 +34,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -47,6 +51,11 @@ namespace Nato.Cms.App.Web.Controllers
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class AgendaController : CmsController
     {
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaService"/> entities.
+        /// </summary>
+        private readonly AgendaService _agendaService;
+
         /// <summary>
         /// Service to use when working with <see cref="AgendaSectionHeader"/> entities.
         /// </summary>
@@ -86,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         public AgendaController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _agendaService = new AgendaService(unitOfWork);
             _agendaSectionHeaderService = new AgendaSectionHeaderService(unitOfWork);
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
             _agendaReferenceService = new AgendaReferenceService(unitOfWork);
@@ -116,8 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Populate view model to return.
             var viewModel = new AgendaViewModel
             {
-                Section_Header_Meeting_Number = meeting.Number,
-                Section_Header_Meeting_Id = meeting.Id,
+                AgendaId = meeting.Agenda.Id,
                 Group_Id = meeting.GroupId,
                 Group_Name = meeting.Group.Name,
                 MeetingId = id,
@@ -130,130 +139,172 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// We must order by the Section_Order. We populate the "add section header" drop down list using this method.
+        /// Gets the partial panel used to display <see cref="AgendaSectionHeader"/> entities associated with an
+        /// <see cref="Agenda"/>.
         /// </summary>
-        /// <returns>SectionHeaderItems in JSON format.</returns>
-        [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", ResolverIdSource.MeetingId)]
-        public JsonResult GetSectionHeaders(int meetingId)
-        {
-            var sectionHeaders = GetRepository<AgendaSectionHeader>().Get()
-                .Where(headers => headers.Agenda.Meeting.Id == meetingId);
-            var FormattedSectionHeaders = new List<GetSectionHeadersViewModel>();
-
-            foreach (var item in sectionHeaders)
-            {
-                FormattedSectionHeaders.Add(
-                    new GetSectionHeadersViewModel
-                    {
-                        Section_Header_Id = item.Id,
-                        Section_Header_Name = item.Name,
-                        Position = item.Position,
-                    });
-            }
-
-            FormattedSectionHeaders = FormattedSectionHeaders
-                .OrderBy(x => x.Position)
-                .ToList();
-
-            return Json(FormattedSectionHeaders, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// When we want to save a new Section Header in the database, we pass the Section Header object
-        /// into this method call.
-        /// </summary>
-        /// <param name="saveSectionHeader">The new Section Header we want to save in the database.</param>
+        /// <param name="agendaId">Data store ID of the <see cref="Agenda"/>.</param>
         /// <returns>
-        /// In a JSON representation:
-        /// Success = true if the new Section Header was saved without incident in the database (else false).
-        /// Exception = null if Success = true. Else, the exception message and validation error(s) otherwise.
+        /// Populated partial view of <see cref="AgendaSectionHeader"/> for the <see cref="Agenda"/>.
         /// </returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Section_Header_Meeting_Id", ResolverIdSource.MeetingId)]
-        public JsonResult SaveSectionHeader(AgendaViewModel saveSectionHeader)
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaId", ResolverIdSource.AgendaId)]
+        public PartialViewResult AgendaSectionHeaderPanel(int agendaId)
         {
-            var success = default(bool);
-            var exception = default(string);
-            var newSectionHeader = default(AgendaSectionHeader);
-            var meeting = GetRepository<Meeting>().Get(saveSectionHeader.Section_Header_Meeting_Id);
-
-            try
-            {
-                newSectionHeader = new AgendaSectionHeader()
-                {
-                    Name = saveSectionHeader.Section_Header_Name,
-                    Position = saveSectionHeader.Section_Header_Position,
-                    Agenda = meeting.Agenda
-                };
-
-                GetRepository<AgendaSectionHeader>().Save(newSectionHeader);
-                success = true; // We were able to save, thus we were successful.
-            }
-            catch (Exception ex)
-            {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
-                success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
-            }
-
-            return Json(
-                new { Success = success, Exception = exception, Id = newSectionHeader.Id },
-                JsonRequestBehavior.AllowGet);
-        }
-
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Section_Header_Id", ResolverIdSource.AgendaSectionHeaderId)]
-        public JsonResult UpdateSectionHeader(AgendaViewModel saveSectionHeader)
-        {
-            var success = default(bool);
-            var exception = default(string);
-            var newSectionHeader = default(AgendaSectionHeader);
-            var meeting = GetRepository<Meeting>().Get(saveSectionHeader.Section_Header_Meeting_Id);
-
-            try
-            {
-                newSectionHeader = new AgendaSectionHeader(saveSectionHeader.Section_Header_Id)
-                {
-                    Name = saveSectionHeader.Section_Header_Name,
-                    Position = saveSectionHeader.Section_Header_Position,
-                    Agenda = meeting.Agenda
-                };
-
-                GetRepository<AgendaSectionHeader>().Save(newSectionHeader);
-                success = true; // We were able to save, thus we were successful.
-            }
-            catch (Exception ex)
-            {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
-                success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
-            }
-
-            return Json(
-                new { Success = success, Exception = exception, Selected = saveSectionHeader.Section_Header_Id },
-                JsonRequestBehavior.AllowGet);
+            var viewModel = new AgendaSectionHeaderPartialViewModel(
+                _agendaService.Get(agendaId));
+            return PartialView("_AgendaSectionHeaderPanelPartial", viewModel);
         }
 
         /// <summary>
-        /// Get the next position for the Section Headers.
+        /// Swaps the positions of two <see cref="AgendaSectionHeader"/> entities.
         /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
-        public JsonResult GetNextSectionHeaderPosition(int id)
+        /// <param name="sectionHeaderAId">Id of the first <see cref="AgendaSectionHeader"/> to swap.</param>
+        /// <param name="sectionHeaderBId">Id of the second <see cref="AgendaSectionHeader"/> to swap.</param>
+        /// <returns><see cref="AgendaSectionHeaderPanel"/> with updated positions.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            "sectionHeaderAId",
+            ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult SwapAgendaSectionHeaderPositions(int sectionHeaderAId, int sectionHeaderBId)
         {
-            var model = GetRepository<AgendaSectionHeader>().Get(s => s.Agenda.Meeting.Id == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
+            var sectionHeaderA = _agendaSectionHeaderService.Get(sectionHeaderAId);
+            var sectionHeaderB = _agendaSectionHeaderService.Get(sectionHeaderBId);
+
+            _agendaSectionHeaderService.SwapPositions(sectionHeaderA, sectionHeaderB);
+
+            return AgendaSectionHeaderPanel(sectionHeaderA.Agenda.Id);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="agendaId">ID of the <see cref="Agenda"/> to raise the <see cref="AgendaSectionHeader"/> in.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="AgendaSectionHeader"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaId", ResolverIdSource.AgendaId)]
+        public PartialViewResult NewAgendaSectionHeaderModal(int agendaId)
+        {
+            var viewModel = new NewAgendaSectionHeaderViewModelBuilder(UnitOfWork)
+                .SetAgenda(_agendaService.Get(agendaId))
+                .Build();
+            return PartialView("_NewAgendaSectionHeaderModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            nameof(NewAgendaSectionHeaderViewModel.AgendaId),
+            ResolverIdSource.AgendaId)]
+        public PartialViewResult NewAgendaSectionHeaderModal(NewAgendaSectionHeaderViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
             {
-                nextPosition = 1;
+                var newAgendaSectionHeader = new NewAgendaSectionHeaderDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaSectionHeaderService.Save(newAgendaSectionHeader);
             }
-            else
+            catch (ModelInvalidException exception)
             {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+                ModelState.AddModelErrors(exception.ModelErrors);
+                viewModel = new NewAgendaSectionHeaderViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_NewAgendaSectionHeaderModal", viewModel);
             }
 
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaSectionHeader"/> to update.</param>
+        /// <returns>Modal contents with form to update an <see cref="AgendaSectionHeader"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult UpdateAgendaSectionHeaderModal(int id)
+        {
+            var viewModel = new UpdateAgendaSectionHeaderViewModel(_agendaSectionHeaderService.Get(id));
+            return PartialView("_UpdateAgendaSectionHeaderModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            nameof(UpdateAgendaSectionHeaderViewModel.Id),
+            ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult UpdateAgendaSectionHeaderModal(UpdateAgendaSectionHeaderViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingAgendaSectionHeader = new UpdateAgendaSectionHeaderDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaSectionHeaderService.Save(updatingAgendaSectionHeader);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateAgendaSectionHeaderModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting an <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaSectionHeader"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="AgendaSectionHeader"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult DeleteAgendaSectionHeaderModal(int id)
+        {
+            var viewModel = new DeleteAgendaSectionHeaderViewModel(_agendaSectionHeaderService.Get(id));
+            return PartialView("_DeleteAgendaSectionHeaderModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the header to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.MeetingsManage,
+            nameof(DeleteAgendaSectionHeaderViewModel.Id),
+            ResolverIdSource.AgendaSectionHeaderId)]
+        public PartialViewResult DeleteAgendaSectionHeaderModal(DeleteAgendaSectionHeaderViewModel viewModel)
+        {
+            _agendaSectionHeaderService.Delete(_agendaSectionHeaderService.Get(viewModel.Id));
+            return default(PartialViewResult);
         }
 
         /// <summary>
@@ -815,36 +866,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _agendaActionService.Delete(_agendaActionService.Get(viewModel.Id));
             return default(PartialViewResult);
-        }
-
-        /// <summary>
-        /// Calling this method with a Section Header Id will cause that Section
-        /// Header to be deleted by means of setting the Archive to true.
-        /// This affects the GET method which means that the item is actually soft deleted
-        /// i.e still exists in the database but is ignored by the GET method.
-        /// </summary>
-        /// <param name="Id">The Id of the Section Header that you want to delete.</param>
-        /// <returns>A JSON result containing whether the action was successful or not.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.AgendaSectionHeaderId)]
-        public JsonResult DeleteSectionHeader(int Id)
-        {
-            var success = default(bool);
-            var exception = default(string);
-
-            try
-            {
-                GetRepository<AgendaSectionHeader>().Delete(Id);
-                success = true; // We were able to save, thus we were successful.
-            }
-            catch (Exception ex)
-            {
-                // Would normally catch DbEntityValidationException, though this is proving difficult in testing.
-                success = false;
-                exception = ex.Message; // Add the error message to the JSON result.
-            }
-
-            return Json(new { Success = success, Exception = exception }, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>

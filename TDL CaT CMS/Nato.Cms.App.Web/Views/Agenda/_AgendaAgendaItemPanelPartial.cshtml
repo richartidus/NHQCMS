@@ -73,11 +73,7 @@ else
                             new { id = agendaAgendaItem.Id },
                             new { @class = "btn btn-danger" })
 
-                        <button type="button"
-                                class="btn btn-primary manage-btn"
-                                data-agenda-item-id="@agendaAgendaItem.Id">
-                            Manage
-                        </button>
+                        <button type="button" class="btn btn-primary manage-btn">Manage</button>
                     </td>
                 </tr>
             }
@@ -106,14 +102,14 @@ else
     function onAgendaAgendaItemManageButtonClick() {
         /// <summary>Event handler for when the manage buttons are clicked.</summary>
 
-        var agendaItemToManage = $(this).data('agendaItemId');
+        var agendaItemRow = $(this).closest('tr');
 
+        var agendaItemToManage = agendaItemRow.data('agendaItemId');
         loadAgendaReferencePanel(agendaItemToManage);
         loadAgendaActionPanel(agendaItemToManage);
         loadAgendaActionItemPanel(agendaItemToManage);
 
         // Update styling to show which agenda item is being managed.
-        var agendaItemRow = $(this).closest('tr');
         setAgendaItemRowManaging(agendaItemRow);
     }
 
