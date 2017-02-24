@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports;
@@ -28,7 +27,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupId = meeting.Group.Id,
                 Location = meeting.Location,
                 MeetingState = meeting.Status,
-                HasRecordOfMeeting = report.Any(),
                 MeetingDropDownModel = new MeetingDropDownViewModel(meeting)
             };
 
