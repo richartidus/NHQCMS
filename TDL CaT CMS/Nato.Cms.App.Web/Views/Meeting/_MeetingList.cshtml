@@ -31,14 +31,7 @@
     {
         <tr>
             <td>
-                @if (item.MeetingState == MeetingStatus.Closed)
-                {
-                    @item.Number
-                }
-                else
-                {
-                    @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
-                }
+                @item.Number
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Start)
@@ -55,18 +48,8 @@
             <td>
                 @item.MeetingState
             </td>
-            <td>
-                @if (item.MeetingState == MeetingStatus.Open)
-                {
-                    @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
-                }
-                else if (item.MeetingState == MeetingStatus.Closed)
-                {
-                    if (item.HasRecordOfMeeting)
-                    {
-                        @Html.ActionLink("Edit Record of Meeting", "EditReportForMeeting", "Report", new { id = item.Id }, new { })
-                    }
-                }
+            <td class="text-right">
+                @{ Html.RenderPartial("_MeetingDropDown", item.MeetingDropDownModel); }
             </td>
         </tr>
     }

@@ -1,0 +1,117 @@
+﻿@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.App.Web.Models.Meetings.MeetingDropDownViewModel
+
+<div class="btn-group">
+    <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Actions <span class="caret"></span>
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-right">
+        @if (Model.MeetingStatus != MeetingStatus.Closed)
+        {
+            <li class="dropdown-header">Edit Details</li>
+
+            <li>
+                <a href="@Url.Action("Update", "Meeting", new { id = Model.MeetingId })">
+                    <span class="glyphicon glyphicon-pencil"></span> Meeting Details
+                </a>
+            </li>
+        }
+
+        @if (Model.MeetingStatus == MeetingStatus.Open || (Model.MeetingStatus == MeetingStatus.Closed && Model.HasClosedAgenda))
+        {
+            <li class="dropdown-header">Edit Reports</li>
+
+            if (Model.HasClosedAgenda == false)
+            {
+                <li>
+                    <a href="@Url.Action("Manage", "Agenda", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-pencil"></span> Agenda
+                    </a>
+                </li>
+            }
+
+            if (Model.HasClosedAgenda && Model.MeetingStatus != MeetingStatus.Planned)
+            {
+                <li>
+                    <a href="@Url.Action("EditReportForMeeting", "Report", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-pencil"></span> Record of Meeting
+                    </a>
+                </li>
+            }
+        }
+
+        @if (Model.MeetingStatus != MeetingStatus.Planned)
+        {
+            <li class="dropdown-header">View Reports</li>
+
+            if (Model.HasAgenda)
+            {
+                <li>
+                    <a href="@Url.Action("Agenda", "MeetingDocument", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-book"></span> Agenda
+                    </a>
+                </li>
+            }
+
+            if (Model.HasClosedAgenda)
+            {
+                <li>
+                    <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-book"></span> Record of Meeting
+                    </a>
+                </li>
+            }
+
+            <li>
+                <a href="@Url.Action("MovementRecord", "MovementRecord", new { id = Model.MeetingId })">
+                    <span class="glyphicon glyphicon-book"></span> Movement Record
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Index", "ActionItemStatus", new { id = Model.MeetingId })">
+                    <span class="glyphicon glyphicon-book"></span> Action Item Status List
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Log", "SubmissionLog", new { id = Model.MeetingId })">
+                    <span class="glyphicon glyphicon-book"></span> Meeting Submission Log
+                </a>
+            </li>
+        }
+
+        @if (Model.MeetingStatus != MeetingStatus.Planned || Model.MeetingIsManuallyOpenable)
+        {
+            <li class="dropdown-header">Actions</li>
+
+            if (Model.MeetingStatus != MeetingStatus.Planned)
+            {
+                <li>
+                    <a href="@Url.Action("GenerateMeetingZipFolder", "MeetingFile", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-compressed"></span> Download ZIP Archive
+                    </a>
+                </li>
+            }
+
+            if (Model.MeetingIsManuallyOpenable)
+            {
+                <li>
+                    <a href="@Url.Action("CreateVotingPeriodForMeeting", "Meeting", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-play"></span> Open Meeting
+                    </a>
+                </li>
+            }
+
+            if (Model.MeetingStatus == MeetingStatus.Open && Model.HasClosedAgenda)
+            {
+                <li>
+                    <a href="@Url.Action("CloseMeeting", "CloseMeeting", new { id = Model.MeetingId })">
+                        <span class="glyphicon glyphicon-step-forward"></span> Close Meeting
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</div>

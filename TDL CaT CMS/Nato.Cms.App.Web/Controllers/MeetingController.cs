@@ -98,8 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Meeting view model</returns>
         protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
         {
-            var report = GetRepository<Record>().Get(r => r.Meeting.Id == meeting.Id);
-            return m_meetingModelConverter.ConvertToViewModel(meeting, report);
+            return m_meetingModelConverter.ConvertToViewModel(meeting);
         }
 
         /// <summary>
@@ -272,44 +271,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns whether the option to open the meeting should be given in JSON form.
-        /// </summary>
-        /// <param name="id">The Id of the meeting to check.</param>
-        /// <returns>True if the meeting is the next logical meeting to open and there are no open meetings for that group.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
-        public JsonResult CheckIfMeetingCanBeOpened(int id)
-        {
-            return Json(new { OpenMeeting = ShouldMeetingBeOpened(id) }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Given a meeting Id, check if there are any open meetings in the group, and if there are none,
-        /// check if that meeting is the next logical meeting to be opened.
-        /// </summary>
-        /// <param name="id">Meeting Id to check.</param>
-        /// <returns>If the meeting is the next logical meeting to be opened, then return true.</returns>
-        private bool ShouldMeetingBeOpened(int id)
-        {
-            var returnValue = false;
-            var group = GetRepository<Meeting>().Get(id).Group;
-            var openMeetings = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == group.Id)
-                .Where(m => m.Status == MeetingStatus.Open);
-            if (openMeetings.Count() == 0)
-            {
-                var meetingThatCanBeOpened = GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == group.Id)
-                    .Where(m => m.Status == MeetingStatus.Planned)
-                    .OrderBy(m => m.Start)
-                    .FirstOrDefault();
-
-                returnValue = meetingThatCanBeOpened.Id == id;
-            }
-
-            return returnValue;
-        }
-
-        /// <summary>
         /// If the meeting meets the criteria for being opened <see cref="ShouldMeetingBeOpened(int)"/>
         /// then the view for setting the end date for that meetings Voting Period is returned to the user.
         /// </summary>
@@ -326,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(id);
 
             // Check whether the meeting can be opened.
-            if (ShouldMeetingBeOpened(meeting.Id))
+            if (meeting.CanManuallyOpen)
             {
                 // Generate the default voting period dates for the meeting.
                 var votingDateHelper = new MeetingDatesHelper(meeting);
@@ -370,7 +331,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 // Check whether the meeting can be opened.
-                if (ShouldMeetingBeOpened(meeting.Id))
+                if (meeting.CanManuallyOpen)
                 {
                     try
                     {
@@ -616,25 +577,6 @@ namespace Nato.Cms.App.Web.Controllers
             return votingPeriod;
         }
 
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
-        [GroupSideBar("id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult Manage(int id)
-        {
-            var meetingViewModel = new AgendaViewModel();
-            meetingViewModel.MeetingId = id;
-            meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
-            meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
-            meetingViewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
-            if (meetingViewModel.Meeting.Status == MeetingStatus.Planned ||
-                meetingViewModel.Meeting.Status == MeetingStatus.Closed)
-            {
-                meetingViewModel.Closed = true;
-            }
-
-            return View("ManageMeeting", meetingViewModel);
-        }
-
         /// <summary>
         /// Prepares a view for creating a new entity using the supplied view model
         /// </summary>
@@ -659,30 +601,6 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
-        }
-
-        /// <summary>
-        /// Gets a Meeting Id based on a Report Id.
-        /// </summary>
-        private int GetReportIdFromMeetingId(int meetingId)
-        {
-            var returnable = default(int);
-            returnable = GetRepository<Record>()
-                .Get(rr => rr.Meeting.Id == meetingId)
-                .Select(rr => rr.Id)
-                .FirstOrDefault();
-            return returnable;
-        }
-
-        /// <summary>
-        /// Returns the value of the Agenda IsClosed property.
-        /// </summary>
-        private bool HasAgendaBeenAgreed(int meetingId)
-        {
-            return GetRepository<Agenda>()
-                .Get(a => a.Meeting.Id == meetingId)
-                .Select(a => a.IsClosed)
-                .FirstOrDefault();
         }
 
         /// <summary>

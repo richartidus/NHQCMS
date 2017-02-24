@@ -174,6 +174,21 @@ namespace Nato.Cms.Domain.Models
                 .FirstOrDefault();
 
         /// <summary>
+        /// Gets a value indicating whether the meeting can be manually opened.
+        /// </summary>
+        public bool CanManuallyOpen
+        {
+            get
+            {
+                // A meeting can be manually opened if it is in the planned state, and if there are no other group
+                // meetings that are in the open state (otherwise meeting are opened automatically when the other
+                // meeting is closed).
+                return Status == MeetingStatus.Planned &&
+                    Group.Meetings.Any(otherMeeting => otherMeeting.Status == MeetingStatus.Open) == false;
+            }
+        }
+
+        /// <summary>
         /// Change meeting dates
         /// </summary>
         /// <param name="start">The start date.</param>

@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Meetings =
                     meetings.Select(
                         m =>
-                            modelConverter.ConvertToViewModel(m, GetRepository<Record>().Get(r => r.Meeting.Id == m.Id)));
+                            modelConverter.ConvertToViewModel(m));
                 view = View(model);
             }
             catch (EntityNotFoundException)

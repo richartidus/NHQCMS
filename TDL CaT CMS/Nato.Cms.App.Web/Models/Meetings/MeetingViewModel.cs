@@ -103,8 +103,8 @@ namespace Nato.Cms.App.Web.Models.Meetings
         public int ReleasabilityId { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the Meeting has a Record of Meeting.
+        /// Gets or sets the model containing action drop-down options for the meeting list page.
         /// </summary>
-        public bool HasRecordOfMeeting { get; set; }
+        public MeetingDropDownViewModel MeetingDropDownModel { get; set; }
     }
 }

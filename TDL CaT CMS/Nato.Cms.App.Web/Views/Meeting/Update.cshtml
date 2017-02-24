@@ -90,14 +90,6 @@
         </div>
     }
 
-    <div id="openMeeting" class="form-horizontal" hidden>
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-3">
-                @Html.ActionLink("Open Meeting", "CreateVotingPeriodForMeeting", "Meeting", new { id = Model.Id }, new { @class = "btn btn-success" })
-            </div>
-        </div>
-    </div>
-
     <div>
         @Html.ActionLink("Back to List", "Index", new { id = Model.GroupId })
     </div>
@@ -126,19 +118,6 @@
             }
         };
     });
-
-    var postData = {
-        id: '@Model.Id'
-    };
-
-    function CheckIfMeetingCanBeOpened() {
-        $.getJSON('@Url.Action("CheckIfMeetingCanBeOpened", "Meeting")', postData, function(response) {
-            if (response.OpenMeeting) {
-                $('#openMeeting').show();
-            };
-        });
-    };
-
 
     /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
     var releasabilityInput;
