@@ -616,25 +616,6 @@ namespace Nato.Cms.App.Web.Controllers
             return votingPeriod;
         }
 
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
-        [GroupSideBar("id", ResolverIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
-        public ActionResult Manage(int id)
-        {
-            var meetingViewModel = new AgendaViewModel();
-            meetingViewModel.MeetingId = id;
-            meetingViewModel.ReportId = GetReportIdFromMeetingId(id);
-            meetingViewModel.IsAgendaClosedAndAgreed = HasAgendaBeenAgreed(id);
-            meetingViewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
-            if (meetingViewModel.Meeting.Status == MeetingStatus.Planned ||
-                meetingViewModel.Meeting.Status == MeetingStatus.Closed)
-            {
-                meetingViewModel.Closed = true;
-            }
-
-            return View("ManageMeeting", meetingViewModel);
-        }
-
         /// <summary>
         /// Prepares a view for creating a new entity using the supplied view model
         /// </summary>
@@ -659,30 +640,6 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
-        }
-
-        /// <summary>
-        /// Gets a Meeting Id based on a Report Id.
-        /// </summary>
-        private int GetReportIdFromMeetingId(int meetingId)
-        {
-            var returnable = default(int);
-            returnable = GetRepository<Record>()
-                .Get(rr => rr.Meeting.Id == meetingId)
-                .Select(rr => rr.Id)
-                .FirstOrDefault();
-            return returnable;
-        }
-
-        /// <summary>
-        /// Returns the value of the Agenda IsClosed property.
-        /// </summary>
-        private bool HasAgendaBeenAgreed(int meetingId)
-        {
-            return GetRepository<Agenda>()
-                .Get(a => a.Meeting.Id == meetingId)
-                .Select(a => a.IsClosed)
-                .FirstOrDefault();
         }
 
         /// <summary>
