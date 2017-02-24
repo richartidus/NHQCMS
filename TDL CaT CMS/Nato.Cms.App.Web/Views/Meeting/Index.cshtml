@@ -8,11 +8,17 @@
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 
-<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    <p>
-        @Html.ActionLink("New...", "New", new { id = Model.GroupId })
-    </p>
+    <h2 class="inline-block">@ViewBag.Title</h2>
+
+    <div class="pull-right btn-toolbar">
+        <div class="btn-group">
+            @Html.ActionLink("New", "New", new { id = Model.GroupId }, new { @class = "btn btn-primary" })
+        </div>
+    </div>
+</div>
+
+<div class="row-fluid">
     <div>
         @{ Html.RenderPartial("_MeetingList", Model.Meetings); }
     </div>
