@@ -31,14 +31,7 @@
     {
         <tr>
             <td>
-                @if (item.MeetingState == MeetingStatus.Closed)
-                {
-                    @item.Number
-                }
-                else
-                {
-                    @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
-                }
+                @item.Number
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Start)
