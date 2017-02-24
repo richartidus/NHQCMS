@@ -28,7 +28,8 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupId = meeting.Group.Id,
                 Location = meeting.Location,
                 MeetingState = meeting.Status,
-                HasRecordOfMeeting = report.Any()
+                HasRecordOfMeeting = report.Any(),
+                MeetingDropDownModel = new MeetingDropDownViewModel(meeting)
             };
 
             return viewModel;

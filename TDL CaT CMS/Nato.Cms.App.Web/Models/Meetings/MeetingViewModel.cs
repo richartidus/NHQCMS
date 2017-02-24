@@ -106,5 +106,10 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// Gets or sets a value indicating whether the Meeting has a Record of Meeting.
         /// </summary>
         public bool HasRecordOfMeeting { get; set; }
+
+        /// <summary>
+        /// Gets or sets the model containing action drop-down options for the meeting list page.
+        /// </summary>
+        public MeetingDropDownViewModel MeetingDropDownModel { get; set; }
     }
 }

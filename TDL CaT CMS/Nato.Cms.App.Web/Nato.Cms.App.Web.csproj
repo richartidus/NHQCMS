@@ -357,6 +357,7 @@
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingDropDownViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\DeleteModal\DeleteAgendaActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemViewModel.cs" />
@@ -537,6 +538,7 @@
     <Content Include="Views\Report\_RecordAgendaItemPanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordAgendaItemModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordAgendaItemModal.cshtml" />
+    <Content Include="Views\Meeting\_MeetingDropDown.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
