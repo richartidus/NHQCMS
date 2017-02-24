@@ -1573,7 +1573,6 @@
     <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\Meeting\Index.cshtml" />
-    <Content Include="Views\Meeting\ManageMeeting.cshtml" />
     <Content Include="Views\Meeting\New.cshtml" />
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
