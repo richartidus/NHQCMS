@@ -114,6 +114,8 @@
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="Migrations\Seeders\ISeeder.cs" />
+    <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentReferenceMap.cs" />

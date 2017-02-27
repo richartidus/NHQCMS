@@ -2,8 +2,11 @@
 using System.Data.Entity.Migrations;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories.Migrations.Operation;
+using Nato.Cms.Domain.Repositories.Migrations.Seeders;
 
 namespace Nato.Cms.Domain.Repositories.Migrations
 {
@@ -66,6 +69,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 new FileType("Compressed Archive", "zip", "application/x-zip-compressed"));
 
             UpdateUnsetCommentPositions(context);
+
+            // Seed null MeetingRaisedAt values on BaseAgendaItemElements.
+            new SetNullMeetingRaisedAtSeeder<BaseAction>(context).Seed();
+            new SetNullMeetingRaisedAtSeeder<BaseActionItem>(context).Seed();
+            new SetNullMeetingRaisedAtSeeder<BaseReference>(context).Seed();
         }
 
         /// <summary>
