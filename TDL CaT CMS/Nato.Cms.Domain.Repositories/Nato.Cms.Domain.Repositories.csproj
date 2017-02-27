@@ -105,6 +105,10 @@
     <Compile Include="Migrations\201701201537014_RenameSilentProcedure.Designer.cs">
       <DependentUpon>201701201537014_RenameSilentProcedure.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.cs" />
+    <Compile Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.Designer.cs">
+      <DependentUpon>201702271513109_AddMeetingRaisedAtToAgendaElements.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -228,6 +232,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201701201537014_RenameSilentProcedure.resx">
       <DependentUpon>201701201537014_RenameSilentProcedure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.resx">
+      <DependentUpon>201702271513109_AddMeetingRaisedAtToAgendaElements.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

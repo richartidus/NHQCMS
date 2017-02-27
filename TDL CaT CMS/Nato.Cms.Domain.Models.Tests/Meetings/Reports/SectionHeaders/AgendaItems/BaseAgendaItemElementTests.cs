@@ -17,12 +17,12 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// element is not carried over.
         /// </summary>
         [TestMethod]
-        public void GetMeetingRaisedAt_NotCarriedOver_ReturnsCurrentMeeting()
+        public void MeetingRaisedAt_NotCarriedOver_ReturnsCurrentMeeting()
         {
             var baseElement = GetDerivedBaseAgendaItemElement();
             var expectedMeeting = baseElement.Meeting;
 
-            Assert.AreEqual(expectedMeeting, baseElement.GetMeetingRaisedAt());
+            Assert.AreEqual(expectedMeeting, baseElement.MeetingRaisedAt);
         }
 
         /// <summary>

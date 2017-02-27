@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             _recordActionItem.RecordAgendaItem = recordAgendaItemRaisedAgainst;
             _recordActionItem.RecordAction = recordActionRaisedAgainst;
             _recordActionItem.Number = recordAgendaItemRaisedAgainst.RecordSectionHeader.Record.GetNextRecordActionItemNumber(
-                _recordActionItem.GetMeetingRaisedAt());
+                _recordActionItem.MeetingRaisedAt);
 
             // Add comment to record action for establishing action item.
             recordActionRaisedAgainst.Comments.Add(new RecordActionComment { RecordActionItem = _recordActionItem, RecordActionItemState = AgendaItemElementState.Open });
