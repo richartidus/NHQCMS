@@ -10,30 +10,25 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
     /// <see cref="BaseAgendaItemElement{T}.MeetingRaisedAt"/>.
     /// </summary>
     /// <typeparam name="T">Type of <see cref="BaseAgendaItemElement{T}"/> to seed.</typeparam>
-    internal class SetNullMeetingRaisedAtSeeder<T> : ISeeder
+    internal class SetNullMeetingRaisedAtSeeder<T> : BaseSeeder
         where T : BaseAgendaItemElement<T>
     {
-        /// <summary>
-        /// Context to seed.
-        /// </summary>
-        private readonly DbContext _dbContext;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="SetNullMeetingRaisedAtSeeder{T}"/> class.
         /// </summary>
         /// <param name="dbContext">Context to seed.</param>
         public SetNullMeetingRaisedAtSeeder(DbContext dbContext)
+            : base(dbContext)
         {
-            _dbContext = dbContext;
         }
 
         /// <summary>
         /// Perform the seed actions of the seeder.
         /// </summary>
-        public void Seed()
+        public override void Seed()
         {
             // Find elements with a null MeetingRaisedAt property.
-            var elementsWithNullMeetingRaisedAt = _dbContext
+            var elementsWithNullMeetingRaisedAt = DbContext
                 .Set<T>()
                 .Where(baseAction => baseAction.MeetingRaisedAt == null)
                 .ToList();
@@ -45,7 +40,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             }
 
             // Commit the changes to the database.
-            _dbContext.SaveChanges();
+            DbContext.SaveChanges();
         }
 
         /// <summary>
