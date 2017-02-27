@@ -35,7 +35,7 @@
         /// <summary>
         /// Gets or sets the <see cref="Meeting"/> the item was initially raised at.
         /// </summary>
-        public Meeting MeetingRaisedAt { get; set; }
+        public virtual Meeting MeetingRaisedAt { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="BaseAgendaItemElement{T}"/> that this item carried over.
