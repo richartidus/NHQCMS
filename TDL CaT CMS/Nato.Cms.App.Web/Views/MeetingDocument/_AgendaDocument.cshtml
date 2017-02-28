@@ -1,11 +1,35 @@
 ﻿@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
-@model Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda.AgendaPreviewViewModel
+@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
+@model AgendaPreviewViewModel
 
 @helper WriteActionItemLink(AgendaActionItemPreviewViewModel agendaActionItem)
 {
     var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{agendaActionItem.FormattedNumber}\">{agendaActionItem.FormattedNumber}</a>";
 
     <span>@Html.Raw($"{Model.GroupName} Action Item {actionItemLink}")</span>
+}
+
+@helper WriteReportStyleClasses(ReportStyle styles)
+{
+    var cssClasses = "";
+    if (styles.HasFlag(ReportStyle.Discussed))
+    {
+        cssClasses += " discussed";
+    }
+    if (styles.HasFlag(ReportStyle.Closed))
+    {
+        cssClasses += " deleted";
+    }
+    if (styles.HasFlag(ReportStyle.Bold))
+    {
+        cssClasses += " bold";
+    }
+    if (styles.HasFlag(ReportStyle.Revisited))
+    {
+        cssClasses += " revisited";
+    }
+
+    @cssClasses
 }
 
 <div id="meeting-document" class="agenda">
@@ -36,13 +60,7 @@
                 <ol class="references" type="a">
                     @foreach (var agendaReference in agendaAgendaItem.References.OrderBy(agendaReference => agendaReference.Position))
                     {
-                        var referenceClasses = "";
-                        if (agendaReference.InitialRaising)
-                        {
-                            referenceClasses += " bold";
-                        }
-
-                        <li class="@referenceClasses">
+                        <li class="@WriteReportStyleClasses(agendaReference.Styles)">
                             @Html.ActionLink(agendaReference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = agendaReference.RevisionId, original = false }, null)
                         </li>
                     }

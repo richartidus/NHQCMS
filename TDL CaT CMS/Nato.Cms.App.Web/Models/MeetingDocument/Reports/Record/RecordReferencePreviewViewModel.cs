@@ -16,12 +16,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         public RecordReferencePreviewViewModel(RecordReference recordReference)
             : base(recordReference)
         {
-            Closed = recordReference.State == AgendaItemElementState.Closed;
+            if (recordReference.State == AgendaItemElementState.Closed)
+            {
+                Styles |= ReportStyle.Discussed;
+            }
         }
-
-        /// <summary>
-        /// Gets a value indicating whether the item is closed.
-        /// </summary>
-        public bool Closed { get; }
     }
 }

@@ -7,6 +7,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     /// </summary>
     /// <typeparam name="TReference">Type of reference the view model represents.</typeparam>
     public abstract class BaseReferencePreviewViewModel<TReference>
+        : IStyleableReportElement
         where TReference : BaseReference
     {
         /// <summary>
@@ -16,20 +17,19 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         protected BaseReferencePreviewViewModel(TReference reference)
         {
             Position = reference.Position;
-            InitialRaising = reference.IsInitialRaising;
             RevisionDocumentNumber = reference.Revision.DocumentNumberForRevision;
             RevisionId = reference.Revision.Id;
+
+            if (reference.IsInitialRaising)
+            {
+                Styles |= ReportStyle.Bold;
+            }
         }
 
         /// <summary>
         /// Gets the position of the item.
         /// </summary>
         public int Position { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether this is the initial raising of the item.
-        /// </summary>
-        public bool InitialRaising { get; }
 
         /// <summary>
         /// Gets the document number of the revision being referenced.
@@ -40,5 +40,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// Gets the ID of the revision being referenced.
         /// </summary>
         public int RevisionId { get; }
+
+        /// <summary>
+        /// Gets or sets the styles to apply to the element.
+        /// </summary>
+        public ReportStyle Styles { get; protected set; }
     }
 }

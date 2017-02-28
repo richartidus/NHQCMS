@@ -1,13 +1,10 @@
-﻿@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
+﻿@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
+@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
 @model Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record.RecordPreviewViewModel
 
 @functions
 {
     int _globalCommentCount = 1;
-    const string DiscussedCssClass = "discussed";
-    const string DeletedCssClass = "deleted";
-    const string BoldCssClass = "bold";
-    const string RevisitedCssClass = "revisited";
 }
 
 @helper WriteActionItemLink(RecordActionItemPreviewViewModel recordActionItem)
@@ -15,6 +12,29 @@
     var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{recordActionItem.FormattedNumber}\">{recordActionItem.FormattedNumber}</a>";
 
     <span>@Html.Raw($"{Model.GroupName} Action Item {actionItemLink}")</span>
+}
+
+@helper WriteReportStyleClasses(ReportStyle styles)
+{
+    var cssClasses = "";
+    if (styles.HasFlag(ReportStyle.Discussed))
+    {
+        cssClasses += " discussed";
+    }
+    if (styles.HasFlag(ReportStyle.Closed))
+    {
+        cssClasses += " deleted";
+    }
+    if (styles.HasFlag(ReportStyle.Bold))
+    {
+        cssClasses += " bold";
+    }
+    if (styles.HasFlag(ReportStyle.Revisited))
+    {
+        cssClasses += " revisited";
+    }
+    
+    @cssClasses
 }
 
 @helper WriteCommentIndexIndent()
@@ -32,34 +52,14 @@
 
     @foreach (var recordSectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
     {
-        var sectionHeaderClasses = "";
-        if (recordSectionHeader.AllDiscussed)
-        {
-            sectionHeaderClasses += $" {DiscussedCssClass}";
-        }
-        if (recordSectionHeader.Closed)
-        {
-            sectionHeaderClasses += $" {DeletedCssClass}";
-        }
-
-        <h2 class="@sectionHeaderClasses">
+        <h2 class="@WriteReportStyleClasses(recordSectionHeader.Styles)">
             <span class="indent">@recordSectionHeader.Position</span>
             @recordSectionHeader.Name
         </h2>
 
         foreach (var recordAgendaItem in recordSectionHeader.AgendaItems.OrderBy(a => a.Position))
         {
-            var agendaItemClasses = "";
-            if (recordAgendaItem.AllDiscussed)
-            {
-                agendaItemClasses += $" {DiscussedCssClass}";
-            }
-            if (recordAgendaItem.Closed)
-            {
-                agendaItemClasses += $" {DeletedCssClass}";
-            }
-
-            <h3 class="@agendaItemClasses">
+            <h3 class="@WriteReportStyleClasses(recordAgendaItem.Styles)">
                 <span class="indent">@recordSectionHeader.Position.@recordAgendaItem.Position</span>
                 @recordAgendaItem.Name
             </h3>
@@ -70,17 +70,7 @@
                 <ol class="references" type="a">
                     @foreach (var recordReference in recordAgendaItem.References.OrderBy(recordReference => recordReference.Position))
                     {
-                        var referenceClasses = "";
-                        if (recordReference.Closed)
-                        {
-                            referenceClasses += $" {DiscussedCssClass}";
-                        }
-                        if (recordReference.InitialRaising)
-                        {
-                            referenceClasses += $" {BoldCssClass}";
-                        }
-
-                        <li class="@referenceClasses">
+                        <li class="@WriteReportStyleClasses(recordReference.Styles)">
                             @Html.ActionLink(recordReference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = recordReference.RevisionId, original = false }, null)
                         </li>
                     }
@@ -93,29 +83,15 @@
                 <ol class="actions" type="a">
                     @foreach (var recordAction in recordAgendaItem.Actions.OrderBy(recordAction => recordAction.Position))
                     {
-                        var actionClasses = BoldCssClass;
-                        if (recordAction.Discussed)
-                        {
-                            actionClasses += $" {DiscussedCssClass}";
-                        }
-                        if (recordAction.ToBeRevisited)
-                        {
-                            actionClasses += $" {RevisitedCssClass}";
-                        }
-                        if (recordAction.Closed)
-                        {
-                            actionClasses += $" {DeletedCssClass}";
-                        }
-
                         if (recordAction.ActionItem == null)
                         {
-                            <li class="@actionClasses">
+                            <li class="@WriteReportStyleClasses(recordAction.Styles)">
                                 @recordAction.Description
                             </li>
                         }
                         else
                         {
-                            <li id="@recordAction.ActionItem.FormattedNumber" class="@actionClasses">
+                            <li id="@recordAction.ActionItem.FormattedNumber" class="@WriteReportStyleClasses(recordAction.Styles)">
                                 Note the status of @WriteActionItemLink(recordAction.ActionItem)
 
                                 <p>

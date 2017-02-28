@@ -367,6 +367,8 @@
     <Compile Include="Models\MeetingDocument\Reports\Base\BaseActionItemPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Base\BaseActionPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Base\BaseReferencePreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IStyleableReportElement.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\ReportStyle.cs" />
     <Compile Include="Models\Meetings\MeetingDropDownViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Record\RecordActionItemPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Record\RecordActionPreviewViewModel.cs" />

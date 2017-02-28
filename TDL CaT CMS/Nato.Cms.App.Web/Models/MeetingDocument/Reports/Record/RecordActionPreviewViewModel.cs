@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
     /// <summary>
     /// View model for <see cref="RecordAction"/>s shown in a <see cref="Record"/> preview.
     /// </summary>
-    public class RecordActionPreviewViewModel : BaseActionPreviewViewModel<RecordAction>
+    public class RecordActionPreviewViewModel : BaseActionPreviewViewModel<RecordAction>, IStyleableReportElement
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordActionPreviewViewModel"/> class.
@@ -19,9 +19,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         public RecordActionPreviewViewModel(RecordAction recordAction)
             : base(recordAction)
         {
-            Closed = recordAction.State == AgendaItemElementState.Closed;
-            ToBeRevisited = recordAction.Status == DiscussionStatus.ToBeRevisited;
-            Discussed = recordAction.Discussed;
             Retained =
                 recordAction.Discussed &&
                 recordAction.RecordActionItem != null &&
@@ -33,23 +30,24 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
             }
 
             Comments = recordAction.Comments.Select(comment => new RecordActionCommentPreviewViewModel(comment));
+
+            Styles |= ReportStyle.Bold;
+            if (recordAction.State == AgendaItemElementState.Closed)
+            {
+                Styles |= ReportStyle.Closed;
+            }
+
+            if (recordAction.Status == DiscussionStatus.ToBeRevisited)
+            {
+                Styles |= ReportStyle.Revisited;
+            }
+
+            if (recordAction.Discussed)
+            {
+                Styles |= ReportStyle.Discussed;
+            }
         }
 
-        /// <summary>
-        /// Gets a value indicating whether the action is closed.
-        /// </summary>
-        public bool Closed { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether the action is to be revisited.
-        /// </summary>
-        public bool ToBeRevisited { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether the action has been discussed.
-        /// </summary>
-        public bool Discussed { get; }
-        
         /// <summary>
         /// Gets a value indicating whether the action is retained.
         /// </summary>
@@ -64,5 +62,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// Gets the details of comments associated with the action.
         /// </summary>
         public IEnumerable<RecordActionCommentPreviewViewModel> Comments { get; }
+
+        /// <summary>
+        /// Gets the styles to apply to the element.
+        /// </summary>
+        public ReportStyle Styles { get; }
     }
 }
