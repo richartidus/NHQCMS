@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -23,6 +22,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingDocumentController : CmsController
     {
         /// <summary>
+        /// Service to use when working with <see cref="Agenda"/> entities.
+        /// </summary>
+        private readonly AgendaService _agendaService;
+
+        /// <summary>
         /// Service to use when working with <see cref="Record"/> entities.
         /// </summary>
         private readonly RecordService _recordService;
@@ -35,6 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _agendaService = new AgendaService(unitOfWork);
             _recordService = new RecordService(unitOfWork);
         }
 
@@ -113,8 +118,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetAgendaPartial(int id)
         {
-            var agenda = GetRepository<Agenda>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_AgendaDocument", new AgendaPreviewViewModel(agenda));
+            var viewModel = new AgendaPreviewViewModel(_agendaService.GetEagerLoadedForPreview(id));
+            return PartialView("_AgendaDocument", viewModel);
         }
 
         /// <summary>
