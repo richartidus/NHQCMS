@@ -2,7 +2,7 @@
 using System.Linq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 
-namespace Nato.Cms.App.Web.Models.MeetingDocument.Agenda
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
 {
     /// <summary>
     /// View model for <see cref="AgendaSectionHeader"/>s shown in an <see cref="Agenda"/> preview.

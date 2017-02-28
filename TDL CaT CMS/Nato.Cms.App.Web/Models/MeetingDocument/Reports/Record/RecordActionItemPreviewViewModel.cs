@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
 {
     /// <summary>
     /// View model for <see cref="RecordActionItem"/>s shown in a <see cref="Record"/> preview.

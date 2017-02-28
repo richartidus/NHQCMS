@@ -3,23 +3,23 @@ using System.Linq;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
 {
     /// <summary>
-    /// View model for previewing a <see cref="Record"/>.
+    /// View model for previewing an <see cref="Agenda"/>.
     /// </summary>
-    public class RecordPreviewViewModel
+    public class AgendaPreviewViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="RecordPreviewViewModel"/> class.
+        /// Initializes a new instance of the <see cref="AgendaPreviewViewModel"/> class.
         /// </summary>
-        /// <param name="record"><see cref="Record"/> to represent.</param>
-        public RecordPreviewViewModel(Domain.Models.Meetings.Reports.Record record)
+        /// <param name="agenda"><see cref="Record"/> to represent.</param>
+        public AgendaPreviewViewModel(Domain.Models.Meetings.Reports.Agenda agenda)
         {
-            MeetingId = record.Meeting.Id;
-            GroupName = record.Meeting.Group.Name;
-            HeadingLines = GetHeadingLines(record.Meeting);
-            SectionHeaders = record.RecordSectionHeaders.Select(sectionHeader => new RecordSectionHeaderPreviewViewModel(sectionHeader));
+            MeetingId = agenda.Meeting.Id;
+            GroupName = agenda.Meeting.Group.Name;
+            HeadingLines = GetHeadingLines(agenda.Meeting);
+            SectionHeaders = agenda.AgendaSectionHeaders.Select(sectionHeader => new AgendaSectionHeaderPreviewViewModel(sectionHeader));
         }
 
         /// <summary>
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets headers associated with the record.
         /// </summary>
-        public IEnumerable<RecordSectionHeaderPreviewViewModel> SectionHeaders { get; }
+        public IEnumerable<AgendaSectionHeaderPreviewViewModel> SectionHeaders { get; }
 
         /// <summary>
         /// Gets the formatted heading for a record.
@@ -84,9 +84,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         {
             return new[]
             {
-                $"Record of the {NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting",
-                $"Held at {meeting.Location}",
-                $"{DateTimeExtensions.FormattedDateRange(meeting.Start, meeting.End)}"
+                $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting Agenda"
             };
         }
     }

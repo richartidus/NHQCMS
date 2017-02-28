@@ -1,7 +1,7 @@
 ﻿using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
-namespace Nato.Cms.App.Web.Models.MeetingDocument.Agenda
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
 {
     /// <summary>
     /// View model for <see cref="AgendaReference"/>s shown in an <see cref="Agenda"/> preview.
