@@ -10,7 +10,7 @@
     const string RevisitedCssClass = "revisited";
 }
 
-@helper WriteActionItemLink(ActionItemPreviewViewModel recordActionItem)
+@helper WriteActionItemLink(RecordActionItemPreviewViewModel recordActionItem)
 {
     var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{recordActionItem.FormattedNumber}\">{recordActionItem.FormattedNumber}</a>";
 
@@ -23,178 +23,168 @@
 }
 
 <div id="meeting-document" class="record">
-
-    @if (Model == null)
-    {
-        <div class="alert alert-danger" role="alert">
-            <strong>There is no Record of Meeting for the selected meeting.</strong>
-        </div>
-    }
-    else
-    {
-        <div class="title">
-            @foreach (var headingLine in Model.HeadingLines)
-            {
-                <h1>@headingLine</h1>
-            }
-        </div>
-
-        foreach (var recordSectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
+    <div class="title">
+        @foreach (var headingLine in Model.HeadingLines)
         {
-            var sectionHeaderClasses = "";
-            if (recordSectionHeader.AllDiscussed)
+            <h1>@headingLine</h1>
+        }
+    </div>
+
+    @foreach (var recordSectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
+    {
+        var sectionHeaderClasses = "";
+        if (recordSectionHeader.AllDiscussed)
+        {
+            sectionHeaderClasses += $" {DiscussedCssClass}";
+        }
+        if (recordSectionHeader.Closed)
+        {
+            sectionHeaderClasses += $" {DeletedCssClass}";
+        }
+
+        <h2 class="@sectionHeaderClasses">
+            <span class="indent">@recordSectionHeader.Position</span>
+            @recordSectionHeader.Name
+        </h2>
+
+        foreach (var recordAgendaItem in recordSectionHeader.AgendaItems.OrderBy(a => a.Position))
+        {
+            var agendaItemClasses = "";
+            if (recordAgendaItem.AllDiscussed)
             {
-                sectionHeaderClasses += $" {DiscussedCssClass}";
+                agendaItemClasses += $" {DiscussedCssClass}";
             }
-            if (recordSectionHeader.Closed)
+            if (recordAgendaItem.Closed)
             {
-                sectionHeaderClasses += $" {DeletedCssClass}";
+                agendaItemClasses += $" {DeletedCssClass}";
             }
 
-            <h2 class="@sectionHeaderClasses">
-                <span class="indent">@recordSectionHeader.Position</span>
-                @recordSectionHeader.Name
-            </h2>
+            <h3 class="@agendaItemClasses">
+                <span class="indent">@recordSectionHeader.Position.@recordAgendaItem.Position</span>
+                @recordAgendaItem.Name
+            </h3>
 
-            foreach (var recordAgendaItem in recordSectionHeader.AgendaItems.OrderBy(a => a.Position))
+            if (recordAgendaItem.References.Any())
             {
-                var agendaItemClasses = "";
-                if (recordAgendaItem.AllDiscussed)
-                {
-                    agendaItemClasses += $" {DiscussedCssClass}";
-                }
-                if (recordAgendaItem.Closed)
-                {
-                    agendaItemClasses += $" {DeletedCssClass}";
-                }
-
-                <h3 class="@agendaItemClasses">
-                    <span class="indent">@recordSectionHeader.Position.@recordAgendaItem.Position</span>
-                    @recordAgendaItem.Name
-                </h3>
-
-                if (recordAgendaItem.References.Any())
-                {
-                    <h4>References:</h4>
-                    <ol class="references" type="a">
-                        @foreach (var recordReference in recordAgendaItem.References.OrderBy(recordReference => recordReference.Position))
+                <h4>References:</h4>
+                <ol class="references" type="a">
+                    @foreach (var recordReference in recordAgendaItem.References.OrderBy(recordReference => recordReference.Position))
+                    {
+                        var referenceClasses = "";
+                        if (recordReference.Closed)
                         {
-                            var referenceClasses = "";
-                            if (recordReference.Closed)
-                            {
-                                referenceClasses += $" {DiscussedCssClass}";
-                            }
-                            if (recordReference.InitialRaising)
-                            {
-                                referenceClasses += $" {BoldCssClass}";
-                            }
+                            referenceClasses += $" {DiscussedCssClass}";
+                        }
+                        if (recordReference.InitialRaising)
+                        {
+                            referenceClasses += $" {BoldCssClass}";
+                        }
 
-                            <li class="@referenceClasses">
-                                @Html.ActionLink(recordReference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = recordReference.RevisionId, original = false }, null)
+                        <li class="@referenceClasses">
+                            @Html.ActionLink(recordReference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = recordReference.RevisionId, original = false }, null)
+                        </li>
+                    }
+                </ol>
+            }
+
+            if (recordAgendaItem.Actions.Any())
+            {
+                <h4>Actions:</h4>
+                <ol class="actions" type="a">
+                    @foreach (var recordAction in recordAgendaItem.Actions.OrderBy(recordAction => recordAction.Position))
+                    {
+                        var actionClasses = BoldCssClass;
+                        if (recordAction.Discussed)
+                        {
+                            actionClasses += $" {DiscussedCssClass}";
+                        }
+                        if (recordAction.ToBeRevisited)
+                        {
+                            actionClasses += $" {RevisitedCssClass}";
+                        }
+                        if (recordAction.Closed)
+                        {
+                            actionClasses += $" {DeletedCssClass}";
+                        }
+
+                        if (recordAction.ActionItem == null)
+                        {
+                            <li class="@actionClasses">
+                                @recordAction.Description
                             </li>
                         }
-                    </ol>
-                }
-
-                if (recordAgendaItem.Actions.Any())
-                {
-                    <h4>Actions:</h4>
-                    <ol class="actions" type="a">
-                        @foreach (var recordAction in recordAgendaItem.Actions.OrderBy(recordAction => recordAction.Position))
+                        else
                         {
-                            var actionClasses = BoldCssClass;
-                            if (recordAction.Discussed)
-                            {
-                                actionClasses += $" {DiscussedCssClass}";
-                            }
-                            if (recordAction.ToBeRevisited)
-                            {
-                                actionClasses += $" {RevisitedCssClass}";
-                            }
-                            if (recordAction.Closed)
-                            {
-                                actionClasses += $" {DeletedCssClass}";
-                            }
+                            <li id="@recordAction.ActionItem.FormattedNumber" class="@actionClasses">
+                                Note the status of @WriteActionItemLink(recordAction.ActionItem)
 
-                            if (recordAction.ActionItem == null)
+                                <p>
+                                    <span class="indent">&nbsp;</span>@recordAction.ActionItem.Description
+                                    <br />
+                                    <span class="indent">&nbsp;</span>- <span>@recordAction.ActionItem.Actionees</span>
+                                    <br />
+                                    <span class="indent">&nbsp;</span>- @recordAction.ActionItem.Deadline
+                                </p>
+                            </li>
+                        }
+
+                        // Has the action been discussed and has an associated to action item that is still open? If so then this action item is being retained.
+                        var actionItemRetained = recordAction.Discussed && recordAction.ActionItem != null && recordAction.ActionItem.Open;
+
+                        // Do we have any comments, or has the action been discussed, is associated to action item, and it is still open after being discussed.
+                        if (recordAction.Comments.Any() || actionItemRetained)
+                        {
+                            <p>The @Model.GroupName:</p>
+
+                            foreach (var actionComment in recordAction.Comments.OrderBy(comment => comment.Position))
                             {
-                                <li class="@actionClasses">
-                                    @recordAction.Description
-                                </li>
-                            }
-                            else
-                            {
-                                <li id="@recordAction.ActionItem.FormattedNumber" class="@actionClasses">
-                                    Note the status of @WriteActionItemLink(recordAction.ActionItem)
-
-                                    <p>
-                                        <span class="indent">&nbsp;</span>@recordAction.ActionItem.Description
-                                        <br />
-                                        <span class="indent">&nbsp;</span>- <span>@recordAction.ActionItem.Actionees</span>
-                                        <br />
-                                        <span class="indent">&nbsp;</span>- @recordAction.ActionItem.Deadline
-                                    </p>
-                                </li>
-                            }
-
-                            // Has the action been discussed and has an associated to action item that is still open? If so then this action item is being retained.
-                            var actionItemRetained = recordAction.Discussed && recordAction.ActionItem != null && recordAction.ActionItem.Open;
-
-                            // Do we have any comments, or has the action been discussed, is associated to action item, and it is still open after being discussed.
-                            if (recordAction.Comments.Any() || actionItemRetained)
-                            {
-                                <p>The @Model.GroupName:</p>
-
-                                foreach (var actionComment in recordAction.Comments.OrderBy(comment => comment.Position))
+                                // Is the comment related to an action item?
+                                if (actionComment.ActionItem != null)
                                 {
-                                    // Is the comment related to an action item?
-                                    if (actionComment.ActionItem != null)
+                                    // Generate pre and post fixes for the action item title.
+                                    var isNewActionItem = actionComment.ActionItem.Open && actionComment.ActionItem.InitialRaising;
+                                    var actionItemPrefix = isNewActionItem ? "new " : "";
+                                    var actionItemStatus = "CLOSED";
+                                    if (actionComment.ActionItem.Open)
                                     {
-                                        // Generate pre and post fixes for the action item title.
-                                        var isNewActionItem = actionComment.ActionItem.Open && actionComment.ActionItem.InitialRaising;
-                                        var actionItemPrefix = isNewActionItem ? "new " : "";
-                                        var actionItemStatus = "CLOSED";
-                                        if (actionComment.ActionItem.Open)
-                                        {
-                                            actionItemStatus = isNewActionItem ? "ESTABLISHED" : "REOPENED";
-                                        }
-
-                                        <p id="@actionComment.ActionItem.FormattedNumber">
-                                            @WriteCommentIndexIndent()
-                                            <span>agreed <b>@actionItemPrefix @WriteActionItemLink(actionComment.ActionItem)</b> to be <b>@actionItemStatus</b></span>
-                                        </p>
-
-                                        if (isNewActionItem)
-                                        {
-                                            <p>
-                                                <span class="indent">&nbsp;</span>@actionComment.ActionItem.Description
-                                                <br />
-                                                <span class="indent">&nbsp;</span>- @actionComment.ActionItem.Actionees
-                                                <br />
-                                                <span class="indent">&nbsp;</span>- @actionComment.ActionItem.Deadline
-                                            </p>
-                                        }
+                                        actionItemStatus = isNewActionItem ? "ESTABLISHED" : "REOPENED";
                                     }
-                                    else
+
+                                    <p id="@actionComment.ActionItem.FormattedNumber">
+                                        @WriteCommentIndexIndent()
+                                        <span>agreed <b>@actionItemPrefix @WriteActionItemLink(actionComment.ActionItem)</b> to be <b>@actionItemStatus</b></span>
+                                    </p>
+
+                                    if (isNewActionItem)
                                     {
                                         <p>
-                                            @WriteCommentIndexIndent()
-                                            @actionComment.Comment
+                                            <span class="indent">&nbsp;</span>@actionComment.ActionItem.Description
+                                            <br />
+                                            <span class="indent">&nbsp;</span>- @actionComment.ActionItem.Actionees
+                                            <br />
+                                            <span class="indent">&nbsp;</span>- @actionComment.ActionItem.Deadline
                                         </p>
                                     }
                                 }
-
-                                if (actionItemRetained)
+                                else
                                 {
                                     <p>
                                         @WriteCommentIndexIndent()
-                                        <span>agreed <b>@WriteActionItemLink(recordAction.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @recordAction.ActionItem.Deadline</span>
+                                        @actionComment.Comment
                                     </p>
                                 }
                             }
+
+                            if (actionItemRetained)
+                            {
+                                <p>
+                                    @WriteCommentIndexIndent()
+                                    <span>agreed <b>@WriteActionItemLink(recordAction.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @recordAction.ActionItem.Deadline</span>
+                                </p>
+                            }
                         }
-                    </ol>
-                }
+                    }
+                </ol>
             }
         }
     }
