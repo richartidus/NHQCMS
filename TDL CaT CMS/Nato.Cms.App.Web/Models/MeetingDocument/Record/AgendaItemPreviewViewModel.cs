@@ -19,8 +19,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
             Name = agendaItem.Name;
             AllDiscussed = agendaItem.AllDiscussed;
             Closed = agendaItem.State == AgendaItemElementState.Closed;
-            References = agendaItem.RecordReferences.Select(reference => new ReferencePreviewViewModel(reference));
-            Actions = agendaItem.RecordActions.Select(action => new ActionPreviewViewModel(action));
+            References = agendaItem.RecordReferences.Select(reference => new RecordReferencePreviewViewModel(reference));
+            Actions = agendaItem.RecordActions.Select(action => new RecordActionPreviewViewModel(action));
         }
 
         /// <summary>
@@ -46,12 +46,12 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets the details of references associated with the item.
         /// </summary>
-        public IEnumerable<ReferencePreviewViewModel> References { get; }
+        public IEnumerable<RecordReferencePreviewViewModel> References { get; }
 
         /// <summary>
         /// Gets the details of actions associated with the item.
         /// </summary>
-        public IEnumerable<ActionPreviewViewModel> Actions { get; }
+        public IEnumerable<RecordActionPreviewViewModel> Actions { get; }
 
     }
 }

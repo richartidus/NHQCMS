@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -9,37 +10,26 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
     /// <summary>
     /// View model for <see cref="RecordAction"/>s shown in a <see cref="Record"/> preview.
     /// </summary>
-    public class ActionPreviewViewModel
+    public class RecordActionPreviewViewModel : BaseActionPreviewViewModel<RecordAction>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ActionPreviewViewModel"/> class.
+        /// Initializes a new instance of the <see cref="RecordActionPreviewViewModel"/> class.
         /// </summary>
-        /// <param name="action"><see cref="RecordAction"/> to represent.</param>
-        public ActionPreviewViewModel(RecordAction action)
+        /// <param name="recordAction"><see cref="RecordAction"/> to represent.</param>
+        public RecordActionPreviewViewModel(RecordAction recordAction)
+            : base(recordAction)
         {
-            Position = action.Position;
-            Description = action.Description;
-            Closed = action.State == AgendaItemElementState.Closed;
-            ToBeRevisited = action.Status == DiscussionStatus.ToBeRevisited;
-            Discussed = action.Discussed;
+            Closed = recordAction.State == AgendaItemElementState.Closed;
+            ToBeRevisited = recordAction.Status == DiscussionStatus.ToBeRevisited;
+            Discussed = recordAction.Discussed;
 
-            if (action.RecordActionItem != null)
+            if (recordAction.RecordActionItem != null)
             {
-                ActionItem = new ActionItemPreviewViewModel(action.RecordActionItem);
+                ActionItem = new RecordActionItemPreviewViewModel(recordAction.RecordActionItem);
             }
 
-            Comments = action.Comments.Select(comment => new ActionCommentPreviewViewModel(comment));
+            Comments = recordAction.Comments.Select(comment => new ActionCommentPreviewViewModel(comment));
         }
-
-        /// <summary>
-        /// Gets the position of the action.
-        /// </summary>
-        public int Position { get; }
-
-        /// <summary>
-        /// Gets the description of the action.
-        /// </summary>
-        public string Description { get; }
 
         /// <summary>
         /// Gets a value indicating whether the action is closed.
@@ -59,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets the details of the <see cref="RecordActionItem"/> associated with the action.
         /// </summary>
-        public ActionItemPreviewViewModel ActionItem { get; }
+        public RecordActionItemPreviewViewModel ActionItem { get; }
 
         /// <summary>
         /// Gets the details of comments associated with the action.

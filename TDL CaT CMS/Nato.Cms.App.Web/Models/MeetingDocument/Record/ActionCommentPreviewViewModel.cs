@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
 
             if (comment.RecordActionItem != null)
             {
-                ActionItem = new ActionItemPreviewViewModel(comment.RecordActionItem);
+                ActionItem = new RecordActionItemPreviewViewModel(comment.RecordActionItem);
             }
         }
 
@@ -35,6 +35,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets the details of the associated item with the comment.
         /// </summary>
-        public ActionItemPreviewViewModel ActionItem { get; }
+        public RecordActionItemPreviewViewModel ActionItem { get; }
     }
 }

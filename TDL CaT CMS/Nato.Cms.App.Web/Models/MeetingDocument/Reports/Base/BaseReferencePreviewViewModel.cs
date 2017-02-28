@@ -1,22 +1,22 @@
-﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
-namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
 {
     /// <summary>
-    /// View model for <see cref="RecordReference"/>s shown in a <see cref="Record"/> preview.
+    /// Base view model for <see cref="BaseReference"/>s shown in a meeting report previews.
     /// </summary>
-    public class ReferencePreviewViewModel
+    /// <typeparam name="TReference">Type of reference the view model represents.</typeparam>
+    public abstract class BaseReferencePreviewViewModel<TReference>
+        where TReference : BaseReference
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReferencePreviewViewModel"/> class.
+        /// Initializes a new instance of the <see cref="BaseReferencePreviewViewModel{T}"/> class.
         /// </summary>
-        /// <param name="reference"><see cref="RecordReference"/> to represent.</param>
-        public ReferencePreviewViewModel(RecordReference reference)
+        /// <param name="reference"><see cref="BaseReference"/> to represent.</param>
+        protected BaseReferencePreviewViewModel(TReference reference)
         {
             Position = reference.Position;
             InitialRaising = reference.IsInitialRaising;
-            Closed = reference.State == AgendaItemElementState.Closed;
             RevisionDocumentNumber = reference.Revision.DocumentNumberForRevision;
             RevisionId = reference.Revision.Id;
         }
@@ -30,11 +30,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// Gets a value indicating whether this is the initial raising of the item.
         /// </summary>
         public bool InitialRaising { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether the item is closed.
-        /// </summary>
-        public bool Closed { get; }
 
         /// <summary>
         /// Gets the document number of the revision being referenced.
