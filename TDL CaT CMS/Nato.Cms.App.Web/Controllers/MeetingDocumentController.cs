@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MeetingDocument;
+using Nato.Cms.App.Web.Models.MeetingDocument.Agenda;
 using Nato.Cms.App.Web.Models.MeetingDocument.Record;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -113,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult GetAgendaPartial(int id)
         {
             var agenda = GetRepository<Agenda>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_AgendaDocument", agenda);
+            return PartialView("_AgendaDocument", new AgendaPreviewViewModel(agenda));
         }
 
         /// <summary>

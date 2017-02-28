@@ -1,121 +1,82 @@
-﻿@using System.Linq
-@using Nato.Cms.Common
-@using Nato.Cms.Domain.Models
-@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
-@model Nato.Cms.Domain.Models.Meetings.Reports.Agenda
+﻿@using Nato.Cms.App.Web.Models.MeetingDocument.Agenda
+@model AgendaPreviewViewModel
 
-@helper PopulateGroupHeader(Group group)
+@helper WriteActionItemLink(AgendaActionItemPreviewViewModel agendaActionItem)
 {
-    if (group.Parent != null)
-    {
-        @PopulateGroupHeader(group.Parent);
-    }
-    <h1>@(group.FullName ?? group.Name)</h1>
-}
+    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{agendaActionItem.FormattedNumber}\">{agendaActionItem.FormattedNumber}</a>";
 
-@helper WriteActionItemLink(AgendaActionItem agendaActionItem)
-{
-    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })}#{agendaActionItem.FormattedNumber}\">{agendaActionItem.FormattedNumber}</a>";
-
-    <span>@Html.Raw($"{Model.Meeting.Group.Name} Action Item {actionItemLink}")</span>
-}
-
-@helper WriteActionItemActionees(AgendaActionItem agendaActionItem)
-{
-    var actionees = "Nations and SCs";
-    if (agendaActionItem.IncludeAllActionees == false)
-    {
-        actionees = string.Join(", ", agendaActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
-    }
-
-    <span>@actionees</span>
+    <span>@Html.Raw($"{Model.GroupName} Action Item {actionItemLink}")</span>
 }
 
 <div id="meeting-document" class="agenda">
-
-    @if (Model == null)
-    {
-        <div class="alert alert-danger" role="alert">
-            <strong>There is no Agenda for the selected meeting.</strong>
-        </div>
-    }
-    else
-    {
-        <div class="title">
-            @PopulateGroupHeader(Model.Meeting.Group)
-            <h1>@NumberOrdinal.Ordinal(Model.Meeting.Number) @Model.Meeting.Group.Name Meeting Agenda</h1>
-        </div>
-
-        var agendaSectionHeaderCount = 0;
-        var agendaAgendaItemCount = 0;
-
-        foreach (var agendaSectionHeader in Model.AgendaSectionHeaders.OrderBy(s => s.Position))
+    <div class="title">
+        @foreach (var headingLine in Model.HeadingLines)
         {
-            agendaSectionHeaderCount++;
-            agendaAgendaItemCount = 0;
+            <h1>@headingLine</h1>
+        }
+    </div>
 
-            <h2>
-                <span class="indent">@agendaSectionHeaderCount</span>
-                @agendaSectionHeader.Name
-            </h2>
+    @foreach (var agendaSectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
+    {
+        <h2>
+            <span class="indent">@agendaSectionHeader.Position</span>
+            @agendaSectionHeader.Name
+        </h2>
 
-            foreach (var agendaAgendaItem in agendaSectionHeader.AgendaAgendaItems.OrderBy(a => a.Position))
+        foreach (var agendaAgendaItem in agendaSectionHeader.AgendaItems.OrderBy(a => a.Position))
+        {
+            <h3>
+                <span class="indent">@agendaSectionHeader.Position.@agendaAgendaItem.Position</span>
+                @agendaAgendaItem.Name
+            </h3>
+
+            if (agendaAgendaItem.References.Any())
             {
-                agendaAgendaItemCount++;
-
-                <h3>
-                    <span class="indent">@agendaSectionHeaderCount.@agendaAgendaItemCount</span>
-                    @agendaAgendaItem.Name
-                </h3>
-
-                if (agendaAgendaItem.AgendaReferences.Any())
-                {
-                    <h4>References:</h4>
-                    <ol class="references" type="a">
-                        @foreach (var agendaReference in agendaAgendaItem.AgendaReferences.OrderBy(agendaReference => agendaReference.Position))
+                <h4>References:</h4>
+                <ol class="references" type="a">
+                    @foreach (var agendaReference in agendaAgendaItem.References.OrderBy(agendaReference => agendaReference.Position))
+                    {
+                        var referenceClasses = "";
+                        if (agendaReference.InitialRaising)
                         {
-                            var referenceClasses = "";
-                            if (agendaReference.IsInitialRaising)
-                            {
-                                referenceClasses += " bold";
-                            }
+                            referenceClasses += " bold";
+                        }
 
-                            <li class="@referenceClasses">
-                                @Html.ActionLink(agendaReference.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = agendaReference.Revision.Id, original = false }, null)
+                        <li class="@referenceClasses">
+                            @Html.ActionLink(agendaReference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = agendaReference.RevisionId, original = false }, null)
+                        </li>
+                    }
+                </ol>
+            }
+
+            if (agendaAgendaItem.Actions.Any())
+            {
+                <h4>Actions:</h4>
+                <ol class="actions" type="a">
+                    @foreach (var agendaAction in agendaAgendaItem.Actions.OrderBy(agendaAction => agendaAction.Position))
+                    {
+                        if (agendaAction.AgendaActionItem == null)
+                        {
+                            <li>
+                                @agendaAction.Description
                             </li>
                         }
-                    </ol>
-                }
-
-                if (agendaAgendaItem.AgendaActions.Any())
-                {
-                    <h4>Actions:</h4>
-                    <ol class="actions" type="a">
-                        @foreach (var agendaAction in agendaAgendaItem.AgendaActions.OrderBy(agendaAction => agendaAction.Position))
+                        else
                         {
-                            if (agendaAction.AgendaActionItem == null)
-                            {
-                                <li>
-                                    @agendaAction.Description
-                                </li>
-                            }
-                            else
-                            {
-                                <li id="@agendaAction.AgendaActionItem.FormattedNumber">
-                                    Note the status of @WriteActionItemLink(agendaAction.AgendaActionItem)
+                            <li id="@agendaAction.AgendaActionItem.FormattedNumber">
+                                Note the status of @WriteActionItemLink(agendaAction.AgendaActionItem)
 
-                                    <p>
-                                        <span class="indent">&nbsp;</span>@agendaAction.AgendaActionItem.Description
-                                        <br />
-                                        <span class="indent">&nbsp;</span>- @WriteActionItemActionees(agendaAction.AgendaActionItem)
-                                        <br />
-                                        <span class="indent">&nbsp;</span>- @agendaAction.AgendaActionItem.Deadline.Date.ToString("dd-MMM-yyyy")
-                                    </p>
-                                </li>
-                            }
+                                <p>
+                                    <span class="indent">&nbsp;</span>@agendaAction.AgendaActionItem.Description
+                                    <br />
+                                    <span class="indent">&nbsp;</span>- @agendaAction.AgendaActionItem.Actionees
+                                    <br />
+                                    <span class="indent">&nbsp;</span>- @agendaAction.AgendaActionItem.Deadline
+                                </p>
+                            </li>
                         }
-                    </ol>
-                }
+                    }
+                </ol>
             }
         }
     }
