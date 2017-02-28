@@ -1,0 +1,57 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
+{
+    /// <summary>
+    /// View model for <see cref="RecordAgendaItem"/>s shown in a <see cref="Record"/> preview.
+    /// </summary>
+    public class AgendaItemPreviewViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AgendaItemPreviewViewModel"/> class.
+        /// </summary>
+        /// <param name="agendaItem"><see cref="RecordAgendaItem"/> to represent.</param>
+        public AgendaItemPreviewViewModel(RecordAgendaItem agendaItem)
+        {
+            Position = agendaItem.Position;
+            Name = agendaItem.Name;
+            AllDiscussed = agendaItem.AllDiscussed;
+            Closed = agendaItem.State == AgendaItemElementState.Closed;
+            References = agendaItem.RecordReferences.Select(reference => new ReferencePreviewViewModel(reference));
+            Actions = agendaItem.RecordActions.Select(action => new ActionPreviewViewModel(action));
+        }
+
+        /// <summary>
+        /// Gets the position of the item.
+        /// </summary>
+        public int Position { get; }
+
+        /// <summary>
+        /// Gets the name of the item.
+        /// </summary>
+        public string Name { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether all child items have been discussed.
+        /// </summary>
+        public bool AllDiscussed { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether the item is closed.
+        /// </summary>
+        public bool Closed { get; }
+
+        /// <summary>
+        /// Gets the details of references associated with the item.
+        /// </summary>
+        public IEnumerable<ReferencePreviewViewModel> References { get; }
+
+        /// <summary>
+        /// Gets the details of actions associated with the item.
+        /// </summary>
+        public IEnumerable<ActionPreviewViewModel> Actions { get; }
+
+    }
+}

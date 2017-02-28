@@ -358,6 +358,13 @@
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\ActionItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\ActionPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\AgendaItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\ActionCommentPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\RecordPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\ReferencePreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\SectionHeaderPreviewViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\RecordSectionHeaderPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderViewModel.cs" />

@@ -1,0 +1,40 @@
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+
+namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
+{
+    /// <summary>
+    /// View model for <see cref="RecordActionComment"/>s shown in a <see cref="Record"/> preview.
+    /// </summary>
+    public class ActionCommentPreviewViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ActionCommentPreviewViewModel"/> class.
+        /// </summary>
+        /// <param name="comment"><see cref="RecordActionComment"/> to represent.</param>
+        public ActionCommentPreviewViewModel(RecordActionComment comment)
+        {
+            Position = comment.Position;
+            Comment = comment.Comment;
+
+            if (comment.RecordActionItem != null)
+            {
+                ActionItem = new ActionItemPreviewViewModel(comment.RecordActionItem);
+            }
+        }
+
+        /// <summary>
+        /// Gets the position of the item.
+        /// </summary>
+        public int Position { get; }
+
+        /// <summary>
+        /// Gets the comment of the item.
+        /// </summary>
+        public string Comment { get; }
+
+        /// <summary>
+        /// Gets the details of the associated item with the comment.
+        /// </summary>
+        public ActionItemPreviewViewModel ActionItem { get; }
+    }
+}
