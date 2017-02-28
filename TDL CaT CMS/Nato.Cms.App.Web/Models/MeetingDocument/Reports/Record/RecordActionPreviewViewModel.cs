@@ -22,6 +22,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
             Closed = recordAction.State == AgendaItemElementState.Closed;
             ToBeRevisited = recordAction.Status == DiscussionStatus.ToBeRevisited;
             Discussed = recordAction.Discussed;
+            Retained =
+                recordAction.Discussed &&
+                recordAction.RecordActionItem != null &&
+                recordAction.RecordActionItem.State == AgendaItemElementState.Open;
 
             if (recordAction.RecordActionItem != null)
             {
@@ -45,6 +49,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// Gets a value indicating whether the action has been discussed.
         /// </summary>
         public bool Discussed { get; }
+        
+        /// <summary>
+        /// Gets a value indicating whether the action is retained.
+        /// </summary>
+        public bool Retained { get; }
 
         /// <summary>
         /// Gets the details of the <see cref="RecordActionItem"/> associated with the action.

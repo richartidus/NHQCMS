@@ -128,11 +128,8 @@
                             </li>
                         }
 
-                        // Has the action been discussed and has an associated to action item that is still open? If so then this action item is being retained.
-                        var actionItemRetained = recordAction.Discussed && recordAction.ActionItem != null && recordAction.ActionItem.Open;
-
                         // Do we have any comments, or has the action been discussed, is associated to action item, and it is still open after being discussed.
-                        if (recordAction.Comments.Any() || actionItemRetained)
+                        if (recordAction.Comments.Any() || recordAction.Retained)
                         {
                             <p>The @Model.GroupName:</p>
 
@@ -175,7 +172,7 @@
                                 }
                             }
 
-                            if (actionItemRetained)
+                            if (recordAction.Retained)
                             {
                                 <p>
                                     @WriteCommentIndexIndent()
