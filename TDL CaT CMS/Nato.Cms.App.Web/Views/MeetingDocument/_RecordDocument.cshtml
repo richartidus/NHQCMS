@@ -1,5 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
-@using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 @model Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record.RecordPreviewViewModel
 
 @functions
@@ -7,7 +7,7 @@
     int _globalCommentCount = 1;
 }
 
-@helper WriteActionItemLink(RecordActionItemPreviewViewModel recordActionItem)
+@helper WriteActionItemLink(BaseActionItemPreviewViewModel<RecordActionItem> recordActionItem)
 {
     var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{recordActionItem.FormattedNumber}\">{recordActionItem.FormattedNumber}</a>";
 
