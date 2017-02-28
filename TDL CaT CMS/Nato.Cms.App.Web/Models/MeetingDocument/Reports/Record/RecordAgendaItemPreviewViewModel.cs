@@ -52,6 +52,5 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// Gets the details of actions associated with the item.
         /// </summary>
         public IEnumerable<RecordActionPreviewViewModel> Actions { get; }
-
     }
 }

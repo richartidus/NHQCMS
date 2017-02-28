@@ -40,6 +40,5 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         /// Gets the details of actions associated with the item.
         /// </summary>
         public IEnumerable<AgendaActionPreviewViewModel> Actions { get; }
-
     }
 }
