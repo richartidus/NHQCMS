@@ -370,11 +370,11 @@
     <Compile Include="Models\Meetings\MeetingDropDownViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Record\RecordActionItemPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Record\RecordActionPreviewViewModel.cs" />
-    <Compile Include="Models\MeetingDocument\Record\AgendaItemPreviewViewModel.cs" />
-    <Compile Include="Models\MeetingDocument\Record\ActionCommentPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\RecordAgendaItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\RecordActionCommentPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Record\RecordPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Record\RecordReferencePreviewViewModel.cs" />
-    <Compile Include="Models\MeetingDocument\Record\SectionHeaderPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Record\RecordSectionHeaderPreviewViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\RecordSectionHeaderPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderViewModel.cs" />

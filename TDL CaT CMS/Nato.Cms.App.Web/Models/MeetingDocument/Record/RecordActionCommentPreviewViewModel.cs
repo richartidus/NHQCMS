@@ -5,13 +5,13 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
     /// <summary>
     /// View model for <see cref="RecordActionComment"/>s shown in a <see cref="Record"/> preview.
     /// </summary>
-    public class ActionCommentPreviewViewModel
+    public class RecordActionCommentPreviewViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ActionCommentPreviewViewModel"/> class.
+        /// Initializes a new instance of the <see cref="RecordActionCommentPreviewViewModel"/> class.
         /// </summary>
         /// <param name="comment"><see cref="RecordActionComment"/> to represent.</param>
-        public ActionCommentPreviewViewModel(RecordActionComment comment)
+        public RecordActionCommentPreviewViewModel(RecordActionComment comment)
         {
             Position = comment.Position;
             Comment = comment.Comment;

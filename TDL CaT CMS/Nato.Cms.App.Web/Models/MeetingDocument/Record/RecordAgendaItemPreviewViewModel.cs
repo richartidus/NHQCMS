@@ -7,13 +7,13 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
     /// <summary>
     /// View model for <see cref="RecordAgendaItem"/>s shown in a <see cref="Record"/> preview.
     /// </summary>
-    public class AgendaItemPreviewViewModel
+    public class RecordAgendaItemPreviewViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AgendaItemPreviewViewModel"/> class.
+        /// Initializes a new instance of the <see cref="RecordAgendaItemPreviewViewModel"/> class.
         /// </summary>
         /// <param name="agendaItem"><see cref="RecordAgendaItem"/> to represent.</param>
-        public AgendaItemPreviewViewModel(RecordAgendaItem agendaItem)
+        public RecordAgendaItemPreviewViewModel(RecordAgendaItem agendaItem)
         {
             Position = agendaItem.Position;
             Name = agendaItem.Name;

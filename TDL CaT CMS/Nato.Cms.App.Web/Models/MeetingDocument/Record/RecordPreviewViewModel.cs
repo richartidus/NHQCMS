@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
             MeetingId = record.Meeting.Id;
             GroupName = record.Meeting.Group.Name;
             HeadingLines = GetHeadingLines(record.Meeting);
-            SectionHeaders = record.RecordSectionHeaders.Select(sectionHeader => new SectionHeaderPreviewViewModel(sectionHeader));
+            SectionHeaders = record.RecordSectionHeaders.Select(sectionHeader => new RecordSectionHeaderPreviewViewModel(sectionHeader));
         }
 
         /// <summary>
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets headers associated with the record.
         /// </summary>
-        public IEnumerable<SectionHeaderPreviewViewModel> SectionHeaders { get; }
+        public IEnumerable<RecordSectionHeaderPreviewViewModel> SectionHeaders { get; }
 
         /// <summary>
         /// Gets the formatted heading for a record.

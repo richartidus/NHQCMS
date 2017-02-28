@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
                 ActionItem = new RecordActionItemPreviewViewModel(recordAction.RecordActionItem);
             }
 
-            Comments = recordAction.Comments.Select(comment => new ActionCommentPreviewViewModel(comment));
+            Comments = recordAction.Comments.Select(comment => new RecordActionCommentPreviewViewModel(comment));
         }
 
         /// <summary>
@@ -54,6 +54,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets the details of comments associated with the action.
         /// </summary>
-        public IEnumerable<ActionCommentPreviewViewModel> Comments { get; }
+        public IEnumerable<RecordActionCommentPreviewViewModel> Comments { get; }
     }
 }

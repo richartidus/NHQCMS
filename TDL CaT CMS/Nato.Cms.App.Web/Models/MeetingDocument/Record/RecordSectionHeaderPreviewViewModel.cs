@@ -8,19 +8,19 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
     /// <summary>
     /// View model for <see cref="RecordSectionHeader"/>s shown in a <see cref="Record"/> preview.
     /// </summary>
-    public class SectionHeaderPreviewViewModel
+    public class RecordSectionHeaderPreviewViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SectionHeaderPreviewViewModel"/> class.
+        /// Initializes a new instance of the <see cref="RecordSectionHeaderPreviewViewModel"/> class.
         /// </summary>
         /// <param name="sectionHeader"><see cref="RecordSectionHeader"/> to represent.</param>
-        public SectionHeaderPreviewViewModel(RecordSectionHeader sectionHeader)
+        public RecordSectionHeaderPreviewViewModel(RecordSectionHeader sectionHeader)
         {
             Position = sectionHeader.Position;
             Name = sectionHeader.Name;
             AllDiscussed = sectionHeader.AllDiscussed;
             Closed = sectionHeader.State == AgendaItemElementState.Closed;
-            AgendaItems = sectionHeader.RecordAgendaItems.Select(agendaItem => new AgendaItemPreviewViewModel(agendaItem));
+            AgendaItems = sectionHeader.RecordAgendaItems.Select(agendaItem => new RecordAgendaItemPreviewViewModel(agendaItem));
         }
 
         /// <summary>
@@ -46,6 +46,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Record
         /// <summary>
         /// Gets the details of agenda items associated with the item.
         /// </summary>
-        public IEnumerable<AgendaItemPreviewViewModel> AgendaItems { get; }
+        public IEnumerable<RecordAgendaItemPreviewViewModel> AgendaItems { get; }
     }
 }
