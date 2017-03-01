@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         /// <summary>
         /// Initializes a new instance of the <see cref="AgendaPreviewViewModel"/> class.
         /// </summary>
-        /// <param name="agenda"><see cref="Record"/> to represent.</param>
+        /// <param name="agenda"><see cref="Agenda"/> to represent.</param>
         public AgendaPreviewViewModel(Domain.Models.Meetings.Reports.Agenda agenda)
         {
             MeetingId = agenda.Meeting.Id;
@@ -24,30 +24,30 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         }
 
         /// <summary>
-        /// Gets the ID of the <see cref="Meeting"/> the record is for.
+        /// Gets the ID of the <see cref="Meeting"/> the agenda is for.
         /// </summary>
         public int MeetingId { get; }
 
         /// <summary>
-        /// Gets the name of the <see cref="Group"/> the record is for.
+        /// Gets the name of the <see cref="Group"/> the agenda is for.
         /// </summary>
         public string GroupName { get; }
 
         /// <summary>
-        /// Gets the strings to use as the heading of the record.
+        /// Gets the strings to use as the heading of the agenda.
         /// </summary>
         public IEnumerable<string> HeadingLines { get; }
 
         /// <summary>
-        /// Gets headers associated with the record.
+        /// Gets headers associated with the agenda.
         /// </summary>
         public IEnumerable<ISectionHeaderPreviewModel> SectionHeaders { get; }
 
         /// <summary>
-        /// Gets the formatted heading for a record.
+        /// Gets the formatted heading for a agenda.
         /// </summary>
-        /// <param name="meeting"><see cref="Meeting"/> the record is for.</param>
-        /// <returns>Enumerable of strings to use as headings in record previews.</returns>
+        /// <param name="meeting"><see cref="Meeting"/> the agenda is for.</param>
+        /// <returns>Enumerable of strings to use as headings in agenda previews.</returns>
         private static IEnumerable<string> GetHeadingLines(Meeting meeting)
         {
             var headingLines = new List<string>();
@@ -59,10 +59,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         }
 
         /// <summary>
-        /// Gets the group components of a record heading.
+        /// Gets the group components of a agenda heading.
         /// </summary>
-        /// <param name="group"><see cref="Group"/> the record is for.</param>
-        /// <returns>Group lines of a record heading.</returns>
+        /// <param name="group"><see cref="Group"/> the agenda is for.</param>
+        /// <returns>Group lines of a agenda heading.</returns>
         private static IEnumerable<string> GetGroupHeadingLines(Group group)
         {
             var headingLines = new List<string>();
@@ -77,10 +77,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         }
 
         /// <summary>
-        /// Gets the meeting components of a record heading.
+        /// Gets the meeting components of a agenda heading.
         /// </summary>
-        /// <param name="meeting"><see cref="Meeting"/> the record is for.</param>
-        /// <returns>Meeting lines of a record heading.</returns>
+        /// <param name="meeting"><see cref="Meeting"/> the agenda is for.</param>
+        /// <returns>Meeting lines of a agenda heading.</returns>
         private static IEnumerable<string> GetMeetingHeadingLines(Meeting meeting)
         {
             return new[]

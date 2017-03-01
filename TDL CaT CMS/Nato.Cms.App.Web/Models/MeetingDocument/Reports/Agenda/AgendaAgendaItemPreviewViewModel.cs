@@ -42,6 +42,9 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         /// </summary>
         public IEnumerable<IActionPreviewModel> Actions { get; }
 
+        /// <summary>
+        /// Gets the styles to apply to the element.
+        /// </summary>
         public ReportStyle Styles { get; }
     }
 }

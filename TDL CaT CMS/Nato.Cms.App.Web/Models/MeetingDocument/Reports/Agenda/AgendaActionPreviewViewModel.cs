@@ -23,14 +23,17 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
             }
         }
 
-        public override bool Retained
-        {
-            get { return false; }
-        }
+        /// <summary>
+        /// Gets a value indicating whether the action is retained.
+        /// </summary>
+        /// <remarks>This is always false, agenda actions cannot be retained.</remarks>
+        public override bool Retained => false;
 
+        /// <summary>
+        /// Gets the details of comments associated with the action.
+        /// </summary>
+        /// <remarks>This is always an empty list, agenda actions cannot have comments.</remarks>
         public override IEnumerable<RecordActionCommentPreviewViewModel> Comments
-        {
-            get { return new List<RecordActionCommentPreviewViewModel>(); }
-        }
+            => new List<RecordActionCommentPreviewViewModel>();
     }
 }

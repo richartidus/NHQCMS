@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
@@ -31,12 +32,24 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// </summary>
         public string Description { get; }
 
+        /// <summary>
+        /// Gets or sets the <see cref="BaseActionItem"/> details associated with the action.
+        /// </summary>
         public IActionItemPreviewModel ActionItem { get; protected set; }
 
+        /// <summary>
+        /// Gets a value indicating whether the action is retained.
+        /// </summary>
         public abstract bool Retained { get; }
 
+        /// <summary>
+        /// Gets the details of comments associated with the action.
+        /// </summary>
         public abstract IEnumerable<RecordActionCommentPreviewViewModel> Comments { get; }
 
+        /// <summary>
+        /// Gets or sets the styles to apply to the element.
+        /// </summary>
         public ReportStyle Styles { get; protected set; }
     }
 }
