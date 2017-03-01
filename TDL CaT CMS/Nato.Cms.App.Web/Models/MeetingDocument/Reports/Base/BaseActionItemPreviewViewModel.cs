@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     /// Base view model for <see cref="BaseActionItem"/>s shown in a meeting report previews.
     /// </summary>
     /// <typeparam name="TActionItem">Type of action item the view model represents.</typeparam>
-    public abstract class BaseActionItemPreviewViewModel<TActionItem>
+    public abstract class BaseActionItemPreviewViewModel<TActionItem> : IActionItemPreviewModel
         where TActionItem : BaseActionItem
     {
         /// <summary>

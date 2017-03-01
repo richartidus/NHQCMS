@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult GetAgendaPartial(int id)
         {
             var viewModel = new AgendaPreviewViewModel(_agendaService.GetEagerLoadedForPreview(id));
-            return PartialView("_AgendaDocument", viewModel);
+            return PartialView("_ReportPreview", viewModel);
         }
 
         /// <summary>
@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult GetRecordOfMeetingPartial(int id)
         {
             var viewModel = new RecordPreviewViewModel(_recordService.GetEagerLoadedForPreview(id));
-            return PartialView("_RecordDocument", viewModel);
+            return PartialView("_ReportPreview", viewModel);
         }
 
         /// <summary>

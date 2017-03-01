@@ -51,21 +51,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// <summary>
         /// Gets a value indicating whether the action is retained.
         /// </summary>
-        public bool Retained { get; }
-
-        /// <summary>
-        /// Gets the details of the <see cref="RecordActionItem"/> associated with the action.
-        /// </summary>
-        public RecordActionItemPreviewViewModel ActionItem { get; }
+        public override bool Retained { get; }
 
         /// <summary>
         /// Gets the details of comments associated with the action.
         /// </summary>
-        public IEnumerable<RecordActionCommentPreviewViewModel> Comments { get; }
-
-        /// <summary>
-        /// Gets the styles to apply to the element.
-        /// </summary>
-        public ReportStyle Styles { get; }
+        public override IEnumerable<RecordActionCommentPreviewViewModel> Comments { get; }
     }
 }

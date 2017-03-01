@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 
@@ -8,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
     /// <summary>
     /// View model for previewing an <see cref="Agenda"/>.
     /// </summary>
-    public class AgendaPreviewViewModel
+    public class AgendaPreviewViewModel : IReportPreviewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="AgendaPreviewViewModel"/> class.
@@ -40,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         /// <summary>
         /// Gets headers associated with the record.
         /// </summary>
-        public IEnumerable<AgendaSectionHeaderPreviewViewModel> SectionHeaders { get; }
+        public IEnumerable<ISectionHeaderPreviewModel> SectionHeaders { get; }
 
         /// <summary>
         /// Gets the formatted heading for a record.

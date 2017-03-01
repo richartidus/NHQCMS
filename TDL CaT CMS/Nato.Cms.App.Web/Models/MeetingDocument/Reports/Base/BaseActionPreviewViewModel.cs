@@ -1,4 +1,6 @@
-﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+﻿using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
 {
@@ -6,7 +8,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     /// Base view model for <see cref="BaseAction"/>s shown in a meeting report previews.
     /// </summary>
     /// <typeparam name="TAction">Type of action the view model represents.</typeparam>
-    public abstract class BaseActionPreviewViewModel<TAction>
+    public abstract class BaseActionPreviewViewModel<TAction> : IActionPreviewModel
         where TAction : BaseAction
     {
         /// <summary>
@@ -28,5 +30,13 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// Gets the description of the action.
         /// </summary>
         public string Description { get; }
+
+        public IActionItemPreviewModel ActionItem { get; protected set; }
+
+        public abstract bool Retained { get; }
+
+        public abstract IEnumerable<RecordActionCommentPreviewViewModel> Comments { get; }
+
+        public ReportStyle Styles { get; protected set; }
     }
 }

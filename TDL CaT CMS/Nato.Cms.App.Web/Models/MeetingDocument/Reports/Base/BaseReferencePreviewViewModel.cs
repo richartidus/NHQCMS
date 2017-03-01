@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     /// </summary>
     /// <typeparam name="TReference">Type of reference the view model represents.</typeparam>
     public abstract class BaseReferencePreviewViewModel<TReference>
-        : IStyleableReportElement
+        : IReferencePreviewModel
         where TReference : BaseReference
     {
         /// <summary>

@@ -367,6 +367,12 @@
     <Compile Include="Models\MeetingDocument\Reports\Base\BaseActionItemPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Base\BaseActionPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Base\BaseReferencePreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IActionItemPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IReferencePreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IActionPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IAgendaItemPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\ISectionHeaderPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IReportPreviewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Base\IStyleableReportElement.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Base\ReportStyle.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Record\CommentActionItemPreviewViewModel.cs" />
@@ -1611,8 +1617,7 @@
     <Content Include="Views\Logs\Index.cshtml" />
     <Content Include="Views\MeetingDocument\Agenda.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
-    <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
-    <Content Include="Views\MeetingDocument\_RecordDocument.cshtml" />
+    <Content Include="Views\MeetingDocument\_ReportPreview.cshtml" />
     <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\Meeting\Index.cshtml" />

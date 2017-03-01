@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
     /// <summary>
     /// View model for <see cref="RecordSectionHeader"/>s shown in a <see cref="Record"/> preview.
     /// </summary>
-    public class RecordSectionHeaderPreviewViewModel : IStyleableReportElement
+    public class RecordSectionHeaderPreviewViewModel : ISectionHeaderPreviewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordSectionHeaderPreviewViewModel"/> class.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// <summary>
         /// Gets the details of agenda items associated with the item.
         /// </summary>
-        public IEnumerable<RecordAgendaItemPreviewViewModel> AgendaItems { get; }
+        public IEnumerable<IAgendaItemPreviewModel> AgendaItems { get; }
 
         /// <summary>
         /// Gets the styles to apply to the element.

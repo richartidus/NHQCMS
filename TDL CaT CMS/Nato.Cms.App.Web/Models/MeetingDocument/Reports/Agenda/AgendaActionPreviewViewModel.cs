@@ -1,4 +1,6 @@
-﻿using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base;
+﻿using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
@@ -17,13 +19,18 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         {
             if (agendaAction.AgendaActionItem != null)
             {
-                AgendaActionItem = new AgendaActionItemPreviewViewModel(agendaAction.AgendaActionItem);
+                ActionItem = new AgendaActionItemPreviewViewModel(agendaAction.AgendaActionItem);
             }
         }
 
-        /// <summary>
-        /// Gets the associated <see cref="AgendaActionItem"/>.
-        /// </summary>
-        public AgendaActionItemPreviewViewModel AgendaActionItem { get; }
+        public override bool Retained
+        {
+            get { return false; }
+        }
+
+        public override IEnumerable<RecordActionCommentPreviewViewModel> Comments
+        {
+            get { return new List<RecordActionCommentPreviewViewModel>(); }
+        }
     }
 }
