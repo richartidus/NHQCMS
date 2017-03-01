@@ -18,7 +18,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Generator for agenda/record of meeting web views.
     /// </summary>
-    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class MeetingDocumentController : CmsController
     {
         /// <summary>
