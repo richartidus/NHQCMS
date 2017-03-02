@@ -131,7 +131,7 @@ else
         // Begin the request to swap the actions. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapRecordReferencePositions")", postData, function(response) {
             $("#recordReferencePanel").html(response);
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 </script>

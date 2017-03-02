@@ -13,8 +13,9 @@
     </div>
 </div>
 
-<div class="row">
-
+<div class="row"
+     id="reportEditor"
+     data-preview-endpoint="@Url.Action("GetRecordOfMeetingPartial", "MeetingDocument", new { id = Model.Id })">
     <div class="col-md-8" id="manageWindow">
         <div id="recordSectionHeaderPanel" class="panel panel-success">
             @* Populated via AJAX once DOM is ready. *@
@@ -42,21 +43,6 @@
     </div>
 </div>
 
-
-<!--======================================================================================-->
-<!--             Contains all the JavaScript for manipulating the DOM and AJAX            -->
-<!------------------------------------------------------------------------------------------>
-<script>
-    function getPreview() {
-        var data = {
-            id: '@Model.MeetingId'
-        };
-
-        $.get('@Url.Action("GetRecordOfMeetingPartial", "MeetingDocument")', data, function (response) {
-            $('#previewWindow').empty().append(response);
-        });
-    };
-</script>
 @section Scripts {
     @Scripts.Render("~/bundles/AjaxPanel")
 
@@ -84,6 +70,9 @@
             recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
             recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
 
+            var editor = new ReportEditor($("#reportEditor"));
+            editor.initialiseEditor();
+
             // Load section header panel.
             loadRecordSectionHeaderPanel();
         });
@@ -99,7 +88,6 @@
 
             // Start the AJAX request to update the panel.
             $.get('@Url.Action("RecordSectionHeaderPanel")', requestData, onLoadRecordSectionHeaderPanelAjaxSuccess);
-            getPreview();
         }
 
         function onLoadRecordSectionHeaderPanelAjaxSuccess(response) {
@@ -126,7 +114,6 @@
 
                 // Start the AJAX request to update the panel.
                 $.get('@Url.Action("RecordAgendaItemPanel")', requestData, onLoadRecordAgendaItemPanelAjaxSuccess);
-                getPreview();
             } else {
                 // No Section Header is selected, so ensure the panel isn't shown.
                 recordAgendaItemAjaxPanel.hidePanel();
@@ -170,9 +157,6 @@
             /// <param name="response" type="String">The data returned from the server.</param>
 
             recordReferenceAjaxPanel.setPanelHtml(response);
-
-            // Update the preview once the actions partial has been reloaded.
-            getPreview();
         }
 
         function loadRecordActionPanel(agendaItemId) {
@@ -203,9 +187,6 @@
             /// <param name="response" type="String">The data returned from the server.</param>
 
             recordActionAjaxPanel.setPanelHtml(response);
-
-            // Update the preview once the actions partial has been reloaded.
-            getPreview();
         }
 
         function loadRecordActionItemPanel(agendaItemId) {
@@ -236,9 +217,6 @@
             /// <param name="response" type="String">The data returned from the server.</param>
 
             recordActionItemAjaxPanel.setPanelHtml(response);
-
-            // Update the preview once the action items partial has been reloaded.
-            getPreview();
         }
     </script>
 }

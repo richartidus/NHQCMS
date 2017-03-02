@@ -127,7 +127,7 @@
         // Begin the request to swap the comments. Replace the modal with the content returned by the server.
         $.post("@Url.Action("SwapCommentPositions")", postData, function (response) {
             $('#ajaxModalContent').html(response);
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 </script>

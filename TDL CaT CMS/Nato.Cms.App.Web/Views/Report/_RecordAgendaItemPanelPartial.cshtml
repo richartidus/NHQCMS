@@ -163,7 +163,7 @@ else
         // Begin the request to swap the items. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapRecordAgendaItemPositions")", postData, function(response) {
             $("#recordAgendaItemPanel").html(response);
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 
