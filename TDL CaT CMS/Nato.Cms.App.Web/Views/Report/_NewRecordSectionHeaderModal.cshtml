@@ -59,7 +59,7 @@
 
             $('#ajaxModal').modal('hide');
 
-            loadRecordSectionHeaderPanel();
+            $('#reportEditor').trigger('report:sectionHeaderChange');
             loadRecordAgendaItemPanel();
             loadRecordReferencePanel();
             loadRecordActionPanel();

@@ -6,16 +6,28 @@ function ReportEditor(editor) {
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
     var _editor = editor;
 
+    /// <field name="_recordSectionHeaderAjaxPanel" type="Object">AjaxPanel for the Record Section Header panel.</field>
+    var _recordSectionHeaderAjaxPanel;
+
     var _previewXhr = null;
+
+    var _sectionHeaderXhr = null;
 
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
+        _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections');
+
         this.addEventHandlers();
+
+        // Load section header panel and preview.
+        _editor.trigger('report:sectionHeaderChange');
+        _editor.trigger('report:reportChange');
     }
 
     this.addEventHandlers = function() {
         _editor.on('report:reportChange', this.onReportChange);
+        _editor.on('report:sectionHeaderChange', this.onSectionHeaderChange);
     }
     
     this.onReportChange = function () {
@@ -31,5 +43,29 @@ function ReportEditor(editor) {
         _previewXhr = $.get(previewEndpoint, function (response) {
             $('#previewWindow').empty().append(response);
         });
+    }
+
+    this.onSectionHeaderChange = function() {
+        /// <summary>Populates the Record Section Header partial panel.</summary>
+
+        var sectionHeaderEndpoint = _editor.data('sectionHeaderEndpoint');
+        _recordSectionHeaderAjaxPanel.setProcessingState();
+
+        if (_sectionHeaderXhr != null) {
+            _sectionHeaderXhr.abort();
+            _sectionHeaderXhr = null;
+        }
+
+        // Start the AJAX request to update the panel.
+        _sectionHeaderXhr = $.get(sectionHeaderEndpoint, _self.onLoadRecordSectionHeaderPanelAjaxSuccess);
+    }
+
+    this.onLoadRecordSectionHeaderPanelAjaxSuccess = function(response) {
+        /// <summary>
+        /// Callback method for when the AJAX request for the Record Section Header panel is successful.
+        /// </summary>
+        /// <param name="response" type="String">The data returned from the server.</param>
+
+        _recordSectionHeaderAjaxPanel.setPanelHtml(response);
     }
 }
