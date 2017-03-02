@@ -9,14 +9,20 @@ function ReportEditor(editor) {
     /// <field name="_recordSectionHeaderAjaxPanel" type="Object">AjaxPanel for the Record Section Header panel.</field>
     var _recordSectionHeaderAjaxPanel;
 
+    /// <field name="_recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
+    var _recordAgendaItemAjaxPanel;
+
     var _previewXhr = null;
 
     var _sectionHeaderXhr = null;
+
+    var _agendaItemXhr = null;
 
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
         _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections');
+        _recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
 
         this.addEventHandlers();
 
@@ -28,6 +34,7 @@ function ReportEditor(editor) {
     this.addEventHandlers = function() {
         _editor.on('report:reportChange', this.onReportChange);
         _editor.on('report:sectionHeaderChange', this.onSectionHeaderChange);
+        _editor.on('report:agendaItemChange', this.onAgendaItemChange);
     }
     
     this.onReportChange = function () {
@@ -67,5 +74,42 @@ function ReportEditor(editor) {
         /// <param name="response" type="String">The data returned from the server.</param>
 
         _recordSectionHeaderAjaxPanel.setPanelHtml(response);
+    }
+
+    this.onAgendaItemChange = function (event, sectionHeaderId) {
+        /// <summary>Populates the Record Agenda Item partial panel.</summary>
+        /// <remarks>Event must be fired using .trigger("report:agendaItemChange", [ sectionHeaderId ]).</remarks>
+
+        if (sectionHeaderId === undefined) {
+            throw new Error('Undefined sectionHeaderId.');
+        }
+
+        var agendaItemEndpoint = _editor.data('agendaItemEndpoint');
+
+        // Display the panel and show a processing indicator for the user.
+        _recordAgendaItemAjaxPanel.showPanel();
+        _recordAgendaItemAjaxPanel.setProcessingState();
+
+        var requestData = {
+            // Get the currently selected Record Section Header ID from the dropdown.
+            recordSectionHeaderId: sectionHeaderId
+        }
+
+        if (_agendaItemXhr != null) {
+            _agendaItemXhr.abort();
+            _agendaItemXhr = null;
+        }
+
+        // Start the AJAX request to update the panel.
+        _agendaItemXhr = $.get(agendaItemEndpoint, requestData, _self.onLoadRecordAgendaItemPanelAjaxSuccess);
+    }
+
+    this.onLoadRecordAgendaItemPanelAjaxSuccess = function(response) {
+        /// <summary>
+        /// Callback method for when the AJAX request for the Record Agenda Item panel is successful.
+        /// </summary>
+        /// <param name="response" type="String">The data returned from the server.</param>
+
+        _recordAgendaItemAjaxPanel.setPanelHtml(response);
     }
 }
