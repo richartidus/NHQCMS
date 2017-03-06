@@ -231,7 +231,8 @@ namespace Nato.Cms.App.Web.Controllers
                             AgendaAgendaItem = agendaAgendaItem,
                             Position = nextPosition++,
                             Revision = recordReference.Revision,
-                            CarriedOverFrom = recordReference
+                            CarriedOverFrom = recordReference,
+                            MeetingRaisedAt = recordReference.MeetingRaisedAt
                         };
                         GetRepository<AgendaReference>().Save(agendaReference);
                     }
@@ -251,7 +252,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 AgendaAgendaItem = agendaAgendaItem,
                                 Position = nextPosition++,
                                 Description = recordAction.Description,
-                                CarriedOverFrom = recordAction
+                                CarriedOverFrom = recordAction,
+                                MeetingRaisedAt = recordAction.MeetingRaisedAt
                             };
                             GetRepository<AgendaAction>().Save(agendaAction);
 
@@ -275,7 +277,8 @@ namespace Nato.Cms.App.Web.Controllers
                             {
                                 AgendaAgendaItem = agendaAgendaItem,
                                 Position = nextPosition++,
-                                Description = $"Note the status of {nextMeeting.Group.Name} Action Item {recordActionItem.FormattedNumber}"
+                                Description = $"Note the status of {nextMeeting.Group.Name} Action Item {recordActionItem.FormattedNumber}",
+                                MeetingRaisedAt = recordActionItem.MeetingRaisedAt
                             };
                             GetRepository<AgendaAction>().Save(agendaAction);
 
@@ -305,7 +308,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Description = recordActionItem.Description,
                 Deadline = recordActionItem.Deadline,
                 SilenceProcedure = recordActionItem.SilenceProcedure,
-                IncludeAllActionees = recordActionItem.IncludeAllActionees
+                IncludeAllActionees = recordActionItem.IncludeAllActionees,
+                MeetingRaisedAt = recordActionItem.MeetingRaisedAt
             };
 
             // Copy any explicitly included actionees if include all is false.
