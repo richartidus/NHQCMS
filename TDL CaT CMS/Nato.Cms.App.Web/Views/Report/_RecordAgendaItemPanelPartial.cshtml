@@ -101,7 +101,7 @@ else
         var agendaItemToManage = $(this).data('agendaItemId');
 
         $('#reportEditor').trigger('report:referenceChange', agendaItemToManage);
-        loadRecordActionPanel(agendaItemToManage);
+        $('#reportEditor').trigger('report:actionChange', agendaItemToManage);
         loadRecordActionItemPanel(agendaItemToManage);
 
         // Update styling to show which agenda item is being managed.
