@@ -19,7 +19,8 @@
      data-section-header-endpoint="@Url.Action("RecordSectionHeaderPanel", new { recordId = Model.Id })"
      data-agenda-item-endpoint="@Url.Action("RecordAgendaItemPanel")"
      data-reference-endpoint="@Url.Action("RecordReferencePanel")"
-     data-action-endpoint="@Url.Action("RecordActionPanel")">
+     data-action-endpoint="@Url.Action("RecordActionPanel")"
+     data-action-item-endpoint="@Url.Action("RecordActionItemPanel")">
     <div class="col-md-8" id="manageWindow">
         <div id="recordSectionHeaderPanel" class="panel panel-success">
             @* Populated via AJAX once DOM is ready. *@
@@ -51,45 +52,9 @@
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
-        /// <field name="recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
-        var recordActionItemAjaxPanel;
-
         $(document).ready(function() {
-            // Initialise AjaxPanels.
-            recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
-
             var editor = new ReportEditor($("#reportEditor"));
             editor.initialiseEditor();
         });
-
-        function loadRecordActionItemPanel(agendaItemId) {
-            /// <summary>Populates the Record Action Items partial panel.</summary>
-
-            if (agendaItemId !== undefined && agendaItemId !== null) {
-                // Display the panel and show a processing indicator for the user.
-                recordActionItemAjaxPanel.showPanel();
-                recordActionItemAjaxPanel.setProcessingState();
-
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    recordAgendaItemId: agendaItemId
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                recordActionItemAjaxPanel.hidePanel();
-            }
-        }
-
-        function onLoadRecordActionItemPanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the Record Action Item panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            recordActionItemAjaxPanel.setPanelHtml(response);
-        }
     </script>
 }

@@ -18,6 +18,9 @@ function ReportEditor(editor) {
     /// <field name="_recordActionAjaxPanel" type="Object">AjaxPanel for the Record Actions panel.</field>
     var _recordActionAjaxPanel;
 
+    /// <field name="_recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
+    var _recordActionItemAjaxPanel;
+
     var _previewXhr = null;
 
     var _sectionHeaderXhr = null;
@@ -28,13 +31,17 @@ function ReportEditor(editor) {
 
     var _actionXhr = null;
 
+    var _actionItemXhr = null;
+
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
+        // Initialise AjaxPanels.
         _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections');
         _recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
         _recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References');
         _recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
+        _recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
 
         this.addEventHandlers();
 
@@ -49,6 +56,7 @@ function ReportEditor(editor) {
         _editor.on('report:agendaItemChange', this.onAgendaItemChange);
         _editor.on('report:referenceChange', this.onReferenceChange);
         _editor.on('report:actionChange', this.onActionChange);
+        _editor.on('report:actionItemChange', this.onActionItemChange);
     }
     
     this.onReportChange = function () {
@@ -197,5 +205,41 @@ function ReportEditor(editor) {
         /// <param name="response" type="String">The data returned from the server.</param>
 
         _recordActionAjaxPanel.setPanelHtml(response);
+    }
+
+    this.onActionItemChange = function(event, agendaItemId) {
+        /// <summary>Populates the Record Action Items partial panel.</summary>
+
+        if (agendaItemId === undefined) {
+            throw new Error('Undefined agendaItemId.');
+        }
+
+        var actionItemEndpoint = _editor.data('actionItemEndpoint');
+
+        // Display the panel and show a processing indicator for the user.
+        _recordActionItemAjaxPanel.showPanel();
+        _recordActionItemAjaxPanel.setProcessingState();
+
+        var requestData = {
+            // Get the currently selected Agenda Item ID from the dropdown.
+            recordAgendaItemId: agendaItemId
+        }
+
+        if (_actionItemXhr != null) {
+            _actionItemXhr.abort();
+            _actionItemXhr = null;
+        }
+
+        // Start the AJAX request to update the panel.
+        _actionItemXhr = $.get(actionItemEndpoint, requestData, _self.onLoadRecordActionItemPanelAjaxSuccess);
+    }
+
+    this.onLoadRecordActionItemPanelAjaxSuccess = function(response) {
+        /// <summary>
+        /// Callback method for when the AJAX request for the Record Action Item panel is successful.
+        /// </summary>
+        /// <param name="response" type="String">The data returned from the server.</param>
+
+        _recordActionItemAjaxPanel.setPanelHtml(response);
     }
 }
