@@ -12,7 +12,7 @@
     <TargetDatabaseLogFile>C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_INITIALS_DEV_Log.ldf</TargetDatabaseLogFile>
 
     <!-- Path to .bak file containing database backup to restore from. -->
-    <BackupPath>C:\Database Backups\NAT001\CMS2017_01_25.bak</BackupPath>
+    <BackupPath>\\DEV-MSSQL16\Database Backups\NATO-CMS\latest\cms.bak</BackupPath>
 
     <!-- Names of the databases to restore from the backup file. -->
     <SourceDatabaseDataName>CMS</SourceDatabaseDataName>
