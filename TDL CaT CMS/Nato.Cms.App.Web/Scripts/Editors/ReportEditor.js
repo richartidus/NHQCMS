@@ -112,6 +112,10 @@ function ReportEditor(editor) {
         _recordAgendaItemAjaxPanel.showPanel();
         _recordAgendaItemAjaxPanel.setProcessingState();
 
+        _recordReferenceAjaxPanel.hidePanel();
+        _recordActionAjaxPanel.hidePanel();
+        _recordActionItemAjaxPanel.hidePanel();
+
         var requestData = {
             // Get the currently selected Record Section Header ID from the dropdown.
             recordSectionHeaderId: sectionHeaderId
