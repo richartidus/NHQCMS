@@ -100,7 +100,7 @@ else
 
         var agendaItemToManage = $(this).data('agendaItemId');
 
-        loadRecordReferencePanel(agendaItemToManage);
+        $('#reportEditor').trigger('report:referenceChange', agendaItemToManage);
         loadRecordActionPanel(agendaItemToManage);
         loadRecordActionItemPanel(agendaItemToManage);
 

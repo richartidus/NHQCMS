@@ -12,17 +12,23 @@ function ReportEditor(editor) {
     /// <field name="_recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
     var _recordAgendaItemAjaxPanel;
 
+    /// <field name="_recordReferenceAjaxPanel" type="Object">AjaxPanel for the Record References panel.</field>
+    var _recordReferenceAjaxPanel;
+
     var _previewXhr = null;
 
     var _sectionHeaderXhr = null;
 
     var _agendaItemXhr = null;
 
+    var _referenceXhr = null;
+
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
         _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections');
         _recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
+        _recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References');
 
         this.addEventHandlers();
 
@@ -35,6 +41,7 @@ function ReportEditor(editor) {
         _editor.on('report:reportChange', this.onReportChange);
         _editor.on('report:sectionHeaderChange', this.onSectionHeaderChange);
         _editor.on('report:agendaItemChange', this.onAgendaItemChange);
+        _editor.on('report:referenceChange', this.onReferenceChange);
     }
     
     this.onReportChange = function () {
@@ -111,5 +118,41 @@ function ReportEditor(editor) {
         /// <param name="response" type="String">The data returned from the server.</param>
 
         _recordAgendaItemAjaxPanel.setPanelHtml(response);
+    }
+
+    this.onReferenceChange = function(event, agendaItemId) {
+        /// <summary>Populates the Record References partial panel.</summary>
+
+        if (agendaItemId === undefined) {
+            throw new Error('Undefined agendaItemId.');
+        }
+
+        var referenceEndpoint = _editor.data('referenceEndpoint');
+
+        // Display the panel and show a processing indicator for the user.
+        _recordReferenceAjaxPanel.showPanel();
+        _recordReferenceAjaxPanel.setProcessingState();
+
+        var requestData = {
+            // Get the currently selected Agenda Item ID from the dropdown.
+            recordAgendaItemId: agendaItemId
+        }
+
+        if (_referenceXhr != null) {
+            _referenceXhr.abort();
+            _referenceXhr = null;
+        }
+
+        // Start the AJAX request to update the panel.
+        _referenceXhr = $.get(referenceEndpoint, requestData, _self.onLoadRecordReferencePanelAjaxSuccess);
+    }
+
+    this.onLoadRecordReferencePanelAjaxSuccess = function(response) {
+        /// <summary>
+        /// Callback method for when the AJAX request for the Record References panel is successful.
+        /// </summary>
+        /// <param name="response" type="String">The data returned from the server.</param>
+
+        _recordReferenceAjaxPanel.setPanelHtml(response);
     }
 }

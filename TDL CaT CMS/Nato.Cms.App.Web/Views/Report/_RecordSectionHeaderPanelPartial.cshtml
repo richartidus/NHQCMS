@@ -97,7 +97,6 @@ else
         var sectionHeaderRow = $(this).closest('tr');
 
         $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderRow.data('sectionHeaderId'));
-        loadRecordReferencePanel();
         loadRecordActionPanel();
         loadRecordActionItemPanel();
 
