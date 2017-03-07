@@ -69,7 +69,7 @@ function AjaxPanel(panelElement, title, endpoint) {
         /// <summary>Replaces the panels content to show a processing message.</summary>
 
         this.clearPanel();
-        this.setPanelBodyHtml('<i class="fa fa-spinner fa-spin"></i> Processing...');
+        this.setPanelBodyHtml(ajaxHelpers.getProcessingSpinner());
     }
 
     this.setPanelBodyHtml = function (html) {

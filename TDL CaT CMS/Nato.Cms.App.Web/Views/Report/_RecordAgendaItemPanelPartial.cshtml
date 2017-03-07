@@ -114,7 +114,7 @@ else
         // Find the re-order btn-group within the row being moved, and replace it with a processing message.
         movingRow
             .find('.btn-group')
-            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+            .replaceWith(ajaxHelpers.getProcessingSpan());
 
         // Get the row being swapped with, based on the arrow that was clicked.
         var swappingRow;

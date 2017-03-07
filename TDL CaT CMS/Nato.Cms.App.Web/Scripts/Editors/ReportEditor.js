@@ -84,7 +84,7 @@ function ReportEditor(editor) {
             _previewXhr = null;
         }
 
-        $('#previewWindow').html('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+        $('#previewWindow').html(ajaxHelpers.getProcessingSpan());
 
         _previewXhr = $.get(previewEndpoint, function (response) {
             $('#previewWindow').empty().append(response);
