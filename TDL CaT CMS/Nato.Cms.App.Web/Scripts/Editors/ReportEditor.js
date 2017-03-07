@@ -6,21 +6,22 @@ function ReportEditor(editor) {
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
     var _editor = editor;
 
-    /// <field name="_recordSectionHeaderAjaxPanel" type="Object">AjaxPanel for the Record Section Header panel.</field>
-    var _recordSectionHeaderAjaxPanel;
+    /// <field name="_sectionHeaderAjaxPanel" type="Object">AjaxPanel for the Section Header panel.</field>
+    var _sectionHeaderAjaxPanel;
 
-    /// <field name="_recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
-    var _recordAgendaItemAjaxPanel;
+    /// <field name="_agendaItemAjaxPanel" type="Object">AjaxPanel for the Agenda Item panel.</field>
+    var _agendaItemAjaxPanel;
 
-    /// <field name="_recordReferenceAjaxPanel" type="Object">AjaxPanel for the Record References panel.</field>
-    var _recordReferenceAjaxPanel;
+    /// <field name="_referenceAjaxPanel" type="Object">AjaxPanel for the References panel.</field>
+    var _referenceAjaxPanel;
 
-    /// <field name="_recordActionAjaxPanel" type="Object">AjaxPanel for the Record Actions panel.</field>
-    var _recordActionAjaxPanel;
+    /// <field name="_actionAjaxPanel" type="Object">AjaxPanel for the Actions panel.</field>
+    var _actionAjaxPanel;
 
-    /// <field name="_recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
-    var _recordActionItemAjaxPanel;
+    /// <field name="_actionItemAjaxPanel" type="Object">AjaxPanel for the Action Items panel.</field>
+    var _actionItemAjaxPanel;
 
+    /// <field name="_previewXhr" type="Object">XHR request to load the report preview.</field>
     var _previewXhr = null;
 
     this.initialiseEditor = function () {
@@ -38,11 +39,11 @@ function ReportEditor(editor) {
     this.initialiseAjaxPanels = function() {
         /// <summary>Initialise AjaxPanel variables.</summary>
 
-        _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections', _editor.data('sectionHeaderEndpoint'));
-        _recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items', _editor.data('agendaItemEndpoint'));
-        _recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References', _editor.data('referenceEndpoint'));
-        _recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions', _editor.data('actionEndpoint'));
-        _recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items', _editor.data('actionItemEndpoint'));
+        _sectionHeaderAjaxPanel = new AjaxPanel($('#sectionHeaderPanel'), 'Sections', _editor.data('sectionHeaderEndpoint'));
+        _agendaItemAjaxPanel = new AjaxPanel($('#agendaItemPanel'), 'Agenda Items', _editor.data('agendaItemEndpoint'));
+        _referenceAjaxPanel = new AjaxPanel($('#referencePanel'), 'References', _editor.data('referenceEndpoint'));
+        _actionAjaxPanel = new AjaxPanel($('#actionPanel'), 'Actions', _editor.data('actionEndpoint'));
+        _actionItemAjaxPanel = new AjaxPanel($('#actionItemPanel'), 'Action Items', _editor.data('actionItemEndpoint'));
     }
 
     this.addEventHandlers = function () {
@@ -57,28 +58,40 @@ function ReportEditor(editor) {
         _editor.on('report:actionChange', this.onActionChange);
         _editor.on('report:actionItemChange', this.onActionItemChange);
 
-        _editor.find('.managing-section-close').click(function () {
-            $('.managing-section').addClass('hide');
-            $('.managing-agenda-item').addClass('hide');
-
-            _recordSectionHeaderAjaxPanel.showPanel();
-            _recordAgendaItemAjaxPanel.hidePanel();
-            _self.hideAgendaItemElementPanels();
-        });
-
-        _editor.find('.managing-agenda-item-close').click(function () {
-            $('.managing-agenda-item').addClass('hide');
-
-            _recordAgendaItemAjaxPanel.showPanel();
-            _self.hideAgendaItemElementPanels();
-        });
+        _editor.find('.managing-section-close').click(this.onSectionHeaderClose);
+        _editor.find('.managing-agenda-item-close').click(this.onAgendaItemClose);
     }
     
+    this.onSectionHeaderClose = function() {
+        /// <summary>Event handler for when a section header stops being managed.</summary>
+
+        // Hide managing breadcrumbs.
+        $('.managing-section').addClass('hide');
+        $('.managing-agenda-item').addClass('hide');
+
+        // Show/hide relevant panels.
+        _sectionHeaderAjaxPanel.showPanel();
+        _agendaItemAjaxPanel.hidePanel();
+        _self.hideAgendaItemElementPanels();
+    }
+
+    this.onAgendaItemClose = function () {
+        /// <summary>Event handler for when an agenda item stops being managed.</summary>
+
+        // Hide agenda item managing breadcrumb.
+        $('.managing-agenda-item').addClass('hide');
+
+        // Show/hide relevant panels.
+        _agendaItemAjaxPanel.showPanel();
+        _self.hideAgendaItemElementPanels();
+    }
+
     this.onReportChange = function () {
         /// <summary>Event handler for when the content of a report has changed.</summary>
 
         var previewEndpoint = _editor.data('previewEndpoint');
 
+        // If already loading a preview, abort it.
         if (_previewXhr != null) {
             _previewXhr.abort();
             _previewXhr = null;
@@ -92,10 +105,10 @@ function ReportEditor(editor) {
     }
 
     this.onSectionHeaderChange = function() {
-        /// <summary>Populates the Record Section Header partial panel.</summary>
+        /// <summary>Populates the Section Header partial panel.</summary>
 
         // Load the panel from the server.
-        _recordSectionHeaderAjaxPanel.loadPanel();
+        _sectionHeaderAjaxPanel.loadPanel();
     }
 
     this.onSectionHeaderManage = function (event) {
@@ -109,13 +122,13 @@ function ReportEditor(editor) {
         $('.managing-section-name').text(sectionHeaderName);
         $('.managing-section').removeClass('hide');
 
-        _recordSectionHeaderAjaxPanel.hidePanel();
+        _sectionHeaderAjaxPanel.hidePanel();
 
         $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderId);
     }
 
     this.onAgendaItemChange = function (event, sectionHeaderId) {
-        /// <summary>Populates the Record Agenda Item partial panel.</summary>
+        /// <summary>Populates the Agenda Item partial panel.</summary>
         /// <param name="event">Details of the event being raised.</param>
         /// <param name="sectionHeaderId">ID of the section header currently being managed.</param>
         /// <remarks>Event must be fired using .trigger("report:agendaItemChange", [ sectionHeaderId ]).</remarks>
@@ -130,12 +143,15 @@ function ReportEditor(editor) {
 
         // Load the panel from the server.
         var requestData = {
-            recordSectionHeaderId: sectionHeaderId
+            sectionHeaderId: sectionHeaderId
         }
-        _recordAgendaItemAjaxPanel.loadPanel(requestData);
+        _agendaItemAjaxPanel.loadPanel(requestData);
     }
 
     this.onAgendaItemManage = function (event) {
+        /// <summary>Event handler for when an agenda item is selected to be managed.</summary>
+        /// <param name="event">Details of the event being handled.</param>
+
         var agendaItemRow = $(event.target).closest('tr');
         var agendaItemId = agendaItemRow.data('agendaItemId');
         var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
@@ -143,7 +159,7 @@ function ReportEditor(editor) {
         $('.managing-agenda-item-name').text(agendaItemName);
         $('.managing-agenda-item').removeClass('hide');
 
-        _recordAgendaItemAjaxPanel.hidePanel();
+        _agendaItemAjaxPanel.hidePanel();
 
         $('#reportEditor').trigger('report:referenceChange', agendaItemId);
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
@@ -163,9 +179,9 @@ function ReportEditor(editor) {
 
         // Load the panel from the server.
         var requestData = {
-            recordAgendaItemId: agendaItemId
+            agendaItemId: agendaItemId
         }
-        _recordReferenceAjaxPanel.loadPanel(requestData);
+        _referenceAjaxPanel.loadPanel(requestData);
     }
 
     this.onActionChange = function(event, agendaItemId) {
@@ -181,9 +197,9 @@ function ReportEditor(editor) {
 
         // Load the panel from the server.
         var requestData = {
-            recordAgendaItemId: agendaItemId
+            agendaItemId: agendaItemId
         }
-        _recordActionAjaxPanel.loadPanel(requestData);
+        _actionAjaxPanel.loadPanel(requestData);
     }
 
     this.onActionItemChange = function(event, agendaItemId) {
@@ -199,16 +215,16 @@ function ReportEditor(editor) {
 
         // Load the panel from the server.
         var requestData = {
-            recordAgendaItemId: agendaItemId
+            agendaItemId: agendaItemId
         }
-        _recordActionItemAjaxPanel.loadPanel(requestData);
+        _actionItemAjaxPanel.loadPanel(requestData);
     }
 
     this.hideAgendaItemElementPanels = function() {
         /// <summary>Hides panels for agenda item elements (references, actions and action items).</summary>
 
-        _recordReferenceAjaxPanel.hidePanel();
-        _recordActionAjaxPanel.hidePanel();
-        _recordActionItemAjaxPanel.hidePanel();
+        _referenceAjaxPanel.hidePanel();
+        _actionAjaxPanel.hidePanel();
+        _actionItemAjaxPanel.hidePanel();
     }
 }

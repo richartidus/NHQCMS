@@ -87,8 +87,8 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
-        $("#recordSectionHeaderPanel .manage-btn").click(onRecordSectionHeaderManageButtonClick);
-        $("#recordSectionHeaderPanel .reorder-btn").click(onRecordSectionHeaderReorderButtonClick);
+        $("#sectionHeaderPanel .manage-btn").click(onRecordSectionHeaderManageButtonClick);
+        $("#sectionHeaderPanel .reorder-btn").click(onRecordSectionHeaderReorderButtonClick);
     });
 
     function onRecordSectionHeaderManageButtonClick() {
@@ -128,7 +128,7 @@ else
 
         // Begin the request to swap the items. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapRecordSectionHeaderPositions")", postData, function(response) {
-            $("#recordSectionHeaderPanel").html(response);
+            $("#sectionHeaderPanel").html(response);
             $('#reportEditor').trigger('report:reportChange');
         });
     }
@@ -136,6 +136,6 @@ else
     function disableRecordSectionHeaderPanelButtons() {
         /// <summary>Disables all buttons / links within the panel.</summary>
 
-        $("#recordSectionHeaderPanel").find('a, :button').attr('disabled', 'disabled');
+        $("#sectionHeaderPanel").find('a, :button').attr('disabled', 'disabled');
     }
 </script>

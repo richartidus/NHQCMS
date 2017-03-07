@@ -22,7 +22,7 @@ else
             </tr>
         </thead>
 
-        <tbody id="recordAgendaItemTableContent" data-section-header-id="@Model.RecordSectionHeaderId">
+        <tbody id="recordAgendaItemTableContent">
             @foreach (var recordAgendaItem in Model.RecordAgendaItems)
             {
                 <tr data-agenda-item-id="@recordAgendaItem.Id">
@@ -91,8 +91,8 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
-        $("#recordAgendaItemPanel .manage-btn").click(onRecordAgendaItemManageButtonClick);
-        $("#recordAgendaItemPanel .reorder-btn").click(onRecordAgendaItemReorderButtonClick);
+        $("#agendaItemPanel .manage-btn").click(onRecordAgendaItemManageButtonClick);
+        $("#agendaItemPanel .reorder-btn").click(onRecordAgendaItemReorderButtonClick);
     });
 
     function onRecordAgendaItemManageButtonClick() {
@@ -132,7 +132,7 @@ else
 
         // Begin the request to swap the items. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapRecordAgendaItemPositions")", postData, function(response) {
-            $("#recordAgendaItemPanel").html(response);
+            $("#agendaItemPanel").html(response);
             $('#reportEditor').trigger('report:reportChange');
         });
     }
@@ -140,6 +140,6 @@ else
     function disableRecordAgendaItemPanelButtons() {
         /// <summary>Disables all buttons / links within the panel.</summary>
 
-        $("#recordAgendaItemPanel").find('a, :button').attr('disabled', 'disabled');
+        $("#agendaItemPanel").find('a, :button').attr('disabled', 'disabled');
     };
 </script>
