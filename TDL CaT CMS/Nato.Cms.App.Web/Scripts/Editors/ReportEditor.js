@@ -43,6 +43,7 @@ function ReportEditor(editor) {
         _recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
         _recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
 
+        // Initialise event handlers.
         this.addEventHandlers();
 
         // Load section header panel and preview.
