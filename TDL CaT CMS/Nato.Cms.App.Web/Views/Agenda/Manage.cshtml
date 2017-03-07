@@ -51,25 +51,23 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
-<header class="clearfix">
-    <h2 class="pull-left">Meeting Agenda Management</h2>
+<div class="row-fluid">
+    <h2 class="inline-block">@ViewBag.Title</h2>
 
-    <div class="btn-toolbar pull-right">
-        @Html.ActionLink("Download Meeting Agenda", "GetAgendaDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
-        @Html.ActionLink("View Meeting Agenda", "Agenda", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default quickReportButtons", target = "_blank" })
+    <div class="pull-right btn-toolbar">
+        @Html.ActionLink("Download", "GetAgendaDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary" })
+        @Html.ActionLink("View", "Agenda", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
 
         @if (Model.IsAgendaClosedAndAgreed)
         {
-            @Html.ActionLink("Manage Record of Meeting", "Index", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-success quickReportButtons" })
+            @Html.ActionLink("Manage Record of Meeting", "Index", "Report", new { Id = @Model.ReportId }, new { @class = "btn btn-success" })
         }
-        else if(Model.CanAgendaBeAgreed)
+        else if (Model.CanAgendaBeAgreed)
         {
             <button class="btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok"></span></button>
         }
     </div>
-</header>
-
-<hr />
+</div>
 
 <div class="row"
      id="reportEditor"
