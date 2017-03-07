@@ -94,34 +94,7 @@ else
     function onRecordSectionHeaderManageButtonClick() {
         /// <summary>Event handler for when the manage buttons are clicked.</summary>
 
-        var sectionHeaderRow = $(this).closest('tr');
-
-        $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderRow.data('sectionHeaderId'));
-
-        // Update styling to show which section header is being managed.
-        setSectionHeaderRowManaging(sectionHeaderRow);
-    }
-
-    function setSectionHeaderRowManaging(sectionHeaderRowManaging) {
-        /// <summary>Sets the row in a table that represents the section header currently being managed.</summary>
-        /// <param name="sectionHeaderRowManaging" type="Object">jQuery object of the row that is being managed.</param>
-
-        var sectionHeaderTable = sectionHeaderRowManaging.closest('table');
-
-        // Remove manage styling from all existing rows.
-        sectionHeaderTable.find('.managing-label').remove();
-        sectionHeaderTable.find('.info').removeClass('info');
-        sectionHeaderTable.find('.manage-btn').removeAttr('disabled');
-
-        // Add manage styling to row being managed.
-        sectionHeaderRowManaging
-            .addClass('info');
-        sectionHeaderRowManaging
-            .children('.section-header-name')
-            .append('<span class="label label-primary managing-label">Managing</span>');
-        sectionHeaderRowManaging
-            .find('.manage-btn')
-            .attr('disabled', 'disabled');
+        $(this).trigger('report:sectionHeaderManage');
     }
 
     function onRecordSectionHeaderReorderButtonClick() {

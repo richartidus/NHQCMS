@@ -53,7 +53,9 @@ function ReportEditor(editor) {
     this.addEventHandlers = function() {
         _editor.on('report:reportChange', this.onReportChange);
         _editor.on('report:sectionHeaderChange', this.onSectionHeaderChange);
+        _editor.on('report:sectionHeaderManage', this.onSectionHeaderManage);
         _editor.on('report:agendaItemChange', this.onAgendaItemChange);
+        _editor.on('report:agendaItemManage', this.onAgendaItemManage);
         _editor.on('report:referenceChange', this.onReferenceChange);
         _editor.on('report:actionChange', this.onActionChange);
         _editor.on('report:actionItemChange', this.onActionItemChange);
@@ -98,6 +100,41 @@ function ReportEditor(editor) {
         _recordSectionHeaderAjaxPanel.setPanelHtml(response);
     }
 
+    this.onSectionHeaderManage = function (event) {
+        var sectionHeaderRow = $(event.target).closest('tr');
+        var sectionHeaderId = sectionHeaderRow.data('sectionHeaderId');
+        var sectionHeaderName = sectionHeaderRow.children('.section-header-name').text();
+
+        var stopManagingButton = $('<button/>')
+            .addClass('btn btn-primary')
+            .text('Stop Managing')
+            .click(function() {
+                $(this).trigger('report:sectionHeaderChange');
+                _recordAgendaItemAjaxPanel.hidePanel();
+                _recordReferenceAjaxPanel.hidePanel();
+                _recordActionAjaxPanel.hidePanel();
+                _recordActionItemAjaxPanel.hidePanel();
+            });
+
+        var stopManagingFooter = $('<div/>')
+            .addClass('panel-footer')
+            .append(stopManagingButton);
+
+        var stopManagingBody = $('<div/>')
+            .addClass('panel-body')
+            .html('Managing <strong>' + sectionHeaderName + '</strong>.');
+
+        _recordSectionHeaderAjaxPanel.clearPanel();
+        
+        var panelHtml = _recordSectionHeaderAjaxPanel.createHeadingObject()
+            .add(stopManagingBody)
+            .add(stopManagingFooter);
+
+        _recordSectionHeaderAjaxPanel.setPanelHtml(panelHtml);
+
+        $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderId);
+    }
+
     this.onAgendaItemChange = function (event, sectionHeaderId) {
         /// <summary>Populates the Record Agenda Item partial panel.</summary>
         /// <remarks>Event must be fired using .trigger("report:agendaItemChange", [ sectionHeaderId ]).</remarks>
@@ -137,6 +174,46 @@ function ReportEditor(editor) {
         /// <param name="response" type="String">The data returned from the server.</param>
 
         _recordAgendaItemAjaxPanel.setPanelHtml(response);
+    }
+
+    this.onAgendaItemManage = function (event) {
+        var agendaItemRow = $(event.target).closest('tr');
+        var agendaItemId = agendaItemRow.data('agendaItemId');
+        var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
+
+        var agendaItemTBody = agendaItemRow.closest('tbody');
+        var sectionHeaderId = agendaItemTBody.data('sectionHeaderId');
+
+        var stopManagingButton = $('<button/>')
+            .addClass('btn btn-primary')
+            .text('Stop Managing')
+            .data('sectionHeaderId', sectionHeaderId)
+            .click(function () {
+                $(this).trigger('report:agendaItemChange', $(this).data('sectionHeaderId'));
+                _recordReferenceAjaxPanel.hidePanel();
+                _recordActionAjaxPanel.hidePanel();
+                _recordActionItemAjaxPanel.hidePanel();
+            });
+
+        var stopManagingFooter = $('<div/>')
+            .addClass('panel-footer')
+            .append(stopManagingButton);
+
+        var stopManagingBody = $('<div/>')
+            .addClass('panel-body')
+            .html('Managing <strong>' + agendaItemName + '</strong>.');
+
+        _recordAgendaItemAjaxPanel.clearPanel();
+
+        var panelHtml = _recordAgendaItemAjaxPanel.createHeadingObject()
+            .add(stopManagingBody)
+            .add(stopManagingFooter);
+
+        _recordAgendaItemAjaxPanel.setPanelHtml(panelHtml);
+
+        $('#reportEditor').trigger('report:referenceChange', agendaItemId);
+        $('#reportEditor').trigger('report:actionChange', agendaItemId);
+        $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
     }
 
     this.onReferenceChange = function(event, agendaItemId) {
