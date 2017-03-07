@@ -66,18 +66,14 @@ function ReportEditor(editor) {
 
             _recordSectionHeaderAjaxPanel.showPanel();
             _recordAgendaItemAjaxPanel.hidePanel();
-            _recordReferenceAjaxPanel.hidePanel();
-            _recordActionAjaxPanel.hidePanel();
-            _recordActionItemAjaxPanel.hidePanel();
+            _self.hideAgendaItemElementPanels();
         });
 
         _editor.find('.managing-agenda-item-close').click(function () {
             $('.managing-agenda-item').addClass('hide');
 
             _recordAgendaItemAjaxPanel.showPanel();
-            _recordReferenceAjaxPanel.hidePanel();
-            _recordActionAjaxPanel.hidePanel();
-            _recordActionItemAjaxPanel.hidePanel();
+            _self.hideAgendaItemElementPanels();
         });
     }
     
@@ -147,9 +143,7 @@ function ReportEditor(editor) {
         _recordAgendaItemAjaxPanel.showPanel();
         _recordAgendaItemAjaxPanel.setProcessingState();
 
-        _recordReferenceAjaxPanel.hidePanel();
-        _recordActionAjaxPanel.hidePanel();
-        _recordActionItemAjaxPanel.hidePanel();
+        _self.hideAgendaItemElementPanels();
 
         var requestData = {
             // Get the currently selected Record Section Header ID from the dropdown.
@@ -295,5 +289,13 @@ function ReportEditor(editor) {
         /// <param name="response" type="String">The data returned from the server.</param>
 
         _recordActionItemAjaxPanel.setPanelHtml(response);
+    }
+
+    this.hideAgendaItemElementPanels = function() {
+        /// <summary>Hides panels for agenda item elements (references, actions and action items).</summary>
+
+        _recordReferenceAjaxPanel.hidePanel();
+        _recordActionAjaxPanel.hidePanel();
+        _recordActionItemAjaxPanel.hidePanel();
     }
 }
