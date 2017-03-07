@@ -22,6 +22,18 @@
      data-action-endpoint="@Url.Action("RecordActionPanel")"
      data-action-item-endpoint="@Url.Action("RecordActionItemPanel")">
     <div class="col-md-8" id="manageWindow">
+        <p class="managing-breadcrumbs">
+            <span class="managing-section hide">
+                Section: <strong class="managing-section-name">@* Section name goes here when managing. *@</strong>
+                <a href="#" class="text-danger managing-section-close"><i class="fa fa-close"></i></a>
+            </span>
+
+            <span class="managing-agenda-item hide">
+                Agenda Item: <strong class="managing-agenda-item-name">@* Agenda Item name goes here when managing. *@</strong>
+                <a href="#" class="text-danger managing-agenda-item-close"><i class="fa fa-close"></i></a>
+            </span>
+        </p>
+
         <div id="recordSectionHeaderPanel" class="panel panel-success">
             @* Populated via AJAX once DOM is ready. *@
         </div>

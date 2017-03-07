@@ -537,6 +537,10 @@ input[type=file] {
     overflow-y: scroll;
 }
 
+.managing-breadcrumbs > span {
+    margin-right: 20px;
+}
+
 /* End meeting management styles */
 
 /* jQuery UI auto-complete styles */
