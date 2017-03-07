@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.DeleteModal
@@ -21,6 +22,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             Description = agendaActionItem.Description;
             Deadline = agendaActionItem.Deadline;
             SilenceProcedure = agendaActionItem.SilenceProcedure;
+            AgendaAgendaItemId = agendaActionItem.AgendaAgendaItem.Id;
         }
 
         /// <summary>
@@ -60,5 +62,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         [DisplayName("Silence Procedure")]
         public bool SilenceProcedure { get; private set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="AgendaAgendaItem"/> the item belongs to.
+        /// </summary>
+        public int AgendaAgendaItemId { get; }
     }
 }

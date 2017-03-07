@@ -65,10 +65,8 @@
 
             $('#ajaxModal').modal('hide');
 
-            loadAgendaAgendaItemPanel();
-            loadAgendaReferencePanel();
-            loadAgendaActionPanel();
-            loadAgendaActionItemPanel();
+            $('#reportEditor').trigger('report:agendaItemChange', @Model.AgendaSectionHeaderId);
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }
