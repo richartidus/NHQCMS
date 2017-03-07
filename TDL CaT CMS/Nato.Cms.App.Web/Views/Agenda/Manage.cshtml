@@ -4,32 +4,6 @@
     ViewBag.Title = "Meeting Agenda Management";
 }
 
-<script>
-    var data = {
-        id: '@Model.MeetingId'
-    };
-    $(window).load(function() {
-        var doesReportExist = '@Model.IsAgendaClosedAndAgreed';
-        console.log(doesReportExist);
-        if (doesReportExist === "True") {
-            console.log("exists");
-            $(".btn").attr("disabled", "disabled");
-            setInterval(function() {
-                $(".btn").attr("disabled", "disabled");
-                $(".quickReportButtons").removeAttr("disabled");
-            }, 50);
-        };
-        getPreview();
-    });
-
-    function getPreview() {
-        $.get('@Url.Action("GetAgendaPartial", "MeetingDocument")', data, function(response) {
-            $('#previewWindow').empty().append(response);
-        });
-    };
-</script>
-
-
 <div class="modal fade" id="agendaAgreed">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -39,13 +13,13 @@
                 <h4 class="modal-title">Freeze and Agree Agenda</h4>
             </div>
             <div class="modal-body">
-                <p>
-                    <mark>Warning!</mark> Agreeing the Agenda will Freeze the Meeting Agenda and Create the Meeting Report.
-                </p>
+                <div class="alert alert-info no-margin-bottom">
+                    <span class="glyphicon glyphicon-info-sign"></span> Agreeing will freeze the agenda and create a Record of Meeting.
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                @Html.ActionLink("Agree Agenda", "CreateReport", new { Id = @Model.MeetingId }, new { @class = "btn btn-sm btn-success" })
+                @Html.ActionLink("Agree Agenda", "CreateReport", new { Id = @Model.MeetingId }, new { @class = "btn btn-primary" })
             </div>
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
@@ -64,7 +38,7 @@
         }
         else if (Model.CanAgendaBeAgreed)
         {
-            <button class="btn btn-success reportButton" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda <span class="glyphicon glyphicon-ok"></span></button>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#agendaAgreed">Agree Agenda</button>
         }
     </div>
 </div>
