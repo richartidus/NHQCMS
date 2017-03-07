@@ -75,6 +75,8 @@ function ReportEditor(editor) {
     }
     
     this.onReportChange = function () {
+        /// <summary>Event handler for when the content of a report has changed.</summary>
+
         var previewEndpoint = _editor.data('previewEndpoint');
 
         if (_previewXhr != null) {
@@ -92,10 +94,14 @@ function ReportEditor(editor) {
     this.onSectionHeaderChange = function() {
         /// <summary>Populates the Record Section Header partial panel.</summary>
 
+        // Load the panel from the server.
         _recordSectionHeaderAjaxPanel.loadPanel();
     }
 
     this.onSectionHeaderManage = function (event) {
+        /// <summary>Event handler for when a section header is selected to be managed.</summary>
+        /// <param name="event">Details of the event being handled.</param>
+
         var sectionHeaderRow = $(event.target).closest('tr');
         var sectionHeaderId = sectionHeaderRow.data('sectionHeaderId');
         var sectionHeaderName = sectionHeaderRow.children('.section-header-name').text();
@@ -110,16 +116,20 @@ function ReportEditor(editor) {
 
     this.onAgendaItemChange = function (event, sectionHeaderId) {
         /// <summary>Populates the Record Agenda Item partial panel.</summary>
+        /// <param name="event">Details of the event being raised.</param>
+        /// <param name="sectionHeaderId">ID of the section header currently being managed.</param>
         /// <remarks>Event must be fired using .trigger("report:agendaItemChange", [ sectionHeaderId ]).</remarks>
 
+        // Ensure a section header ID was passed when the event was triggered.
         if (sectionHeaderId === undefined) {
             throw new Error('Undefined sectionHeaderId.');
         }
 
+        // If the agenda item panel is being refreshed then a item is no longer being managed, so hide child elements.
         _self.hideAgendaItemElementPanels();
 
+        // Load the panel from the server.
         var requestData = {
-            // Get the currently selected Record Section Header ID from the dropdown.
             recordSectionHeaderId: sectionHeaderId
         }
         _recordAgendaItemAjaxPanel.loadPanel(requestData);
@@ -141,42 +151,54 @@ function ReportEditor(editor) {
     }
 
     this.onReferenceChange = function(event, agendaItemId) {
-        /// <summary>Populates the Record References partial panel.</summary>
+        /// <summary>Populates the References partial panel.</summary>
+        /// <param name="event">Details of the event being raised.</param>
+        /// <param name="agendaItemId">ID of the agenda item currently being managed.</param>
+        /// <remarks>Event must be fired using .trigger("report:referenceChange", [ agendaItemId ]).</remarks>
 
+        // Ensure an agenda item ID was passed when the event was triggered.
         if (agendaItemId === undefined) {
             throw new Error('Undefined agendaItemId.');
         }
 
+        // Load the panel from the server.
         var requestData = {
-            // Get the currently selected Agenda Item ID from the dropdown.
             recordAgendaItemId: agendaItemId
         }
         _recordReferenceAjaxPanel.loadPanel(requestData);
     }
 
     this.onActionChange = function(event, agendaItemId) {
-        /// <summary>Populates the Record Actions partial panel.</summary>
+        /// <summary>Populates the Actions partial panel.</summary>
+        /// <param name="event">Details of the event being raised.</param>
+        /// <param name="agendaItemId">ID of the agenda item currently being managed.</param>
+        /// <remarks>Event must be fired using .trigger("report:referenceChange", [ agendaItemId ]).</remarks>
 
+        // Ensure an agenda item ID was passed when the event was triggered.
         if (agendaItemId === undefined) {
             throw new Error('Undefined agendaItemId.');
         }
 
+        // Load the panel from the server.
         var requestData = {
-            // Get the currently selected Agenda Item ID from the dropdown.
             recordAgendaItemId: agendaItemId
         }
         _recordActionAjaxPanel.loadPanel(requestData);
     }
 
     this.onActionItemChange = function(event, agendaItemId) {
-        /// <summary>Populates the Record Action Items partial panel.</summary>
+        /// <summary>Populates the Action Items partial panel.</summary>
+        /// <param name="event">Details of the event being raised.</param>
+        /// <param name="agendaItemId">ID of the agenda item currently being managed.</param>
+        /// <remarks>Event must be fired using .trigger("report:referenceChange", [ agendaItemId ]).</remarks>
 
+        // Ensure an agenda item ID was passed when the event was triggered.
         if (agendaItemId === undefined) {
             throw new Error('Undefined agendaItemId.');
         }
 
+        // Load the panel from the server.
         var requestData = {
-            // Get the currently selected Agenda Item ID from the dropdown.
             recordAgendaItemId: agendaItemId
         }
         _recordActionItemAjaxPanel.loadPanel(requestData);
