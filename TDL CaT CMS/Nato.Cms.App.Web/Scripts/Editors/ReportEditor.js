@@ -26,14 +26,8 @@ function ReportEditor(editor) {
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
-        // Initialise AjaxPanels.
-        _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections', _editor.data('sectionHeaderEndpoint'));
-        _recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items', _editor.data('agendaItemEndpoint'));
-        _recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References', _editor.data('referenceEndpoint'));
-        _recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions', _editor.data('actionEndpoint'));
-        _recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items', _editor.data('actionItemEndpoint'));
-
-        // Initialise event handlers.
+        // Initialise variables and events.
+        this.initialiseAjaxPanels();
         this.addEventHandlers();
 
         // Load section header panel and preview.
@@ -41,7 +35,19 @@ function ReportEditor(editor) {
         _editor.trigger('report:reportChange');
     }
 
-    this.addEventHandlers = function() {
+    this.initialiseAjaxPanels = function() {
+        /// <summary>Initialise AjaxPanel variables.</summary>
+
+        _recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections', _editor.data('sectionHeaderEndpoint'));
+        _recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items', _editor.data('agendaItemEndpoint'));
+        _recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References', _editor.data('referenceEndpoint'));
+        _recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions', _editor.data('actionEndpoint'));
+        _recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items', _editor.data('actionItemEndpoint'));
+    }
+
+    this.addEventHandlers = function () {
+        /// <summary>Add event handlers to the editor.</summary>
+
         _editor.on('report:reportChange', this.onReportChange);
         _editor.on('report:sectionHeaderChange', this.onSectionHeaderChange);
         _editor.on('report:sectionHeaderManage', this.onSectionHeaderManage);
