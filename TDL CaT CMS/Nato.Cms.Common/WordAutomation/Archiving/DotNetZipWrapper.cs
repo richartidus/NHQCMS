@@ -7,19 +7,19 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
     /// <summary>
     /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface.
     /// </summary>
-    public class DotNetZipWrapper : IZipFile, IDisposable
+    public class DotNetZipWrapper : IZipOutputStream
     {
         /// <summary>
         /// The DotNetZip zip file that this class wraps
         /// </summary>
-        private readonly ZipFile _zipFile;
+        private readonly ZipOutputStream _zipFile;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DotNetZipWrapper"/> class.
         /// </summary>
-        public DotNetZipWrapper()
+        public DotNetZipWrapper(Stream outputStream)
         {
-            _zipFile = new ZipFile();
+            _zipFile = new ZipOutputStream(outputStream);
             IsDisposed = false;
         }
 
@@ -34,17 +34,13 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// <param name="directory">Name of directory to create.</param>
         public void CreateDirectory(string directory)
         {
-            _zipFile.AddDirectoryByName(directory);
-        }
+            // Ensure there is a slash on the end of the name (otherwise will be treated as a file).
+            if (directory[directory.Length - 1] != '/' && directory[directory.Length - 1] != '\\')
+            {
+                directory += '/';
+            }
 
-        /// <summary>
-        /// Add a file to the zip file.
-        /// </summary>
-        /// <param name="fileLocation">Location of the file to add.</param>
-        /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
-        public void AddFile(string fileLocation, string fileDestination)
-        {
-            _zipFile.AddFile(fileLocation, fileDestination);
+            _zipFile.PutNextEntry(directory);
         }
 
         /// <summary>
@@ -57,53 +53,20 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
             try
             {
                 stream.Position = 0;
-                _zipFile.AddEntry(fileDestination, stream);
+
+                _zipFile.PutNextEntry(fileDestination);
+                var buffer = new byte[2048];
+                var dataToRead = 0;
+                while ((dataToRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    _zipFile.Write(buffer, 0, dataToRead);
+                }
             }
             catch (ArgumentException)
             {
                 // If we get here, then the item has already been added. No need to add again.
                 // This does not need to be dealt with any further
             }
-        }
-
-        /// <summary>
-        /// Add a file from content to the zip file.
-        /// </summary>
-        /// <param name="content">The content to add.</param>
-        /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
-        public void AddFileFromContent(string content, string fileDestination)
-        {
-            _zipFile.AddEntry(fileDestination, content);
-        }
-
-        /// <summary>
-        /// Saves the file at the specified location.
-        /// </summary>
-        /// <param name="zipFileDestination">Location to save the file.</param>
-        public void Save(string zipFileDestination)
-        {
-            _zipFile.Save(zipFileDestination);
-        }
-
-        /// <summary>
-        /// Saves the file to disk.
-        /// </summary>
-        /// <exception cref="NoZipLocationSpecified">Thrown if no file name has been specified before calling save.</exception>
-        public void Save()
-        {
-            if (_zipFile.Name == string.Empty || _zipFile.Name == null)
-            {
-                _zipFile.Save();
-            }
-        }
-
-        /// <summary>
-        /// Saves the file to the supplied stream.
-        /// </summary>
-        /// <param name="outputSteam">Stream to save the file to.</param>
-        public void Save(Stream outputStream)
-        {
-            _zipFile.Save(outputStream);
         }
 
         /// <summary>
