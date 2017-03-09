@@ -316,7 +316,7 @@
     <Compile Include="EntityServices\Interfaces\ILogEntryQuery.cs" />
     <Compile Include="EntityServices\LogService.cs" />
     <Compile Include="EntityServices\MilitaryServiceService.cs" />
-    <Compile Include="Archiving\DotNetZipWrapper.cs" />
+    <Compile Include="Archiving\DotNetZipOutputStreamWrapper.cs" />
     <Compile Include="Archiving\IZipOutputStream.cs" />
     <Compile Include="Archiving\MeetingZipDirectoryStructure.cs" />
     <Compile Include="MeetingServices\MeetingArchiveBuilder.cs" />

@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         {
             var builder = new MeetingArchiveBuilder(_unitOfWork, _movementRecordDocumentFactory, _documentRevisionService, _logger);
 
-            using (var zipOutputStream = new DotNetZipWrapper(outputStream))
+            using (var zipOutputStream = new DotNetZipOutputStreamWrapper(outputStream))
             {
                 builder
                 .SetBuildingUser(buildingUser)

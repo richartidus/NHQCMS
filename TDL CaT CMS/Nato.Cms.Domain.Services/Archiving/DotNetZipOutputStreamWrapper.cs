@@ -1,25 +1,25 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using Ionic.Zip;
 
 namespace Nato.Cms.Domain.Services.Archiving
 {
     /// <summary>
-    /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface.
+    /// <see cref="ZipOutputStream"/> implementation of <see cref="IZipOutputStream"/>.
     /// </summary>
-    public class DotNetZipWrapper : IZipOutputStream
+    public class DotNetZipOutputStreamWrapper : IZipOutputStream
     {
         /// <summary>
-        /// The DotNetZip zip file that this class wraps
+        /// The zip output stream that this class wraps.
         /// </summary>
-        private readonly ZipOutputStream _zipFile;
+        private readonly ZipOutputStream _zipOutputStream;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DotNetZipWrapper"/> class.
+        /// Initializes a new instance of the <see cref="DotNetZipOutputStreamWrapper"/> class.
         /// </summary>
-        public DotNetZipWrapper(Stream outputStream)
+        /// <param name="outputStream">Stream to write the zip contents to.</param>
+        public DotNetZipOutputStreamWrapper(Stream outputStream)
         {
-            _zipFile = new ZipOutputStream(outputStream);
+            _zipOutputStream = new ZipOutputStream(outputStream);
             IsDisposed = false;
         }
 
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Archiving
                 directory += '/';
             }
 
-            _zipFile.PutNextEntry(directory);
+            _zipOutputStream.PutNextEntry(directory);
         }
 
         /// <summary>
@@ -50,22 +50,18 @@ namespace Nato.Cms.Domain.Services.Archiving
         /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
         public void AddFile(Stream stream, string fileDestination)
         {
-            try
-            {
-                stream.Position = 0;
+            // Ensure file stream is at start before writing to the zip stream.
+            stream.Position = 0;
 
-                _zipFile.PutNextEntry(fileDestination);
-                var buffer = new byte[2048];
-                var dataToRead = 0;
-                while ((dataToRead = stream.Read(buffer, 0, buffer.Length)) > 0)
-                {
-                    _zipFile.Write(buffer, 0, dataToRead);
-                }
-            }
-            catch (ArgumentException)
+            // Add an entry to the zip to mark that a new file is being added.
+            _zipOutputStream.PutNextEntry(fileDestination);
+
+            // While there is still stream data to read, write it to the zip stream.
+            var buffer = new byte[2048];
+            var dataToRead = 0;
+            while ((dataToRead = stream.Read(buffer, 0, buffer.Length)) > 0)
             {
-                // If we get here, then the item has already been added. No need to add again.
-                // This does not need to be dealt with any further
+                _zipOutputStream.Write(buffer, 0, dataToRead);
             }
         }
 
@@ -76,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Archiving
         {
             if (IsDisposed == false)
             {
-                _zipFile.Dispose();
+                _zipOutputStream.Dispose();
                 IsDisposed = true;
             }
         }
