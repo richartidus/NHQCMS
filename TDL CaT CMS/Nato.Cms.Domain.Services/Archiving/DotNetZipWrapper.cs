@@ -2,7 +2,7 @@
 using System.IO;
 using Ionic.Zip;
 
-namespace Nato.Cms.Common.WordAutomation.Archiving
+namespace Nato.Cms.Domain.Services.Archiving
 {
     /// <summary>
     /// Facade for the DotNetZip file so that it can implement the Borwell IZipFile interface.
