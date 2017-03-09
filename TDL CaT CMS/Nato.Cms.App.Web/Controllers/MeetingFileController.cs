@@ -387,14 +387,18 @@ namespace Nato.Cms.App.Web.Controllers
         private void WriteOutErrors(DotNetZipWrapper zipFile)
         {
             // Generate content of error log.
-            var stringBuilder = new StringBuilder();
-            foreach (string line in _errorLogLines)
+            using (var logStream = new MemoryStream())
             {
-                stringBuilder.AppendLine(line);
-            }
+                using (var streamWriter = new StreamWriter(logStream))
+                {
+                    foreach (var line in _errorLogLines)
+                    {
+                        streamWriter.WriteLine(line);
+                    }
+                }
 
-            // Add to the zip file.
-            zipFile.AddFileFromContent(stringBuilder.ToString(), "Error log.txt");
+                zipFile.AddFile(logStream, "Error Log.txt");
+            }
         }
 
         /// <summary>
