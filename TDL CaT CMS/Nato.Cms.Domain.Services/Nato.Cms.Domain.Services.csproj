@@ -319,6 +319,8 @@
     <Compile Include="Archiving\DotNetZipWrapper.cs" />
     <Compile Include="Archiving\IZipOutputStream.cs" />
     <Compile Include="Archiving\MeetingZipDirectoryStructure.cs" />
+    <Compile Include="MeetingServices\MeetingArchiveBuilder.cs" />
+    <Compile Include="MeetingServices\MeetingArchiveService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\Exceptions\UserCannotAttendMeetingException.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\IMeetingAttendanceService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceStatus.cs" />
