@@ -2,12 +2,10 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -178,20 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
                             {
                                 if (reference.Revision.PublishedFile != null)
                                 {
-                                    try
-                                    {
-                                        var referenceRevisionFileStream = _documentRevisionService.PublishedFileStream(
-                                            reference.Revision,
-                                            reference.Revision.PublishedFile,
-                                            currentUser);
-                                        zipFile.AddFile(
-                                            referenceRevisionFileStream,
-                                            $@"{referenceFolder}\{reference.Revision.PublishedFile.FullFileName}");
-                                    }
-                                    catch (RevisionFileNotFoundException exception)
-                                    {
-                                        ErrorFileNotFound(referenceFolder, exception.Message);
-                                    }
+                                    AddRevisionToZip(zipFile, currentUser, referenceFolder, reference.Revision);
                                 }
                                 else
                                 {
@@ -224,20 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
                         // Add the response to the reference folder.
                         if (response.Revision.PublishedFile != null)
                         {
-                            try
-                            {
-                                var responseRevisionFileStream = _documentRevisionService.PublishedFileStream(
-                                    response.Revision,
-                                    response.Revision.PublishedFile,
-                                    currentUser);
-                                zipFile.AddFile(
-                                    responseRevisionFileStream,
-                                    $@"{referenceResponseLocation}\{response.Revision.PublishedFile.FullFileName}");
-                            }
-                            catch (RevisionFileNotFoundException exception)
-                            {
-                                ErrorFileNotFound(referenceResponseLocation, exception.Message);
-                            }
+                            AddRevisionToZip(zipFile, currentUser, referenceResponseLocation, response.Revision);
                         }
                         else
                         {
@@ -284,13 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var responseRevisionFileStream = _documentRevisionService.PublishedFileStream(
-                            publishedRevision,
-                            publishedRevision.PublishedFile,
-                            currentUser);
-                        zipFile.AddFile(
-                            responseRevisionFileStream,
-                            $@"{revisionSubmissionFolder}\{publishedRevision.PublishedFile.FullFileName}");
+                        AddRevisionToZip(zipFile, currentUser, revisionSubmissionFolder, publishedRevision);
                     }
                     catch (RevisionFileNotFoundException exception)
                     {
@@ -334,10 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            var changeProposalRevisionFileStream = _documentRevisionService.PublishedFileStream(changeProposalRevision, changeProposalRevision.PublishedFile, currentUser);
-                            zipFile.AddFile(
-                                changeProposalRevisionFileStream,
-                                $@"{changeProposalRevisionLocation}\{changeProposalRevision.PublishedFile.FullFileName}");
+                            AddRevisionToZip(zipFile, currentUser, changeProposalRevisionLocation, changeProposalRevision);
                         }
                         catch (RevisionFileNotFoundException exception)
                         {
@@ -361,10 +324,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             try
                             {
-                                var commentSheetRevisionFileStream = _documentRevisionService.PublishedFileStream(commentSheetRevision, commentSheetRevision.PublishedFile, currentUser);
-                                zipFile.AddFile(
-                                    commentSheetRevisionFileStream,
-                                    $@"{commentSheetRevisionLocation}\{commentSheetRevision.PublishedFile.FullFileName}");
+                                AddRevisionToZip(zipFile, currentUser, commentSheetRevisionLocation, commentSheetRevision);
                             }
                             catch (RevisionFileNotFoundException exception)
                             {
@@ -438,6 +398,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return actionItemsForMeeting;
+        }
+
+        /// <summary>
+        /// Adds a revision to a ZIP file.
+        /// </summary>
+        /// <param name="zipFile">ZIP file to write to.</param>
+        /// <param name="currentUser">User creating the ZIP.</param>
+        /// <param name="referenceFolder">Folder within the ZIP to place the revision in.</param>
+        /// <param name="revision">Revision to add to the ZIP.</param>
+        private void AddRevisionToZip(DotNetZipWrapper zipFile, User currentUser, string referenceFolder, Revision revision)
+        {
+            try
+            {
+                using (var referenceRevisionFileStream = _documentRevisionService.PublishedFileStream(revision, revision.PublishedFile, currentUser))
+                {
+                    zipFile.AddFile(referenceRevisionFileStream, $@"{referenceFolder}\{revision.PublishedFile.FullFileName}");
+                }
+            }
+            catch (RevisionFileNotFoundException exception)
+            {
+                ErrorFileNotFound(referenceFolder, exception.Message);
+            }
         }
     }
 }
