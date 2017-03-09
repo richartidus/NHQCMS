@@ -60,9 +60,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var meeting = GetRepository<Meeting>().Get(id);
 
-                // Generate the zip file.
-                var memoryStream = new MemoryStream();
-                using (var zipFile = new DotNetZipWrapper())
+                // Disable output buffering so ZIP is streamed straight through to client.
+                Response.BufferOutput = false;
+
+                // Configure headers for file download.
+                string archiveName = string.Format("archive-{0}.zip", DateTime.Now.ToString("yyyy-MMM-dd-HHmmss"));
+                Response.ContentType = "application/zip";
+                Response.AddHeader("content-disposition", "attachment; filename=" + archiveName);
+
+                // Create the zip file using the output stream to send data to client as it is compressed.
+                using (var zipFile = new DotNetZipWrapper(Response.OutputStream))
                 {
                     // Populate the folders.
                     PopulateAgendaFolder(meeting, zipFile);
@@ -71,19 +78,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     // Write out the error log file.
                     WriteOutErrors(zipFile);
-
-                    // Save the zip file to the memory stream.
-                    zipFile.Save(memoryStream);
-
-                    // Reset pointer, as needs to be at begining before passing it to be written to the zip file.
-                    memoryStream.Seek(0, SeekOrigin.Begin);
                 }
 
-                // Return the Meeting zip file.
-                return new FileStreamResult(memoryStream, "application/zip")
-                {
-                    FileDownloadName = $"{NumberOrdinal.Ordinal(meeting.Number)} {meeting.Group.Name} Meeting.zip"
-                };
+                return null;
             }
             catch (EntityNotFoundException)
             {
