@@ -383,6 +383,10 @@
     <Compile Include="WordDocumentGeneration\Attendance\AttendanceWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\MeetingListHelper.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordChangeProposalViewModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordMultiDocumentGroupViewModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordViewModel.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentNumberingStyler.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentStyleInformation.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriterSetUpParameters.cs" />

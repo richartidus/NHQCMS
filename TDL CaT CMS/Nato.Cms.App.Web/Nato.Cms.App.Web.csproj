@@ -287,7 +287,6 @@
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
-    <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
@@ -1039,7 +1038,6 @@
     <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
     <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
-    <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
@@ -1098,8 +1096,6 @@
     <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\ModelStateException.cs" />
-    <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
-    <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />

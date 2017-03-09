@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models
 {
     /// <summary>
     /// View model that represents a movement record

@@ -5,7 +5,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Common;
@@ -18,6 +17,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
