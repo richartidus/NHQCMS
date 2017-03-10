@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(int groupId)
         {
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
-            model.ParticipatingEntity = GetCurrentUser().GetParticipatingEntity().Name;
+            model.ParticipatingEntityName = GetCurrentUser().GetParticipatingEntity().Name;
             var group = GetRepository<Group>().Get(groupId);
             model.GroupId = group.Id;
             model.GroupName = group.Name;
@@ -534,7 +534,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GroupId = groupId,
                 GroupName = group.Name,
-                ParticipatingEntity = _userParticipatingEntity.Name
+                ParticipatingEntityName = _userParticipatingEntity.Name
             };
             if (_userParticipatingEntity.CanVote)
             {
@@ -577,10 +577,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the document voting period still waiting on votes for the specified nation and voting period
+        /// Gets the document voting period still waiting on votes for the specified entity and voting period
         /// </summary>
         /// <param name="votingPeriod">Parent voting period of the document voting period</param>
-        /// <returns>Document voting periods awaiting a vote from the nation</returns>
+        /// <returns>Document voting periods awaiting a vote from the entity</returns>
         private IEnumerable<RevisionVotingPeriodLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
         {
             var allDocumentVotingPeriods =
@@ -683,7 +683,7 @@ namespace Nato.Cms.App.Web.Controllers
             var latestVoteByUsersEntityOnDocument =
                 GetRepository<VotingHistory>()
                     .Get(
-                        vh => vh.NationId == _userParticipatingEntity.Id && vh.RevisionVotingPeriodLink.Id == revisionVotingPeriodLink.Id)
+                        vh => vh.VotingEntityId == _userParticipatingEntity.Id && vh.RevisionVotingPeriodLink.Id == revisionVotingPeriodLink.Id)
                     .OrderByDescending(vh => vh.Section.MovementOrder)
                     .FirstOrDefault();
 
@@ -743,11 +743,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentVotingLinkId">
         /// The Id of the <see cref="RevisionVotingPeriodLink"/> to populate the view model with.
         /// </param>
-        /// <param name="nations">The <see cref="Nation"/> entities to populate the view model with. </param>
+        /// <param name="votingEntities">The voting entities to populate the view model with. </param>
         /// <returns>Newly constructed view model.</returns>
         private VoteResultsViewModel ConvertToVoteResultsViewModel(
             int documentVotingLinkId,
-            Dictionary<int, string> nations)
+            Dictionary<int, string> votingEntities)
         {
             VoteResultsViewModel result = new VoteResultsViewModel();
             var documentVotingLink =
@@ -755,18 +755,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             result.DlcpNumber = documentVotingLink.Revision.DocumentNumberForRevision;
             result.DocId = documentVotingLink.Revision.Document.Id;
-            result.VotingEntities = nations;
+            result.VotingEntities = votingEntities;
 
-            var nationsFinalVoteAgainstCP =
+            var entitiesFinalVoteAgainstCP =
                 GetRepository<VotingHistory>().Get()
                     .Where(vote => vote.RevisionVotingPeriodLink.Id == documentVotingLink.Id)
-                    .GroupBy(vote => vote.NationId)
+                    .GroupBy(vote => vote.VotingEntityId)
                     .OrderBy(pair => pair.Key)
                     .Select(
                         pair => pair.OrderByDescending(vote => vote.VoteDate)
                             .FirstOrDefault());
 
-            result.Votes = nationsFinalVoteAgainstCP.ToDictionary(k => k.NationId, v => v.Section);
+            result.Votes = entitiesFinalVoteAgainstCP.ToDictionary(k => k.VotingEntityId, v => v.Section);
 
             var changeProposal = documentVotingLink.Revision.Document as ChangeProposal;
 

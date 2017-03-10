@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Models
 {
     public class VotingHistory : DataStoreEntityBase
     {
-        public int NationId { get; private set; }
+        public int VotingEntityId { get; private set; }
 
         [ForeignKey("Section")]
         public int SectionId { get; private set; }
@@ -23,11 +23,11 @@ namespace Nato.Cms.Domain.Models
         {
         }
 
-        public VotingHistory(RevisionVotingPeriodLink revisionVotingPeriodLink, int nationId, int sectionId, int id = default(int))
+        public VotingHistory(RevisionVotingPeriodLink revisionVotingPeriodLink, int votingEntityId, int sectionId, int id = default(int))
             : base(id)
         {
             RevisionVotingPeriodLink = revisionVotingPeriodLink;
-            NationId = nationId;
+            VotingEntityId = votingEntityId;
             SectionId = sectionId;
             VoteDate = DateTime.UtcNow;
         }
