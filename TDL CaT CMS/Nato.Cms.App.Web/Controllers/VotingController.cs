@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Nations =
                             GetRepository<Nation>()
                                 .Get()
-                                .Where(n => n.Communities.Any(community => community.CanVote()))
+                                .Where(documentOwner => documentOwner.CanVote)
                                 .ToDictionary(k => k.Id, v => v.Abbreviation)
                     }
                 };
@@ -483,7 +483,6 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int, string> nations =
                 GetRepository<Nation>()
                     .Get()
-                    .Where(n => n.Communities.Any(community => community.CanVote()))
                     .ToDictionary(k => k.Id, v => v.Abbreviation);
             documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
 
@@ -538,7 +537,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupName = group.Name,
                 NationName = _userParticipatingEntity.Name
             };
-            if (UsersEntityCanVote())
+            if (_userParticipatingEntity.CanVote)
             {
                 var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
                 if (activePeriod != null && activePeriod.Active)
@@ -576,26 +575,6 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<RevisionVotingPeriodLink>().Save(link);
                 }
             }
-        }
-
-        /// <summary>
-        /// Determines if the entity the user represents can vote on Change Proposals
-        /// </summary>
-        /// <returns>Boolean value as to whether the <see cref="User"/>'s entity can vote on Change Proposals.</returns>
-        private bool UsersEntityCanVote()
-        {
-            bool canVote = false;
-            if (_userParticipatingEntity is Nation)
-            {
-                var entityAsNation = _userParticipatingEntity as Nation;
-                canVote = entityAsNation.Communities.Any(community => community.CanVote());
-            }
-            else if (_userParticipatingEntity is NatoBody)
-            {
-                canVote = true;
-            }
-
-            return canVote;
         }
 
         /// <summary>
