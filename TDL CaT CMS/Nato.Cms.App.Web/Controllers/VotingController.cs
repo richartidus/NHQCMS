@@ -527,8 +527,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model, constructed from the <see cref="Group"/> provided.</returns>
         private ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
-            _userParticipatingEntity =
-                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).GetParticipatingEntity();
+            _userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
             var group = GetRepository<Group>().Get(groupId);
             var model = new ActiveVotingPeriodViewModel
             {
