@@ -109,6 +109,12 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public bool IsNatoNation => Communities.Any(community => community.IsNatoCommunity);
 
         /// <summary>
+        /// Gets a value indicating whether the entity can cast votes.
+        /// </summary>
+        /// <remarks><see cref="Nation"/>s can vote if they are a <see cref="IsNatoNation"/>.</remarks>
+        public override bool CanVote => IsNatoNation;
+
+        /// <summary>
         /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
