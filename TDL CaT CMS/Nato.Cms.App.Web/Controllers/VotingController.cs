@@ -354,7 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).Nationality;
+            Nation nation = GetCurrentUser().Nationality;
             foreach (int dlcp in confirmedDLCPs)
             {
                 var docVoteLink =
