@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models
 
         public int GroupId { get; set; }
 
-        public string NationName { get; set; }
+        public string ParticipatingEntity { get; set; }
 
         public Dictionary<int, int> VotedMovementIds { get; set; }
 
