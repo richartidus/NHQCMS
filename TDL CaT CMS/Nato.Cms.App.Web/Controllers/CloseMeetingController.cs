@@ -278,7 +278,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 AgendaAgendaItem = agendaAgendaItem,
                                 Position = nextPosition++,
                                 Description = $"Note the status of {nextMeeting.Group.Name} Action Item {recordActionItem.FormattedNumber}",
-                                MeetingRaisedAt = recordActionItem.MeetingRaisedAt
+                                MeetingRaisedAt = agendaAgendaItem.AgendaSectionHeader.Agenda.Meeting
                             };
                             GetRepository<AgendaAction>().Save(agendaAction);
 
