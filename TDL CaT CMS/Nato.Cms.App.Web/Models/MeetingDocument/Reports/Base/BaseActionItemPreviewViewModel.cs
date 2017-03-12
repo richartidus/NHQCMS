@@ -51,16 +51,16 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// <summary>
         /// Gets actionees formatted for display in a <see cref="Record"/> preview.
         /// </summary>
-        /// <param name="recordActionItem">Item to format actionees of.</param>
+        /// <param name="actionItem">Item to format actionees of.</param>
         /// <returns>Formatted actionee string to display in view.</returns>
-        private static string GetFormattedActionees(TActionItem recordActionItem)
+        private static string GetFormattedActionees(TActionItem actionItem)
         {
             var formattedActionees = "Nations and SCs";
-            if (recordActionItem.IncludeAllActionees == false)
+            if (actionItem.IncludeAllActionees == false)
             {
                 formattedActionees = string.Join(
                     ", ",
-                    recordActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                    actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
             }
 
             return formattedActionees;

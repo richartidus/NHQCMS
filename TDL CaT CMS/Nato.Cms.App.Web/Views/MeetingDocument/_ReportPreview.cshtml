@@ -6,9 +6,9 @@
     int _globalCommentCount = 1;
 }
 
-@helper WriteActionItemLink(IActionItemPreviewModel recordActionItem)
+@helper WriteActionItemLink(IActionItemPreviewModel actionItem)
 {
-    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{recordActionItem.FormattedNumber}\">{recordActionItem.FormattedNumber}</a>";
+    var actionItemLink = $"<a href=\"{ Url.Action("Index", "ActionItemStatus", new { id = @Model.MeetingId })}#{actionItem.FormattedNumber}\">{actionItem.FormattedNumber}</a>";
 
     <span>@Html.Raw($"{Model.GroupName} Action Item {actionItemLink}")</span>
 }
@@ -49,69 +49,69 @@
         }
     </div>
 
-    @foreach (var recordSectionHeader in Model.SectionHeaders.OrderBy(s => s.Position))
+    @foreach (var sectionHeader in Model.SectionHeaders.OrderBy(sectionHeader => sectionHeader.Position))
     {
-        <h2 class="@WriteReportStyleClasses(recordSectionHeader.Styles)">
-            <span class="indent">@recordSectionHeader.Position</span>
-            @recordSectionHeader.Name
+        <h2 class="@WriteReportStyleClasses(sectionHeader.Styles)">
+            <span class="indent">@sectionHeader.Position</span>
+            @sectionHeader.Name
         </h2>
 
-        foreach (var recordAgendaItem in recordSectionHeader.AgendaItems.OrderBy(a => a.Position))
+        foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(agendaItem => agendaItem.Position))
         {
-            <h3 class="@WriteReportStyleClasses(recordAgendaItem.Styles)">
-                <span class="indent">@recordSectionHeader.Position.@recordAgendaItem.Position</span>
-                @recordAgendaItem.Name
+            <h3 class="@WriteReportStyleClasses(agendaItem.Styles)">
+                <span class="indent">@sectionHeader.Position.@agendaItem.Position</span>
+                @agendaItem.Name
             </h3>
 
-            if (recordAgendaItem.References.Any())
+            if (agendaItem.References.Any())
             {
                 <h4>References:</h4>
                 <ol class="references" type="a">
-                    @foreach (var recordReference in recordAgendaItem.References.OrderBy(recordReference => recordReference.Position))
+                    @foreach (var reference in agendaItem.References.OrderBy(reference => reference.Position))
                     {
-                        <li class="@WriteReportStyleClasses(recordReference.Styles)">
-                            @Html.ActionLink(recordReference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = recordReference.RevisionId, original = false }, null)
+                        <li class="@WriteReportStyleClasses(reference.Styles)">
+                            @Html.ActionLink(reference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = reference.RevisionId, original = false }, null)
                         </li>
                     }
                 </ol>
             }
 
-            if (recordAgendaItem.Actions.Any())
+            if (agendaItem.Actions.Any())
             {
                 <h4>Actions:</h4>
                 <ol class="actions" type="a">
-                    @foreach (var recordAction in recordAgendaItem.Actions.OrderBy(recordAction => recordAction.Position))
+                    @foreach (var action in agendaItem.Actions.OrderBy(action => action.Position))
                     {
-                        if (recordAction.ActionItem == null)
+                        if (action.ActionItem == null)
                         {
-                            <li class="@WriteReportStyleClasses(recordAction.Styles)">
-                                @recordAction.Description
+                            <li class="@WriteReportStyleClasses(action.Styles)">
+                                @action.Description
                             </li>
                         }
                         else
                         {
-                            <li id="@recordAction.ActionItem.FormattedNumber" class="@WriteReportStyleClasses(recordAction.Styles)">
-                                Note the status of @WriteActionItemLink(recordAction.ActionItem)
+                            <li id="@action.ActionItem.FormattedNumber" class="@WriteReportStyleClasses(action.Styles)">
+                                Note the status of @WriteActionItemLink(action.ActionItem)
 
                                 <p>
-                                    <span class="indent">&nbsp;</span>@recordAction.ActionItem.Description
+                                    <span class="indent">&nbsp;</span>@action.ActionItem.Description
                                     <br />
-                                    <span class="indent">&nbsp;</span>- <span>@recordAction.ActionItem.Actionees</span>
+                                    <span class="indent">&nbsp;</span>- <span>@action.ActionItem.Actionees</span>
                                     <br />
-                                    <span class="indent">&nbsp;</span>- @recordAction.ActionItem.Deadline
+                                    <span class="indent">&nbsp;</span>- @action.ActionItem.Deadline
                                 </p>
                             </li>
                         }
 
                         // Do we have any comments, or has the action been discussed, is associated to action item, and it is still open after being discussed.
-                        if (recordAction.Comments.Any() || recordAction.Retained)
+                        if (action.Comments.Any() || action.Retained)
                         {
                             <p>The @Model.GroupName:</p>
 
-                            foreach (var actionComment in recordAction.Comments.OrderBy(comment => comment.Position))
+                            foreach (var comment in action.Comments.OrderBy(comment => comment.Position))
                             {
                                 // Is the comment related to an action item?
-                                if (actionComment.ActionItem != null)
+                                if (comment.ActionItem != null)
                                 {
                                     // Generate pre and post fixes for the action item title.
                                     var isNewActionItem = actionComment.ActionItem.Open && actionComment.ActionItem.InitialRaising;
@@ -122,19 +122,19 @@
                                         actionItemStatus = isNewActionItem ? "ESTABLISHED" : "REOPENED";
                                     }
 
-                                    <p id="@actionComment.ActionItem.FormattedNumber">
+                                    <p id="@comment.ActionItem.FormattedNumber">
                                         @WriteCommentIndexIndent()
-                                        <span>agreed <b>@actionItemPrefix @WriteActionItemLink(actionComment.ActionItem)</b> to be <b>@actionItemStatus</b></span>
+                                        <span>agreed <b>@actionItemPrefix @WriteActionItemLink(comment.ActionItem)</b> to be <b>@actionItemStatus</b></span>
                                     </p>
 
                                     if (isNewActionItem)
                                     {
                                         <p>
-                                            <span class="indent">&nbsp;</span>@actionComment.ActionItem.Description
+                                            <span class="indent">&nbsp;</span>@comment.ActionItem.Description
                                             <br />
-                                            <span class="indent">&nbsp;</span>- @actionComment.ActionItem.Actionees
+                                            <span class="indent">&nbsp;</span>- @comment.ActionItem.Actionees
                                             <br />
-                                            <span class="indent">&nbsp;</span>- @actionComment.ActionItem.Deadline
+                                            <span class="indent">&nbsp;</span>- @comment.ActionItem.Deadline
                                         </p>
                                     }
                                 }
@@ -142,16 +142,16 @@
                                 {
                                     <p>
                                         @WriteCommentIndexIndent()
-                                        @actionComment.Comment
+                                        @comment.Comment
                                     </p>
                                 }
                             }
 
-                            if (recordAction.Retained)
+                            if (action.Retained)
                             {
                                 <p>
                                     @WriteCommentIndexIndent()
-                                    <span>agreed <b>@WriteActionItemLink(recordAction.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @recordAction.ActionItem.Deadline</span>
+                                    <span>agreed <b>@WriteActionItemLink(action.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.ActionItem.Deadline</span>
                                 </p>
                             }
                         }
