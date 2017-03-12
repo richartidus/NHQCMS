@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             // Find elements with a null MeetingRaisedAt property.
             var elementsWithNullMeetingRaisedAt = DbContext
                 .Set<T>()
-                .Where(baseAction => baseAction.MeetingRaisedAt == null)
+                .Where(baseAgendaItemElement => baseAgendaItemElement.MeetingRaisedAt == null)
                 .ToList();
 
             // Find and set the MeetingRaised at property for each unset element.
