@@ -94,11 +94,11 @@
                                 Note the status of @WriteActionItemLink(action.ActionItem)
 
                                 <p>
-                                    <span class="indent">&nbsp;</span>@action.ActionItem.Description
+                                    <span class="indent">&nbsp;</span>@action.ActionItem.InitialDescription
                                     <br />
-                                    <span class="indent">&nbsp;</span>- <span>@action.ActionItem.Actionees</span>
+                                    <span class="indent">&nbsp;</span>- <span>@action.ActionItem.InitialActionees</span>
                                     <br />
-                                    <span class="indent">&nbsp;</span>- @action.ActionItem.Deadline
+                                    <span class="indent">&nbsp;</span>- @action.ActionItem.InitialDeadline
                                 </p>
                             </li>
                         }
@@ -130,11 +130,11 @@
                                     if (isNewActionItem)
                                     {
                                         <p>
-                                            <span class="indent">&nbsp;</span>@comment.ActionItem.Description
+                                            <span class="indent">&nbsp;</span>@comment.ActionItem.ActualDescription
                                             <br />
-                                            <span class="indent">&nbsp;</span>- @comment.ActionItem.Actionees
+                                            <span class="indent">&nbsp;</span>- @comment.ActionItem.ActualActionees
                                             <br />
-                                            <span class="indent">&nbsp;</span>- @comment.ActionItem.Deadline
+                                            <span class="indent">&nbsp;</span>- @comment.ActionItem.ActualDeadline
                                         </p>
                                     }
                                 }
@@ -151,7 +151,7 @@
                             {
                                 <p>
                                     @WriteCommentIndexIndent()
-                                    <span>agreed <b>@WriteActionItemLink(action.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.ActionItem.Deadline</span>
+                                    <span>agreed <b>@WriteActionItemLink(action.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.ActionItem.ActualDeadline</span>
                                 </p>
                             }
                         }

@@ -17,9 +17,12 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         protected BaseActionItemPreviewViewModel(TActionItem actionItem)
         {
             FormattedNumber = actionItem.FormattedNumber;
-            Description = actionItem.Description;
-            Actionees = GetFormattedActionees(actionItem);
-            Deadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
+            InitialDescription = actionItem.Description;
+            ActualDescription = actionItem.Description;
+            InitialActionees = GetFormattedActionees(actionItem);
+            ActualActionees = GetFormattedActionees(actionItem);
+            InitialDeadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
+            ActualDeadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
             InitialRaising = actionItem.IsInitialRaising;
         }
 
@@ -29,19 +32,34 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         public string FormattedNumber { get; }
 
         /// <summary>
-        /// Gets the description for the item.
+        /// Gets or sets the intial description for the item.
         /// </summary>
-        public string Description { get; }
+        public string InitialDescription { get; protected set; }
 
         /// <summary>
-        /// Gets the actionees for the item.
+        /// Gets the actual description for the item.
         /// </summary>
-        public string Actionees { get; }
+        public string ActualDescription { get; }
 
         /// <summary>
-        /// Gets the deadline for the item.
+        /// Gets or sets the initial actionees for the item.
         /// </summary>
-        public string Deadline { get; }
+        public string InitialActionees { get; protected set; }
+
+        /// <summary>
+        /// Gets the actual actionees for the item.
+        /// </summary>
+        public string ActualActionees { get; }
+
+        /// <summary>
+        /// Gets or sets the initial deadline for the item.
+        /// </summary>
+        public string InitialDeadline { get; protected set; }
+
+        /// <summary>
+        /// Gets the actual deadline for the item.
+        /// </summary>
+        public string ActualDeadline { get; }
 
         /// <summary>
         /// Gets a value indicating whether the item is the initial raising of the item.
@@ -53,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// </summary>
         /// <param name="actionItem">Item to format actionees of.</param>
         /// <returns>Formatted actionee string to display in view.</returns>
-        private static string GetFormattedActionees(TActionItem actionItem)
+        protected static string GetFormattedActionees(BaseActionItem actionItem)
         {
             var formattedActionees = "Nations and SCs";
             if (actionItem.IncludeAllActionees == false)

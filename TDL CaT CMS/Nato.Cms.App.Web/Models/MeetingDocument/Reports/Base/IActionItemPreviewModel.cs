@@ -8,23 +8,38 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     public interface IActionItemPreviewModel
     {
         /// <summary>
-        /// Gets the description for the item.
-        /// </summary>
-        string Description { get; }
-
-        /// <summary>
         /// Gets the formatted number for the item.
         /// </summary>
         string FormattedNumber { get; }
 
         /// <summary>
-        /// Gets the actionees for the item.
+        /// Gets the initial description for the item.
         /// </summary>
-        string Actionees { get; }
+        string InitialDescription { get; }
 
         /// <summary>
-        /// Gets the deadline for the item.
+        /// Gets the actual description for the item.
         /// </summary>
-        string Deadline { get; }
+        string ActualDescription { get; }
+
+        /// <summary>
+        /// Gets the intial actionees for the item.
+        /// </summary>
+        string InitialActionees { get; }
+
+        /// <summary>
+        /// Gets the actual actionees for the item.
+        /// </summary>
+        string ActualActionees { get; }
+
+        /// <summary>
+        /// Gets the initial deadline for the item.
+        /// </summary>
+        string InitialDeadline { get; }
+
+        /// <summary>
+        /// Gets the actual deadline for the item.
+        /// </summary>
+        string ActualDeadline { get; }
     }
 }
