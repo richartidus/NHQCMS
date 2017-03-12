@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             _viewModel.Deadline = _actionItem.Deadline;
             _viewModel.SilenceProcedure = _actionItem.SilenceProcedure;
             _viewModel.MeetingId = _actionItem.Meeting.Id;
-            _viewModel.MeetingRasiedAtId = _actionItem.GetMeetingRaisedAt().Id;
+            _viewModel.MeetingRasiedAtId = _actionItem.MeetingRaisedAt.Id;
         }
 
         /// <summary>

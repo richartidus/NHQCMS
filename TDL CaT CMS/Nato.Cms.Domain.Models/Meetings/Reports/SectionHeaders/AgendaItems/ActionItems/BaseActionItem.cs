@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         ///     xx is the <see cref="GetMeetingRaisedAt"/> number where the item was originally raised.
         ///     yy is <see cref="Number"/>.
         /// </remarks>
-        public string FormattedNumber => $"{GetMeetingRaisedAt().Number:D2}/{Number:D2}";
+        public string FormattedNumber => $"{MeetingRaisedAt.Number:D2}/{Number:D2}";
 
         /// <summary>
         /// Gets or sets the description of the action to be taken.
