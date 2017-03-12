@@ -32,7 +32,7 @@
     {
         cssClasses += " revisited";
     }
-    
+
     @cssClasses
 }
 
@@ -114,10 +114,10 @@
                                 if (comment.ActionItem != null)
                                 {
                                     // Generate pre and post fixes for the action item title.
-                                    var isNewActionItem = actionComment.ActionItem.Open && actionComment.ActionItem.InitialRaising;
+                                    var isNewActionItem = comment.ActionItemOpened && comment.ActionItem.InitialRaising;
                                     var actionItemPrefix = isNewActionItem ? "new " : "";
                                     var actionItemStatus = "CLOSED";
-                                    if (actionComment.ActionItem.Open)
+                                    if (comment.ActionItemOpened)
                                     {
                                         actionItemStatus = isNewActionItem ? "ESTABLISHED" : "REOPENED";
                                     }

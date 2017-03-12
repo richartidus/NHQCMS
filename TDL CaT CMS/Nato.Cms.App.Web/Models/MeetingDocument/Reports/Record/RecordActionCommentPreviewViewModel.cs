@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
 {
@@ -19,6 +20,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
             if (comment.RecordActionItem != null)
             {
                 ActionItem = new CommentActionItemPreviewViewModel(comment.RecordActionItem);
+                ActionItemOpened = comment.RecordActionItemState == AgendaItemElementState.Open;
             }
         }
 
@@ -36,5 +38,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// Gets the details of the associated item with the comment.
         /// </summary>
         public CommentActionItemPreviewViewModel ActionItem { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether the item was open when it was associated to the comment.
+        /// </summary>
+        public bool ActionItemOpened { get; }
     }
 }
