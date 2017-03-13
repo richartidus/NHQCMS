@@ -16,7 +16,16 @@
 <hr />
 
 <div id="action">
-    @{ Html.RenderPartial("_AgendaDocument", Model.Meeting.Agenda, new ViewDataDictionary()); }
+    @if (Model.Meeting.Agenda != null)
+    {
+        Html.RenderAction("GetAgendaPartial", new { id = Model.Meeting.Agenda.Id });
+    }
+    else
+    {
+        <div class="alert alert-danger" role="alert">
+            <strong>There is no Agenda for the selected meeting.</strong>
+        </div>
+    }
 </div>
 
 <script>

@@ -961,7 +961,8 @@ namespace Nato.Cms.App.Web.Controllers
                             RecordAgendaItem = recordAgendaItem,
                             Position = agendaReference.Position,
                             Revision = agendaReference.Revision,
-                            CarriedOverFrom = agendaReference
+                            CarriedOverFrom = agendaReference,
+                            MeetingRaisedAt = agendaReference.MeetingRaisedAt
                         };
                         GetRepository<RecordReference>().Save(recordReference);
                     }
@@ -976,7 +977,8 @@ namespace Nato.Cms.App.Web.Controllers
                             RecordAgendaItem = recordAgendaItem,
                             Position = agendaAction.Position,
                             Description = agendaAction.Description,
-                            CarriedOverFrom = agendaAction
+                            CarriedOverFrom = agendaAction,
+                            MeetingRaisedAt = agendaAction.MeetingRaisedAt
                         };
                         GetRepository<RecordAction>().Save(recordAction);
 
@@ -1008,7 +1010,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Description = agendaActionItem.Description,
                 Deadline = agendaActionItem.Deadline,
                 SilenceProcedure = agendaActionItem.SilenceProcedure,
-                IncludeAllActionees = agendaActionItem.IncludeAllActionees
+                IncludeAllActionees = agendaActionItem.IncludeAllActionees,
+                MeetingRaisedAt = agendaActionItem.MeetingRaisedAt
             };
 
             // Copy any explicitly included actionees if include all is false.

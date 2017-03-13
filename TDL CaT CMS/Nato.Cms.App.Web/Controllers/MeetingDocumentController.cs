@@ -1,13 +1,15 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MeetingDocument;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda;
+using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -16,9 +18,18 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Generator for agenda/record of meeting web views.
     /// </summary>
-    [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     public class MeetingDocumentController : CmsController
     {
+        /// <summary>
+        /// Service to use when working with <see cref="Agenda"/> entities.
+        /// </summary>
+        private readonly AgendaService _agendaService;
+
+        /// <summary>
+        /// Service to use when working with <see cref="Record"/> entities.
+        /// </summary>
+        private readonly RecordService _recordService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentController"/> class.
         /// </summary>
@@ -27,6 +38,8 @@ namespace Nato.Cms.App.Web.Controllers
         public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _agendaService = new AgendaService(unitOfWork);
+            _recordService = new RecordService(unitOfWork);
         }
 
         /// <summary>
@@ -104,8 +117,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetAgendaPartial(int id)
         {
-            var agenda = GetRepository<Agenda>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_AgendaDocument", agenda);
+            var viewModel = new AgendaPreviewViewModel(_agendaService.GetEagerLoadedForPreview(id));
+            return PartialView("_ReportPreview", viewModel);
         }
 
         /// <summary>
@@ -202,8 +215,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingPartial(int id)
         {
-            var recordOfMeeting = GetRepository<Record>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-            return PartialView("_RecordDocument", recordOfMeeting);
+            var viewModel = new RecordPreviewViewModel(_recordService.GetEagerLoadedForPreview(id));
+            return PartialView("_ReportPreview", viewModel);
         }
 
         /// <summary>

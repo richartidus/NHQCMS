@@ -16,7 +16,16 @@
 <hr />
 
 <div id="action">
-    @{ Html.RenderPartial("_RecordDocument", Model.Meeting.RecordOfMeeting, new ViewDataDictionary()); }
+    @if (Model.Meeting.RecordOfMeeting != null)
+    {
+        Html.RenderAction("GetRecordOfMeetingPartial", new { id = Model.Meeting.RecordOfMeeting.Id });
+    }
+    else
+    {
+        <div class="alert alert-danger" role="alert">
+            <strong>There is no Record of Meeting for the selected meeting.</strong>
+        </div>
+    }
 </div>
 
 <script>

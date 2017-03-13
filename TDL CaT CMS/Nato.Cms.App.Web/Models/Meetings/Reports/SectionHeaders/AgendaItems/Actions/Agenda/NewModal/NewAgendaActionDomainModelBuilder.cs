@@ -1,6 +1,5 @@
 ﻿using System;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -62,7 +61,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             {
                 AgendaAgendaItem = agendaAgendaItemRaisingAgainst,
                 Position = agendaAgendaItemRaisingAgainst.GetNextActionPosition(),
-                Description = _viewModel.Description
+                Description = _viewModel.Description,
+                MeetingRaisedAt = agendaAgendaItemRaisingAgainst.AgendaSectionHeader.Agenda.Meeting
             };
         }
 

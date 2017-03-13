@@ -315,7 +315,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems,
-                MeetingsWithOpenActionItems = actionItemsForMeeting.Select(actionItem => actionItem.GetMeetingRaisedAt()).Distinct(),
+                MeetingsWithOpenActionItems = actionItemsForMeeting.Select(actionItem => actionItem.MeetingRaisedAt).Distinct(),
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
                 MeetingBeingViewed = meeting

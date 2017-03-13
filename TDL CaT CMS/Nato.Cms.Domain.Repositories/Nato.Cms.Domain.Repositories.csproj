@@ -105,6 +105,10 @@
     <Compile Include="Migrations\201701201537014_RenameSilentProcedure.Designer.cs">
       <DependentUpon>201701201537014_RenameSilentProcedure.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.cs" />
+    <Compile Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.Designer.cs">
+      <DependentUpon>201702271513109_AddMeetingRaisedAtToAgendaElements.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201703101546034_FixVotingHistoryUsingNation.cs" />
     <Compile Include="Migrations\201703101546034_FixVotingHistoryUsingNation.Designer.cs">
       <DependentUpon>201703101546034_FixVotingHistoryUsingNation.cs</DependentUpon>
@@ -114,6 +118,12 @@
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
+    <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
+    <Compile Include="Migrations\Seeders\ISeeder.cs" />
+    <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentReferenceMap.cs" />
@@ -232,6 +242,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201701201537014_RenameSilentProcedure.resx">
       <DependentUpon>201701201537014_RenameSilentProcedure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.resx">
+      <DependentUpon>201702271513109_AddMeetingRaisedAtToAgendaElements.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201703101546034_FixVotingHistoryUsingNation.resx">
       <DependentUpon>201703101546034_FixVotingHistoryUsingNation.cs</DependentUpon>
