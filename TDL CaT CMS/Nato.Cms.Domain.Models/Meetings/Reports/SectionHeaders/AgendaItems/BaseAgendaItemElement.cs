@@ -33,6 +33,11 @@
         public abstract Meeting Meeting { get; }
 
         /// <summary>
+        /// Gets or sets the <see cref="Meeting"/> the item was initially raised at.
+        /// </summary>
+        public virtual Meeting MeetingRaisedAt { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="BaseAgendaItemElement{T}"/> that this item carried over.
         /// </summary>
         public virtual T CarriedOverFrom { get; set; }
@@ -44,22 +49,6 @@
         /// Used to determine if this is the initial raising of the item (i.e. this is a newly raised item) or if the
         /// item is a copy of an item from an earlier item.
         /// </remarks>
-        public bool IsInitialRaising => Meeting.Id == GetMeetingRaisedAt().Id;
-
-        /// <summary>
-        /// Gets or sets the <see cref="Meeting"/> the item was originally raised at.
-        /// </summary>
-        /// <returns><see cref="Meeting"/> originally raised at.</returns>
-        public Meeting GetMeetingRaisedAt()
-        {
-            var meetingRaisedAt = Meeting;
-
-            if (CarriedOverFrom != null)
-            {
-                meetingRaisedAt = CarriedOverFrom.GetMeetingRaisedAt();
-            }
-
-            return meetingRaisedAt;
-        }
+        public bool IsInitialRaising => Meeting.Id == MeetingRaisedAt.Id;
     }
 }

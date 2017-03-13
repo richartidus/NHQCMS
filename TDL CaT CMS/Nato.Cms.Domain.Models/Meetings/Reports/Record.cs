@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports
                     .SelectMany(recordAgendaItem => recordAgendaItem.RecordActionItems));
 
             var itemsRaisedAtSameMeeting = allRecordActionItems
-                .Where(recordActionItem => recordActionItem.GetMeetingRaisedAt().Id == meetingRaisingAt.Id)
+                .Where(recordActionItem => recordActionItem.MeetingRaisedAt.Id == meetingRaisingAt.Id)
                 .ToList();
 
             if (itemsRaisedAtSameMeeting.Any())

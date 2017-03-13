@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
@@ -10,23 +7,13 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
     /// <summary>
     /// A <see cref="RecordSectionHeader"/> that has been raised within an <see cref="Reports.Record"/>.
     /// </summary>
-    public class RecordSectionHeader : DataStoreEntityBase, IPositionalEntity
+    public class RecordSectionHeader : BaseSectionHeader
     {
         /// <summary>
         /// <see cref="RecordAgendaItem.Position"/> to use for the first <see cref="RecordAgendaItem"/> added to
         /// <see cref="RecordAgendaItems"/>.
         /// </summary>
         public const int StartingAgendaItemPosition = 1;
-
-        /// <summary>
-        /// Member variable for <see cref="Position"/>.
-        /// </summary>
-        private int _position;
-
-        /// <summary>
-        /// Member variable for <see cref="Name"/>
-        /// </summary>
-        private string _name;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordSectionHeader"/> class.
@@ -46,57 +33,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         }
 
         /// <summary>
-        /// Gets or sets the position of the <see cref="RecordSectionHeader"/> within the <see cref="Reports.Record"/>.
-        /// </summary>
-        public int Position
-        {
-            get
-            {
-                return _position;
-            }
-
-            set
-            {
-                if (value <= 0)
-                {
-                    throw new ModelInvalidException(
-                        nameof(Position),
-                        $"{nameof(Position)} must be a positive non-zero number.");
-                }
-
-                _position = value;
-            }
-        }
-
-        /// <summary>
         /// Gets the positional context (<see cref="Record"/>) the header belongs to.
         /// </summary>
-        public IDataStoreEntity PositionContext => Record;
-
-        /// <summary>
-        /// Gets or sets the name of the <see cref="RecordSectionHeader"/>.
-        /// </summary>
-        public string Name
-        {
-            get
-            {
-                return _name;
-            }
-
-            set
-            {
-                // Ensure a non-blank value has been provided.
-                if (string.IsNullOrWhiteSpace(value))
-                {
-                    throw new ArgumentException($"{nameof(Name)} cannot be empty.", nameof(Name));
-                }
-
-                // Trim any white-space from the value.
-                value = value.Trim();
-
-                _name = value;
-            }
-        }
+        public override IDataStoreEntity PositionContext => Record;
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaItemElementState"/> of the reference.
