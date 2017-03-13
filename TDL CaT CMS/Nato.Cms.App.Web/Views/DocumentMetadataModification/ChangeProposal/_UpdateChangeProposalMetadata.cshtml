@@ -50,10 +50,6 @@
                 configurationItemEditionUrl: "@Url.Action("GetConfigurationItemEditions", "DocumentGeneration")"
             });
 
-            /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
-
-            $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
-
             $(releasabilityInput).change(onReleasabilityChange);
             onReleasabilityChange();
             changeProposalDetailsHelper.onCirChange();

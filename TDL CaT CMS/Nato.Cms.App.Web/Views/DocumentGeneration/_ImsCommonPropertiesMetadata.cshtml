@@ -74,7 +74,7 @@
 <div class="form-group">
     @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.TextBoxFor(model => model.EndOfCommentOrSilence, new { @class = "form-control" })
+        @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control" } })
         @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
     </div>
 </div>
@@ -126,18 +126,6 @@
         }
     }
 
-    function SetUpDateTimePicker() {
-        ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
-
-        $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").datepicker({
-                dateFormat: 'dd/mm/yy',
-                minDate: 0
-            })
-            .on('change', function() {
-                $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").valid();
-            });
-    }
-
     function onReleasabilityChange() {
         /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
@@ -167,6 +155,5 @@
 
         assignEventHandlers();
         DetermineDisplayActionControls();
-        SetUpDateTimePicker();
     });
 </script>

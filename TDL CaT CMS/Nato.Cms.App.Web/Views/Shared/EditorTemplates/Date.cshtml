@@ -1,0 +1,13 @@
+﻿@model DateTime?
+@* This editor is Date input fields.
+    It can be used by adding [DataType(DataType.Date)] to the view model property, and by using @Html.EditorFor in views. *@
+
+@Html.TextBoxFor(model => model, "{0:dd/MM/yyyy}", ViewData["htmlAttributes"])
+
+<script>
+    $(document).ready(function () {
+        // Once DOM is ready, initialise the date picker for this editor instance.
+        var dateEditor = $('#@Html.IdForModel()');
+        DateEditor.initialise(dateEditor);
+    });
+</script>

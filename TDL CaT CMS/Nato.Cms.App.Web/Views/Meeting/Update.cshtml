@@ -36,7 +36,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.Start, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.Start)
                 </div>
             </div>
@@ -44,7 +44,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.End)
                 </div>
             </div>
@@ -103,8 +103,6 @@
             /// <summary>Initialise the page once the DOM is ready.</summary>
             assignInputsToGlobals();
             assignEventHandlers();
-
-            $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
         });
 
         /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
