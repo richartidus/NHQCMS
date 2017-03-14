@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasRequired(votingHistory => votingHistory.RevisionVotingPeriodLink);
 
             Property(vh => vh.SectionId).IsRequired();
-            Property(vh => vh.NationId).IsRequired();
+            Property(vh => vh.VotingEntityId).IsRequired();
             Property(vh => vh.VoteDate).IsRequired();
         }
     }

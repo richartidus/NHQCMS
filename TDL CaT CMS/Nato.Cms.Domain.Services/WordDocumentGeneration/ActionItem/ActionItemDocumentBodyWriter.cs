@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             // Determine what meetings have open action items.
             var meetingsWithOpenActionItems = meetingActionItems
-                .Select(actionItem => actionItem.GetMeetingRaisedAt())
+                .Select(actionItem => actionItem.MeetingRaisedAt)
                 .Distinct()
                 .OrderBy(actionItemMeeting => actionItemMeeting.End);
 
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
                 // For each open action item...
                 foreach (var actionItem in meetingActionItems
-                    .Where(actionItem => actionItem.GetMeetingRaisedAt().Id == actionItemMeeting.Id)
+                    .Where(actionItem => actionItem.MeetingRaisedAt.Id == actionItemMeeting.Id)
                     .OrderBy(actionItem => actionItem.Number))
                 {
                     var actionItemRow = new TableRow();
