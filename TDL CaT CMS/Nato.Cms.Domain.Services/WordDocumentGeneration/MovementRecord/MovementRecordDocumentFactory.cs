@@ -444,7 +444,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         {
             var sectionW = _unitOfWork.GetRepository<Section>().Get(section => section.Name == "W").FirstOrDefault();
 
-            return votes.Any(vote => vote.NationId == originator.Id && vote.SectionId == sectionW.Id);
+            return votes.Any(vote => vote.VotingEntityId == originator.Id && vote.SectionId == sectionW.Id);
         }
 
         /// <summary>
