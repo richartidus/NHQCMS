@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models
 {
     /// <summary>
     /// Represents a Multi document group for display in the movement record

@@ -1,7 +1,7 @@
 ﻿using System;
-using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.Archiving;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {

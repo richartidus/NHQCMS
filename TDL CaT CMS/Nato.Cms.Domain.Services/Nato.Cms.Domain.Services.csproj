@@ -48,6 +48,9 @@
       <HintPath>..\packages\DocumentFormat.OpenXml.2.7.1\lib\net45\DocumentFormat.OpenXml.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="DotNetZip, Version=1.10.1.0, Culture=neutral, PublicKeyToken=6583c7c814667745, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetZip.1.10.1\lib\net20\DotNetZip.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
       <Private>True</Private>
@@ -313,6 +316,11 @@
     <Compile Include="EntityServices\Interfaces\ILogEntryQuery.cs" />
     <Compile Include="EntityServices\LogService.cs" />
     <Compile Include="EntityServices\MilitaryServiceService.cs" />
+    <Compile Include="Archiving\DotNetZipOutputStreamWrapper.cs" />
+    <Compile Include="Archiving\IZipOutputStream.cs" />
+    <Compile Include="Archiving\MeetingZipDirectoryStructure.cs" />
+    <Compile Include="MeetingServices\MeetingArchiveBuilder.cs" />
+    <Compile Include="MeetingServices\MeetingArchiveService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\Exceptions\UserCannotAttendMeetingException.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\IMeetingAttendanceService.cs" />
     <Compile Include="MeetingServices\MeetingAttendance\MeetingAttendanceStatus.cs" />
@@ -377,6 +385,10 @@
     <Compile Include="WordDocumentGeneration\Attendance\AttendanceWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\MeetingListHelper.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordChangeProposalViewModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordMultiDocumentGroupViewModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordViewModel.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentNumberingStyler.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentStyleInformation.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriterSetUpParameters.cs" />
