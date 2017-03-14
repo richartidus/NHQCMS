@@ -56,6 +56,12 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         }
 
         /// <summary>
+        /// Gets a value indicating whether the entity can cast votes.
+        /// </summary>
+        /// <remarks><see cref="SupportStaff"/> can never vote.</remarks>
+        public override bool CanVote => false;
+
+        /// <summary>
         /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;

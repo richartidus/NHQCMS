@@ -69,7 +69,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             {
                 AgendaAgendaItem = agendaAgendaItemRaisingAgainst,
                 Position = agendaAgendaItemRaisingAgainst.GetNextReferencePosition(),
-                Revision = revisionReferencing
+                Revision = revisionReferencing,
+                MeetingRaisedAt = agendaAgendaItemRaisingAgainst.AgendaSectionHeader.Agenda.Meeting
             };
         }
 

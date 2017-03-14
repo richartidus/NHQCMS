@@ -9,9 +9,9 @@
             <th>Change Proposal</th>
             <th>@Html.DisplayNameFor(m => m.SectionName)</th>
 
-            @foreach (KeyValuePair<int, string> nation in Model.First().Nations)
+            @foreach (KeyValuePair<int, string> votingEntity in Model.First().VotingEntities)
             {
-                <th>@nation.Value</th>
+                <th>@votingEntity.Value</th>
             }
         </tr>
         </thead>
@@ -24,11 +24,11 @@
                     <tr>
                         <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
                         <td>@Html.DisplayFor(m => model.SectionName)</td>
-                        @foreach (KeyValuePair<int, string> nation in model.Nations)
+                        @foreach (KeyValuePair<int, string> votingEntity in model.VotingEntities)
                         {
-                            if (model.Votes.ContainsKey(nation.Key))
+                            if (model.Votes.ContainsKey(votingEntity.Key))
                             {
-                                <td>@Html.DisplayFor(m => model.Votes[nation.Key].Name)</td>
+                                <td>@Html.DisplayFor(m => model.Votes[votingEntity.Key].Name)</td>
                             }
                             else
                             {

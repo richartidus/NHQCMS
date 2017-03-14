@@ -61,6 +61,12 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
 
         /// <summary>
+        /// Gets a value indicating whether the entity can cast votes.
+        /// </summary>
+        /// <remarks><see cref="NatoBody"/> entities can always vote.</remarks>
+        public override bool CanVote => true;
+
+        /// <summary>
         /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;

@@ -1,7 +1,7 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Helpers
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
     /// <summary>
     /// Responsible for returning a list of Meetings.

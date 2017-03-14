@@ -13,19 +13,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
     public class BaseAgendaItemElementTests
     {
         /// <summary>
-        /// Ensures that <see cref="BaseAgendaItemElement{T}.GetMeetingRaisedAt"/> returns the current meeting if the
-        /// element is not carried over.
-        /// </summary>
-        [TestMethod]
-        public void GetMeetingRaisedAt_NotCarriedOver_ReturnsCurrentMeeting()
-        {
-            var baseElement = GetDerivedBaseAgendaItemElement();
-            var expectedMeeting = baseElement.Meeting;
-
-            Assert.AreEqual(expectedMeeting, baseElement.GetMeetingRaisedAt());
-        }
-
-        /// <summary>
         /// Ensures that <see cref="BaseAgendaItemElement{T}.IsInitialRaising"/> returns true if the element is the
         /// initial raising.
         /// </summary>
@@ -35,9 +22,9 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Gets the element to run the test on.
             var baseElement = GetDerivedBaseAgendaItemElement();
 
-            // Removes any previous item that the test item was carried over from, causing this to be the initial
-            // raising.
-            baseElement.CarriedOverFrom = null;
+            // Set the meeting raised at to the same as the meeting the item is assigned to, causing this to be the
+            // initial raising.
+            baseElement.MeetingRaisedAt = baseElement.Meeting;
 
             // Make sure this is the initial meeting.
             Assert.IsTrue(baseElement.IsInitialRaising);
@@ -50,17 +37,11 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void IsInitialRaising_NotInitial_False()
         {
-            // Get an object that inherits from BaseAgendaItemElement to use as the previous item.
-            var previousActionItemMock = new Mock<BaseActionItem>();
-            previousActionItemMock
-                .Setup(previousActionItem => previousActionItem.Meeting)
-                .Returns(MeetingModels.GetValidMeeting(999999));
-
             // Gets the element to run the test on.
             var baseElement = GetDerivedBaseAgendaItemElement();
 
             // Set the meeting raised at to be a different meeting to the meeting the element belongs to.
-            baseElement.CarriedOverFrom = previousActionItemMock.Object;
+            baseElement.MeetingRaisedAt = MeetingModels.GetValidMeeting(99999);
 
             // Make sure this is the initial meeting.
             Assert.IsFalse(baseElement.IsInitialRaising);
@@ -76,6 +57,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             // Set up virtual properties so they are not null and can be changed.
             baseElementMock.SetupProperty(baseAgendaItemElement => baseAgendaItemElement.CarriedOverFrom);
+            baseElementMock.SetupProperty(baseAgendaItemElement => baseAgendaItemElement.MeetingRaisedAt);
 
             // Assign a sample meeting to the derived base.
             baseElementMock

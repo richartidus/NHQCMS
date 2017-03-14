@@ -629,7 +629,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _logger.Debug($"Generated revision published file URL: {fileUrl}");
 
             // Fetch the revision published file.
-            return _sharePointFileHandler.GetDetails(groupWeb, fileUrl);
+            var fileDetails = default(SharePointFile);
+
+            // Try to load the file details from SharePoint.
+            try
+            {
+                fileDetails = _sharePointFileHandler.GetDetails(groupWeb, fileUrl);
+            }
+            catch (ServerException exception)
+            {
+                // If file is not found throw as a more specific exception.
+                if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
+                {
+                    throw new RevisionFileNotFoundException($"Revision {revision.Id} could not be found at SharePoint URL {fileUrl}");
+                }
+
+                // Unexpected error; re-throw.
+                throw;
+            }
+
+            return fileDetails;
         }
 
         /// <summary>

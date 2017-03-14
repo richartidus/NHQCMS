@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models
 {
     /// <summary>
     /// Change proposal to be shown in the movement record
