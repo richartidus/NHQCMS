@@ -110,10 +110,5 @@ namespace Nato.Cms.Domain.Models
         /// Releasabilities that this community is a part of.
         /// </summary>
         public virtual ICollection<Releasability> Releasabilities { get; set; }
-
-        public bool CanVote()
-        {
-            return Id == 1;
-        }
     }
 }
