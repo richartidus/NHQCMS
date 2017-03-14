@@ -568,6 +568,8 @@
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\Editors\DateEditor.js" />
+    <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
@@ -586,6 +588,7 @@
     <Content Include="Views\Report\_RecordSectionHeaderPanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordSectionHeaderModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordSectionHeaderModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Date.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

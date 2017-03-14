@@ -36,7 +36,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.Start, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.Start)
                 </div>
             </div>
@@ -44,7 +44,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.End)
                 </div>
             </div>
@@ -95,61 +95,48 @@
     </div>
 </div>
 
-@Scripts.Render("~/bundles/jqueryval")
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
 
-<script>
-    $(document).ready(function() {
-        CheckIfMeetingCanBeOpened();
+    <script>
+        $(document).ready(function() {
+            /// <summary>Initialise the page once the DOM is ready.</summary>
+            assignInputsToGlobals();
+            assignEventHandlers();
+        });
 
-        /// <summary>Initialise the page once the DOM is ready.</summary>
-        assignInputsToGlobals();
-        assignEventHandlers();
+        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+        var releasabilityInput;
 
-        // Fixes datepicker validation for Google Chrome.
-        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
+        var originatorsChoiceInput;
 
-        jQuery.validator.methods.date = function(value, element) {
-            var isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
-            if (isChrome) {
-                var d = new Date();
-                return this.optional(element) || !/Invalid|NaN/.test(new Date(d.toLocaleDateString(value)));
+        function onReleasabilityChange() {
+            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
+
+            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+
+            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
+
+            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
+                inputHelpers.showInput(originatorsChoiceInput, false);
+                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
             } else {
-                return this.optional(element) || !/Invalid|NaN/.test(new Date(value));
+                inputHelpers.hideInput(originatorsChoiceInput);
             }
-        };
-    });
-
-    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-    var releasabilityInput;
-
-    /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-    var originatorsChoiceInput;
-
-    function onReleasabilityChange() {
-        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
-
-        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            inputHelpers.showInput(originatorsChoiceInput, false);
-            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-        } else {
-            inputHelpers.hideInput(originatorsChoiceInput);
         }
-    }
 
-    function assignInputsToGlobals() {
-        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+        function assignInputsToGlobals() {
+            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
-        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-        originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-    }
+            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
+        }
 
-    function assignEventHandlers() {
-        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+        function assignEventHandlers() {
+            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-        releasabilityInput.change(onReleasabilityChange);
-    }
-</script>
+            releasabilityInput.change(onReleasabilityChange);
+        }
+    </script>
+}
