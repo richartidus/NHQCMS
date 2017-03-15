@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.App.Web.Models.DocumentReview;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -779,7 +780,7 @@ namespace Nato.Cms.App.Web.Controllers
             bool editView,
             bool editAllReviewers)
         {
-            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork, GetCurrentUser());
             var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser());
             var viewModel = converter.ToViewModel(process, editView, userIsActiveReviewer);
             viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
@@ -929,13 +930,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a modal to retract the current reviewer.
+        /// </summary>
+        /// <param name="reviewLineToRetractFromId">ID of the review line to retract from.</param>
+        /// <returns>Confirmation modal to retract review.</returns>
+        [HttpGet]
+        public PartialViewResult RetractReviewModal(int reviewLineToRetractFromId)
+        {
+            var reviewLineToRetractFrom = GetRepository<DgwmWorkflowReviewLine>().Get(reviewLineToRetractFromId);
+
+            /*
+             * TODO: Check user is able to retract from passed line.
+             * TODO: Implement POST action for this.
+             */
+
+            return PartialView("_RetractReviewModal", new RetractReviewViewModel(reviewLineToRetractFrom));
+        }
+
+        /// <summary>
         /// Convert a view model to a domain model
         /// </summary>
         /// <param name="viewModel">View model to convert to a domain model</param>
         /// <returns>Domain model, derived from the view model provided</returns>
         private DgwmWorkflowProcess ConvertToDgwmWorkflowProcess(DgwmWorkflowProcessViewModel viewModel)
         {
-            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork, GetCurrentUser());
             var domainModel = converter.ToDomainModel(viewModel);
             return domainModel;
         }
