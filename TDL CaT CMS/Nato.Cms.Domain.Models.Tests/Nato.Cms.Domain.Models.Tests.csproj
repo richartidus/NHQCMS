@@ -84,6 +84,7 @@
     <Compile Include="ChangeProposal_Tests.cs" />
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
+    <Compile Include="DGWMWorkflow\DgwmWorkflowReviewLineTests.cs" />
     <Compile Include="DistributionLists\DistributionListTests.cs" />
     <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
@@ -102,6 +103,7 @@
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\RecordAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\ConfigurationItemModels.cs" />
+    <Compile Include="MockModels\DGWMWorkflow\DgwmWorkflowModels.cs" />
     <Compile Include="MockModels\DistributionLists\DistributionListModels.cs" />
     <Compile Include="MockModels\Ac322DocumentReferenceModels.cs" />
     <Compile Include="MockModels\FileModels.cs" />
