@@ -26,7 +26,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.Start, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.Start)
                 </div>
             </div>
@@ -34,7 +34,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                    @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.End)
                 </div>
             </div>
@@ -93,19 +93,6 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
         assignInputsToGlobals();
         assignEventHandlers();
-
-        // Fixes datepicker validation for Google Chrome.
-        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
-
-        jQuery.validator.methods.date = function(value, element) {
-            var isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
-            if (isChrome) {
-                var d = new Date();
-                return this.optional(element) || !/Invalid|NaN/.test(new Date(d.toLocaleDateString(value)));
-            } else {
-                return this.optional(element) || !/Invalid|NaN/.test(new Date(value));
-            }
-        };
     });
 
     var postData = {
