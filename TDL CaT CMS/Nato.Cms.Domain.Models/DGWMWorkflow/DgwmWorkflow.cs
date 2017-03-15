@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             {
                 if (reviewLine.Order > 1)
                 {
-                    var reviewLineToSwap = ReviewerLines.FirstOrDefault(l => l.Order == reviewLine.Order - 1);
+                    var reviewLineToSwap = reviewLine.GetPrevious();
                     if (reviewLineToSwap != null)
                     {
                         ExchangeOrder(reviewLine, reviewLineToSwap);
