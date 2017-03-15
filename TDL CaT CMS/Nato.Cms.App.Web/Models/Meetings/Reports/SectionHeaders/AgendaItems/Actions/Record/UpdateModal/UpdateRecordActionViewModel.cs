@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             Id = recordAction.Id;
             Description = recordAction.Description;
             State = recordAction.State;
+            RecordAgendaItemId = recordAction.RecordAgendaItem.Id;
         }
 
         /// <summary>
@@ -53,5 +54,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         [Required]
         [EnumDataType(typeof(AgendaItemElementState))]
         public AgendaItemElementState State { get; set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="RecordAgendaItem"/> the action is for.
+        /// </summary>
+        public int RecordAgendaItemId { get; }
     }
 }

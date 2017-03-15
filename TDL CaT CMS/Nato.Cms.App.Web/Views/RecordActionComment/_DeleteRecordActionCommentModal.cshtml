@@ -54,7 +54,7 @@
             /// <summary>Replace the modal with the content from the server.</summary>
 
             $("#ajaxModal .modal-body").replaceWith(response);
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

@@ -40,6 +40,22 @@ var ajaxHelpers = {
         if (xhr.status === 401) {
             location.reload();
         }
+    },
+
+    getProcessingSpinner: function () {
+        ///<summary>Gets a HTML processing message with a spinner.</summary>
+        ///<remarks>
+        ///This method should only be used when the spinner should not be in a span. getProcessingSpan should be used
+        ///instead.
+        ///</remarks>
+
+        return '<i class="fa fa-spinner fa-spin"></i> Processing...';
+    },
+
+    getProcessingSpan: function () {
+        ///<summary>Gets a HTML processing message with a spinner in a span.</summary>
+
+        return '<span>' + this.getProcessingSpinner() + '</span>';
     }
 };
 

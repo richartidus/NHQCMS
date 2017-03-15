@@ -91,44 +91,14 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
-        $("#recordAgendaItemPanel .manage-btn").click(onRecordAgendaItemManageButtonClick);
-        $("#recordAgendaItemPanel .reorder-btn").click(onRecordAgendaItemReorderButtonClick);
+        $("#agendaItemPanel .manage-btn").click(onRecordAgendaItemManageButtonClick);
+        $("#agendaItemPanel .reorder-btn").click(onRecordAgendaItemReorderButtonClick);
     });
 
     function onRecordAgendaItemManageButtonClick() {
         /// <summary>Event handler for when the manage buttons are clicked.</summary>
 
-        var agendaItemToManage = $(this).data('agendaItemId');
-
-        loadRecordReferencePanel(agendaItemToManage);
-        loadRecordActionPanel(agendaItemToManage);
-        loadRecordActionItemPanel(agendaItemToManage);
-
-        // Update styling to show which agenda item is being managed.
-        var agendaItemRow = $(this).closest('tr');
-        setAgendaItemRowManaging(agendaItemRow);
-    }
-
-    function setAgendaItemRowManaging(agendaItemRowManaging) {
-        /// <summary>Sets the row in a table that represents the agenda item currently being managed.</summary>
-        /// <param name="agendaItemRowManaging" type="Object">jQuery object of the row that is being managed.</param>
-
-        var agendaItemTable = agendaItemRowManaging.closest('table');
-
-        // Remove manage styling from all existing rows.
-        agendaItemTable.find('.managing-label').remove();
-        agendaItemTable.find('.info').removeClass('info');
-        agendaItemTable.find('.manage-btn').removeAttr('disabled');
-
-        // Add manage styling to row being managed.
-        agendaItemRowManaging
-            .addClass('info');
-        agendaItemRowManaging
-            .children('.agenda-item-name')
-            .append('<span class="label label-primary managing-label">Managing</span>');
-        agendaItemRowManaging
-            .find('.manage-btn')
-            .attr('disabled', 'disabled');
+        $(this).trigger('report:agendaItemManage');
     }
 
     function onRecordAgendaItemReorderButtonClick() {
@@ -144,7 +114,7 @@ else
         // Find the re-order btn-group within the row being moved, and replace it with a processing message.
         movingRow
             .find('.btn-group')
-            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+            .replaceWith(ajaxHelpers.getProcessingSpan());
 
         // Get the row being swapped with, based on the arrow that was clicked.
         var swappingRow;
@@ -162,14 +132,14 @@ else
 
         // Begin the request to swap the items. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapRecordAgendaItemPositions")", postData, function(response) {
-            $("#recordAgendaItemPanel").html(response);
-            getPreview();
+            $("#agendaItemPanel").html(response);
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 
     function disableRecordAgendaItemPanelButtons() {
         /// <summary>Disables all buttons / links within the panel.</summary>
 
-        $("#recordAgendaItemPanel").find('a, :button').attr('disabled', 'disabled');
+        $("#agendaItemPanel").find('a, :button').attr('disabled', 'disabled');
     };
 </script>

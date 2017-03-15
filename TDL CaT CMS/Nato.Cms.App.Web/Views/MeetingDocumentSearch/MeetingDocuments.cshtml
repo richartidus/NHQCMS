@@ -146,7 +146,7 @@
         function setListToProcessing() {
             /// <summary>Update the data table list to show a single 'Processing' row.</summary>
 
-            var processingRow = "<tr><td style='text-align:center;' colspan='8'><i class='fa fa-spinner fa-spin'></i> Processing...</td></tr>";
+            var processingRow = "<tr><td style='text-align:center;' colspan='8'>" + ajaxHelpers.getProcessingSpinner() + "</td></tr>";
 
             dataTableResults.clear().draw();
             $("#resultsTable").find("tbody").html(processingRow);

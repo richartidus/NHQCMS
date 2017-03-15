@@ -108,7 +108,7 @@
         // Find the re-order btn-group within the row being moved, and replace it with a processing message.
         movingCommentRow
             .find('.btn-group')
-            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+            .replaceWith(ajaxHelpers.getProcessingSpan());
 
         // Get the row the comment is being swapped with, based on the arrow that was clicked.
         var swappingCommentRow;
@@ -127,7 +127,7 @@
         // Begin the request to swap the comments. Replace the modal with the content returned by the server.
         $.post("@Url.Action("SwapCommentPositions")", postData, function (response) {
             $('#ajaxModalContent').html(response);
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 </script>
