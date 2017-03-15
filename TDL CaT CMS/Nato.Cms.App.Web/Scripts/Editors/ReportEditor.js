@@ -138,9 +138,6 @@ function ReportEditor(editor) {
             throw new Error('Undefined sectionHeaderId.');
         }
 
-        // If the agenda item panel is being refreshed then a item is no longer being managed, so hide child elements.
-        _self.hideAgendaItemElementPanels();
-
         // Load the panel from the server.
         var requestData = {
             sectionHeaderId: sectionHeaderId
