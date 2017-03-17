@@ -207,7 +207,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             // Change proposal revision document number.
             changeProposalRow.Append(
                 new TableCell(
-                    new Paragraph(GenerateRevisionRun(record.ChangeProposalRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectorySingleLinkChangeProposals)),
+                    new Paragraph(GenerateRevisionRun(record.ChangeProposalRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsSingleLink)),
                     WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Top, _cellWidths[0])));
 
             // Section at last meeting.
@@ -244,7 +244,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             foreach (var commentSheetRevision in commentSheetsRevision)
             {
                 // Add revision link.
-                commentSheetRevisionsParagraphs.Append(GenerateRevisionRun(commentSheetRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryChangeProposalCommentSheets));
+                commentSheetRevisionsParagraphs.Append(GenerateRevisionRun(commentSheetRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets));
 
                 // If this is not the last revision, add a newline break.
                 if (commentSheetRevision != commentSheetsRevision.Last())
@@ -283,7 +283,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             // Change proposal revision document number.
             changeProposalRow.Append(
                 new TableCell(
-                    new Paragraph(GenerateRevisionRun(record.ChangeProposalRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryMultiLinkChangeProposals)),
+                    new Paragraph(GenerateRevisionRun(record.ChangeProposalRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsMultiLink)),
                     WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellAllBorders(), TableVerticalAlignmentValues.Top, _cellWidths[0])));
 
             // Section at last meeting.
@@ -337,7 +337,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 foreach (var commentSheetRevision in commentSheetsRevision)
                 {
                     // Add revision link.
-                    commentSheetRevisionsParagraphs.Append(GenerateRevisionRun(commentSheetRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryChangeProposalCommentSheets));
+                    commentSheetRevisionsParagraphs.Append(GenerateRevisionRun(commentSheetRevision, meeting, MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets));
 
                     // If this is not the last revision, add a newline break.
                     if (commentSheetRevision != commentSheetsRevision.Last())

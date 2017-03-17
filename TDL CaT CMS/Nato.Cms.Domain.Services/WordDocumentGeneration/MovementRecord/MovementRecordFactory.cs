@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> that Movement Record is for.</param>
         /// <returns>The <see cref="ChangeProposal"/>s for Movement Record.</returns>
-        public IEnumerable<ChangeProposal> GetChangeProposals(Meeting meeting)
+        private IEnumerable<ChangeProposal> GetChangeProposals(Meeting meeting)
         {
             var previousMeeting = meeting.PreviousMeeting;
 
