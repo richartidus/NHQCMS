@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// <summary>
         /// Factory to use when working with Movement Records.
         /// </summary>
-        private readonly MovementRecordDocumentFactory _movementRecordDocumentFactory;
+        private readonly MovementRecordFactory _movementRecordFactory;
 
         /// <summary>
         /// Service to use when working with <see cref="Revision"/>s.
@@ -64,17 +64,17 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// Initializes a new instance of the <see cref="MeetingArchiveBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        /// <param name="movementRecordDocumentFactory">Factory to use when working with Movement Records.</param>
+        /// <param name="movementRecordFactory">Factory to use when working with Movement Records.</param>
         /// <param name="documentRevisionService">Service to use when working with <see cref="Revision"/>s.</param>
         /// <param name="logger">Logger to write messages to.</param>
         public MeetingArchiveBuilder(
             UnitOfWork unitOfWork,
-            MovementRecordDocumentFactory movementRecordDocumentFactory,
+            MovementRecordFactory movementRecordFactory,
             IDocumentRevisionService documentRevisionService,
             ILogger logger)
         {
             _unitOfWork = unitOfWork;
-            _movementRecordDocumentFactory = movementRecordDocumentFactory;
+            _movementRecordFactory = movementRecordFactory;
             _documentRevisionService = documentRevisionService;
             _logger = logger;
         }
@@ -175,7 +175,8 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             }
 
             // Generate and add the Movment Record document.
-            var movementRecordDocument = _movementRecordDocumentFactory.GenerateMovementRecordWordDocument(_meeting.Id, true);
+            var movementRecordModel = _movementRecordFactory.GenerateModel(_meeting);
+            var movementRecordDocument = MeetingDocumentFactory.CreateMovementRecordWordDocument(movementRecordModel, true);
             _zipOutputStream.AddFile(
                 movementRecordDocument.GetStream(),
                 $@"{MeetingZipDirectoryStructure.AgendaDirectoryMovementRecord}\{movementRecordDocument.DocumentName}.docx");
@@ -309,7 +310,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         private void PopulateSubmissionsMovementRecordDocuments()
         {
             // Fetch the change proposals for the movement record.
-            var changeProposals = _movementRecordDocumentFactory.GetChangeProposalsForMovementRecord(_meeting);
+            var changeProposals = _movementRecordFactory.GetChangeProposals(_meeting);
             foreach (var changeProposal in changeProposals)
             {
                 // Determine location to store based on single/multi link.
