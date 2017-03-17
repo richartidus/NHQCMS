@@ -404,7 +404,6 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordFactory.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordParagraphWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingAgendaItemWriter.cs" />
