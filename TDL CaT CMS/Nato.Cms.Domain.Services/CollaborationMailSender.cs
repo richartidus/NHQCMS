@@ -74,17 +74,10 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void Send()
         {
-            if (_checkOutUser != null)
+            foreach (var collaborator in _documentCollaboration.Collaborators)
             {
-                SendNotification(_checkOutUser);
-            }
-            else
-            {
-                foreach (var collaborator in _documentCollaboration.Collaborators)
-                {
-                    _collaborator = collaborator;
-                    SendNotification(collaborator.User);
-                }
+                _collaborator = collaborator;
+                SendNotification(collaborator.User);
             }
 
             ResetBuilder();
