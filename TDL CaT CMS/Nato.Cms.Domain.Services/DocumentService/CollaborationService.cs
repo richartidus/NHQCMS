@@ -185,7 +185,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             // Originator User is added as a collaborator, as this is not stored in the Collaborators property.
             var collaborators = new List<Collaborator>(message.Collaboration.Collaborators);
-            collaborators.Add(new Collaborator(message.Collaboration.OriginatorUser, CollaborationRight.ReadWrite));
             var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
             collaborationMessageRepo.Save(message);
             _collaborationMailSender.NotifyCollaboratorsOfNewMessage(message, collaborators);
