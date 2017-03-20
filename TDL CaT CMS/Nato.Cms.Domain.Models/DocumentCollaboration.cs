@@ -91,6 +91,7 @@ namespace Nato.Cms.Domain.Models
             if (user != null)
             {
                 OriginatorUser = user;
+                Collaborators.Add(new Collaborator(user, CollaborationRight.ReadWrite));
             }
         }
     }
