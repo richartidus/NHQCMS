@@ -264,7 +264,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_NotificationsSentToEachCollaborators_SendNotificationCallCountMatchesCollaboratorCount()
         {
-            int notificationCallCount = 0;
+            var usersNotified = new List<User>();
 
             Collaborators.Add(CreateCollaborator(2, "John", "Smith", CollaborationRight.ReadWrite));
 
@@ -278,12 +278,21 @@ namespace Nato.Cms.Domain.Services.Tests
                         It.IsAny<string>(),
                         It.IsAny<string>(),
                         It.IsAny<int>()))
-                .Callback(() => notificationCallCount++);
+                .Callback<User, Group, Notification.Categories, string, string, string, int?>(
+                (userNotified, b, c, d, f, g, t) => usersNotified.Add(userNotified));
 
             var user = new User();
             CollaborationService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators, user);
 
-            Assert.AreEqual(Collaborators.Count(), notificationCallCount);
+            // Ensure that the two collaborators and the originator user is notified.
+            Assert.IsTrue(usersNotified.Count == 3);
+            Assert.IsTrue(usersNotified.Contains(user)); // Ensure that the originator user was notified.
+
+            foreach(var collaborator in Collaborators)
+            {
+                // Ensure collaborators were notified.
+                Assert.IsTrue(usersNotified.Contains(collaborator.User));
+            }
         }
 
         /// <summary>
