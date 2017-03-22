@@ -385,10 +385,10 @@
     <Compile Include="WordDocumentGeneration\Attendance\AttendanceWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MeetingDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriter.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\MeetingListHelper.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordChangeProposalViewModel.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordMultiDocumentGroupViewModel.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordViewModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordChangeProposalModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordSingleLinkModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordMultiLinkModel.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\Models\MovementRecordModel.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentNumberingStyler.cs" />
     <Compile Include="WordDocumentGeneration\StandardDocumentStyleInformation.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentBodyWriterSetUpParameters.cs" />
@@ -403,10 +403,7 @@
     <Compile Include="WordDocumentGeneration\FileLocationHelper.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentBodyWriter.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentFactory.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordParagraphWriter.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordDLCPWriter.cs" />
-    <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
+    <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordFactory.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeeting\RecordOfMeetingAgendaItemWriter.cs" />

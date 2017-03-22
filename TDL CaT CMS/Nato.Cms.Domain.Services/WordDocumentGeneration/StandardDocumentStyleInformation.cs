@@ -136,6 +136,21 @@
         public const string TableSubHeaderStyleId = "TableSubHeaderStyle";
 
         /// <summary>
+        /// Identifier for the table sub-header collection style.
+        /// </summary>
+        public const string TableSubHeaderCollectionStyleId = "TableSubHeaderCollectionStyle";
+
+        /// <summary>
+        /// Identifier for the table sub-header collection item style.
+        /// </summary>
+        public const string TableSubHeaderCollectionItemStyleId = "TableSubHeaderCollectionItemStyle";
+
+        /// <summary>
+        /// Identifier for the table cell centered style.
+        /// </summary>
+        public const string TableCellCenteredStyleId = "TableCellCenteredStyle";
+
+        /// <summary>
         /// Identifier for the table cell bold style.
         /// </summary>
         public const string TableCellBoldStyleId = "TableCellBoldStyle";
@@ -144,6 +159,16 @@
         /// Identifier for the table cell centered bold style.
         /// </summary>
         public const string TableCellCenteredBoldStyleId = "TableCellCenteredBoldStyle";
+
+        /// <summary>
+        /// Identifier for the table cell centered bold red style.
+        /// </summary>
+        public const string TableCellCenteredBoldRedStyleId = "TableCellCenteredBoldRedStyle";
+
+        /// <summary>
+        /// Identifier for the table cell centered bold green style.
+        /// </summary>
+        public const string TableCellCenteredBoldGreenStyleId = "TableCellCenteredBoldGreenStyle";
 
         /// <summary>
         /// Identifier for the table cell centered status style.

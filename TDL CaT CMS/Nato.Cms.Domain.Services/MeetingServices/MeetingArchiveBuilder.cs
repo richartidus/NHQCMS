@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// <summary>
         /// Factory to use when working with Movement Records.
         /// </summary>
-        private readonly MovementRecordDocumentFactory _movementRecordDocumentFactory;
+        private readonly MovementRecordFactory _movementRecordFactory;
 
         /// <summary>
         /// Service to use when working with <see cref="Revision"/>s.
@@ -64,17 +64,17 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// Initializes a new instance of the <see cref="MeetingArchiveBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        /// <param name="movementRecordDocumentFactory">Factory to use when working with Movement Records.</param>
+        /// <param name="movementRecordFactory">Factory to use when working with Movement Records.</param>
         /// <param name="documentRevisionService">Service to use when working with <see cref="Revision"/>s.</param>
         /// <param name="logger">Logger to write messages to.</param>
         public MeetingArchiveBuilder(
             UnitOfWork unitOfWork,
-            MovementRecordDocumentFactory movementRecordDocumentFactory,
+            MovementRecordFactory movementRecordFactory,
             IDocumentRevisionService documentRevisionService,
             ILogger logger)
         {
             _unitOfWork = unitOfWork;
-            _movementRecordDocumentFactory = movementRecordDocumentFactory;
+            _movementRecordFactory = movementRecordFactory;
             _documentRevisionService = documentRevisionService;
             _logger = logger;
         }
@@ -175,7 +175,8 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             }
 
             // Generate and add the Movment Record document.
-            var movementRecordDocument = _movementRecordDocumentFactory.GenerateMovementRecordWordDocument(_meeting.Id, true);
+            var movementRecordModel = _movementRecordFactory.GenerateModel(_meeting);
+            var movementRecordDocument = MeetingDocumentFactory.CreateMovementRecordWordDocument(movementRecordModel, true);
             _zipOutputStream.AddFile(
                 movementRecordDocument.GetStream(),
                 $@"{MeetingZipDirectoryStructure.AgendaDirectoryMovementRecord}\{movementRecordDocument.DocumentName}.docx");
@@ -308,59 +309,101 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// </summary>
         private void PopulateSubmissionsMovementRecordDocuments()
         {
-            // Fetch the change proposals for the movement record.
-            var changeProposals = _movementRecordDocumentFactory.GetChangeProposalsForMovementRecord(_meeting);
-            foreach (var changeProposal in changeProposals)
-            {
-                // Determine location to store based on single/multi link.
-                var changeProposalRevisionLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsSingleLink;
-                if (changeProposal.IsMultiDocumentChangeProposal)
-                {
-                    changeProposalRevisionLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsMultiLink;
-                }
+            var movementRecord = _movementRecordFactory.GenerateModel(_meeting);
 
-                // Add each change proposal revision to the submissions folder.
-                foreach (var changeProposalRevision in changeProposal.Revisions)
+            // Default locations for documents.
+            var singleLinkLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsSingleLink;
+            var multiLinkLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsMultiLink;
+            var commentSheetLocation = MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets;
+
+            // Fetch the change proposals/comment sheets for the single-link records.
+            foreach (var configurationItemRecord in movementRecord.SingleLinks)
+            {
+                // For each change proposal...
+                foreach (var singleLinkChangeProposalRecord in configurationItemRecord.ChangeProposals)
                 {
-                    if (changeProposalRevision.PublishedFile != null)
+                    // Add the change proposal.
+                    if (singleLinkChangeProposalRecord.ChangeProposalRevision.PublishedFile != null)
                     {
                         try
                         {
-                            AddRevisionToZip(changeProposalRevisionLocation, changeProposalRevision);
+                            AddRevisionToZip(singleLinkLocation, singleLinkChangeProposalRecord.ChangeProposalRevision);
                         }
                         catch (RevisionFileNotFoundException exception)
                         {
-                            ErrorFileNotFound(changeProposalRevisionLocation, exception.Message);
+                            ErrorFileNotFound(singleLinkLocation, exception.Message);
                         }
                     }
                     else
                     {
-                        ErrorFileNotFound(changeProposalRevisionLocation, $"Published file {changeProposalRevision.DocumentNumberForRevision} does not exist");
+                        ErrorFileNotFound(singleLinkLocation, $"Published file {singleLinkChangeProposalRecord.ChangeProposalRevision.DocumentNumberForRevision} does not exist");
                     }
-                }
 
-                // Add each change proposal comment sheet revision to the submissions folder.
-                foreach (var commentSheet in changeProposal.CommentSheets)
-                {
-                    foreach (var commentSheetRevision in commentSheet.Revisions)
+                    // For each comment sheet....
+                    foreach (var singleLinkCommentSheetRevision in singleLinkChangeProposalRecord.CommentSheetsRevision(_meeting))
                     {
-                        var commentSheetRevisionLocation = MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets;
-
-                        if (commentSheetRevision.PublishedFile != null)
+                        // Add the comment sheet.
+                        if (singleLinkCommentSheetRevision.PublishedFile != null)
                         {
                             try
                             {
-                                AddRevisionToZip(commentSheetRevisionLocation, commentSheetRevision);
+                                AddRevisionToZip(commentSheetLocation, singleLinkCommentSheetRevision);
                             }
                             catch (RevisionFileNotFoundException exception)
                             {
-                                ErrorFileNotFound(commentSheetRevisionLocation, exception.Message);
+                                ErrorFileNotFound(commentSheetLocation, exception.Message);
                             }
                         }
                         else
                         {
-                            ErrorFileNotFound(commentSheetRevisionLocation, $"Published file {commentSheetRevision.DocumentNumberForRevision} does not exist");
+                            ErrorFileNotFound(commentSheetLocation, $"Published file {singleLinkCommentSheetRevision.DocumentNumberForRevision} does not exist");
                         }
+                    }
+                }
+            }
+
+            // Fetch the change proposals/comment sheets for the multi-link records.
+            foreach (var multiLinkGroup in movementRecord.MultiLinks)
+            {
+                // For each change proposal...
+                foreach (var multiLinkChangeProposalRecord in multiLinkGroup.ChangeProposals)
+                {
+                    // Add the change proposal.
+                    if (multiLinkChangeProposalRecord.ChangeProposalRevision.PublishedFile != null)
+                    {
+                        try
+                        {
+                            AddRevisionToZip(multiLinkLocation, multiLinkChangeProposalRecord.ChangeProposalRevision);
+                        }
+                        catch (RevisionFileNotFoundException exception)
+                        {
+                            ErrorFileNotFound(multiLinkLocation, exception.Message);
+                        }
+                    }
+                    else
+                    {
+                        ErrorFileNotFound(multiLinkLocation, $"Published file {multiLinkChangeProposalRecord.ChangeProposalRevision.DocumentNumberForRevision} does not exist");
+                    }
+                }
+
+                // For each comment sheet....
+                foreach (var multiLinkCommentSheetRevision in multiLinkGroup.CommentSheetsRevision(_meeting))
+                {
+                    // Add the comment sheet.
+                    if (multiLinkCommentSheetRevision.PublishedFile != null)
+                    {
+                        try
+                        {
+                            AddRevisionToZip(commentSheetLocation, multiLinkCommentSheetRevision);
+                        }
+                        catch (RevisionFileNotFoundException exception)
+                        {
+                            ErrorFileNotFound(commentSheetLocation, exception.Message);
+                        }
+                    }
+                    else
+                    {
+                        ErrorFileNotFound(commentSheetLocation, $"Published file {multiLinkCommentSheetRevision.DocumentNumberForRevision} does not exist");
                     }
                 }
             }

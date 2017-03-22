@@ -356,6 +356,7 @@
     <Compile Include="Models\MeetingDocumentAssociation\MeetingAssociationDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingDocument\MovementRecordViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaAgendaItemPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaSectionHeaderPreviewViewModel.cs" />

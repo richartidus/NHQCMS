@@ -164,8 +164,6 @@
     <Compile Include="ImsmDocument.cs" />
     <Compile Include="ImstamDocument.cs" />
     <Compile Include="ImswmDocument.cs" />
-    <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
-    <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
     <Compile Include="LogEntry.cs" />
     <Compile Include="McmDocument.cs" />
     <Compile Include="MilitaryService.cs" />
