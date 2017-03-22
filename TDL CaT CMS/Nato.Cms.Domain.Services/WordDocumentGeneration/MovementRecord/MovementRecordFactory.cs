@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
@@ -218,7 +220,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                         history.RevisionVotingPeriodLink.VotingPeriod.Id == votingPeriod.Id);
 
                 // Has the document originator set the section to W?
-                var sectionW = _unitOfWork.GetRepository<Section>().Get(section => section.Name == "W").FirstOrDefault();
+                var sectionW = _unitOfWork.GetRepository<Section>().GetSection(SectionCode.W);
                 if (votes.Any(vote => vote.VotingEntityId == changeProposalRevision.Document.Originator.Id && vote.SectionId == sectionW.Id))
                 {
                     // Return Section W.
