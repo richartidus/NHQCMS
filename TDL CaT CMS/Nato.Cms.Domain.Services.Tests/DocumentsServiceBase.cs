@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Models.Tests
             revision.SetToUnderCollaboration();
 
             // Create a document collaboration
-            var documentCollabotation = new DocumentCollaboration(It.IsAny<DateTime>(), revision);
+            var documentCollabotation = new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser());
 
             // Add a collaborator to a document collaboration
             documentCollabotation.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite));

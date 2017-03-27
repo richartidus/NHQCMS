@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AddMessageToCollaboration_GivenNullUser_ThrowsArgumentNullException()
         {
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
-            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
             try
             {
                 collaborationService.AddMessageToCollaboration(collaboration, "This is a message", null);
@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var documentCollaborationRepo = new Mock<GenericRepository<DocumentCollaboration>>();
             _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
-            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
             collaborationService.AddMessageToCollaboration(collaboration, string.Empty, UserModels.GetValidUser());
 
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
                 .Callback<CollaborationMessage>((message) => itemToBeSaved = message);
             _unitOfWork.RegisterMockRepository(collaborationMessageRepo.Object);
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
-            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
             collaborationService.AddMessageToCollaboration(collaboration, collaborationMessageContent, messageUser);
 
