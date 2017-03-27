@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -46,24 +47,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Starts a phase of a collaboration on a document revision
         /// </summary>
-        /// <param name="endDate">End date for the collaboration</param>
-        /// <param name="revision">Revision to be collaborated on</param>
-        /// <param name="collaborators">People to collaborate on document</param>
-        /// <param name="user">The user making the request</param>
-        /// <param name="message">Optional message to send to the collaborators.</param>
+        /// <param name="collaborationDetails">The details of the collaboration.</param>
         /// <returns>Created collaboration document</returns>
-        public DocumentCollaboration StartCollaboration(
-            DateTime endDate,
-            Revision revision,
-            IEnumerable<Collaborator> collaborators,
-            User user,
-            string message = "")
+        public DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails)
         {
-            ValidateStartCollaborationParameters(endDate, revision, collaborators);
-            var collaboration = CreateCollaboration(endDate, revision, collaborators);
-            collaboration.SetUserWhoStartedCollaboration(user);
-            InitiateCollaboration(collaboration, message);
-            AddMessageToCollaboration(collaboration, message, user);
+            ValidateStartCollaborationParameters(collaborationDetails);
+            var collaboration = CreateCollaboration(collaborationDetails);
+            InitiateCollaboration(collaboration, collaborationDetails.Message);
+            AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
             return collaboration;
         }
 
@@ -206,65 +197,60 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ensures the values for starting a collaboration are valid
+        /// Ensures the values for starting a <see cref="DocumentCollaboration"/> are valid.
         /// </summary>
-        /// <param name="endDate">End date of collaboration to be validated</param>
-        /// <param name="revision">Revision to be validated</param>
-        /// <param name="collaborators">Collaborators to be validated</param>
-        private static void ValidateStartCollaborationParameters(
-            DateTime endDate,
-            Revision revision,
-            IEnumerable<Collaborator> collaborators)
+        /// <param name="details">The details of the <see cref="DocumentCollaboration"/>.</param>
+        private static void ValidateStartCollaborationParameters(NewCollaborationDetails details)
         {
-            if (endDate.Date < DateTime.UtcNow.Date)
+            if (details.EndDate.Date < DateTime.UtcNow.Date)
             {
-                throw new ArgumentException("Collaboration cannot be set to end before today", nameof(endDate));
+                throw new ArgumentException("Collaboration cannot be set to end before today", nameof(details.EndDate));
             }
 
-            if (revision == null)
+            if (details.Revision == null)
             {
-                throw new ArgumentNullException(nameof(revision));
+                throw new ArgumentNullException(nameof(details.Revision));
             }
 
-            if (revision.Status != RevisionStatus.Draft)
+            if (details.Revision.Status != RevisionStatus.Draft)
             {
-                throw new ArgumentException("Revision must be in draft to start collaboration", nameof(revision));
+                throw new ArgumentException("Revision must be in draft to start collaboration", nameof(details.Revision));
             }
 
-            if (collaborators == null)
+            if (details.User == null)
             {
-                throw new ArgumentNullException(nameof(collaborators));
+                throw new ArgumentNullException(nameof(details.User));
             }
 
-            if (!collaborators.Any())
+            if (details.Collaborators == null)
             {
-                throw new ArgumentException("Cannot start collaboration without collaborators", nameof(collaborators));
+                throw new ArgumentNullException(nameof(details.Collaborators));
             }
 
-            var numberOfDuplicatedCollaborators = collaborators.GroupBy(collaborator => collaborator.User.Id)
+            if (!details.Collaborators.Any())
+            {
+                throw new ArgumentException("Cannot start collaboration without collaborators", nameof(details.Collaborators));
+            }
+
+            var numberOfDuplicatedCollaborators = details.Collaborators.GroupBy(collaborator => collaborator.User.Id)
                 .Count(x => x.Count() > 1);
 
             if (numberOfDuplicatedCollaborators > 0)
             {
-                throw new ArgumentException("The list of collaborators contains duplicates", nameof(collaborators));
+                throw new ArgumentException("The list of collaborators contains duplicates", nameof(details.Collaborators));
             }
         }
 
         /// <summary>
         /// Factory method that creates the collaboration.
         /// </summary>
-        /// <param name="endDate">The end date that the collaboration is set to.</param>
-        /// <param name="revision">The document revision that the collaboration has been started for.</param>
-        /// <param name="collaborators">The list of users that are involved in the collaboration.</param>
+        /// <param name="collaborationDetails">The details of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>New collaboration, constructed from the objects provided.</returns>
-        private static DocumentCollaboration CreateCollaboration(
-            DateTime endDate,
-            Revision revision,
-            IEnumerable<Collaborator> collaborators)
+        private static DocumentCollaboration CreateCollaboration(NewCollaborationDetails collaborationDetails)
         {
-            var collaboration = new DocumentCollaboration(endDate, revision);
+            var collaboration = new DocumentCollaboration(collaborationDetails.EndDate, collaborationDetails.Revision, collaborationDetails.User);
             collaboration.Revision.SetToUnderCollaboration();
-            AddCollaboratorsToCollaboration(collaborators, collaboration);
+            AddCollaboratorsToCollaboration(collaborationDetails.Collaborators, collaboration);
             return collaboration;
         }
 

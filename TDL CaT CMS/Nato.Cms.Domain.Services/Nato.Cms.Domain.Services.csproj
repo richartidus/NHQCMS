@@ -188,6 +188,7 @@
     <Compile Include="DocumentService\Metadata\Adapters\WordprocessingDocumentAdapter.cs" />
     <Compile Include="DocumentService\Metadata\Syncs\DocumentRevision\GeneralDocumentSync.cs" />
     <Compile Include="DocumentService\FileStates\MissingFileStatesBuilder.cs" />
+    <Compile Include="DocumentService\Models\Collaborations\NewCollaborationDetails.cs" />
     <Compile Include="DocumentService\Models\NewGeneralDocumentModel.cs" />
     <Compile Include="DocumentService\Metadata\Handlers\BaseMetadata.cs" />
     <Compile Include="DocumentService\FileStates\MissingFileStates.cs" />
