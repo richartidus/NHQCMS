@@ -11,10 +11,4 @@
     <PackageReference Include="StyleCop.Analyzers" Version="1.0.0" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="4.3.0" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="Ionic.Zip.Reduced">
-      <HintPath>Libraries\Ionic.Zip.Reduced.dll</HintPath>
-    </Reference>
-  </ItemGroup>
 </Project>
