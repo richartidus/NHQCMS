@@ -68,6 +68,11 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         }
 
         /// <summary>
+        /// Gets a value indicating whether the entity can cast votes.
+        /// </summary>
+        public abstract bool CanVote { get; }
+
+        /// <summary>
         /// Gets the maximum length of <see cref="Abbreviation"/>.
         /// </summary>
         protected abstract ushort AbbreviationMaxLength { get; }

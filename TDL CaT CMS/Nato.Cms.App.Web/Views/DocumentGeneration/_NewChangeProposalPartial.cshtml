@@ -95,7 +95,7 @@
     <div class="form-group hide">
         @Html.LabelFor(model => model.Ned, new { @class = "col-sm-3 control-label" })
         <div class="col-sm-9">
-            @Html.TextBoxFor(model => model.Ned, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })
+            @Html.EditorFor(model => model.Ned, new { htmlAttributes = new { @class = "form-control" } })
             @Html.ValidationMessageFor(model => model.Ned)
         </div>
     </div>
@@ -314,15 +314,6 @@
         updateDocumentNumber();
     }
 
-    function initDatepicker() {
-        /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
-
-        $(".datepicker").datepicker({ dateFormat: "dd/mm/yy" });
-
-        //Disables client-side validation because our jquery.validate.js only supports US date formats.
-        $(".datepicker").rules("remove", "date");
-    }
-
     function updateDocumentNumber() {
         /// <summary>Updates the document number element.</summary>
 
@@ -415,7 +406,6 @@
     });
         storeConfigurationItemList();
         assignEventHandlers();
-        initDatepicker();
     });
 
     function disableButton() {

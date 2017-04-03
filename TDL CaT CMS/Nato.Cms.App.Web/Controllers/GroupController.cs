@@ -160,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
                         GetRepository<Group>().Save(group);
 
                         SharePointAdmin.CreateGroupSite(
-                            model.Name,
+                            group.Name,
                             string.Format(
                                 "Site for the {0} group within the NATO CMS application.",
                                 group.Name));

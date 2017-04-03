@@ -287,7 +287,6 @@
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
-    <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
@@ -357,6 +356,7 @@
     <Compile Include="Models\MeetingDocumentAssociation\MeetingAssociationDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingDocument\MovementRecordViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaAgendaItemPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaPreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaSectionHeaderPreviewViewModel.cs" />
@@ -569,6 +569,9 @@
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\Editors\ReportEditor.js" />
+    <Content Include="Scripts\Editors\DateEditor.js" />
+    <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
@@ -587,6 +590,7 @@
     <Content Include="Views\Report\_RecordSectionHeaderPanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordSectionHeaderModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordSectionHeaderModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Date.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1064,7 +1068,6 @@
     <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
     <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
-    <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
@@ -1123,8 +1126,6 @@
     <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\ModelStateException.cs" />
-    <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
-    <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />

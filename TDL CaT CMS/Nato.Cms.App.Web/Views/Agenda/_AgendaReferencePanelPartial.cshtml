@@ -88,13 +88,13 @@ else
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
 
-        $("#agendaReferencePanel .reorder-btn").click(onAgendaReferenceReorderButtonClick);
+        $("#referencePanel .reorder-btn").click(onAgendaReferenceReorderButtonClick);
     });
 
     function disableAgendaReferencePanelButtons() {
         /// <summary>Disables all buttons / links within the panel.</summary>
 
-        $("#agendaReferencePanel").find('a, :button').attr('disabled', 'disabled');
+        $("#referencePanel").find('a, :button').attr('disabled', 'disabled');
     }
 
     function onAgendaReferenceReorderButtonClick() {
@@ -110,7 +110,7 @@ else
         // Find the re-order btn-group within the row being moved, and replace it with a processing message.
         movingRow
             .find('.btn-group')
-            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+            .replaceWith(ajaxHelpers.getProcessingSpan());
 
         // Get the row being swapped with, based on the arrow that was clicked.
         var swappingRow;
@@ -128,8 +128,8 @@ else
 
         // Begin the request to swap the actions. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapAgendaReferencePositions")", postData, function(response) {
-            $("#agendaReferencePanel").html(response);
-            getPreview();
+            $("#referencePanel").html(response);
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 </script>

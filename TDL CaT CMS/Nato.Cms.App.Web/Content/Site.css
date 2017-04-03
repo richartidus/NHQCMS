@@ -453,6 +453,18 @@ input[type="checkbox"].input-validation-error {
     background-color: black !important;
 }
 
+.bold {
+    font-weight: bold;
+}
+
+.red {
+    color: #FF0000;
+}
+
+.green {
+    color: #A3B86C;
+}
+
 .no-resize {
     resize: none;
 }
@@ -533,8 +545,12 @@ input[type=file] {
 /* Meeting management styles */
 
 #manageWindow, #previewWindow {
-    height: calc(100vh - 230px);
+    height: calc(100vh - 198px);
     overflow-y: scroll;
+}
+
+.managing-breadcrumbs > span {
+    margin-right: 20px;
 }
 
 /* End meeting management styles */

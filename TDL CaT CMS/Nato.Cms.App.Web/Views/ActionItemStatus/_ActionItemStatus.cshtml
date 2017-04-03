@@ -44,7 +44,7 @@ else
             {
                 <tr>
                     <td class="col-md-1" id="@actionItem.FormattedNumber">
-                        <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingBeingViewed.Id })#@actionItem.FormattedNumber">
+                        <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = @Model.Meeting.Id })#@actionItem.FormattedNumber">
                             @actionItem.FormattedNumber
                         </a>
                     </td>

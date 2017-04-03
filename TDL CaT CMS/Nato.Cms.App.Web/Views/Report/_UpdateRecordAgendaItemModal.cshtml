@@ -61,14 +61,12 @@
         }
 
         function onSuccessFormAjax() {
-            /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+            /// <summary>Closes the modal and fires relevant events.</summary>
 
             $('#ajaxModal').modal('hide');
 
-            loadRecordAgendaItemPanel();
-            loadRecordReferencePanel();
-            loadRecordActionPanel();
-            loadRecordActionItemPanel();
+            $('#reportEditor').trigger('report:agendaItemChange', @Model.RecordSectionHeaderId);
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

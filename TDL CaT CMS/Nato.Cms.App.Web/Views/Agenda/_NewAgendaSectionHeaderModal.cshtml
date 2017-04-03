@@ -59,11 +59,8 @@
 
             $('#ajaxModal').modal('hide');
 
-            loadAgendaSectionHeaderPanel();
-            loadAgendaAgendaItemPanel();
-            loadAgendaReferencePanel();
-            loadAgendaActionPanel();
-            loadAgendaActionItemPanel();
+            $('#reportEditor').trigger('report:sectionHeaderChange');
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

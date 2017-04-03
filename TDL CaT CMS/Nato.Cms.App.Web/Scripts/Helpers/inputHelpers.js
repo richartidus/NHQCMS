@@ -126,7 +126,7 @@ var inputHelpers = {
         /// <param name="isProcessing" type="boolean">Indicates whether the button is processing.</param>
 
         if (isProcessing) {
-            button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+            button.attr("disabled", "disabled").html(ajaxHelpers.getProcessingSpinner());
         } else {
             var textValue = button.data("initial");
             button.removeAttr("disabled", "disabled").html(textValue);
@@ -139,7 +139,7 @@ var inputHelpers = {
         /// <param name="isProcessing" type="boolean">Indicates whether the element is processing.</param>
 
         if (isProcessing) {
-            element.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+            element.attr("disabled", "disabled").html(ajaxHelpers.getProcessingSpinner());
         } else {
             element.removeAttr("disabled", "disabled").empty();
         }

@@ -65,7 +65,7 @@
             /// <summary>Closes the modal and reloads the preview on successful comment.</summary>
 
             $("#ajaxModal .modal-body").replaceWith(response);
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

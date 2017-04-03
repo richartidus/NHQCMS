@@ -288,19 +288,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="RecordAgendaItem"/> entities associated with an
         /// <see cref="RecordSectionHeader"/>.
         /// </summary>
-        /// <param name="recordSectionHeaderId">Data store ID of the <see cref="RecordSectionHeader"/>.</param>
+        /// <param name="sectionHeaderId">Data store ID of the <see cref="RecordSectionHeader"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="RecordAgendaItem"/> for the <see cref="RecordSectionHeader"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(
             Permission.MeetingsManage,
-            "recordSectionHeaderId",
+            "sectionHeaderId",
             ResolverIdSource.RecordSectionHeaderId)]
-        public PartialViewResult RecordAgendaItemPanel(int recordSectionHeaderId)
+        public PartialViewResult RecordAgendaItemPanel(int sectionHeaderId)
         {
             var viewModel = new RecordAgendaItemPartialViewModel(
-                _recordSectionHeaderService.Get(recordSectionHeaderId));
+                _recordSectionHeaderService.Get(sectionHeaderId));
             return PartialView("_RecordAgendaItemPanelPartial", viewModel);
         }
 
@@ -428,15 +428,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="RecordReference"/> entities associated with a
         /// <see cref="RecordAgendaItem"/>.
         /// </summary>
-        /// <param name="recordAgendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
+        /// <param name="agendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="RecordReference"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
-        public PartialViewResult RecordReferencePanel(int recordAgendaItemId)
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.RecordAgendaItemId)]
+        public PartialViewResult RecordReferencePanel(int agendaItemId)
         {
-            var viewModel = new RecordReferencePartialViewModel(_recordAgendaItemService.Get(recordAgendaItemId));
+            var viewModel = new RecordReferencePartialViewModel(_recordAgendaItemService.Get(agendaItemId));
             return PartialView("_RecordReferencePanelPartial", viewModel);
         }
 
@@ -597,16 +597,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="RecordActionItem"/> entities associated with a
         /// <see cref="RecordAgendaItem"/>.
         /// </summary>
-        /// <param name="recordAgendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
+        /// <param name="agendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="RecordActionItem"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
-        public PartialViewResult RecordActionItemPanel(int recordAgendaItemId)
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.RecordAgendaItemId)]
+        public PartialViewResult RecordActionItemPanel(int agendaItemId)
         {
             var viewModel = new RecordActionItemPartialViewModel(
-                _recordAgendaItemService.Get(recordAgendaItemId));
+                _recordAgendaItemService.Get(agendaItemId));
 
             return PartialView("_RecordActionItemPanelPartial", viewModel);
         }
@@ -717,15 +717,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="RecordAction"/> entities associated with a
         /// <see cref="RecordAgendaItem"/>.
         /// </summary>
-        /// <param name="recordAgendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
+        /// <param name="agendaItemId">Data store ID of the <see cref="RecordAgendaItem"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="RecordAction"/> for the <see cref="RecordAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "recordAgendaItemId", ResolverIdSource.RecordAgendaItemId)]
-        public PartialViewResult RecordActionPanel(int recordAgendaItemId)
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.RecordAgendaItemId)]
+        public PartialViewResult RecordActionPanel(int agendaItemId)
         {
-            var viewModel = new RecordActionPartialViewModel(_recordAgendaItemService.Get(recordAgendaItemId));
+            var viewModel = new RecordActionPartialViewModel(_recordAgendaItemService.Get(agendaItemId));
             return PartialView("_RecordActionPanelPartial", viewModel);
         }
 

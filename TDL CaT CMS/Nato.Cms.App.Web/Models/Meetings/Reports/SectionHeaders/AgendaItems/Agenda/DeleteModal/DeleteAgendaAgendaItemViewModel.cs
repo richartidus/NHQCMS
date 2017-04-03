@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Agenda.DeleteModal
@@ -22,6 +23,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ag
 
             Id = agendaAgendaItem.Id;
             Name = agendaAgendaItem.Name;
+            AgendaSectionHeaderId = agendaAgendaItem.AgendaSectionHeader.Id;
         }
 
         /// <summary>
@@ -42,5 +44,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ag
         /// Gets the name of the item.
         /// </summary>
         public string Name { get; private set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="AgendaSectionHeader"/> the item belongs to.
+        /// </summary>
+        public int AgendaSectionHeaderId { get; }
     }
 }

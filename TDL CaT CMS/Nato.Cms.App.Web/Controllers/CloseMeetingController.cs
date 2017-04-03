@@ -383,7 +383,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                var nextMeeting = GetNextMeeting(meeting.Group);
+                var nextMeeting = GetGroupsNextMeeting(meeting.Id);
 
                 var votingDateHelper = new MeetingDatesHelper(nextMeeting);
                 var meetingDates = votingDateHelper.GetDefaultDates();
@@ -473,16 +473,6 @@ namespace Nato.Cms.App.Web.Controllers
                               .FirstOrDefault()
                               .Section.VoteFrom);
             return voteableChangeProposal;
-        }
-
-        private Meeting GetNextMeeting(Group group)
-        {
-            var nextMeeting = GetRepository<Meeting>()
-                .Get(m => (m.Status == MeetingStatus.Planned) && (m.Group.Id == group.Id))
-                .OrderByDescending(m => m.Start)
-                .FirstOrDefault();
-
-            return nextMeeting;
         }
 
         /// <summary>

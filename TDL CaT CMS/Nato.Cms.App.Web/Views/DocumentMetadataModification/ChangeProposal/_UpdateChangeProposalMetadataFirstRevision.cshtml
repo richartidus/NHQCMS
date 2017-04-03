@@ -28,7 +28,7 @@
 
 <div class="form-group hide">
     @Html.LabelFor(model => model.Ned)
-    @Html.TextBoxFor(model => model.Ned, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })
+    @Html.EditorFor(model => model.Ned, new { htmlAttributes = new { @class = "form-control" } })
     @Html.ValidationMessageFor(model => model.Ned)
 </div>
 

@@ -1,6 +1,4 @@
 ﻿@using Nato.Cms.App.Web.Models
-@using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References
-@using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.NewModal
 @using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Record.NewModal
 @model NewRecordReferenceViewModel
 @{
@@ -150,7 +148,8 @@
             /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
 
             $('#ajaxModal').modal('hide');
-            loadRecordReferencePanel();
+            $('#reportEditor').trigger('report:referenceChange', @Model.RecordAgendaItemId);
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

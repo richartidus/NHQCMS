@@ -59,7 +59,9 @@
             /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
 
             $('#ajaxModal').modal('hide');
-            loadAgendaActionPanel(@Model.AgendaItemId);
+
+            $('#reportEditor').trigger('report:actionChange', @Model.AgendaItemId);
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

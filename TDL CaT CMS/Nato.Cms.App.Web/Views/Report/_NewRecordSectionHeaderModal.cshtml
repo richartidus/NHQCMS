@@ -59,11 +59,8 @@
 
             $('#ajaxModal').modal('hide');
 
-            loadRecordSectionHeaderPanel();
-            loadRecordAgendaItemPanel();
-            loadRecordReferencePanel();
-            loadRecordActionPanel();
-            loadRecordActionItemPanel();
+            $('#reportEditor').trigger('report:sectionHeaderChange');
+            $('#reportEditor').trigger('report:reportChange');
         }
     </script>
 }

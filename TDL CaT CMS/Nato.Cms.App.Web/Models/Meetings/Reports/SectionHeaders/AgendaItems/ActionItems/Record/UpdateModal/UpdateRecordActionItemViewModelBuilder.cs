@@ -44,6 +44,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             ViewModel.Id = ActionItem.Id;
             ViewModel.RecordActionDescription = ActionItem.RecordAction.Description;
             ViewModel.State = ActionItem.State;
+            ViewModel.RecordAgendaItemId = ActionItem.RecordAgendaItem.Id;
         }
     }
 }

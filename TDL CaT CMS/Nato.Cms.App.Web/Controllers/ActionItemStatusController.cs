@@ -5,16 +5,13 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
@@ -44,21 +41,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
         }
-
-        /// <summary>
-        /// Gets or sets the current users nationality.
-        /// </summary>
-        private DocumentOwner DocumentOwner { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether is the user a Hod or a Manager.
-        /// </summary>
-        private bool IsAuthorized { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the current user is a HoD.
-        /// </summary>
-        private bool IsHeadOfDelegation { get; set; }
 
         /// <summary>
         /// Return a partial view result of the action items for the current meeting of a group
@@ -159,10 +141,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meetingActionItem = GetRepository<BaseActionItem>().Get(viewModel.ActionItemId);
 
-            DetermineUser(meetingActionItem.Meeting.Id);
-            IsAuthorized = IsEligibleForResponding(meetingActionItem);
+            var isAuthorized = IsEligibleForResponding(meetingActionItem);
 
-            if (!DoesResponseAlreadyExist(viewModel) && IsAuthorized)
+            if (!DoesResponseAlreadyExist(viewModel) && isAuthorized)
             {
                 try
                 {
@@ -176,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                if (!IsAuthorized)
+                if (!isAuthorized)
                 {
                     response.ExceptionMessage = "You can no longer respond to this Action Item";
                 }
@@ -261,9 +242,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var actionItemRespondingTo = GetRepository<BaseActionItem>().Get(id);
 
-            // Required to see if user is still valid to respond.
-            DetermineUser(actionItemRespondingTo.Meeting.Id);
-
             _actionItemStatusViewModelBuilder.SetCurrentUser(GetCurrentUser());
             _actionItemStatusViewModelBuilder.SetActionItem(actionItemRespondingTo);
 
@@ -309,16 +287,11 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<BaseActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
-            var meetingListHelper = new MeetingListHelper();
-            var meetings = meetingListHelper.GetListOfNewMeetingsForGroup(meeting.Group);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
-            var actionItemListViewModel = new ActionItemListViewModel
+            var actionItemListViewModel = new ActionItemListViewModel(meeting)
             {
                 ActionItems = actionItems,
-                MeetingsWithOpenActionItems = actionItemsForMeeting.Select(actionItem => actionItem.MeetingRaisedAt).Distinct(),
-                Meetings = meetings,
-                IsHeadOfDelegation = IsHeadOfDelegation,
-                MeetingBeingViewed = meeting
+                MeetingsWithOpenActionItems = actionItemsForMeeting.Select(actionItem => actionItem.MeetingRaisedAt).Distinct()
             };
             return actionItemListViewModel;
         }
@@ -343,18 +316,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return actionItemStatusListViewModels;
-        }
-
-        /// <summary>
-        /// Figures out whether the user is a Head of Delegation or not.
-        /// Manipulates members <see cref="IsHeadOfDelegation"/> and <see cref="DocumentOwner"/>.
-        /// </summary>
-        /// <param name="id">The Id of a Meeting for the users Group.</param>
-        private void DetermineUser(int id)
-        {
-            var currentUser = GetCurrentUser();
-            var group = GetGroupForMeeting(id);
-            IsUserHeadOfDelegation(currentUser, group);
         }
 
         /// <summary>
@@ -446,7 +407,6 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id", ResolverIdSource.MeetingId)]
         private ActionItemListViewModel GetActionItems(int id, bool filterByUser)
         {
-            DetermineUser(id);
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(currentMeeting);
 
@@ -547,20 +507,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns the Group for a Meeting.
-        /// </summary>
-        /// <param name="id">The Id of a meeting.</param>
-        /// <returns>The Group related to that Meeting.</returns>
-        private Group GetGroupForMeeting(int id)
-        {
-            var group = GetRepository<Meeting>()
-                .Get(m => m.Id == id)
-                .Select(m => m.Group)
-                .FirstOrDefault();
-            return group;
-        }
-
-        /// <summary>
         /// Figures out if the Head of Delegation is eligible to respond to the given Action Item. This is completed by looking to see whether
         /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
         /// list then no Eligibility can be sort.
@@ -574,20 +520,6 @@ namespace Nato.Cms.App.Web.Controllers
             return actionItem.AcceptingResponses
                 && hasPermission
                 && UserNationCanView(actionItem);
-        }
-
-        /// <summary>
-        /// Checks to see if the User is a HoD, if so, sets <see cref="IsHeadOfDelegation"/> to True and <see cref="DocumentOwner"/> to the current users Nationality.
-        /// </summary>
-        /// <param name="currentUser">Value of <see cref="CmsController.GetCurrentUser"/>.</param>
-        /// <param name="group">Value of <see cref="GetGroupForMeeting"/>.</param>
-        private void IsUserHeadOfDelegation(User currentUser, Group group)
-        {
-            if (group.IsActiveWithRole(currentUser, AccountRole.HeadOfDelegation))
-            {
-                IsHeadOfDelegation = true;
-                DocumentOwner = currentUser.GetParticipatingEntity();
-            }
         }
 
         private void SaveResponse(AddResponseViewModel viewModel)
