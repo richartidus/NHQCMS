@@ -1,165 +1,25 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Nato.Cms.Domain.Workflows.Tests</RootNamespace>
-    <AssemblyName>Nato.Cms.Domain.Workflows.Tests</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
-    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
-    <ReferencePath>$(ProgramFiles)\Common Files\microsoft shared\VSTT\$(VisualStudioVersion)\UITestExtensionPackages</ReferencePath>
-    <IsCodedUITest>False</IsCodedUITest>
-    <TestProjectType>UnitTest</TestProjectType>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
-    <RestorePackages>true</RestorePackages>
+    <TargetFramework>net45</TargetFramework>
+    <AssemblyTitle>NATO CMS Domain Workflows Tests</AssemblyTitle>
+    <CodeAnalysisRuleSet>$(SolutionDir)/NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Debug\Nato.Cms.Domain.Workflows.Tests.XML</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Release\Nato.Cms.Domain.Workflows.Tests.XML</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
-    <OutputPath>bin\Staging\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <Optimize>true</Optimize>
-    <DebugType>pdbonly</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Staging\Nato.Cms.Domain.Workflows.Tests.XML</DocumentationFile>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="Castle.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
-      <HintPath>..\packages\Castle.Core.3.3.3\lib\net45\Castle.Core.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Moq, Version=4.5.16.0, Culture=neutral, PublicKeyToken=69f491c39445e920, processorArchitecture=MSIL">
-      <HintPath>..\packages\Moq.4.5.16\lib\net45\Moq.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Web.ApplicationServices" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.0.0" />
+    <PackageReference Include="Moq" Version="4.5.16" />
+    <PackageReference Include="MSTest.TestAdapter" Version="1.1.12" />
+    <PackageReference Include="MSTest.TestFramework" Version="1.1.11" />
+    <PackageReference Include="StyleCop.Analyzers" Version="1.0.0" />
   </ItemGroup>
-  <Choose>
-    <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
-      <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
-      </ItemGroup>
-    </When>
-    <Otherwise>
-      <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
-          <Private>False</Private>
-        </Reference>
-      </ItemGroup>
-    </Otherwise>
-  </Choose>
+
   <ItemGroup>
-    <Compile Include="..\SharedAssemblyInfo.cs">
-      <Link>Properties\SharedAssemblyInfo.cs</Link>
-    </Compile>
-    <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflowTests.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNatoBodyWorkflowTests.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflowTests.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflowTests.cs" />
-    <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflowTests.cs" />
-    <Compile Include="AccessRequests\AllowedRolesBuilderTests.cs" />
-    <Compile Include="AccessRequests\UserDetailsValidatorTests.cs" />
-    <Compile Include="AccessRequests\WorkflowWithMockedRepos.cs" />
-    <Compile Include="Mocks\MockObject.cs" />
-    <Compile Include="Mocks\UnitOfWorkMocker.cs" />
-    <Compile Include="Mocks\UnitOfWorkMockExtensions.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="AccessRequests\AccessRequestValidationResult_Tests.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestFactoryTests.cs" />
-    <Compile Include="AccessRequests\AccessRequestValidatorTests.cs" />
+    <ProjectReference Include="..\Nato.Cms.Domain.Repositories.Tests\Nato.Cms.Domain.Repositories.Tests.csproj" />
+    <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj" />
   </ItemGroup>
+
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
-      <Project>{5E46CC01-6596-4143-ADAF-810F5BB94C88}</Project>
-      <Name>Nato.Cms.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Models.Tests\Nato.Cms.Domain.Models.Tests.csproj">
-      <Project>{2EFE49B0-00E3-4FC2-8A6C-7B569B7FFC50}</Project>
-      <Name>Nato.Cms.Domain.Models.Tests</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Repositories.Tests\Nato.Cms.Domain.Repositories.Tests.csproj">
-      <Project>{29de14d7-c848-459f-9e70-81066e2e9813}</Project>
-      <Name>Nato.Cms.Domain.Repositories.Tests</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
-      <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
-      <Name>Nato.Cms.Domain.Repositories</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
-      <Project>{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}</Project>
-      <Name>Nato.Cms.Domain.Services</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
-      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
-      <Name>Nato.Cms.Domain.Models</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj">
-      <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>
-      <Name>Nato.Cms.Domain.Workflows</Name>
-    </ProjectReference>
+    <Service Include="{82a7f48d-3b50-4b1e-b82e-3ada8210c358}" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />
-    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
-    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
-  </ItemGroup>
-  <Choose>
-    <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
-      <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.CodedUITestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-          <Private>False</Private>
-        </Reference>
-        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-          <Private>False</Private>
-        </Reference>
-        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Extension, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-          <Private>False</Private>
-        </Reference>
-        <Reference Include="Microsoft.VisualStudio.TestTools.UITesting, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-          <Private>False</Private>
-        </Reference>
-      </ItemGroup>
-    </When>
-  </Choose>
-  <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>
