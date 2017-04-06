@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(SolutionDir)/CommonProperties.targets" />
+  
   <PropertyGroup>
     <TargetFramework>net45</TargetFramework>
     <AssemblyTitle>NATO CMS Domain Workflows</AssemblyTitle>
-    <CodeAnalysisRuleSet>$(SolutionDir)/NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
