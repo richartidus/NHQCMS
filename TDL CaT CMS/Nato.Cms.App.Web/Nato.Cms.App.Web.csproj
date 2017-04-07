@@ -1832,13 +1832,20 @@
     <!-- Remove obj folder -->
     <RemoveDir Directories="obj\CodeGen" />
   </Target>
-  <Target Name="SetBuildNumber" Condition="'$(VersionPrefix)' != ''">
-    <Message Text="Setting prefix number to $(VersionPrefix)." />
+  <Target Name="SetBuildNumber" Condition="'$(VersionSuffix)' != ''">
+    <!-- TODO: Remove this target once all legacy csproj files have been converted to the dotnet SDK. -->
+
     <!-- File(s) to set the version number in. All legacy csproj's in the CMS use this shared info file. -->
     <ItemGroup>
       <AssemblyInfoFiles Include="..\SharedAssemblyInfo.cs" />
     </ItemGroup>
-    <AssemblyInfo AssemblyInfoFiles="@(AssemblyInfoFiles)" AssemblyVersion="$(VersionPrefix).0" UpdateAssemblyInformationalVersion="true" AssemblyInformationalVersion="$(VersionPrefix)-$(VersionSuffix)" />
+
+    <!-- An extra 0 is added to AssemblyVersion because it must have 4 numeric components. AssemblyInformationalVersion contains the full SemVer number. -->
+    <AssemblyInfo
+      AssemblyInfoFiles="@(AssemblyInfoFiles)"
+      AssemblyVersion="$(VersionPrefix).0"
+      UpdateAssemblyInformationalVersion="true"
+      AssemblyInformationalVersion="$(VersionPrefix)-$(VersionSuffix)" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets. -->

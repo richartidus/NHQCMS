@@ -25,5 +25,7 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("3.0.7.*")]
-[assembly: AssemblyInformationalVersion("3.0.7")]
+// These values are updated via the SetBuildNumber MSBuild task in Nato.Cms.App.Web.
+// These values should NOT be changed here. They should be changed in CommonProperties.targets.
+[assembly: AssemblyVersion("3.0.7.0")]
+[assembly: AssemblyInformationalVersion("3.0.7.0")]
