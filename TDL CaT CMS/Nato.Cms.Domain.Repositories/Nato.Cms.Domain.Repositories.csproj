@@ -109,6 +109,10 @@
     <Compile Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.Designer.cs">
       <DependentUpon>201702271513109_AddMeetingRaisedAtToAgendaElements.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201703101546034_FixVotingHistoryUsingNation.cs" />
+    <Compile Include="Migrations\201703101546034_FixVotingHistoryUsingNation.Designer.cs">
+      <DependentUpon>201703101546034_FixVotingHistoryUsingNation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -241,6 +245,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201702271513109_AddMeetingRaisedAtToAgendaElements.resx">
       <DependentUpon>201702271513109_AddMeetingRaisedAtToAgendaElements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703101546034_FixVotingHistoryUsingNation.resx">
+      <DependentUpon>201703101546034_FixVotingHistoryUsingNation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
