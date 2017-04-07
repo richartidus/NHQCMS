@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="$(SolutionDir)/CommonProperties.targets" />
+  <Import Project="../CommonProperties.targets" />
 
   <PropertyGroup>
     <TargetFramework>net45</TargetFramework>
