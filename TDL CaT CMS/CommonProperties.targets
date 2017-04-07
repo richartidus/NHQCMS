@@ -1,6 +1,7 @@
 <Project>
     <PropertyGroup>
         <VersionPrefix>3.0.7</VersionPrefix>
+        <VersionSuffix>$(Configuration)+$(COMPUTERNAME).$([System.DateTime]::Now.ToString("yyyyMMdd")).$([System.DateTime]::Now.ToString("HHmmss"))</VersionSuffix>
         <Company>borwell Ltd.</Company>
         <Product>NATO Content Management System</Product>
         <Copyright>Copyright © borwell Ltd.</Copyright>
