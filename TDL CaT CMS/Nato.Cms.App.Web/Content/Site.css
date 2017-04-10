@@ -453,6 +453,18 @@ input[type="checkbox"].input-validation-error {
     background-color: black !important;
 }
 
+.bold {
+    font-weight: bold;
+}
+
+.red {
+    color: #FF0000;
+}
+
+.green {
+    color: #A3B86C;
+}
+
 .no-resize {
     resize: none;
 }

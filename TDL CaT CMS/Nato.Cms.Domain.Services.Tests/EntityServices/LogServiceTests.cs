@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
@@ -115,15 +114,13 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void GetLogsByQuery_GivenQuery_FiltersLogEntries()
         {
-            var query = new LogEntryQuery()
+            var query = new Mock<ILogEntryQuery>().SetupAllProperties().Object;
+            query.FromDate = DateTime.UtcNow.AddHours(-2);
+            query.ToDate = DateTime.UtcNow.AddHours(2);
+            query.LogTypes = new List<LogType>()
             {
-                FromDate = DateTime.UtcNow.AddHours(-2),
-                ToDate = DateTime.UtcNow.AddHours(2),
-                LogTypes = new List<LogType>()
-                {
-                    LogType.Warn,
-                    LogType.Info
-                }
+                LogType.Warn,
+                LogType.Info
             };
 
             var logService = new LogService(_unitOfWork.Object);

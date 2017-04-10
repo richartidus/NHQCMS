@@ -2,7 +2,7 @@
 @if (Model != null)
 {
     <text>
-        Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)</text>
+        Meeting Archive: @Html.DropDownList("currentMeeting", Model.AvailableMeetings)</text>
 
     <div class="pull-right">
         @Html.ActionLink("Download as Word Document", "GetActionItemStatusWordDocument", "ActionItemStatus", new { id = ViewContext.RouteData.Values["Id"] }, new { @class = "btn btn-sm btn-primary" })

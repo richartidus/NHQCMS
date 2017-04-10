@@ -55,8 +55,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             document.AppendStyle(CreateTableHeaderCenteredStyle());
             document.AppendStyle(CreateTableHeaderCenteredRedStyle());
             document.AppendStyle(CreateTableSubHeaderStyle());
+            document.AppendStyle(CreateTableSubHeaderCollectionStyle());
+            document.AppendStyle(CreateTableSubHeaderCollectionItemStyle());
+            document.AppendStyle(CreateTableCellCenteredStyle());
             document.AppendStyle(CreateTableCellBoldStyle());
             document.AppendStyle(CreateTableCellCenteredBoldStyle());
+            document.AppendStyle(CreateTableCellCenteredBoldRedStyle());
+            document.AppendStyle(CreateTableCellCenteredBoldGreenStyle());
             document.AppendStyle(CreateTableCellCenteredStatusStyle());
         }
 
@@ -490,6 +495,74 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         }
 
         /// <summary>
+        /// Generates a <see cref="Style"/> for table collection sub-header.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table collection sub-header.</returns>
+        private Style CreateTableSubHeaderCollectionStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId,
+                "Table Sub-Header Collection Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold, colour and center aligned.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Color() { Val = "FFFFFF" });
+            tableHeaderStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            {
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(10.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(0.0))
+            });
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table collection item sub-header.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table collection item sub-header.</returns>
+        private Style CreateTableSubHeaderCollectionItemStyle()
+        {
+            // Create the base style.
+            var tableHeaderStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableSubHeaderCollectionItemStyleId,
+                "Table Sub-Header Collection Item Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set bold, colour and center aligned.
+            tableHeaderStyle.StyleRunProperties.AppendChild(new Bold());
+            tableHeaderStyle.StyleParagraphProperties.AppendChild(new SpacingBetweenLines
+            {
+                Before = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(10.0)),
+                After = WordprocessingMLHelper.CentimetreToTwipAsString(WordprocessingMLHelper.PointToCentimetre(0.0))
+            });
+
+            return tableHeaderStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell bold.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell bold.</returns>
+        private Style CreateTableCellCenteredStyle()
+        {
+            // Create the base style.
+            var tableCellStyle = CreateStyleHelper(
+                StandardDocumentStyleInformation.TableCellCenteredStyleId,
+                "Table Cell Centered Style",
+                _defaultFont,
+                _defaultFontSize);
+
+            // Set center aligned.
+            tableCellStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
+
+            return tableCellStyle;
+        }
+
+        /// <summary>
         /// Generates a <see cref="Style"/> for table cell bold.
         /// </summary>
         /// <returns>The <see cref="Style"/> for table cell bold.</returns>
@@ -526,6 +599,46 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             tableCellStyle.StyleParagraphProperties.AppendChild(new Justification() { Val = JustificationValues.Center });
 
             return tableCellStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell centered bold red.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell centered bold red.</returns>
+        private Style CreateTableCellCenteredBoldRedStyle()
+        {
+            // Create the base style.
+            var tableCellStatusStyle = CreateTableCellCenteredBoldStyle();
+
+            // Set the style identifier/name.
+            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredBoldRedStyleId;
+            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Centered Bold Red Style" };
+            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId };
+
+            // Set colour.
+            tableCellStatusStyle.StyleRunProperties.AppendChild(new Color() { Val = "FF0000" });
+
+            return tableCellStatusStyle;
+        }
+
+        /// <summary>
+        /// Generates a <see cref="Style"/> for table cell centered bold green.
+        /// </summary>
+        /// <returns>The <see cref="Style"/> for table cell centered bold green.</returns>
+        private Style CreateTableCellCenteredBoldGreenStyle()
+        {
+            // Create the base style.
+            var tableCellStatusStyle = CreateTableCellCenteredBoldStyle();
+
+            // Set the style identifier/name.
+            tableCellStatusStyle.StyleId = StandardDocumentStyleInformation.TableCellCenteredBoldGreenStyleId;
+            tableCellStatusStyle.StyleName = new StyleName() { Val = "Table Cell Centered Bold Green Style" };
+            tableCellStatusStyle.BasedOn = new BasedOn { Val = StandardDocumentStyleInformation.TableCellCenteredBoldStyleId };
+
+            // Set colour.
+            tableCellStatusStyle.StyleRunProperties.AppendChild(new Color() { Val = "A3B86C" });
+
+            return tableCellStatusStyle;
         }
 
         /// <summary>

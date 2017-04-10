@@ -1,68 +1,64 @@
-﻿using System;
-using System.Xml.Linq;
-using DocumentFormat.OpenXml.Wordprocessing;
-using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+﻿using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.Interfaces;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {
+    /// <summary>
+    /// Movement Record document writer.
+    /// </summary>
     public class MovementRecordWordDocument : DocumentWriterBase
     {
-        private readonly MovementRecordDocumentBodyWriter m_bodyWriter;
+        /// <summary>
+        /// The document writer to use.
+        /// </summary>
+        private readonly MovementRecordDocumentBodyWriter _documentBodyWriter;
 
-        private readonly string m_releasability;
+        /// <summary>
+        /// The document styler to use.
+        /// </summary>
+        private readonly IDocumentStyler _styler;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MovementRecordWordDocument"/> class.
+        /// </summary>
+        /// <param name="documentName">The document name to use.</param>
+        /// <param name="wordDocument">The word document to populate.</param>
+        /// <param name="styler">The document styler to use.</param>
+        /// <param name="documentBodyWriter">The document writer to use.</param>
         public MovementRecordWordDocument(
             string documentName,
-            string releasability,
-            WordprocessingDocumentFacade document,
-            MovementRecordDocumentBodyWriter bodyWriter)
-            : base(documentName, document)
+            WordprocessingDocumentFacade wordDocument,
+            IDocumentStyler styler,
+            MovementRecordDocumentBodyWriter documentBodyWriter)
+            : base(documentName, wordDocument)
         {
-            m_bodyWriter = bodyWriter;
-            m_releasability = releasability;
+            _styler = styler;
+            _documentBodyWriter = documentBodyWriter;
         }
 
-        public void WriteMovementRecord(XDocument movementRecord, UnitOfWork unitOfWork, bool withLinks)
+        /// <summary>
+        /// Writes to the body of the Movement Record document.
+        /// </summary>
+        /// <param name="movementRecord">The <see cref="MovementRecordModel"/> to use.</param>
+        public void WriteMovementRecordDocument(MovementRecordModel movementRecord)
         {
-            StandardDocumentFooterCreator footerCreator = new StandardDocumentFooterCreator();
+            // Set footer.
+            var footerCreator = new StandardDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter("NATO UNCLASSIFIED"));
-            StandardDocumentHeaderCreator headerCreator = new StandardDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader("NATO UNCLASSIFIED", m_releasability));
 
-            WordDocumentFacade.AppendStyle(
-                new Style(
-                    new ParagraphProperties()
-                    {
-                        Justification = new Justification() { Val = JustificationValues.Center }
-                    },
-                    new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "48" } })
-                {
-                    StyleId = "header"
-                });
+            // Set header.
+            var headerCreator = new StandardDocumentHeaderCreator();
+            var header = headerCreator.CreateHeader("NATO UNCLASSIFIED", movementRecord.Meeting.Releasability.DisplayName);
+            header.Append(WordprocessingMLHelper.QuickParagraphCreateWithStyle(DocumentName, StandardDocumentStyleInformation.TitleHeaderStyleId));
+            WordDocumentFacade.AppendHeader(header);
 
-            // Add document information to top of document
-            WordDocumentFacade.AppendParagraph(
-                WordprocessingMLHelper.QuickParagraphCreateWithStyle(DocumentName, "header"));
+            // Append styles.
+            _styler.AppendStylesToDocument(WordDocumentFacade, "Calibri", "20");
 
-            WordDocumentFacade.AppendStyle(
-                new Style(
-                    new ParagraphProperties()
-                    {
-                        Justification = new Justification() { Val = JustificationValues.Center }
-                    },
-                    new RunProperties() { Bold = new Bold() { Val = true }, FontSize = new FontSize() { Val = "36" } })
-                {
-                    StyleId = "asofHeading"
-                });
-            WordDocumentFacade.AppendParagraph(
-                WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                    string.Format("{0}", DateTime.Now.ToString("dd MMMM yyyy")),
-                    "asofHeading"));
-
-            // Write the main document body
-            m_bodyWriter.WriteDocumentBody(movementRecord, WordDocumentFacade, unitOfWork, withLinks);
+            // Write document body.
+            _documentBodyWriter.WriteDocumentBody(WordDocumentFacade, movementRecord);
         }
     }
 }

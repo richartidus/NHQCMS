@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// <summary>
         /// Factory to use when working with Movement Records.
         /// </summary>
-        private readonly MovementRecordDocumentFactory _movementRecordDocumentFactory;
+        private readonly MovementRecordFactory _movementRecordFactory;
 
         /// <summary>
         /// Service to use when working with <see cref="Revision"/>s.
@@ -37,17 +37,17 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// Initializes a new instance of the <see cref="MeetingArchiveService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        /// <param name="movementRecordDocumentFactory">Factory to use when working with Movement Records.</param>
+        /// <param name="movementRecordFactory">Factory to use when working with Movement Records.</param>
         /// <param name="documentRevisionService">Service to use when working with <see cref="Revision"/>s.</param>
         /// <param name="logger">Logger to write messages to.</param>
         public MeetingArchiveService(
             UnitOfWork unitOfWork,
-            MovementRecordDocumentFactory movementRecordDocumentFactory,
+            MovementRecordFactory movementRecordFactory,
             IDocumentRevisionService documentRevisionService,
             ILogger logger)
         {
             _unitOfWork = unitOfWork;
-            _movementRecordDocumentFactory = movementRecordDocumentFactory;
+            _movementRecordFactory = movementRecordFactory;
             _documentRevisionService = documentRevisionService;
             _logger = logger;
         }
@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// <remarks>The stream is written to as each file is compressed.</remarks>
         public void WriteArchiveToStream(User buildingUser, Meeting meeting, Stream outputStream)
         {
-            var builder = new MeetingArchiveBuilder(_unitOfWork, _movementRecordDocumentFactory, _documentRevisionService, _logger);
+            var builder = new MeetingArchiveBuilder(_unitOfWork, _movementRecordFactory, _documentRevisionService, _logger);
 
             using (var zipOutputStream = new DotNetZipOutputStreamWrapper(outputStream))
             {
