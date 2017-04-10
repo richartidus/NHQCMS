@@ -37,6 +37,14 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="RetractReviewViewModel"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for MVC binding.</remarks>
+        public RetractReviewViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the ID of the <see cref="DgwmWorkflowReviewLine"/> to retract from.
         /// </summary>
         public int ReviewLineToRetractId { get; set; }
