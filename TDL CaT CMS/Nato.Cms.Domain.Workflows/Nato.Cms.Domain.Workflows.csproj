@@ -1,125 +1,16 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../CommonProperties.targets" />
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{8E4F4AE6-F590-4B0A-8CF8-9594A04F2EBA}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Nato.Cms.Domain.Workflows</RootNamespace>
-    <AssemblyName>Nato.Cms.Domain.Workflows</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <TargetFramework>net45</TargetFramework>
+    <AssemblyTitle>NATO CMS Domain Workflows</AssemblyTitle>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Debug\Nato.Cms.Domain.Workflows.XML</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Release\Nato.Cms.Domain.Workflows.XML</DocumentationFile>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
-    <OutputPath>bin\Staging\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <Optimize>true</Optimize>
-    <DebugType>pdbonly</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Staging\Nato.Cms.Domain.Workflows.XML</DocumentationFile>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.ServiceModel" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
+    <PackageReference Include="StyleCop.Analyzers" Version="1.0.0" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="..\SharedAssemblyInfo.cs">
-      <Link>Properties\SharedAssemblyInfo.cs</Link>
-    </Compile>
-    <Compile Include="AccessRequests\IUserDetailsViewModel.cs" />
-    <Compile Include="AccessRequests\UserDetailsValidator.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestBaseWorkflow.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflow.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflow.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNatoBodyWorkflow.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflow.cs" />
-    <Compile Include="AccessRequests\AllowedRolesBuilder.cs" />
-    <Compile Include="AccessRequests\Exceptions\InvalidRoleException.cs" />
-    <Compile Include="AccessRequests\Exceptions\InvalidAccountStatusException.cs" />
-    <Compile Include="AccessRequests\Exceptions\NoNotificationUsersException.cs" />
-    <Compile Include="Documents\Ac322DocumentWorkflow.cs" />
-    <Compile Include="Documents\BaseDocumentWorkflow.cs" />
-    <Compile Include="Documents\ChangeProposalWorkflow.cs" />
-    <Compile Include="Documents\DocumentWorkflowFactory.cs" />
-    <Compile Include="Documents\Exceptions\PublishDraftHeaderLogoException.cs" />
-    <Compile Include="Documents\Exceptions\NoDraftDocumentException.cs" />
-    <Compile Include="Documents\IDocumentWorkflow.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="AccessRequests\AccessRequest.cs" />
-    <Compile Include="AccessRequests\IAccessRequestViewModel.cs" />
-    <Compile Include="AccessRequests\Workflows\IAccessRequestWorkflow.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestWorkflowFactory.cs" />
-    <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflow.cs" />
-    <Compile Include="AccessRequests\AccessRequestValidator.cs" />
-    <Compile Include="AccessRequests\AccessRequestValidationResult.cs" />
+    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
-      <Project>{5E46CC01-6596-4143-ADAF-810F5BB94C88}</Project>
-      <Name>Nato.Cms.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
-      <Project>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</Project>
-      <Name>Nato.Cms.Domain.Repositories</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
-      <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
-      <Name>Nato.Cms.Domain.Services</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
-      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
-      <Name>Nato.Cms.Domain.Models</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
-      <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
-      <Name>Nato.Cms.Logging</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />
-    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
-    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>
