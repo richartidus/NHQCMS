@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 IsEditing = isEditing,
                 IsActiveReviewer = isActiveReviewer,
                 IsPreviousReviewer = CheckIfPreviousReviewer(domainModel),
-                ReviewingLineId = currentViewLine.Id,
+                ReviewingLineId = currentViewLine?.Id,
                 State = domainModel.Workflow.State
             };
             viewModel.ReturnReviewers = GetReturnReviewersSelectList(viewModel.ReviewLines, currentViewLine);
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private bool CheckIfPreviousReviewer(DgwmWorkflowProcess process)
         {
             var isPreviousReviewer = false;
-            var previousReviewLine = process.GetCurrentViewLine().GetPrevious();
+            var previousReviewLine = process.GetCurrentViewLine()?.GetPrevious();
 
             if (previousReviewLine != null && previousReviewLine.Reviewer.Id == _currentUser.Id)
             {
