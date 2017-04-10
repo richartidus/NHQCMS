@@ -23,7 +23,17 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
 
             ReviewLineToRetractId = reviewLineToRetractFrom.Id;
             CurrentReviewerPosition = EnumHelper.GetValueDisplayName<DgwmReviewerType>(reviewLineToRetractFrom.ReviewerType);
-            CurrentReviewerName = reviewLineToRetractFrom.Reviewer.DisplayName;
+
+            if (reviewLineToRetractFrom.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                // iHub publishing does not have a specific reviewer.
+                // Use the word reviewers instead to show there are multiple possible reviewers.
+                CurrentReviewerName = "reviewers";
+            }
+            else
+            {
+                CurrentReviewerName = reviewLineToRetractFrom.Reviewer.DisplayName;
+            }
         }
 
         /// <summary>
