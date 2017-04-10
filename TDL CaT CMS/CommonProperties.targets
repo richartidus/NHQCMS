@@ -1,9 +1,9 @@
-<Project>
+﻿<Project>
     <PropertyGroup>
         <VersionPrefix>3.0.7</VersionPrefix>
         <Company>borwell Ltd.</Company>
         <Product>NATO Content Management System</Product>
-        <Copyright>Copyright © borwell Ltd.</Copyright>
+        <Copyright>Copyright (c) borwell Ltd.</Copyright>
         <CodeAnalysisRuleSet>$(SolutionDir)/NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
