@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private bool CheckIfPreviousReviewer(DgwmWorkflowProcess process)
         {
             var isPreviousReviewer = false;
-            var previousReviewLine = process.GetCurrentViewLine()?.GetPrevious();
+            var previousReviewLine = process.GetCurrentViewLine()?.GetPreviousExcludingNotRequired();
 
             if (previousReviewLine != null && previousReviewLine.Reviewer.Id == _currentUser.Id)
             {
