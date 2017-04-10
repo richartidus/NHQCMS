@@ -15,7 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.App.Web\Nato.Cms.App.Web.csproj" />
     <ProjectReference Include="..\Nato.Cms.Domain.Repositories.Tests\Nato.Cms.Domain.Repositories.Tests.csproj" />
     <ProjectReference Include="..\Nato.Cms.Domain.Workflows.Tests\Nato.Cms.Domain.Workflows.Tests.csproj" />
   </ItemGroup>
