@@ -941,10 +941,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             /*
              * TODO: Check user is able to retract from passed line.
-             * TODO: Implement POST action for this.
              */
 
             return PartialView("_RetractReviewModal", new RetractReviewViewModel(reviewLineToRetractFrom));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult RetractReviewModal(RetractReviewViewModel viewModel)
+        {
+            /*
+             * TODO: Check user is able to retract from passed line.
+             */
+
+            var reviewLineToRetractFrom = GetRepository<DgwmWorkflowReviewLine>().Get(viewModel.ReviewLineToRetractId);
+            reviewLineToRetractFrom.ReviewLineState = DgwmWorkflowReviewLineState.PendingAction;
+
+            var previousLine = reviewLineToRetractFrom.GetPreviousExcludingNotRequired();
+            previousLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+
+            var workflow = reviewLineToRetractFrom.Workflow;
+            workflow.State = DgwmWorkflowState.UnderReview;
+
+            GetRepository<DgwmWorkflowReviewLine>().Save(reviewLineToRetractFrom);
+            GetRepository<DgwmWorkflowReviewLine>().Save(previousLine);
+
+            GetRepository<DgwmWorkflow>().Save(workflow);
+
+            return new EmptyResult();
         }
 
         /// <summary>
