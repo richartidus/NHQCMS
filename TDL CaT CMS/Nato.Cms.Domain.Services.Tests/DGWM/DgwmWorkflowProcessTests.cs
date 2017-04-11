@@ -199,7 +199,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
         }
 
         /// <summary>
-        /// Test that providing a list of default roles assocates them, if they pass validation.
+        /// Test that providing a list of default roles associates them, if they pass validation.
         /// </summary>
         [TestMethod]
         public void TestDefaultRolesAssociation()
@@ -356,9 +356,9 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
         }
 
         /// <summary>
-        /// Get a new instance of the mock Notification Service
+        /// Get a new instance of the mock Notification Service.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Mocked notification service.</returns>
         private Mock<INotificationService> GetMockNotificationService()
         {
             var mockNotificationSerivce = new Mock<INotificationService>();
