@@ -93,6 +93,11 @@ namespace Nato.Cms.App.Web.Models.Converters
             return viewModel;
         }
 
+        /// <summary>
+        /// Checks if the <see cref="User"/> viewing the workflow was the previous reviewer.
+        /// </summary>
+        /// <param name="process">Workflow being viewed.</param>
+        /// <returns>True if user was last reviewer, false otherwise.</returns>
         private bool CheckIfPreviousReviewer(DgwmWorkflowProcess process)
         {
             var isPreviousReviewer = false;
