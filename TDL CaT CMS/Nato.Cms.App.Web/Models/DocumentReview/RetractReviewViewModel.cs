@@ -13,18 +13,20 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
         /// <summary>
         /// Initializes a new instance of the <see cref="RetractReviewViewModel"/> class.
         /// </summary>
-        /// <param name="reviewLineToRetractFrom"><see cref="DgwmWorkflowReviewLine"/> to retract from.</param>
-        public RetractReviewViewModel(DgwmWorkflowReviewLine reviewLineToRetractFrom)
+        /// <param name="workflowToRetractIn"><see cref="DgwmWorkflow"/> to retract within.</param>
+        public RetractReviewViewModel(DgwmWorkflow workflowToRetractIn)
         {
-            if (reviewLineToRetractFrom == null)
+            if (workflowToRetractIn == null)
             {
-                throw new ArgumentNullException(nameof(reviewLineToRetractFrom));
+                throw new ArgumentNullException(nameof(workflowToRetractIn));
             }
 
-            ReviewLineToRetractId = reviewLineToRetractFrom.Id;
-            CurrentReviewerPosition = EnumHelper.GetValueDisplayName<DgwmReviewerType>(reviewLineToRetractFrom.ReviewerType);
+            WorkflowToRetractInId = workflowToRetractIn.Id;
 
-            if (reviewLineToRetractFrom.ReviewerType == DgwmReviewerType.IHubPublishing)
+            var currentReviewer = workflowToRetractIn.GetReviewingReviewLine();
+            CurrentReviewerPosition = EnumHelper.GetValueDisplayName<DgwmReviewerType>(currentReviewer.ReviewerType);
+
+            if (currentReviewer.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
                 // iHub publishing does not have a specific reviewer.
                 // Use the word reviewers instead to show there are multiple possible reviewers.
@@ -32,7 +34,7 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
             }
             else
             {
-                CurrentReviewerName = reviewLineToRetractFrom.Reviewer.DisplayName;
+                CurrentReviewerName = currentReviewer.Reviewer.DisplayName;
             }
         }
 
@@ -45,9 +47,9 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
         }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DgwmWorkflowReviewLine"/> to retract from.
+        /// Gets or sets the ID of the <see cref="DgwmWorkflow"/> to retract within.
         /// </summary>
-        public int ReviewLineToRetractId { get; set; }
+        public int WorkflowToRetractInId { get; set; }
 
         /// <summary>
         /// Gets the position of the current reviewer within the workflow.

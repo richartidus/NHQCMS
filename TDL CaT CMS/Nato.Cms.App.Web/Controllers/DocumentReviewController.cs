@@ -932,18 +932,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets a modal to retract the current reviewer.
         /// </summary>
-        /// <param name="reviewLineToRetractFromId">ID of the review line to retract from.</param>
+        /// <param name="workflowToRetractInId">ID of the workflow to retract within.</param>
         /// <returns>Confirmation modal to retract review.</returns>
         [HttpGet]
-        public PartialViewResult RetractReviewModal(int reviewLineToRetractFromId)
+        public PartialViewResult RetractReviewModal(int workflowToRetractInId)
         {
-            var reviewLineToRetractFrom = GetRepository<DgwmWorkflowReviewLine>().Get(reviewLineToRetractFromId);
+            var workflowToRetractIn = GetRepository<DgwmWorkflow>().Get(workflowToRetractInId);
 
             /*
              * TODO: Check user is able to retract from passed line.
              */
 
-            return PartialView("_RetractReviewModal", new RetractReviewViewModel(reviewLineToRetractFrom));
+            return PartialView("_RetractReviewModal", new RetractReviewViewModel(workflowToRetractIn));
         }
 
         [HttpPost]
@@ -954,18 +954,10 @@ namespace Nato.Cms.App.Web.Controllers
              * TODO: Check user is able to retract from passed line.
              */
 
-            var reviewLineToRetractFrom = GetRepository<DgwmWorkflowReviewLine>().Get(viewModel.ReviewLineToRetractId);
-            reviewLineToRetractFrom.ReviewLineState = DgwmWorkflowReviewLineState.PendingAction;
+            var workflow = GetRepository<DgwmWorkflow>().Get(viewModel.WorkflowToRetractInId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
 
-            var previousLine = reviewLineToRetractFrom.GetPreviousExcludingNotRequired();
-            previousLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
-
-            var workflow = reviewLineToRetractFrom.Workflow;
-            workflow.State = DgwmWorkflowState.UnderReview;
-
-            GetRepository<DgwmWorkflowReviewLine>().Save(reviewLineToRetractFrom);
-            GetRepository<DgwmWorkflowReviewLine>().Save(previousLine);
-
+            workflowProcess.RetractReview();
             GetRepository<DgwmWorkflow>().Save(workflow);
 
             return new EmptyResult();

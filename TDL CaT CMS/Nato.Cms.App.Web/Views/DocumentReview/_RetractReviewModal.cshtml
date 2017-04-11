@@ -17,7 +17,7 @@
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.ReviewLineToRetractId)
+        @Html.HiddenFor(model => model.WorkflowToRetractInId)
         @Html.ValidationSummary(true, "Unable to retract review.", new { @class = "alert alert-danger" }, "strong")
 
         <div class="alert alert-warning no-margin-bottom">
