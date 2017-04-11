@@ -114,10 +114,11 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             else
             {
                 var previousOrderNumber = Order - 1;
-                previousReviewLine = Workflow.ReviewerLines.Single(reviewLine =>
+                previousReviewLine = Workflow.ReviewerLines.SingleOrDefault(reviewLine =>
                     reviewLine.Order == previousOrderNumber);
 
-                if (previousReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.NotRequired)
+                if (previousReviewLine != null
+                    && previousReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.NotRequired)
                 {
                     // The previous line is not required. Ignore it and get it's previous line instead.
                     previousReviewLine = previousReviewLine.GetPreviousExcludingNotRequired();
