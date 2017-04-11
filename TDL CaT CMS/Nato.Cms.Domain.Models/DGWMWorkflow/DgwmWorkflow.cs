@@ -147,7 +147,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public int? GetOriginatorUser()
         {
             var userId = ReviewerLines.Where(line => line.ReviewerType == DgwmReviewerType.Originator)
-                .Select(originator => originator.ReviewerId)
+                .Select(originator => originator.Reviewer.Id)
                 .FirstOrDefault();
             return userId;
         }
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         {
             var reviewerId = ReviewerLines
                 .Where(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
-                .Select(reviewer => reviewer.ReviewerId)
+                .Select(reviewer => reviewer.Reviewer.Id)
                 .FirstOrDefault();
 
             return reviewerId;

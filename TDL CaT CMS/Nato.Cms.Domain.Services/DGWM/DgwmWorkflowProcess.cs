@@ -186,13 +186,13 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentException("No National Co Vice Chairman Global Role associated.");
             }
 
-            GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).ReviewerId = deputyDirector.UserId;
+            GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Reviewer = deputyDirector.User;
             GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
 
-            GetReviewLineOfReviewType(DgwmReviewerType.Director).ReviewerId = director.UserId;
+            GetReviewLineOfReviewType(DgwmReviewerType.Director).Reviewer = director.User;
             GetReviewLineOfReviewType(DgwmReviewerType.Director).Readonly = true;
 
-            GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId = nationalViceChair.UserId;
+            GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Reviewer = nationalViceChair.User;
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
         }
 
@@ -274,7 +274,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                 var nextLine =
                     Workflow.ReviewerLines.OrderBy(m => m.Order).FirstOrDefault(
                         rl => rl.Order > currentLine.Order
-                              && rl.ReviewerId != null);
+                              && rl.Reviewer != null);
                 if (nextLine != null)
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);

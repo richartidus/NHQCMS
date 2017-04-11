@@ -622,7 +622,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser();
-                    if (currentLine.ReviewerId == currentUser.Id ||
+                    if (currentLine.Reviewer.Id == currentUser.Id ||
                         (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
                     {
                         if (!DocumentCheckedOutToUser(domainModel.Workflow.Document))
@@ -1227,7 +1227,7 @@ namespace Nato.Cms.App.Web.Controllers
             bool isCurrentReviewer = false;
             if (reviewLine != null)
             {
-                isCurrentReviewer = reviewLine.ReviewerId == GetCurrentUser().Id;
+                isCurrentReviewer = reviewLine.Reviewer.Id == GetCurrentUser().Id;
             }
 
             return isCurrentReviewer;

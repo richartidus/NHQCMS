@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (DocumentUnderReview(documentWithDraft))
             {
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
-                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.Id) ||
+                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.Reviewer.Id == User.Id) ||
                                UserIsIniHub();
             }
             else

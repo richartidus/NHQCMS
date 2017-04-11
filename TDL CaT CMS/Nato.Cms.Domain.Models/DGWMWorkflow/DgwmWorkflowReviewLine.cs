@@ -52,11 +52,6 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public virtual User Reviewer { get; set; }
 
         /// <summary>
-        /// The id of the reviewer
-        /// </summary>
-        public int? ReviewerId { get; set; }
-
-        /// <summary>
         /// Boolean value indicating that the reviewer cannot be changed for the line
         /// </summary>
         public bool Readonly { get; set; }

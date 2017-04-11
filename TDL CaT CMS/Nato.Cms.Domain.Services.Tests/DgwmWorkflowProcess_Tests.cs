@@ -237,12 +237,12 @@ namespace Nato.Cms.Domain.Models.Tests
             var documentWorkflowProcess = new DgwmWorkflowProcess(GetDocument(123), UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector, UserId = UserModels.GetValidUser().Id },
-                new CmsGlobalRole(92349234) { Role = GlobalRole.Director, UserId = UserModels.GetValidUser().Id },
+                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector, User = UserModels.GetValidUser() },
+                new CmsGlobalRole(92349234) { Role = GlobalRole.Director, User = UserModels.GetValidUser() },
                 new CmsGlobalRole(29349234)
                 {
                     Role = GlobalRole.NationalCoViceChairman,
-                    UserId = UserModels.GetValidUser().Id
+                    User = UserModels.GetValidUser()
                 }
             };
 
@@ -252,13 +252,13 @@ namespace Nato.Cms.Domain.Models.Tests
                     .Any(
                         r =>
                             r.ReviewerType == DgwmReviewerType.DeputyDirector &&
-                            r.ReviewerId == UserModels.GetValidUser().Id));
+                            r.Reviewer.Id == UserModels.GetValidUser().Id));
 
             documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
             Assert.IsTrue(
                 documentWorkflowProcess.Workflow.ReviewerLines
                     .Any(
-                        r => r.ReviewerType == DgwmReviewerType.Director && r.ReviewerId == UserModels.GetValidUser().Id));
+                        r => r.ReviewerType == DgwmReviewerType.Director && r.Reviewer.Id == UserModels.GetValidUser().Id));
 
             documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
             Assert.IsTrue(
@@ -266,7 +266,7 @@ namespace Nato.Cms.Domain.Models.Tests
                     .Any(
                         r =>
                             r.ReviewerType == DgwmReviewerType.NationalCoViceChairman &&
-                            r.ReviewerId == UserModels.GetValidUser().Id));
+                            r.Reviewer.Id == UserModels.GetValidUser().Id));
         }
 
         /// <summary>
