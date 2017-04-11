@@ -345,5 +345,34 @@ namespace Nato.Cms.Domain.Services.DGWM
         {
             Workflow.State = state;
         }
+
+        /// <summary>
+        /// Retracts the current <see cref="DgwmWorkflowReviewLine"/> to the previous reviewer.
+        /// </summary>
+        /// <remarks>
+        /// This does not commit changes to the data store.
+        /// Ensure <see cref="Workflow"/> is saved after calling this method.
+        /// </remarks>
+        public void RetractReview()
+        {
+            var currentReviewLine = Workflow.GetReviewingReviewLine();
+            if (currentReviewLine == null)
+            {
+                throw new RetractReviewException(
+                    $"Cannot retract when there is no {nameof(DgwmWorkflowReviewLine)} with state " +
+                    $"{nameof(DgwmWorkflowReviewLineState.Reviewing)}.");
+            }
+
+            var previousReviewLine = currentReviewLine.GetPreviousExcludingNotRequired();
+            if (previousReviewLine == null)
+            {
+                throw new RetractReviewException(
+                    $"Cannot retract when there is no previous {nameof(DgwmWorkflowReviewLine)} to retract to.");
+            }
+
+            currentReviewLine.ReviewLineState = DgwmWorkflowReviewLineState.PendingAction;
+            previousReviewLine.ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+            Workflow.State = DgwmWorkflowState.UnderReview;
+        }
     }
 }
