@@ -939,27 +939,40 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var workflowToRetractIn = GetRepository<DgwmWorkflow>().Get(workflowToRetractInId);
 
-            /*
-             * TODO: Check user is able to retract from passed line.
-             */
+            // Ensure user is able to perform a retraction.
+            var previousReviewLine = workflowToRetractIn.GetReviewingReviewLine().GetPreviousExcludingNotRequired();
+            if (previousReviewLine == null || previousReviewLine.Reviewer.Id != GetCurrentUser().Id)
+            {
+                throw new AccessViolationException("User is not the previous reviewer of the workflow.");
+            }
 
             return PartialView("_RetractReviewModal", new RetractReviewViewModel(workflowToRetractIn));
         }
 
+        /// <summary>
+        /// Gets a modal to retract the current reviewer.
+        /// </summary>
+        /// <param name="viewModel">Details of the workflow to retract within.</param>
+        /// <returns>Empty OK on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult RetractReviewModal(RetractReviewViewModel viewModel)
         {
-            /*
-             * TODO: Check user is able to retract from passed line.
-             */
-
             var workflow = GetRepository<DgwmWorkflow>().Get(viewModel.WorkflowToRetractInId);
+
+            // Ensure user is able to perform a retraction.
+            var previousReviewLine = workflow.GetReviewingReviewLine().GetPreviousExcludingNotRequired();
+            if (previousReviewLine == null || previousReviewLine.Reviewer.Id != GetCurrentUser().Id)
+            {
+                throw new AccessViolationException("User is not the previous reviewer of the workflow.");
+            }
+
+            // Retract the review.
             var workflowProcess = new DgwmWorkflowProcess(workflow);
-
             workflowProcess.RetractReview();
-            GetRepository<DgwmWorkflow>().Save(workflow);
 
+            // Save the changes and return empty OK so the client knows of success.
+            GetRepository<DgwmWorkflow>().Save(workflow);
             return new EmptyResult();
         }
 
