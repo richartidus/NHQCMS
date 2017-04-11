@@ -469,7 +469,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
-                    var currentReviewerFromRepo = GetRepository<User>().Get(workflowFromDb.GetCurrentReviewer().Value);
+                    var currentReviewerFromRepo = workflowFromDb.GetReviewingReviewLine().Reviewer;
                     SendEmailAndNotification(
                         string.Format("Document {0} is ready for your approval", document.DocumentNumber),
                         currentReviewerFromRepo,

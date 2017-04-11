@@ -153,17 +153,13 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         }
 
         /// <summary>
-        /// Get the current reviewer
+        /// Get the <see cref="ReviewerLines"/> which is <see cref="DgwmWorkflowReviewLineState.Reviewing"/>.
         /// </summary>
-        /// <returns>User who is pending action on a document</returns>
-        public int? GetCurrentReviewer()
+        /// <returns>Line which is currently under review or null if not under review.</returns>
+        public DgwmWorkflowReviewLine GetReviewingReviewLine()
         {
-            var reviewerId = ReviewerLines
-                .Where(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
-                .Select(reviewer => reviewer.Reviewer.Id)
-                .FirstOrDefault();
-
-            return reviewerId;
+            return ReviewerLines.SingleOrDefault(line =>
+                line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
         }
 
         /// <summary>
