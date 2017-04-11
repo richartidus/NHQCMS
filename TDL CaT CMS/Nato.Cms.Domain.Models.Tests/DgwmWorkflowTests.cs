@@ -43,20 +43,18 @@ namespace Nato.Cms.Domain.Models.Tests
                 UserModels.GetValidUser());
 
             // Create a workflow using the above line and add some other lines that should not be returned.
-            var workflow = new DgwmWorkflow(DocumentModels.GetValidImsmDocument(), UserModels.GetValidUser())
+            var workflow = DgwmWorkflowModels.GetValidDgwmWorkflow();
+            workflow.ReviewerLines = new[]
             {
-                ReviewerLines = new[]
-                {
-                    new DgwmWorkflowReviewLine(
-                        DgwmReviewerType.Originator,
-                        DgwmWorkflowReviewLineState.Approved,
-                        UserModels.GetValidUser()),
-                    reviewingReviewLine,
-                    new DgwmWorkflowReviewLine(
-                        DgwmReviewerType.Director,
-                        DgwmWorkflowReviewLineState.PendingAction,
-                        UserModels.GetValidUser())
-                }
+                new DgwmWorkflowReviewLine(
+                    DgwmReviewerType.Originator,
+                    DgwmWorkflowReviewLineState.Approved,
+                    UserModels.GetValidUser()),
+                reviewingReviewLine,
+                new DgwmWorkflowReviewLine(
+                    DgwmReviewerType.Director,
+                    DgwmWorkflowReviewLineState.PendingAction,
+                    UserModels.GetValidUser())
             };
 
             Assert.AreEqual(reviewingReviewLine, workflow.GetReviewingReviewLine());
@@ -70,15 +68,13 @@ namespace Nato.Cms.Domain.Models.Tests
         public void GetReviewingReviewLine_NotUnderReview_Null()
         {
             // Create a workflow which has been approved (is no longer under review by anyone).
-            var workflow = new DgwmWorkflow(DocumentModels.GetValidImsmDocument(), UserModels.GetValidUser())
+            var workflow = DgwmWorkflowModels.GetValidDgwmWorkflow();
+            workflow.ReviewerLines = new[]
             {
-                ReviewerLines = new[]
-                {
-                    new DgwmWorkflowReviewLine(
-                        DgwmReviewerType.Contributor,
-                        DgwmWorkflowReviewLineState.Approved,
-                        UserModels.GetValidUser())
-                }
+                new DgwmWorkflowReviewLine(
+                    DgwmReviewerType.Contributor,
+                    DgwmWorkflowReviewLineState.Approved,
+                    UserModels.GetValidUser())
             };
 
             Assert.IsNull(workflow.GetReviewingReviewLine());

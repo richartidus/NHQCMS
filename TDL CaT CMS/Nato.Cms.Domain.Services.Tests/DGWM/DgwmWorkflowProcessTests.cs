@@ -238,7 +238,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
         public void RetractReview_HasPreviousReview_Retracts()
         {
             // Arrange: Create the workflow to perform the retract on.
-            var workflow = new DgwmWorkflow(DocumentModels.GetValidImsmDocument(), UserModels.GetValidUser());
+            var workflow = DgwmWorkflowModels.GetValidDgwmWorkflow();
 
             // Arrange: Create the previous reviewer that should become the new reviewer after retracting.
             var previousReviewerLine = new DgwmWorkflowReviewLine(
@@ -279,7 +279,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
         public void RetractReview_NoPreviousReview_Throws()
         {
             // Arrange: Create the workflow to perform the retract on.
-            var workflow = new DgwmWorkflow(DocumentModels.GetValidImsmDocument(), UserModels.GetValidUser());
+            var workflow = DgwmWorkflowModels.GetValidDgwmWorkflow();
 
             // Arrange: Create the current reviewer who the review will be retracted from.
             var singleReviewLine = new DgwmWorkflowReviewLine(
@@ -315,7 +315,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
         public void RetractReview_NoCurrentReview_Throws()
         {
             // Arrange: Create the workflow to perform the retract on.
-            var workflow = new DgwmWorkflow(DocumentModels.GetValidImsmDocument(), UserModels.GetValidUser());
+            var workflow = DgwmWorkflowModels.GetValidDgwmWorkflow();
 
             // Arrange: Create a review line that has already finished their review (i.e. the workflow has finished).
             var singleReviewLine = new DgwmWorkflowReviewLine(
