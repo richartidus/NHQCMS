@@ -122,5 +122,13 @@ pipeline {
             }
         }
 
+        stage('Analysis') {
+            agent any
+
+            steps {
+                warnings consoleParsers: [[parserName: 'MSBuild']]
+            }
+        }
+
     }
 }
