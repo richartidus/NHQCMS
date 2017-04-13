@@ -161,5 +161,53 @@ pipeline {
             }
         }
 
+        stage('Deploy') {
+            agent { label 'vs2015 && net46' }
+            when {
+                branch 'master'
+            }
+            steps {
+                deleteDir()
+
+                dir('CMS Installer for SharePoint') {
+                    unstash 'SharePointSolution-Files'
+                    unstash 'SharePointSolution-TaskRunner'
+                    unstash 'SharePointSolution-Updater'
+
+                    writeFile file: 'DeployToComputer.ps1', text: """
+                        param([string]\$Computer, [string]\$Username, [string]\$Password)
+
+                        # Setup remote credentials.
+                        \$administratorUsername = \$Username
+                        \$administratorPassword = ConvertTo-SecureString \$Password -AsPlainText -Force
+                        \$administratorCredentials = New-Object -TypeName System.Management.Automation.PSCredential -ArgumentList \$administratorUsername, \$administratorPassword
+
+                        # Upgrade the site.
+                        Write-Host "Deploying to \$Computer..."
+
+                        \$contentWsp = [system.io.file]::ReadAllBytes("NATO CMS SharePoint Integration.wsp")
+                        \$contentPs1 = [system.io.file]::ReadAllBytes("UpdateSolution.ps1")
+                        Invoke-command -scriptblock {
+                            [system.IO.file]::WriteAllBytes("\$pwd/NATO CMS SharePoint Integration.wsp", \$using:contentWsp)
+                            [system.IO.file]::WriteAllBytes("\$pwd/UpdateSolution.ps1", \$using:contentPs1)
+                        } -ComputerName \$Computer -Credential \$administratorCredentials
+
+                        Invoke-Command -ComputerName \$Computer -Credential \$administratorCredentials -FilePath "TaskRunner.ps1" -ArgumentList (\$Username, \$Password)
+                        Write-Host "Deployed to \$Computer."
+                    """
+
+                    bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"NAT001-MASTER\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                    bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"NAT001-DEV-SP\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                }
+
+                dir('CMS Installer for IIS') {
+                    unstash 'WebSolution-Files'
+
+                    bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
+                    bat "Nato.Cms.App.Web.deploy.cmd /Y /M:NAT001-MASTER /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                }
+            }
+        }
+
     }
 }
