@@ -8,9 +8,9 @@ pipeline {
 
                 dir('TDL CaT CMS') {
                     withEnv([
-                        "gitcommit=$(bat([returnStdout: true, script: "git rev-parse --short HEAD"]))",
                         "msbuild15=${tool 'Visual Studio 2017'}",
-                        "vstest15=${tool 'VSTest 2017'}"
+                        "vstest15=${tool 'VSTest 2017'}",
+                        "gitcommit=$(bat([returnStdout: true, script: "git rev-parse --short HEAD"]))"
                     ]) {
                         bat "echo ${env.gitcommit}"
                         bat "echo ${env.gitcommit}.trim()"
