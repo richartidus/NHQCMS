@@ -11,8 +11,8 @@ pipeline {
                 dir('TDL CaT CMS') {
                     withEnv([
                         "gitcommit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
-                        "msbuild15=${tool 'Visual Studio 2017'}",
-                        "vstest15=${tool 'VSTest 2017'}"
+                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
+                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild15\"" +
@@ -57,7 +57,7 @@ pipeline {
 
                 dir('CmsSharePointIntegration') {
                     withEnv([
-                        "msbuild14=${tool 'Visual Studio 2015'}"
+                        "msbuild14=${tool name: 'Visual Studio 2015', type: 'msbuild'}"
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild14\"" +
@@ -103,7 +103,7 @@ pipeline {
                     }
 
                     withEnv([
-                        "msbuild14=${tool 'Visual Studio 2015'}"
+                        "msbuild14=${tool name: 'Visual Studio 2015', type: 'msbuild'}"
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild14\"" +
