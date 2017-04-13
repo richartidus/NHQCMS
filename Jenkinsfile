@@ -12,7 +12,7 @@ pipeline {
                         "vstest15=${tool 'VSTest 2017'}"
                     ]) {
                         script {
-                            def gitcommit = bat('git rev-parse --short HEAD')
+                            def gitcommit = @bat(returnStdout: true, script: 'git rev-parse --short HEAD')
                             echo "in script = $gitcommit"
                         }
 
