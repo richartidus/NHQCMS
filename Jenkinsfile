@@ -5,8 +5,6 @@ pipeline {
         stage('Build - Web Solution') {
             agent { label 'vs2017 && net46' }
             steps {
-                deleteDir()
-                checkout scm
 
                 dir('TDL CaT CMS') {
                     withEnv([
@@ -14,8 +12,8 @@ pipeline {
                         "msbuild15 = ${tool 'Visual Studio 2017'}",
                         "vstest15 = ${tool 'VSTest 2017'}"
                     ]) {
-                        bat "echo ${gitcommit}"
                         bat "echo ${env.gitcommit}"
+                        bat "echo ${env.gitcommit}.trim()"
                         bat "nuget.exe restore"
                         bat "\"${msbuild15}\"" +
                             " \"NATO CMS.sln\"" +
