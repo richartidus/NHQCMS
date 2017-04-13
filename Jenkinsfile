@@ -3,6 +3,9 @@ pipeline {
     stages {
 
         stage('Build - Web Solution') {
+            environment {
+                gitcommit = bat(returnStdout: true, script: 'git rev-parse --short HEAD')
+            }
             agent { label 'vs2017 && net46' }
             steps {
 
@@ -11,10 +14,6 @@ pipeline {
                         "msbuild15=${tool 'Visual Studio 2017'}",
                         "vstest15=${tool 'VSTest 2017'}"
                     ]) {
-                        environment {
-                            gitcommit = bat(returnStdout: true, script: 'git rev-parse --short HEAD')
-                        }
-
                         echo "gc = $gitcommit"
                         echo "env.gc = $env.gitcommit"
                         echo "trim = $gitcommit.trim()"
