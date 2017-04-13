@@ -124,9 +124,40 @@ pipeline {
 
         stage('Analysis') {
             agent any
-
             steps {
                 warnings consoleParsers: [[parserName: 'MSBuild']]
+            }
+        }
+
+        stage('Packaging') {
+            agent any
+            steps {
+                deleteDir()
+
+                dir('CMS Installer for SharePoint') {
+                    unstash 'SharePointSolution-Files'
+                    unstash 'SharePointSolution-Updater'
+                }
+
+                dir('CMS Installer for IIS') {
+                    unstash 'WebSolution-Files'
+                }
+
+                dir('CMS Migration Tooling') {
+                    dir('Document Migration Tool') {
+                        unstash 'DMT-Files'
+                    }
+
+                    dir('SQL Scripts') {
+                        unstash 'DMT-Sql'
+                    }
+                }
+
+                dir('Documentation') {
+                    unstash 'Documentation-Files'
+                }
+
+                archive '**'
             }
         }
 
