@@ -12,13 +12,13 @@ pipeline {
                         "msbuild15=${tool 'Visual Studio 2017'}",
                         "vstest15=${tool 'VSTest 2017'}"
                     ]) {
-                        echo '${gitcommit}'
-                        echo '${gitcommit}.trim()'
+                        echo '$gitcommit'
+                        echo '$gitcommit.trim()'
                         bat 'nuget.exe restore'
                         bat '''
-                            "${msbuild15}"
+                            "$msbuild15"
                                 "NATO CMS.sln"
-                                /p:VersionSuffix=B${env.BUILD_NUMBER}+${gitcommit};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false
+                                /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false
                         '''
 
                         bat(returnStatus: true,
@@ -65,7 +65,7 @@ pipeline {
                     ]) {
                         bat 'nuget.exe restore'
                         bat '''
-                            "${msbuild14}"
+                            "$msbuild14"
                                 "NATO CMS SharePoint Integration.sln"
                                 /p:BuildNumber=${env.BUILD_NUMBER};IsPackaging=True;Configuration=Release
                         '''
