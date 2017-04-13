@@ -12,9 +12,10 @@ pipeline {
                         "msbuild15=${tool 'Visual Studio 2017'}",
                         "vstest15=${tool 'VSTest 2017'}"
                     ]) {
-                        echo '$gitcommit'
-                        echo '$gitcommit.trim()'
-                        bat 'nuget.exe restore'
+                        echo "gc = $gitcommit"
+                        echo "env.gc = $env.gitcommit"
+                        echo "trim = $gitcommit.trim()"
+                        bat "nuget.exe restore"
                         bat "\"$msbuild15\" \"NATO CMS.sln\" /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                         bat(returnStatus: true,
