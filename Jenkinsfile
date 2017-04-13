@@ -164,7 +164,7 @@ pipeline {
         stage('Deploy') {
             agent { label 'vs2015 && net46' }
             when {
-                branch 'master'
+                branch 'jenkinsfile'
             }
             steps {
                 deleteDir()
