@@ -29,7 +29,7 @@ pipeline {
         }
 
         stage('Build - Web Solution') {
-            agent { label 'vs2015 && net46' }
+            agent { label 'vs2017 && net46' }
             steps {
                 deleteDir()
                 checkout scm
