@@ -12,7 +12,6 @@ pipeline {
 
                 dir('CmsSharePointIntegration') {
                     withEnv(["msbuild14=${tool 'Visual Studio 2015'}"]) {
-                        bat "echo" + "\"${msbuild14}\""
                         bat "nuget.exe restore"
                         bat "\"${msbuild14}\"" +
                             " \"NATO CMS SharePoint Integration.sln\"" +
@@ -27,8 +26,7 @@ pipeline {
                         stash name: 'SharePointSolution-TaskRunner', includes: 'TaskRunner.ps1'
                         stash name: 'SharePointSolution-Updater', includes: 'UpdateSolution.ps1'
                     }
-                }
-            
+                }            
             }
         }
 
