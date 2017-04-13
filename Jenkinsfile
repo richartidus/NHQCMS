@@ -211,9 +211,9 @@ pipeline {
 
         stage('Promotion') {
             steps {
-                milestone()
+                milestone 1
                 input message: 'Deploy to Staging?'
-                milestone()
+                milestone 2
             }
         }
 
