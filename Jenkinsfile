@@ -209,5 +209,9 @@ pipeline {
             }
         }
 
+        stage 'Promotion' {
+            input 'Deploy to Staging?'
+        }
+
     }
 }
