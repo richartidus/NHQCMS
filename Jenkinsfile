@@ -8,31 +8,37 @@ pipeline {
 
                 dir('TDL CaT CMS') {
                     withEnv([
-                        "gitcommit=${bat(returnStdout: true, script: 'git rev-parse --short HEAD')}",
-                        "msbuild15=${tool 'Visual Studio 2017'}",
-                        "vstest15=${tool 'VSTest 2017'}"
+                        'gitcommit=${bat(returnStdout: true, script: 'git rev-parse --short HEAD')}',
+                        'msbuild15=${tool 'Visual Studio 2017'}',
+                        'vstest15=${tool 'VSTest 2017'}'
                     ]) {
-                        bat "echo a: ${gitcommit}"
-                        bat "echo b: ${gitcommit}.trim()"
-                        bat "nuget.exe restore"
-                        bat "\"${msbuild15}\"" +
-                            " \"NATO CMS.sln\"" +
-                            " /p:VersionSuffix=B${env.BUILD_NUMBER}+${gitcommit};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                        echo '${gitcommit}'
+                        echo '${gitcommit}.trim()'
+                        bat 'nuget.exe restore'
+                        bat '''
+                            "${msbuild15}"
+                                "NATO CMS.sln"
+                                /p:VersionSuffix=B${env.BUILD_NUMBER}+${gitcommit};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false
+                        '''
 
-                        bat([returnStatus: true, script: "\"${vstest15}\"" +
-                            " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                            " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                            " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                            " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                            " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                            " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                            " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                            " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
-                            " /UseVsixExtensions:false /Logger:trx /Parallel"]);
+                        bat(returnStatus: true,
+                            script: '''
+                                "${vstest15}"
+                                    Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll
+                                    Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll
+                                    Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll
+                                    Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll
+                                    Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll
+                                    Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll
+                                    Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll
+                                    Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll
+                                    /UseVsixExtensions:false /Logger:trx /Parallel
+                            '''
+                        );
                     }
 
                     dir('TestResults') {
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass C:/vstest/mstest-to-junit.ps1"
+                        bat 'powershell -NonInteractive -ExecutionPolicy ByPass C:/vstest/mstest-to-junit.ps1'
                         junit 'junit.xml'
                     }
 
@@ -54,11 +60,13 @@ pipeline {
                 checkout scm
 
                 dir('CmsSharePointIntegration') {
-                    withEnv(["msbuild14=${tool 'Visual Studio 2015'}"]) {
-                        bat "nuget.exe restore"
-                        bat "\"${msbuild14}\"" +
-                            " \"NATO CMS SharePoint Integration.sln\"" +
-                            " /p:BuildNumber=${env.BUILD_NUMBER};IsPackaging=True;Configuration=Release"
+                    withEnv(['msbuild14=${tool 'Visual Studio 2015'}']) {
+                        bat 'nuget.exe restore'
+                        bat '''
+                            "${msbuild14}"
+                                "NATO CMS SharePoint Integration.sln"
+                                /p:BuildNumber=${env.BUILD_NUMBER};IsPackaging=True;Configuration=Release
+                        '''
                     }
 
                     dir('Nato.Cms.SharePointIntegration/bin/Release') {
