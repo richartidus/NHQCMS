@@ -209,7 +209,7 @@ pipeline {
             }
         }
 
-        stage 'Promotion' {
+        stage('Promotion') {
             milestone()
             input message: 'Deploy to Staging?'
             milestone()
