@@ -16,20 +16,20 @@ pipeline {
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild15\"" +
-                            "   \"NATO CMS.sln\"" +
-                            "   /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                            " \"NATO CMS.sln\"" +
+                            " /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                         bat(returnStatus: true,
                             script: "\"$vstest15\"" +
-                                "   Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                                "   Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                                "   Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                                "   Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                "   Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                                "   Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                "   Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                                "   Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
-                                "   /UseVsixExtensions:false /Logger:trx /Parallel"
+                                " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
+                                " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
+                                " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
+                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
+                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
+                                " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
+                                " /UseVsixExtensions:false /Logger:trx /Parallel"
                         );
                     }
 
@@ -61,8 +61,8 @@ pipeline {
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild14\"" +
-                            "   \"NATO CMS SharePoint Integration.sln\"" +
-                            "   /p:BuildNumber=${env.BUILD_NUMBER};IsPackaging=True;Configuration=Release"
+                            " \"NATO CMS SharePoint Integration.sln\"" +
+                            " /p:BuildNumber=$env.BUILD_NUMBER;IsPackaging=True;Configuration=Release"
                     }
 
                     dir('Nato.Cms.SharePointIntegration/bin/Release') {
@@ -87,6 +87,37 @@ pipeline {
 
                 dir('doc') {
                     stash name: 'Documentation-Files', includes: '*.pdf'
+                }
+            }
+        }
+
+        stage('Build - DMT') {
+            agent { label 'vs2015 && net46' }
+            steps {
+                deleteDir()
+                checkout scm
+
+                dir('Tools/DocumentMigrationTool/DocumentMigrationTool') {
+                    dir('DocumentMigrationTool/references') {
+                        unstash 'WebSolution-Dlls'
+                    }
+
+                    withEnv([
+                        "msbuild14=${tool 'Visual Studio 2015'}"
+                    ]) {
+                        bat "nuget.exe restore"
+                        bat "\"$msbuild14\"" +
+                            " DocumentMigrationTool.sln" +
+                            " /p:Configuration=Release"
+                    }
+
+                    dir('DocumentMigrationTool/bin/Release/') {
+                        stash name: 'DMT-Files', includes: '**'
+                    }
+                }
+
+                dir('SQL') {
+                    stash name: 'DMT-Sql', includes: '1 InstallationAndMigrationScript.sql, 2 NTDLIPMigrationScript.sql, 3 DGWMUpdateScript.sql'
                 }
             }
         }
