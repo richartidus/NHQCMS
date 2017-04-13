@@ -9,12 +9,13 @@ pipeline {
                 checkout scm
 
                 dir('TDL CaT CMS') {
-                    env.gitcommit = bat([returnStdout: true, script: "git rev-parse --short HEAD"])
                     withEnv([
-                        "msbuild15=${tool 'Visual Studio 2017'}",
-                        "vstest15=${tool 'VSTest 2017'}"
+                        "gitcommit = bat([returnStdout: true, script: \"git rev-parse --short HEAD\"])"
+                        "msbuild15 = ${tool 'Visual Studio 2017'}",
+                        "vstest15 = ${tool 'VSTest 2017'}"
                     ]) {
                         bat "echo ${gitcommit}"
+                        bat "echo ${env.gitcommit}"
                         bat "nuget.exe restore"
                         bat "\"${msbuild15}\"" +
                             " \"NATO CMS.sln\"" +
