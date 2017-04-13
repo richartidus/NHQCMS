@@ -12,12 +12,12 @@ pipeline {
                         "msbuild15=${tool 'Visual Studio 2017'}",
                         "vstest15=${tool 'VSTest 2017'}"
                     ]) {
-                        bat "echo a: ${env.gitcommit}"
-                        bat "echo b: ${env.gitcommit}.trim()"
+                        bat "echo a: ${gitcommit}"
+                        bat "echo b: ${gitcommit}.trim()"
                         bat "nuget.exe restore"
                         bat "\"${msbuild15}\"" +
                             " \"NATO CMS.sln\"" +
-                            " /p:VersionSuffix=B${env.BUILD_NUMBER}+${env.gitcommit};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                            " /p:VersionSuffix=B${env.BUILD_NUMBER}+${gitcommit};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                         bat([returnStatus: true, script: "\"${vstest15}\"" +
                             " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
