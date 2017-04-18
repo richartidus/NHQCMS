@@ -29,6 +29,10 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
+using Document = Nato.Cms.Domain.Models.Document;
+using DocumentFormat.OpenXml.Packaging;
+using System.IO;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -1264,6 +1268,124 @@ namespace Nato.Cms.App.Web.Controllers
                 Message = "You cannot access this document.",
                 Description = "Access has been restricted based on your account information."
             };
+        }
+
+        [HttpGet]
+        public ActionResult TestMerge()
+        {
+            // Load IP to be an annex from SP
+            var ipDocument = GetRepository<CapabilityTeamDocument>().Get(8292);
+            var ipDraftRevision = ipDocument.Draft;
+            var ipDraftFileStream = _documentRevisionService.DraftFileStream(ipDraftRevision, GetCurrentUser());
+            var ipLocalDraftFileStream = new MemoryStream();
+            ipDraftFileStream.CopyTo(ipLocalDraftFileStream);
+
+            // Make styles unique
+            var ipWordprocessingDocument = WordprocessingDocument.Open(ipLocalDraftFileStream, true);
+            var allStyles = ipWordprocessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Elements<Style>();
+            foreach(var style in allStyles)
+            {
+                var styleNewId = $"annex1-{style.StyleId}";
+
+                // Update inheriting styles to use new ID
+                var inheritingStyles = allStyles.Where(a => a.BasedOn != null && a.BasedOn.Val == style.StyleId.InnerText);
+                foreach(var inheritingStyle in inheritingStyles)
+                {
+                    inheritingStyle.BasedOn.Val = styleNewId;
+                }
+
+                // Update paragraphs using style to use new ID
+                var elementsUsingStyle = ipWordprocessingDocument.MainDocumentPart.Document.Descendants<ParagraphStyleId>().ToList();
+                elementsUsingStyle = elementsUsingStyle.Where(element => element.Val == style.StyleId.InnerText).ToList();
+                foreach(var elementUsingStyle in elementsUsingStyle)
+                {
+                    elementUsingStyle.Val = styleNewId;
+                }
+
+                // Update runs using style to use new ID
+                var runElementsUsingStyle = ipWordprocessingDocument.MainDocumentPart.Document.Elements<RunStyle>().Where(element => element.Val == style.StyleId);
+                foreach (var runElementUsingStyle in runElementsUsingStyle)
+                {
+                    // TODO: Test this
+                    runElementUsingStyle.Val = styleNewId;
+                }
+
+                // Update style itself.
+                style.StyleId = styleNewId;
+                style.StyleName = new StyleName { Val = $"Annex 1 - {style.StyleName.Val}" };
+            }
+
+            // Remove headers and footers.
+            ipWordprocessingDocument.MainDocumentPart.DeleteParts(ipWordprocessingDocument.MainDocumentPart.HeaderParts);
+            ipWordprocessingDocument.MainDocumentPart.DeleteParts(ipWordprocessingDocument.MainDocumentPart.FooterParts);
+            foreach(var headerReference in ipWordprocessingDocument.MainDocumentPart.Document.Descendants<HeaderReference>().ToList())
+            {
+                headerReference.Remove();
+            }
+            foreach (var footerReference in ipWordprocessingDocument.MainDocumentPart.Document.Descendants<FooterReference>().ToList())
+            {
+                footerReference.Remove();
+            }
+
+            // TODO: Replace section breaks?
+
+            // Save changes to IP.
+            ipWordprocessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Save();
+            ipWordprocessingDocument.MainDocumentPart.Document.Save();
+            ipWordprocessingDocument.Close();
+            ipLocalDraftFileStream.Position = 0;
+
+            // Get AC/322 to put annexes in from SP
+            var ac322Document = GetRepository<Ac322Document>().Get(8290);
+            var ac322DraftRevision = ac322Document.Draft;
+            var ac322DraftFileStream = _documentRevisionService.DraftFileStream(ac322DraftRevision, GetCurrentUser());
+            var ac322LocalDraftFileStream = new MemoryStream();
+            ac322DraftFileStream.CopyTo(ac322LocalDraftFileStream);
+            var ac322WordprocessingDocument = WordprocessingDocument.Open(ac322LocalDraftFileStream, true);
+
+            // Add a section break: new page to end of current AC/322 document
+            var sectionPageBreakParagraph = new Paragraph();
+            var sectionPageBreakParagraphProperties = new ParagraphProperties();
+            var sectionPageBreakSectionProperties = new SectionProperties();
+            var sectionPageBreakSectionType = new SectionType { Val = SectionMarkValues.NextPage };
+            sectionPageBreakSectionProperties.Append(new HeaderReference { Type = HeaderFooterValues.Default, Id = "rId34" });
+            sectionPageBreakSectionProperties.Append(sectionPageBreakSectionType);
+            sectionPageBreakParagraphProperties.Append(sectionPageBreakSectionProperties);
+            sectionPageBreakParagraph.Append(sectionPageBreakParagraphProperties);
+            ac322WordprocessingDocument.MainDocumentPart.Document.Body.Elements<Paragraph>().Last().InsertAfterSelf(sectionPageBreakParagraph);
+
+            var ipHeader = new Header(new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = "heading1" }), new Run(new Text("I'm the first header."))));
+            var ipHeaderPart = ac322WordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>("rId34");
+            ipHeader.Save(ipHeaderPart);
+
+            // Create alt chunk for IP annex
+            var ipAltChunkId = "AltChunkId1";
+            var ac322MainDocumentPart = ac322WordprocessingDocument.MainDocumentPart;
+            var ipAltChunkPart = ac322MainDocumentPart.AddAlternativeFormatImportPart(
+                AlternativeFormatImportPartType.WordprocessingML,
+                ipAltChunkId);
+            ipLocalDraftFileStream.Position = 0;
+            ipAltChunkPart.FeedData(ipLocalDraftFileStream);
+
+            // Add alt chunk to the end of the body.
+            var ipAltChunk = new AltChunk();
+            ipAltChunk.Id = ipAltChunkId;
+            ac322MainDocumentPart
+                .Document
+                .Body
+                .InsertAfter(
+                    ipAltChunk,
+                    ac322MainDocumentPart.Document.Body.Elements().Last());
+
+            // Save changes to memory stream.
+            ac322MainDocumentPart.Document.Save();
+            ac322WordprocessingDocument.Close();
+
+            // Send to client.
+            ac322LocalDraftFileStream.Position = 0;
+            return new FileStreamResult(
+                ac322LocalDraftFileStream,
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
         }
     }
 }
