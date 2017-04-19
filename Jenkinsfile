@@ -17,7 +17,7 @@ pipeline {
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
                     ]) {
                         withSonarQubeEnv('v-sonarqube') {
-                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /k:NAT001 /d:sonar.branch=$git_branch"
+                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /n:NAT001 /k:NAT001 /d:sonar.branch=$git_branch /s:SonarQube.Analysis.xml"
 
                             bat "nuget.exe restore"
                             bat "\"$msbuild15\"" +
