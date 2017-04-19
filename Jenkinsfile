@@ -12,25 +12,32 @@ pipeline {
                     withEnv([
                         "gitcommit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
+                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
+                        "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
                     ]) {
-                        bat "nuget.exe restore"
-                        bat "\"$msbuild15\"" +
-                            " \"NATO CMS.sln\"" +
-                            " /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                        withSonarQubeEnv('v-sonarqube') {
+                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /k:nat001"
 
-                        bat(returnStatus: true,
-                            script: "\"$vstest15\"" +
-                                " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                                " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                                " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                                " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
-                                " /UseVsixExtensions:false /Logger:trx /Parallel"
-                        );
+                            bat "nuget.exe restore"
+                            bat "\"$msbuild15\"" +
+                                " \"NATO CMS.sln\"" +
+                                " /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+
+                            bat(returnStatus: true,
+                                script: "\"$vstest15\"" +
+                                    " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
+                                    " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
+                                    " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
+                                    " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                    " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
+                                    " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                    " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
+                                    " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
+                                    " /UseVsixExtensions:false /Logger:trx /Parallel"
+                            );
+
+                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe end"
+                        }
                     }
 
                     dir('TestResults') {
