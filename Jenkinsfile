@@ -10,18 +10,19 @@ pipeline {
 
                 dir('TDL CaT CMS') {
                     withEnv([
-                        "gitcommit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
+                        "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
+                        "git_branch=${bat(returnStdout: true, script: '@git rev-parse --abbrev-ref HEAD').trim()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
                     ]) {
                         withSonarQubeEnv('v-sonarqube') {
-                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /k:nat001 /d:sonar.branch=bob"
+                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /k:NAT001 /d:sonar.branch=$git_branch"
 
                             bat "nuget.exe restore"
                             bat "\"$msbuild15\"" +
                                 " \"NATO CMS.sln\"" +
-                                " /p:VersionSuffix=B$env.BUILD_NUMBER+$gitcommit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                                " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                             bat(returnStatus: true,
                                 script: "\"$vstest15\"" +
