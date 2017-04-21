@@ -5,13 +5,13 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
+namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
     /// <summary>
     /// Prepares a <see cref="WordprocessingDocument"/> to be used in an <see cref="AltChunk"/> within another
     /// document.
     /// </summary>
-    internal class OpenXmlContentConverter : IDocumentContentAltChunkConverter
+    internal class OpenXmlContentConverter
     {
         /// <summary>
         /// <see cref="WordprocessingDocument"/> that has been opened as part of

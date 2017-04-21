@@ -2,7 +2,7 @@
 using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
+namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
     /// <summary>
     /// Extension methods for <see cref="Style"/>.
