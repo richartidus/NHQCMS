@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
 
             var openXmlContentConverter = new OpenXmlContentConverter();
-            var preparedStream = openXmlContentConverter.ConvertToOpenXmlStream(attachmentStream);
+            var preparedStream = openXmlContentConverter.ConvertToAltChunkStream(attachmentStream);
 
             return preparedStream;
         }

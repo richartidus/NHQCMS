@@ -6,9 +6,9 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
 {
-    class OpenXmlContentConverter : IDocumentContentConverter
+    class OpenXmlContentConverter : IDocumentContentAltChunkConverter
     {
-        public Stream ConvertToOpenXmlStream(Stream stream)
+        public Stream ConvertToAltChunkStream(Stream stream)
         {
             var wordProcessingDocument = WordprocessingDocument.Open(stream, true);
 
