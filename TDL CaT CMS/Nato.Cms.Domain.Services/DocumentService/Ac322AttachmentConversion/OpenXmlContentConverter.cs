@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
 {
@@ -12,7 +13,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
     /// </summary>
     internal class OpenXmlContentConverter : IDocumentContentAltChunkConverter
     {
+        /// <summary>
+        /// <see cref="WordprocessingDocument"/> that has been opened as part of
+        /// <see cref="ConvertToAltChunkStream(Stream)"/>.
+        /// </summary>
         private WordprocessingDocument _wordprocessingDocument;
+
+        /// <summary>
+        /// Gets the <see cref="Document"/> property of <see cref="_wordprocessingDocument"/>.
+        /// </summary>
+        private DocumentFormat.OpenXml.Wordprocessing.Document Document
+        {
+            get { return _wordprocessingDocument.MainDocumentPart.Document; }
+        }
 
         /// <summary>
         /// Prepare a <see cref="WordprocessingDocument"/> to be used in an <see cref="AltChunk"/> within another
@@ -24,86 +37,129 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
 
-            foreach (var sectionProperties in _wordprocessingDocument.MainDocumentPart.Document.Descendants<SectionProperties>())
+            RemoveSections();
+            RemoveHeadersAndFooters();
+            DifferentiateStyleNames();
+
+            _wordprocessingDocument.Close();
+
+            return stream;
+        }
+
+        /// <summary>
+        /// Removes sections from <see cref="_wordprocessingDocument"/>.
+        /// </summary>
+        /// <remarks>
+        /// This is required since sections are used to determine page numbers in the different attachments of a merged
+        /// <see cref="Ac322Document"/>. Keeping them would cause page numbering to reset on the wrong pages.
+        /// </remarks>
+        private void RemoveSections()
+        {
+            // Sections are defined using SectionProperties in OpenXML. Find all of them in the document and remove.
+            foreach (var sectionProperties in Document.Descendants<SectionProperties>())
             {
                 sectionProperties.Remove();
             }
+        }
 
-            foreach(var header in _wordprocessingDocument.MainDocumentPart.Document.Descendants<HeaderReference>())
-            {
-                header.Remove();
-            }
-
-            foreach(var footer in _wordprocessingDocument.MainDocumentPart.Document.Descendants<FooterReference>())
-            {
-                footer.Remove();
-            }
-
+        /// <summary>
+        /// Removes headers and footers from <see cref="_wordprocessingDocument"/>.
+        /// </summary>
+        /// <remarks>Remove headers and footers since they are not part of the document content.</remarks>
+        private void RemoveHeadersAndFooters()
+        {
+            // Delete all header and footer parts.
             _wordprocessingDocument.MainDocumentPart.DeleteParts(_wordprocessingDocument.MainDocumentPart.HeaderParts);
             _wordprocessingDocument.MainDocumentPart.DeleteParts(_wordprocessingDocument.MainDocumentPart.FooterParts);
 
-            // Make styles unique
+            // Remove all references to the deleted headers.
+            foreach (var headerReference in Document.Descendants<HeaderReference>())
+            {
+                headerReference.Remove();
+            }
+
+            // Remove all references to the deleted footers.
+            foreach (var footerReference in Document.Descendants<FooterReference>())
+            {
+                footerReference.Remove();
+            }
+        }
+
+        /// <summary>
+        /// Changes style names to be unique to prevent conflicts with styles in other documents.
+        /// </summary>
+        private void DifferentiateStyleNames()
+        {
             var allStyles = _wordprocessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Elements<Style>();
+
             foreach (var style in allStyles)
             {
-                var styleNewId = $"style-{Guid.NewGuid()}-{style.StyleId}";
+                // Generate a unique ID for the style.
+                var newStyleId = $"style-{Guid.NewGuid()}";
 
-                // Update inheriting styles to use new ID
-                var inheritingStyles = allStyles.Where(a => a.BasedOn != null && a.BasedOn.Val == style.StyleId.InnerText);
-                foreach (var inheritingStyle in inheritingStyles)
+                // Update inheriting styles to use new ID.
+                foreach (var inheritingStyle in allStyles.GetBasedOn(style))
                 {
-                    inheritingStyle.BasedOn.Val = styleNewId;
+                    inheritingStyle.BasedOn.Val = newStyleId;
                 }
 
-                // Update paragraphs using style to use new ID
-                var elementsUsingStyle = _wordprocessingDocument.MainDocumentPart.Document.Descendants<ParagraphStyleId>().ToList();
-                elementsUsingStyle = elementsUsingStyle.Where(element => element.Val == style.StyleId.InnerText).ToList();
-                foreach (var elementUsingStyle in elementsUsingStyle)
+                // Update paragraphs to use new ID.
+                UpdateParagraphStyles(style.StyleId, newStyleId);
+
+                // Remove default flag to prevent conflicts with other documents.
+                if (style.IsDefaultParagraphStyle())
                 {
-                    elementUsingStyle.Val = styleNewId;
-                }
-
-                // Update runs using style to use new ID
-                var runElementsUsingStyle = _wordprocessingDocument.MainDocumentPart.Document.Elements<RunStyle>().Where(element => element.Val == style.StyleId);
-                foreach (var runElementUsingStyle in runElementsUsingStyle)
-                {
-                    // TODO: Test this
-                    runElementUsingStyle.Val = styleNewId;
-                }
-
-                if (style.Type.Value == StyleValues.Paragraph && style.Default != null && style.Default == true)
-                {
-                    var unstyledParagraphs = _wordprocessingDocument.MainDocumentPart.Document.Descendants<Paragraph>().Where(p => p.ParagraphProperties == null || p.ParagraphProperties.ParagraphStyleId == null);
-                    foreach (var unstyleParagraph in unstyledParagraphs)
-                    {
-                        if (unstyleParagraph.ParagraphProperties == null)
-                        {
-                            unstyleParagraph.ParagraphProperties = new ParagraphProperties();
-                        }
-
-                        unstyleParagraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = styleNewId };
-                    }
-
                     style.Default = false;
+
+                    // Paragraphs with no style need to be updated since there is no longer a default style.
+                    UpdateUnstyledParagraphs(newStyleId);
                 }
 
-                // Update style itself.
-                style.StyleId = styleNewId;
+                // Update style itself to use new ID.
+                style.StyleId = newStyleId;
 
+                // Update style name to be unique if it has one.
                 if (style.StyleName != null)
                 {
                     style.StyleName = new StyleName { Val = $"Attachment Style {Guid.NewGuid()}" };
                 }
             }
+        }
 
-            _wordprocessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Save();
+        /// <summary>
+        /// Updates existing <see cref="ParagraphStyleId"/> elements to use a different ID.
+        /// </summary>
+        /// <param name="currentStyleId">Current ID of the style being changed.</param>
+        /// <param name="newStyleId">New ID of the style being changed.</param>
+        private void UpdateParagraphStyles(string currentStyleId, string newStyleId)
+        {
+            var elementsUsingStyle = Document
+                .Descendants<ParagraphStyleId>()
+                .Where(element => element.Val == currentStyleId);
 
-            _wordprocessingDocument.MainDocumentPart.Document.Save();
-            _wordprocessingDocument.Close();
+            foreach (var elementUsingStyle in elementsUsingStyle)
+            {
+                elementUsingStyle.Val = newStyleId;
+            }
+        }
 
-            stream.Position = 0;
+        /// <summary>
+        /// Updates <see cref="Paragraph"/> elements that currently have no style to have a style.
+        /// </summary>
+        /// <param name="styleId">ID of the <see cref="Style"/> to apply to paragraphs with no style.</param>
+        private void UpdateUnstyledParagraphs(string styleId)
+        {
+            foreach (var unstyledParagraph in Document.Descendants<Paragraph>().GetUnstyled())
+            {
+                // Ensure properties exist to put the new style in.
+                if (unstyledParagraph.ParagraphProperties == null)
+                {
+                    unstyledParagraph.ParagraphProperties = new ParagraphProperties();
+                }
 
-            return stream;
+                // Sets the paragraph style.
+                unstyledParagraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = styleId };
+            }
         }
     }
 }
