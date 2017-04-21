@@ -7,6 +7,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -137,7 +138,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private Stream PrepareAttachment(Ac322DocumentAttachment attachment)
         {
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
-            return attachmentStream;
+
+            var openXmlContentConverter = new OpenXmlContentConverter();
+            var preparedStream = openXmlContentConverter.ConvertToOpenXmlStream(attachmentStream);
+
+            return preparedStream;
         }
 
         /// <summary>
