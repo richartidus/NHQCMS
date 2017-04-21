@@ -6,33 +6,44 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
 {
-    class OpenXmlContentConverter : IDocumentContentAltChunkConverter
+    /// <summary>
+    /// Prepares a <see cref="WordprocessingDocument"/> to be used in an <see cref="AltChunk"/> within another
+    /// document.
+    /// </summary>
+    internal class OpenXmlContentConverter : IDocumentContentAltChunkConverter
     {
+        private WordprocessingDocument _wordprocessingDocument;
+
+        /// <summary>
+        /// Prepare a <see cref="WordprocessingDocument"/> to be used in an <see cref="AltChunk"/> within another
+        /// document.
+        /// </summary>
+        /// <param name="stream"><see cref="Stream"/> containing <see cref="WordprocessingDocument"/>.</param>
+        /// <returns><see cref="Stream"/> to be used in another documents as a <see cref="AltChunk"/>.</returns>
         public Stream ConvertToAltChunkStream(Stream stream)
         {
-            var wordProcessingDocument = WordprocessingDocument.Open(stream, true);
+            _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
 
-            foreach (var sectionProperties in wordProcessingDocument.MainDocumentPart.Document.Descendants<SectionProperties>())
+            foreach (var sectionProperties in _wordprocessingDocument.MainDocumentPart.Document.Descendants<SectionProperties>())
             {
                 sectionProperties.Remove();
             }
 
-
-            foreach(var header in wordProcessingDocument.MainDocumentPart.Document.Descendants<HeaderReference>())
+            foreach(var header in _wordprocessingDocument.MainDocumentPart.Document.Descendants<HeaderReference>())
             {
                 header.Remove();
             }
 
-            foreach(var footer in wordProcessingDocument.MainDocumentPart.Document.Descendants<FooterReference>())
+            foreach(var footer in _wordprocessingDocument.MainDocumentPart.Document.Descendants<FooterReference>())
             {
                 footer.Remove();
             }
 
-            wordProcessingDocument.MainDocumentPart.DeleteParts(wordProcessingDocument.MainDocumentPart.HeaderParts);
-            wordProcessingDocument.MainDocumentPart.DeleteParts(wordProcessingDocument.MainDocumentPart.FooterParts);
+            _wordprocessingDocument.MainDocumentPart.DeleteParts(_wordprocessingDocument.MainDocumentPart.HeaderParts);
+            _wordprocessingDocument.MainDocumentPart.DeleteParts(_wordprocessingDocument.MainDocumentPart.FooterParts);
 
             // Make styles unique
-            var allStyles = wordProcessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Elements<Style>();
+            var allStyles = _wordprocessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Elements<Style>();
             foreach (var style in allStyles)
             {
                 var styleNewId = $"style-{Guid.NewGuid()}-{style.StyleId}";
@@ -45,7 +56,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
                 }
 
                 // Update paragraphs using style to use new ID
-                var elementsUsingStyle = wordProcessingDocument.MainDocumentPart.Document.Descendants<ParagraphStyleId>().ToList();
+                var elementsUsingStyle = _wordprocessingDocument.MainDocumentPart.Document.Descendants<ParagraphStyleId>().ToList();
                 elementsUsingStyle = elementsUsingStyle.Where(element => element.Val == style.StyleId.InnerText).ToList();
                 foreach (var elementUsingStyle in elementsUsingStyle)
                 {
@@ -53,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
                 }
 
                 // Update runs using style to use new ID
-                var runElementsUsingStyle = wordProcessingDocument.MainDocumentPart.Document.Elements<RunStyle>().Where(element => element.Val == style.StyleId);
+                var runElementsUsingStyle = _wordprocessingDocument.MainDocumentPart.Document.Elements<RunStyle>().Where(element => element.Val == style.StyleId);
                 foreach (var runElementUsingStyle in runElementsUsingStyle)
                 {
                     // TODO: Test this
@@ -62,7 +73,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
 
                 if (style.Type.Value == StyleValues.Paragraph && style.Default != null && style.Default == true)
                 {
-                    var unstyledParagraphs = wordProcessingDocument.MainDocumentPart.Document.Descendants<Paragraph>().Where(p => p.ParagraphProperties == null || p.ParagraphProperties.ParagraphStyleId == null);
+                    var unstyledParagraphs = _wordprocessingDocument.MainDocumentPart.Document.Descendants<Paragraph>().Where(p => p.ParagraphProperties == null || p.ParagraphProperties.ParagraphStyleId == null);
                     foreach (var unstyleParagraph in unstyledParagraphs)
                     {
                         if (unstyleParagraph.ParagraphProperties == null)
@@ -85,10 +96,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentConversion
                 }
             }
 
-            wordProcessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Save();
+            _wordprocessingDocument.MainDocumentPart.StyleDefinitionsPart.Styles.Save();
 
-            wordProcessingDocument.MainDocumentPart.Document.Save();
-            wordProcessingDocument.Close();
+            _wordprocessingDocument.MainDocumentPart.Document.Save();
+            _wordprocessingDocument.Close();
 
             stream.Position = 0;
 
