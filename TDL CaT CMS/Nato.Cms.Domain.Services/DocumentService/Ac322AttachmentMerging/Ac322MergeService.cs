@@ -7,10 +7,9 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
-using Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
     /// <summary>
     /// Service to merge <see cref="Ac322DocumentAttachment"/>s to their associated <see cref="Ac322Document"/>.
