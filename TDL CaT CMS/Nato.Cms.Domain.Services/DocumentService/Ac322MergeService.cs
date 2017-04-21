@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
@@ -68,28 +69,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var ac322DraftStream = DownloadAc322DraftToMemory(ac322Document);
             var ac322WordprocessingDocument = WordprocessingDocument.Open(ac322DraftStream, true);
 
+            OpenXmlElement elementToInsertAfter = ac322WordprocessingDocument.MainDocumentPart.Document.Body.Elements<Paragraph>().Last();
             foreach (var attachmentStream in attachmentStreams)
             {
-                AppendSectionPageBreak(ac322WordprocessingDocument.MainDocumentPart.Document);
+                var sectionPageBreakParagraph = new Paragraph(
+                new ParagraphProperties(
+                    new SectionProperties(
+                        new SectionType { Val = SectionMarkValues.NextPage },
+                        new PageNumberType { Start = 1 })));
+
+                elementToInsertAfter.InsertAfterSelf(sectionPageBreakParagraph);
+
                 var attachmentAltChunkId = CreateAlternativeFormatImportPart(ac322WordprocessingDocument, attachmentStream);
-                AppendAltChunk(ac322WordprocessingDocument, attachmentAltChunkId);
+
+                var altChunk = new AltChunk(new AltChunkProperties { MatchSource = new MatchSource { Val = false } });
+                altChunk.Id = attachmentAltChunkId;
+                sectionPageBreakParagraph.InsertAfterSelf(altChunk);
+
+                elementToInsertAfter = altChunk;
             }
 
             ac322WordprocessingDocument.Close();
             return ac322DraftStream;
-        }
-
-        /// <summary>
-        /// Appends an <see cref="AltChunk"/> reference to the end of a document.
-        /// </summary>
-        /// <param name="document">Document to add the reference to.</param>
-        /// <param name="altChunkId">ID of the part to reference.</param>
-        private void AppendAltChunk(WordprocessingDocument document, string altChunkId)
-        {
-            var altChunk = new AltChunk();
-            altChunk.Id = altChunkId;
-
-            document.MainDocumentPart.Document.Body.Elements().Last().InsertAfterSelf(altChunk);
         }
 
         /// <summary>
@@ -116,7 +117,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Adds a section break that starts on the next page to the end of a document.
         /// </summary>
         /// <param name="document">Document to add section break to.</param>
-        private void AppendSectionPageBreak(DocumentFormat.OpenXml.Wordprocessing.Document document)
+        private Paragraph AppendSectionPageBreak(DocumentFormat.OpenXml.Wordprocessing.Document document)
         {
             var sectionPageBreakParagraph = new Paragraph(
                 new ParagraphProperties(
@@ -124,6 +125,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         new SectionType { Val = SectionMarkValues.NextPage })));
 
             document.Body.Elements<Paragraph>().Last().InsertAfterSelf(sectionPageBreakParagraph);
+
+            return sectionPageBreakParagraph;
         }
 
         /// <summary>
