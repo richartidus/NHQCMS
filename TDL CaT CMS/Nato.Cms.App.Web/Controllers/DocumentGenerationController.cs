@@ -301,7 +301,7 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             Response.StatusCode = 400;
 
-            viewModel.AddModelStateErrors(modelState);
+            viewModel.AddModelStateErrors(ModelState);
 
             if (ModelState.IsValid)
             {
