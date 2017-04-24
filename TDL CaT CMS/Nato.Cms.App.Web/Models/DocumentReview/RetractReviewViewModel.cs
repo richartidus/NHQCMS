@@ -11,6 +11,11 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
     public class RetractReviewViewModel
     {
         /// <summary>
+        /// The value used when multiple reviewers are currently reviewing the document.
+        /// </summary>
+        private const string ReviewersDefaultValue = "reviewers";
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RetractReviewViewModel"/> class.
         /// </summary>
         /// <param name="workflowToRetractIn"><see cref="DgwmWorkflow"/> to retract within.</param>
@@ -30,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
             {
                 // iHub publishing does not have a specific reviewer.
                 // Use the word reviewers instead to show there are multiple possible reviewers.
-                CurrentReviewerName = "reviewers";
+                CurrentReviewerName = ReviewersDefaultValue;
             }
             else
             {
