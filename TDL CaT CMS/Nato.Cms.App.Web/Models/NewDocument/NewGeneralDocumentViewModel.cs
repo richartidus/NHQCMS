@@ -1,6 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.Web.ModelBinding;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
