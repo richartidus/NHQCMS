@@ -301,6 +301,9 @@ namespace Nato.Cms.App.Web.Controllers
                 });
             Response.StatusCode = 400;
 
+            // Enforce additional rule checks.
+            viewModel.AddModelStateErrors(ModelState);
+
             if (ModelState.IsValid)
             {
                 var generalDocumentModel = new NewGeneralDocumentModel
