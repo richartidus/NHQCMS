@@ -275,6 +275,7 @@
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
     <Compile Include="Filters\GroupResolver\AgendaResolver.cs" />
     <Compile Include="Filters\GroupResolver\RecordActionCommentResolver.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />

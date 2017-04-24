@@ -935,17 +935,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="workflowToRetractInId">ID of the workflow to retract within.</param>
         /// <returns>Confirmation modal to retract review.</returns>
         [HttpGet]
+        [RequireUserCanRetractWorkflow("workflowToRetractInId")]
         public PartialViewResult RetractReviewModal(int workflowToRetractInId)
         {
             var workflowToRetractIn = GetRepository<DgwmWorkflow>().Get(workflowToRetractInId);
-
-            // Ensure user is able to perform a retraction.
-            var previousReviewLine = workflowToRetractIn.GetReviewingReviewLine().GetPreviousExcludingNotRequired();
-            if (previousReviewLine == null || previousReviewLine.Reviewer.Id != GetCurrentUser().Id)
-            {
-                throw new AccessViolationException("User is not the previous reviewer of the workflow.");
-            }
-
             return PartialView("_RetractReviewModal", new RetractReviewViewModel(workflowToRetractIn));
         }
 
@@ -956,16 +949,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Empty OK on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireUserCanRetractWorkflow(nameof(RetractReviewViewModel.WorkflowToRetractInId))]
         public ActionResult RetractReviewModal(RetractReviewViewModel viewModel)
         {
             var workflow = GetRepository<DgwmWorkflow>().Get(viewModel.WorkflowToRetractInId);
-
-            // Ensure user is able to perform a retraction.
-            var previousReviewLine = workflow.GetReviewingReviewLine().GetPreviousExcludingNotRequired();
-            if (previousReviewLine == null || previousReviewLine.Reviewer.Id != GetCurrentUser().Id)
-            {
-                throw new AccessViolationException("User is not the previous reviewer of the workflow.");
-            }
 
             // Retract the review.
             var workflowProcess = new DgwmWorkflowProcess(workflow);
