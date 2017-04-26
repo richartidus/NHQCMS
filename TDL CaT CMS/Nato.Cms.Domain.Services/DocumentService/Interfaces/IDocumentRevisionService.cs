@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using File = Nato.Cms.Domain.Models.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
@@ -9,6 +10,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// </summary>
     public interface IDocumentRevisionService
     {
+        /// <summary>
+        /// Delete the provided draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
+        /// <param name="userPerofrmingAction">The <see cref="User"/> performing the action.</param>
+        /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
+        void DeleteDraft(Revision revision, User userPerofrmingAction);
+
         /// <summary>
         /// Gets whether a draft <see cref="Revision"/> exists.
         /// </summary>

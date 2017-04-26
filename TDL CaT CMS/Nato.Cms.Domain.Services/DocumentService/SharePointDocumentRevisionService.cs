@@ -100,6 +100,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Delete the provided draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
+        public void DeleteDraft(Revision revision, User userPerformingAction)
+        {
+            _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+        }
+
+        /// <summary>
         /// Gets whether a draft <see cref="Revision"/> exists.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>

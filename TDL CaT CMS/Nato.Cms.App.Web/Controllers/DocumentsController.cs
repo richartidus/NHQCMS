@@ -429,6 +429,20 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("DeleteDraftModal/DeleteDraftModal", viewModel);
         }
 
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
+        public PartialViewResult DeleteDraft(int id)
+        {
+            var document = GetRepository<Document>().Get(id);
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+            if (!permissionService.CanEditDraft(document))
+            {
+                throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
+            }
+
+        }
+
         /// <summary>
         /// Returns a view for creating an extension for a document
         /// </summary>
