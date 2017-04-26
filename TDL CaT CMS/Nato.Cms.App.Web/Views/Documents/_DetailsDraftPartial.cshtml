@@ -134,6 +134,17 @@
         {
             @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Delete))
+        {
+            @Ajax.ModalLink(
+           "Delete Draft",
+           "Delete Draft",
+           "DeleteDraftModal",
+           "Documents",
+           new { id = Model.DocumentId },
+           new { @class = "btn btn-default", id = "deleteDraft" },
+           AjaxModalSize.Medium)
+        }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
