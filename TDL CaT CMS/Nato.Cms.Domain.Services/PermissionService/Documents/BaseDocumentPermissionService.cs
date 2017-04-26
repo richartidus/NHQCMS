@@ -233,6 +233,16 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
+        /// Returns a boolean value as to whether the current user can delete a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft.</param>
+        /// <returns>True if the user can delete the draft document.</returns>
+        public bool CanDeleteDraft(IDocument documentWithDraft)
+        {
+            return CanEditDraft(documentWithDraft);
+        }
+
+        /// <summary>
         /// Gets the users account for the document.
         /// </summary>
         /// <param name="document">The document to get the group account of.</param>
