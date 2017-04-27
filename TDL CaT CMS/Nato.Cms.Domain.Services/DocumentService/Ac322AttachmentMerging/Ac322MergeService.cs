@@ -51,10 +51,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             }
 
             var attachmentStreams = new List<Stream>();
-            foreach (var referenceAttachment in ac322Document.References)
-            {
-                attachmentStreams.Add(PrepareAttachment(referenceAttachment));
-            }
 
             foreach (var annexAttachment in ac322Document.Annexes)
             {
