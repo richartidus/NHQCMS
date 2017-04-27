@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             foreach (var style in allStyles)
             {
                 // Generate a unique ID for the style.
-                var newStyleId = $"style-{Guid.NewGuid()}";
+                var newStyleId = $"style_{Guid.NewGuid()}";
 
                 // Update inheriting styles to use new ID.
                 foreach (var inheritingStyle in allStyles.GetBasedOn(style))
