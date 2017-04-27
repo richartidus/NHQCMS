@@ -37,29 +37,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
 
-            RemoveSections();
             RemoveHeadersAndFooters();
             DifferentiateStyleNames();
 
             _wordprocessingDocument.Close();
 
             return stream;
-        }
-
-        /// <summary>
-        /// Removes sections from <see cref="_wordprocessingDocument"/>.
-        /// </summary>
-        /// <remarks>
-        /// This is required since sections are used to determine page numbers in the different attachments of a merged
-        /// <see cref="Ac322Document"/>. Keeping them would cause page numbering to reset on the wrong pages.
-        /// </remarks>
-        private void RemoveSections()
-        {
-            // Sections are defined using SectionProperties in OpenXML. Find all of them in the document and remove.
-            foreach (var sectionProperties in Document.Descendants<SectionProperties>())
-            {
-                sectionProperties.Remove();
-            }
         }
 
         /// <summary>
