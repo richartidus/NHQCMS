@@ -65,6 +65,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             var ac322DraftStream = DownloadAc322DraftToMemory(ac322Document);
             var ac322WordprocessingDocument = WordprocessingDocument.Open(ac322DraftStream, true);
 
+            // If there are any attachments, move the final section properties to be a child of the current final
+            // paragraph, so the properties apply to the end of the AC/322 document instead of the last attachment.
+            if (attachmentStreams.Any())
+            {
+                ac322WordprocessingDocument
+                    .MainDocumentPart
+                    .Document
+                    .Body
+                    .MoveDocumentFinalSectionPropertiesToChildOfLastParagraph();
+            }
+
             OpenXmlElement elementToInsertAfter = ac322WordprocessingDocument.MainDocumentPart.Document.Body.Elements<Paragraph>().Last();
             foreach (var attachmentStream in attachmentStreams)
             {

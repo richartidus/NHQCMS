@@ -57,27 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// </remarks>
         private void UpdateSections()
         {
-            // Gets the sections properties from the body.
-            var bodySectionProperties = _wordprocessingDocument
+            _wordprocessingDocument
                 .MainDocumentPart
                 .Document
                 .Body
-                .Elements<SectionProperties>()
-                .Single();
-
-            // Get the last paragraph of the content and ensure it has properties to assign against.
-            var lastParagraph = _wordprocessingDocument.MainDocumentPart.Document.Body.Elements<Paragraph>().Last();
-            if (lastParagraph.ParagraphProperties == null)
-            {
-                lastParagraph.ParagraphProperties = new ParagraphProperties();
-            }
-
-            // Add a copy of the section properties from the body to the last paragraph.
-            lastParagraph.ParagraphProperties.SectionProperties =
-                bodySectionProperties.CloneNode(true) as SectionProperties;
-
-            // Delete the section properties from the body.
-            bodySectionProperties.Remove();
+                .MoveDocumentFinalSectionPropertiesToChildOfLastParagraph();
         }
 
         /// <summary>
