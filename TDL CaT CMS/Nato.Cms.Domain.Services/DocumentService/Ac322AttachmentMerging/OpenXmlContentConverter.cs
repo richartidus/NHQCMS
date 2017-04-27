@@ -37,12 +37,47 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
 
+            UpdateSections();
             RemoveHeadersAndFooters();
             DifferentiateStyleNames();
 
             _wordprocessingDocument.Close();
 
             return stream;
+        }
+
+        /// <summary>
+        /// Updates sections to be compliant when inserted into another documents via an <see cref="AltChunk"/>.
+        /// </summary>
+        /// <remarks>
+        /// The final <see cref="SectionProperties"/> in a <see cref="WordprocessingDocument"/> exists in the body
+        /// instead of in a paragraph. This method moves the properties from the body to the paragraph so other chunks
+        /// can be inserted after it. If this content will be the final part of a document, the section properties will
+        /// need to be moved back to the body element. See §17.6.17 of the OpenXML specification for more.
+        /// </remarks>
+        private void UpdateSections()
+        {
+            // Gets the sections properties from the body.
+            var bodySectionProperties = _wordprocessingDocument
+                .MainDocumentPart
+                .Document
+                .Body
+                .Elements<SectionProperties>()
+                .Single();
+
+            // Get the last paragraph of the content and ensure it has properties to assign against.
+            var lastParagraph = _wordprocessingDocument.MainDocumentPart.Document.Body.Elements<Paragraph>().Last();
+            if (lastParagraph.ParagraphProperties == null)
+            {
+                lastParagraph.ParagraphProperties = new ParagraphProperties();
+            }
+
+            // Add a copy of the section properties from the body to the last paragraph.
+            lastParagraph.ParagraphProperties.SectionProperties =
+                bodySectionProperties.CloneNode(true) as SectionProperties;
+
+            // Delete the section properties from the body.
+            bodySectionProperties.Remove();
         }
 
         /// <summary>
