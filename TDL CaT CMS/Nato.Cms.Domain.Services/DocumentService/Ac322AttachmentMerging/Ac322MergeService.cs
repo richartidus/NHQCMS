@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using OpenXmlPowerTools;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
@@ -50,7 +48,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 throw new ArgumentNullException(nameof(ac322Document));
             }
 
-            var attachmentStreams = new List<Stream>();
+            // Create a list of attachment streams the be merged with the AC/322 document.
+            var attachmentStreams = new List<MemoryStream>();
 
             foreach (var annexAttachment in ac322Document.Annexes)
             {
@@ -62,78 +61,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 attachmentStreams.Add(PrepareAttachment(enclosureAttachment));
             }
 
+            // Create list of documents to be merged together.
+            var documentsToMerge = new List<Source>();
+
+            // Add the base AC/322 document to the merge list.
             var ac322DraftStream = DownloadAc322DraftToMemory(ac322Document);
-            var ac322WordprocessingDocument = WordprocessingDocument.Open(ac322DraftStream, true);
+            documentsToMerge.Add(new Source(new WmlDocument(ac322DraftStream.Length.ToString(), ac322DraftStream), true));
 
-            // If there are any attachments, move the final section properties to be a child of the current final
-            // paragraph, so the properties apply to the end of the AC/322 document instead of the last attachment.
-            if (attachmentStreams.Any())
-            {
-                ac322WordprocessingDocument
-                    .MainDocumentPart
-                    .Document
-                    .Body
-                    .MoveDocumentFinalSectionPropertiesToChildOfLastParagraph();
-            }
-
-            OpenXmlElement elementToInsertAfter = ac322WordprocessingDocument.MainDocumentPart.Document.Body.Elements<Paragraph>().Last();
+            // Add each attachment to the merge list.
             foreach (var attachmentStream in attachmentStreams)
             {
-                var sectionPageBreakParagraph = new Paragraph(
-                new ParagraphProperties(
-                    new SectionProperties(
-                        new SectionType { Val = SectionMarkValues.NextPage },
-                        new PageNumberType { Start = 1 })));
-
-                elementToInsertAfter.InsertAfterSelf(sectionPageBreakParagraph);
-
-                var attachmentAltChunkId = CreateAlternativeFormatImportPart(ac322WordprocessingDocument, attachmentStream);
-
-                var altChunk = new AltChunk(new AltChunkProperties { MatchSource = new MatchSource { Val = false } });
-                altChunk.Id = attachmentAltChunkId;
-                sectionPageBreakParagraph.InsertAfterSelf(altChunk);
-
-                elementToInsertAfter = altChunk;
+                documentsToMerge.Add(new Source(new WmlDocument(attachmentStream.Length.ToString(), attachmentStream), true));
             }
 
-            ac322WordprocessingDocument.Close();
-            return ac322DraftStream;
-        }
+            // Merge the documents together.
+            var mergedDocument = DocumentBuilder.BuildDocument(documentsToMerge);
 
-        /// <summary>
-        /// Creates an <see cref="AlternativeFormatImportPart"/> and adds it to a document.
-        /// </summary>
-        /// <param name="document">Document to add the part and data to.</param>
-        /// <param name="chunkData">Data to add to the part.</param>
-        /// <returns>ID of the part the data was fed to.</returns>
-        private string CreateAlternativeFormatImportPart(WordprocessingDocument document, Stream chunkData)
-        {
-            var altChunkId = $"altPart_{Guid.NewGuid().ToString()}";
+            // Put the merged document into a stream so it can be sent to the client.
+            var memoryStream = new MemoryStream();
+            mergedDocument.WriteByteArray(memoryStream);
 
-            var chunkPart = document.MainDocumentPart.AddAlternativeFormatImportPart(
-                AlternativeFormatImportPartType.WordprocessingML,
-                altChunkId);
-
-            chunkData.Position = 0;
-            chunkPart.FeedData(chunkData);
-
-            return altChunkId;
-        }
-
-        /// <summary>
-        /// Adds a section break that starts on the next page to the end of a document.
-        /// </summary>
-        /// <param name="document">Document to add section break to.</param>
-        private Paragraph AppendSectionPageBreak(DocumentFormat.OpenXml.Wordprocessing.Document document)
-        {
-            var sectionPageBreakParagraph = new Paragraph(
-                new ParagraphProperties(
-                    new SectionProperties(
-                        new SectionType { Val = SectionMarkValues.NextPage })));
-
-            document.Body.Elements<Paragraph>().Last().InsertAfterSelf(sectionPageBreakParagraph);
-
-            return sectionPageBreakParagraph;
+            return memoryStream;
         }
 
         /// <summary>
@@ -141,12 +89,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// </summary>
         /// <param name="attachment">Attachment to download and prepare.</param>
         /// <returns>Stream of prepared attachment.</returns>
-        private Stream PrepareAttachment(Ac322DocumentAttachment attachment)
+        private MemoryStream PrepareAttachment(Ac322DocumentAttachment attachment)
         {
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
 
-            var openXmlContentConverter = new OpenXmlContentConverter();
-            var preparedStream = openXmlContentConverter.ConvertToAltChunkStream(attachmentStream);
+            var preparer = new WordprocessingDocumentAttachmentPreparer();
+            var preparedStream = preparer.Prepare(attachmentStream);
 
             return preparedStream;
         }

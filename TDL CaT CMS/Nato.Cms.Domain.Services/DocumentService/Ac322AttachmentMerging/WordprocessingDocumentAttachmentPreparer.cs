@@ -8,14 +8,12 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
     /// <summary>
-    /// Prepares a <see cref="WordprocessingDocument"/> to be used in an <see cref="AltChunk"/> within another
-    /// document.
+    /// Prepares a <see cref="WordprocessingDocument"/> to be used as an attachment to an AC/322 document.
     /// </summary>
-    internal class OpenXmlContentConverter
+    internal class WordprocessingDocumentAttachmentPreparer
     {
         /// <summary>
-        /// <see cref="WordprocessingDocument"/> that has been opened as part of
-        /// <see cref="ConvertToAltChunkStream(Stream)"/>.
+        /// <see cref="WordprocessingDocument"/> that has been opened as part of <see cref="Prepare(MemoryStream)"/>.
         /// </summary>
         private WordprocessingDocument _wordprocessingDocument;
 
@@ -28,16 +26,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         }
 
         /// <summary>
-        /// Prepare a <see cref="WordprocessingDocument"/> to be used in an <see cref="AltChunk"/> within another
-        /// document.
+        /// Prepare a <see cref="WordprocessingDocument"/> to be used as an attachment to an AC/322 document.
         /// </summary>
         /// <param name="stream"><see cref="Stream"/> containing <see cref="WordprocessingDocument"/>.</param>
-        /// <returns><see cref="Stream"/> to be used in another documents as a <see cref="AltChunk"/>.</returns>
-        public Stream ConvertToAltChunkStream(Stream stream)
+        /// <returns><see cref="Stream"/> to be merged with an AC/322 document.</returns>
+        public MemoryStream Prepare(MemoryStream stream)
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
 
-            UpdateSections();
             RemoveHeadersAndFooters();
             DifferentiateStyleNames();
 
@@ -47,27 +43,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         }
 
         /// <summary>
-        /// Updates sections to be compliant when inserted into another documents via an <see cref="AltChunk"/>.
-        /// </summary>
-        /// <remarks>
-        /// The final <see cref="SectionProperties"/> in a <see cref="WordprocessingDocument"/> exists in the body
-        /// instead of in a paragraph. This method moves the properties from the body to the paragraph so other chunks
-        /// can be inserted after it. If this content will be the final part of a document, the section properties will
-        /// need to be moved back to the body element. See §17.6.17 of the OpenXML specification for more.
-        /// </remarks>
-        private void UpdateSections()
-        {
-            _wordprocessingDocument
-                .MainDocumentPart
-                .Document
-                .Body
-                .MoveDocumentFinalSectionPropertiesToChildOfLastParagraph();
-        }
-
-        /// <summary>
         /// Removes headers and footers from <see cref="_wordprocessingDocument"/>.
         /// </summary>
-        /// <remarks>Remove headers and footers since they are not part of the document content.</remarks>
+        /// <remarks>Remove headers and footers since they will be replaced by the AC/322 documents headers.</remarks>
         private void RemoveHeadersAndFooters()
         {
             // Delete all header and footer parts.
@@ -88,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         }
 
         /// <summary>
-        /// Changes style names to be unique to prevent conflicts with styles in other documents.
+        /// Changes style names to be unique to prevent conflicts with styles in other attachments.
         /// </summary>
         private void DifferentiateStyleNames()
         {
