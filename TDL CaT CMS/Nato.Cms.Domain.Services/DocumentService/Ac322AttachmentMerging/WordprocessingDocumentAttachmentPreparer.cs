@@ -24,6 +24,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         private Ac322DocumentAttachment _ac322DocumentAttachment;
 
         /// <summary>
+        /// Position of the attachment among all attachments for the AC/322 document.
+        /// </summary>
+        private uint _attachmentPosition;
+
+        /// <summary>
         /// Gets the <see cref="Document"/> property of <see cref="_wordprocessingDocument"/>.
         /// </summary>
         private DocumentFormat.OpenXml.Wordprocessing.Document Document
@@ -38,21 +43,45 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// <param name="attachment">
         /// <see cref="Ac322DocumentAttachment"/> being prepared. Used for metadata in header / footer.
         /// </param>
+        /// <param name="attachmentPosition">
+        /// The position of the attachment among all attachments for the document.
+        /// </param>
         /// <returns><see cref="Stream"/> to be merged with an AC/322 document.</returns>
-        public MemoryStream Prepare(MemoryStream stream, Ac322DocumentAttachment attachment)
+        public MemoryStream Prepare(MemoryStream stream, Ac322DocumentAttachment attachment, uint attachmentPosition)
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
             _ac322DocumentAttachment = attachment;
+            _attachmentPosition = attachmentPosition;
 
+            UpdatePageNumbers();
             ConvertContentControlsToText();
             RemoveHeadersAndFooters();
             DifferentiateStyleNames();
 
             AddHeader();
+            AddFooter();
 
             _wordprocessingDocument.Close();
 
             return stream;
+        }
+
+        /// <summary>
+        /// Removes any existing page number resets, and adds a reset to the first section of the attachment.
+        /// </summary>
+        /// <remarks>This ensures that each attachment restarts it's page numbering at 1.</remarks>
+        private void UpdatePageNumbers()
+        {
+            // Remove any existing page number resets.
+            var existingPageNumbers = _wordprocessingDocument.MainDocumentPart.Document.Descendants<PageNumberType>();
+            foreach (var existingPageNumber in existingPageNumbers.ToList())
+            {
+                existingPageNumber.Remove();
+            }
+
+            // Update the first section to reset the page number to 1.
+            var firstSection = _wordprocessingDocument.MainDocumentPart.Document.Descendants<SectionProperties>().First();
+            firstSection.Append(new PageNumberType { Start = 1 });
         }
 
         /// <summary>
@@ -228,6 +257,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                     new Justification { Val = JustificationValues.Center }),
                 new Run(
                     new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
                         new FontSize { Val = "28" },
                         new FontSizeComplexScript { Val = "28" },
                         new Caps(),
@@ -247,6 +277,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                     new Justification { Val = JustificationValues.Center }),
                 new Run(
                     new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
                         new FontSize { Val = "24" },
                         new FontSizeComplexScript { Val = "24" }),
                     new Text(_ac322DocumentAttachment.AttachedRevision.Releasability.Name)));
@@ -264,15 +295,88 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                     new Justification { Val = JustificationValues.Right }),
                 new Run(
                     new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
                         new FontSize { Val = "20" },
                         new FontSizeComplexScript { Val = "20" }),
                     new Text($"Annex {_ac322DocumentAttachment.Position} to")),
                 new Run(
                     new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
                         new FontSize { Val = "20" },
                         new FontSizeComplexScript { Val = "20" }),
                     new Break(),
                     new Text(_ac322DocumentAttachment.Ac322Document.DocumentNumber)));
+        }
+
+        /// <summary>
+        /// Adds the attachment footer to the attachment.
+        /// </summary>
+        /// <remarks>Must be called after (via <see cref="RemoveHeadersAndFooters"/>).</remarks>
+        private void AddFooter()
+        {
+            // Create the new footer and append each paragraph line to it.
+            var footer = new Footer();
+            footer.Append(
+                GetFooterParagraphClassification(),
+                GetFooterParagraphPageNumber());
+
+            // Create the footer part in the document and assign the footer to it.
+            var footerPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<FooterPart>();
+            footerPart.Footer = footer;
+
+            // Get the ID of the footer part and reference it from each section in the document.
+            var footerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(footerPart);
+            foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
+            {
+                sectionProperty.Append(new FooterReference() { Id = footerPartId });
+            }
+        }
+
+        /// <summary>
+        /// Gets the classification <see cref="Paragraph"/> line for the footer.
+        /// </summary>
+        /// <returns>Classification <see cref="Paragraph"/> to be used in footer.</returns>
+        private Paragraph GetFooterParagraphClassification()
+        {
+            return new Paragraph(
+                new ParagraphProperties(
+                    new SpacingBetweenLines { After = "0" },
+                    new Justification { Val = JustificationValues.Center }),
+                new Run(
+                    new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" },
+                        new Caps()),
+                    new Text(_ac322DocumentAttachment.AttachedRevision.Classification.Name)));
+        }
+
+        /// <summary>
+        /// Gets the page number <see cref="Paragraph"/> line for the footer.
+        /// </summary>
+        /// <returns>Page number <see cref="Paragraph"/> to be used in footer.</returns>
+        private Paragraph GetFooterParagraphPageNumber()
+        {
+            return new Paragraph(
+                new ParagraphProperties(
+                    new SpacingBetweenLines { After = "0" },
+                    new Justification { Val = JustificationValues.Center }),
+                new Run(
+                    new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" }),
+                    new Text($"{_attachmentPosition.ToString()}-")),
+                new Run(
+                    new FieldChar { FieldCharType = FieldCharValues.Begin }),
+                new Run(
+                    new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" }),
+                    new FieldCode(" PAGE   \\* MERGEFORMAT ")),
+                new Run(
+                    new FieldChar { FieldCharType = FieldCharValues.End }));
         }
     }
 }

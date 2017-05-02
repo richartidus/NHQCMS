@@ -15,6 +15,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
     public class Ac322MergeService
     {
         /// <summary>
+        /// Number to start counting attachment positions at.
+        /// </summary>
+        /// <remarks>This value is prefixed to page numbers on attachments.</remarks>
+        private const uint InitialAttachmentPosition = 1;
+
+        /// <summary>
         /// Service to use when working with <see cref="Revision"/>s.
         /// </summary>
         private readonly IDocumentRevisionService _documentRevisionService;
@@ -50,15 +56,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             // Create a list of attachment streams the be merged with the AC/322 document.
             var attachmentStreams = new List<MemoryStream>();
+            var attachmentPosition = InitialAttachmentPosition;
 
             foreach (var annexAttachment in ac322Document.Annexes)
             {
-                attachmentStreams.Add(PrepareAttachment(annexAttachment));
+                attachmentStreams.Add(PrepareAttachment(annexAttachment, attachmentPosition));
+                attachmentPosition++;
             }
 
             foreach (var enclosureAttachment in ac322Document.Enclosures)
             {
-                attachmentStreams.Add(PrepareAttachment(enclosureAttachment));
+                attachmentStreams.Add(PrepareAttachment(enclosureAttachment, attachmentPosition));
+                attachmentPosition++;
             }
 
             // Create list of documents to be merged together.
@@ -88,13 +97,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// Gets an attachment from SharePoint and prepares the document to be attached to another document.
         /// </summary>
         /// <param name="attachment">Attachment to download and prepare.</param>
+        /// <param name="position">Position of the attachment within the document.</param>
         /// <returns>Stream of prepared attachment.</returns>
-        private MemoryStream PrepareAttachment(Ac322DocumentAttachment attachment)
+        private MemoryStream PrepareAttachment(Ac322DocumentAttachment attachment, uint position)
         {
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
 
             var preparer = new WordprocessingDocumentAttachmentPreparer();
-            var preparedStream = preparer.Prepare(attachmentStream, attachment);
+            var preparedStream = preparer.Prepare(attachmentStream, attachment, position);
 
             return preparedStream;
         }
