@@ -4,6 +4,7 @@ using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
@@ -13,9 +14,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
     internal class WordprocessingDocumentAttachmentPreparer
     {
         /// <summary>
-        /// <see cref="WordprocessingDocument"/> that has been opened as part of <see cref="Prepare(MemoryStream)"/>.
+        /// <see cref="WordprocessingDocument"/> that has been opened as part of <see cref="Prepare"/>.
         /// </summary>
         private WordprocessingDocument _wordprocessingDocument;
+
+        /// <summary>
+        /// <see cref="Ac322DocumentAttachment"/> being prepared.
+        /// </summary>
+        private Ac322DocumentAttachment _ac322DocumentAttachment;
 
         /// <summary>
         /// Gets the <see cref="Document"/> property of <see cref="_wordprocessingDocument"/>.
@@ -29,14 +35,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// Prepare a <see cref="WordprocessingDocument"/> to be used as an attachment to an AC/322 document.
         /// </summary>
         /// <param name="stream"><see cref="Stream"/> containing <see cref="WordprocessingDocument"/>.</param>
+        /// <param name="attachment">
+        /// <see cref="Ac322DocumentAttachment"/> being prepared. Used for metadata in header / footer.
+        /// </param>
         /// <returns><see cref="Stream"/> to be merged with an AC/322 document.</returns>
-        public MemoryStream Prepare(MemoryStream stream)
+        public MemoryStream Prepare(MemoryStream stream, Ac322DocumentAttachment attachment)
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
+            _ac322DocumentAttachment = attachment;
 
             ConvertContentControlsToText();
             RemoveHeadersAndFooters();
             DifferentiateStyleNames();
+
+            AddHeader();
 
             _wordprocessingDocument.Close();
 
@@ -63,7 +75,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             // Need to iterate over ToList because original enumerable will have elements removed from it.
             foreach (var structuredDocumentTag in structuredDocumentTags.ToList())
             {
-                // Get the tag contents (this is the text that is actually shown in the content control).
+                // Get the tag content elements (this is the text that is actually shown in the content control).
                 var tagContents = structuredDocumentTag
                     .Descendants()
                     .Single(descendantTag => descendantTag.LocalName == "sdtContent");
@@ -177,6 +189,90 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 // Sets the paragraph style.
                 unstyledParagraph.ParagraphProperties.ParagraphStyleId = new ParagraphStyleId { Val = styleId };
             }
+        }
+
+        /// <summary>
+        /// Adds the attachment header to the attachment.
+        /// </summary>
+        /// <remarks>Must be called after (via <see cref="RemoveHeadersAndFooters"/>).</remarks>
+        private void AddHeader()
+        {
+            // Create the new header and append each paragraph line to it.
+            var header = new Header();
+            header.Append(
+                GetHeaderParagraphClassification(),
+                GetHeaderParagraphReleasability(),
+                GetHeaderParagraphDocumentNumber());
+
+            // Create the header part in the document and assign the header to it.
+            var headerPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>();
+            headerPart.Header = header;
+
+            // Get the ID of the header part and reference it from each section in the document.
+            var headerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(headerPart);
+            foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
+            {
+                sectionProperty.Append(new HeaderReference() { Id = headerPartId });
+            }
+        }
+
+        /// <summary>
+        /// Gets the classification <see cref="Paragraph"/> line for the header.
+        /// </summary>
+        /// <returns>Classification <see cref="Paragraph"/> to be used in header.</returns>
+        private Paragraph GetHeaderParagraphClassification()
+        {
+            return new Paragraph(
+                new ParagraphProperties(
+                    new SpacingBetweenLines { After = "0" },
+                    new Justification { Val = JustificationValues.Center }),
+                new Run(
+                    new RunProperties(
+                        new FontSize { Val = "28" },
+                        new FontSizeComplexScript { Val = "28" },
+                        new Caps(),
+                        new Bold()),
+                    new Text(_ac322DocumentAttachment.AttachedRevision.Classification.Name)));
+        }
+
+        /// <summary>
+        /// Gets the releasability <see cref="Paragraph"/> line for the header.
+        /// </summary>
+        /// <returns>Releasability <see cref="Paragraph"/> to be used in header.</returns>
+        private Paragraph GetHeaderParagraphReleasability()
+        {
+            return new Paragraph(
+                new ParagraphProperties(
+                    new SpacingBetweenLines { After = "0" },
+                    new Justification { Val = JustificationValues.Center }),
+                new Run(
+                    new RunProperties(
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" }),
+                    new Text(_ac322DocumentAttachment.AttachedRevision.Releasability.Name)));
+        }
+
+        /// <summary>
+        /// Gets the document number <see cref="Paragraph"/> line for the header.
+        /// </summary>
+        /// <returns>Document number <see cref="Paragraph"/> to be used in header.</returns>
+        private Paragraph GetHeaderParagraphDocumentNumber()
+        {
+            return new Paragraph(
+                new ParagraphProperties(
+                    new SpacingBetweenLines { After = "0" },
+                    new Justification { Val = JustificationValues.Right }),
+                new Run(
+                    new RunProperties(
+                        new FontSize { Val = "20" },
+                        new FontSizeComplexScript { Val = "20" }),
+                    new Text($"Annex {_ac322DocumentAttachment.Position} to")),
+                new Run(
+                    new RunProperties(
+                        new FontSize { Val = "20" },
+                        new FontSizeComplexScript { Val = "20" }),
+                    new Break(),
+                    new Text(_ac322DocumentAttachment.Ac322Document.DocumentNumber)));
         }
     }
 }

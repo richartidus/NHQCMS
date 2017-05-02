@@ -94,7 +94,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
 
             var preparer = new WordprocessingDocumentAttachmentPreparer();
-            var preparedStream = preparer.Prepare(attachmentStream);
+            var preparedStream = preparer.Prepare(attachmentStream, attachment);
 
             return preparedStream;
         }
