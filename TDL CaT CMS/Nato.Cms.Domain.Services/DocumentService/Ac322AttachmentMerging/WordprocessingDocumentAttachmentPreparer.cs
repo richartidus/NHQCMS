@@ -51,16 +51,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// </remarks>
         private void ConvertContentControlsToText()
         {
-            var structuredDocumentTags = _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SdtBlock>();
+            // Find all sdt elements. Not using OpenXML types because there are 3 different types of sdt elements that
+            // all serailize to <w:sdt>, so find by local name instead.
+            var structuredDocumentTags = _wordprocessingDocument
+                .MainDocumentPart
+                .Document
+                .Body
+                .Descendants()
+                .Where(xmlDescendant => xmlDescendant.LocalName == "sdt");
 
-            foreach (var structuredDocumentTag in structuredDocumentTags)
+            // Need to iterate over ToList because original enumerable will have elements removed from it.
+            foreach (var structuredDocumentTag in structuredDocumentTags.ToList())
             {
-                var tagContents = structuredDocumentTag.Elements<SdtContentBlock>().Single().ToList();
+                // Get the tag contents (this is the text that is actually shown in the content control).
+                var tagContents = structuredDocumentTag
+                    .Descendants()
+                    .Single(descendantTag => descendantTag.LocalName == "sdtContent");
+
+                // Move the text out of the content control.
                 foreach (var tagContent in tagContents)
                 {
                     structuredDocumentTag.InsertBeforeSelf(tagContent.CloneNode(true));
                 }
 
+                // Delete the content control.
                 structuredDocumentTag.Remove();
             }
         }
