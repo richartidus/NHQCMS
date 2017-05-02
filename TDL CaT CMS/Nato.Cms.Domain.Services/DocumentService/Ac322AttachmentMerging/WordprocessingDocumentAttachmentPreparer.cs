@@ -34,12 +34,35 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
 
+            ConvertContentControlsToText();
             RemoveHeadersAndFooters();
             DifferentiateStyleNames();
 
             _wordprocessingDocument.Close();
 
             return stream;
+        }
+
+        /// <summary>
+        /// Replaces content controls with static text.
+        /// </summary>
+        /// <remarks>
+        /// This is required to prevent metadata from the parent AC/322 document changing fields in the attachment.
+        /// </remarks>
+        private void ConvertContentControlsToText()
+        {
+            var structuredDocumentTags = _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SdtBlock>();
+
+            foreach (var structuredDocumentTag in structuredDocumentTags)
+            {
+                var tagContents = structuredDocumentTag.Elements<SdtContentBlock>().Single().ToList();
+                foreach (var tagContent in tagContents)
+                {
+                    structuredDocumentTag.InsertBeforeSelf(tagContent.CloneNode(true));
+                }
+
+                structuredDocumentTag.Remove();
+            }
         }
 
         /// <summary>
