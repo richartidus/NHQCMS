@@ -92,7 +92,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
         public void DeleteDraft(Revision revision, User userPerformingAction)
         {
-            _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+            // Make sure the revision is in the draft state.
+            if (revision.Status != RevisionStatus.Draft)
+            {
+                throw new ModelInvalidException("Revision is not in Draft status.", nameof(Revision));
+            }
+
+            // Retrieve the revision.
+            var revisionList = _sharePointWebService.GetDraftRevisionList(revision);
+            var sharePointFile = GetDraftFileDetails(revision);
+
+            using (var transaction = _unitOfWork.GetRepository<Revision>().BeginTransaction())
+            {
+                try
+                {
+                    // Delete the draft file on SharePoint and the Revision within the database.
+                    _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+                    _sharePointFileHandler.DeleteFile(sharePointFile);
+                    transaction.Commit();
+                }
+                catch (Exception exception)
+                {
+                    // Log an error, and rollback the database transaction.
+                    _logger.LogUnhandledException(exception);
+                    transaction.Rollback();
+                }
+            }
         }
 
         /// <summary>
