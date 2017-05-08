@@ -420,7 +420,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var document = GetRepository<Document>().Get(id);
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
-            if (!permissionService.CanEditDraft(document))
+            if (!permissionService.CanDeleteDraft(document))
             {
                 throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
             }
@@ -436,7 +436,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var document = GetRepository<Document>().Get(id);
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
-            if (!permissionService.CanEditDraft(document))
+            if (!permissionService.CanDeleteDraft(document))
             {
                 throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
             }
