@@ -74,26 +74,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException(nameof(sharePointContext), $"{nameof(sharePointContext)} cannot be null.");
             }
 
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
-            }
-
-            if (logger == null)
-            {
-                throw new ArgumentNullException(nameof(logger), $"{nameof(logger)} cannot null.");
-            }
-
-            if (imsHeaderLogoFileService == null)
-            {
-                throw new ArgumentNullException(nameof(imsHeaderLogoFileService), $"{nameof(imsHeaderLogoFileService)} cannot null.");
-            }
-
-            _unitOfWork = unitOfWork;
-            _logger = logger;
+            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger), $"{nameof(logger)} cannot null.");
             _sharePointWebService = new SharePointWebService(sharePointContext);
             _sharePointFileHandler = new SharePointFileHandler(sharePointContext);
-            _imsHeaderLogoFileService = imsHeaderLogoFileService;
+            _imsHeaderLogoFileService = imsHeaderLogoFileService ?? throw new ArgumentNullException(nameof(imsHeaderLogoFileService), $"{nameof(imsHeaderLogoFileService)} cannot null.");
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, this);
