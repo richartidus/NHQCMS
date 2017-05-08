@@ -5,6 +5,7 @@ using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -22,7 +23,6 @@ using Nato.Cms.SharePoint.ContentTypes;
 using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using User = Nato.Cms.Domain.Models.User;
-using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
