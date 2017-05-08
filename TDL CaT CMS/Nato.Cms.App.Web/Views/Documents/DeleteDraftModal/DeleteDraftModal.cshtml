@@ -64,10 +64,10 @@
         $("#@formId").replaceWith(responseDetails.responseText);
     }
 
-    function onSuccessFormAjax() {
+    function onSuccessFormAjax(responseDetails) {
         /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
 
-        $('#ajaxModal').modal('hide');
+        $("#@formId").replaceWith(responseDetails);
         $('#@formId').trigger('revisionDeleted');
     }
 </script>
