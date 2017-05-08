@@ -7,11 +7,11 @@
         OnBegin = "onBeginFormAjax",
         OnSuccess = "onSuccessFormAjax",
         OnFailure = "onFailureFormAjax",
-        HttpMethod = "POST"
+        HttpMethod = "post"
     };
 }
 
-@using (Ajax.BeginForm("DeleteDraft", new { id = Model.DocumentId }, ajax, new { id = formId }))
+@using (Ajax.BeginForm("DeleteDraftForDocument", new { id = Model.DocumentId }, ajax, new { id = formId }))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.DocumentId)
@@ -49,3 +49,25 @@
         <button type="submit" class="btn btn-warning">Delete</button>
     </div>
 }
+
+<script>
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $('#ajaxModal').modal('hide');
+        $('#@formId').trigger('revisionDeleted');
+    }
+</script>
