@@ -30,6 +30,7 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -412,7 +413,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Processes a request to return a modal confirming the deletion of a <see cref="IDocument"/> draft.
         /// </summary>
-        /// <param name="id">The <see cref="IDocument"/> draft <see cref="Revision"/> to delete.</param>
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to delete.</param>
         /// <returns>A modal view for confirming the deletion of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
@@ -432,15 +433,23 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
-        public PartialViewResult DeleteDraft(int id)
+        public PartialViewResult DeleteDraftForDocument(int documentId)
         {
-            var document = GetRepository<Document>().Get(id);
+            var document = GetRepository<Document>().Get(documentId);
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
             if (!permissionService.CanDeleteDraft(document))
             {
                 throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
             }
 
+            if (document.OnlyContainsDrafts == false)
+            {
+                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
+            }
+
+            _documentRevisionService.DeleteDraft(document.Draft, GetCurrentUser());
+
+            return PartialView("Hi.cshtml");
         }
 
         /// <summary>
