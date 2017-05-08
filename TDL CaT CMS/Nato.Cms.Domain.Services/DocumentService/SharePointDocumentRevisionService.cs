@@ -22,6 +22,7 @@ using Nato.Cms.SharePoint.ContentTypes;
 using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using User = Nato.Cms.Domain.Models.User;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
