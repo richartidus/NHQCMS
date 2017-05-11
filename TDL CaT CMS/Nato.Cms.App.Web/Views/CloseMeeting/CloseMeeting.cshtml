@@ -183,6 +183,41 @@
     </div>
 }
 
+<div class="panel panel-primary">
+    <div class="panel-heading">Draft Document Migrations</div>
+    <div class="panel-body">
+        <p>
+            The following documents are currently in draft.
+            These draft documents will be migrated to the new meeting when the current meeting is closed.
+        </p>
+
+        <table class="table table-condensed table-striped sortable-table">
+            <thead>
+                <tr>
+                    <th>Current Document Number</th>
+                    <th>New Document Number</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var documentNumberChange in Model.DocumentNumberChanges)
+                {
+                    <tr>
+                        <td>@Html.ActionLink(
+                           documentNumberChange.CurrentDocumentNumber,
+                           "Document",
+                           "Documents",
+                           new { id = documentNumberChange.Id },
+                           null)</td>
+                        <td>@documentNumberChange.NewDocumentNumber</td>
+                        <td>@documentNumberChange.DocumentType</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
