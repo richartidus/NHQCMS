@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
-    public class ImstamDocumentNumberGenerator
+    public class ImstamDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Unit of work this class will use to retrieve data

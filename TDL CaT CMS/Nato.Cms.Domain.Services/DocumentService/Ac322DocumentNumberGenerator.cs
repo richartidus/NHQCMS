@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Generates AC322 document numbers
     /// </summary>
-    public class Ac322DocumentNumberGenerator
+    public class Ac322DocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Unit of work this class will use to retrieve data

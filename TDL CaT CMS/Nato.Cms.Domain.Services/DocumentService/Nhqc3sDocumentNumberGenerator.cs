@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Number generator for NHQC3S documents
     /// </summary>
-    public class Nhqc3sDocumentNumberGenerator
+    public class Nhqc3sDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Unit of work this class will use to retrieve data

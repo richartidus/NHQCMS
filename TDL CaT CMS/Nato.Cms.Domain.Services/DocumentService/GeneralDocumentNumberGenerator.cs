@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Generator for generating a number for a General Document.
     /// </summary>
-    public class GeneralDocumentNumberGenerator
+    public class GeneralDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// The <see cref="Group"/> that is used to generate the new document number.

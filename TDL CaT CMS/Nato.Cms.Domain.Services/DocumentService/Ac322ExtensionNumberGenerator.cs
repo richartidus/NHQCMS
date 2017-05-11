@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// A number generator for an Ac322 Extension document
     /// </summary>
-    public class Ac322ExtensionNumberGenerator
+    public class Ac322ExtensionNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// The abbreviation of the document type

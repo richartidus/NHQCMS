@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Generates document numbers for document types submitted to capability teams
     /// </summary>
-    public abstract class CapabilityTeamDocumentNumberGenerator
+    public abstract class CapabilityTeamDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Data store to use for queries
