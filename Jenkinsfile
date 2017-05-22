@@ -16,7 +16,7 @@ pipeline {
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
                     ]) {
-                        withSonarQubeEnv('v-sonarqube') {
+                        withSonarQubeEnv('sonarqube') {
                             bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /n:NAT001 /k:NAT001 /d:sonar.branch=$env.BRANCH_NAME /s:\"%cd%/SonarQube.Analysis.xml\""
 
                             bat "nuget.exe restore"
