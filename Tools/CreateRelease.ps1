@@ -1,10 +1,17 @@
 param([Parameter(Mandatory=$true)] [string] $NewVersion)
 
+Write-Output ""
 Write-Output "Release to create: $NewVersion"
 
+Write-Output ""
 $currentBranch = git rev-parse --symbolic-full-name --abbrev-ref HEAD
 Write-Output "Current branch to release from: $currentBranch"
 
+Write-Output ""
+Write-Output "Checking current state of local repository..."
+Write-Output (git status -uno)
+
+Write-Output ""
 $confirmation = Read-Host "Are you sure you want to create a release branch? (y/n):"
 if ($confirmation -eq 'y') {
 
