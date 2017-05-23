@@ -233,6 +233,8 @@ pipeline {
                 branch 'release/*'
             }
             steps {
+                input message: 'Deploy to Staging?'
+
                 deleteDir()
 
                 dir('CMS Installer for SharePoint') {
