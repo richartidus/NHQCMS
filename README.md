@@ -105,7 +105,7 @@ This script will create a release branch named `release\X.X.X` and commit the re
 
 Once the deployment is complete, create a snapshot of the new system state (label the snapshot `AFTER-vX.X.X` where `X.X.X` is the release version that you have deployed).
 
-Once a release has been made public, we recommend that you create a pull request to merge the release branch into `master`.
+Once a release has been made public, we recommend that you create a pull request to merge the release branch into `master` and tag the commit with the version number.
 
 ### How to perform a customer demostration
 
