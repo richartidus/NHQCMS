@@ -91,15 +91,21 @@ The staging environment can be accessed at:
 
 The Virtual Machine `NAT001-STAGE` hosted on `WATCHKEEPER` hosts the staging environment for this project.
 
-Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release creation is an automated process performed by the Jenkins CI job [NAT001-CMS-RELEASE](http://v-ci/view/NAT001/job/NAT001-CMS-RELEASE/build).
+Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release building is an automated process performed by the Jenkins CI job.
 
-Once you have generated a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
+Before generated a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
 
 Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
 
-You are now ready to deploy the new release to the staging environment. Please follow the `Upgrade Instructions` as described in `doc/GUIDE_INSTALL.md`.
+To create a release branch, first ensure that you have updated to the branch that you want to create a release from (usually from the `master` branch), have pulled any changes and have no files locally to commit and/or push. Then navigate to the `Tools` folder, open a PowerShell prompt and run the following command:
+
+`.\CreateRelease.ps1 -NewVersion X.X.X`
+
+This script will create a release branch named `release\X.X.X` and commit the required file changes to update the version number in the software package. Review the changes made and if you are happy with them, push them to the remote repository. This will trigger the Jenkins CI job to build, which at the end of the process will ask if you want to deploy it to the staging server. By telling the job to proceed, the release will be published to the staging server.
 
 Once the deployment is complete, create a snapshot of the new system state (label the snapshot `AFTER-vX.X.X` where `X.X.X` is the release version that you have deployed).
+
+Once a release has been made public, we recommend that you create a pull request to merge the release branch into `master`.
 
 ### How to perform a customer demostration
 
