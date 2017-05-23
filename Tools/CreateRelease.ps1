@@ -4,7 +4,7 @@ Write-Output ""
 Write-Output "Release to create: $NewVersion"
 
 Write-Output ""
-Write-Output "Fetching remotee updates..."
+Write-Output "Fetching remote updates..."
 Write-Output (git remote update)
 
 Write-Output ""
