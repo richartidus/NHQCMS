@@ -4,6 +4,10 @@ Write-Output ""
 Write-Output "Release to create: $NewVersion"
 
 Write-Output ""
+Write-Output "Fetching remotee updates..."
+Write-Output (git remote update)
+
+Write-Output ""
 $currentBranch = git rev-parse --symbolic-full-name --abbrev-ref HEAD
 Write-Output "Current branch to release from: $currentBranch"
 
