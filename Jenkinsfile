@@ -226,13 +226,5 @@ pipeline {
             }
         }
 
-        stage('Promotion') {
-            steps {
-                milestone 1
-                input message: 'Deploy to Staging?'
-                milestone 2
-            }
-        }
-
     }
 }
