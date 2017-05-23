@@ -6,7 +6,7 @@ The NATO Content Management System (CMS) is a ASP.NET web application that utili
 
 The following tooling/applications are required to build, run and test the project:
 
-- Visual Studio 2015 with C# 6.0, .NET Framework 4.5 with ASP.NET and IIS Express
+- Visual Studio 2017 with C# 6.0, .NET Framework 4.5 with ASP.NET and IIS Express
 - SQL Server 2016 (Provided by `DEV-MSSQL`)
 - SharePoint 2013 (Provided by `NAT001-DEV-SP`)
 
