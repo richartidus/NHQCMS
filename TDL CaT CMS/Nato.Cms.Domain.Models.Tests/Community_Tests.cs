@@ -126,8 +126,7 @@ namespace Nato.Cms.Domain.Models.Tests
             {
                 "Far Too Long",
                 "TOOOOOO LONG",
-                "Wayyyyyyyy to long.",
-                "AB"
+                "Wayyyyyyyy to long."
             };
 
             foreach (var test in invalidAbbreviations)
