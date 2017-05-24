@@ -100,7 +100,7 @@ pipeline {
         }
 
         stage('Build - DMT') {
-            agent { label 'vs2015 && net46' }
+            agent { label 'vs2017 && net46' }
             steps {
                 deleteDir()
                 checkout scm
@@ -111,10 +111,10 @@ pipeline {
                     }
 
                     withEnv([
-                        "msbuild14=${tool name: 'Visual Studio 2015', type: 'msbuild'}"
+                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
                     ]) {
                         bat "nuget.exe restore"
-                        bat "\"$msbuild14\"" +
+                        bat "\"$msbuild15\"" +
                             " DocumentMigrationTool.sln" +
                             " /p:Configuration=Release"
                     }
