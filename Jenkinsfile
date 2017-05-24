@@ -179,7 +179,7 @@ pipeline {
         }
 
         stage('Deploy - Master') {
-            agent { label 'vs2015 && net46' }
+            agent { label 'vs2017 && net46' }
             when {
                 branch 'master'
             }
@@ -228,7 +228,7 @@ pipeline {
 
 
         stage('Deploy - Staging') {
-            agent { label 'vs2015 && net46' }
+            agent { label 'vs2017 && net46' }
             when {
                 branch 'release/*'
             }
