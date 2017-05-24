@@ -58,17 +58,17 @@ pipeline {
         }
 
         stage('Build - SharePoint Solution') {
-            agent { label 'sharepoint2013 && vs2015 && net46' }
+            agent { label 'sharepoint2013 && vs2017 && net46' }
             steps {
                 deleteDir()
                 checkout scm
 
                 dir('CmsSharePointIntegration') {
                     withEnv([
-                        "msbuild14=${tool name: 'Visual Studio 2015', type: 'msbuild'}"
+                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
                     ]) {
                         bat "nuget.exe restore"
-                        bat "\"$msbuild14\"" +
+                        bat "\"$msbuild15\"" +
                             " \"NATO CMS SharePoint Integration.sln\"" +
                             " /p:BuildNumber=$env.BUILD_NUMBER;IsPackaging=True;Configuration=Release"
                     }
