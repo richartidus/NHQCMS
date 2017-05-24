@@ -37,7 +37,7 @@ Write-Output (git status -uno)
 
 # Ask user whether to continue.
 Write-Output ""
-$confirmation = Read-Host "Are you sure you want to create a release branch? (y/n):"
+$confirmation = Read-Host "Are you sure you want to create a release branch? (y/n)"
 if ($confirmation -eq 'y') {
 
 	# Create release branch.
