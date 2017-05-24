@@ -13,7 +13,7 @@ param(
 
 # Build version parameters into a version object.
 # Doing this performs validation to make sure the passed values can be used as a .NET version number (patch == build in .NET).
-$version = [Version]"$MajorVersion.$MinorVersion.$PatchVersion.*"
+$version = [Version]"$MajorVersion.$MinorVersion.$PatchVersion.0"
 $shortVersion = "$($version.Major).$($version.Minor).$($version.Build)"
 
 # Inform user of version to be created.
