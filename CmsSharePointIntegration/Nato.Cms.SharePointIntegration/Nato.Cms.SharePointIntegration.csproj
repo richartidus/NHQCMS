@@ -414,8 +414,8 @@
   <!-- ====== FEATURE VERSIONING DEFINITION ====== -->
   <!-- Defines where the versions features build task can be found. -->
   <UsingTask TaskName="VersionFeaturesTask" AssemblyFile="..\Nato.Cms.SharePointIntegration.Common\bin\$(Configuration)\Nato.Cms.SharePointIntegration.Common.dll" />
-  <!-- Defines the target that will update the feature version numbers. Will only run if the BuildNumber property is defined. -->
-  <Target Name="VersionFeaturesTarget" DependsOnTargets="CreateSharePointProjectService" Condition="'$(BuildNumber)' != ''">
+  <!-- Defines the target that will update the feature version numbers. Will only run if the VersionSuffix property is defined. -->
+  <Target Name="VersionFeaturesTarget" DependsOnTargets="CreateSharePointProjectService" Condition="'$(VersionSuffix)' != ''">
     <VersionFeaturesTask Features="@(Feature)" />
   </Target>
   <!-- ====== END FEATURE VERSIONING DEFINITION ====== -->
