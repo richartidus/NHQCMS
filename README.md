@@ -93,7 +93,7 @@ The Virtual Machine `NAT001-STAGE` hosted on `WATCHKEEPER` hosts the staging env
 
 Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release building is an automated process performed by the Jenkins CI job.
 
-Before generated a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
+Before generating a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
 
 Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
 
