@@ -58,19 +58,20 @@ pipeline {
         }
 
         stage('Build - SharePoint Solution') {
-            agent { label 'sharepoint2013 && vs2017 && net46' }
+            agent { label 'sharepoint2013 && net46' }
             steps {
                 deleteDir()
                 checkout scm
 
                 dir('CmsSharePointIntegration') {
                     withEnv([
+                        "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild15\"" +
                             " \"NATO CMS SharePoint Integration.sln\"" +
-                            " /p:BuildNumber=$env.BUILD_NUMBER;IsPackaging=True;Configuration=Release"
+                            " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;IsPackaging=True;Configuration=Release"
                     }
 
                     dir('Nato.Cms.SharePointIntegration/bin/Release') {
