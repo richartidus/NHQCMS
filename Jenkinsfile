@@ -11,7 +11,6 @@ pipeline {
                 dir('TDL CaT CMS') {
                     withEnv([
                         "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
-                        "git_branch=${bat(returnStdout: true, script: '@git rev-parse --abbrev-ref HEAD').trim()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
