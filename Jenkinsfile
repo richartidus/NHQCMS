@@ -242,7 +242,7 @@ pipeline {
 
                 unstash 'CMS Package'
                 nexusArtifactUploader nexusVersion: 'nexus3', protocol: 'https', nexusUrl: 'nexus.borwell.com', credentialsId: 'f8373769-f521-43e2-a8f9-b9720b5a44a7',
-                    repository: 'raw.nato',
+                    repository: 'raw.nat001',
                     groupId: '',
                     version: "${env.BRANCH_NAME.substring(8)}",
                     artifacts: [
