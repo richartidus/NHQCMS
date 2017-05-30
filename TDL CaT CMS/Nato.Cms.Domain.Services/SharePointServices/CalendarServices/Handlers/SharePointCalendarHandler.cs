@@ -162,8 +162,8 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         {
             listItem["Title"] = calendarEvent.Title;
             listItem["Location"] = calendarEvent.Location;
-            listItem["EventDate"] = calendarEvent.StartTime.DateTime;
-            listItem["EndDate"] = calendarEvent.EndTime.DateTime;
+            listItem["EventDate"] = new DateTimeOffset(calendarEvent.StartTime.DateTime, new TimeSpan(0)).UtcDateTime;
+            listItem["EndDate"] = new DateTimeOffset(calendarEvent.EndTime.DateTime, new TimeSpan(0)).UtcDateTime;
             listItem["Category"] = calendarEvent.EventType.ToString();
             listItem["Description"] = calendarEvent.Description;
             listItem["fAllDayEvent"] = calendarEvent.IsAllDay;
