@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var originatorsChoice = Repository.GetOriginatorsChoice();
             if (entity.Id == originatorsChoice.Id)
             {
-                throw new EntityNotFoundException($"Unable to find an unarchived {nameof(Releasability)} with the ID {id}.");
+                throw new EntityNotFoundException($"Unable to find an un-archived {nameof(Releasability)} with the ID {id}.");
             }
 
             return entity;
