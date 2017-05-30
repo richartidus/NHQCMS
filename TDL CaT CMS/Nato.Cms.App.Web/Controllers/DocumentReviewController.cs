@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.App.Web.Models.DocumentReview;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -468,7 +469,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (workflow.State != DgwmWorkflowState.iHubPublishing)
                 {
-                    var currentReviewerFromRepo = GetRepository<User>().Get(workflowFromDb.GetCurrentReviewer().Value);
+                    var currentReviewerFromRepo = workflowFromDb.GetReviewingReviewLine().Reviewer;
                     SendEmailAndNotification(
                         string.Format("Document {0} is ready for your approval", document.DocumentNumber),
                         currentReviewerFromRepo,
@@ -621,7 +622,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser();
-                    if (currentLine.ReviewerId == currentUser.Id ||
+                    if (currentLine.Reviewer.Id == currentUser.Id ||
                         (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
                     {
                         if (!DocumentCheckedOutToUser(domainModel.Workflow.Document))
@@ -779,7 +780,7 @@ namespace Nato.Cms.App.Web.Controllers
             bool editView,
             bool editAllReviewers)
         {
-            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork, GetCurrentUser());
             var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser());
             var viewModel = converter.ToViewModel(process, editView, userIsActiveReviewer);
             viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
@@ -929,13 +930,47 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a modal to retract the current reviewer.
+        /// </summary>
+        /// <param name="workflowToRetractInId">ID of the workflow to retract within.</param>
+        /// <returns>Confirmation modal to retract review.</returns>
+        [HttpGet]
+        [RequireUserCanRetractWorkflow("workflowToRetractInId")]
+        public PartialViewResult RetractReviewModal(int workflowToRetractInId)
+        {
+            var workflowToRetractIn = GetRepository<DgwmWorkflow>().Get(workflowToRetractInId);
+            return PartialView("_RetractReviewModal", new RetractReviewViewModel(workflowToRetractIn));
+        }
+
+        /// <summary>
+        /// Gets a modal to retract the current reviewer.
+        /// </summary>
+        /// <param name="viewModel">Details of the workflow to retract within.</param>
+        /// <returns>Empty OK on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireUserCanRetractWorkflow(nameof(RetractReviewViewModel.WorkflowToRetractInId))]
+        public ActionResult RetractReviewModal(RetractReviewViewModel viewModel)
+        {
+            var workflow = GetRepository<DgwmWorkflow>().Get(viewModel.WorkflowToRetractInId);
+
+            // Retract the review.
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.RetractReview();
+
+            // Save the changes and return empty OK so the client knows of success.
+            GetRepository<DgwmWorkflow>().Save(workflow);
+            return new EmptyResult();
+        }
+
+        /// <summary>
         /// Convert a view model to a domain model
         /// </summary>
         /// <param name="viewModel">View model to convert to a domain model</param>
         /// <returns>Domain model, derived from the view model provided</returns>
         private DgwmWorkflowProcess ConvertToDgwmWorkflowProcess(DgwmWorkflowProcessViewModel viewModel)
         {
-            var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
+            var converter = new DgwmWorkflowProcessConverter(UnitOfWork, GetCurrentUser());
             var domainModel = converter.ToDomainModel(viewModel);
             return domainModel;
         }
@@ -1184,7 +1219,7 @@ namespace Nato.Cms.App.Web.Controllers
             bool isCurrentReviewer = false;
             if (reviewLine != null)
             {
-                isCurrentReviewer = reviewLine.ReviewerId == GetCurrentUser().Id;
+                isCurrentReviewer = reviewLine.Reviewer.Id == GetCurrentUser().Id;
             }
 
             return isCurrentReviewer;

@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             {
                 if (reviewLine.Order > 1)
                 {
-                    var reviewLineToSwap = ReviewerLines.FirstOrDefault(l => l.Order == reviewLine.Order - 1);
+                    var reviewLineToSwap = reviewLine.GetPrevious();
                     if (reviewLineToSwap != null)
                     {
                         ExchangeOrder(reviewLine, reviewLineToSwap);
@@ -147,23 +147,19 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public int? GetOriginatorUser()
         {
             var userId = ReviewerLines.Where(line => line.ReviewerType == DgwmReviewerType.Originator)
-                .Select(originator => originator.ReviewerId)
+                .Select(originator => originator.Reviewer.Id)
                 .FirstOrDefault();
             return userId;
         }
 
         /// <summary>
-        /// Get the current reviewer
+        /// Get the <see cref="ReviewerLines"/> which is <see cref="DgwmWorkflowReviewLineState.Reviewing"/>.
         /// </summary>
-        /// <returns>User who is pending action on a document</returns>
-        public int? GetCurrentReviewer()
+        /// <returns>Line which is currently under review or null if not under review.</returns>
+        public DgwmWorkflowReviewLine GetReviewingReviewLine()
         {
-            var reviewerId = ReviewerLines
-                .Where(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
-                .Select(reviewer => reviewer.ReviewerId)
-                .FirstOrDefault();
-
-            return reviewerId;
+            return ReviewerLines.SingleOrDefault(line =>
+                line.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
         }
 
         /// <summary>

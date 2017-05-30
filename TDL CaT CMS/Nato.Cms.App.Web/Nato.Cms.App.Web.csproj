@@ -275,6 +275,7 @@
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
     <Compile Include="Filters\GroupResolver\AgendaResolver.cs" />
     <Compile Include="Filters\GroupResolver\RecordActionCommentResolver.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
@@ -315,6 +316,7 @@
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialItemViewModel.cs" />
+    <Compile Include="Models\DocumentReview\RetractReviewViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Ac322\DeleteAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
@@ -589,6 +591,7 @@
     <Content Include="Views\Report\_NewRecordSectionHeaderModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordSectionHeaderModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\Date.cshtml" />
+    <Content Include="Views\DocumentReview\_RetractReviewModal.cshtml" />
     <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModal.cshtml" />
     <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModalSuccess.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
