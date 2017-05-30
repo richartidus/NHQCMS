@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName =
                     domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
-                ReviewerID = (domainModel.ReviewerId != null) ? domainModel.ReviewerId : null,
+                ReviewerID = domainModel.Reviewer?.Id,
                 Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
                 Director = new SelectList(directorUser, "Id", "Fullname"),
                 DeputyDirector = new SelectList(deputyDirectorUser, "Id", "Fullname"),
@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private DgwmWorkflowReviewLineState GetReviewLineStateForViewModel(DgwmWorkflowReviewLine reviewLine)
         {
             var reviewLineState = reviewLine.ReviewLineState;
-            if (reviewLine.ReviewerId == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
+            if (reviewLine.Reviewer == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
                 reviewLineState = DgwmWorkflowReviewLineState.NotRequired;
             }
@@ -191,7 +191,12 @@ namespace Nato.Cms.App.Web.Models.Converters
                 reviewLine = new DgwmWorkflowReviewLine(model.ReviewerType);
             }
 
-            reviewLine.ReviewerId = model.ReviewerID;
+            if (model.ReviewerID.HasValue)
+            {
+                var reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
+                reviewLine.Reviewer = reviewer;
+            }
+
             reviewLine.Order = model.Order;
             reviewLine.ReviewerType = model.ReviewerType;
             reviewLine.ReviewLineState = model.ReviewLineState;
