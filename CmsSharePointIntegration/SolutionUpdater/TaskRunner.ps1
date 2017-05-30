@@ -1,7 +1,7 @@
 # Script begins an update of the SharePoint solution using a scheduled task.
 # This script is used by CI so the package can be deployed on a remote machine.
 
-param([string]$Username, [string]$Password, [string]$PackageUri = $null)
+param([string]$Username, [string]$Password)
 
 #############
 # FUNCTIONS #
@@ -107,16 +107,6 @@ $updateScriptName = 'UpdateSolution.ps1'
 
 $instanceGuid = [Guid]::NewGuid()
 Write-Host "Using $instanceGuid for tasks and log files."
-
-if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
-{
-    Write-Host "Skipping package download, using local package."
-}
-else
-{
-    DownloadFile -FileUri ($PackageUri + $solutionName) -OutputFilename $solutionName
-	DownloadFile -FileUri ($PackageUri + $updateScriptName) -OutputFilename $updateScriptName
-}
 
 $taskDefinition = RegisterTask -TaskName $instanceGuid -Username $Username -Password $Password
 Start-ScheduledTask -InputObject $taskDefinition
