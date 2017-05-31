@@ -118,6 +118,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     // Log an error, and rollback the database transaction.
                     _logger.LogUnhandledException(exception);
                     transaction.Rollback();
+
+                    throw;
                 }
             }
         }
