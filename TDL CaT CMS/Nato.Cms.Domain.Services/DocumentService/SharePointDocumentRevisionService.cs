@@ -101,7 +101,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // If we have a draft file, fetch the SharePoint file details associated to it.
             var sharePointFile = default(SharePointFile);
-            if (revision.DraftFile != null)
+            if (revision.DraftFile != null && DraftExists(revision))
             {
                 sharePointFile = GetDraftFileDetails(revision);
             }
