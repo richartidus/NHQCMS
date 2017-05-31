@@ -107,7 +107,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    // Delete the draft file on SharePoint and the Revision within the database.
+                    // Delete the draft file and the revision within the database.
+                    _unitOfWork.GetRepository<File>().Delete(revision.DraftFile.Id);
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
                     _sharePointFileHandler.DeleteFile(sharePointFile);
                     transaction.Commit();
