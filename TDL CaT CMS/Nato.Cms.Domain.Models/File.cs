@@ -57,10 +57,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the full file name.
         /// </summary>
-        public string FullFileName
-        {
-            get { return string.Format("{0}.{1}", Name, Type.Extension); }
-        }
+        public string FullFileName => $"{Name}.{Type.Extension}";
 
         /// <summary>
         /// Gets or sets navigation property to revision if file is a draft. DO NOT USE.
