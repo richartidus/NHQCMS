@@ -100,7 +100,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             // Retrieve the revision.
-            var revisionList = _sharePointWebService.GetDraftRevisionList(revision);
             var sharePointFile = GetDraftFileDetails(revision);
 
             using (var transaction = _unitOfWork.GetRepository<Revision>().BeginTransaction())
