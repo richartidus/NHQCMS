@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public DeleteDraftViewModel(IDocument document)
         {
             DocumentId = document.Id;
-            DocumentNumber = document.DocumentNumber;
+            DocumentNumber = document.GetUnpublishedRevision().DocumentNumberForRevision;
             IsLastDraft = document.OnlyContainsDrafts;
         }
 
