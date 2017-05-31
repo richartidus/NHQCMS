@@ -2,21 +2,13 @@
 
 namespace Nato.Cms.Domain.Models
 {
+    /// <summary>
+    /// Represent a file.
+    /// </summary>
     public class File : DataStoreEntityBase
     {
-        public static readonly DateTime MinDateTime = new DateTime(1910, 01, 01, 00, 00, 00);
-
-        private User m_author;
-
         /// <summary>
-        /// Constructor for EF
-        /// </summary>
-        protected File()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="File"/> class.
         /// </summary>
         /// <param name="name">File name</param>
         /// <param name="type">File type</param>
@@ -26,53 +18,48 @@ namespace Nato.Cms.Domain.Models
         public File(string name, FileType type, User author, DateTime? uploadedTime = null, int id = default(int))
             : base(id)
         {
-            Name = name;
-            Type = type;
+            Name = name ?? throw new ArgumentNullException(nameof(name), $"{nameof(name)} cannot null.");
+            Type = type ?? throw new ArgumentNullException(nameof(type), $"{nameof(type)} cannot null.");
+            Author = author ?? throw new ArgumentNullException(nameof(author), $"{nameof(author)} cannot null.");
 
-            // would have set default argument as utc however that is not a compiled time constant so handle that here
+            // Default to UTC now if no uploaded time provided.
             UploadedDate = uploadedTime ?? DateTime.UtcNow;
-            m_author = author;
         }
 
         /// <summary>
-        /// Type of file
+        /// Initializes a new instance of the <see cref="File"/> class.
         /// </summary>
-        public virtual FileType Type { get; set; }
+        /// <remarks>Used by Entity Framework.</remarks>
+        protected File()
+        {
+        }
 
         /// <summary>
-        /// Name of the file
+        /// Gets or sets name of the file.
         /// </summary>
         public string Name { get; set; }
 
-        public string FullFileName
-        {
-            get { return string.Format("{0}.{1}", Name, Type.Extension); }
-        }
+        /// <summary>
+        /// Gets type of file.
+        /// </summary>
+        public virtual FileType Type { get; private set; }
 
         /// <summary>
-        /// Time the file was uploaded
+        /// Gets the author of the file.
+        /// </summary>
+        public virtual User Author { get; private set; }
+
+        /// <summary>
+        /// Gets time the file was uploaded
         /// </summary>
         public DateTime UploadedDate { get; private set; }
 
         /// <summary>
-        /// Author of the file
+        /// Gets the full file name.
         /// </summary>
-        public virtual User Author
+        public string FullFileName
         {
-            get
-            {
-                return m_author;
-            }
-
-            private set
-            {
-                if (value == null)
-                {
-                    throw new ArgumentNullException("Author");
-                }
-
-                m_author = value;
-            }
+            get { return string.Format("{0}.{1}", Name, Type.Extension); }
         }
 
         /// <summary>
