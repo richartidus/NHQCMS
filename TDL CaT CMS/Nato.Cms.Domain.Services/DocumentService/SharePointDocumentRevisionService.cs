@@ -99,8 +99,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ModelInvalidException("Revision is not in Draft status.", nameof(Revision));
             }
 
-            // Retrieve the revision.
-            var sharePointFile = GetDraftFileDetails(revision);
+            // If we have a draft file, fetch the SharePoint file details associated to it.
+            var sharePointFile = default(SharePointFile);
+            if (revision.DraftFile != null)
+            {
+                sharePointFile = GetDraftFileDetails(revision);
+            }
 
             using (var transaction = _unitOfWork.GetRepository<Revision>().BeginTransaction())
             {
@@ -108,8 +112,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
 
-                    // Delete the draft file and the revision within the database.
-                    _unitOfWork.GetRepository<File>().Delete(revision.DraftFile.Id);
+                    // If we have a draft file, delete it from the database.
+                    if (revision.DraftFile != null)
+                    {
+                        _unitOfWork.GetRepository<File>().Delete(revision.DraftFile.Id);
+                    }
+
+                    // Delete the draft revision from the database.
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
                     // If we only have revision, delete the document as well.
@@ -118,8 +127,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         _unitOfWork.GetRepository<Document>().Delete(revision.Document.Id);
                     }
 
-                    // Delete the draft file from SharePoint.
-                    _sharePointFileHandler.DeleteFile(sharePointFile);
+                    // If we have a draft file, delete it from the SharePoint.
+                    if (sharePointFile != null)
+                    {
+                        _sharePointFileHandler.DeleteFile(sharePointFile);
+                    }
 
                     transaction.Commit();
                 }
