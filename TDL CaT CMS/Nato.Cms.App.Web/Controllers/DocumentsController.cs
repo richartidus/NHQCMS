@@ -449,7 +449,7 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
             }
 
-            if (document.OnlyContainsDrafts == false)
+            if (document.HasDraft == false)
             {
                 throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
             }
