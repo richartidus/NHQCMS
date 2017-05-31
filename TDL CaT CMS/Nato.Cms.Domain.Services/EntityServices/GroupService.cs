@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (activeEntity.Archived)
             {
                 throw new EntityNotFoundException(
-                    $"Unable to find an unarchived {nameof(Group)} with the ID {id}.");
+                    $"Unable to find an un-archived {nameof(Group)} with the ID {id}.");
             }
 
             return activeEntity;

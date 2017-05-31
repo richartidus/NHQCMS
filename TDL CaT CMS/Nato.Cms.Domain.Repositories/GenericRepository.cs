@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Repositories
             var entity = Get(id);
             if (includeArchive == false && entity.Archived)
             {
-                throw new EntityNotFoundException($"Unable to find an unarchived {nameof(TEntity)} with the ID {id}.");
+                throw new EntityNotFoundException($"Unable to find an un-archived {nameof(TEntity)} with the ID {id}.");
             }
 
             return entity;
