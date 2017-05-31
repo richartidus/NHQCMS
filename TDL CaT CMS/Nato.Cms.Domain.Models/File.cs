@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="author">File Author</param>
         /// <param name="uploadedTime">file upload time</param>
         /// <param name="id">Database Id</param>
-        public File(string name, FileType type, User author, DateTime? uploadedTime = null, int id = default(int))
+        public File(string name, FileType type, User author, DateTime? uploadedTime, int id)
             : base(id)
         {
             Name = name ?? throw new ArgumentNullException(nameof(name), $"{nameof(name)} cannot null.");
@@ -24,6 +24,17 @@ namespace Nato.Cms.Domain.Models
 
             // Default to UTC now if no uploaded time provided.
             UploadedDate = uploadedTime ?? DateTime.UtcNow;
+        }
+
+        /// <summary>
+         /// Initializes a new instance of the <see cref="File"/> class.
+         /// </summary>
+         /// <param name="name">File name</param>
+         /// <param name="type">File type</param>
+         /// <param name="author">File Author</param>
+        public File(string name, FileType type, User author)
+            : this(name, type, author, null, default(int))
+        {
         }
 
         /// <summary>
