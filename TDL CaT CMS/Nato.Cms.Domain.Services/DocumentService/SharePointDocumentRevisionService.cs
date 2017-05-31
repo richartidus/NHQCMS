@@ -107,10 +107,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
+                    var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
+
                     // Delete the draft file and the revision within the database.
                     _unitOfWork.GetRepository<File>().Delete(revision.DraftFile.Id);
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+
+                    // If we only have revision, delete the document as well.
+                    if (hasOnlyRevisions)
+                    {
+                        _unitOfWork.GetRepository<Document>().Delete(revision.Document.Id);
+                    }
+
+                    // Delete the draft file from SharePoint.
                     _sharePointFileHandler.DeleteFile(sharePointFile);
+
                     transaction.Commit();
                 }
                 catch (Exception exception)
