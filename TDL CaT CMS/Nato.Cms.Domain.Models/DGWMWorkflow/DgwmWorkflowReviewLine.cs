@@ -84,11 +84,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         {
             var previousReviewLine = default(DgwmWorkflowReviewLine);
 
-            if (Order == 1)
-            {
-                previousReviewLine = null;
-            }
-            else
+            if (Order != 1)
             {
                 var previousOrderNumber = Order - 1;
                 previousReviewLine = Workflow.ReviewerLines.Single(reviewLine =>
@@ -107,11 +103,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         {
             var previousReviewLine = default(DgwmWorkflowReviewLine);
 
-            if (Order == 1)
-            {
-                previousReviewLine = null;
-            }
-            else
+            if (Order != 1)
             {
                 var previousOrderNumber = Order - 1;
                 previousReviewLine = Workflow.ReviewerLines.SingleOrDefault(reviewLine =>
