@@ -36,7 +36,8 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new ScriptBundle("~/bundles/jqueryval").Include(
-                    "~/Scripts/jquery.validate*"));
+                    "~/Scripts/jquery.validate.*",
+                    "~/Scripts/jquery.validateSetDateFormat.js"));
 
             bundles.Add(
                 new ScriptBundle("~/bundles/jqueryajax").Include(

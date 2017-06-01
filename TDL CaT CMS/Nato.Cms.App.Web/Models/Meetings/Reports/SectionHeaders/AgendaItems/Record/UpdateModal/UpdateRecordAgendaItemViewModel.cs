@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Record.UpdateModal
@@ -23,6 +24,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             Id = recordAgendaItem.Id;
             Name = recordAgendaItem.Name;
             State = recordAgendaItem.State;
+            RecordSectionHeaderId = recordAgendaItem.RecordSectionHeader.Id;
         }
 
         /// <summary>
@@ -51,5 +53,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         [Required]
         [EnumDataType(typeof(AgendaItemElementState))]
         public AgendaItemElementState State { get; set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="RecordSectionHeader"/> the item belongs to.
+        /// </summary>
+        /// <remarks>Used to resolve parent header in views.</remarks>
+        public int RecordSectionHeaderId { get; }
     }
 }

@@ -176,81 +176,36 @@
 
         $(document).ready(function () {
             // Initialise AjaxPanels.
-            ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References');
-            ac322AnnexAjaxPanel = new AjaxPanel($('#ac322AnnexPanel'), 'Annexes');
-            ac322EnclosureAjaxPanel = new AjaxPanel($('#ac322EnclosurePanel'), 'Enclosures');
+            ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References', '@Url.Action("Ac322ReferencePanel", "Ac322")');
+            ac322AnnexAjaxPanel = new AjaxPanel($('#ac322AnnexPanel'), 'Annexes', '@Url.Action("Ac322AnnexPanel", "Ac322")');
+            ac322EnclosureAjaxPanel = new AjaxPanel($('#ac322EnclosurePanel'), 'Enclosures', '@Url.Action("Ac322EnclosurePanel", "Ac322")');
         });
 
         function loadAc322ReferencePanel() {
             /// <summary>Populates the Record References partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            ac322ReferenceAjaxPanel.showPanel();
-            ac322ReferenceAjaxPanel.setProcessingState();
-
             var requestData = {
                 ac322DocumentId: @Model.Id
             };
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("Ac322ReferencePanel", "Ac322")', requestData, onLoadAc322ReferencePanelAjaxSuccess);
-        }
-
-        function onLoadAc322ReferencePanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the AC/322 References panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            ac322ReferenceAjaxPanel.setPanelHtml(response);
+            ac322ReferenceAjaxPanel.loadPanel(requestData);
         }
 
         function loadAc322AnnexPanel() {
             /// <summary>Populates the Annexes partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            ac322AnnexAjaxPanel.showPanel();
-            ac322AnnexAjaxPanel.setProcessingState();
-
             var requestData = {
                 ac322DocumentId: @Model.Id
             };
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("Ac322AnnexPanel", "Ac322")', requestData, onLoadAc322AnnexPanelAjaxSuccess);
-        }
-
-        function onLoadAc322AnnexPanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the AC/322 Annxes panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            ac322AnnexAjaxPanel.setPanelHtml(response);
+            ac322AnnexAjaxPanel.loadPanel(requestData);
         }
 
         function loadAc322EnclosurePanel() {
             /// <summary>Populates the Enclosures partial panel.</summary>
 
-            // Display the panel and show a processing indicator for the user.
-            ac322EnclosureAjaxPanel.showPanel();
-            ac322EnclosureAjaxPanel.setProcessingState();
-
             var requestData = {
                 ac322DocumentId: @Model.Id
             };
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("Ac322EnclosurePanel", "Ac322")', requestData, onLoadAc322EnclosurePanelAjaxSuccess);
-        }
-
-        function onLoadAc322EnclosurePanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the AC/322 Enclosures panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            ac322EnclosureAjaxPanel.setPanelHtml(response);
+            ac322EnclosureAjaxPanel.loadPanel(requestData);
         }
     </script>
 }

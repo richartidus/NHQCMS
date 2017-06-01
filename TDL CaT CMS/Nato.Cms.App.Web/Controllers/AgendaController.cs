@@ -311,19 +311,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="AgendaAgendaItem"/> entities associated with an
         /// <see cref="AgendaSectionHeader"/>.
         /// </summary>
-        /// <param name="agendaSectionHeaderId">Data store ID of the <see cref="AgendaSectionHeader"/>.</param>
+        /// <param name="sectionHeaderId">Data store ID of the <see cref="AgendaSectionHeader"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="AgendaAgendaItem"/> for the <see cref="AgendaSectionHeader"/>.
         /// </returns>
         [HttpGet]
         [RequireInGroupWithPermission(
             Permission.MeetingsManage,
-            "agendaSectionHeaderId",
+            "sectionHeaderId",
             ResolverIdSource.AgendaSectionHeaderId)]
-        public PartialViewResult AgendaAgendaItemPanel(int agendaSectionHeaderId)
+        public PartialViewResult AgendaAgendaItemPanel(int sectionHeaderId)
         {
             var viewModel = new AgendaAgendaItemPartialViewModel(
-                _agendaSectionHeaderService.Get(agendaSectionHeaderId));
+                _agendaSectionHeaderService.Get(sectionHeaderId));
             return PartialView("_AgendaAgendaItemPanelPartial", viewModel);
         }
 
@@ -475,15 +475,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="AgendaReference"/> entities associated with a
         /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
+        /// <param name="agendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="AgendaReference"/> for the <see cref="AgendaAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaAgendaItemId)]
-        public PartialViewResult AgendaReferencePanel(int agendaAgendaItemId)
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult AgendaReferencePanel(int agendaItemId)
         {
-            var viewModel = new AgendaReferencePartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            var viewModel = new AgendaReferencePartialViewModel(_agendaAgendaItemService.Get(agendaItemId));
             return PartialView("_AgendaReferencePanelPartial", viewModel);
         }
 
@@ -627,15 +627,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="AgendaActionItem"/> entities associated with a
         /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
+        /// <param name="agendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="AgendaActionItem"/> for the <see cref="AgendaAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaAgendaItemId)]
-        public PartialViewResult AgendaActionItemPanel(int agendaAgendaItemId)
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult AgendaActionItemPanel(int agendaItemId)
         {
-            var viewModel = new AgendaActionItemPartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            var viewModel = new AgendaActionItemPartialViewModel(_agendaAgendaItemService.Get(agendaItemId));
             return PartialView("_AgendaActionItemPanelPartial", viewModel);
         }
 
@@ -720,15 +720,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the partial panel used to display <see cref="AgendaAction"/> entities associated with a
         /// <see cref="AgendaAgendaItem"/>.
         /// </summary>
-        /// <param name="agendaAgendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
+        /// <param name="agendaItemId">Data store ID of the <see cref="AgendaAgendaItem"/>.</param>
         /// <returns>
         /// Populated partial view of <see cref="AgendaAction"/> for the <see cref="AgendaAgendaItem"/>.
         /// </returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaAgendaItemId", ResolverIdSource.AgendaAgendaItemId)]
-        public PartialViewResult AgendaActionPanel(int agendaAgendaItemId)
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "agendaItemId", ResolverIdSource.AgendaAgendaItemId)]
+        public PartialViewResult AgendaActionPanel(int agendaItemId)
         {
-            var viewModel = new AgendaActionPartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
+            var viewModel = new AgendaActionPartialViewModel(_agendaAgendaItemService.Get(agendaItemId));
             return PartialView("_AgendaActionPanelPartial", viewModel);
         }
 
@@ -961,7 +961,8 @@ namespace Nato.Cms.App.Web.Controllers
                             RecordAgendaItem = recordAgendaItem,
                             Position = agendaReference.Position,
                             Revision = agendaReference.Revision,
-                            CarriedOverFrom = agendaReference
+                            CarriedOverFrom = agendaReference,
+                            MeetingRaisedAt = agendaReference.MeetingRaisedAt
                         };
                         GetRepository<RecordReference>().Save(recordReference);
                     }
@@ -976,7 +977,8 @@ namespace Nato.Cms.App.Web.Controllers
                             RecordAgendaItem = recordAgendaItem,
                             Position = agendaAction.Position,
                             Description = agendaAction.Description,
-                            CarriedOverFrom = agendaAction
+                            CarriedOverFrom = agendaAction,
+                            MeetingRaisedAt = agendaAction.MeetingRaisedAt
                         };
                         GetRepository<RecordAction>().Save(recordAction);
 
@@ -1008,7 +1010,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Description = agendaActionItem.Description,
                 Deadline = agendaActionItem.Deadline,
                 SilenceProcedure = agendaActionItem.SilenceProcedure,
-                IncludeAllActionees = agendaActionItem.IncludeAllActionees
+                IncludeAllActionees = agendaActionItem.IncludeAllActionees,
+                MeetingRaisedAt = agendaActionItem.MeetingRaisedAt
             };
 
             // Copy any explicitly included actionees if include all is false.

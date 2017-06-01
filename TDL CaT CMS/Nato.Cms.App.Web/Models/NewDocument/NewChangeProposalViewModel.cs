@@ -40,7 +40,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
         [DisplayName("NED")]
         [DataType(DataType.Date)]
-        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         public DateTime? Ned { get; set; }
 
         [DisplayName("CIR")]

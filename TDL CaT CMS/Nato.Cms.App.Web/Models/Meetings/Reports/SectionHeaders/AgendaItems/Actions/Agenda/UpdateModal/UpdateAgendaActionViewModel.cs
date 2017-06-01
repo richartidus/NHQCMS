@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal
@@ -22,6 +23,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             Id = agendaAction.Id;
             Description = agendaAction.Description;
+            AgendaAgendaItemId = agendaAction.AgendaAgendaItem.Id;
         }
 
         /// <summary>
@@ -44,5 +46,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         [Required]
         [MaxLength(BaseAction.DescriptionMaxLength, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
         public string Description { get; set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="AgendaAgendaItem"/> the action belongs to.
+        /// </summary>
+        public int AgendaAgendaItemId { get; }
     }
 }

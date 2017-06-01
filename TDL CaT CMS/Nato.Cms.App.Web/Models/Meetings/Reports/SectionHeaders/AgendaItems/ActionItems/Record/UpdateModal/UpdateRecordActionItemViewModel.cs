@@ -28,5 +28,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         [Required]
         [EnumDataType(typeof(AgendaItemElementState))]
         public AgendaItemElementState State { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="RecordAgendaItem"/> the action item is for.
+        /// </summary>
+        public int RecordAgendaItemId { get; set; }
     }
 }

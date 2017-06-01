@@ -20,17 +20,29 @@ namespace Nato.Cms.App.Web.Models.Converters
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// Gets the current <see cref="User"/> viewing the workflow status.
+        /// </summary>
+        private readonly User _currentUser;
+
+        /// <summary>
         /// Constructor for the Convert, passing in a unit of work for accessing repositories
         /// </summary>
         /// <param name="unitOfWork">Unit of work to access repositories</param>
-        public DgwmWorkflowProcessConverter(UnitOfWork unitOfWork)
+        /// <param name="currentUser">Gets the current <see cref="User"/> viewing the workflow status.</param>
+        public DgwmWorkflowProcessConverter(UnitOfWork unitOfWork, User currentUser)
         {
             if (unitOfWork == null)
             {
                 throw new ArgumentNullException("unitOfWork", "Unit of work cannot be null");
             }
 
+            if (currentUser == null)
+            {
+                throw new ArgumentNullException(nameof(currentUser));
+            }
+
             m_unitOfWork = unitOfWork;
+            _currentUser = currentUser;
         }
 
         /// <summary>
@@ -47,6 +59,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
 
+            var currentViewLine = domainModel.GetCurrentViewLine();
             var viewModel = new DgwmWorkflowProcessViewModel()
             {
                 DocumentId = domainModel.Workflow.Document.Id,
@@ -54,9 +67,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                 ReviewLines = converter.ToViewModels(domainModel.Workflow.ReviewerLines, isActiveReviewer).ToList(),
                 IsEditing = isEditing,
                 IsActiveReviewer = isActiveReviewer,
+                IsPreviousReviewer = CheckIfPreviousReviewer(domainModel),
+                ReviewingLineId = currentViewLine?.Id,
                 State = domainModel.Workflow.State
             };
-            var currentViewLine = domainModel.GetCurrentViewLine();
             viewModel.ReturnReviewers = GetReturnReviewersSelectList(viewModel.ReviewLines, currentViewLine);
 
             // Assign current review line
@@ -77,6 +91,24 @@ namespace Nato.Cms.App.Web.Models.Converters
             }
 
             return viewModel;
+        }
+
+        /// <summary>
+        /// Checks if the <see cref="User"/> viewing the workflow was the previous reviewer.
+        /// </summary>
+        /// <param name="process">Workflow being viewed.</param>
+        /// <returns>True if user was last reviewer, false otherwise.</returns>
+        private bool CheckIfPreviousReviewer(DgwmWorkflowProcess process)
+        {
+            var isPreviousReviewer = false;
+            var previousReviewLine = process.GetCurrentViewLine()?.GetPreviousExcludingNotRequired();
+
+            if (previousReviewLine != null && previousReviewLine.Reviewer.Id == _currentUser.Id)
+            {
+                isPreviousReviewer = true;
+            }
+
+            return isPreviousReviewer;
         }
 
         /// <summary>
@@ -139,7 +171,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var currentViewLine = process.GetCurrentViewLine();
             if (currentViewLine != null)
             {
-                isActive = currentViewLine.ReviewerId == user.Id;
+                isActive = currentViewLine.Reviewer?.Id == user.Id;
                 if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
                 {
                     var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()

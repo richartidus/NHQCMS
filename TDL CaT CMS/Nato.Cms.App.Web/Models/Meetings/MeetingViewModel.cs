@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// Gets or sets the meeting start date.
         /// </summary>
         [DisplayName("Start Date")]
-        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        [DataType(DataType.Date)]
         [Required]
         public DateTime Start { get; set; }
 
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// Gets or sets the meeting end date.
         /// </summary>
         [DisplayName("End Date")]
-        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
+        [DataType(DataType.Date)]
         [Required]
         public DateTime End { get; set; }
 

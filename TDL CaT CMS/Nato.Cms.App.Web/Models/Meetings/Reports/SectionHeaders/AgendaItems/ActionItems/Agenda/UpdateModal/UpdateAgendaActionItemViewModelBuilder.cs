@@ -42,6 +42,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         protected override void PopulateAdditionalProperties()
         {
             ViewModel.Id = ActionItem.Id;
+            ViewModel.AgendaAgendaItemId = ActionItem.AgendaAgendaItem.Id;
         }
     }
 }

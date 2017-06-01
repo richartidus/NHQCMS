@@ -7,7 +7,7 @@ var modalHelpers = {
         /// <param name="modal" type="Object">jQuery object of the modal to set processing on.</param>
 
         modalHelpers.setFooterVisibility(modal, false);
-        modalHelpers.setBodyHtml(modal, '<i class="fa fa-spinner fa-spin"></i> Processing...');
+        modalHelpers.setBodyHtml(modal, ajaxHelpers.getProcessingSpinner());
     },
 
     setModalComplete: function (modal, content) {

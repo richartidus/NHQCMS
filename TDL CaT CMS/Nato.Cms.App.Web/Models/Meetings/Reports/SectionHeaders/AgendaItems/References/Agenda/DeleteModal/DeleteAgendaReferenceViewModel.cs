@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References.Agenda.DeleteModal
@@ -17,6 +18,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         {
             Id = agendaReference.Id;
             DocumentNumberForRevision = agendaReference.Revision.DocumentNumberForRevision;
+            AgendaAgendaItemId = agendaReference.AgendaAgendaItem.Id;
         }
 
         /// <summary>
@@ -38,5 +40,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// </summary>
         [DisplayName("Revision")]
         public string DocumentNumberForRevision { get; private set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="AgendaAgendaItem"/> the reference belongs to.
+        /// </summary>
+        public int AgendaAgendaItemId { get; }
     }
 }

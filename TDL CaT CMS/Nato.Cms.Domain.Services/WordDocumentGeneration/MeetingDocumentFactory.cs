@@ -6,6 +6,8 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
@@ -83,6 +85,25 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 
             var standardDocument = new ActionItemWordDocument(documentName, wordDocument, styler, documentBodyWriter);
             standardDocument.WriteActionItemStatusListDocument(meeting, meetingActionItems);
+
+            return standardDocument;
+        }
+
+        /// <summary>
+        /// Create the Movement Record Word Document based on a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="movementRecord">The <see cref="MovementRecord"/> to use.</param>
+        /// <param name="withHyperlinks">Whether to include hyperlinks in the document.</param>
+        /// <returns>Movement Record Word Document.</returns>
+        public static MovementRecordWordDocument CreateMovementRecordWordDocument(MovementRecordModel movementRecord, bool withHyperlinks = false)
+        {
+            var documentName = movementRecord.DocumentTitle;
+            var wordDocument = new WordprocessingDocumentFacade();
+            var styler = new StandardDocumentStyler();
+            var documentBodyWriter = new MovementRecordDocumentBodyWriter(withHyperlinks);
+
+            var standardDocument = new MovementRecordWordDocument(documentName, wordDocument, styler, documentBodyWriter);
+            standardDocument.WriteMovementRecordDocument(movementRecord);
 
             return standardDocument;
         }

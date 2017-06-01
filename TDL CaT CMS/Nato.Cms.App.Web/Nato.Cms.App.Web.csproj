@@ -1,13 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\CommonProperties.targets" />
   <Import Project="..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" />
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>
-    </ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{3AE3988B-A593-473C-A248-174A3D4864C6}</ProjectGuid>
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
@@ -37,7 +36,6 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\Nato.Cms.App.Web.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
@@ -47,7 +45,6 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\Nato.Cms.App.Web.XML</DocumentationFile>
     <ExcludeGeneratedDebugSymbol>false</ExcludeGeneratedDebugSymbol>
   </PropertyGroup>
@@ -278,6 +275,7 @@
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
     <Compile Include="Filters\GroupResolver\AgendaResolver.cs" />
     <Compile Include="Filters\GroupResolver\RecordActionCommentResolver.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
@@ -287,7 +285,6 @@
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
-    <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
@@ -319,11 +316,13 @@
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialItemViewModel.cs" />
+    <Compile Include="Models\DocumentReview\RetractReviewViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Ac322\DeleteAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
@@ -357,8 +356,34 @@
     <Compile Include="Models\MeetingDocumentAssociation\MeetingAssociationDetailsViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModel.cs" />
     <Compile Include="Models\MeetingDocumentAssociation\PaperMeetingAssociationViewModelBuilder.cs" />
+    <Compile Include="Models\MeetingDocument\MovementRecordViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaAgendaItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaSectionHeaderPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaActionItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaActionPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Agenda\AgendaReferencePreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\MeetingDocumentViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\BaseActionItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\BaseActionPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\BaseReferencePreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IActionItemPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IReferencePreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IActionPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IAgendaItemPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\ISectionHeaderPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IReportPreviewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\IStyleableReportElement.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Base\ReportStyle.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\CommentActionItemPreviewViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingDropDownViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordActionItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordActionPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordAgendaItemPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordActionCommentPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordPreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordReferencePreviewViewModel.cs" />
+    <Compile Include="Models\MeetingDocument\Reports\Record\RecordSectionHeaderPreviewViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\RecordSectionHeaderPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderViewModel.cs" />
@@ -544,6 +569,9 @@
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\Editors\ReportEditor.js" />
+    <Content Include="Scripts\Editors\DateEditor.js" />
+    <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
@@ -562,6 +590,10 @@
     <Content Include="Views\Report\_RecordSectionHeaderPanelPartial.cshtml" />
     <Content Include="Views\Report\_NewRecordSectionHeaderModal.cshtml" />
     <Content Include="Views\Report\_UpdateRecordSectionHeaderModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Date.cshtml" />
+    <Content Include="Views\DocumentReview\_RetractReviewModal.cshtml" />
+    <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModal.cshtml" />
+    <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModalSuccess.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1039,7 +1071,6 @@
     <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
     <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
-    <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
     <Compile Include="Models\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
@@ -1098,8 +1129,6 @@
     <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
     <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
     <Compile Include="Models\ModelStateException.cs" />
-    <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
-    <Compile Include="Models\MovementRecordViewModel.cs" />
     <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
     <Compile Include="Models\MovementViewModel.cs" />
     <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
@@ -1592,8 +1621,7 @@
     <Content Include="Views\Logs\Index.cshtml" />
     <Content Include="Views\MeetingDocument\Agenda.cshtml" />
     <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
-    <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
-    <Content Include="Views\MeetingDocument\_RecordDocument.cshtml" />
+    <Content Include="Views\MeetingDocument\_ReportPreview.cshtml" />
     <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
     <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
     <Content Include="Views\Meeting\Index.cshtml" />
@@ -1764,16 +1792,6 @@
   <PropertyGroup>
     <StartupObject />
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
-    <OutputPath>bin\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <Optimize>true</Optimize>
-    <DebugType>pdbonly</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
-    <DocumentationFile>bin\Nato.Cms.App.Web.XML</DocumentationFile>
-  </PropertyGroup>
   <PropertyGroup>
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
   </PropertyGroup>
@@ -1811,16 +1829,34 @@
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
     <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props'))" />
     <Error Condition="!Exists('..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets'))" />
+    <Error Condition="!Exists('..\packages\MSBuild.Extension.Pack.1.9.0\build\net40\MSBuild.Extension.Pack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MSBuild.Extension.Pack.1.9.0\build\net40\MSBuild.Extension.Pack.targets'))" />
   </Target>
   <Import Project="..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets" Condition="Exists('..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets')" />
   <Target Name="CleanupRazorGenerator" AfterTargets="Clean">
     <!-- Remove obj folder -->
     <RemoveDir Directories="obj\CodeGen" />
   </Target>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <Target Name="SetBuildNumber" Condition="'$(VersionSuffix)' != ''">
+    <!-- TODO: Remove this target once all legacy csproj files have been converted to the dotnet SDK. -->
+
+    <!-- File(s) to set the version number in. All legacy csproj's in the CMS use this shared info file. -->
+    <ItemGroup>
+      <AssemblyInfoFiles Include="..\SharedAssemblyInfo.cs" />
+    </ItemGroup>
+
+    <!-- An extra 0 is added to AssemblyVersion because it must have 4 numeric components. AssemblyInformationalVersion contains the full SemVer number. -->
+    <AssemblyInfo
+      AssemblyInfoFiles="@(AssemblyInfoFiles)"
+      AssemblyVersion="$(VersionPrefix).0"
+      UpdateAssemblyInformationalVersion="true"
+      AssemblyInformationalVersion="$(VersionPrefix)-$(VersionSuffix)" />
   </Target>
-  <Target Name="AfterBuild">
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets. -->
+  <Target Name="BeforeBuild">
+    <CallTarget Targets="SetBuildNumber" />
+  </Target>
+  <Import Project="..\packages\MSBuild.Extension.Pack.1.9.0\build\net40\MSBuild.Extension.Pack.targets" Condition="Exists('..\packages\MSBuild.Extension.Pack.1.9.0\build\net40\MSBuild.Extension.Pack.targets')" />
+  <!-- <Target Name="AfterBuild">
   </Target> -->
 </Project>

@@ -68,14 +68,6 @@
     margin-top: 3px;
 }
 
-#meeting-document.record .actions li {
-    margin-top: 8px;
-}
-
-#meeting-document .bold {
-    font-weight: bold;
-}
-
 #meeting-document .deleted {
     color: green;
 }

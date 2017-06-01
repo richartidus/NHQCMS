@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.DGWMWorkflow
@@ -41,14 +42,14 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         }
 
         /// <summary>
+        /// Gets or sets the <see cref="DgwmWorkflow"/> this line is a part of.
+        /// </summary>
+        public virtual DgwmWorkflow Workflow { get; set; }
+
+        /// <summary>
         /// User who is currently reviewing the document
         /// </summary>
         public virtual User Reviewer { get; set; }
-
-        /// <summary>
-        /// The id of the reviewer
-        /// </summary>
-        public int? ReviewerId { get; set; }
 
         /// <summary>
         /// Boolean value indicating that the reviewer cannot be changed for the line
@@ -74,5 +75,49 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         /// Order of the Review Line in the current workflow process
         /// </summary>
         public int Order { get; set; }
+
+        /// <summary>
+        /// Gets the <see cref="DgwmWorkflowReviewLine"/> that came before this one.
+        /// </summary>
+        /// <returns>Previous review line (or null if this is the first line).</returns>
+        public DgwmWorkflowReviewLine GetPrevious()
+        {
+            var previousReviewLine = default(DgwmWorkflowReviewLine);
+
+            if (Order != 1)
+            {
+                var previousOrderNumber = Order - 1;
+                previousReviewLine = Workflow.ReviewerLines.Single(reviewLine =>
+                    reviewLine.Order == previousOrderNumber);
+            }
+
+            return previousReviewLine;
+        }
+
+        /// <summary>
+        /// Gets the <see cref="DgwmWorkflowReviewLine"/> that came before this one
+        /// (excluding any that have a state of NotRequired).
+        /// </summary>
+        /// <returns>Previous review line with a status that is not NotRequired (or null if this is the first line).</returns>
+        public DgwmWorkflowReviewLine GetPreviousExcludingNotRequired()
+        {
+            var previousReviewLine = default(DgwmWorkflowReviewLine);
+
+            if (Order != 1)
+            {
+                var previousOrderNumber = Order - 1;
+                previousReviewLine = Workflow.ReviewerLines.SingleOrDefault(reviewLine =>
+                    reviewLine.Order == previousOrderNumber);
+
+                if (previousReviewLine != null
+                    && previousReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.NotRequired)
+                {
+                    // The previous line is not required. Ignore it and get it's previous line instead.
+                    previousReviewLine = previousReviewLine.GetPreviousExcludingNotRequired();
+                }
+            }
+
+            return previousReviewLine;
+        }
     }
 }

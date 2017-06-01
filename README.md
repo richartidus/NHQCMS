@@ -6,13 +6,13 @@ The NATO Content Management System (CMS) is a ASP.NET web application that utili
 
 The following tooling/applications are required to build, run and test the project:
 
-- Visual Studio 2015 with C# 6.0, .NET Framework 4.5 with ASP.NET and IIS Express
-- SQL Server 2014 (Provided by `DEV-MSSQL14`)
+- Visual Studio 2017 with C# 6.0, .NET Framework 4.5 with ASP.NET and IIS Express
+- SQL Server 2016 (Provided by `DEV-MSSQL`)
 - SharePoint 2013 (Provided by `NAT001-DEV-SP`)
 
 ### NuGet Configuration
 
-To restore the correct packages the NuGet configuration in the development environment must use the [v-nexus](https://v-nexus/repository/nuget/) feed.
+To restore the correct packages the NuGet configuration in the development environment must use the [nexus](https://nexus.borwell.com/repository/nuget/) feed.
 This is due to Microsoft's Open XML SDK not being hosted on the normal NuGet package source. See the [GitHub repository](https://github.com/OfficeDev/Open-Xml-Sdk#how-to-install-the-nuget-package) for more details.
 The v-nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
 
@@ -31,7 +31,7 @@ Before you can build/test/run the project, you will need to configure the follow
 - Copy the file 'Private.ConnectionStrings.config.sample' to 'Private.ConnectionStrings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
   - `CMS_DB_SERVER` set to `localhost`
   - `CMS_DB_NAME` set to `CMS`
-  - `EXTRANET_DB_SERVER` set to `DEV-MSSQL14`
+  - `EXTRANET_DB_SERVER` set to `DEV-MSSQL`
 
 To use the Package Manager Console cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.
 
@@ -53,7 +53,7 @@ The project utilises the Unit Test Framework provided by .NET Framework. Visual 
 
 #### Factory Acceptance Testing (FAT)
 
-Details on how to perform the FAT are described in ~~`doc/TEST_FAT.md`~~.
+Details on how to perform the FAT are described in `doc/TEST_ACCEPTANCE.md`.
 
 The testing environment hosted on `NAT001-TEST` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
 
@@ -67,13 +67,12 @@ The testing environment can be accessed internally at:
 
 The project can be run locally using Visual Studio's built-in tooling.
 
-Details on how to use the project are described in ~~`doc/GUIDE_USER.md`~~.
-
 The master environment hosted on `NAT001-MASTER` is automatically updated by Jenkins CI with the latest version of the project that is available in the `master` branch.
 
-The master environment can be accessed internally at:
+The master environment can be accessed at:
 
-- [http://nat001-master:8080/nato/cms](http://nat001-master:8080/nato/cms)
+- Internal: [http://nat001-master:8080/nato/cms](http://nat001-master:8080/nato/cms)
+- External: [https://customers-dev.borwell.com/nato/cms](https://customers-dev.borwell.com/nato/cms)
 
 ### How to install
 
@@ -83,23 +82,30 @@ Details on how to install the project are described in `doc/GUIDE_INSTALL.md`
 
 The staging environment hosted on `NAT001-STAGE` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
 
-The staging environment can be accessed internally at:
+The staging environment can be accessed at:
 
-- [http://nat001-stage:8080/nato/cms](http://nat001-stage:8080/nato/cms)
+- Internal: [http://nat001-stage:8080/nato/cms](http://nat001-stage:8080/nato/cms)
+- External: [https://customers.borwell.com/nato/cms](https://customers.borwell.com/nato/cms)
 
 ### How to deploy to staging
 
 The Virtual Machine `NAT001-STAGE` hosted on `WATCHKEEPER` hosts the staging environment for this project.
 
-Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release creation is an automated process performed by the Jenkins CI job [NAT001-CMS-RELEASE](http://v-ci/view/NAT001/job/NAT001-CMS-RELEASE/build).
+Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release building is an automated process performed by the Jenkins CI job.
 
-Once you have generated a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
+Before generating a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
 
 Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
 
-You are now ready to deploy the new release to the staging environment. Please follow the `Upgrade Instructions` as described in `doc/GUIDE_INSTALL.md`.
+To create a release branch, first ensure that you have updated to the branch that you want to create a release from (usually from the `master` branch), have pulled any changes and have no files locally to commit and/or push. Then navigate to the `Tools` folder, open a PowerShell prompt and run the following command:
+
+`.\CreateRelease.ps1 -NewVersion X.X.X`
+
+This script will create a release branch named `release\X.X.X` and commit the required file changes to update the version number in the software package. Review the changes made and if you are happy with them, push them to the remote repository. This will trigger the Jenkins CI job to build, which at the end of the process will ask if you want to deploy it to the staging server. By telling the job to proceed, the release will be published to the staging server.
 
 Once the deployment is complete, create a snapshot of the new system state (label the snapshot `AFTER-vX.X.X` where `X.X.X` is the release version that you have deployed).
+
+Once a release has been made public, we recommend that you create a pull request to merge the release branch into `master` and tag the commit with the version number.
 
 ### How to perform a customer demostration
 
@@ -114,9 +120,9 @@ They will need to use their borwell Intranet credentials to login through our ex
 ### Project links
 
 - [SharePoint: Project Site](https://share.borwell.com/customers/nato/cms)
-- [Jira: Project Overview for Warranty Period](https://v-jira/projects/NAT001)
-- [Jira: Project Overview for 2016 Maintenance Contract](https://v-jira/projects/NAT002)
-- [Jenkins CI: Build View](http://v-ci/view/NAT001)
+- [Jira: Project Overview for Warranty Period](https://jira.borwell.com/projects/NAT001)
+- [Jira: Project Overview for 2016 Maintenance Contract](https://jira.borwell.com/projects/NAT002)
+- [Jenkins CI: Build View](https://ci.borwell.com/blue/organizations/jenkins/NAT001)
 
 ### Developer links
 

@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models
 
         public Dictionary<int, Section> Votes { get; set; }
 
-        public Dictionary<int, string> Nations { get; set; }
+        public Dictionary<int, string> VotingEntities { get; set; }
 
         /// <summary>
         /// The Sequence number for the change proposal

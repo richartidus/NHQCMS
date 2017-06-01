@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             Id = recordReference.Id;
             DocumentNumberForRevision = recordReference.Revision.DocumentNumberForRevision;
             State = recordReference.State;
+            RecordAgendaItemId = recordReference.RecordAgendaItem.Id;
         }
 
         /// <summary>
@@ -53,5 +54,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         [Required]
         [EnumDataType(typeof(AgendaItemElementState))]
         public AgendaItemElementState State { get; set; }
+
+        /// <summary>
+        /// Gets the ID of the <see cref="RecordAgendaItem"/> the reference belongs to.
+        /// </summary>
+        public int RecordAgendaItemId { get; }
     }
 }

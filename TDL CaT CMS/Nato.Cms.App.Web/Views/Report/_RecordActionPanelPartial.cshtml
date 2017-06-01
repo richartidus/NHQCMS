@@ -105,13 +105,13 @@ else
         /// <summary>Bind event handlers for the panel.</summary>
 
         $(".recordActionStatusDropdown").change(onRecordActionStatusDropdownChange);
-        $('#recordActionPanel .reorder-btn').click(onRecordActionReorderButtonClick);
+        $('#actionPanel .reorder-btn').click(onRecordActionReorderButtonClick);
     });
 
     function disableRecordActionPanelButtons() {
         /// <summary>Disables all buttons / links within the record action panel.</summary>
 
-        $('#recordActionPanel').find('a, :button, :input').attr('disabled', 'disabled');
+        $('#actionPanel').find('a, :button, :input').attr('disabled', 'disabled');
     }
 
     function onRecordActionStatusDropdownChange() {
@@ -131,7 +131,7 @@ else
         // Post the data to the server, and re-enable the dropdowns on success.
         $.post('@Url.Action("UpdateRecordActionStatus")', postData).done(function () {
             $('.recordActionStatusDropdown').removeAttr('disabled');
-            getPreview();
+            $('#reportEditor').trigger('report:reportChange');
         }).fail(function () {
             // Something went wrong with the post, show an error so the user isn't left wondering.
             alert('Update failed. The page may need to be refreshed.');
@@ -151,7 +151,7 @@ else
         // Find the re-order btn-group within the row being moved, and replace it with a processing message.
         movingActionRow
             .find('.btn-group')
-            .replaceWith('<span><i class="fa fa-spinner fa-spin"></i> Processing...</span>');
+            .replaceWith(ajaxHelpers.getProcessingSpan());
 
         // Get the row the action is being swapped with, based on the arrow that was clicked.
         var swappingActionRow;
@@ -169,7 +169,8 @@ else
 
         // Begin the request to swap the actions. Replace the panel with the content returned by the server.
         $.post("@Url.Action("SwapRecordActionPositions")", postData, function(response) {
-            $('#recordActionPanel').html(response);
+            $('#actionPanel').html(response);
+            $('#reportEditor').trigger('report:reportChange');
         });
     }
 </script>

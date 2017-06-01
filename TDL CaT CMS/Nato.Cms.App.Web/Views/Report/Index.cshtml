@@ -4,39 +4,53 @@
     ViewBag.Title = "Record of the Meeting Management";
 }
 
-@Scripts.Render("~/bundles/jqueryval")
+<div class="row-fluid">
+    <h2 class="inline-block">@ViewBag.Title</h2>
 
-<header class="clearfix">
-    <h2 class="pull-left">Record of the Meeting Management</h2>
-
-    <div class="btn-toolbar pull-right">
-        @Html.ActionLink("Download Record of Meeting", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary quickReportButtons" })
-        @Html.ActionLink("View Record of Meeting", "RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
+    <div class="pull-right btn-toolbar">
+        @Html.ActionLink("Download", "GetRecordOfMeetingDocument", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-primary" })
+        @Html.ActionLink("View", "RecordOfMeeting", "MeetingDocument", new { id = Model.MeetingId }, new { @class = "btn btn-default", target = "_blank" })
     </div>
-</header>
+</div>
 
-<hr />
-
-<div class="row">
-
+<div class="row"
+     id="reportEditor"
+     data-preview-endpoint="@Url.Action("GetRecordOfMeetingPartial", "MeetingDocument", new { id = Model.Id })"
+     data-section-header-endpoint="@Url.Action("RecordSectionHeaderPanel", new { recordId = Model.Id })"
+     data-agenda-item-endpoint="@Url.Action("RecordAgendaItemPanel")"
+     data-reference-endpoint="@Url.Action("RecordReferencePanel")"
+     data-action-endpoint="@Url.Action("RecordActionPanel")"
+     data-action-item-endpoint="@Url.Action("RecordActionItemPanel")">
     <div class="col-md-8" id="manageWindow">
-        <div id="recordSectionHeaderPanel" class="panel panel-success">
+        <p class="managing-breadcrumbs">
+            <span class="managing-section hide">
+                Section: <strong class="managing-section-name">@* Section name goes here when managing. *@</strong>
+                <a href="#" class="text-danger managing-section-close"><i class="fa fa-close"></i></a>
+            </span>
+
+            <span class="managing-agenda-item hide">
+                Agenda Item: <strong class="managing-agenda-item-name">@* Agenda Item name goes here when managing. *@</strong>
+                <a href="#" class="text-danger managing-agenda-item-close"><i class="fa fa-close"></i></a>
+            </span>
+        </p>
+
+        <div id="sectionHeaderPanel" class="panel panel-success">
             @* Populated via AJAX once DOM is ready. *@
         </div>
 
-        <div id="recordAgendaItemPanel" class="panel panel-success hide">
+        <div id="agendaItemPanel" class="panel panel-success hide">
             @* Populated via AJAX once a Section Header has been selected. *@
         </div>
 
-        <div id="recordReferencePanel" class="panel panel-success hide">
+        <div id="referencePanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
         </div>
 
-        <div id="recordActionPanel" class="panel panel-success hide">
+        <div id="actionPanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
         </div>
 
-        <div id="recordActionItemPanel" class="panel panel-success hide">
+        <div id="actionItemPanel" class="panel panel-success hide">
             @* Populated via AJAX once an Agenda Item has been selected. *@
         </div>
     </div>
@@ -46,203 +60,13 @@
     </div>
 </div>
 
-
-<!--======================================================================================-->
-<!--             Contains all the JavaScript for manipulating the DOM and AJAX            -->
-<!------------------------------------------------------------------------------------------>
-<script>
-    function getPreview() {
-        var data = {
-            id: '@Model.MeetingId'
-        };
-
-        $.get('@Url.Action("GetRecordOfMeetingPartial", "MeetingDocument")', data, function (response) {
-            $('#previewWindow').empty().append(response);
-        });
-    };
-</script>
 @section Scripts {
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
-        /// <field name="recordSectionHeaderAjaxPanel" type="Object">AjaxPanel for the Record Section Header panel.</field>
-        var recordSectionHeaderAjaxPanel;
-
-        /// <field name="recordAgendaItemAjaxPanel" type="Object">AjaxPanel for the Record Agenda Item panel.</field>
-        var recordAgendaItemAjaxPanel;
-
-        /// <field name="recordReferenceAjaxPanel" type="Object">AjaxPanel for the Record References panel.</field>
-        var recordReferenceAjaxPanel;
-
-        /// <field name="recordActionAjaxPanel" type="Object">AjaxPanel for the Record Actions panel.</field>
-        var recordActionAjaxPanel;
-
-        /// <field name="recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
-        var recordActionItemAjaxPanel;
-
         $(document).ready(function() {
-            // Initialise AjaxPanels.
-            recordSectionHeaderAjaxPanel = new AjaxPanel($('#recordSectionHeaderPanel'), 'Sections');
-            recordAgendaItemAjaxPanel = new AjaxPanel($('#recordAgendaItemPanel'), 'Agenda Items');
-            recordReferenceAjaxPanel = new AjaxPanel($('#recordReferencePanel'), 'References');
-            recordActionAjaxPanel = new AjaxPanel($('#recordActionPanel'), 'Actions');
-            recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
-
-            // Load section header panel.
-            loadRecordSectionHeaderPanel();
+            var editor = new ReportEditor($("#reportEditor"));
+            editor.initialiseEditor();
         });
-
-        function loadRecordSectionHeaderPanel() {
-            /// <summary>Populates the Record Section Header partial panel.</summary>
-
-            recordSectionHeaderAjaxPanel.setProcessingState();
-
-            var requestData = {
-                recordId: '@Model.Id'
-            }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("RecordSectionHeaderPanel")', requestData, onLoadRecordSectionHeaderPanelAjaxSuccess);
-            getPreview();
-        }
-
-        function onLoadRecordSectionHeaderPanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the Record Section Header panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            recordSectionHeaderAjaxPanel.setPanelHtml(response);
-        }
-
-        function loadRecordAgendaItemPanel(sectionHeaderId) {
-            /// <summary>Populates the Record Agenda Item partial panel.</summary>
-
-            if (sectionHeaderId !== undefined && sectionHeaderId !== null) {
-                // Display the panel and show a processing indicator for the user.
-                recordAgendaItemAjaxPanel.showPanel();
-                recordAgendaItemAjaxPanel.setProcessingState();
-
-                var requestData = {
-                    // Get the currently selected Record Section Header ID from the dropdown.
-                    recordSectionHeaderId: sectionHeaderId
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("RecordAgendaItemPanel")', requestData, onLoadRecordAgendaItemPanelAjaxSuccess);
-                getPreview();
-            } else {
-                // No Section Header is selected, so ensure the panel isn't shown.
-                recordAgendaItemAjaxPanel.hidePanel();
-            }
-        }
-
-        function onLoadRecordAgendaItemPanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the Record Agenda Item panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            recordAgendaItemAjaxPanel.setPanelHtml(response);
-        }
-
-        function loadRecordReferencePanel(agendaItemId) {
-            /// <summary>Populates the Record References partial panel.</summary>
-
-            if (agendaItemId !== undefined && agendaItemId !== null) {
-                // Display the panel and show a processing indicator for the user.
-                recordReferenceAjaxPanel.showPanel();
-                recordReferenceAjaxPanel.setProcessingState();
-
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    recordAgendaItemId: agendaItemId
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("RecordReferencePanel")', requestData, onLoadRecordReferencePanelAjaxSuccess);
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                recordReferenceAjaxPanel.hidePanel();
-            }
-        }
-
-        function onLoadRecordReferencePanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the Record References panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            recordReferenceAjaxPanel.setPanelHtml(response);
-
-            // Update the preview once the actions partial has been reloaded.
-            getPreview();
-        }
-
-        function loadRecordActionPanel(agendaItemId) {
-            /// <summary>Populates the Record Actions partial panel.</summary>
-
-            if (agendaItemId !== undefined && agendaItemId !== null) {
-                // Display the panel and show a processing indicator for the user.
-                recordActionAjaxPanel.showPanel();
-                recordActionAjaxPanel.setProcessingState();
-
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    recordAgendaItemId: agendaItemId
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("RecordActionPanel")', requestData, onLoadRecordActionPanelAjaxSuccess);
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                recordActionAjaxPanel.hidePanel();
-            }
-        }
-
-        function onLoadRecordActionPanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the Record Action panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            recordActionAjaxPanel.setPanelHtml(response);
-
-            // Update the preview once the actions partial has been reloaded.
-            getPreview();
-        }
-
-        function loadRecordActionItemPanel(agendaItemId) {
-            /// <summary>Populates the Record Action Items partial panel.</summary>
-
-            if (agendaItemId !== undefined && agendaItemId !== null) {
-                // Display the panel and show a processing indicator for the user.
-                recordActionItemAjaxPanel.showPanel();
-                recordActionItemAjaxPanel.setProcessingState();
-
-                var requestData = {
-                    // Get the currently selected Agenda Item ID from the dropdown.
-                    recordAgendaItemId: agendaItemId
-                }
-
-                // Start the AJAX request to update the panel.
-                $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
-            } else {
-                // No Agenda Item is selected, so ensure the panel isn't shown.
-                recordActionItemAjaxPanel.hidePanel();
-            }
-        }
-
-        function onLoadRecordActionItemPanelAjaxSuccess(response) {
-            /// <summary>
-            /// Callback method for when the AJAX request for the Record Action Item panel is successful.
-            /// </summary>
-            /// <param name="response" type="String">The data returned from the server.</param>
-
-            recordActionItemAjaxPanel.setPanelHtml(response);
-
-            // Update the preview once the action items partial has been reloaded.
-            getPreview();
-        }
     </script>
 }

@@ -16,9 +16,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>Valid file for use in tests.</returns>
         public static File GetValidFile(DateTime? uploadedTime = null, User user = null, int id = 1)
         {
-            var userUploaded = user == null ? UserModels.GetValidUser() : user;
+            var userUploaded = user ?? UserModels.GetValidUser();
 
-            return new File("Example File", new FileType("New File Type", "NFT", "Example Content"), user, uploadedTime, id);
+            return new File("Example File", new FileType("New File Type", "NFT", "Example Content"), userUploaded, uploadedTime, id);
         }
     }
 }

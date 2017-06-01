@@ -15,6 +15,7 @@
     @Styles.Render("~/Content/bootstrap")
     @Styles.Render("~/Content/font-awesome")
     @Styles.Render("~/Content/DataTables-Bootstrap")
+    @Styles.Render("~/Content/dateTimePicker")
     @Styles.Render("~/Content/css")
     @RenderSection("styles", false)
 
@@ -47,7 +48,7 @@
     <footer class="footer">
         <div class="container-fluid">
             @* Footer split into 3 columns for viewports larger than xs *@
-            <div class="hidden-xs col-sm-4">NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version</div>
+            <div class="hidden-xs col-sm-4">NATO CMS @System.Diagnostics.FileVersionInfo.GetVersionInfo(ViewContext.Controller.GetType().Assembly.Location).ProductVersion</div>
             <div class="hidden-xs col-sm-4 text-center">NATO UNCLASSIFIED</div>
             <div class="hidden-xs col-sm-4 text-right">
                 developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
@@ -55,7 +56,7 @@
 
             @* Single column footer for xs viewports *@
             <div class="visible-xs-block text-center">
-                NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version |
+                NATO CMS @System.Diagnostics.FileVersionInfo.GetVersionInfo(ViewContext.Controller.GetType().Assembly.Location).ProductVersion |
                 NATO UNCLASSIFIED |
                 developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
             </div>
@@ -80,6 +81,7 @@
     @Scripts.Render("~/bundles/bootstrap")
     @Scripts.Render("~/bundles/es5-shim")
     @Scripts.Render("~/bundles/jqueryajax")
+    @Scripts.Render("~/bundles/dateTimePicker")
     @Scripts.Render("~/bundles/helpers")
     @Scripts.Render("~/bundles/editors")
     @Scripts.Render("~/bundles/notifications")

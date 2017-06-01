@@ -1,38 +1,42 @@
 ﻿@using Nato.Cms.Domain.Models
-@model Nato.Cms.App.Web.Models.MovementRecordViewModel
+@model Nato.Cms.App.Web.Models.MeetingDocument.MovementRecordViewModel
 
-Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
+@helper WriteSectionStyleClasses(string section)
+{
+    var cssClasses = " bold";
+    if (section == "B")
+    {
+        cssClasses += " red";
+    }
+    else if (section == "F")
+    {
+        cssClasses += " green";
+    }
 
-<div class="pull-right">
-    @Html.ActionLink("Download As Word Document", "MovementRecordWordDocument", "MovementRecord", new { id = Model.CurrentMeetingId }, new { @class = "btn btn-primary" })
+    @cssClasses
+}
+
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.AvailableMeetings)
+    </div>
+
+    <div class="pull-right">
+        @Html.ActionLink("Download As Word Document", "MovementRecordWordDocument", "MovementRecord", new { id = Model.MeetingId }, new { @class = "btn btn-primary" })
+    </div>
 </div>
-
-<script>
-    (function() {
-        var currentMeetingId = '@Model.CurrentMeetingId';
-
-        $('#currentMeeting').on("change", function() {
-            var selectedMeeting = $('#currentMeeting :selected').val();
-            window.location.href = '@Url.Action("MovementRecord", "MovementRecord", new { ID = string.Empty })' + "/" + selectedMeeting;
-        });
-
-        $(document).ready(function() {
-            $('#currentMeeting').val(currentMeetingId);
-        });
-    }());
-</script>
 
 <hr/>
 
-<h2>@Model.DocumentTitle</h2>
+<h2>@Model.MovementRecord.DocumentTitle</h2>
 
 <table class="table table-bordered">
     <thead>
     <tr class="active">
-        <th class="col-md-2">CP No</th>
+        <th class="col-md-2">Change Proposal Number</th>
         <th class="col-md-1">Section At Last Meeting</th>
         <th class="col-md-1">Last Action</th>
-        <th class="col-md-3">CP Title</th>
+        <th class="col-md-3">Change Proposal Title</th>
         <th class="col-md-1">Online Voting Status</th>
         <th class="col-md-3">Comment Sheets</th>
         <th class="col-md-1">Last Movement In Meeting Period</th>
@@ -40,139 +44,140 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
     </thead>
 </table>
 
-<h2>Single-Document Change Proposals</h2>
-@foreach (var configurationItem in Model.SingleDocumentChangeProposals.Select(cp => cp.ChangeProposal.ConfigurationItem).Distinct().OrderBy(ci => ci.CiOrder).ToList())
+<h3>Single Link (SL) Change Proposals</h3>
+@foreach (var singleLink in Model.MovementRecord.SingleLinks
+    .OrderBy(singleLink => singleLink.ConfigurationItem.CiOrder))
 {
-    <h3>@configurationItem.Name</h3>
+    <h4>@singleLink.ConfigurationItem.Name</h4>
     <table class="table table-bordered vertical-center">
         <tbody>
-        @foreach (var changeProposal in Model.SingleDocumentChangeProposals.Where(cp => cp.ChangeProposal.ConfigurationItem.Id == configurationItem.Id))
-        {
-            <tr>
-                @{ Revision cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
-                <td class="col-md-2 ">
-                    @if (cpRevision.Meeting.Id == Model.Meeting.Id)
-                    {
-                        <strong>
-                            @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
-                        </strong>
-                    }
-                    else
-                    {
-                        @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
-                    }
-                </td>
-                <td class="col-md-1 text-center active">@changeProposal.SectionAtLastMeeting</td>
-                <td class="col-md-1 text-center">@changeProposal.LastAction</td>
-                <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
-                <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
-                <td class="col-md-3">
-                    @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs => cs.GetLatestPublishedRevision() != null).OrderBy(cs => cs.GetLatestPublishedRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
-                    {
-                        Revision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
-                        if (commentRevision != null && commentRevision.DocumentNumberForRevision != string.Empty)
-                        {
-                            if (commentRevision.Meeting.Id == Model.Meeting.Id)
-                            {
-                                <strong>
-                                    @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.Id }, null)
-                                </strong>
-                            }
-                            else
-                            {
-                                @Html.ActionLink(commentRevision.DocumentNumberForRevision, "Document", "Documents", new { id = commentSheet.Id }, null)
-                            }
-                        }
-
-                        <br/>
-                    }
-                </td>
-                <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
-            </tr>
-        }
-        </tbody>
-    </table>
-}
-
-<h2>Multi-Document Change Proposals</h2>
-@foreach (var mdGroup in Model.MultiDocumentGroups.OrderBy(md => md.MultiDocumentGroup.Number).ToList())
-{
-    <h3>
-        <span>MD</span>@mdGroup.MultiDocumentGroup.Number</h3>
-    <table class="table table-bordered vertical-center">
-        <tbody>
-        @{ bool firstRow = true; }
-        @foreach (var changeProposal in mdGroup.ChangeProposals.OrderBy(cp => cp.ChangeProposal.ConfigurationItem.CiOrder).ToList())
-        {
-            <tr>
-                <td class="col-md-2">
-                    @{ var cpRevision = changeProposal.ChangeProposal.GetLatestRevisionAvailableAtMeeting(Model.Meeting); }
-                    @if (cpRevision.Meeting.Id == Model.Meeting.Id)
-                    {
-                        <strong>
-                            @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
-                        </strong>
-                    }
-                    else
-                    {
-                        @Html.ActionLink(cpRevision.DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.ChangeProposal.Id }, null)
-                    }
-                </td>
-                <td class="col-md-1 text-center active">
-                    @changeProposal.SectionAtLastMeeting
-                </td>
-                <td class="col-md-1 text-center">
-                    @changeProposal.LastAction
-                </td>
-                @if (firstRow)
+            @foreach (var record in singleLink.ChangeProposals
+                .OrderBy(record => record.ChangeProposal.Number))
+            {
+                var cpCssClasses = "";
+                if (record.ChangeProposalRevision.Meeting.Id == Model.Meeting.Id)
                 {
-                    <td class="col-md-3" rowspan="@mdGroup.ChangeProposals.Count">
-                        @changeProposal.ChangeProposal.Title
-                    </td>
+                    cpCssClasses += " bold";
                 }
-                <td class="col-md-1 text-center active">
-                    @changeProposal.OnlineVotingStatus
-                </td>
 
-                @if (firstRow)
-                {
-                    <td class="col-md-3" rowspan="@mdGroup.ChangeProposals.Count">
-                        @{ firstRow = false; }
-
-                        @{
-                            var commentSheets = mdGroup.MultiDocumentGroup.CommentSheets.ToList();
-                            foreach (var cp in mdGroup.ChangeProposals)
-                            {
-                                commentSheets.AddRange(cp.ChangeProposal.CommentSheets);
-                            }
-                        }
-
-                        @foreach (var commentSheet in commentSheets.Where(cs => cs.GetLatestPublishedRevision() != null).OrderBy(cs => cs.GetLatestPublishedRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
+                <tr>
+                    <td class="col-md-2 ">
+                        @Html.ActionLink(record.ChangeProposalRevision.DocumentNumberForRevision, "Document", "Documents", new { id = record.ChangeProposal.Id }, new { @class = cpCssClasses })
+                    </td>
+                    <td class="col-md-1 text-center active">
+                        @record.SectionAtLastMeeting
+                    </td>
+                    <td class="col-md-1 text-center">
+                        @record.LastActionDate
+                    </td>
+                    <td class="col-md-3">
+                        @record.ChangeProposal.Title
+                    </td>
+                    <td class="col-md-1 text-center active @WriteSectionStyleClasses(record.OnlineVotingStatus)">
+                        @record.OnlineVotingStatus
+                    </td>
+                    <td class="col-md-3">
+                        @foreach (var commentSheetRevision in record.CommentSheetsRevision(Model.Meeting)
+                            .OrderBy(commentSheetRevision => commentSheetRevision.Meeting.End)
+                            .ThenBy(commentSheetRevision => commentSheetRevision.Document.Originator.Name))
                         {
-                            var commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
-                            if (commentRevision != null)
+                            var csCssClasses = "";
+                            if (commentSheetRevision.Meeting.Id == Model.Meeting.Id)
                             {
-                                if (commentRevision.Meeting.Id == Model.Meeting.Id)
-                                {
-                                    <strong>
-                                        @Html.ActionLink(commentSheet.DocumentNumber, "Document", "Documents", new { id = commentSheet.Id }, null)
-                                    </strong>
-                                }
-                                else
-                                {
-                                    @Html.ActionLink(commentSheet.DocumentNumber, "Document", "Documents", new { id = commentSheet.Id }, null)
-                                }
+                                csCssClasses += " bold";
                             }
 
+                            @Html.ActionLink(commentSheetRevision.DocumentNumberForRevision, "Document", "Documents", new { id = commentSheetRevision.Document.Id }, new { @class = csCssClasses })
                             <br/>
                         }
-
                     </td>
-                }
-
-                <td class="col-md-1 text-center active">@changeProposal.LastMovementInMeetingPeriod</td>
-            </tr>
-        }
+                    <td class="col-md-1 text-center active @WriteSectionStyleClasses(record.LastMovementInMeeting)">
+                        @record.LastMovementInMeeting
+                    </td>
+                </tr>
+            }
         </tbody>
     </table>
 }
+
+<h3>Multi Link (ML) Change Proposals</h3>
+@foreach (var multiLink in Model.MovementRecord.MultiLinks
+    .OrderBy(multiLink => multiLink.MultiDocumentGroup.Number))
+{
+    bool firstRow = true;
+
+    <h4><span>MD</span>@multiLink.MultiDocumentGroup.Number</h4>
+    <table class="table table-bordered vertical-center">
+        <tbody>
+            @foreach (var record in multiLink.ChangeProposals
+                .OrderBy(record => record.ChangeProposal.Number))
+            {
+                var cpCssClasses = "";
+                if (record.ChangeProposalRevision.Meeting.Id == Model.Meeting.Id)
+                {
+                    cpCssClasses += " bold";
+                }
+
+                <tr>
+                    <td class="col-md-2">
+                        @Html.ActionLink(record.ChangeProposalRevision.DocumentNumberForRevision, "Document", "Documents", new { id = record.ChangeProposal.Id }, new { @class = cpCssClasses })
+                    </td>
+                    <td class="col-md-1 text-center active">
+                        @record.SectionAtLastMeeting
+                    </td>
+                    <td class="col-md-1 text-center">
+                        @record.LastActionDate
+                    </td>
+
+                    @if (firstRow)
+                    {
+                        <td class="col-md-3" rowspan="@multiLink.ChangeProposals.Count">
+                            @record.ChangeProposal.Title
+                        </td>
+                    }
+
+                    <td class="col-md-1 text-center active @WriteSectionStyleClasses(record.OnlineVotingStatus)">
+                        @record.OnlineVotingStatus
+                    </td>
+
+                    @if (firstRow)
+                    {
+                        <td class="col-md-3" rowspan="@multiLink.ChangeProposals.Count">
+                            @foreach (var commentSheetRevision in multiLink.CommentSheetsRevision(Model.Meeting)
+                                .OrderBy(commentSheetRevision => commentSheetRevision.Meeting.End)
+                                .ThenBy(commentSheetRevision => commentSheetRevision.Document.Originator.Name).ToList())
+                            {
+                                var csCssClasses = "";
+                                if (commentSheetRevision.Meeting.Id == Model.Meeting.Id)
+                                {
+                                    csCssClasses += " bold";
+                                }
+
+                                @Html.ActionLink(commentSheetRevision.DocumentNumberForRevision, "Document", "Documents", new { id = commentSheetRevision.Document.Id }, new { @class = csCssClasses })
+                                <br/>
+                            }
+                        </td>
+                    }
+
+                    <td class="col-md-1 text-center active @WriteSectionStyleClasses(record.LastMovementInMeeting)">
+                        @record.LastMovementInMeeting
+                    </td>
+                </tr>
+
+                firstRow = false;
+            }
+        </tbody>
+    </table>
+}
+
+<script>
+    (function () {
+        $(document).ready(function () {
+            $("#MeetingId").change(function () {
+                var url = '@Url.Action("MovementRecord", "MovementRecord", new { id = string.Empty })' + "/" + $("#MeetingId").val();
+                window.location.href = url;
+            });
+        });
+
+    }());
+</script>

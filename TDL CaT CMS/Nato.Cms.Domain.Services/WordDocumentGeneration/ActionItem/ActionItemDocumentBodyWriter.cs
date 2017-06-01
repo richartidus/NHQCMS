@@ -4,12 +4,12 @@ using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
-using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.Archiving;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
             // Determine what meetings have open action items.
             var meetingsWithOpenActionItems = meetingActionItems
-                .Select(actionItem => actionItem.GetMeetingRaisedAt())
+                .Select(actionItem => actionItem.MeetingRaisedAt)
                 .Distinct()
                 .OrderBy(actionItemMeeting => actionItemMeeting.End);
 
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
                 // For each open action item...
                 foreach (var actionItem in meetingActionItems
-                    .Where(actionItem => actionItem.GetMeetingRaisedAt().Id == actionItemMeeting.Id)
+                    .Where(actionItem => actionItem.MeetingRaisedAt.Id == actionItemMeeting.Id)
                     .OrderBy(actionItem => actionItem.Number))
                 {
                     var actionItemRow = new TableRow();
