@@ -54,6 +54,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// The Title of the new working paper.
         /// </summary>
         [Required]
+        [MaxLength(100)]
         public string Title
         {
             get { return m_title; }
