@@ -1,59 +1,90 @@
-﻿@using Nato.Cms.App.Web.Models
-@model Nato.Cms.App.Web.Models.VotingResultsViewModel
+﻿@model Nato.Cms.App.Web.Models.VotingResultsViewModel
 
 @{
-    ViewBag.Title = string.Format("{0} Voting Information", Model.GroupName);
+    ViewBag.Title = $"{Model.GroupName} Voting Information";
 }
 
-<h2>@ViewBag.Title</h2>
-
-<div class="row-fluid">
-    @Html.LabelFor(m => m.Periods)
-    <select id="periods">
-        @foreach (VotingPeriodViewModel period in Model.Periods)
-        {
-            <option id="@period.Id">@period.MeetingNumber (@period.VotingPeriodStartDate.ToString("d") - @period.VotingPeriodEndDate.ToString("d"))</option>
-        }
-    </select>
-    <div id="results">
-        @{
-            Html.RenderPartial("DisplayTemplates/_VotingResultsTablePartial", Model.Results);
-        }
+<div class="clearfix">
+    <div id="meeting" class="pull-left">
+        Meeting Archive: @Html.DropDownListFor(model => model.VotingPeriodId, Model.AvailableVotingPeriods)
     </div>
 </div>
-<div>
-    @{ Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial"); }
-</div>
-<script type="text/javascript">
-    $(document).ready(function() {
-        $('#periods').change(function() {
-            LoadVotingInformation();
-        });
 
-        LoadVotingInformation();
+<hr />
 
-    });
+<h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
 
+<div id="results">
+    @if (Model.Results.Any())
+    {
+        <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center">
+            <thead>
+                <tr>
+                    <th>Change Proposal</th>
+                    <th>@Html.DisplayNameFor(m => m.Results.First().SectionName)</th>
 
-    function LoadVotingInformation() {
-        $('#waitingModalTrigger').click();
-        var postData = {
-            periodId: $('#periods option:selected').attr("id")
-        };
-        if (postData.periodId != null) {
-
-
-            $.ajax({
-                url: '@Url.Action("VotingResultsCollector")',
-                type: 'POST',
-                datatype: 'json',
-                data: postData,
-                success: function(returnData) {
-                    $('#results').html(returnData);
-                    $('#waitingModalTrigger').click();
+                    @foreach (KeyValuePair<int, string> votingEntity in Model.Results.First().VotingEntities)
+                    {
+                        <th class="dt-no-sort">@votingEntity.Value</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    foreach (var model in Model.Results)
+                    {
+                        <tr>
+                            <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
+                            <td>@Html.DisplayFor(m => model.SectionName)</td>
+                            @foreach (KeyValuePair<int, string> votingEntity in model.VotingEntities)
+                            {
+                                if (model.Votes.ContainsKey(votingEntity.Key))
+                                {
+                                    <td>@Html.DisplayFor(m => model.Votes[votingEntity.Key].Name)</td>
+                                }
+                                else
+                                {
+                                    <td>-</td>
+                                }
+                            }
+                        </tr>
+                    }
                 }
-            });
-        }
+            </tbody>
+        </table>
     }
+    else
+    {
+        <div class="alert alert-warning" role="alert">
+            <strong>There are no voting results for the selected meeting.</strong>
+        </div>
+    }
+</div>
 
-</script>
+@section Scripts
+{
+    @Scripts.Render("~/bundles/DataTables-Basic")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#VotingPeriodId").change(function () {
+                var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })' + "&periodId=" + $("#VotingPeriodId").val();
+                window.location.href = url;
+            });
+
+            $.fn.dataTable.moment("DD/MM/YYYY");
+            $('#votingResultsTable').DataTable({
+                columnDefs: [
+                    { "targets": "dt-no-sort", "orderable": false }
+                ],
+                fixedColumns: {
+                    leftColumns: 2
+                },
+                order: [],
+                paging: false,
+                scrollY: 'calc(100vh - 370px)',
+                scrollX: true
+            });
+        });
+    </script>
+}
