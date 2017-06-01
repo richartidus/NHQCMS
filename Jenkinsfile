@@ -11,7 +11,6 @@ pipeline {
                 dir('TDL CaT CMS') {
                     withEnv([
                         "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
-                        "git_branch=${bat(returnStdout: true, script: '@git rev-parse --abbrev-ref HEAD').trim()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
@@ -176,6 +175,9 @@ pipeline {
                 }
 
                 archive '**'
+
+                sh 'zip -r CMS_Package.zip *'
+                stash name: 'CMS Package', includes: 'CMS_Package.zip'
             }
         }
 
@@ -237,6 +239,15 @@ pipeline {
                 input message: 'Deploy to Staging?'
 
                 deleteDir()
+
+                unstash 'CMS Package'
+                nexusArtifactUploader nexusVersion: 'nexus3', protocol: 'https', nexusUrl: 'nexus.borwell.com', credentialsId: 'f8373769-f521-43e2-a8f9-b9720b5a44a7',
+                    repository: 'raw.nat001',
+                    groupId: '',
+                    version: "${env.BRANCH_NAME.substring(8)}",
+                    artifacts: [
+                        [ artifactId: 'nato-cms-package', type: 'zip', file: 'CMS_Package.zip' ]
+                    ]
 
                 dir('CMS Installer for SharePoint') {
                     unstash 'SharePointSolution-Files'
