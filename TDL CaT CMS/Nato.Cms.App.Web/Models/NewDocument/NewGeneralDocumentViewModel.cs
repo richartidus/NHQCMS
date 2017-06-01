@@ -14,7 +14,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         public NewGeneralDocumentViewModel()
         {
-            DateOfDocument = DateTimeOffset.Now.Date;
         }
 
         /// <summary>
@@ -22,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [Required]
         [Display(Name = "Date of Document")]
-        public DateTimeOffset DateOfDocument { get; set; }
+        public DateTimeOffset? DateOfDocument { get; set; }
 
         /// <summary>
         /// Gets or sets the document number that has been entered by the user,
