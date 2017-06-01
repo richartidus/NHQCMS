@@ -14,6 +14,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -29,6 +30,7 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -406,6 +408,55 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Processes a request to return a modal confirming the deletion of a <see cref="IDocument"/> draft.
+        /// </summary>
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to delete.</param>
+        /// <returns>A modal view for confirming the deletion of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
+        public PartialViewResult DeleteDraftModal(int id)
+        {
+            var document = GetRepository<Document>().Get(id);
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+            if (!permissionService.CanDeleteDraft(document))
+            {
+                throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
+            }
+
+            var viewModel = new DeleteDraftViewModel(document);
+            return PartialView("DeleteDraftModal/DeleteDraftModal", viewModel);
+        }
+
+        /// <summary>
+        /// Process a request to delete a draft <see cref="Revision"/> for a <see cref="IDocument"/>.
+        /// </summary>
+        /// <param name="documentId">The Id of the <see cref="IDocument"/> to delete a draft <see cref="Revision"/> for.</param>
+        /// <returns>Success or error result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
+        public PartialViewResult DeleteDraftForDocument(int documentId)
+        {
+            var document = GetRepository<Document>().Get(documentId);
+            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess", document.Group.Id);
+
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+            if (!permissionService.CanDeleteDraft(document))
+            {
+                throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
+            }
+
+            if (document.HasDraft == false)
+            {
+                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
+            }
+
+            _documentRevisionService.DeleteDraft(document.Draft, GetCurrentUser());
+
+            return returnResult;
         }
 
         /// <summary>

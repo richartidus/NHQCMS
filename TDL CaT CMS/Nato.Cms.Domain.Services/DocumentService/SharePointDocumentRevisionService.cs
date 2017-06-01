@@ -5,6 +5,7 @@ using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -74,29 +75,75 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException(nameof(sharePointContext), $"{nameof(sharePointContext)} cannot be null.");
             }
 
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
-            }
-
-            if (logger == null)
-            {
-                throw new ArgumentNullException(nameof(logger), $"{nameof(logger)} cannot null.");
-            }
-
-            if (imsHeaderLogoFileService == null)
-            {
-                throw new ArgumentNullException(nameof(imsHeaderLogoFileService), $"{nameof(imsHeaderLogoFileService)} cannot null.");
-            }
-
-            _unitOfWork = unitOfWork;
-            _logger = logger;
+            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger), $"{nameof(logger)} cannot null.");
             _sharePointWebService = new SharePointWebService(sharePointContext);
             _sharePointFileHandler = new SharePointFileHandler(sharePointContext);
-            _imsHeaderLogoFileService = imsHeaderLogoFileService;
+            _imsHeaderLogoFileService = imsHeaderLogoFileService ?? throw new ArgumentNullException(nameof(imsHeaderLogoFileService), $"{nameof(imsHeaderLogoFileService)} cannot null.");
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, this);
+        }
+
+        /// <summary>
+        /// Delete the provided draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
+        public void DeleteDraft(Revision revision, User userPerformingAction)
+        {
+            // Make sure the revision is in the draft state.
+            if (revision.Status != RevisionStatus.Draft)
+            {
+                throw new ModelInvalidException("Revision is not in Draft status.", nameof(Revision));
+            }
+
+            // If we have a draft file, fetch the SharePoint file details associated to it.
+            var sharePointFile = default(SharePointFile);
+            if (revision.DraftFile != null && DraftExists(revision))
+            {
+                sharePointFile = GetDraftFileDetails(revision);
+            }
+
+            using (var transaction = _unitOfWork.GetRepository<Revision>().BeginTransaction())
+            {
+                try
+                {
+                    var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
+
+                    // If we have a draft file, delete it from the database.
+                    if (revision.DraftFile != null)
+                    {
+                        _unitOfWork.GetRepository<File>().Delete(revision.DraftFile.Id);
+                    }
+
+                    // Delete the draft revision from the database.
+                    _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+
+                    // If we only have revision, delete the document as well.
+                    if (hasOnlyRevisions)
+                    {
+                        _unitOfWork.GetRepository<Document>().Delete(revision.Document.Id);
+                    }
+
+                    // If we have a draft file, delete it from the SharePoint.
+                    if (sharePointFile != null)
+                    {
+                        _sharePointFileHandler.DeleteFile(sharePointFile);
+                    }
+
+                    transaction.Commit();
+                }
+                catch (Exception exception)
+                {
+                    // Log an error, and rollback the database transaction.
+                    _logger.LogUnhandledException(exception);
+                    transaction.Rollback();
+
+                    throw;
+                }
+            }
         }
 
         /// <summary>

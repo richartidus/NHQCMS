@@ -187,6 +187,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.View);
             }
 
+            if (_documentPermissionService.CanDeleteDraft(Document) && !SharePointDraftIsCheckedOut())
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
+            }
+
             return buttonsToShow;
         }
 
@@ -333,6 +338,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     break;
                 case DocumentDraftButtons.View:
                     buttonPermission = Document.ViewDraftPermission;
+                    break;
+                case DocumentDraftButtons.Delete:
+                    buttonPermission = Document.CheckOutInDraftPermission;
                     break;
                 default:
                     throw new ArgumentException("Draft button permission not implemented.");
