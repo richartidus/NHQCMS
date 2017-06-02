@@ -10,13 +10,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewGeneralDocumentViewModel : NewCapabilityTeamDocumentViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NewGeneralDocumentViewModel"/> class.
-        /// </summary>
-        public NewGeneralDocumentViewModel()
-        {
-        }
-
-        /// <summary>
         /// Gets or sets the date that the document was created.
         /// </summary>
         [Required]
