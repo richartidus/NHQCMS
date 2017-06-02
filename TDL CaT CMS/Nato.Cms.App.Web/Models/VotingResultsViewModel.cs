@@ -39,6 +39,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the <see cref="VoteResultsViewModel"/>.
         /// </summary>
-        public List<VoteResultsViewModel> Results { get; set; } = new List<VoteResultsViewModel>();
+        public ICollection<VoteResultsViewModel> Results { get; set; } = new List<VoteResultsViewModel>();
     }
 }
