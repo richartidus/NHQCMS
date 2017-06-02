@@ -1694,7 +1694,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
-    <Content Include="Views\Shared\DisplayTemplates\_VotingResultsTablePartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />

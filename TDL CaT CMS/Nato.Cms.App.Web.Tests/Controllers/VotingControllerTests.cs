@@ -106,14 +106,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.AreEqual("VotingPeriodDocumentsIndex", view.ViewName);
         }
 
-        [TestMethod]
-        public void VotingResultsTest()
-        {
-            var view = _controller.VotingResults(1) as ViewResult;
-            Assert.IsNotNull(view);
-            Assert.AreEqual("VotingResults", view.ViewName);
-        }
-
         /// <summary>
         /// Tests providing a group ID that does not exist to the controller
         /// Expected behavior is that a HTTP Not Found error is shown
@@ -132,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new VotingController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object);
-            var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
+            var httpResult = controller.VotingResults(4000, 1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpResult.StatusCode);
