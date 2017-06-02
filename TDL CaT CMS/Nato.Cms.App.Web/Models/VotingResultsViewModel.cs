@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// Gets or sets selected <see cref="VotingPeriod"/> identifer.
+        /// Gets or sets selected <see cref="VotingPeriod"/> identifier.
         /// </summary>
         public int VotingPeriodId { get; set; }
 
