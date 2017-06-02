@@ -174,6 +174,8 @@ pipeline {
                     unstash 'Documentation-Files'
                 }
 
+                writeFile file: 'build.log', text: currentBuild.rawBuild.log
+
                 archive '**'
 
                 sh 'zip -r CMS_Package.zip *'
