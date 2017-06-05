@@ -106,19 +106,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds custodians to the view bag
-        /// </summary>
-        private void AddAvailableCustodiansToViewBag()
-        {
-            var custodians =
-                GetRepository<DocumentOwner>()
-                    .Get()
-                    .OrderByDescending(custodian => custodian.GetType().ToString())
-                    .ThenBy(custodian => custodian.Name);
-            ViewBag.Custodians = custodians;
-        }
-
-        /// <summary>
         /// Converts a view model into a domain model
         /// </summary>
         /// <param name="model">Model to convert</param>
@@ -202,6 +189,19 @@ namespace Nato.Cms.App.Web.Controllers
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ConfigurationItemViewModel model)
         {
             return RedirectToAction("Index", new { id = model.GroupId });
+        }
+
+        /// <summary>
+        /// Adds custodians to the view bag
+        /// </summary>
+        private void AddAvailableCustodiansToViewBag()
+        {
+            var custodians =
+                GetRepository<DocumentOwner>()
+                    .Get()
+                    .OrderByDescending(custodian => custodian.GetType().ToString())
+                    .ThenBy(custodian => custodian.Name);
+            ViewBag.Custodians = custodians;
         }
     }
 }

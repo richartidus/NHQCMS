@@ -78,6 +78,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
+        /// Return the document number for the <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <returns>Document number for the <see cref="ChangeProposal"/>.</returns>
+        public override string GetDocumentNumber()
+        {
+            return ChangeProposal.DocumentNumberBase;
+        }
+
+        /// <summary>
         /// Returns a boolean value as to whether the current user can add the Change Proposal to a <see cref="MultiDocumentGroup"/>.
         /// </summary>
         /// <returns>Boolean value as to whether the current user can add the Change Proposal to a <see cref="MultiDocumentGroup"/>.</returns>
@@ -232,15 +241,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             return comments;
-        }
-
-        /// <summary>
-        /// Return the document number for the <see cref="ChangeProposal"/>.
-        /// </summary>
-        /// <returns>Document number for the <see cref="ChangeProposal"/>.</returns>
-        public override string GetDocumentNumber()
-        {
-            return ChangeProposal.DocumentNumberBase;
         }
     }
 }

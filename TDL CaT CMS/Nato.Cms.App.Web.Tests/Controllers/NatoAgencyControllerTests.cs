@@ -80,16 +80,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             AssertViewModelPropertiesMatchDomainModel(domainModel, agencyViewModel);
         }
 
-        private static void AssertViewModelPropertiesMatchDomainModel(
-            NatoAgency domainModel,
-            NatoAgencyViewModel agencyViewModel)
-        {
-            Assert.AreEqual(domainModel.Id, agencyViewModel.Id);
-            Assert.AreEqual(domainModel.Name, agencyViewModel.Name);
-            Assert.AreEqual(domainModel.SeniorNatoBody.Name, agencyViewModel.SeniorBodyName);
-            Assert.AreEqual(domainModel.SeniorNatoBody.Id, agencyViewModel.SeniorBodyId);
-        }
-
         /// <summary>
         /// Ensure that the returned model details are correct
         /// </summary>
@@ -101,6 +91,16 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var domainModel = SampleAgencies.First();
 
             AssertViewModelPropertiesMatchDomainModel(domainModel, model);
+        }
+
+        private static void AssertViewModelPropertiesMatchDomainModel(
+            NatoAgency domainModel,
+            NatoAgencyViewModel agencyViewModel)
+        {
+            Assert.AreEqual(domainModel.Id, agencyViewModel.Id);
+            Assert.AreEqual(domainModel.Name, agencyViewModel.Name);
+            Assert.AreEqual(domainModel.SeniorNatoBody.Name, agencyViewModel.SeniorBodyName);
+            Assert.AreEqual(domainModel.SeniorNatoBody.Id, agencyViewModel.SeniorBodyId);
         }
 
         /// <summary>

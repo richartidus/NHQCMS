@@ -22,6 +22,51 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     public class SubmissionsControllerTests
     {
         /// <summary>
+        /// Ensure that the draft revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned
+        /// </summary>
+        [TestMethod]
+        public void DraftSubmissions_ReturnsDraftDocumentsForUser_ListContainsCorrectDocument()
+        {
+            var controller = GetController();
+            var documentsForTestUser = GetDocumentsForUser();
+
+            var result = controller.DraftSubmissions() as ViewResult;
+            var model = result.Model as DraftSubmissionsViewModel;
+
+            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 123).Any());
+        }
+
+        /// <summary>
+        /// Ensure that the Approval Pending (under review) revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned
+        /// </summary>
+        [TestMethod]
+        public void DraftSubmissions_ReturnsDocumentsUnderReview_ListContainsCorrectDocument()
+        {
+            var controller = GetController();
+            var documentsForTestUser = GetDocumentsForUser();
+
+            var result = controller.DraftSubmissions() as ViewResult;
+            var model = result.Model as DraftSubmissionsViewModel;
+
+            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 456).Any());
+        }
+
+        /// <summary>
+        /// Ensure that once a document has been accepted, that it no longer shows up in the list
+        /// </summary>
+        [TestMethod]
+        public void DraftSubmissions_DoesNotReturnApprovedDocuments_ListContainsCorrectDocuments()
+        {
+            var controller = GetController();
+
+            var result = controller.DraftSubmissions() as ViewResult;
+            var model = result.Model as DraftSubmissionsViewModel;
+
+            // Check that document 789 DOES NOT exist in the returned list
+            Assert.IsFalse(model.YourDraftImsSubmissions.Where(r => r.Id == 789).Any());
+        }
+
+        /// <summary>
         /// A Mocked user to return <see cref="ImsDocument"/> for
         /// </summary>
         /// <returns><see cref="User"/> with Email of example@example.com</returns>
@@ -139,49 +184,5 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             return submissionController;
         }
 
-        /// <summary>
-        /// Ensure that the draft revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned
-        /// </summary>
-        [TestMethod]
-        public void DraftSubmissions_ReturnsDraftDocumentsForUser_ListContainsCorrectDocument()
-        {
-            var controller = GetController();
-            var documentsForTestUser = GetDocumentsForUser();
-
-            var result = controller.DraftSubmissions() as ViewResult;
-            var model = result.Model as DraftSubmissionsViewModel;
-
-            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 123).Any());
-        }
-
-        /// <summary>
-        /// Ensure that the Approval Pending (under review) revision in the <see cref="GetDocumentsForUser()"/> list for user <see cref="GetMockedUser()"/> is returned
-        /// </summary>
-        [TestMethod]
-        public void DraftSubmissions_ReturnsDocumentsUnderReview_ListContainsCorrectDocument()
-        {
-            var controller = GetController();
-            var documentsForTestUser = GetDocumentsForUser();
-
-            var result = controller.DraftSubmissions() as ViewResult;
-            var model = result.Model as DraftSubmissionsViewModel;
-
-            Assert.IsTrue(model.YourDraftImsSubmissions.Where(r => r.Id == 456).Any());
-        }
-
-        /// <summary>
-        /// Ensure that once a document has been accepted, that it no longer shows up in the list
-        /// </summary>
-        [TestMethod]
-        public void DraftSubmissions_DoesNotReturnApprovedDocuments_ListContainsCorrectDocuments()
-        {
-            var controller = GetController();
-
-            var result = controller.DraftSubmissions() as ViewResult;
-            var model = result.Model as DraftSubmissionsViewModel;
-
-            // Check that document 789 DOES NOT exist in the returned list
-            Assert.IsFalse(model.YourDraftImsSubmissions.Where(r => r.Id == 789).Any());
-        }
     }
 }

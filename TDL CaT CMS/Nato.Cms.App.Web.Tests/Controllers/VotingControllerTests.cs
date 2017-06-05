@@ -34,28 +34,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     {
         private VotingController _controller;
 
-        private ControllerContext MockControllerContext()
-        {
-            var mockHttpContext = new Mock<HttpContextBase>();
-
-            var mockCookie = new Cookie()
-            {
-                Name = "FedAuth",
-                Value =
-                    "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==",
-                Domain = "spsrv-bn"
-            };
-
-            mockHttpContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
-
-            ControllerContext controllerContext = new ControllerContext(
-                mockHttpContext.Object,
-                new RouteData(),
-                new Mock<ControllerBase>().Object);
-
-            return controllerContext;
-        }
-
         [TestInitialize]
         public void InitializeObjects()
         {
@@ -75,26 +53,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref _controller);
-        }
-
-        /// <summary>
-        /// Provides a view model with the option to specify the vote.
-        /// </summary>
-        /// <returns></returns>
-        private static ActiveVotingPeriodViewModel CreateActiveVotingPeriodViewModel(int vote1, int vote2)
-        {
-            var model = new ActiveVotingPeriodViewModel
-            {
-                VotedMovementIds = new Dictionary<int, int>(),
-                Documents = new Dictionary<int, VotingDocumentData>()
-            };
-
-            model.VotedMovementIds.Add(1, vote1);
-            model.VotedMovementIds.Add(2, vote2);
-            model.Documents.Add(1, new VotingDocumentData());
-            model.Documents.Add(2, new VotingDocumentData());
-            model.GroupId = 1;
-            return model;
         }
 
         [TestMethod]
@@ -195,6 +153,49 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var actual = _controller.ViewData.ModelState.GetErrorMessageForKey("noDocuments");
 
             Assert.AreEqual("There are no documents to vote on", actual);
+        }
+
+
+        private ControllerContext MockControllerContext()
+        {
+            var mockHttpContext = new Mock<HttpContextBase>();
+
+            var mockCookie = new Cookie()
+            {
+                Name = "FedAuth",
+                Value =
+                    "77u/PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48U1A+MCMuZnxleHR8bWFkZGVyc29uajAxLDAjLmZ8ZXh0fG1hZGRlcnNvbmowMSwxMzA2MzYzMTAwNjc2NTAxODAsVHJ1ZSx0NW1RbytsUWRGcHl4RjRBUkRnME9RbWtKbFFEbXFpMnVycTZ5dGt5REp3QmJzL2lWaHRwQXVFSm1TcnR3T0w1YVBrczJ5c2svMDBHUDFldVFWRTVNVU05NHo0bUsyR3orN2ZrQjZRUW9YUkpJN09zdXpSaUs2dlBmVzlydTVGRFpuajRjSzUwN0pEbnkxajAxVHI5a0tBRy83MUVTY2hWdlNvOHVJQ3hkcmxmallERTJiTEJKWUZ0ZkZ0M3JoTlJQNno1dHdkT0t4aE9qNmc3b1NraGxPZm41Q2EyVlJwbXJrNWlJRzBySUZ2RWpEZFZpUFFBWUpNZEMwbDBoTWlBSkF0aUg5OFhqUHQ0Y3BPbTJPRStyWk10em1uZXE2cG1PeUV0d1dNVEY3UmFtaEdZWjB5RC83SFBvalR5cTBtUlBpTWl2SUw3YXRKVjU3ZHkzL1JNY0E9PSxodHRwczovL3Nwc3J2LWJuOjgzL192dGlfYmluL2F1dGhlbnRpY2F0aW9uLmFzbXg8L1NQPg==",
+                Domain = "spsrv-bn"
+            };
+
+            mockHttpContext.Setup(c => c.Session[SharePointHelper.COOKIE_SESSION_VARIABLE]).Returns(mockCookie);
+
+            ControllerContext controllerContext = new ControllerContext(
+                mockHttpContext.Object,
+                new RouteData(),
+                new Mock<ControllerBase>().Object);
+
+            return controllerContext;
+        }
+
+        /// <summary>
+        /// Provides a view model with the option to specify the vote.
+        /// </summary>
+        /// <returns></returns>
+        private static ActiveVotingPeriodViewModel CreateActiveVotingPeriodViewModel(int vote1, int vote2)
+        {
+            var model = new ActiveVotingPeriodViewModel
+            {
+                VotedMovementIds = new Dictionary<int, int>(),
+                Documents = new Dictionary<int, VotingDocumentData>()
+            };
+
+            model.VotedMovementIds.Add(1, vote1);
+            model.VotedMovementIds.Add(2, vote2);
+            model.Documents.Add(1, new VotingDocumentData());
+            model.Documents.Add(2, new VotingDocumentData());
+            model.GroupId = 1;
+            return model;
         }
     }
 }

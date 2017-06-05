@@ -13,19 +13,19 @@ namespace Nato.Cms.Domain.Repositories
         private bool disposed = false;
 
         /// <summary>
-        /// For unit test mocking
-        /// </summary>
-        protected UnitOfWork()
-        {
-        }
-
-        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="dbContext"></param>
         public UnitOfWork(CmsDbContext dbContext)
         {
             context = dbContext;
+        }
+
+        /// <summary>
+        /// For unit test mocking
+        /// </summary>
+        protected UnitOfWork()
+        {
         }
 
         /// <summary>

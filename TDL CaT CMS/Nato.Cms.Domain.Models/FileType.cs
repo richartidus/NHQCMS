@@ -6,13 +6,6 @@
     public class FileType : DataStoreEntityBase
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected FileType()
-        {
-        }
-
-        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="type">Type of file</param>
@@ -23,6 +16,13 @@
             Extension = extension;
             Description = type;
             ContentType = contentType;
+        }
+
+        /// <summary>
+        /// EF constructor
+        /// </summary>
+        protected FileType()
+        {
         }
 
         /// <summary>

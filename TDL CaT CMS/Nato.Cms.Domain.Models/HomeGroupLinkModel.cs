@@ -2,13 +2,13 @@
 {
     public class HomeGroupLinkModel : DataStoreEntityBase
     {
-        protected HomeGroupLinkModel()
-            : this(default(int))
+        public HomeGroupLinkModel(int id = default(int))
+    : base(id)
         {
         }
 
-        public HomeGroupLinkModel(int id = default(int))
-            : base(id)
+        protected HomeGroupLinkModel()
+            : this(default(int))
         {
         }
 

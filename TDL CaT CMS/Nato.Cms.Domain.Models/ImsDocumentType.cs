@@ -8,17 +8,17 @@
         /// <summary>
         /// Contains document type information on IMS document types
         /// </summary>
-        protected ImsDocumentType()
-            : base()
+        /// <param name="name">Name of the document type</param>
+        public ImsDocumentType(string name)
+            : base(name, false)
         {
         }
 
         /// <summary>
         /// Contains document type information on IMS document types
         /// </summary>
-        /// <param name="name">Name of the document type</param>
-        public ImsDocumentType(string name)
-            : base(name, false)
+        protected ImsDocumentType()
+            : base()
         {
         }
     }

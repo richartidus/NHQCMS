@@ -14,14 +14,6 @@
         }
 
         /// <summary>
-        /// Adds additional properties specific to this view model type
-        /// </summary>
-        protected override void AddAdditionalConcretePropertiesToViewModel()
-        {
-            // TODO: Add reference information to the view model
-        }
-
-        /// <summary>
         /// Constructs the view model
         /// </summary>
         /// <returns></returns>
@@ -29,5 +21,14 @@
         {
             return new StandardImsDocumentViewModel();
         }
+
+        /// <summary>
+        /// Adds additional properties specific to this view model type
+        /// </summary>
+        protected override void AddAdditionalConcretePropertiesToViewModel()
+        {
+            // TODO: Add reference information to the view model
+        }
+
     }
 }

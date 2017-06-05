@@ -5,11 +5,6 @@ namespace Nato.Cms.Domain.Models
 {
     public class HomeGroupModel : DataStoreEntityBase
     {
-        protected HomeGroupModel()
-            : this(default(int))
-        {
-        }
-
         /// <summary>
         /// Instantiate the list of quick links
         /// </summary>
@@ -17,6 +12,11 @@ namespace Nato.Cms.Domain.Models
             : base(id)
         {
             QuickLinks = new List<HomeGroupLinkModel>();
+        }
+
+        protected HomeGroupModel()
+            : this(default(int))
+        {
         }
 
         /// <summary>

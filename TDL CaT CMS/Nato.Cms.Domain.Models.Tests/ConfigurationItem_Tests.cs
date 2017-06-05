@@ -38,18 +38,6 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Helper function that returns a configuration item for use in a test
-        /// </summary>
-        /// <returns></returns>
-        private static ConfigurationItem CreateConfigurationItem()
-        {
-            var us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
-
-            var ci = new ConfigurationItem("STANAG 5501", "5501", us);
-            return ci;
-        }
-
-        /// <summary>
         /// Enusre name of CI cannot be null
         /// </summary>
         [TestMethod]
@@ -105,6 +93,18 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var ci = CreateConfigurationItem();
             TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Custodian);
+        }
+
+        /// <summary>
+        /// Helper function that returns a configuration item for use in a test
+        /// </summary>
+        /// <returns></returns>
+        private static ConfigurationItem CreateConfigurationItem()
+        {
+            var us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
+
+            var ci = new ConfigurationItem("STANAG 5501", "5501", us);
+            return ci;
         }
     }
 }

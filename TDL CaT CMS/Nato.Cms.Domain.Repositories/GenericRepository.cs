@@ -31,13 +31,6 @@ namespace Nato.Cms.Domain.Repositories
         private bool m_disposed = false;
 
         /// <summary>
-        /// For unit testing
-        /// </summary>
-        protected GenericRepository()
-        {
-        }
-
-        /// <summary>
         /// Context to be used by the repository
         /// </summary>
         /// <param name="dbContext">Context that this repository will use to access the database</param>
@@ -45,6 +38,13 @@ namespace Nato.Cms.Domain.Repositories
         {
             context = dbContext;
             entities = context.Set<TEntity>();
+        }
+
+        /// <summary>
+        /// For unit testing
+        /// </summary>
+        protected GenericRepository()
+        {
         }
 
         /// <summary>
@@ -229,6 +229,38 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
+        /// Archives the supplied entity
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="archive">True to archive the entity, false to unarchive.</param>
+        public virtual void Archive(TEntity entity, bool archive = true)
+        {
+            entity.Archived = archive;
+            Save(entity);
+        }
+
+        /// <summary>
+        /// Carries our disposal of this object
+        /// </summary>
+        /// <param name="disposing">True when use called</param>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!m_disposed)
+            {
+                if (disposing)
+                {
+                    // managed resources
+                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call
+                    context.Dispose();
+                }
+
+                // unmanaged resources
+            }
+
+            m_disposed = true;
+        }
+
+        /// <summary>
         /// Ensures an entity has been retrieved from the database
         /// </summary>
         /// <param name="id"></param>
@@ -262,38 +294,6 @@ namespace Nato.Cms.Domain.Repositories
         {
             entities.Add(newEntity);
             context.SaveChanges();
-        }
-
-        /// <summary>
-        /// Archives the supplied entity
-        /// </summary>
-        /// <param name="entity"></param>
-        /// <param name="archive">True to archive the entity, false to unarchive.</param>
-        public virtual void Archive(TEntity entity, bool archive = true)
-        {
-            entity.Archived = archive;
-            Save(entity);
-        }
-
-        /// <summary>
-        /// Carries our disposal of this object
-        /// </summary>
-        /// <param name="disposing">True when use called</param>
-        protected virtual void Dispose(bool disposing)
-        {
-            if (!m_disposed)
-            {
-                if (disposing)
-                {
-                    // managed resources
-                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call
-                    context.Dispose();
-                }
-
-                // unmanaged resources
-            }
-
-            m_disposed = true;
         }
     }
 }
