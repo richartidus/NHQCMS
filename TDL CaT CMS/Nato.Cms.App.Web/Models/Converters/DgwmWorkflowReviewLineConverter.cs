@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Constructer for the Converter, passing in a unit of work for accessing repositories
+        /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLineConverter"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to access repositories</param>
         public DgwmWorkflowReviewLineConverter(UnitOfWork unitOfWork)

@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Models
     public class DgwmNewContributerViewModel
     {
         /// <summary>
-        /// Constructor for the view model, constructs the view model for the provided workflow
+        /// Initializes a new instance of the <see cref="DgwmNewContributerViewModel"/> class.
         /// </summary>
         /// <param name="workFlowId">Workflow Id to add the contributer for</param>
         public DgwmNewContributerViewModel(int workFlowId)

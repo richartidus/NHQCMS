@@ -6,7 +6,7 @@
     public class ImsDocumentType : DocumentType
     {
         /// <summary>
-        /// Contains document type information on IMS document types
+        /// Initializes a new instance of the <see cref="ImsDocumentType"/> class.
         /// </summary>
         protected ImsDocumentType()
             : base()
@@ -14,7 +14,7 @@
         }
 
         /// <summary>
-        /// Contains document type information on IMS document types
+        /// Initializes a new instance of the <see cref="ImsDocumentType"/> class.
         /// </summary>
         /// <param name="name">Name of the document type</param>
         public ImsDocumentType(string name)

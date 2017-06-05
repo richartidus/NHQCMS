@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
     public class DgwmWorkflowReviewLine : DataStoreEntityBase
     {
         /// <summary>
-        /// Construct a new review line, via the properties provided
+        /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLine"/> class.
         /// </summary>
         /// <param name="reviewer">Reviewer of the review line</param>
         /// <param name="reviewerType">The type of reviewer that is reviewing the workflow</param>
@@ -35,8 +35,10 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLine"/> class.
         /// Creates a new Review Line
         /// </summary>
+        /// <remarks> Entity Framework constructor. </remarks>
         protected DgwmWorkflowReviewLine()
         {
         }

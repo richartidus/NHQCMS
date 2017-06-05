@@ -29,6 +29,10 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             CommentTime = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DgwmWorkflowComment"/> class.
+        /// </summary>
+        /// <remarks> Enttiy Framework constructor. </remarks>
         protected DgwmWorkflowComment()
         {
         }
