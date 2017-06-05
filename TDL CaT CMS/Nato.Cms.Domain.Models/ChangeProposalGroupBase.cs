@@ -17,7 +17,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalGroupBase"/> class.
         /// </summary>
-        /// <remarks>Entity Framework constructor</remarks>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected ChangeProposalGroupBase()
         {
         }

@@ -8,6 +8,7 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="ImsDocumentType"/> class.
         /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected ImsDocumentType()
             : base()
         {

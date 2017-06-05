@@ -36,9 +36,8 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLine"/> class.
-        /// Creates a new Review Line
         /// </summary>
-        /// <remarks> Entity Framework constructor. </remarks>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected DgwmWorkflowReviewLine()
         {
         }

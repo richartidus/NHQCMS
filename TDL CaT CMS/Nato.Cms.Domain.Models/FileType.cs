@@ -8,7 +8,7 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="FileType"/> class.
         /// </summary>
-        /// <remarks>Entity Framework constructor. </remarks>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected FileType()
         {
         }
