@@ -139,8 +139,8 @@ namespace Nato.Cms.Domain.Repositories.Tests
         private static T Construct<T>(int ctorIndex, params object[] p)
         {
             return (from ctor in typeof(T).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance)
-                    where ctor.GetParameters().Count() == p.Count()
-                    select (T)ctor.Invoke(p)).Single();
+                where ctor.GetParameters().Count() == p.Count()
+                select (T)ctor.Invoke(p)).Single();
         }
     }
 }

@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Models
     public class HomeGroupModel : DataStoreEntityBase
     {
         /// <summary>
-        /// Instantiate the list of quick links
+        /// Initializes a new instance of the <see cref="HomeGroupModel"/> class.
         /// </summary>
         public HomeGroupModel(int id = default(int))
             : base(id)
@@ -14,6 +14,10 @@ namespace Nato.Cms.Domain.Models
             QuickLinks = new List<HomeGroupLinkModel>();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HomeGroupModel"/> class.
+        /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected HomeGroupModel()
             : this(default(int))
         {

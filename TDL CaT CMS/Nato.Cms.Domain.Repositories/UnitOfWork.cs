@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories
         private bool disposed = false;
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="UnitOfWork"/> class.
         /// </summary>
         /// <param name="dbContext"></param>
         public UnitOfWork(CmsDbContext dbContext)
@@ -22,8 +22,9 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
-        /// For unit test mocking
+        /// Initializes a new instance of the <see cref="UnitOfWork"/> class.
         /// </summary>
+        /// <remarks>For unit test mocking.</remarks>
         protected UnitOfWork()
         {
         }

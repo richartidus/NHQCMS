@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Repositories
         private bool m_disposed = false;
 
         /// <summary>
-        /// Context to be used by the repository
+        /// Initializes a new instance of the <see cref="GenericRepository{TEntity}"/> class.
         /// </summary>
         /// <param name="dbContext">Context that this repository will use to access the database</param>
         public GenericRepository(CmsDbContext dbContext)
@@ -41,8 +41,9 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
-        /// For unit testing
+        /// Initializes a new instance of the <see cref="GenericRepository{TEntity}"/> class.
         /// </summary>
+        /// <remarks>For unit testing.</remarks>
         protected GenericRepository()
         {
         }
