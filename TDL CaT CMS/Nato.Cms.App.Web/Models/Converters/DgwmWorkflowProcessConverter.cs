@@ -94,6 +94,46 @@ namespace Nato.Cms.App.Web.Models.Converters
         }
 
         /// <summary>
+        /// Convert the view model to the domain model
+        /// </summary>
+        /// <param name="viewModel">View model to convert to a domain model</param>
+        /// <returns>Domain model, derived from the view model provided</returns>
+        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel)
+        {
+            var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
+            var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
+            var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
+            var workflowProcess = new DgwmWorkflowProcess(workflow);
+            workflowProcess.AmmendReviewerLines(reviewLines);
+            return workflowProcess;
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the user is the active reviewer of the document
+        /// </summary>
+        /// <param name="process">Process to check whether the user is the active reviewer of the document</param>
+        /// <param name="user">User to determine whether is the active reviewer of the document</param>
+        /// <returns>Boolean value as to whether the user is the active reviewer of the document</returns>
+        public bool UserIsActiveReviewer(DgwmWorkflowProcess process, User user)
+        {
+            var isActive = false;
+            var currentViewLine = process.GetCurrentViewLine();
+            if (currentViewLine != null)
+            {
+                isActive = currentViewLine.Reviewer?.Id == user.Id;
+                if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
+                {
+                    var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()
+                        .Get(m => m.Role == GlobalRole.iHubPublishing)
+                        .Select(m => m_unitOfWork.GetRepository<User>().Get(m.UserId.Value));
+                    isActive = iHubUsers.Any(m => m.Id == user.Id);
+                }
+            }
+
+            return isActive;
+        }
+
+        /// <summary>
         /// Checks if the <see cref="User"/> viewing the workflow was the previous reviewer.
         /// </summary>
         /// <param name="process">Workflow being viewed.</param>
@@ -142,46 +182,6 @@ namespace Nato.Cms.App.Web.Models.Converters
             }
 
             return selectlist;
-        }
-
-        /// <summary>
-        /// Convert the view model to the domain model
-        /// </summary>
-        /// <param name="viewModel">View model to convert to a domain model</param>
-        /// <returns>Domain model, derived from the view model provided</returns>
-        public DgwmWorkflowProcess ToDomainModel(DgwmWorkflowProcessViewModel viewModel)
-        {
-            var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
-            var reviewLines = converter.ToDomainModels(viewModel.ReviewLines);
-            var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
-            workflowProcess.AmmendReviewerLines(reviewLines);
-            return workflowProcess;
-        }
-
-        /// <summary>
-        /// Returns a boolean value as to whether the user is the active reviewer of the document
-        /// </summary>
-        /// <param name="process">Process to check whether the user is the active reviewer of the document</param>
-        /// <param name="user">User to determine whether is the active reviewer of the document</param>
-        /// <returns>Boolean value as to whether the user is the active reviewer of the document</returns>
-        public bool UserIsActiveReviewer(DgwmWorkflowProcess process, User user)
-        {
-            var isActive = false;
-            var currentViewLine = process.GetCurrentViewLine();
-            if (currentViewLine != null)
-            {
-                isActive = currentViewLine.Reviewer?.Id == user.Id;
-                if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
-                {
-                    var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()
-                        .Get(m => m.Role == GlobalRole.iHubPublishing)
-                        .Select(m => m_unitOfWork.GetRepository<User>().Get(m.UserId.Value));
-                    isActive = iHubUsers.Any(m => m.Id == user.Id);
-                }
-            }
-
-            return isActive;
         }
     }
 }

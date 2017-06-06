@@ -54,42 +54,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Prepares the sample nations repository for use
-        /// </summary>
-        private void PrepareSampleNationRepository()
-        {
-            var nations = new List<Nation>()
-            {
-                new Nation("United States", 0) { Abbreviation = "USA", ShortAbbreviation = "US" },
-                new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" },
-                new Nation("France", 2) { Abbreviation = "FRA", ShortAbbreviation = "FR" }
-            };
-
-            var mockNationRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(
-                    nations);
-            mockNationRepo.Setup(r => r.Get(false))
-                .Returns(nations);
-
-            unitOfWorkMock.RegisterMockRepository(mockNationRepo.Object);
-        }
-
-        /// <summary>
-        /// Prepares the sample nation repository for use in a test
-        /// </summary>
-        private void PrepareSampleConfigurationItemRepository()
-        {
-            m_SampleConfiugrationItemRepositoryCallCount = 0;
-
-            var mockConfigurationItemEdition = UnitOfWorkMocker.MockConfigItemSetup();
-            mockConfigurationItemEdition.Setup(repo => repo.Save(It.IsAny<ConfigurationItem>()))
-                .Callback<ConfigurationItem>(
-                    n => m_SampleConfiugrationItemRepositoryCallCount++);
-
-            unitOfWorkMock.RegisterMockRepository(mockConfigurationItemEdition.Object);
-        }
-
-        /// <summary>
         /// Ensure calling New action of controller returns the New view
         /// </summary>
         [TestMethod]
@@ -270,6 +234,42 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
+        }
+
+        /// <summary>
+        /// Prepares the sample nations repository for use
+        /// </summary>
+        private void PrepareSampleNationRepository()
+        {
+            var nations = new List<Nation>()
+            {
+                new Nation("United States", 0) { Abbreviation = "USA", ShortAbbreviation = "US" },
+                new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" },
+                new Nation("France", 2) { Abbreviation = "FRA", ShortAbbreviation = "FR" }
+            };
+
+            var mockNationRepo =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(
+                    nations);
+            mockNationRepo.Setup(r => r.Get(false))
+                .Returns(nations);
+
+            unitOfWorkMock.RegisterMockRepository(mockNationRepo.Object);
+        }
+
+        /// <summary>
+        /// Prepares the sample nation repository for use in a test
+        /// </summary>
+        private void PrepareSampleConfigurationItemRepository()
+        {
+            m_SampleConfiugrationItemRepositoryCallCount = 0;
+
+            var mockConfigurationItemEdition = UnitOfWorkMocker.MockConfigItemSetup();
+            mockConfigurationItemEdition.Setup(repo => repo.Save(It.IsAny<ConfigurationItem>()))
+                .Callback<ConfigurationItem>(
+                    n => m_SampleConfiugrationItemRepositoryCallCount++);
+
+            unitOfWorkMock.RegisterMockRepository(mockConfigurationItemEdition.Object);
         }
     }
 }

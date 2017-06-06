@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Ensure that agenda has been created for the group.
             if (meeting.Agenda == null)
             {
-                var newAgenda = new Agenda{ Meeting = meeting };
+                var newAgenda = new Agenda { Meeting = meeting };
                 GetRepository<Agenda>().Save(newAgenda);
             }
 

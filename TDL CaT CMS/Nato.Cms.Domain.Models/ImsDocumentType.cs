@@ -8,18 +8,18 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="ImsDocumentType"/> class.
         /// </summary>
-        /// <remarks>Entity Framework constructor.</remarks>
-        protected ImsDocumentType()
-            : base()
+        /// <param name="name">Name of the document type</param>
+        public ImsDocumentType(string name)
+            : base(name, false)
         {
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ImsDocumentType"/> class.
         /// </summary>
-        /// <param name="name">Name of the document type</param>
-        public ImsDocumentType(string name)
-            : base(name, false)
+        /// <remarks>Entity Framework constructor.</remarks>
+        protected ImsDocumentType()
+            : base()
         {
         }
     }

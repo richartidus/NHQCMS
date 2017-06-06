@@ -43,40 +43,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Prepares the sample nation repository for use in a test
-        /// </summary>
-        private void PrepareSampleNationRepository()
-        {
-            var nations = new List<Nation>()
-            {
-                NationModels.GetValidNation()
-            };
-            var mockNationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(nations);
-            m_SampleNationRepositoryCallCount = 0;
-            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(
-                n => m_SampleNationRepositoryCallCount++);
-            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
-        }
-
-        /// <summary>
-        /// Prepares the sample community repository for use in a tests
-        /// </summary>
-        private void PrepareSampleCommunityRepository()
-        {
-            // var mockCommunityRepo = new Mock<ICommunityRepository>();
-            // mockCommunityRepo.Setup(m => m.Get(false)).Returns
-            // (
-            // new List<Community>()
-            // {
-            // new Community("NATO"),
-            // new Community("EAPC"),
-            // new Community("PfP")
-            // }
-            // );
-            // mockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
-        }
-
-        /// <summary>
         /// Ensure calling New action of controller returns the New view
         /// </summary>
         [TestMethod]
@@ -386,6 +352,40 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var result = controller.Update(viewModel);
             var error = controller.ViewData.ModelState[nameof(viewModel.Communities)];
             Assert.AreEqual("A nation must have at least one Community associated.", error.Errors[0].ErrorMessage);
+        }
+
+        /// <summary>
+        /// Prepares the sample nation repository for use in a test
+        /// </summary>
+        private void PrepareSampleNationRepository()
+        {
+            var nations = new List<Nation>()
+            {
+                NationModels.GetValidNation()
+            };
+            var mockNationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(nations);
+            m_SampleNationRepositoryCallCount = 0;
+            mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(
+                n => m_SampleNationRepositoryCallCount++);
+            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
+        }
+
+        /// <summary>
+        /// Prepares the sample community repository for use in a tests
+        /// </summary>
+        private void PrepareSampleCommunityRepository()
+        {
+            // var mockCommunityRepo = new Mock<ICommunityRepository>();
+            // mockCommunityRepo.Setup(m => m.Get(false)).Returns
+            // (
+            // new List<Community>()
+            // {
+            // new Community("NATO"),
+            // new Community("EAPC"),
+            // new Community("PfP")
+            // }
+            // );
+            // mockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
         }
 
         /// <summary>

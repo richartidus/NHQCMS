@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="user">User that is creating the view model.</param>
-        public UpdateGeneralDocumentDetailsViewModelBuilder (UnitOfWork unitOfWork, User user)
+        public UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork unitOfWork, User user)
             : base(unitOfWork, user)
         {
         }

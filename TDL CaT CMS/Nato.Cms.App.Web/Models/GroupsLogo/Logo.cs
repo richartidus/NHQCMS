@@ -53,14 +53,6 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         }
 
         /// <summary>
-        /// Generates a new Guid for the file name
-        /// </summary>
-        private void SanitizeImageName()
-        {
-            m_newFileName = Guid.NewGuid().ToString();
-        }
-
-        /// <summary>
         /// Store the data from the view
         /// </summary>
         /// <param name="viewModel">Containing the view</param>
@@ -73,21 +65,29 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         }
 
         /// <summary>
-        /// Given the <see cref="m_groupLogoDirectory"/> and the <see cref="File.Image"/> file name
-        /// construct the file path of the save location
-        /// </summary>
-        private void DetermineImageSaveLocation()
-        {
-            m_imagePath = Path.Combine(m_serverPath, m_newFileName);
-        }
-
-        /// <summary>
         /// Returns the image name
         /// </summary>
         /// <returns>URI to the image</returns>
         public override string ToString()
         {
             return m_newFileName + m_fileType;
+        }
+
+        /// <summary>
+        /// Generates a new Guid for the file name
+        /// </summary>
+        private void SanitizeImageName()
+        {
+            m_newFileName = Guid.NewGuid().ToString();
+        }
+
+        /// <summary>
+        /// Given the <see cref="m_groupLogoDirectory"/> and the <see cref="File.Image"/> file name
+        /// construct the file path of the save location
+        /// </summary>
+        private void DetermineImageSaveLocation()
+        {
+            m_imagePath = Path.Combine(m_serverPath, m_newFileName);
         }
     }
 }

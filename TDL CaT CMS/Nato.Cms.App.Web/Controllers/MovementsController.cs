@@ -57,6 +57,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Updates the movement history for a Change Proposal.
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", ResolverIdSource.DocumentId)]
+        public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
+        {
+            var success = true;
+            var error = string.Empty;
+            try
+            {
+                model.MovedTime = DateTime.Now;
+                Movement history = ConvertToMovementHistory(model);
+                history.Section = GetRepository<Section>().Get(history.Section.Id);
+                history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposal.Id);
+                GetRepository<Movement>().Save(history);
+            }
+            catch (Exception)
+            {
+                error = "Your request was not able to be processed at this time.";
+                success = false;
+            }
+
+            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Deletes the movement from the system
         /// </summary>
         /// <param name="id"></param>
@@ -116,35 +145,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var sections = new SelectList(GetRepository<Section>().Get(), "Id", "Name");
             return sections;
-        }
-
-        /// <summary>
-        /// Updates the movement history for a Change Proposal.
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", ResolverIdSource.DocumentId)]
-        public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
-        {
-            var success = true;
-            var error = string.Empty;
-            try
-            {
-                model.MovedTime = DateTime.Now;
-                Movement history = ConvertToMovementHistory(model);
-                history.Section = GetRepository<Section>().Get(history.Section.Id);
-                history.ChangeProposal = GetRepository<ChangeProposal>().Get(history.ChangeProposal.Id);
-                GetRepository<Movement>().Save(history);
-            }
-            catch (Exception)
-            {
-                error = "Your request was not able to be processed at this time.";
-                success = false;
-            }
-
-            return Json(new { Success = success, Error = error }, JsonRequestBehavior.AllowGet);
         }
 
         private Movement ConvertToMovementHistory(MovementHistoryViewModel movehist)
