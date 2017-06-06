@@ -8,14 +8,6 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="FileType"/> class.
         /// </summary>
-        /// <remarks>Entity Framework constructor.</remarks>
-        protected FileType()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="FileType"/> class.
-        /// </summary>
         /// <param name="type">Type of file</param>
         /// <param name="extension">Extension</param>
         /// <param name="contentType">Content type of the file.</param>
@@ -24,6 +16,14 @@
             Extension = extension;
             Description = type;
             ContentType = contentType;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FileType"/> class.
+        /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
+        protected FileType()
+        {
         }
 
         /// <summary>

@@ -49,28 +49,6 @@ namespace Nato.Cms.App.Web.Controllers
             return View(GetCollaborationViewModel());
         }
 
-        /// <summary>
-        /// Generate the Collaborations View Model
-        /// </summary>
-        /// <returns>View Model containing the documents as an originator and a collaborator</returns>
-        private MyCollaborationViewModel GetCollaborationViewModel()
-        {
-            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
-                .ToList();
-
-            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
-                .ToList();
-
-            return new MyCollaborationViewModel
-            {
-                DocumentsAsCollaborators = documentsAsCollaborator,
-                DocumentsAsOriginators = documentsAsOriginator,
-                UsersEmail = GetCurrentUser().Email
-            };
-        }
-
         public ActionResult TravelersInfo()
         {
             return View();
@@ -152,6 +130,28 @@ namespace Nato.Cms.App.Web.Controllers
             var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
             var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Generate the Collaborations View Model
+        /// </summary>
+        /// <returns>View Model containing the documents as an originator and a collaborator</returns>
+        private MyCollaborationViewModel GetCollaborationViewModel()
+        {
+            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
+                .ToList();
+
+            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
+                .ToList();
+
+            return new MyCollaborationViewModel
+            {
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
+                UsersEmail = GetCurrentUser().Email
+            };
         }
     }
 }

@@ -68,6 +68,21 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         private User User { get; set; }
 
+        /// <summary>
+        /// Gets the view model for the review dashboard
+        /// </summary>
+        /// <returns>Returns all the review lines for all the documents for the user specified</returns>
+        public IEnumerable<ReviewViewModel> GetViewModel()
+        {
+            foreach (var workFlow in WorkFlows)
+            {
+                Document = workFlow.Document;
+                FindDocumentsCurrentReviewState(workFlow.ReviewerLines);
+            }
+
+            return returnValue;
+        }
+
         private void DetermineIHubWorkflow()
         {
             if (m_iHubPublishinguser != null)
@@ -87,21 +102,6 @@ namespace Nato.Cms.App.Web.Models
                     }
                 }
             }
-        }
-
-        /// <summary>
-        /// Gets the view model for the review dashboard
-        /// </summary>
-        /// <returns>Returns all the review lines for all the documents for the user specified</returns>
-        public IEnumerable<ReviewViewModel> GetViewModel()
-        {
-            foreach (var workFlow in WorkFlows)
-            {
-                Document = workFlow.Document;
-                FindDocumentsCurrentReviewState(workFlow.ReviewerLines);
-            }
-
-            return returnValue;
         }
 
         /// <summary>

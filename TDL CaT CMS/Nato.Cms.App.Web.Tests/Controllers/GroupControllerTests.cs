@@ -228,6 +228,22 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
+        /// Makes sure model errors are correctly handled for the join group action.
+        /// </summary>
+        [TestMethod]
+        public void JoinGroup_InvalidModel_Test()
+        {
+            var controller = GetGroupController();
+            controller.ModelState.AddModelError("Test", "Test");
+
+            var viewModel = new RequestAccountViewModel();
+
+            var result = controller.Join(viewModel) as ViewResult;
+
+            Assert.AreEqual("JoinRequest", result.ViewName);
+        }
+
+        /// <summary>
         /// Gets a mock account repository with a account in it and callbacks set up on save.
         /// </summary>
         /// <returns>Mock account repository containing an account and with callbacks set up on it.</returns>
@@ -246,22 +262,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 });
 
             return mockAccountRepo;
-        }
-
-        /// <summary>
-        /// Makes sure model errors are correctly handled for the join group action.
-        /// </summary>
-        [TestMethod]
-        public void JoinGroup_InvalidModel_Test()
-        {
-            var controller = GetGroupController();
-            controller.ModelState.AddModelError("Test", "Test");
-
-            var viewModel = new RequestAccountViewModel();
-
-            var result = controller.Join(viewModel) as ViewResult;
-
-            Assert.AreEqual("JoinRequest", result.ViewName);
         }
 
         /// <summary>

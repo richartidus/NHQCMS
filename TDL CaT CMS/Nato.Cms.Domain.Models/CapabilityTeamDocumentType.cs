@@ -8,7 +8,6 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="CapabilityTeamDocumentType"/> class.
         /// </summary>
-        /// <remarks>Entity Framework constructor.</remarks>
         /// <param name="name">Name of the document type</param>
         /// <param name="isDeprecated">Whether deprecated or not</param>
         public CapabilityTeamDocumentType(string name, bool isDeprecated)

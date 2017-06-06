@@ -61,6 +61,79 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
+        /// Ensure that when a published document has a draft revision that the document number is hasn't changed
+        /// </summary>
+        [TestMethod]
+        public void DocumentNumber_RevisionZeroDocumentWithDraftRevision_Test()
+        {
+            InitialiseDocumentsUnderTestForPublishedDocumentWithDraftRevisionTest();
+            ValidateDocumentsUnderTest();
+        }
+
+        /// <summary>
+        /// Test that assigning a related Ac322Document in the constructor associates the document correctly
+        /// to the property
+        /// </summary>
+        [TestMethod]
+        public void TestRelatedDocumentAc322()
+        {
+            var baseAc322Document = new Ac322Document(
+                DateTime.UtcNow.Year,
+                1,
+                Ac322DocumentSubType.Document,
+                new Community("Test Community", "TCOM", 0),
+                new Group("Test Group", 1),
+                new User(44),
+                "FF",
+                new Nation("Test Nation", 2),
+                new ImsDocumentType("Type"));
+
+            var ac322Document = new Ac322Document(
+                DateTime.UtcNow.Year,
+                2,
+                Ac322DocumentSubType.Document,
+                new Community("Test Community", "TCOM", 0),
+                new Group("Test Group", 1),
+                new User(44),
+                "FF",
+                new Nation("Test Nation", 2),
+                new ImsDocumentType("Type"),
+                0,
+                baseAc322Document);
+            Assert.AreEqual(baseAc322Document, ac322Document.RelatedDocument);
+        }
+
+        /// <summary>
+        /// Test that not providing an extended Ac322 Documentassociates null with the property
+        /// </summary>
+        [TestMethod]
+        public void TestBaseDocumentAc322()
+        {
+            var baseAc322Document = new Ac322Document(
+                DateTime.UtcNow.Year,
+                1,
+                Ac322DocumentSubType.Document,
+                new Community("Test Community", "TCOM", 0),
+                new Group("Test Group", 1),
+                new User(44),
+                "FF",
+                new Nation("Test Nation", 2),
+                new ImsDocumentType("Type"));
+
+            Assert.IsNull(baseAc322Document.RelatedDocument);
+        }
+
+        /// <summary>
+        /// Ensure that document numbers are correct when a document contains multiple published revisions
+        /// </summary>
+        [TestMethod]
+        public void DocumentNumber_MultiplePublishedRevisions_Test()
+        {
+            InitialiseDocumentsUnderTestForMultiplePublishedRevisions();
+            ValidateDocumentsUnderTest();
+        }
+
+        /// <summary>
         /// Runs through the documents under test and ensures the expected name is the same as the actual name
         /// </summary>
         private void ValidateDocumentsUnderTest()
@@ -174,69 +247,6 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensure that when a published document has a draft revision that the document number is hasn't changed
-        /// </summary>
-        [TestMethod]
-        public void DocumentNumber_RevisionZeroDocumentWithDraftRevision_Test()
-        {
-            InitialiseDocumentsUnderTestForPublishedDocumentWithDraftRevisionTest();
-            ValidateDocumentsUnderTest();
-        }
-
-        /// <summary>
-        /// Test that assigning a related Ac322Document in the constructor associates the document correctly
-        /// to the property
-        /// </summary>
-        [TestMethod]
-        public void TestRelatedDocumentAc322()
-        {
-            var baseAc322Document = new Ac322Document(
-                DateTime.UtcNow.Year,
-                1,
-                Ac322DocumentSubType.Document,
-                new Community("Test Community", "TCOM", 0),
-                new Group("Test Group", 1),
-                new User(44),
-                "FF",
-                new Nation("Test Nation", 2),
-                new ImsDocumentType("Type"));
-
-            var ac322Document = new Ac322Document(
-                DateTime.UtcNow.Year,
-                2,
-                Ac322DocumentSubType.Document,
-                new Community("Test Community", "TCOM", 0),
-                new Group("Test Group", 1),
-                new User(44),
-                "FF",
-                new Nation("Test Nation", 2),
-                new ImsDocumentType("Type"),
-                0,
-                baseAc322Document);
-            Assert.AreEqual(baseAc322Document, ac322Document.RelatedDocument);
-        }
-
-        /// <summary>
-        /// Test that not providing an extended Ac322 Documentassociates null with the property
-        /// </summary>
-        [TestMethod]
-        public void TestBaseDocumentAc322()
-        {
-            var baseAc322Document = new Ac322Document(
-                DateTime.UtcNow.Year,
-                1,
-                Ac322DocumentSubType.Document,
-                new Community("Test Community", "TCOM", 0),
-                new Group("Test Group", 1),
-                new User(44),
-                "FF",
-                new Nation("Test Nation", 2),
-                new ImsDocumentType("Type"));
-
-            Assert.IsNull(baseAc322Document.RelatedDocument);
-        }
-
-        /// <summary>
         /// Initializes the draft zero documents list for the tests
         /// </summary>
         private void InitialiseDocumentsUnderTestForPublishedDocumentWithDraftRevisionTest()
@@ -278,16 +288,6 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var newRevision = document.NewRevision(Meeting, Classification, Releasability);
             newRevision.SetToApproved(approvedTime);
-        }
-
-        /// <summary>
-        /// Ensure that document numbers are correct when a document contains multiple published revisions
-        /// </summary>
-        [TestMethod]
-        public void DocumentNumber_MultiplePublishedRevisions_Test()
-        {
-            InitialiseDocumentsUnderTestForMultiplePublishedRevisions();
-            ValidateDocumentsUnderTest();
         }
 
         /// <summary>

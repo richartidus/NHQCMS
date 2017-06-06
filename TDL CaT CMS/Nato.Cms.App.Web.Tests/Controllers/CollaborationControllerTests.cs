@@ -39,92 +39,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Get a <see cref="CollaborationController"/> for use within a test.
-        /// Other repositories can be passed in
-        /// </summary>
-        /// <typeparam name="TEntity">Domain model that exists in the database</typeparam>
-        /// <param name="repository">Pipeline to the database</param>
-        /// <returns>Returns a <see cref="CollaborationController"/> with Mocked objects.</returns>
-        private CollaborationController GetMockedCollaborationsController<TEntity>(
-            GenericRepository<TEntity> repository)
-            where TEntity : DataStoreEntityBase
-        {
-            var mockedDocumentRepository = new Mock<GenericRepository<Document>>();
-            mockedDocumentRepository.Setup(setup => setup.Get(It.IsAny<int>()))
-                .Returns(GetMockedDocument())
-                .Callback(() => callback = true);
-
-            var mockContext = MockPermissionObjectsHelper.GetMockUnitOfWork();
-            mockContext.RegisterMockRepository(repository);
-            mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
-            return GetCollaborationController(mockContext);
-        }
-
-        /// <summary>
-        /// Get a document for use in Mocks.
-        /// </summary>
-        /// <returns>With expired collaborations</returns>
-        private Document GetMockedDocument()
-        {
-            var nation = new Nation("UK", 1);
-
-            var document = new ChangeProposal(
-                It.IsAny<string>(),
-                nation,
-                It.IsAny<ConfigurationItem>(),
-                It.IsAny<int>(),
-                It.IsAny<CapabilityTeamDocumentType>(),
-                GroupModels.GetValidGroup(),
-                789);
-
-            var meeting = new Meeting(
-                1234,
-                new DateTime(2015, 1, 2),
-                new DateTime(2015, 2, 3),
-                GroupModels.GetValidGroup());
-
-            var classification = new Classification("Test Classification");
-
-            var releasability = new Releasability("Test Releasability");
-
-            document.NewRevision(meeting, classification, releasability);
-
-            document.Revisions.FirstOrDefault().Collaborations = GetExpiredCollaborations().ToList();
-
-            document.Revisions.FirstOrDefault().SetToUnderCollaboration();
-
-            return document;
-        }
-
-        /// <summary>
-        /// Builds a <see cref="CollaborationController"/> with a mocked context
-        /// </summary>
-        /// <param name="mockContext">Mocked Unit of Work</param>
-        /// <param name="mockUserService">Optional <see cref="IUserService"/> to use in the controller.</param>
-        /// <returns>Returns a mocked Collaboration Controller</returns>
-        private CollaborationController GetCollaborationController(
-            Mock<UnitOfWork> mockContext,
-            Mock<IUserService> mockUserService = null)
-        {
-            if (mockUserService == null)
-            {
-                // A mock user service has not been provided, use a default one.
-                mockUserService = new Mock<IUserService>();
-            }
-
-            var collaborationController = new CollaborationController(
-                MockObject.Get<ILogger>(),
-                mockContext.Object,
-                MockObject.Get<IDocumentRevisionService>(),
-                mockUserService.Object,
-                MockObject.Get<INotificationService>());
-
-            ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
-
-            return collaborationController;
-        }
-
-        /// <summary>
         /// Simple test.
         /// Collaboration Controller contains a method for ending any elapsed collaborations
         /// </summary>
@@ -271,6 +185,92 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             // Deserialize JSON result and Assert.
             var results = new JavaScriptSerializer().Deserialize<CollaboratorsJsonResult[]>(Json.Encode(json.Data));
             Assert.AreEqual(expectedUser.FullName, results.First().Name);
+        }
+
+        /// <summary>
+        /// Get a <see cref="CollaborationController"/> for use within a test.
+        /// Other repositories can be passed in
+        /// </summary>
+        /// <typeparam name="TEntity">Domain model that exists in the database</typeparam>
+        /// <param name="repository">Pipeline to the database</param>
+        /// <returns>Returns a <see cref="CollaborationController"/> with Mocked objects.</returns>
+        private CollaborationController GetMockedCollaborationsController<TEntity>(
+            GenericRepository<TEntity> repository)
+            where TEntity : DataStoreEntityBase
+        {
+            var mockedDocumentRepository = new Mock<GenericRepository<Document>>();
+            mockedDocumentRepository.Setup(setup => setup.Get(It.IsAny<int>()))
+                .Returns(GetMockedDocument())
+                .Callback(() => callback = true);
+
+            var mockContext = MockPermissionObjectsHelper.GetMockUnitOfWork();
+            mockContext.RegisterMockRepository(repository);
+            mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
+            return GetCollaborationController(mockContext);
+        }
+
+        /// <summary>
+        /// Get a document for use in Mocks.
+        /// </summary>
+        /// <returns>With expired collaborations</returns>
+        private Document GetMockedDocument()
+        {
+            var nation = new Nation("UK", 1);
+
+            var document = new ChangeProposal(
+                It.IsAny<string>(),
+                nation,
+                It.IsAny<ConfigurationItem>(),
+                It.IsAny<int>(),
+                It.IsAny<CapabilityTeamDocumentType>(),
+                GroupModels.GetValidGroup(),
+                789);
+
+            var meeting = new Meeting(
+                1234,
+                new DateTime(2015, 1, 2),
+                new DateTime(2015, 2, 3),
+                GroupModels.GetValidGroup());
+
+            var classification = new Classification("Test Classification");
+
+            var releasability = new Releasability("Test Releasability");
+
+            document.NewRevision(meeting, classification, releasability);
+
+            document.Revisions.FirstOrDefault().Collaborations = GetExpiredCollaborations().ToList();
+
+            document.Revisions.FirstOrDefault().SetToUnderCollaboration();
+
+            return document;
+        }
+
+        /// <summary>
+        /// Builds a <see cref="CollaborationController"/> with a mocked context
+        /// </summary>
+        /// <param name="mockContext">Mocked Unit of Work</param>
+        /// <param name="mockUserService">Optional <see cref="IUserService"/> to use in the controller.</param>
+        /// <returns>Returns a mocked Collaboration Controller</returns>
+        private CollaborationController GetCollaborationController(
+            Mock<UnitOfWork> mockContext,
+            Mock<IUserService> mockUserService = null)
+        {
+            if (mockUserService == null)
+            {
+                // A mock user service has not been provided, use a default one.
+                mockUserService = new Mock<IUserService>();
+            }
+
+            var collaborationController = new CollaborationController(
+                MockObject.Get<ILogger>(),
+                mockContext.Object,
+                MockObject.Get<IDocumentRevisionService>(),
+                mockUserService.Object,
+                MockObject.Get<INotificationService>());
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
+
+            return collaborationController;
         }
     }
 }

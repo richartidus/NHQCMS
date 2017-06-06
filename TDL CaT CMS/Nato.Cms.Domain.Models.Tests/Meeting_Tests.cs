@@ -11,16 +11,6 @@ namespace Nato.Cms.Domain.Models.Tests
     public class Meeting_Tests
     {
         /// <summary>
-        /// Creates a group for testing
-        /// </summary>
-        /// <returns></returns>
-        private Group MakeGroup()
-        {
-            var group = new Group("TDL CaT");
-            return group;
-        }
-
-        /// <summary>
         /// Checks that constructor for meeting works
         /// </summary>
         [TestMethod]
@@ -100,6 +90,16 @@ namespace Nato.Cms.Domain.Models.Tests
             var meeting = new Meeting(1, DateTime.UtcNow, DateTime.UtcNow.AddDays(1), GroupModels.GetValidGroup());
 
             Assert.AreEqual($"{meeting.Group} Meeting {meeting.Number}", meeting.ToString());
+        }
+
+        /// <summary>
+        /// Creates a group for testing
+        /// </summary>
+        /// <returns></returns>
+        private Group MakeGroup()
+        {
+            var group = new Group("TDL CaT");
+            return group;
         }
     }
 }

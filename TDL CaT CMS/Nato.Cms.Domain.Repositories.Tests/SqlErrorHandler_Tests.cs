@@ -106,13 +106,6 @@ namespace Nato.Cms.Domain.Repositories.Tests
     /// </summary>
     public class SqlExceptionMocker
     {
-        private static T Construct<T>(int ctorIndex, params object[] p)
-        {
-            return (from ctor in typeof(T).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance)
-                where ctor.GetParameters().Count() == p.Count()
-                select (T)ctor.Invoke(p)).Single();
-        }
-
         public static SqlException MakeSqlException(int errorNumber)
         {
             var collection = Construct<SqlErrorCollection>(0);
@@ -141,6 +134,13 @@ namespace Nato.Cms.Domain.Repositories.Tests
                 .Invoke(null, new object[] { collection, "7.0.0" }) as SqlException;
 
             return e;
+        }
+
+        private static T Construct<T>(int ctorIndex, params object[] p)
+        {
+            return (from ctor in typeof(T).GetConstructors(BindingFlags.NonPublic | BindingFlags.Instance)
+                where ctor.GetParameters().Count() == p.Count()
+                select (T)ctor.Invoke(p)).Single();
         }
     }
 }

@@ -16,15 +16,6 @@ namespace Nato.Cms.App.Web.Tests
     public class MeetingDates_Tests
     {
         /// <summary>
-        /// Helper for generating test Meetings.
-        /// </summary>
-        /// <returns>A Meeting with a given start date.</returns>
-        private Meeting GetMeeting(DateTime startDate)
-        {
-            return new Meeting(It.IsAny<int>(), startDate, new DateTime(2015, 9, 30), new Group("Test Group"));
-        }
-
-        /// <summary>
         /// For Monday, it will go back 7 days to the Monday and then back three more day to the Friday (10 days).
         /// </summary>
         [TestMethod]
@@ -152,6 +143,15 @@ namespace Nato.Cms.App.Web.Tests
             var meetingDates = meetingDatesHelper.GetDefaultDates();
 
             Assert.AreEqual(new DateTime(2015, 9, 4).AddDays(1).AddSeconds(-1), meetingDates.VotingAssociationEndDate);
+        }
+
+        /// <summary>
+        /// Helper for generating test Meetings.
+        /// </summary>
+        /// <returns>A Meeting with a given start date.</returns>
+        private Meeting GetMeeting(DateTime startDate)
+        {
+            return new Meeting(It.IsAny<int>(), startDate, new DateTime(2015, 9, 30), new Group("Test Group"));
         }
     }
 }

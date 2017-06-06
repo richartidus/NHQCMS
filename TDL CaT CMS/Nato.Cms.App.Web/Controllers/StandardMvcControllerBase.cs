@@ -95,20 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Prepares a redirect action following successful creation of new entity in datastore
-        /// </summary>
-        /// <param name="model">Model that can be used in the redirect</param>
-        /// <returns>Redirect to route action</returns>
-        protected abstract RedirectToRouteResult PrepareNewActionSuccessRedirect(TViewModel model);
-
-        /// <summary>
-        /// Prepares a view for creating a new entity using the supplied view model
-        /// </summary>
-        /// <param name="model">The model to  use in the view</param>
-        /// <returns>The prepared view</returns>
-        protected abstract ActionResult PrepareNewView(TViewModel model);
-
-        /// <summary>
         /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
         /// </summary>
         /// <param name="model">Model with updated values</param>
@@ -140,20 +126,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnView;
         }
-
-        /// <summary>
-        /// Prepares a view for deleting an entity using the supplied view model.
-        /// </summary>
-        /// <param name="model">The model to use in the view.</param>
-        /// <returns>The prepared view.</returns>
-        protected abstract ActionResult PrepareDeleteView(TViewModel model);
-
-        /// <summary>
-        /// Prepares a redirect action following successful deletion of an entity in the data store.
-        /// </summary>
-        /// <param name="model">Model that can be used in the redirect.</param>
-        /// <returns>Redirect to route action.</returns>
-        protected abstract RedirectToRouteResult PrepareDeleteActionSuccessRedirect(TViewModel model);
 
         /// <summary>
         /// Gets a generic view for deleting an entity.
@@ -222,6 +194,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             return view;
         }
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected abstract RedirectToRouteResult PrepareNewActionSuccessRedirect(TViewModel model);
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected abstract ActionResult PrepareNewView(TViewModel model);
+
+        /// <summary>
+        /// Prepares a view for deleting an entity using the supplied view model.
+        /// </summary>
+        /// <param name="model">The model to use in the view.</param>
+        /// <returns>The prepared view.</returns>
+        protected abstract ActionResult PrepareDeleteView(TViewModel model);
+
+        /// <summary>
+        /// Prepares a redirect action following successful deletion of an entity in the data store.
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect.</param>
+        /// <returns>Redirect to route action.</returns>
+        protected abstract RedirectToRouteResult PrepareDeleteActionSuccessRedirect(TViewModel model);
 
         /// <summary>
         /// Prepares the redirect following successful update of an entity
