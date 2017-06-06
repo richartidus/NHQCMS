@@ -11,13 +11,18 @@ namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
     public class BasePermissionException : Exception
     {
         /// <summary>
-        /// Exception thrown when user requests a document they do not have permission for.
+        /// Initializes a new instance of the <see cref="BasePermissionException"/> class.
         /// </summary>
         public BasePermissionException(string message)
             : base(message)
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BasePermissionException"/> class.
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="context"></param>
         protected BasePermissionException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {

@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         : SearchControllerBase<ChangeProposalSearchViewModel, ChangeProposalSearchHitViewModel, ChangeProposal>
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ProposalSearchController"/> class.
         /// </summary>
         /// <param name="logger"></param>
         /// <param name="unitOfWork"></param>

@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private readonly User _currentUser;
 
         /// <summary>
-        /// Constructor for the Convert, passing in a unit of work for accessing repositories
+        /// Initializes a new instance of the <see cref="DgwmWorkflowProcessConverter"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to access repositories</param>
         /// <param name="currentUser">Gets the current <see cref="User"/> viewing the workflow status.</param>
