@@ -105,7 +105,14 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
-            @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+            @Ajax.ModalLink(
+            "Publish Draft",
+            "Publish Draft",
+            "PublishDraftModal",
+            "Documents",
+            new { id = Model.DocumentId },
+            new { @class = "btn btn-default"},
+            AjaxModalSize.Medium)
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
         {
@@ -142,7 +149,7 @@
            "DeleteDraftModal",
            "Documents",
            new { id = Model.DocumentId },
-           new { @class = "btn btn-default", id = "deleteDraft" },
+           new { @class = "btn btn-default"},
            AjaxModalSize.Medium)
         }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
