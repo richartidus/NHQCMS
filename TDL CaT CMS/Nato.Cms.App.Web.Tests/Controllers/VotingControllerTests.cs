@@ -155,7 +155,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.AreEqual("There are no documents to vote on", actual);
         }
 
-
         private ControllerContext MockControllerContext()
         {
             var mockHttpContext = new Mock<HttpContextBase>();

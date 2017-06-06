@@ -183,6 +183,5 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             return submissionController;
         }
-
     }
 }

@@ -632,6 +632,5 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
         }
-
     }
 }

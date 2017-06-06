@@ -41,7 +41,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
         private Mock<UnitOfWork> MockRepositoryFacade { get; set; }
 
-
         [TestInitialize]
         public void InitaliseTests()
         {

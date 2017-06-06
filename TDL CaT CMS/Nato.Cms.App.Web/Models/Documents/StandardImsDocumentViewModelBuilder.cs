@@ -29,6 +29,5 @@
         {
             // TODO: Add reference information to the view model
         }
-
     }
 }
