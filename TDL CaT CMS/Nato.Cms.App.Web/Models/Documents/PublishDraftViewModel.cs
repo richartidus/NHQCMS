@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public int DocumentId { get; set; }
 
         /// <summary>
-        /// Gets or sets the number of the <see cref="Revision"/> being deleted.
+        /// Gets or sets the number of the <see cref="Revision"/> being published.
         /// </summary>
         [Display(Name = "Draft Number")]
         public string DocumentNumber { get; set; }
