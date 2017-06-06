@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models
     public class ProcessViewModelMessage
     {
         /// <summary>
-        /// Constructor for the message
+        /// Initializes a new instance of the <see cref="ProcessViewModelMessage"/> class.
         /// </summary>
         /// <param name="type">Type of message, Error or Success</param>
         /// <param name="message">Message content</param>

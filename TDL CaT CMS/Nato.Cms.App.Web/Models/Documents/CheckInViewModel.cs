@@ -11,14 +11,14 @@ namespace Nato.Cms.App.Web.Models.Documents
     public class CheckInViewModel
     {
         /// <summary>
-        /// Paramaterless constructor used by MVC model binding.
+        /// Initializes a new instance of the <see cref="CheckInViewModel"/> class.
         /// </summary>
         public CheckInViewModel()
         {
         }
 
         /// <summary>
-        /// Creates a new check in model for the passed document.
+        /// Initializes a new instance of the <see cref="CheckInViewModel"/> class.
         /// </summary>
         /// <param name="documentCheckingInTo">The document being checked in to.</param>
         public CheckInViewModel(Document documentCheckingInTo)

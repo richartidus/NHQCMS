@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool m_disposed = false;
 
         /// <summary>
-        /// Standard constructor
+        /// Initializes a new instance of the <see cref="StandardMvcControllerBase{TViewModel, TEntity}"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>

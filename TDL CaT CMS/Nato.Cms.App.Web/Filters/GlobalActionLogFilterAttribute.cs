@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Filters
         private ILogger m_logger;
 
         /// <summary>
-        /// Creates a new instance using the passed logger.
+        /// Initializes a new instance of the <see cref="GlobalActionLogFilterAttribute"/> class.
         /// </summary>
         /// <param name="logger">Logger to log the events to.</param>
         public GlobalActionLogFilterAttribute(ILogger logger)

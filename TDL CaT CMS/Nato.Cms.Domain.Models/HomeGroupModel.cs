@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Instantiate the list of quick links
+        /// Initializes a new instance of the <see cref="HomeGroupModel"/> class.
         /// </summary>
         public HomeGroupModel(int id = default(int))
             : base(id)

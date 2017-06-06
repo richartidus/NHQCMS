@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models
         private List<ReviewViewModel> returnValue = new List<ReviewViewModel>();
 
         /// <summary>
-        /// Takes the Domain Model for the DGWM Work Flow for conversion into the view model
+        /// Initializes a new instance of the <see cref="ReviewViewModel"/> class.
         /// </summary>
         /// <param name="workFlows">Domain Model</param>
         /// <param name="user">User making the request</param>

@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private NewNhqc3sDocumentViewModel m_viewModelBeingBuilt;
 
         /// <summary>
-        /// View model builder for the NewNhqcsViewModel
+        /// Initializes a new instance of the <see cref="NewNhqc3sDocumentViewModelFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>

@@ -6,14 +6,15 @@
     public class FileType : DataStoreEntityBase
     {
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="FileType"/> class.
         /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected FileType()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="FileType"/> class.
         /// </summary>
         /// <param name="type">Type of file</param>
         /// <param name="extension">Extension</param>

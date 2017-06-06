@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
     public class EditorForReleasabilityViewModel
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="EditorForReleasabilityViewModel"/> class.
         /// </summary>
         public EditorForReleasabilityViewModel()
         {

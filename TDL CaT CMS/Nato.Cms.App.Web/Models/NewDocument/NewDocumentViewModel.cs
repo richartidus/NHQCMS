@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private string m_title = string.Empty;
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="NewDocumentViewModel"/> class.
         /// </summary>
         protected NewDocumentViewModel()
         {

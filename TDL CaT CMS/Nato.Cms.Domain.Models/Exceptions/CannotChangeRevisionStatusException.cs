@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
     public class CannotChangeRevisionStatusException : Exception
     {
         /// <summary>
-        /// Default constructor
+        /// Initializes a new instance of the <see cref="CannotChangeRevisionStatusException"/> class.
         /// </summary>
         public CannotChangeRevisionStatusException()
             : base()
@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CannotChangeRevisionStatusException"/> class.
         /// </summary>
         /// <param name="message">Exception message</param>
         public CannotChangeRevisionStatusException(string message)
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CannotChangeRevisionStatusException"/> class.
         /// </summary>
         /// <param name="message">Exception Message</param>
         /// <param name="inner">Inner exception that caused this exception</param>
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
         }
 
         /// <summary>
-        /// Serialization constructor
+        /// Initializes a new instance of the <see cref="CannotChangeRevisionStatusException"/> class.
         /// </summary>
         /// <param name="info">Serialization information</param>
         /// <param name="context">Context to write to</param>
