@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Repositories
         /// <param name="entity">The entity to load.</param>
         /// <param name="navigationProperty">The collection property to load.</param>
         /// <typeparam name="TElement">The collection property type.</typeparam>
-        public void LoadCollection<TElement>(TEntity entity, Expression<Func<TEntity, ICollection<TElement>>> navigationProperty)
+        public virtual void LoadCollection<TElement>(TEntity entity, Expression<Func<TEntity, ICollection<TElement>>> navigationProperty)
             where TElement : class
         {
             context.Entry(entity).Collection(navigationProperty).Load();
