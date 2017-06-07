@@ -33,12 +33,7 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
         public NationDomainModelBuilder(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), $"The unit of work cannot be null.");
-            }
-
-            _unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork), $"The unit of work cannot be null.");
         }
 
         /// <summary>
