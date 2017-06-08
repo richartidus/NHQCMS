@@ -439,7 +439,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult DeleteDraftForDocument(int documentId)
         {
             var document = GetRepository<Document>().Get(documentId);
-            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess", document.Group.Id);
+            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess");
 
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
             if (!permissionService.CanDeleteDraft(document))
