@@ -416,7 +416,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to delete.</param>
         /// <returns>A modal view for confirming the deletion of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
         public PartialViewResult DeleteDraftModal(int id)
         {
             var document = GetRepository<Document>().Get(id);
@@ -437,11 +436,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Success or error result of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
         public PartialViewResult DeleteDraftForDocument(int documentId)
         {
             var document = GetRepository<Document>().Get(documentId);
-            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess", document.Group.Id);
+            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess");
 
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
             if (!permissionService.CanDeleteDraft(document))
