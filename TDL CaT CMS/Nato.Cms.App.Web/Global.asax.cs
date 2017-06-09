@@ -31,17 +31,23 @@ namespace Nato.Cms.App.Web
 
         /// <summary>
         /// Implementation of the <see cref="NinjectHttpApplication"/> abstract method.
-        /// Responsible for loading all the dependency resolver objects required to use the application
+        /// Responsible for loading all the dependency resolver objects required to use the application.
         /// </summary>
         /// <returns>Ninject Kernal</returns>
         protected override IKernel CreateKernel()
         {
             var kernal = new StandardKernel();
+
+            // Load the dependency resolvers with this assembly.
             kernal.Load(Assembly.GetExecutingAssembly());
 
-            kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
+            // Bind the database context using request scope.
+            kernal.Bind<CmsDbContext>()
+                .ToSelf()
+                .InRequestScope()
+                .WithConstructorArgument("CmsContext");
 
-
+            // Bind the global attribute filters.
             kernal.BindFilter<SharePointAuthorizeAttribute>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
             kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
