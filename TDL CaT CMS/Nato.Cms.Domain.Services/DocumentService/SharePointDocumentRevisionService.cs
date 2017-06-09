@@ -119,12 +119,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     }
 
                     // Delete the draft revision from the database.
+                    var revisionDocumentId = revision.Document.Id;
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
                     // If we only have revision, delete the document as well.
                     if (hasOnlyRevisions)
                     {
-                        _unitOfWork.GetRepository<Document>().Delete(revision.Document.Id);
+                        _unitOfWork.GetRepository<Document>().Delete(revisionDocumentId);
                     }
 
                     // If we have a draft file, delete it from the SharePoint.
