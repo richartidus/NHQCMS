@@ -1,7 +1,5 @@
 ﻿using System.Reflection;
-using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Logging;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -12,17 +10,21 @@ namespace Nato.Cms.App.Web.Helpers
     public static class NinjectHelper
     {
         /// <summary>
-        /// Gets a Ninject StandardKernel which binds CmsDbContext in a transient scope using "CmsContext" as a constructor argument.
+        /// Generates a <see cref="StandardKernel"/> to resolve dependencies with.
         /// </summary>
-        /// <returns>A Ninject StandardKernel which binds CmsDbContext in a transient scope using "CmsContext" as a constructor argument.</returns>
+        /// <returns>A populated <see cref="StandardKernel"/>.</returns>
         public static StandardKernel GetDbResolverWithTransientScope()
         {
             var kernel = new StandardKernel();
 
+            // Load the dependency resolvers with this assembly.
             kernel.Load(Assembly.GetExecutingAssembly());
-            kernel.Bind<CmsDbContext>().To<CmsDbContext>().InTransientScope().WithConstructorArgument("CmsContext");
 
-            kernel.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
+            // Bind the database context using transient scope.
+            kernel.Bind<CmsDbContext>()
+                .ToSelf()
+                .InTransientScope()
+                .WithConstructorArgument("CmsContext");
 
             return kernel;
         }
