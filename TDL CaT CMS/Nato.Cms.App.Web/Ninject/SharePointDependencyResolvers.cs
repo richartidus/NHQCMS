@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Ninject
     /// <summary>
     /// Resolves SharePoint Context reliant dependencies between interfaces and concrete implementations.
     /// </summary>
-    public class SharePointDependancyResolvers : NinjectModule
+    public class SharePointDependencyResolvers : NinjectModule
     {
         /// <summary>
         /// Sets up the binding between the interface and implementation.

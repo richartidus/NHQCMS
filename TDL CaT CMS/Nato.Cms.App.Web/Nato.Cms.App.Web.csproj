@@ -562,7 +562,7 @@
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="Ninject\SimpleDependencyResolvers.cs" />
-    <Compile Include="Ninject\SharePointDependancyResolvers.cs" />
+    <Compile Include="Ninject\SharePointDependencyResolvers.cs" />
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
