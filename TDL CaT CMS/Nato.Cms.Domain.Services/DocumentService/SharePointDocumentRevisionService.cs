@@ -115,9 +115,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     // Remove any associated collaborations from the database.
                     foreach (var collaboration in revision.Collaborations.ToList())
                     {
+                        // Remove any associated collaborators.
                         foreach (var collaborator in collaboration.Collaborators.ToList())
                         {
                             _unitOfWork.GetRepository<Collaborator>().Delete(collaborator.Id);
+                        }
+
+                        // Remove any collaborator messages.
+                        foreach (var collaborationMessage in collaboration.CollaborationMessages.ToList())
+                        {
+                            _unitOfWork.GetRepository<CollaborationMessage>().Delete(collaborationMessage.Id);
                         }
 
                         _unitOfWork.GetRepository<DocumentCollaboration>().Delete(collaboration.Id);
