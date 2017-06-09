@@ -565,6 +565,7 @@
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SimpleDependencyResolvers.cs" />
+    <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Scripts\Editors\ReportEditor.js" />

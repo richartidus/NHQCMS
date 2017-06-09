@@ -5,9 +5,7 @@ using System.Web.Optimization;
 using System.Web.Routing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Logging;
 using Ninject;
 using Ninject.Web.Common;
 using Ninject.Web.Mvc.FilterBindingSyntax;
@@ -43,7 +41,6 @@ namespace Nato.Cms.App.Web
 
             kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
 
-            kernal.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
 
             kernal.BindFilter<SharePointAuthorizeAttribute>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);

@@ -15,17 +15,6 @@ namespace Nato.Cms.App.Web.Ninject
     public static class NinjectBindings
     {
         /// <summary>
-        /// Sets up the binding between <see cref="ILogger"/> and <see cref="NLogLogger"/>.
-        /// </summary>
-        /// <param name="ninjectContext">The context for the injection.</param>
-        /// <returns>Logger to be injected.</returns>
-        public static ILogger BindNLogLogger(IContext ninjectContext)
-        {
-            var scope = ninjectContext.Request.Service.FullName;
-            return new NLogLogger(WebConfigurationManager.AppSettings["LogFolder"], scope);
-        }
-
-        /// <summary>
         /// Creates a new <see cref="ClientContext"/> using the current users SharePoint cookie.
         /// </summary>
         /// <returns>The created <see cref="ClientContext"/>.</returns>
