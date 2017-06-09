@@ -6,12 +6,12 @@ using Ninject.Modules;
 namespace Nato.Cms.App.Web.Ninject
 {
     /// <summary>
-    /// Binds the IGroupLogoService to the GroupLogoFileSystemService.
+    /// Resolves dependencies for <see cref="IGroupLogoService"/>.
     /// </summary>
-    public class GroupLogoServiceDependancyResolver : NinjectModule
+    public class GroupLogoServiceDependencyResolver : NinjectModule
     {
         /// <summary>
-        /// Configures the IGroupLogoService binding.
+        /// Sets up the binding between the interfaces and the concrete implementations.
         /// </summary>
         public override void Load()
         {
