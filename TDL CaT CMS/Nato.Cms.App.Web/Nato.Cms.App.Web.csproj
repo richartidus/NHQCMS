@@ -556,18 +556,15 @@
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
-    <Compile Include="Ninject\CalendarHandlerResolver.cs" />
     <Compile Include="Ninject\NinjectBindings.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
-    <Compile Include="Ninject\CalendarServiceResolver.cs" />
-    <Compile Include="Ninject\MissingFileServiceDependancyResolver.cs" />
-    <Compile Include="Ninject\UserServiceResolver.cs" />
     <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\SimpleDependencyResolvers.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
@@ -1149,7 +1146,6 @@
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
-    <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\RecordSectionHeaderViewModel.cs" />
@@ -1170,7 +1166,6 @@
     <Compile Include="Models\Groups\Participants\ParticipantsUserViewModel.cs" />
     <Compile Include="Models\Users\UserRowViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModel.cs" />
-    <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
     <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
@@ -1220,7 +1215,6 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsInfoViewModel.cs" />
-    <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewConfigurationFactories\MeetingDocumentAssociationPartialViewFactory.cs" />
     <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
