@@ -112,6 +112,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
 
+                    // Remove any associated collaborations from the database.
+                    foreach (var collaboration in revision.Collaborations.ToList())
+                    {
+                        foreach (var collaborator in collaboration.Collaborators.ToList())
+                        {
+                            _unitOfWork.GetRepository<Collaborator>().Delete(collaborator.Id);
+                        }
+
+                        _unitOfWork.GetRepository<DocumentCollaboration>().Delete(collaboration.Id);
+                    }
+
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
                     {
