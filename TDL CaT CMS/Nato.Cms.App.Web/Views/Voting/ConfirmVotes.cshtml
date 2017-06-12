@@ -33,58 +33,58 @@
                     </tr>
                 </thead>
                 <tbody>
-                @{
-                    for (int i = 0; i < Model.VotedMovementIds.Count; i++)
-                    {
-                        <tr class="voteRow" id="@Model.Documents.ElementAt(i).Key">
-                            <td>
-                                @Model.Documents.ElementAt(i).Value.Name
-                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                            </td>
-                            <td>
-                                @Model.Documents.ElementAt(i).Value.DocumentTitle
-                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
-                                <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId" />
-                            </td>
-                            <td class="middle">
-                                @Model.Documents.ElementAt(i).Value.Section
-                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
-                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
-                            </td>
-                            @foreach (MovementData move in Model.Movements)
-                            {
-                                <td class="middle move">
-                                    @{
-                                        if (move.AllowVote && Model.VotedMovementIds[Model.VotedMovementIds.ElementAt(i).Key] == move.Id)
-                                        {
-                                            <div class="img-circle"></div>
-                                        }
-                                        else
-                                        {
-                                            <span></span>
-                                        }
-                                    }
+                    @{
+                        for (int i = 0; i < Model.VotedMovementIds.Count; i++)
+                        {
+                            <tr class="voteRow" id="@Model.Documents.ElementAt(i).Key">
+                                <td>
+                                    @Model.Documents.ElementAt(i).Value.Name
+                                    <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
                                 </td>
-                            }
-                            <td class="middle">
-                                <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                                <input type="checkbox" class="confirmCheckbox" name="ConfirmedVotes[@i].Value" value="true" />
-                                <input type="hidden" name="ConfirmedVotes[@i].Value" value="false" />
-                            </td>
-                        </tr>
+                                <td>
+                                    @Model.Documents.ElementAt(i).Value.DocumentTitle
+                                    <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
+                                    <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId" />
+                                </td>
+                                <td class="middle">
+                                    @Model.Documents.ElementAt(i).Value.Section
+                                    <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                                    <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
+                                </td>
+                                @foreach (MovementData move in Model.Movements)
+                                {
+                                    <td class="middle move">
+                                        @{
+                                            if (move.AllowVote && Model.VotedMovementIds[Model.VotedMovementIds.ElementAt(i).Key] == move.Id)
+                                            {
+                                                <div class="img-circle"></div>
+                                            }
+                                            else
+                                            {
+                                                <span></span>
+                                            }
+                                        }
+                                    </td>
+                                            }
+                                <td class="middle">
+                                    <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                                    <input type="checkbox" class="confirmCheckbox" name="ConfirmedVotes[@i].Value" value="true" />
+                                    <input type="hidden" name="ConfirmedVotes[@i].Value" value="false" />
+                                </td>
+                            </tr>
+                                            }
                     }
-                }
                 </tbody>
             </table>
             <div class="form-group">
                 @for (int i = 0; i < Model.VotedMovementIds.Count; i++)
                 {
-                    <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key"/>
-                    <input id="@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value"/>
+                    <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key" />
+                    <input id="@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value" />
                 }
             </div>
         </div>
-    }
+                                            }
 </div>
 
 <div class="pull-right">
@@ -96,7 +96,8 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span></button>
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title">Confirm Vote</h4>
             </div>
             <div class="modal-body">
@@ -122,31 +123,34 @@
 </script>
 
 <script type="text/javascript">
-    $(document).ready(function() {
+
+    var dataTable;
+
+    $(document).ready(function () {
         $('td span').parent().addClass('grey');
-        SetupDataTable();
+        dataTable = SetupDataTable();
     });
 
-    $('#confirmVotes').on("click", function() {
-        var votesWereConfirmed = $('input:checkbox:checked').length > 0;
+    $('#confirmVotes').on("click", function () {
+        var votesWereConfirmed = GetNumberOfConfirmedVotes() > 0;
         if (votesWereConfirmed) {
             GetModal();
         } else {
             $('#noConfirmedVotes').show();
-            $('input:checkbox').on("click", function() {
+            $('input:checkbox').on("click", function () {
                 $('#noConfirmedVotes').hide();
             })
         }
     });
 
-    $('#submitForm').on("click", function() {
+    $('#submitForm').on("click", function () {
         $('form').submit();
     });
 
     // Finds all the votes and all the confirmed votes and displays this in a modal.
     function GetModal() {
-        var numberOfVotes = $('.voteRow').length;
-        var numberOfConfirmedVotes = $('.confirmCheckbox:checked').length;
+        var numberOfVotes = dataTable.rows('.voteRow').count();
+        var numberOfConfirmedVotes = GetNumberOfConfirmedVotes();
         var template = $('#confirmVoteBodyTemplate').clone().html();
 
         var body = template
@@ -160,12 +164,19 @@
     function SetupDataTable() {
         ///<summary>Setup the DataTable for the confirm votes table.</summary>
 
-        $("#confirm-votes-table").dataTable({
+        return $("#confirm-votes-table").DataTable({
             paging: false,
             columnDefs: [
                 { "targets": "dt-no-sort", "orderable": false }
             ]
         });
+    }
+
+    function GetNumberOfConfirmedVotes() {
+        ///<summary>Retrieve the number of confirmed votes, contained within the datatable data.</summary>
+        ///<returns>Number of confirmed votes within the data tables.</returns>
+
+        return dataTable.$(".confirmCheckbox:checked", { "page": "all" }).length;
     }
 </script>
 
