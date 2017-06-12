@@ -114,22 +114,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var hasOnlyDraftRevision = revision.Document.OnlyContainsDrafts;
 
                     // Remove any associated collaborations from the database.
-                    foreach (var collaboration in revision.Collaborations.ToList())
-                    {
-                        // Remove any associated collaborators.
-                        foreach (var collaborator in collaboration.Collaborators.ToList())
-                        {
-                            _unitOfWork.GetRepository<Collaborator>().Delete(collaborator.Id);
-                        }
-
-                        // Remove any collaborator messages.
-                        foreach (var collaborationMessage in collaboration.CollaborationMessages.ToList())
-                        {
-                            _unitOfWork.GetRepository<CollaborationMessage>().Delete(collaborationMessage.Id);
-                        }
-
-                        _unitOfWork.GetRepository<DocumentCollaboration>().Delete(collaboration.Id);
-                    }
+                    DeleteAssociatedCollaborations(revision);
 
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
@@ -144,7 +129,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     // If we only have a draft revision...
                     if (hasOnlyDraftRevision)
                     {
-                        // Delete any associated document attachments.
+                        // Delete any associated document attachments from the database.
                         DeleteAssociatedAttachments(revisionDocumentId);
 
                         // Delete the document.
@@ -831,7 +816,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Deletes any associated attachments to a document.
+        /// Deletes any associated <see cref="DocumentCollaboration"/>s of a <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to delete associated <see cref="DocumentCollaboration"/>s from.</param>
+        private void DeleteAssociatedCollaborations(Revision revision)
+        {
+            foreach (var collaboration in revision.Collaborations.ToList())
+            {
+                // Remove any associated collaborators.
+                foreach (var collaborator in collaboration.Collaborators.ToList())
+                {
+                    _unitOfWork.GetRepository<Collaborator>().Delete(collaborator.Id);
+                }
+
+                // Remove any collaborator messages.
+                foreach (var collaborationMessage in collaboration.CollaborationMessages.ToList())
+                {
+                    _unitOfWork.GetRepository<CollaborationMessage>().Delete(collaborationMessage.Id);
+                }
+
+                _unitOfWork.GetRepository<DocumentCollaboration>().Delete(collaboration.Id);
+            }
+        }
+
+        /// <summary>
+        /// Deletes any associated attachments of a <see cref="Document"/>.
         /// </summary>
         /// <param name="documentId">The <see cref="Document"/> to delete associated attachments from.</param>
         private void DeleteAssociatedAttachments(int documentId)
