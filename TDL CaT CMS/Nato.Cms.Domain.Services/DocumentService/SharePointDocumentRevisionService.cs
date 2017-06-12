@@ -723,7 +723,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ensures the correct <see cref="DocumentContentType"/> is set on the SharePoint file.
+        /// Ensures the correct <see cref="DocumentRevisionContentTypeIds"/> is set on the SharePoint file.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <param name="file">The <see cref="SharePointFile"/> to update.</param>
