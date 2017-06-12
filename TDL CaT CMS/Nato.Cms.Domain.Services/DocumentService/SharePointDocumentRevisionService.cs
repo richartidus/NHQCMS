@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
+                    var hasOnlyDraftRevision = revision.Document.OnlyContainsDrafts;
 
                     // Remove any associated collaborations from the database.
                     foreach (var collaboration in revision.Collaborations.ToList())
@@ -141,8 +141,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var revisionDocumentId = revision.Document.Id;
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
-                    if (hasOnlyRevisions)
                     // If we only have a draft revision...
+                    if (hasOnlyDraftRevision)
                     {
                         // Delete any associated document attachments.
                         DeleteAssociatedAttachments(revisionDocumentId);
