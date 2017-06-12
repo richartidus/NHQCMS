@@ -19,7 +19,7 @@
         @Html.HiddenFor(m => m.GroupId)
 
         <div class="form-horizontal">
-            <table class="table table-bordered">
+            <table id="confirm-votes-table" class="table table-bordered">
                 <thead>
                     <tr>
                         <th>CP Number</th>
@@ -124,6 +124,7 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('td span').parent().addClass('grey');
+        SetupDataTable();
     });
 
     $('#confirmVotes').on("click", function() {
@@ -155,11 +156,22 @@
         $('#confirmVoteBody').empty().append(body);
         $('#confirmVoteModal').modal().show();
     };
+
+    function SetupDataTable() {
+        ///<summary>Setup the DataTable for the confirm votes table.</summary>
+
+        $("#confirm-votes-table").dataTable({
+            paging: false,
+            columnDefs: [
+                { "targets": "dt-no-sort", "orderable": false }
+            ]
+        });
+    }
 </script>
 
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 @section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/DataTables-Basic")
 }

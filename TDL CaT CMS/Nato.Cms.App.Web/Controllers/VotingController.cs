@@ -359,6 +359,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 model = RemoveChangeProposalsWithNoVotes(model);
+
                 returnValue = View("ConfirmVotes", model);
             }
 
@@ -619,6 +620,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>An updated model with only the Change Proposals needed for voting. (i.e. not containing those with no votes)</returns>
         private ActiveVotingPeriodViewModel RemoveChangeProposalsWithNoVotes(ActiveVotingPeriodViewModel model)
         {
+            // Retrieve documents that are votable.
+            var group = GetRepository<Group>().Get(model.GroupId);
+            var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
+            if (activePeriod != null && activePeriod.Active)
+            {
+                _userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
+                var documentVotingPeriodsRequiringvotes =
+                    GetDocumentVotingPeriodsRequiringvotes(activePeriod);
+
+                model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
+                    k => k.Revision.Id,
+                    ConvertToDocumentData);
+            }
+
             var listOfKeysToRemove = new List<int>();
             foreach (var vote in model.VotedMovementIds)
             {
