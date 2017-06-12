@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
@@ -140,9 +141,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var revisionDocumentId = revision.Document.Id;
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
-                    // If we only have revision, delete the document as well.
                     if (hasOnlyRevisions)
+                    // If we only have a draft revision...
                     {
+                        // Delete any associated document attachments.
+                        DeleteAssociatedAttachments(revisionDocumentId);
+
+                        // Delete the document.
                         _unitOfWork.GetRepository<Document>().Delete(revisionDocumentId);
                     }
 
@@ -822,6 +827,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 // We've timed out! Log this but continue without PDF as a published file.
                 _logger.Error($"PDF conversion timed out for revision ID: {revision.Id}.");
+            }
+        }
+
+        /// <summary>
+        /// Deletes any associated attachments to a document.
+        /// </summary>
+        /// <param name="documentId">The <see cref="Document"/> to delete associated attachments from.</param>
+        private void DeleteAssociatedAttachments(int documentId)
+        {
+            // Delete any references.
+            var documentReferences = _unitOfWork.GetRepository<Ac322DocumentReference>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentReference in documentReferences)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentReference>().Delete(documentReference.Id);
+            }
+
+            // Delete any annexes.
+            var documentAnnexes = _unitOfWork.GetRepository<Ac322DocumentAnnex>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentAnnex in documentAnnexes)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentAnnex>().Delete(documentAnnex.Id);
+            }
+
+            // Delete any enclosures.
+            var documentEnclosures = _unitOfWork.GetRepository<Ac322DocumentEnclosure>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentEnclosure in documentEnclosures)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentEnclosure>().Delete(documentEnclosure.Id);
             }
         }
     }
