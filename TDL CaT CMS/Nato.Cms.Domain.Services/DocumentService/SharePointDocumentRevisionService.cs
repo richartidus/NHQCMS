@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
@@ -86,12 +87,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Delete the provided draft <see cref="Revision"/>.
+        /// Deletes the draft <see cref="Revision"/> (and <see cref="Document"/> if only drafts exist).
         /// </summary>
         /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
-        public void DeleteDraft(Revision revision, User userPerformingAction)
+        public void DraftDelete(Revision revision, User userPerformingAction)
         {
             // Make sure the revision is in the draft state.
             if (revision.Status != RevisionStatus.Draft)
@@ -110,7 +111,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
+                    var hasOnlyDraftRevision = revision.Document.OnlyContainsDrafts;
+
+                    // Remove any associated collaborations from the database.
+                    DeleteAssociatedCollaborations(revision);
 
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
@@ -119,12 +123,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     }
 
                     // Delete the draft revision from the database.
+                    var revisionDocumentId = revision.Document.Id;
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
-                    // If we only have revision, delete the document as well.
-                    if (hasOnlyRevisions)
+                    // If we only have a draft revision...
+                    if (hasOnlyDraftRevision)
                     {
-                        _unitOfWork.GetRepository<Document>().Delete(revision.Document.Id);
+                        // Delete any associated document attachments from the database.
+                        DeleteAssociatedAttachments(revisionDocumentId);
+
+                        // Delete the document.
+                        _unitOfWork.GetRepository<Document>().Delete(revisionDocumentId);
                     }
 
                     // If we have a draft file, delete it from the SharePoint.
@@ -699,7 +708,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ensures the correct <see cref="DocumentContentType"/> is set on the SharePoint file.
+        /// Ensures the correct <see cref="DocumentRevisionContentTypeIds"/> is set on the SharePoint file.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <param name="file">The <see cref="SharePointFile"/> to update.</param>
@@ -803,6 +812,67 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 // We've timed out! Log this but continue without PDF as a published file.
                 _logger.Error($"PDF conversion timed out for revision ID: {revision.Id}.");
+            }
+        }
+
+        /// <summary>
+        /// Deletes any associated <see cref="DocumentCollaboration"/>s of a <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to delete associated <see cref="DocumentCollaboration"/>s from.</param>
+        private void DeleteAssociatedCollaborations(Revision revision)
+        {
+            foreach (var collaboration in revision.Collaborations.ToList())
+            {
+                // Remove any associated collaborators.
+                foreach (var collaborator in collaboration.Collaborators.ToList())
+                {
+                    _unitOfWork.GetRepository<Collaborator>().Delete(collaborator.Id);
+                }
+
+                // Remove any collaborator messages.
+                foreach (var collaborationMessage in collaboration.CollaborationMessages.ToList())
+                {
+                    _unitOfWork.GetRepository<CollaborationMessage>().Delete(collaborationMessage.Id);
+                }
+
+                _unitOfWork.GetRepository<DocumentCollaboration>().Delete(collaboration.Id);
+            }
+        }
+
+        /// <summary>
+        /// Deletes any associated attachments of a <see cref="Document"/>.
+        /// </summary>
+        /// <param name="documentId">The <see cref="Document"/> to delete associated attachments from.</param>
+        private void DeleteAssociatedAttachments(int documentId)
+        {
+            // Delete any references.
+            var documentReferences = _unitOfWork.GetRepository<Ac322DocumentReference>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentReference in documentReferences)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentReference>().Delete(documentReference.Id);
+            }
+
+            // Delete any annexes.
+            var documentAnnexes = _unitOfWork.GetRepository<Ac322DocumentAnnex>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentAnnex in documentAnnexes)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentAnnex>().Delete(documentAnnex.Id);
+            }
+
+            // Delete any enclosures.
+            var documentEnclosures = _unitOfWork.GetRepository<Ac322DocumentEnclosure>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentEnclosure in documentEnclosures)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentEnclosure>().Delete(documentEnclosure.Id);
             }
         }
     }

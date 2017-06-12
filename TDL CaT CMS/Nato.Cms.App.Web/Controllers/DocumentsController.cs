@@ -452,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
             }
 
-            _documentRevisionService.DeleteDraft(document.Draft, GetCurrentUser());
+            _documentRevisionService.DraftDelete(document.Draft, GetCurrentUser());
 
             return returnResult;
         }

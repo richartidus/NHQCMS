@@ -118,10 +118,6 @@
         {
             @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
-        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
-        {
-            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
-        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Reject))
         {
             <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
@@ -155,6 +151,10 @@
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
+        {
+            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
         {
