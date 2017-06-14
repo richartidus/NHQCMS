@@ -2,27 +2,44 @@
 @{
     ViewBag.Title = "NHQC3S Calendar";
 }
+
 <div class="row-fluid clearfix">
     <h2 class="inline-block">@ViewBag.Title</h2>
-
+    <div class="pull-right">
+        <table class="table table-bordered" style="width: auto;">
+            <tr>
+                <td>Key:</td>
+                <td style="background-color: #99e599;">Meeting</td>
+                <td style="background-color: #ffad33;">TDY</td>
+                <td style="background-color: #87cefa;">Leave</td>
+                <td style="background-color: #ff7c7c;">Sick</td>
+            </tr>
+        </table>
+    </div>
+    <span id="processing" style="font-size: 16px" class="text-center"></span>
     @if (Model.IsNato)
     {
         <div class="pull-right">
-            <table class="table table-bordered" style="width: auto;">
-                <tr>
-                    <td>Key:</td>
-                    <td style="background-color: #99e599;">Meeting</td>
-                    <td style="background-color: #ffad33;">TDY</td>
-                    <td style="background-color: #87cefa;">Leave</td>
-                    <td style="background-color: #ff7c7c;">Sick</td>
-                </tr>
-            </table>
+            <div class="dropdown" style="margin-right: 15px;">
+                <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown">
+                    Filter
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu groups">
+                    <li style="padding-left: 5px;"> <input type="checkbox" id="checkAll" checked />
+                    <label for="checkAll">Select All</label></li>
+                    @foreach (var group in Model.AvailableGroups)
+                    {
+                        <li style="padding-left: 10px;">
+                            <input type="checkbox" class="groupsCheck" id="@group.Value" name="@group.Value" value="@group.Value" checked />
+                            <label for="@group.Value" style="font-weight: normal !important;">@group.Text</label>
+                        </li>
+                    }
+                    <li><button class="btn btn-primary center-block" type="button" id="applyFilter" onclick="filterApplyButton()">Apply</button></li>
+                </ul>
+            </div>
         </div>
     }
-
-    <div class="pull-right">
-        <span id="processing" style="font-size: 16px" class="text-center"></span>
-    </div>
 </div>
 
 <div id="calendar"></div>
@@ -47,9 +64,23 @@
                     newEventClickCallback: newEventModal,
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
                     isNato: '@Model.IsNato'
-                });
+            });
 
+            filterApplyButton();
             bindEventHandlers();
+        });
+
+        function filterApplyButton() {
+            /// <summary>Button to submit group filters was pressed, filter those groups.</summary>
+            var checkedValues = $('.groupsCheck:checked');
+
+            natoCalendar.setFilterGroupIds(checkedValues);
+            natoCalendar.fullCalendar('rerenderEvents');
+        }
+
+        $("#checkAll").change(function () {
+            /// If selectall checkbox is changed then check or uncheck all checkboxes.
+            $(".groups input:checkbox").prop('checked', $(this).prop("checked"));
         });
 
         function newEventModal() {
