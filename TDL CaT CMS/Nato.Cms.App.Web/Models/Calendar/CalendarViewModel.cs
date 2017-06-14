@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Initializes a new instance of the <see cref="CalendarViewModel"/> class.
         /// </summary>
-        /// <param name="user">The user viewing the calendar.</param>
+        /// <param name="user">The <see cref="User"/> to use.</param>
         public CalendarViewModel(User user)
         {
             IsNato = user.IsNato();
