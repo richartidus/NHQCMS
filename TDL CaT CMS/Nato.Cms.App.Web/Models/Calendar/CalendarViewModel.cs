@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Web.Mvc;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Calendar
 {
@@ -13,8 +14,14 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <param name="user">The <see cref="User"/> to use.</param>
         public CalendarViewModel(User user)
         {
+            AvailableGroups = new SelectList(user.GetActiveGroups(), nameof(Group.Id), nameof(Group.Name));
             IsNato = user.IsNato();
         }
+
+        /// <summary>
+        /// Gets a list of available parent groups for the group being edited.
+        /// </summary>
+        public SelectList AvailableGroups { get; }
 
         /// <summary>
         /// Gets a value indicating whether the user is NATO.
