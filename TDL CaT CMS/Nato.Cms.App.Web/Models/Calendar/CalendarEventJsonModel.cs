@@ -36,6 +36,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public int Id { get; set; }
 
         /// <summary>
+        /// Gets or sets the Id of the group.
+        /// </summary>
+        [DataMember(Name = "groupId")]
+        public int? GroupId { get; set; }
+
+        /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
         [DataMember(Name = "title")]
@@ -90,6 +96,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         private void ConstructSelf(ICalendarEvent calendarEvent)
         {
             Id = calendarEvent.Id;
+            GroupId = calendarEvent.GroupId;
             Title = calendarEvent.Title;
             EventScope = calendarEvent.EventScope;
             StartTime = calendarEvent.StartTime;
