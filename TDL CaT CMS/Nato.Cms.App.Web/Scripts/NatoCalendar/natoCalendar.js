@@ -6,15 +6,17 @@
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
 
+        /// <field name="filterGroupIds" type="Object">The different group id's from the filter checkboxes.</field>
         var filterGroupIds = [];
 
         var showEvent = function (event) {
-            if (event.groupId === null) {
+            /// <summary>Filter the groups, if user group show on calendar, interrogate meetings by groupId.</summary>
+            /// <param name="event" type="Object">Is the data passed from the view.</param>
+            if (event.groupId == null) {
                 return true;
             }
             else {
                 for (var i = 0; i < filterGroupIds.length; ++i) {
-                    // Check each event if equal to the filtergroupid
                     if (filterGroupIds[i].value == event.groupId) {
                         return true;
                     }
