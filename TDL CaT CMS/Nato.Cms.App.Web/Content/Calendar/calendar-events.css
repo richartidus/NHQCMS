@@ -13,3 +13,23 @@
 .fc-event.fc-not-end, .fc-event.all-day-event {
     text-align: center;
 }
+
+.calendar-processing {
+    font-size: 16px;
+}
+
+.calendar-dropdown {
+    margin-right: 15px;
+}
+
+.dropdown-li-selectall {
+    padding-left: 5px;
+}
+
+.dropdown-li-group {
+    padding-left: 10px;
+}
+
+.group-label {
+    font-weight: normal !important;
+}
