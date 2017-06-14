@@ -6,9 +6,29 @@
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
 
+        var filterGroupIds = [];
+
+        var showEvent = function (event) {
+            if (event.groupId === null) {
+                return true;
+            }
+            else {
+                for (var i = 0; i < filterGroupIds.length; ++i) {
+                    // Check each event if equal to the filtergroupid
+                    if (filterGroupIds[i].value == event.groupId) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+
         /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
         var calendarOptions = {
             events: options.eventsUrl,
+            eventRender: function (event, element, view) {
+                return showEvent(event);
+            },
             loading: function (isLoading, view) {
                 inputHelpers.setElementProcessing($('#processing'), isLoading);
             },
@@ -77,6 +97,14 @@
 
             calendar.fullCalendar('refetchEvents');
         };
+
+        calendar.setFilterGroupIds = function (groupIds) {
+            /// <summary>Sets the Group IDs to show on the calendar.</summary>
+            /// <param name="groupIds" type="Object">List of group IDs to show.</param>
+
+            filterGroupIds = groupIds;
+            calendar.update();
+        }
 
         function addActiveButton(button) {
             /// <summary>Make a button active.</summary>
