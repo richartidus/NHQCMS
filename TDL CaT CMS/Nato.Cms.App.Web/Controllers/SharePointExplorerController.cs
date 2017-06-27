@@ -94,6 +94,32 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Downloads a file.
+        /// </summary>
+        /// <param name="serverRelativeUrl">Server relative URL to the file.</param>
+        /// <param name="webId">ID of the web containing the file.</param>
+        /// <returns>The downloaded file.</returns>
+        public ActionResult DownloadFile(string serverRelativeUrl, Guid webId)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingFile = context.Site.OpenWebById(webId);
+
+            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeUrl);
+            context.Load(file);
+            context.ExecuteQuery();
+
+            var streamResult = file.OpenBinaryStream();
+            context.ExecuteQuery();
+
+            // Return the file stream from the result. 
+            return new FileStreamResult(streamResult.Value, "application/octet-stream")
+            {
+                FileDownloadName = file.Name
+            };
+        }
+
+        /// <summary>
         /// Discards a check out on a file.
         /// </summary>
         /// <param name="serverRelativeUrl">Server relative URL to the file.</param>

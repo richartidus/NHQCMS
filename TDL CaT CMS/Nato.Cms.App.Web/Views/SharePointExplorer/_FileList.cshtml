@@ -2,6 +2,13 @@
 @using Nato.Cms.App.Web.Models.SharePointExplorer
 @model FileWrapper
 <ul>
+    <li data-jstree='{"icon":"fa fa-download"}' data-endpoint="@Url.Action(
+            "DownloadFile",
+            new
+            {
+                serverRelativeUrl = Model.File.ServerRelativeUrl,
+                webId = Model.WebId
+            })">Click to Download</li>
     <li data-jstree='{"icon":"fa fa-user"}'
         class="jstree-closed"
         data-node-type="@NodeType.User"
