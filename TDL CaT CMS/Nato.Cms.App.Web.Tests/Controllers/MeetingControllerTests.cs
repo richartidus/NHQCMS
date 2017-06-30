@@ -41,76 +41,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
         private Mock<UnitOfWork> MockRepositoryFacade { get; set; }
 
-        /// <summary>
-        /// Mocks various parts of the system used by the tests below.
-        /// </summary>
-        /// <param name="mockMeetingRepo"></param>
-        /// <returns></returns>
-        private MeetingController MeetingControllerFactory(Mock<GenericRepository<Meeting>> mockMeetingRepo)
-        {
-            var meetingToUpdate = new Meeting(
-                1,
-                DateTime.Parse("17/10/2011"),
-                DateTime.Parse("20/10/2011"),
-                m_SampleGroup,
-                1);
-            meetingToUpdate.Status = Domain.Models.Enums.MeetingStatus.Open;
-            meetingToUpdate.Releasability = ReleasabilityModels.GetValidReleasability();
-
-            var originatorsChoice = new Releasability("Originators Choice", 1);
-
-            var mockReleasability = new Mock<GenericRepository<Releasability>>();
-            mockReleasability.Setup(
-                s => s.Get(It.IsAny<Expression<Func<Releasability, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(new List<Releasability>() { originatorsChoice });
-
-            mockMeetingRepo.Setup(r => r.Get(It.IsAny<int>()))
-                .Returns(meetingToUpdate);
-
-            var votingPeriod = new VotingPeriod(
-                It.IsAny<DateTime>(),
-                It.IsAny<DateTime>(),
-                It.IsAny<DateTime>(),
-                It.IsAny<int>());
-            votingPeriod.Meeting = meetingToUpdate;
-
-            var mockVotingPeriod = new Mock<GenericRepository<VotingPeriod>>();
-            mockVotingPeriod.Setup(
-                s => s.Get(It.IsAny<Expression<Func<VotingPeriod, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(new List<VotingPeriod>() { votingPeriod });
-
-            var communities = new List<Community>
-            {
-                new Community("North Atlantic Treaty Organisation", "NATO", It.IsAny<int>())
-            };
-
-            var mockCommunityRepository = new Mock<GenericRepository<Community>>();
-            mockCommunityRepository.Setup(
-                c => c.Get(It.IsAny<Expression<Func<Community, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(communities);
-            mockCommunityRepository.Setup(c => c.Get(It.IsAny<bool>()))
-                .Returns(communities);
-
-            var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(s => s.Get(It.IsAny<int>()))
-                .Returns(new Group("some cap team group"));
-
-            MockRepositoryFacade.RegisterMockRepository(mockGroup.Object);
-            MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
-            MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
-            MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
-            MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
-            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
-            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockReleasabilitySetup().Object);
-            var meetingController = new MeetingController(
-                MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object);
-
-            ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
-
-            return meetingController;
-        }
-
         [TestInitialize]
         public void InitaliseTests()
         {
@@ -120,21 +50,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             PrepareMeetingRepository();
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
-        }
-
-        /// <summary>
-        /// Prepares the sample meeting repository
-        /// </summary>
-        private void PrepareMeetingRepository()
-        {
-            m_SampleMeetingRepositorySaveCallCount = 0;
-
-            var mockMeeting = UnitOfWorkMocker.MockMeetingSetup();
-
-            mockMeeting.Setup(r => r.Save(It.IsAny<Meeting>()))
-                .Callback<Meeting>(m => m_SampleMeetingRepositorySaveCallCount++);
-
-            MockRepositoryFacade.RegisterMockRepository(mockMeeting.Object);
         }
 
         /// <summary>
@@ -320,6 +235,91 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var actionResult = controller.Update(viewModel);
 
             Assert.IsNotNull(actionResult);
+        }
+
+        /// <summary>
+        /// Mocks various parts of the system used by the tests below.
+        /// </summary>
+        /// <param name="mockMeetingRepo"></param>
+        /// <returns></returns>
+        private MeetingController MeetingControllerFactory(Mock<GenericRepository<Meeting>> mockMeetingRepo)
+        {
+            var meetingToUpdate = new Meeting(
+                1,
+                DateTime.Parse("17/10/2011"),
+                DateTime.Parse("20/10/2011"),
+                m_SampleGroup,
+                1);
+            meetingToUpdate.Status = Domain.Models.Enums.MeetingStatus.Open;
+            meetingToUpdate.Releasability = ReleasabilityModels.GetValidReleasability();
+
+            var originatorsChoice = new Releasability("Originators Choice", 1);
+
+            var mockReleasability = new Mock<GenericRepository<Releasability>>();
+            mockReleasability.Setup(
+                s => s.Get(It.IsAny<Expression<Func<Releasability, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
+                .Returns(new List<Releasability>() { originatorsChoice });
+
+            mockMeetingRepo.Setup(r => r.Get(It.IsAny<int>()))
+                .Returns(meetingToUpdate);
+
+            var votingPeriod = new VotingPeriod(
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<int>());
+            votingPeriod.Meeting = meetingToUpdate;
+
+            var mockVotingPeriod = new Mock<GenericRepository<VotingPeriod>>();
+            mockVotingPeriod.Setup(
+                s => s.Get(It.IsAny<Expression<Func<VotingPeriod, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
+                .Returns(new List<VotingPeriod>() { votingPeriod });
+
+            var communities = new List<Community>
+            {
+                new Community("North Atlantic Treaty Organisation", "NATO", It.IsAny<int>())
+            };
+
+            var mockCommunityRepository = new Mock<GenericRepository<Community>>();
+            mockCommunityRepository.Setup(
+                c => c.Get(It.IsAny<Expression<Func<Community, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
+                .Returns(communities);
+            mockCommunityRepository.Setup(c => c.Get(It.IsAny<bool>()))
+                .Returns(communities);
+
+            var mockGroup = new Mock<GenericRepository<Group>>();
+            mockGroup.Setup(s => s.Get(It.IsAny<int>()))
+                .Returns(new Group("some cap team group"));
+
+            MockRepositoryFacade.RegisterMockRepository(mockGroup.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
+            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockReleasabilitySetup().Object);
+            var meetingController = new MeetingController(
+                MockObject.Get<ILogger>(),
+                MockRepositoryFacade.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
+
+            return meetingController;
+        }
+
+        /// <summary>
+        /// Prepares the sample meeting repository
+        /// </summary>
+        private void PrepareMeetingRepository()
+        {
+            m_SampleMeetingRepositorySaveCallCount = 0;
+
+            var mockMeeting = UnitOfWorkMocker.MockMeetingSetup();
+
+            mockMeeting.Setup(r => r.Save(It.IsAny<Meeting>()))
+                .Callback<Meeting>(m => m_SampleMeetingRepositorySaveCallCount++);
+
+            MockRepositoryFacade.RegisterMockRepository(mockMeeting.Object);
         }
     }
 }

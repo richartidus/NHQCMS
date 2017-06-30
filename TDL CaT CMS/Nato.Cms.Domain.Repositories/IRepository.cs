@@ -31,6 +31,14 @@ namespace Nato.Cms.Domain.Repositories
         IQueryable<TEntity> UnderlyingDbSet();
 
         /// <summary>
+        /// Helper to load a collection property.
+        /// </summary>
+        /// <param name="entity">The entity to load.</param>
+        /// <param name="navigationProperty">The collection property to load.</param>
+        /// <typeparam name="TElement">The collection property type.</typeparam>
+        void LoadCollection<TElement>(TEntity entity, Expression<Func<TEntity, ICollection<TElement>>> navigationProperty) where TElement : class;
+
+        /// <summary>
         /// Returns all entities in the data store
         /// </summary>
         /// <returns>List of entities</returns>

@@ -27,115 +27,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     public class LogoControllerTests
     {
         /// <summary>
-        /// Get an image as a byte array
-        /// </summary>
-        /// <param name="size">width and height of the image</param>
-        /// <returns>Returns an image</returns>
-        private MemoryStream GetImageMemoryStream(int size, ImageFormat format)
-        {
-            var image = new Bitmap(size, size);
-            var memoryStream = new MemoryStream();
-            image.Save(memoryStream, format);
-
-            return memoryStream;
-        }
-
-        /// <summary>
-        /// Returns a mock of the posted image
-        /// </summary>
-        private static Mock<HttpPostedFileBase> MockPostedFile(MemoryStream stream, string imageType, string fileName)
-        {
-            var mockPostedFile = new Mock<HttpPostedFileBase>();
-            mockPostedFile.Setup(file => file.ContentType).Returns(imageType);
-            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
-            mockPostedFile.Setup(file => file.FileName).Returns(fileName);
-
-            return mockPostedFile;
-        }
-
-        /// <summary>
-        /// Get a mock <see cref="Group"/> under the normal circumstances
-        /// </summary>
-        /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
-        private Mock<GenericRepository<Account>> GetMockedAccount()
-        {
-            return MockAccount(new Group("Test Group", 1));
-        }
-
-        /// <summary>
-        /// Get a mock <see cref="Group"/> where the user is not part of the group being changed
-        /// </summary>
-        /// <returns>Returns a mocked group where the user is apart of group (id = 8)</returns>
-        private Mock<GenericRepository<Account>> GetMockedAccountWrongGroup()
-        {
-            return MockAccount(GroupModels.GetInvalidGroup());
-        }
-
-        /// <summary>
-        /// Returns a MockAccount object for use with building a controller
-        /// </summary>
-        /// <param name="group">Group of the account</param>
-        /// <returns>Mocked Account object</returns>
-        private static Mock<GenericRepository<Account>> MockAccount(Group group)
-        {
-            var mockAccount = new Mock<GenericRepository<Account>>();
-            mockAccount.Setup(setup => setup.Get(false))
-                .Returns(
-                    new List<Account>
-                    {
-                        new Account
-                        {
-                            User = new User(1),
-                            Group = group,
-                            Status = AccountStatus.Activated
-                        }
-                    });
-
-            return mockAccount;
-        }
-
-        /// <summary>
-        /// Sets up a mock <see cref="UnitOfWork"/> object for use within tests.
-        /// </summary>
-        /// <param name="mockAccount">The mock <see cref="Account"/> object to populate unit of work with.</param>
-        /// <returns>Mock <see cref="UnitOfWork"/> object containing the <see cref="Account"/> provided.</returns>
-        private Mock<UnitOfWork> SetupUnitOfWork(IMock<GenericRepository<Account>> mockAccount = null)
-        {
-            var unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
-
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object)
-                .RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object)
-                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
-
-            var mockTransaction = new Mock<ITransaction>();
-            var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidGroup);
-            mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
-            unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
-
-            unitOfWorkMock.RegisterMockRepository(mockAccount.Object);
-
-            return unitOfWorkMock;
-        }
-
-        /// <summary>
-        /// Returns a Logo Controller for use in testing.
-        /// </summary>
-        /// <param name="unitOfWorkMock">Mock <see cref="UnitOfWork"/> for constructing the controller.</param>
-        /// <returns>Logo Controller, constructed from the <see cref="UnitOfWork"/> provided.</returns>
-        private LogoController GetController(Mock<UnitOfWork> unitOfWorkMock)
-        {
-            var controller = new LogoController(
-                MockObject.Get<ILogger>(),
-                unitOfWorkMock.Object,
-                "http://www.example.com/");
-
-            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
-
-            return controller;
-        }
-
-        /// <summary>
         /// Ensure that an empty image file is rejected resulting in an error being returned
         /// </summary>
         [TestMethod]
@@ -258,6 +149,115 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 Assert.Fail("Was not a guid");
             }
+        }
+
+        /// <summary>
+        /// Get an image as a byte array
+        /// </summary>
+        /// <param name="size">width and height of the image</param>
+        /// <returns>Returns an image</returns>
+        private MemoryStream GetImageMemoryStream(int size, ImageFormat format)
+        {
+            var image = new Bitmap(size, size);
+            var memoryStream = new MemoryStream();
+            image.Save(memoryStream, format);
+
+            return memoryStream;
+        }
+
+        /// <summary>
+        /// Returns a mock of the posted image
+        /// </summary>
+        private static Mock<HttpPostedFileBase> MockPostedFile(MemoryStream stream, string imageType, string fileName)
+        {
+            var mockPostedFile = new Mock<HttpPostedFileBase>();
+            mockPostedFile.Setup(file => file.ContentType).Returns(imageType);
+            mockPostedFile.Setup(file => file.InputStream).Returns(stream);
+            mockPostedFile.Setup(file => file.FileName).Returns(fileName);
+
+            return mockPostedFile;
+        }
+
+        /// <summary>
+        /// Get a mock <see cref="Group"/> under the normal circumstances
+        /// </summary>
+        /// <returns>Returns a mocked group where the user is apart of group (id = 0 by default)</returns>
+        private Mock<GenericRepository<Account>> GetMockedAccount()
+        {
+            return MockAccount(new Group("Test Group", 1));
+        }
+
+        /// <summary>
+        /// Get a mock <see cref="Group"/> where the user is not part of the group being changed
+        /// </summary>
+        /// <returns>Returns a mocked group where the user is apart of group (id = 8)</returns>
+        private Mock<GenericRepository<Account>> GetMockedAccountWrongGroup()
+        {
+            return MockAccount(GroupModels.GetInvalidGroup());
+        }
+
+        /// <summary>
+        /// Returns a MockAccount object for use with building a controller
+        /// </summary>
+        /// <param name="group">Group of the account</param>
+        /// <returns>Mocked Account object</returns>
+        private static Mock<GenericRepository<Account>> MockAccount(Group group)
+        {
+            var mockAccount = new Mock<GenericRepository<Account>>();
+            mockAccount.Setup(setup => setup.Get(false))
+                .Returns(
+                    new List<Account>
+                    {
+                        new Account
+                        {
+                            User = new User(1),
+                            Group = group,
+                            Status = AccountStatus.Activated
+                        }
+                    });
+
+            return mockAccount;
+        }
+
+        /// <summary>
+        /// Sets up a mock <see cref="UnitOfWork"/> object for use within tests.
+        /// </summary>
+        /// <param name="mockAccount">The mock <see cref="Account"/> object to populate unit of work with.</param>
+        /// <returns>Mock <see cref="UnitOfWork"/> object containing the <see cref="Account"/> provided.</returns>
+        private Mock<UnitOfWork> SetupUnitOfWork(IMock<GenericRepository<Account>> mockAccount = null)
+        {
+            var unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
+
+            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object)
+                .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+
+            var mockTransaction = new Mock<ITransaction>();
+            var mockGroup = new Mock<GenericRepository<Group>>();
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidGroup);
+            mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
+            unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
+
+            unitOfWorkMock.RegisterMockRepository(mockAccount.Object);
+
+            return unitOfWorkMock;
+        }
+
+        /// <summary>
+        /// Returns a Logo Controller for use in testing.
+        /// </summary>
+        /// <param name="unitOfWorkMock">Mock <see cref="UnitOfWork"/> for constructing the controller.</param>
+        /// <returns>Logo Controller, constructed from the <see cref="UnitOfWork"/> provided.</returns>
+        private LogoController GetController(Mock<UnitOfWork> unitOfWorkMock)
+        {
+            var controller = new LogoController(
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                "http://www.example.com/");
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
+            return controller;
         }
     }
 }

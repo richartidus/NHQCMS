@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
     public class ReleasabilityMembersViewModel
     {
         /// <summary>
-        /// Initialises a new ReleasabilityMembersViewModel.
+        /// Initializes a new instance of the <see cref="ReleasabilityMembersViewModel"/> class.
         /// </summary>
         public ReleasabilityMembersViewModel()
         {

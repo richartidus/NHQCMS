@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Permissions
         private const string GRANTED_COLUMN_NAME = "Granted";
 
         /// <summary>
-        /// Initialises the properties of the view model.
+        /// Initializes a new instance of the <see cref="AccountPermissionsMatrixViewModel"/> class.
         /// </summary>
         public AccountPermissionsMatrixViewModel()
         {

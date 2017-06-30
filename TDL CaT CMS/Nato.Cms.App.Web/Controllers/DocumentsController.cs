@@ -14,6 +14,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -30,6 +31,7 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -407,6 +409,53 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Processes a request to return a modal confirming the deletion of a <see cref="IDocument"/> draft.
+        /// </summary>
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to delete.</param>
+        /// <returns>A modal view for confirming the deletion of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
+        [HttpGet]
+        public PartialViewResult DeleteDraftModal(int id)
+        {
+            var document = GetRepository<Document>().Get(id);
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+            if (!permissionService.CanDeleteDraft(document))
+            {
+                throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
+            }
+
+            var viewModel = new DeleteDraftViewModel(document);
+            return PartialView("DeleteDraftModal/DeleteDraftModal", viewModel);
+        }
+
+        /// <summary>
+        /// Process a request to delete a draft <see cref="Revision"/> for a <see cref="IDocument"/>.
+        /// </summary>
+        /// <param name="documentId">The Id of the <see cref="IDocument"/> to delete a draft <see cref="Revision"/> for.</param>
+        /// <returns>Success or error result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult DeleteDraftForDocument(int documentId)
+        {
+            var document = GetRepository<Document>().Get(documentId);
+            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess");
+
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+            if (!permissionService.CanDeleteDraft(document))
+            {
+                throw new MissingPermissionException($"User does not have permission to delete draft of document ID: {document.Id}");
+            }
+
+            if (document.HasDraft == false)
+            {
+                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
+            }
+
+            _documentRevisionService.DraftDelete(document.Draft, GetCurrentUser());
+
+            return returnResult;
         }
 
         /// <summary>
@@ -794,13 +843,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Publish a draft document to its group.
+        /// Processes a request to return a modal confirming the publication of a <see cref="IDocument"/> draft.
         /// </summary>
-        /// <param name="id">Database ID of the document containing a draft.</param>
-        /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        public ActionResult PublishDraft(int id)
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to publish.</param>
+        /// <returns>A modal view for confirming the publication of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
+        [HttpGet]
+        public PartialViewResult PublishDraftModal(int id)
         {
             var documentPublishing = GetRepository<Document>().Get(id);
+
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
+            documentPermissionService.RequiresDocumentPermissionFromProperty(
+                documentPublishing,
+                document => document.PublishRejectPermission);
+
+            var viewModel = new PublishDraftViewModel(documentPublishing);
+            return PartialView("PublishDraftModal/PublishDraftModal", viewModel);
+        }
+
+        /// <summary>
+        /// Process a request to publish a draft <see cref="Revision"/> for a <see cref="IDocument"/>.
+        /// </summary>
+        /// <param name="documentId">The Id of the <see cref="IDocument"/> to publish a draft <see cref="Revision"/> for.</param>
+        /// <returns>Success or error result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult PublishDraftForDocument(int documentId)
+        {
+            var documentPublishing = GetRepository<Document>().Get(documentId);
 
             var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
             documentPermissionService.RequiresDocumentPermissionFromProperty(
@@ -816,8 +886,7 @@ namespace Nato.Cms.App.Web.Controllers
             var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
             notificationService.NotifyDraftPublish(documentPublishing);
 
-            TempData["PublishSuccess"] = true;
-            return RedirectToAction("Document", new { id });
+            return PartialView("PublishDraftModal/PublishDraftModalSuccess");
         }
 
         /// <summary>

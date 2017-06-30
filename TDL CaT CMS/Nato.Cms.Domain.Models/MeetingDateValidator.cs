@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Models
     public class MeetingDateValidator
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="MeetingDateValidator"/> class.
         /// </summary>
         /// <param name="existingMeetings">Set of existing meetings this validator will use</param>
         public MeetingDateValidator(IEnumerable<Meeting> existingMeetings)

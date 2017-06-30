@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
     public class DgwmWorkflowComment : DataStoreEntityBase
     {
         /// <summary>
-        /// Constructor for the comment, providing the content and the user that made the coment
+        /// Initializes a new instance of the <see cref="DgwmWorkflowComment"/> class.
         /// </summary>
         /// <param name="comment">Content of the comment being made</param>
         /// <param name="user">User that made the comment</param>
@@ -29,6 +29,10 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             CommentTime = DateTime.UtcNow;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DgwmWorkflowComment"/> class.
+        /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected DgwmWorkflowComment()
         {
         }

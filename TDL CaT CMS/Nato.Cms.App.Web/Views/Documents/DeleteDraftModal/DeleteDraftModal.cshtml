@@ -1,0 +1,73 @@
+﻿@model Nato.Cms.App.Web.Models.Documents.DeleteDraftViewModel
+@{
+    const string formId = "deleteDraftModal";
+
+    var ajax = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax",
+        HttpMethod = "post"
+    };
+}
+
+@using (Ajax.BeginForm("DeleteDraftForDocument", new { id = Model.DocumentId }, ajax, new { id = formId }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.DocumentId)
+    <div class="modal-body">
+        @if (Model.IsLastDraft)
+        {
+            <div class="alert alert-warning">
+                <span class="glyphicon glyphicon-alert"></span>
+                <strong>Warning!</strong> Deleting this draft revision will result in the document being removed from the system.
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <span class="glyphicon glyphicon-alert"></span>
+                <strong>Warning!</strong> Deleting this draft revision will result in the revision being removed from the system.
+            </div>
+        }
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2" />
+                <col class="col-xs-6" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.DocumentNumber)</td>
+                    <td>@Html.DisplayTextFor(model => model.DocumentNumber)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-warning">Delete</button>
+    </div>
+}
+
+<script>
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax(responseDetails) {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $("#@formId").replaceWith(responseDetails);
+        $('#@formId').trigger('revisionDeleted');
+    }
+</script>

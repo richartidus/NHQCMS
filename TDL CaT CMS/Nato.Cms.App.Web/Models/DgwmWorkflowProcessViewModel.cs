@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
@@ -22,7 +23,7 @@ namespace Nato.Cms.App.Web.Models
     public class ProcessViewModelMessage
     {
         /// <summary>
-        /// Constructor for the message
+        /// Initializes a new instance of the <see cref="ProcessViewModelMessage"/> class.
         /// </summary>
         /// <param name="type">Type of message, Error or Success</param>
         /// <param name="message">Message content</param>
@@ -74,6 +75,16 @@ namespace Nato.Cms.App.Web.Models
         /// A boolean value as to whether the line is the active line
         /// </summary>
         public bool IsActiveReviewer { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current <see cref="User"/> was the previous reviewer.
+        /// </summary>
+        public bool IsPreviousReviewer { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DgwmWorkflowReviewLine"/> that is currently reviewing.
+        /// </summary>
+        public int? ReviewingLineId { get; set; }
 
         /// <summary>
         /// A boolean value as to whether the process is to be shown as an editing view

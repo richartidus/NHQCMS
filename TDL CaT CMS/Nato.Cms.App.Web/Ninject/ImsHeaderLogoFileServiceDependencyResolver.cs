@@ -6,12 +6,12 @@ using Ninject.Modules;
 namespace Nato.Cms.App.Web.Ninject
 {
     /// <summary>
-    /// Binds the IImsHeaderLogoService to the ImsHeaderLogoFileSystemService.
+    /// Resolves dependencies for <see cref="IImsHeaderLogoFileService"/>.
     /// </summary>
-    public class ImsHeaderLogoServiceDependancyResolver : NinjectModule
+    public class ImsHeaderLogoFileServiceDependencyResolver : NinjectModule
     {
         /// <summary>
-        /// Configures the IImsHeaderLogoService binding.
+        /// Sets up the binding between the interfaces and the concrete implementations.
         /// </summary>
         public override void Load()
         {

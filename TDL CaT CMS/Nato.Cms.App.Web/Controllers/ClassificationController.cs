@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Classification"/> to update.</param>
         /// <returns>Form to update the requested <see cref="Classification"/>.</returns>
         [HttpGet]
-        public ActionResult Update (int id)
+        public ActionResult Update(int id)
         {
             var classification = _classificationService.Get(id);
 

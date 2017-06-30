@@ -125,18 +125,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         }
 
         /// <summary>
-        /// Returns the document type for document
-        /// </summary>
-        /// <param name="repository">Repository this extension method will extend</param>
-        /// <returns>The document type</returns>
-        private static PaperDocumentType GetDocumentType(
-            GenericRepository<PaperDocumentType> repository,
-            string documentTypeName)
-        {
-            return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();
-        }
-
-        /// <summary>
         /// Returns the document type for change proposal documents
         /// </summary>
         /// <param name="repository">Repository this extension method will extend</param>
@@ -211,6 +199,18 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             this GenericRepository<ImsDocumentType> repository)
         {
             return repository.Get(type => type.Name == McmDocument).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Returns the document type for document
+        /// </summary>
+        /// <param name="repository">Repository this extension method will extend</param>
+        /// <returns>The document type</returns>
+        private static PaperDocumentType GetDocumentType(
+            GenericRepository<PaperDocumentType> repository,
+            string documentTypeName)
+        {
+            return repository.Get(type => type.Name == documentTypeName).FirstOrDefault();
         }
     }
 }

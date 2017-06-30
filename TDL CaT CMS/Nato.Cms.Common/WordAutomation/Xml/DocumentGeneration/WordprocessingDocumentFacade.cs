@@ -29,7 +29,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         private WordprocessingDocument m_wordMldocument = default(WordprocessingDocument);
 
         /// <summary>
-        /// Default Constructor.
+        /// Initializes a new instance of the <see cref="WordprocessingDocumentFacade"/> class.
         /// </summary>
         public WordprocessingDocumentFacade()
         {
