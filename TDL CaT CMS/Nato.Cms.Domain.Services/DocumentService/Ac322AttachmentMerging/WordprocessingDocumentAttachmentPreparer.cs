@@ -61,6 +61,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             AddHeader();
             AddFooter();
 
+            AddInitialPageBreak();
+
             _wordprocessingDocument.Close();
 
             return stream;
@@ -377,6 +379,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                     new FieldCode(" PAGE   \\* MERGEFORMAT ")),
                 new Run(
                     new FieldChar { FieldCharType = FieldCharValues.End }));
+        }
+
+        /// <summary>
+        /// Adds a page break to the start of the document.
+        /// </summary>
+        /// <remarks>
+        /// This causes the attachment to start on a new page when merged with the main <see cref="Ac322Document"/>.
+        /// </remarks>
+        private void AddInitialPageBreak()
+        {
+            Document.Body.First().InsertBeforeSelf(GetPageBreakParagraph());
+        }
+
+        /// <summary>
+        /// Creates a new paragraph containing a page break.
+        /// </summary>
+        /// <returns>New paragraph containing a page break.</returns>
+        private Paragraph GetPageBreakParagraph()
+        {
+            return new Paragraph(
+                new Run(
+                    new Break { Type = BreakValues.Page }));
         }
     }
 }
