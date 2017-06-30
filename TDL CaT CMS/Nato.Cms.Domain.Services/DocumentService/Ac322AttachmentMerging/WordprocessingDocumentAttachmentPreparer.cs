@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             AddHeader();
             AddFooter();
 
-            AddInitialPageBreak();
+            AddInitialSectionBreak();
 
             _wordprocessingDocument.Close();
 
@@ -382,25 +382,35 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         }
 
         /// <summary>
-        /// Adds a page break to the start of the document.
+        /// Adds a section break (new page) to the start of the document.
         /// </summary>
         /// <remarks>
         /// This causes the attachment to start on a new page when merged with the main <see cref="Ac322Document"/>.
+        /// Section break is required to re-start page numbering at 1.
         /// </remarks>
-        private void AddInitialPageBreak()
+        private void AddInitialSectionBreak()
         {
-            Document.Body.First().InsertBeforeSelf(GetPageBreakParagraph());
+            Document.Body.First().InsertBeforeSelf(GetSectionPageBreakParagraph());
         }
 
         /// <summary>
-        /// Creates a new paragraph containing a page break.
+        /// Creates a new paragraph containing a section break on a new page.
         /// </summary>
-        /// <returns>New paragraph containing a page break.</returns>
-        private Paragraph GetPageBreakParagraph()
+        /// <returns>New paragraph containing a section break on a new page.</returns>
+        private Paragraph GetSectionPageBreakParagraph()
         {
+            // Get page size of the first document section. Size of the new break section must be the same otherwise a
+            // blank page will be inserted.
+            var firstSectionPageSize = Document.Body.Descendants<SectionProperties>().First().Descendants<PageSize>().Single();
+
             return new Paragraph(
+                new ParagraphProperties(
+                    new SectionProperties(
+                        new SectionType { Val = SectionMarkValues.Continuous }),
+                        firstSectionPageSize.CloneNode(false),
                 new Run(
-                    new Break { Type = BreakValues.Page }));
+                    // TODO: Use a page section break, instead of using a Continuous section and a standard page break.
+                    new Break() { Type = BreakValues.Page })));
         }
     }
 }
