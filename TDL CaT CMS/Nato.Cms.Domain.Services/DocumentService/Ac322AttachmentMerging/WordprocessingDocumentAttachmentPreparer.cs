@@ -243,7 +243,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             var headerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(headerPart);
             foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
             {
-                sectionProperty.Append(new HeaderReference() { Id = headerPartId });
+                sectionProperty.Append(new HeaderReference() { Id = headerPartId, Type = HeaderFooterValues.Default });
             }
         }
 
@@ -330,7 +330,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             var footerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(footerPart);
             foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
             {
-                sectionProperty.Append(new FooterReference() { Id = footerPartId });
+                sectionProperty.Append(new FooterReference() { Id = footerPartId, Type = HeaderFooterValues.Default });
             }
         }
 
