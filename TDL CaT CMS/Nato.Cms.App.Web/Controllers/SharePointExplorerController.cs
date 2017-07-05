@@ -142,6 +142,28 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Deletes a file.
+        /// </summary>
+        /// <param name="serverRelativeFile">Server relative URL to the file.</param>
+        /// <param name="webId">ID of the web containing the file.</param>
+        /// <returns>The downloaded file.</returns>
+        public ActionResult DeleteFile(string serverRelativeFile, Guid webId)
+        {
+            var context = GetSharePointContext();
+
+            var webContainingFile = context.Site.OpenWebById(webId);
+
+            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeFile);
+            context.Load(file);
+            context.ExecuteQuery();
+
+            file.DeleteObject();
+            file.Context.ExecuteQuery();
+
+            return View();
+        }
+
+        /// <summary>
         /// Loads a node representing a <see cref="FieldLink"/>.
         /// </summary>
         /// <param name="query">Query for node to load.</param>

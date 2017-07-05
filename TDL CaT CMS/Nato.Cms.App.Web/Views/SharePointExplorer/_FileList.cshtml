@@ -83,4 +83,11 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersion: @Model.File.UIVersion</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersionLabel: @Model.File.UIVersionLabel</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Versions: @Model.File.Versions</li>
+    <li data-jstree='{"icon":"fa fa-trash"}' data-endpoint="@Url.Action(
+            "DeleteFile",
+            new
+            {
+                serverRelativeFile = Model.File.ServerRelativeUrl,
+                webId = Model.WebId
+            })">Click to Delete File</li>
 </ul>
