@@ -96,16 +96,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Downloads a file.
         /// </summary>
-        /// <param name="serverRelativeUrl">Server relative URL to the file.</param>
+        /// <param name="serverRelativeFile">Server relative URL to the file.</param>
         /// <param name="webId">ID of the web containing the file.</param>
         /// <returns>The downloaded file.</returns>
-        public ActionResult DownloadFile(string serverRelativeUrl, Guid webId)
+        public ActionResult DownloadFile(string serverRelativeFile, Guid webId)
         {
             var context = GetSharePointContext();
 
             var webContainingFile = context.Site.OpenWebById(webId);
 
-            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeUrl);
+            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeFile);
             context.Load(file);
             context.ExecuteQuery();
 
@@ -122,16 +122,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Discards a check out on a file.
         /// </summary>
-        /// <param name="serverRelativeUrl">Server relative URL to the file.</param>
+        /// <param name="serverRelativeFile">Server relative URL to the file.</param>
         /// <param name="webId">ID of the web containing the file.</param>
         /// <returns>Confirmation that check out has completed.</returns>
-        public ActionResult DiscardCheckOutOnFile(string serverRelativeUrl, Guid webId)
+        public ActionResult DiscardCheckOutOnFile(string serverRelativeFile, Guid webId)
         {
             var context = GetSharePointContext();
 
             var webContainingFile = context.Site.OpenWebById(webId);
 
-            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeUrl);
+            var file = webContainingFile.GetFileByServerRelativeUrl(serverRelativeFile);
             context.Load(file);
             context.ExecuteQuery();
 
