@@ -593,6 +593,7 @@
     <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModalSuccess.cshtml" />
     <Content Include="Views\Documents\PublishDraftModal\PublishDraftModal.cshtml" />
     <Content Include="Views\Documents\PublishDraftModal\PublishDraftModalSuccess.cshtml" />
+    <Content Include="Views\SharePointExplorer\DeleteFile.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

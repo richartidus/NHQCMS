@@ -140,6 +140,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         {
             var draftLists = new List<List>();
 
+            // Filter to only the group's draft lists.
+            var listNamePrefix = $"{_group.Name} Drafts";
+
             // Get document owners that have published files to the group.
             var participatingDocumentOwners = _group.Documents.Select(document => document.Originator).Distinct();
             foreach (var documentOwner in participatingDocumentOwners)
@@ -155,7 +158,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
                     documentOwnerWeb.Context.ExecuteQuery();
 
                     // Only add lists for the group.
-                    draftLists.AddRange(documentOwnerWeb.Lists.Where(list => list.Title.Contains(_group.Name)));
+                    var documentOwnerDraftLists = documentOwnerWeb.Lists.ToList();
+                    draftLists.AddRange(documentOwnerDraftLists.Where(list => list.Title.StartsWith(listNamePrefix)));
                 }
                 catch (InvalidOperationException)
                 {
