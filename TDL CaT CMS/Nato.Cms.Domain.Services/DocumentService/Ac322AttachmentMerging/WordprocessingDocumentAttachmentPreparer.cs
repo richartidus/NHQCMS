@@ -11,7 +11,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
     /// <summary>
     /// Prepares a <see cref="WordprocessingDocument"/> to be used as an attachment to an AC/322 document.
     /// </summary>
-    internal class WordprocessingDocumentAttachmentPreparer
+    /// <typeparam name="TAc322DocumentAttachment">Type of <see cref="Ac322DocumentAttachment"/>.</typeparam>
+    internal class WordprocessingDocumentAttachmentPreparer<TAc322DocumentAttachment>
+        where TAc322DocumentAttachment : Ac322DocumentAttachment
     {
         /// <summary>
         /// <see cref="WordprocessingDocument"/> that has been opened as part of <see cref="Prepare"/>.
@@ -21,7 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// <summary>
         /// <see cref="Ac322DocumentAttachment"/> being prepared.
         /// </summary>
-        private Ac322DocumentAttachment _ac322DocumentAttachment;
+        private TAc322DocumentAttachment _ac322DocumentAttachment;
 
         /// <summary>
         /// Position of the attachment among all attachments for the AC/322 document.
@@ -47,7 +49,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// The position of the attachment among all attachments for the document.
         /// </param>
         /// <returns><see cref="Stream"/> to be merged with an AC/322 document.</returns>
-        public MemoryStream Prepare(MemoryStream stream, Ac322DocumentAttachment attachment, uint attachmentPosition)
+        public MemoryStream Prepare(MemoryStream stream, TAc322DocumentAttachment attachment, uint attachmentPosition)
         {
             _wordprocessingDocument = WordprocessingDocument.Open(stream, true);
             _ac322DocumentAttachment = attachment;
@@ -300,7 +302,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                         new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
                         new FontSize { Val = "20" },
                         new FontSizeComplexScript { Val = "20" }),
-                    new Text($"Annex {_ac322DocumentAttachment.Position} to")),
+                    new Text($"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position} to")),
                 new Run(
                     new RunProperties(
                         new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
@@ -411,6 +413,31 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 new Run(
                     // TODO: Use a page section break, instead of using a Continuous section and a standard page break.
                     new Break() { Type = BreakValues.Page })));
+        }
+
+        /// <summary>
+        /// Gets the text to use as the document type in the header.
+        /// </summary>
+        /// <returns>String to use for document type.</returns>
+        private string GetHeaderDocumentType()
+        {
+            var documentType = default(string);
+
+            if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentAnnex))
+            {
+                documentType = "Annex";
+            }
+            else if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
+            {
+                documentType = "Enclosure";
+            }
+            else
+            {
+                throw new NotImplementedException(
+                    $"Document type {_ac322DocumentAttachment.GetType()} not implemented.");
+            }
+
+            return documentType;
         }
     }
 }

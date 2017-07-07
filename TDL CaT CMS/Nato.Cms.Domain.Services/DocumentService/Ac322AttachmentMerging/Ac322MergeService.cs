@@ -99,11 +99,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// <param name="attachment">Attachment to download and prepare.</param>
         /// <param name="position">Position of the attachment within the document.</param>
         /// <returns>Stream of prepared attachment.</returns>
-        private MemoryStream PrepareAttachment(Ac322DocumentAttachment attachment, uint position)
+        private MemoryStream PrepareAttachment<TAc322DocumentAttachment>
+            (TAc322DocumentAttachment attachment, uint position)
+            where TAc322DocumentAttachment : Ac322DocumentAttachment
         {
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
 
-            var preparer = new WordprocessingDocumentAttachmentPreparer();
+            var preparer = new WordprocessingDocumentAttachmentPreparer<TAc322DocumentAttachment>();
             var preparedStream = preparer.Prepare(attachmentStream, attachment, position);
 
             return preparedStream;
