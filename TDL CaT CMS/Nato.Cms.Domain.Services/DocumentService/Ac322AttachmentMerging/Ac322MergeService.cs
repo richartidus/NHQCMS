@@ -96,6 +96,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// <summary>
         /// Gets an attachment from SharePoint and prepares the document to be attached to another document.
         /// </summary>
+        /// <typeparam name="TAc322DocumentAttachment">Type of document attachment.</typeparam>
         /// <param name="attachment">Attachment to download and prepare.</param>
         /// <param name="position">Position of the attachment within the document.</param>
         /// <returns>Stream of prepared attachment.</returns>
