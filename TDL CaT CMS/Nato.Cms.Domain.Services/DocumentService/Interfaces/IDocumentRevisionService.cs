@@ -86,6 +86,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         void DraftPublish(Revision revision, User userPerformingAction);
 
+        void DraftPublish(Revision revision, User userPerformingAction, Stream fileStream, bool syncMetadata);
+
         /// <summary>
         /// Resync the metadata associated with a document with the data within the database.
         /// </summary>

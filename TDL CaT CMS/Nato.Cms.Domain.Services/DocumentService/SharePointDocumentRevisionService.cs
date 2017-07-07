@@ -395,7 +395,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             // Fetch the revision draft stream.
             var fileStream = DraftFileStream(revision, userPerformingAction);
+            DraftPublish(revision, userPerformingAction, fileStream);
+        }
 
+        public void DraftPublish(Revision revision, User userPerformingAction, Stream fileStream, bool syncMetadata = true)
+        {
             // Populate the revision published file.
             revision.PublishedFile = new File(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
 
@@ -413,9 +417,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
                 var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
-                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
-                var metadataSync = metadataSyncFactory.GetMetadataSync();
-                metadataSync.Sync();
+
+                if (syncMetadata)
+                {
+                    var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                    var metadataSync = metadataSyncFactory.GetMetadataSync();
+                    metadataSync.Sync();
+                }
+
                 sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException)
