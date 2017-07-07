@@ -19,7 +19,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
@@ -1334,21 +1333,6 @@ namespace Nato.Cms.App.Web.Controllers
                 Message = "You cannot access this document.",
                 Description = "Access has been restricted based on your account information."
             };
-        }
-
-        [HttpGet]
-        public ActionResult TestMerge()
-        {
-            var ac322Document = GetRepository<Ac322Document>().Get(8289);
-
-            var ac322MergeService = new Ac322MergeService(_documentRevisionService, GetCurrentUser());
-            var ac322Stream = ac322MergeService.CreateMergedDocument(ac322Document);
-
-            // Send to client.
-            ac322Stream.Position = 0;
-            return new FileStreamResult(
-                ac322Stream,
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
         }
     }
 }
