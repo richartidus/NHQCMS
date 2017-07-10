@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             using (var sharePointFileStream = _documentRevisionService.PublishedFileStream(
                 revision,
-                revision.PublishedOriginalFile,
+                revision.PublishedOriginalFile ?? revision.PublishedFile,
                 _user))
             {
                 sharePointFileStream.CopyTo(localFileStream);
