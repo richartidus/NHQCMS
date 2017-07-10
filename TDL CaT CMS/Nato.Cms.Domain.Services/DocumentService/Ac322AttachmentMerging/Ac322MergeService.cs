@@ -60,14 +60,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             foreach (var annexAttachment in ac322Document.Annexes)
             {
-                attachmentStreams.Add(PrepareAttachment(annexAttachment, attachmentPosition));
-                attachmentPosition++;
+                // Check the file type, as we can only merge docx.
+                var publishedFile = annexAttachment.AttachedRevision.PublishedOriginalFile ?? annexAttachment.AttachedRevision.PublishedFile;
+                if (publishedFile != null && publishedFile.Type.Extension == "docx")
+                {
+                    attachmentStreams.Add(PrepareAttachment(annexAttachment, attachmentPosition));
+                    attachmentPosition++;
+                }
             }
 
             foreach (var enclosureAttachment in ac322Document.Enclosures)
             {
-                attachmentStreams.Add(PrepareAttachment(enclosureAttachment, attachmentPosition));
-                attachmentPosition++;
+                // Check the file type, as we can only merge docx.
+                var publishedFile = enclosureAttachment.AttachedRevision.PublishedOriginalFile ?? enclosureAttachment.AttachedRevision.PublishedFile;
+                if (publishedFile != null && publishedFile.Type.Extension == "docx")
+                {
+                    attachmentStreams.Add(PrepareAttachment(enclosureAttachment, attachmentPosition));
+                    attachmentPosition++;
+                }
             }
 
             // Create list of documents to be merged together.
