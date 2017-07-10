@@ -135,13 +135,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             _wordprocessingDocument.MainDocumentPart.DeleteParts(_wordprocessingDocument.MainDocumentPart.FooterParts);
 
             // Remove all references to the deleted headers.
-            foreach (var headerReference in Document.Descendants<HeaderReference>())
+            foreach (var headerReference in Document.Descendants<HeaderReference>().ToList())
             {
                 headerReference.Remove();
             }
 
             // Remove all references to the deleted footers.
-            foreach (var footerReference in Document.Descendants<FooterReference>())
+            foreach (var footerReference in Document.Descendants<FooterReference>().ToList())
             {
                 footerReference.Remove();
             }
