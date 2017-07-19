@@ -1,5 +1,7 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Workflows.Documents.Exceptions;
 
@@ -40,7 +42,24 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 throw new PublishDraftHeaderLogoException(Document);
             }
 
-            return base.Publish(userPerformingAction);
+            var revisionToPublish = Document.GetUnpublishedRevision();
+
+            if (revisionToPublish == null)
+            {
+                throw new NoDraftDocumentException("Document does not contain a draft revision.");
+            }
+
+            var ac322MergeService = new Ac322MergeService(DocumentRevisionService, userPerformingAction);
+            var ac322Stream = ac322MergeService.CreateMergedDocument(Document);
+
+            ac322Stream.Position = 0;
+            DocumentRevisionService.DraftPublish(revisionToPublish, userPerformingAction, ac322Stream, false);
+
+            revisionToPublish.SetToApproved(DateTime.Now);
+
+            UnitOfWork.GetRepository<Revision>().Save(revisionToPublish);
+
+            return revisionToPublish;
         }
     }
 }

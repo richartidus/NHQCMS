@@ -14,9 +14,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         where T : Document
     {
         /// <summary>
-        /// Document revision service.
+        /// Gets the document revision service.
         /// </summary>
-        private readonly IDocumentRevisionService _documentRevisionService;
+        protected IDocumentRevisionService DocumentRevisionService { get; private set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseDocumentWorkflow{T}"/> class.
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         {
             UnitOfWork = unitOfWork;
             Document = document;
-            _documentRevisionService = documentRevisionService;
+            DocumentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 throw new NoDraftDocumentException("Document does not contain a draft revision.");
             }
 
-            _documentRevisionService.DraftPublish(revisionToPublish, userPerformingAction);
+            DocumentRevisionService.DraftPublish(revisionToPublish, userPerformingAction);
 
             revisionToPublish.SetToApproved(DateTime.Now);
 

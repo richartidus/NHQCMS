@@ -425,8 +425,8 @@ namespace Nato.Cms.App.Web.Controllers
                 if (currentLine != null)
                 {
                     var currentUser = GetCurrentUser();
-                    if (currentLine.Reviewer.Id == currentUser.Id ||
-                        (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
+                    if ((UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing) ||
+                        currentLine.Reviewer.Id == currentUser.Id)
                     {
                         if (!DocumentCheckedOutToUser(domainModel.Workflow.Document))
                         {
