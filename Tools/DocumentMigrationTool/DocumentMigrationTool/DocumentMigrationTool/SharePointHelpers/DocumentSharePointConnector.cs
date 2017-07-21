@@ -276,8 +276,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             draftRevision.PublishedFile = new File(
                 draftRevision.DraftFile.Name,
                 draftRevision.DraftFile.Type,
-                draftRevision.DraftFile.Author,
-                DateTimeOffset.UtcNow.DateTime);
+                draftRevision.DraftFile.Author);
 
             if (publishedFile.ConvertsToPdf())
             {
@@ -474,8 +473,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             revision.PublishedFile = new File(
                 revision.PublishedOriginalFile.Name,
                 m_unitOfWork.GetRepository<FileType>().GetPdf(),
-                revision.PublishedOriginalFile.Author,
-                DateTimeOffset.UtcNow.DateTime);
+                revision.PublishedOriginalFile.Author);
         }
 
         /// <summary>

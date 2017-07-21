@@ -133,6 +133,75 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the next meeting by selecting the top date from a list of groups meetings.
+        /// Handles the idea of there being many pending meeting for a group.
+        /// </summary>
+        /// <param name="meetingId">The previous meeting for a group.</param>
+        /// <returns>The latest meeting for a group.</returns>
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", ResolverIdSource.MeetingId)]
+        public Meeting GetGroupsNextMeeting(int meetingId)
+        {
+            var returnValue = default(Meeting);
+            GetRepository<Meeting>().Get(m => m.Id == meetingId)
+                .ToList()
+                .ForEach(
+                    m =>
+                    {
+                        returnValue = GetRepository<Meeting>().Get(meeting => meeting.Group.Id == m.Group.Id)
+                            .Where(meeting => meeting.Status == MeetingStatus.Planned)
+                            .OrderBy(meeting => meeting.Start)
+                            .First();
+                    });
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Given a Meeting Id, close a meeting.
+        /// - Check that all Meeting Actions are closed.
+        /// - Check that all active Change Proposals have a Movement Record.
+        /// - The Next Meeting has been entered.
+        /// </summary>
+        /// <param name="id">The meeting to be closed.</param>
+        /// <returns>Model containing validation information.</returns>
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
+        public ActionResult CloseMeeting(int id)
+        {
+            var viewModel = new CloseMeetingViewModel();
+            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+
+            viewModel.Meeting = meeting;
+            viewModel.MeetingId = meeting.Id;
+            viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
+            viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
+            viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
+            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
+
+            if (viewModel.ANewMeetingHasBeenOpened)
+            {
+                var nextMeeting = GetGroupsNextMeeting(meeting.Id);
+
+                var votingDateHelper = new MeetingDatesHelper(nextMeeting);
+                var meetingDates = votingDateHelper.GetDefaultDates();
+                viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
+                viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
+            }
+
+            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork);
+
+            viewModel.DocumentNumberChanges = GetRepository<Revision>()
+                .Get()
+                .Where(revision =>
+                    revision.Meeting != null
+                    && revision.Meeting.Id == meeting.Id
+                    && revision.Status.IsDraft())
+                .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
+
+            return View(viewModel);
+        }
+
+        /// <summary>
         /// Validate the Close Meeting view model. If errors have occurred, add them to the model state.
         /// </summary>
         /// <param name="viewModel">View model to validate.</param>
@@ -336,75 +405,6 @@ namespace Nato.Cms.App.Web.Controllers
             // Set the action to state that this action item raised it, then save it.
             agendaAction.AgendaActionItem = agendaActionItem;
             GetRepository<AgendaAction>().Save(agendaAction);
-        }
-
-        /// <summary>
-        /// Gets the next meeting by selecting the top date from a list of groups meetings.
-        /// Handles the idea of there being many pending meeting for a group.
-        /// </summary>
-        /// <param name="meetingId">The previous meeting for a group.</param>
-        /// <returns>The latest meeting for a group.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", ResolverIdSource.MeetingId)]
-        public Meeting GetGroupsNextMeeting(int meetingId)
-        {
-            var returnValue = default(Meeting);
-            GetRepository<Meeting>().Get(m => m.Id == meetingId)
-                .ToList()
-                .ForEach(
-                    m =>
-                    {
-                        returnValue = GetRepository<Meeting>().Get(meeting => meeting.Group.Id == m.Group.Id)
-                            .Where(meeting => meeting.Status == MeetingStatus.Planned)
-                            .OrderBy(meeting => meeting.Start)
-                            .First();
-                    });
-
-            return returnValue;
-        }
-
-        /// <summary>
-        /// Given a Meeting Id, close a meeting.
-        /// - Check that all Meeting Actions are closed.
-        /// - Check that all active Change Proposals have a Movement Record.
-        /// - The Next Meeting has been entered.
-        /// </summary>
-        /// <param name="id">The meeting to be closed.</param>
-        /// <returns>Model containing validation information.</returns>
-        [GroupSideBar("id", ResolverIdSource.MeetingId)]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
-        public ActionResult CloseMeeting(int id)
-        {
-            var viewModel = new CloseMeetingViewModel();
-            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
-
-            viewModel.Meeting = meeting;
-            viewModel.MeetingId = meeting.Id;
-            viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
-            viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
-            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
-
-            if (viewModel.ANewMeetingHasBeenOpened)
-            {
-                var nextMeeting = GetGroupsNextMeeting(meeting.Id);
-
-                var votingDateHelper = new MeetingDatesHelper(nextMeeting);
-                var meetingDates = votingDateHelper.GetDefaultDates();
-                viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
-                viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
-            }
-
-            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork);
-
-            viewModel.DocumentNumberChanges = GetRepository<Revision>()
-                .Get()
-                .Where(revision =>
-                    revision.Meeting != null
-                    && revision.Meeting.Id == meeting.Id
-                    && revision.Status.IsDraft())
-                .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
-
-            return View(viewModel);
         }
 
         /// <summary>

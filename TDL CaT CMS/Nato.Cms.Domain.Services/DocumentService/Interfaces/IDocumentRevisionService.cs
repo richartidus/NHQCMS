@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using File = Nato.Cms.Domain.Models.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
@@ -9,6 +10,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// </summary>
     public interface IDocumentRevisionService
     {
+        /// <summary>
+        /// Deletes the draft <see cref="Revision"/> (and <see cref="Document"/> if only drafts exist).
+        /// </summary>
+        /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
+        /// <param name="userPerofrmingAction">The <see cref="User"/> performing the action.</param>
+        /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
+        void DraftDelete(Revision revision, User userPerofrmingAction);
+
         /// <summary>
         /// Gets whether a draft <see cref="Revision"/> exists.
         /// </summary>
@@ -76,6 +85,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="revision">The <see cref="Revision"/> to publish.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         void DraftPublish(Revision revision, User userPerformingAction);
+
+        /// <summary>
+        /// Publishes a draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to publish.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="fileStream">Stream to publish to SharePoint.</param>
+        /// <param name="syncMetadata">Whether to sync metadata within the file before publishing.</param>
+        void DraftPublish(Revision revision, User userPerformingAction, Stream fileStream, bool syncMetadata = true);
 
         /// <summary>
         /// Resync the metadata associated with a document with the data within the database.

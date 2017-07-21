@@ -72,36 +72,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the current group for a meeting if it exists.
-        /// </summary>
-        /// <param name="group">The group to get the current meeting of.</param>
-        /// <returns>The current meeting, or null if one doesn't exist.</returns>
-        private Meeting GetGroupCurrentMeetingIfExists(Group group)
-        {
-            var currentMeeting = default(Meeting);
-
-            try
-            {
-                currentMeeting = group.CurrentMeeting;
-            }
-            catch (NoCurrentMeetingException)
-            {
-            }
-
-            // Do nothing, leave currentMeeting null.
-            return currentMeeting;
-        }
-
-        /// <summary>
-        /// Conversion from meeting entity to view model.
-        /// </summary>
-        /// <returns>Meeting view model</returns>
-        protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
-        {
-            return m_meetingModelConverter.ConvertToViewModel(meeting);
-        }
-
-        /// <summary>
         /// Returns a view for creating new meetings
         /// </summary>
         /// <returns></returns>
@@ -113,33 +83,6 @@ namespace Nato.Cms.App.Web.Controllers
             var model = GenerateNewMeetingModel(id);
             var view = PrepareNewView(model);
             return view;
-        }
-
-        private MeetingViewModel GenerateNewMeetingModel(int id)
-        {
-            var suggestedNumber = GetSuggestedNextMeetingNumber(id);
-
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality)
-            };
-
-            var model = new MeetingViewModel
-            {
-                Number = suggestedNumber,
-                GroupId = id,
-                Start = DateTime.UtcNow,
-                End = DateTime.UtcNow.AddDays(1),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
-            };
-            return model;
         }
 
         /// <summary>
@@ -166,95 +109,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnValue;
-        }
-
-        /// <summary>
-        /// Suggests the next meeting number based on the number of the latest scheduled meeting
-        /// </summary>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
-        private int GetSuggestedNextMeetingNumber(int groupId)
-        {
-            int suggestedNumber = 1;
-            var group = GetRepository<Group>().Get(groupId);
-            var meetingsForGroup = GetRepository<Meeting>().Get(group);
-            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m => m.End).FirstOrDefault();
-
-            if (latestScheduledMeeting != null && !latestScheduledMeeting.Equals(default(Meeting)))
-            {
-                suggestedNumber = latestScheduledMeeting.Number + 1;
-            }
-
-            return suggestedNumber;
-        }
-
-        /// <summary>
-        /// Converts the model into an entity
-        /// </summary>
-        /// <param name="model">Model to convert</param>
-        /// <returns>converted entity</returns>
-        protected override Meeting ConvertToDomainModel(MeetingViewModel model)
-        {
-            model.Start = model.Start.ChangeKindToUTC();
-            model.End = model.End.ChangeKindToUTC();
-            var group = GetRepository<Group>().Get(model.GroupId);
-            var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                model.ReleasabilityId,
-                model.OriginatorsChoice.Members);
-
-            var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
-            {
-                Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
-                Location = model.Location,
-                Status = model.MeetingState,
-                Releasability = releasability
-            };
-            return newMeeting;
-        }
-
-        /// <summary>
-        /// Prepares the update view for the update actions
-        /// </summary>
-        /// <param name="model">Model to attached to view</param>
-        /// <returns>Prepared update view</returns>
-        protected override ActionResult PrepareUpdateView(MeetingViewModel model)
-        {
-            var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-
-            model.AvailableHosts = BuildAvailableHostsSelectList();
-            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
-            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
-            model.ReleasabilityId = meeting.Releasability.Id;
-
-            if (meeting.Releasability.OriginatorsChoice)
-            {
-                var releasabilities = model.Releasabilities.ToList();
-                releasabilities.Insert(
-                    0,
-                    new SelectListItem()
-                    {
-                        Value = model.ReleasabilityId.ToString(),
-                        Text = meeting.Releasability.DisplayName,
-                        Selected = true
-                    });
-                model.Releasabilities = new SelectList(releasabilities, "Value", "Text");
-            }
-
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality)
-            };
-
-            model.OriginatorsChoice = originatorsChoiceViewModelModal;
-
-            model.AvailableHosts = BuildAvailableHostsSelectList();
-
-            var view = View("Update", model);
-            return view;
         }
 
         /// <summary>
@@ -373,44 +227,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Opens a Voting Period for a given meeting. Checks to see if a voting period already exists for a meeting.
-        /// Sets the end date to the end of the day (59:59:59).
-        /// </summary>
-        /// <param name="newVotingPeriod">Containing the Start, End and Meeting Id.</param>
-        private void CreateVotingPeriod(VotingPeriodViewModel newVotingPeriod)
-        {
-            var votingPeriod =
-                GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == newVotingPeriod.MeetingId);
-
-            if (votingPeriod == null)
-            {
-                votingPeriod = new VotingPeriod(
-                    newVotingPeriod.VotingPeriodStartDate,
-                    newVotingPeriod.VotingPeriodEndDate,
-                    newVotingPeriod.VotingAssociationEndDate,
-                    newVotingPeriod.MeetingId);
-            }
-            else
-            {
-                votingPeriod.ChangePeriodStart(newVotingPeriod.VotingPeriodStartDate);
-                votingPeriod.ChangePeriodEnd(newVotingPeriod.VotingPeriodEndDate);
-            }
-
-            GetRepository<VotingPeriod>().Save(votingPeriod);
-        }
-
-        /// <summary>
-        /// Sets a Meeting's status to open.
-        /// </summary>
-        /// <param name="meetingId">The Meeting to change status of.</param>
-        private void OpenMeeting(int meetingId)
-        {
-            var meetingToOpen = GetRepository<Meeting>().Get(meetingId);
-            meetingToOpen.Status = MeetingStatus.Open;
-            GetRepository<Meeting>().Save(meetingToOpen);
-        }
-
-        /// <summary>
         /// Updates the meeting in the database
         /// </summary>
         /// <param name="model">Model to update meeting with</param>
@@ -488,18 +304,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Edit an open Meeting's Voting Period.
-        /// </summary>
-        private ActionResult ChangeVotingDates(MeetingViewModel viewModel)
-        {
-            var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == viewModel.Id).FirstOrDefault();
-
-            var model = new VotingPeriodViewModel(votingPeriod);
-
-            return View("ChangeVotingDates", model);
-        }
-
-        /// <summary>
         /// If a Meeting exists, then this is the action that is used to edit the voting dates.
         /// </summary>
         /// <param name="viewModel"></param>
@@ -536,6 +340,249 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Prepares a view for creating a new entity using the supplied view model
+        /// </summary>
+        /// <param name="model">The model to  use in the view</param>
+        /// <returns>The prepared view</returns>
+        protected override ActionResult PrepareNewView(MeetingViewModel model)
+        {
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+
+            var view = View("New", model);
+            return view;
+        }
+
+        /// <summary>
+        /// Prepares a redirect action following successful creation of new entity in datastore
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect</param>
+        /// <returns>Redirect to route action</returns>
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
+        {
+            return RedirectToAction("Index", new { id = model.GroupId });
+        }
+
+        /// <summary>
+        /// Prepares the redirect following successful update of an entity
+        /// </summary>
+        /// <param name="model"></param>
+        /// <returns></returns>
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(MeetingViewModel model)
+        {
+            return RedirectToAction("Index", new { id = model.GroupId });
+        }
+
+        protected override ActionResult PrepareDeleteView(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(MeetingViewModel model)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Converts the model into an entity
+        /// </summary>
+        /// <param name="model">Model to convert</param>
+        /// <returns>converted entity</returns>
+        protected override Meeting ConvertToDomainModel(MeetingViewModel model)
+        {
+            model.Start = model.Start.ChangeKindToUTC();
+            model.End = model.End.ChangeKindToUTC();
+            var group = GetRepository<Group>().Get(model.GroupId);
+            var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                model.ReleasabilityId,
+                model.OriginatorsChoice.Members);
+
+            var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
+            {
+                Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
+                Location = model.Location,
+                Status = model.MeetingState,
+                Releasability = releasability
+            };
+            return newMeeting;
+        }
+
+        /// <summary>
+        /// Prepares the update view for the update actions
+        /// </summary>
+        /// <param name="model">Model to attached to view</param>
+        /// <returns>Prepared update view</returns>
+        protected override ActionResult PrepareUpdateView(MeetingViewModel model)
+        {
+            var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+            model.ReleasabilityId = meeting.Releasability.Id;
+
+            if (meeting.Releasability.OriginatorsChoice)
+            {
+                var releasabilities = model.Releasabilities.ToList();
+                releasabilities.Insert(
+                    0,
+                    new SelectListItem()
+                    {
+                        Value = model.ReleasabilityId.ToString(),
+                        Text = meeting.Releasability.DisplayName,
+                        Selected = true
+                    });
+                model.Releasabilities = new SelectList(releasabilities, "Value", "Text");
+            }
+
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = _releasabilityMembersHelper.PopulateCommunityNations(
+                    new ReleasabilityMembersViewModel(),
+                    GetRepository<Community>().GetNatoCommunity(),
+                    GetCurrentUser().Nationality)
+            };
+
+            model.OriginatorsChoice = originatorsChoiceViewModelModal;
+
+            model.AvailableHosts = BuildAvailableHostsSelectList();
+
+            var view = View("Update", model);
+            return view;
+        }
+
+        /// <summary>
+        /// Conversion from meeting entity to view model.
+        /// </summary>
+        /// <returns>Meeting view model</returns>
+        protected override MeetingViewModel ConvertToViewModel(Meeting meeting)
+        {
+            return m_meetingModelConverter.ConvertToViewModel(meeting);
+        }
+
+        /// <summary>
+        /// Gets the current group for a meeting if it exists.
+        /// </summary>
+        /// <param name="group">The group to get the current meeting of.</param>
+        /// <returns>The current meeting, or null if one doesn't exist.</returns>
+        private Meeting GetGroupCurrentMeetingIfExists(Group group)
+        {
+            var currentMeeting = default(Meeting);
+
+            try
+            {
+                currentMeeting = group.CurrentMeeting;
+            }
+            catch (NoCurrentMeetingException)
+            {
+            }
+
+            // Do nothing, leave currentMeeting null.
+            return currentMeeting;
+        }
+
+        private MeetingViewModel GenerateNewMeetingModel(int id)
+        {
+            var suggestedNumber = GetSuggestedNextMeetingNumber(id);
+
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
+            {
+                Members = _releasabilityMembersHelper.PopulateCommunityNations(
+                    new ReleasabilityMembersViewModel(),
+                    GetRepository<Community>().GetNatoCommunity(),
+                    GetCurrentUser().Nationality)
+            };
+
+            var model = new MeetingViewModel
+            {
+                Number = suggestedNumber,
+                GroupId = id,
+                Start = DateTime.UtcNow,
+                End = DateTime.UtcNow.AddDays(1),
+                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
+                OriginatorsChoice = originatorsChoiceViewModelModal,
+                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
+            };
+            return model;
+        }
+
+        /// <summary>
+        /// Suggests the next meeting number based on the number of the latest scheduled meeting
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        private int GetSuggestedNextMeetingNumber(int groupId)
+        {
+            int suggestedNumber = 1;
+            var group = GetRepository<Group>().Get(groupId);
+            var meetingsForGroup = GetRepository<Meeting>().Get(group);
+            var latestScheduledMeeting = meetingsForGroup.OrderByDescending(m => m.End).FirstOrDefault();
+
+            if (latestScheduledMeeting != null && !latestScheduledMeeting.Equals(default(Meeting)))
+            {
+                suggestedNumber = latestScheduledMeeting.Number + 1;
+            }
+
+            return suggestedNumber;
+        }
+
+        /// <summary>
+        /// Opens a Voting Period for a given meeting. Checks to see if a voting period already exists for a meeting.
+        /// Sets the end date to the end of the day (59:59:59).
+        /// </summary>
+        /// <param name="newVotingPeriod">Containing the Start, End and Meeting Id.</param>
+        private void CreateVotingPeriod(VotingPeriodViewModel newVotingPeriod)
+        {
+            var votingPeriod =
+                GetRepository<VotingPeriod>().Get().FirstOrDefault(v => v.Meeting.Id == newVotingPeriod.MeetingId);
+
+            if (votingPeriod == null)
+            {
+                votingPeriod = new VotingPeriod(
+                    newVotingPeriod.VotingPeriodStartDate,
+                    newVotingPeriod.VotingPeriodEndDate,
+                    newVotingPeriod.VotingAssociationEndDate,
+                    newVotingPeriod.MeetingId);
+            }
+            else
+            {
+                votingPeriod.ChangePeriodStart(newVotingPeriod.VotingPeriodStartDate);
+                votingPeriod.ChangePeriodEnd(newVotingPeriod.VotingPeriodEndDate);
+            }
+
+            GetRepository<VotingPeriod>().Save(votingPeriod);
+        }
+
+        /// <summary>
+        /// Sets a Meeting's status to open.
+        /// </summary>
+        /// <param name="meetingId">The Meeting to change status of.</param>
+        private void OpenMeeting(int meetingId)
+        {
+            var meetingToOpen = GetRepository<Meeting>().Get(meetingId);
+            meetingToOpen.Status = MeetingStatus.Open;
+            GetRepository<Meeting>().Save(meetingToOpen);
+        }
+
+        /// <summary>
+        /// Edit an open Meeting's Voting Period.
+        /// </summary>
+        private ActionResult ChangeVotingDates(MeetingViewModel viewModel)
+        {
+            var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == viewModel.Id).FirstOrDefault();
+
+            var model = new VotingPeriodViewModel(votingPeriod);
+
+            return View("ChangeVotingDates", model);
         }
 
         /// <summary>
@@ -578,59 +625,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Prepares a view for creating a new entity using the supplied view model
-        /// </summary>
-        /// <param name="model">The model to  use in the view</param>
-        /// <returns>The prepared view</returns>
-        protected override ActionResult PrepareNewView(MeetingViewModel model)
-        {
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-
-            model.AvailableHosts = BuildAvailableHostsSelectList();
-            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
-            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
-
-            var view = View("New", model);
-            return view;
-        }
-
-        /// <summary>
         /// Creates a select list of available hosts
         /// </summary>
         /// <returns>Select list</returns>
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
-        }
-
-        /// <summary>
-        /// Prepares a redirect action following successful creation of new entity in datastore
-        /// </summary>
-        /// <param name="model">Model that can be used in the redirect</param>
-        /// <returns>Redirect to route action</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(MeetingViewModel model)
-        {
-            return RedirectToAction("Index", new { id = model.GroupId });
-        }
-
-        /// <summary>
-        /// Prepares the redirect following successful update of an entity
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(MeetingViewModel model)
-        {
-            return RedirectToAction("Index", new { id = model.GroupId });
-        }
-
-        protected override ActionResult PrepareDeleteView(MeetingViewModel model)
-        {
-            throw new NotImplementedException();
-        }
-
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(MeetingViewModel model)
-        {
-            throw new NotImplementedException();
         }
     }
 }

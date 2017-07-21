@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Helpers
         private HttpCookie m_oldCookieToken;
 
         /// <summary>
-        /// Creates a new helper using the passed request context.
+        /// Initializes a new instance of the <see cref="AntiForgeryHelper"/> class.
         /// </summary>
         /// <param name="request">The request context the token is for.</param>
         public AntiForgeryHelper(HttpRequestBase request)

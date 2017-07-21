@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Diagnostics;
+using System.Reflection;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using Microsoft.VisualStudio.SharePoint.Designers.Models.Features;
@@ -34,9 +35,13 @@ namespace Nato.Cms.SharePointIntegration.Common.BuildTools
                 var feature = FeatureManager.ReadFeature(fullPath);
 
                 var assemblyVersion = Assembly.GetExecutingAssembly().GetName().Version;
-
                 Log.LogMessage(MessageImportance.Normal, string.Format("Setting feature version to: {0}", assemblyVersion));
                 feature.Version = assemblyVersion;
+
+                var assemblyInformationalVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).ProductVersion;
+                Log.LogMessage(MessageImportance.Normal, string.Format("Setting feature UI version to: {0}", assemblyInformationalVersion));
+                feature.UIVersion = assemblyInformationalVersion;
+
                 FeatureManager.WriteFeature(feature, fullPath);
             }
 

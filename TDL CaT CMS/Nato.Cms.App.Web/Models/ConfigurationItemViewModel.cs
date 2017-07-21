@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models
     public class ConfigurationItemViewModel
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ConfigurationItemViewModel"/> class.
         /// </summary>
         public ConfigurationItemViewModel()
         {

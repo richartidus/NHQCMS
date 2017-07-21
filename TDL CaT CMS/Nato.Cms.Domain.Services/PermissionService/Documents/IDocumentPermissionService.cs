@@ -70,6 +70,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         bool CanEditDraft(IDocument documentWithDraft);
 
         /// <summary>
+        /// Checks if the user has permission to delete a draft document.
+        /// </summary>
+        /// <param name="documentWithDraft">The document containing the draft.</param>
+        /// <returns>True if the user has permission to delete draft documents, false otherwise.</returns>
+        bool CanDeleteDraft(IDocument documentWithDraft);
+
+        /// <summary>
         /// Validates whether the current user can edit metadata for a document.
         /// </summary>
         /// <param name="document">Document to validate whether the current user has permission to edit metadata for.</param>

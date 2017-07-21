@@ -109,6 +109,18 @@ namespace Nato.Cms.App.Web.Models.Documents
             return ViewModel;
         }
 
+        /// <summary>
+        /// Constructs the view model
+        /// </summary>
+        public abstract DocumentViewModel ConstructViewModel();
+
+        /// <summary>
+        /// Add properties specific to implementation of the view model
+        /// </summary>
+        public abstract void AddConcretePropertiesToViewModel();
+
+        public abstract string GetDocumentNumber();
+
         private void AddGenericPropertiesToViewModel()
         {
             ViewModel.Id = Document.Id;
@@ -185,6 +197,16 @@ namespace Nato.Cms.App.Web.Models.Documents
             else
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.View);
+            }
+
+            if (_documentPermissionService.CanDeleteDraft(Document) && !SharePointDraftIsCheckedOut())
+            {
+                // Hide delete draft if under active collaboration.
+                var draftRevision = Document.GetUnpublishedRevision();
+                if (draftRevision.Status != RevisionStatus.UnderCollaboration)
+                {
+                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
+                }
             }
 
             return buttonsToShow;
@@ -333,6 +355,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     break;
                 case DocumentDraftButtons.View:
                     buttonPermission = Document.ViewDraftPermission;
+                    break;
+                case DocumentDraftButtons.Delete:
+                    buttonPermission = Document.CheckOutInDraftPermission;
                     break;
                 default:
                     throw new ArgumentException("Draft button permission not implemented.");
@@ -561,17 +586,5 @@ namespace Nato.Cms.App.Web.Models.Documents
                 .Select(revision => new RevisionViewModel(revision))
                 .OrderByDescending(revision => revision.RevisionNumber);
         }
-
-        /// <summary>
-        /// Constructs the view model
-        /// </summary>
-        public abstract DocumentViewModel ConstructViewModel();
-
-        /// <summary>
-        /// Add properties specific to implementation of the view model
-        /// </summary>
-        public abstract void AddConcretePropertiesToViewModel();
-
-        public abstract string GetDocumentNumber();
     }
 }

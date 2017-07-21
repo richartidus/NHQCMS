@@ -5,10 +5,13 @@ using Ninject.Modules;
 namespace Nato.Cms.App.Web.Ninject
 {
     /// <summary>
-    /// Resolves dependencies for the IMailHandler interface.
+    /// Resolves dependencies for <see cref="IMailHandler"/>.
     /// </summary>
-    public class MailHandlerDependancyResolver : NinjectModule
+    public class MailHandlerDependencyResolver : NinjectModule
     {
+        /// <summary>
+        /// Sets up the binding between the interfaces and the concrete implementations.
+        /// </summary>
         public override void Load()
         {
             Bind<IMailHandler>()

@@ -47,33 +47,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Populates the ci edition repository property
-        /// </summary>
-        private void PopulateSampleConfigurationItemEditionRepository()
-        {
-            m_CiEditionRepositorySaveCallCount = 0;
-            var mockCiEditionRepo = new Mock<GenericRepository<ConfigurationItemEdition>>();
-
-            mockCiEditionRepo.Setup(repo => repo.Save(It.IsAny<ConfigurationItemEdition>()))
-                .Callback<ConfigurationItemEdition>(
-                    n => m_CiEditionRepositorySaveCallCount++);
-
-            mockUnitOfWork.RegisterMockRepository(mockCiEditionRepo.Object);
-        }
-
-        /// <summary>
-        /// Populates the sample configuration item repository property
-        /// </summary>
-        private void PopulateSampleConfigurationItemRepository()
-        {
-            var sampleConfigurationItemRepository = new Mock<GenericRepository<ConfigurationItem>>();
-            sampleConfigurationItemRepository.Setup(r => r.Get(m_SampleConfigurationItem.Id))
-                .Returns(m_SampleConfigurationItem);
-
-            mockUnitOfWork.RegisterMockRepository(sampleConfigurationItemRepository.Object);
-        }
-
-        /// <summary>
         /// Ensure the view is returned with a model appropriate for creating a new nation
         /// </summary>
         [TestMethod]
@@ -210,6 +183,33 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var actionResult = controller.Update(viewModel) as ViewResult;
 
             Assert.AreEqual(actionResult.Model, viewModel);
+        }
+
+        /// <summary>
+        /// Populates the ci edition repository property
+        /// </summary>
+        private void PopulateSampleConfigurationItemEditionRepository()
+        {
+            m_CiEditionRepositorySaveCallCount = 0;
+            var mockCiEditionRepo = new Mock<GenericRepository<ConfigurationItemEdition>>();
+
+            mockCiEditionRepo.Setup(repo => repo.Save(It.IsAny<ConfigurationItemEdition>()))
+                .Callback<ConfigurationItemEdition>(
+                    n => m_CiEditionRepositorySaveCallCount++);
+
+            mockUnitOfWork.RegisterMockRepository(mockCiEditionRepo.Object);
+        }
+
+        /// <summary>
+        /// Populates the sample configuration item repository property
+        /// </summary>
+        private void PopulateSampleConfigurationItemRepository()
+        {
+            var sampleConfigurationItemRepository = new Mock<GenericRepository<ConfigurationItem>>();
+            sampleConfigurationItemRepository.Setup(r => r.Get(m_SampleConfigurationItem.Id))
+                .Returns(m_SampleConfigurationItem);
+
+            mockUnitOfWork.RegisterMockRepository(sampleConfigurationItemRepository.Object);
         }
     }
 }

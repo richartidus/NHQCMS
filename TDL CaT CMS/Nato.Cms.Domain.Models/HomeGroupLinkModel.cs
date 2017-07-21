@@ -2,13 +2,21 @@
 {
     public class HomeGroupLinkModel : DataStoreEntityBase
     {
-        protected HomeGroupLinkModel()
-            : this(default(int))
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HomeGroupLinkModel"/> class.
+        /// </summary>
+        /// <param name="id">Id of the item in the database</param>
+        public HomeGroupLinkModel(int id = default(int))
+            : base(id)
         {
         }
 
-        public HomeGroupLinkModel(int id = default(int))
-            : base(id)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HomeGroupLinkModel"/> class.
+        /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
+        protected HomeGroupLinkModel()
+            : this(default(int))
         {
         }
 

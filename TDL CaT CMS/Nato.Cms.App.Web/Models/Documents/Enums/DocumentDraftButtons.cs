@@ -66,6 +66,11 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
         /// <summary>
         /// Indicates that the Change Header Logo button should be shown.
         /// </summary>
-        ChangeHeaderLogo = 1024
+        ChangeHeaderLogo = 1024,
+
+        /// <summary>
+        /// Indicates that the Delete Draft button should be shown.
+        /// </summary>
+        Delete = 2048
     }
 }

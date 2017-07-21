@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
     public class MatrixTableEditorModel
     {
         /// <summary>
-        /// Initialise the model for matrix tables.
+        /// Initializes a new instance of the <see cref="MatrixTableEditorModel"/> class.
         /// </summary>
         public MatrixTableEditorModel()
         {

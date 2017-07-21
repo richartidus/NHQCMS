@@ -7,16 +7,14 @@ using Ninject.Web.Common;
 namespace Nato.Cms.App.Web.Ninject
 {
     /// <summary>
-    /// Resolves dependencies for the IUrlService interface.
+    /// Resolves dependencies for <see cref="IUrlService"/>.
     /// </summary>
     public class UrlServiceDependencyResolver : NinjectModule
     {
         /// <summary>
-        /// Binds <see cref="IUrlService"/> parameters to <see cref="MvcUrlService"/>.
+        /// Sets up the binding between the interfaces and the concrete implementations.
         /// </summary>
-        /// <remarks>
-        /// Must be InRequestScope since URLs are different for each request.
-        /// </remarks>
+        /// <remarks>Must be in request scope, as URLs are different for each request.</remarks>
         public override void Load()
         {
             Bind<IUrlService>()

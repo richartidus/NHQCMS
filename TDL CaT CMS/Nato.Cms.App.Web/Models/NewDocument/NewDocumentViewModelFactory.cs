@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         where T : NewDocumentViewModel, new()
     {
         /// <summary>
-        /// Factory that builds a new document view model
+        /// Initializes a new instance of the <see cref="NewDocumentViewModelFactory{T}"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>

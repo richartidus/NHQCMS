@@ -881,6 +881,54 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Get the next position for the Section Headers.
+        /// </summary>
+        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
+        public JsonResult GetNextSectionHeaderPosition(int id)
+        {
+            var model = GetRepository<RecordSectionHeader>().Get(s => s.Record.Meeting.Id == id);
+            var nextPosition = default(int);
+            if (model.Count() == 0)
+            {
+                nextPosition = 1;
+            }
+            else
+            {
+                nextPosition = model.Select(sh => sh.Position).Max() + 1;
+            }
+
+            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Given the Id of a Meeting Action Item/Report Section header, set the bit to
+        /// ensure that this item is moved over to the next Agenda.
+        /// </summary>
+        /// <param name="id">The Id of the Section Header to set the bit for.</param>
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordSectionHeaderId)]
+        public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
+        {
+            var saveResult = new SaveResultViewModel();
+            try
+            {
+                var sectionHeader = GetRepository<RecordSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
+                if (sectionHeader != null)
+                {
+                    sectionHeader.State = set ? AgendaItemElementState.Open : AgendaItemElementState.Closed;
+                    GetRepository<RecordSectionHeader>().Save(sectionHeader);
+                    saveResult.Success = true;
+                }
+            }
+            catch (DbUpdateException ex)
+            {
+                saveResult.ExceptionMessage = ex.Message;
+            }
+
+            return Json(saveResult, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Method responsible for actually saving the section header. Performs validation on the view model
         /// to ensure that the data is valid.
         /// </summary>
@@ -1001,54 +1049,6 @@ namespace Nato.Cms.App.Web.Controllers
                 Record = record
             };
             return sectionHeader;
-        }
-
-        /// <summary>
-        /// Get the next position for the Section Headers.
-        /// </summary>
-        /// <returns>JSON format containing the <see cref="Position"/> property.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
-        public JsonResult GetNextSectionHeaderPosition(int id)
-        {
-            var model = GetRepository<RecordSectionHeader>().Get(s => s.Record.Meeting.Id == id);
-            var nextPosition = default(int);
-            if (model.Count() == 0)
-            {
-                nextPosition = 1;
-            }
-            else
-            {
-                nextPosition = model.Select(sh => sh.Position).Max() + 1;
-            }
-
-            return Json(new { Position = nextPosition }, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Given the Id of a Meeting Action Item/Report Section header, set the bit to
-        /// ensure that this item is moved over to the next Agenda.
-        /// </summary>
-        /// <param name="id">The Id of the Section Header to set the bit for.</param>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.RecordSectionHeaderId)]
-        public JsonResult AddMeetingSectionHeaderToNextAgenda(int id, bool set)
-        {
-            var saveResult = new SaveResultViewModel();
-            try
-            {
-                var sectionHeader = GetRepository<RecordSectionHeader>().Get(rsh => rsh.Id == id).FirstOrDefault();
-                if (sectionHeader != null)
-                {
-                    sectionHeader.State = set ? AgendaItemElementState.Open : AgendaItemElementState.Closed;
-                    GetRepository<RecordSectionHeader>().Save(sectionHeader);
-                    saveResult.Success = true;
-                }
-            }
-            catch (DbUpdateException ex)
-            {
-                saveResult.ExceptionMessage = ex.Message;
-            }
-
-            return Json(saveResult, JsonRequestBehavior.AllowGet);
         }
     }
 }
