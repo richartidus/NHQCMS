@@ -21,7 +21,6 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
