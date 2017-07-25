@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.App.Web.Services;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.FileStates;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -22,6 +23,7 @@ namespace Nato.Cms.App.Web.Ninject
         {
             Bind<ICalendarHandler>().To<SharePointCalendarHandler>();
             Bind<ICalendarService>().To<CalendarService>();
+            Bind<ICollaborationMailSender>().To<CollaborationMailSender>();
             Bind<IFormsAuthenticationService>().To<FormsAuthenticationService>();
             Bind<IMembershipService>().To<AspMembershipService>();
             Bind<IMissingFileService>().To<MissingFileService>();
