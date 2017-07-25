@@ -6,8 +6,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -30,7 +28,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document service the controller will use
         /// </summary>
-        private readonly CollaborationService _collaborationService;
+        private readonly ICollaborationService _collaborationService;
 
         /// <summary>
         /// Service to work with <see cref="User"/> entities.
@@ -44,17 +42,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="userService">Service to work with <see cref="User"/> entities.</param>
-        /// <param name="notificationService">Service to use for creating notifications.</param>
+        /// <param name="collaborationService">Service to use for working with collaborations.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             IUserService userService,
-            INotificationService notificationService)
+            ICollaborationService collaborationService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
-            _collaborationService = new CollaborationService(unitOfWork, new CollaborationMailSender(notificationService), logger);
+            _collaborationService = collaborationService;
             _userService = userService;
         }
 
