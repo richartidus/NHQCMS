@@ -1,12 +1,11 @@
-﻿using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
