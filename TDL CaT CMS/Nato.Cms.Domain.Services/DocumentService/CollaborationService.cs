@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 catch (SmtpException exception)
                 {
                     HandleException(
-                        "An error occured whilst sending mail. Collaboration has been successfully ended.",
+                        "An error occurred whilst sending mail. Collaboration has been successfully ended.",
                         exception);
                 }
                 catch (Exception exception)
