@@ -26,6 +26,11 @@ namespace Nato.Cms.App.Web.App_Start
             app
                 .UseHangfireServer()
                 .UseHangfireDashboard();
+
+            // Check and handle elapsed configurations every minute.
+            RecurringJob.AddOrUpdate<ICollaborationService>(
+                (collaborationService) =>
+                collaborationService.EndElapsedCollaborations(), Cron.Minutely);
         }
     }
 }
