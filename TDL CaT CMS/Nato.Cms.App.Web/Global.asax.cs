@@ -3,6 +3,8 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using Hangfire;
+using Nato.Cms.App.Web.App_Start;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Repositories;
@@ -52,6 +54,8 @@ namespace Nato.Cms.App.Web
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
             kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
 
+            ConfigureHangfire();
+
             return kernal;
         }
 
@@ -69,6 +73,29 @@ namespace Nato.Cms.App.Web
                 Context.Response.Clear();
                 Context.Response.StatusCode = 401;
             }
+        }
+
+        /// <summary>
+        /// Configures the settings for Hangfire.
+        /// </summary>
+        /// <remarks>Hangfire is OWIN based and is actually started in <see cref="HangfireStartup"/>.</remarks>
+        private void ConfigureHangfire()
+        {
+            // Store job configuration in CMS database.
+            GlobalConfiguration.Configuration.UseSqlServerStorage("CmsContext");
+
+            // Create a unique Ninject kernel for Hangfire, since it's can't use request based scopes used by the
+            // standard kernel.
+            var hangfireKernel = new StandardKernel();
+
+            hangfireKernel.Load(Assembly.GetExecutingAssembly());
+            hangfireKernel.Bind<CmsDbContext>()
+                .ToSelf()
+                .InThreadScope()
+                .WithConstructorArgument("CmsContext");
+
+            // Assign the kernel to Hangfire.
+            GlobalConfiguration.Configuration.UseNinjectActivator(hangfireKernel);
         }
     }
 }
