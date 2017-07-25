@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Hangfire;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
@@ -33,6 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <summary>
         /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
         /// </summary>
+        [AutomaticRetry(Attempts = 0)]
         void EndElapsedCollaborations();
 
         /// <summary>
