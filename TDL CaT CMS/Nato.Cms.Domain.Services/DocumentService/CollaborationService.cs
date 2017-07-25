@@ -5,6 +5,7 @@ using System.Net.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Service for the interaction with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public class CollaborationService
+    public class CollaborationService : ICollaborationService
     {
         /// <summary>
         /// Unit of Work for interaction with the database.
