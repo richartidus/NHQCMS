@@ -177,38 +177,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// End collaboration on any Documents where the target end date is less than the current date
-        /// </summary>
-        [AllowAnonymous]
-        public void EndElapsedCollaborations()
-        {
-            try
-            {
-                if (Request.IsLocal)
-                {
-                    _collaborationService.EndElapsedCollaborations();
-                }
-                else
-                {
-                    Logger.Info("End Elapsed Collaborations was accessed externally");
-                }
-            }
-            catch (Exception exception)
-            {
-                try
-                {
-                    _collaborationService.AlertSuperUsersOfFailure();
-                    Logger.LogUnhandledException(exception);
-                }
-                catch
-                {
-                }
-
-                // If the logging fails, silently fail
-            }
-        }
-
-        /// <summary>
         /// Produces a modal to confirm user wants to stop the collaboration
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
