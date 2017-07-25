@@ -1,5 +1,6 @@
 ﻿using Hangfire;
 using Microsoft.Owin;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Owin;
 
@@ -25,7 +26,7 @@ namespace Nato.Cms.App.Web.App_Start
             // Initialise a server to run jobs on, and then initialise the dashboard.
             app
                 .UseHangfireServer()
-                .UseHangfireDashboard();
+                .UseHangfireDashboard("/Hangfire", new DashboardOptions { AppPath = null, Authorization = new[] { new RequireSuperUserHangfireFilter() } });
 
             // Check and handle elapsed configurations every minute.
             RecurringJob.AddOrUpdate<ICollaborationService>(
