@@ -275,48 +275,6 @@ The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoin
 
 5. Run DocumentMigrationTool.exe. The tool will configure the required SharePoint sites, migrate the documents and create an initial user account. Type 'M' to start the migration and type 'Y' to confirm.
 
-### Create Schedule Task
-The CMS requires a scheduled task to be created that ensures that elapsed collaborations on a document are returned back to their Draft state:
-
-1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used
-
-2. Right click the Start button, click 'Run', enter 'Taskschd.msc' and click OK
-
-3. On the right hand side of the task scheduler, click 'Create Task…'
-    - General
-      - Name set to 'NATO CMS End Elapsed Collaborations'
-      - Security options
-        - Click 'Change User or Group'
-          - Enter the full domain name of the active directory account (e.g. DOMAIN\CMS_Account) into the user name and login name.
-        - Select 'Run whether user is logged on or not'.
-          - Tick 'Do not store password'
-    - Triggers
-      - Click 'New...'
-        - Begin the task set to 'On a schedule'
-        - Settings
-          - Select 'Daily'
-          - Start set to tomorrows date with time set to midnight (12:00:00 AM or 00:00:00)
-          - Untick 'Synchronize across time zones'
-          - Recur every set to '1' day
-        - Advance settings
-          - 'Stop task if it runs longer than' set to '1 hour'
-          - Tick 'Enabled'
-    - Actions
-      - Click 'New...'
-        - Action set to 'Start a program'
-        - Settings
-          - Program/script set to "C:\Program Files\Internet Explorer\iexplore.exe" (including the quotation marks)
-          - 'Add arguments' set to '{ServerName}/Collaboration/EndElapsedCollaborations'
-    - Settings
-      - Tick 'Run task as soon as possible after a scheduled start is missed'
-      - Tick 'If the task fails, restart every'
-        - Time set to '1 minute'
-      - 'Attempt to restart up to' set to '3' times
-      - 'Stop the task if it runs longer than' and set the time to '1 hour'
-      - 'If the task is already running, then the following rule applies' set to 'Stop the existing instance'
-
-4. Close Task Scheduler.
-
 ### Final steps
 The CMS installation is complete. You can now open Internet Explorer and navigate to the CMS application web site. The initial account created by the Document Migration Tool can be used to log into the system.
 
