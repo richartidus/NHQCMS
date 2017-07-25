@@ -141,9 +141,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = default(List<DocumentCollaboration>);
-
-            itemUnderCollaboration = _unitOfWork.GetRepository<DocumentCollaboration>()
+            var itemUnderCollaboration = _unitOfWork.GetRepository<DocumentCollaboration>()
                 .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
                 .ToList();
 
