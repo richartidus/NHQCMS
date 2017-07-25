@@ -1,6 +1,4 @@
-﻿using System;
-using System.Web;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 
 namespace Nato.Cms.Domain.Services.UrlService
 {
@@ -10,24 +8,23 @@ namespace Nato.Cms.Domain.Services.UrlService
     public class MvcUrlService : IUrlService
     {
         /// <summary>
+        /// URL the root of the web is hosted at.
+        /// </summary>
+        private readonly string _rootUrl;
+
+        /// <summary>
         /// MVC <see cref="UrlHelper"/> for the current request context.
         /// </summary>
         private readonly UrlHelper _urlHelper;
 
         /// <summary>
-        /// The URI of the request from which the URLs are being generated from.
-        /// </summary>
-        private readonly Uri _requestUri;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="MvcUrlService"/> class.
         /// </summary>
         /// <param name="urlHelper">URL helper to use generate relative URLs to actions.</param>
-        /// <param name="requestUri">URI of the request generating the URLs.</param>
-        public MvcUrlService(UrlHelper urlHelper, Uri requestUri)
+        public MvcUrlService(string rootUrl, UrlHelper urlHelper)
         {
+            _rootUrl = rootUrl;
             _urlHelper = urlHelper;
-            _requestUri = requestUri;
         }
 
         /// <summary>
@@ -39,7 +36,7 @@ namespace Nato.Cms.Domain.Services.UrlService
         /// <returns>Absolute URL.</returns>
         public string GetAbsoluteUrl(string controller, string action, object routeValues = null)
         {
-            return $"{_requestUri.Scheme}://{_requestUri.Authority}{_urlHelper.Action(action, controller, routeValues)}"
+            return $"{_rootUrl}{_urlHelper.Action(action, controller, routeValues)}"
                 .Replace(" ", "%20");
         }
     }
