@@ -30,6 +30,10 @@
             <th>Name</th>
             <th>User Type</th>
             <th>Permission</th>
+            @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
+            {
+                <th>Reason</th>
+            }   
             @if (Model.IsCurrentUser)
             {
                 <th class="dt-no-sort">Email Action Notifications</th>
@@ -50,6 +54,14 @@
                 <td>@Html.DisplayName(item.Group.Name)</td>
                 <td>@roleName</td>
                 <td>@additionalRoleName</td>
+                @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
+                {
+                    <td>@item.RequestReason</td>
+                }
+                else
+                {
+                    <td>N/A</td>
+                }
                 @if (Model.IsCurrentUser)
                 {
                     <td>
@@ -75,12 +87,12 @@
                         <![endif]-->
                     </td>
                 }
-                <td style="text-align: right;">
-                    @if (Model.IsCurrentUser)
+                @if (Model.IsCurrentUser)
                 {
-                        @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
-                    }
+                <td style="text-align: right;">
+                    @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
                 </td>
+                }
             </tr>
         }
     </tbody>
