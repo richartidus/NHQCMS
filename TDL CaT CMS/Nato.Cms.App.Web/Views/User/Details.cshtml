@@ -56,11 +56,7 @@
                 <td>@additionalRoleName</td>
                 @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
                 {
-                    <td>@item.RequestReason</td>
-                }
-                else
-                {
-                    <td>N/A</td>
+                    <td>@(item.RequestReason ?? "N/A")</td>
                 }
                 @if (Model.IsCurrentUser)
                 {
