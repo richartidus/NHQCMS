@@ -45,7 +45,9 @@ pipeline {
                         junit 'junit.xml'
                     }
 
-                    stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
+                    dir('Nato.Cms.App.Web') {
+                        stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
+                    }
 
                     dir('Nato.Cms.App.Web/Release/NCMS App Web') {
                         stash name: 'WebSolution-Files', includes: '**'
