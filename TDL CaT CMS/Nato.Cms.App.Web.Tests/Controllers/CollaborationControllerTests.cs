@@ -37,33 +37,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Simple test.
-        /// Collaboration Controller contains a method for ending any elapsed collaborations
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
-        {
-            MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
-                        It.IsAny<bool>(),
-                        It.IsAny<bool>()))
-                .Throws(new ApplicationException());
-
-            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
-
-            try
-            {
-                controller.EndElapsedCollaborations();
-            }
-            catch (ApplicationException)
-            {
-                Assert.Fail("Exceptions was not handled");
-            }
-        }
-
-        /// <summary>
         /// Stop all collaborations for a given document. Check that the Revision is set back to draft
         /// </summary>
         [TestMethod]
