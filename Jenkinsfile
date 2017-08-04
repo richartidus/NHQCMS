@@ -23,7 +23,7 @@ pipeline {
                                 " \"NATO CMS.sln\"" +
                                 " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
-                            fileOperations {
+                            fileOperations('TDL Cat CMS') {
                                 fileCopyOperation('AlwaysRunAppPool.ps1', '', "Nato.Cms.App.Web/Release/NCMS App Web", false)
                             }
 
