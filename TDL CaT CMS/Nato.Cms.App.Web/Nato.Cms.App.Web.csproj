@@ -250,8 +250,10 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="App_Start\ApplicationPreload.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\HangfireBootstrapper.cs" />
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -613,6 +615,7 @@
     <Content Include="Views\Documents\PublishDraftModal\PublishDraftModal.cshtml" />
     <Content Include="Views\Documents\PublishDraftModal\PublishDraftModalSuccess.cshtml" />
     <Content Include="Views\SharePointExplorer\DeleteFile.cshtml" />
+    <None Include="AlwaysRunAppPool.ps1" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1014,7 +1017,7 @@
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
-    <Compile Include="App_Start\HangfireStartup.cs" />
+    <Compile Include="App_Start\HangfireDashboardStartup.cs" />
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
