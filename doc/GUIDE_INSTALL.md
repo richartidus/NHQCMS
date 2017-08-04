@@ -32,7 +32,7 @@ The CMS Installer Package contains the following folders:
   - SQL Scripts
     - This contains the SQL scripts required to migrate the existing DLWG databases into the CMS
   - Document Migration Tool
-    - This contains the application required to migrate the existing DLWG document into the CMS 
+    - This contains the application required to migrate the existing DLWG document into the CMS
 
 ## Installation Instructions
 The following should be carried out in the order as layed out in this document.
@@ -65,7 +65,7 @@ The CMS requires a SharePoint Web Application to be created and to have the Extr
 In SharePoint 2013 Central Administration create a new Web Application and configure ExCM on it. Instructions on how to do this can be found at the ExCM website: http://excm2013.helpdocsonline.com/excm-2013-installation-guide, however some steps require additional actions, as listed below:
 
   - STEP 1, ACTION 8: When setting the properties of the new Web Application the "Word Automation Services" connection must be enabled. This can be verified and set in the "Service Application Connections" section of the web application properties, as shown below.
- 
+
   - STEP 2, ACTION 4: When creating the site collection use the Team Site template.
 
   - STEP 9, ACTION 4 - 6: A system account also needs to be created in addition to the Administrator account. Make a note of the username of this account for use later in the deployment process.
@@ -111,7 +111,7 @@ The active directory account created for the CMS needs to be given permission to
 4. Enter the full domain name of the active directory account (e.g. DOMAIN\CMS_Account) into the user name and login name.
 
 5. On the Membership page of the dialog ensure the user has all of the roles that begin with "aspnet_".
- 
+
 6. Click OK.
 
 ### Create the CMS database
@@ -135,7 +135,7 @@ The CMS requires a SQL database instance to be created:
     - db_datareader
     - db_datawriter
     - db_ddladmin
- 
+
 9. Click OK.
 
 ### Setup the IIS server
@@ -153,11 +153,11 @@ The CMS requires an IIS server to be configured:
         - ISAPI Extensions
         - ISAPI Filters
     - Management Tools
- 
+
 4. On the Features page ensure that the the following features are ticked:
     - .NET Framework 4.5 Features
       - ASP.NET 4.5
- 
+
 5. Complete the Add Role wizard.
 
 6. Right-click the Start button, click 'Run', enter 'lusrmgr.msc' and click OK.
@@ -203,6 +203,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
     - ```EXTRANET_DB_SERVER``` The server name of the SQL server hosting the Extranet Collaboration Manager database instance
 
 7. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
+    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. https://customers.borwell.com/nato/cms)
     - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
@@ -246,7 +247,7 @@ The CMS requires the exisiting DLWG databases to migrated into the CMS database 
 5. Select the '1 InstallationAndMigrationScript.sql' script and execute it.
 
 6. Select the '2 NTDLIPMigrationScript.sql' script and execute it.
- 
+
 7. Select the '3 DGWMUpdateScript.sql' script and execute it.
 
 8. Verify the data has migrated by opening the CMS database and viewing data in the Document table.
@@ -310,6 +311,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 5. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
 
 6. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
+    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. https://customers.borwell.com/nato/cms)
     - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
