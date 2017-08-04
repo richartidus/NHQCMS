@@ -23,6 +23,10 @@ pipeline {
                                 " \"NATO CMS.sln\"" +
                                 " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
+                            fileOperations {
+                                fileCopyOperation('AlwaysRunAppPool.ps1', "Nato.Cms.App.Web/Release/NCMS App Web")
+                            }
+
                             bat(returnStatus: true,
                                 script: "\"$vstest15\"" +
                                     " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
