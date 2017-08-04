@@ -170,6 +170,12 @@ The CMS requires an IIS server to be configured:
 
 1. Install the Microsoft Web Deploy extension: http://www.iis.net/downloads/microsoft/web-deploy
 
+1. Right-click the Start button, click 'Run', enter 'services.msc' and click OK.
+
+1. Ensure the **Windows Process Activation Service** and the **World Wide Web Publishing Service** both have the **Automatic** startup type.
+
+1. Close Services.
+
 1. Open the IIS Manager and remove any default sites from IIS.
 
 1. Create the site for the CMS by right-clicking the 'Sites' folder and select 'Add website…'. The site name must be set to 'CMS App Web'. The application pool should also be left as CMS App Web. Ensure that the "Start Website immediately" checkbox is unselected. Any other settings can be set to your required options (however enabling HTTPS/SSL is strongly recommended). Click OK.
@@ -210,6 +216,8 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
     - ```SMTP_SERVER_NAME``` The address of the SMTP server to be used to send system emails
     - ```MAIL_NO_REPLY_ADDRESS``` The email address that will be used to send system emails from (e.g. noreply@borwell.com)
+
+1. Open an administration PowerShell prompt, cd to the 'CMS Installer Package' folder and run the AlwaysRunAppPool.ps1 script.
 
 1. Open the 'Command Prompt' and navigate to 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 
@@ -318,6 +326,8 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
     - ```SMTP_SERVER_NAME``` The address of the SMTP server to be used to send system emails
     - ```MAIL_NO_REPLY_ADDRESS``` The email address that will be used to send system emails from (e.g. noreply@borwell.com)
+
+1. Open an administration PowerShell prompt, cd to the 'CMS Installer Package' folder and run the AlwaysRunAppPool.ps1 script.
 
 1. Open the 'Command Prompt' and navigate to 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 
