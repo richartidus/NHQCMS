@@ -23,10 +23,6 @@ pipeline {
                                 " \"NATO CMS.sln\"" +
                                 " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
-                            fileOperations([]) {
-                                fileCopyOperation('AlwaysRunAppPool.ps1', '', "Nato.Cms.App.Web/Release/NCMS App Web", false)
-                            }
-
                             bat(returnStatus: true,
                                 script: "\"$vstest15\"" +
                                     " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
@@ -48,6 +44,8 @@ pipeline {
                         bat "powershell -NonInteractive -ExecutionPolicy ByPass C:/vstest/mstest-to-junit.ps1"
                         junit 'junit.xml'
                     }
+
+                    stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
 
                     dir('Nato.Cms.App.Web/Release/NCMS App Web') {
                         stash name: 'WebSolution-Files', includes: '**'
@@ -162,6 +160,7 @@ pipeline {
 
                 dir('CMS Installer for IIS') {
                     unstash 'WebSolution-Files'
+                    unstash 'WebSolution-Scripts'
                 }
 
                 dir('CMS Migration Tooling') {
