@@ -18,6 +18,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
             // Override to use agenda's details for the initail details.
             InitialDescription = recordActionItem.CarriedOverFrom.Description;
             InitialActionees = GetFormattedActionees(recordActionItem.CarriedOverFrom);
+            SelfExemptActionees = GetFormattedSelfExemptActionees(recordActionItem.CarriedOverFrom);
             InitialDeadline = recordActionItem.CarriedOverFrom.Deadline.ToString("dd-MMM-yyyy");
         }
     }

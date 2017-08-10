@@ -221,12 +221,21 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 actionees = string.Join(", ", baseActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
             }
 
+            // Calculate Self Exempt actionees.
+            var selfExemptActionees = "No Self-Exempt";
+            if (baseActionItem.SelfExemptedActionees.Any() && baseActionItem.SelfExemptedActionees != null)
+            {
+                selfExemptActionees = string.Join(", ", baseActionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+            }
+
             // Add the actionees/deadline.
             return new List<OpenXmlElement>
             {
                 new Run(new Text(baseActionItem.Description)),
                 new Break(),
                 new Run(new Text($"- {actionees}")),
+                new Break(),
+                new Run(new Text($"Self Exempt - {selfExemptActionees}")),
                 new Break(),
                 new Run(new Text($"- {baseActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}"))
             };

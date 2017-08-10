@@ -21,6 +21,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
             ActualDescription = actionItem.Description;
             InitialActionees = GetFormattedActionees(actionItem);
             ActualActionees = GetFormattedActionees(actionItem);
+            SelfExemptActionees = GetFormattedSelfExemptActionees(actionItem);
             InitialDeadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
             ActualDeadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
             InitialRaising = actionItem.IsInitialRaising;
@@ -50,6 +51,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// Gets the actual actionees for the item.
         /// </summary>
         public string ActualActionees { get; }
+
+        /// <summary>
+        /// Gets or sets the self exempt actionees for the item.
+        /// </summary>
+        public string SelfExemptActionees { get; protected set; }
 
         /// <summary>
         /// Gets or sets the initial deadline for the item.
@@ -82,6 +88,23 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
             }
 
             return formattedActionees;
+        }
+
+        /// <summary>
+        /// Gets self exempted actionees formatted for display in a <see cref="Record"/> preview.
+        /// </summary>
+        /// <param name="actionItem">Item to format actionees of.</param>
+        /// <returns>Formatted self exempt actionee string to display in view.</returns>
+        protected static string GetFormattedSelfExemptActionees(BaseActionItem actionItem)
+        {
+            // Calculate Self Exempt actionees.
+            var selfExemptActionees = "No Self-Exempt";
+            if (actionItem.SelfExemptedActionees.Any() && actionItem.SelfExemptedActionees != null)
+            {
+                selfExemptActionees = string.Join(", ", actionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+            }
+
+            return selfExemptActionees;
         }
     }
 }

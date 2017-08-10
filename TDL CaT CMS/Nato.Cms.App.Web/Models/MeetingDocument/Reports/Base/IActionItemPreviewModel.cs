@@ -33,6 +33,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         string ActualActionees { get; }
 
         /// <summary>
+        /// Gets the self exempt actionees for the item.
+        /// </summary>
+        string SelfExemptActionees { get; }
+
+        /// <summary>
         /// Gets the initial deadline for the item.
         /// </summary>
         string InitialDeadline { get; }

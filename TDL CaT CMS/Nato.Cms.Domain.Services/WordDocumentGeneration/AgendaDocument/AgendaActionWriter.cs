@@ -91,11 +91,20 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     actionees = string.Join(", ", agendaAction.AgendaActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
                 }
 
+                // Calculate Self Exempt actionees.
+                var selfExemptActionees = "No Self-Exempt";
+                if (agendaAction.AgendaActionItem.SelfExemptedActionees.Any() && agendaAction.AgendaActionItem.SelfExemptedActionees != null)
+                {
+                    selfExemptActionees = string.Join(", ", agendaAction.AgendaActionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                }
+
                 // Add the actionees/deadline.
                 var actionItemActioneeDeadlineParagraph = new Paragraph(
                     new Run(new Text(agendaAction.AgendaActionItem.Description)),
                     new Break(),
                     new Run(new Text($"- {actionees}")),
+                    new Break(),
+                    new Run(new Text($"Self Exempt - {selfExemptActionees}")),
                     new Break(),
                     new Run(new Text($"- {agendaAction.AgendaActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}")));
                 actionItemActioneeDeadlineParagraph.ParagraphProperties = new ParagraphProperties
