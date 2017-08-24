@@ -219,7 +219,7 @@ pipeline {
                     """
 
                     bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"NAT001-MASTER\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
-                    bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"NAT001-DEV-SP\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                    bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                 }
 
                 dir('CMS Installer for IIS') {
