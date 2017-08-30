@@ -65,12 +65,13 @@ pipeline {
                 dir('CmsSharePointIntegration') {
                     withEnv([
                         "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
-                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
+                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
+                        "randomBuildNumber=${mathUtils.random(1, 65535)}"
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild15\"" +
                             " \"NATO CMS SharePoint Integration.sln\"" +
-                            " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;IsPackaging=True;Configuration=Release"
+                            " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;VersionBuild=$randomBuildNumber;IsPackaging=True;Configuration=Release"
                     }
 
                     dir('Nato.Cms.SharePointIntegration/bin/Release') {
@@ -218,7 +219,6 @@ pipeline {
                         Write-Host "Deployed to \$Computer."
                     """
 
-                    bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"NAT001-MASTER\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                 }
 
@@ -226,7 +226,7 @@ pipeline {
                     unstash 'WebSolution-Files'
 
                     bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                    bat "Nato.Cms.App.Web.deploy.cmd /Y /M:NAT001-MASTER /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                    bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                 }
             }
         }
