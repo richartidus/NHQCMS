@@ -10,7 +10,7 @@ pipeline {
 
                 dir('TDL CaT CMS') {
                     withEnv([
-                        "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
+                        "git_commit=${gitUtils.commitHashShort()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
@@ -64,7 +64,7 @@ pipeline {
 
                 dir('CmsSharePointIntegration') {
                     withEnv([
-                        "git_commit=${bat(returnStdout: true, script: '@git rev-parse --short HEAD').trim()}",
+                        "git_commit=${gitUtils.commitHashShort()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "randomBuildNumber=${mathUtils.random(1, 65535)}"
                     ]) {
