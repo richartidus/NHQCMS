@@ -33,6 +33,10 @@
     <CodeAnalysisRuleSet>..\..\TDL CaT CMS\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\Release\Nato.Cms.SharePointIntegration.Common.XML</DocumentationFile>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- Default the version build number if not provided. -->
+    <MyProperty Condition="'$(VersionBuild)' == ''">0</MyProperty>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.Build" />
     <Reference Include="Microsoft.Build.Framework">
@@ -89,7 +93,7 @@
       <AssemblyVersionMinor>$([System.Text.RegularExpressions.Regex]::Match($(In), $(Pattern), System.Text.RegularExpressions.RegexOptions.Multiline).Groups["Minor"].Value)</AssemblyVersionMinor>
       <AssemblyVersionPatch>$([System.Text.RegularExpressions.Regex]::Match($(In), $(Pattern), System.Text.RegularExpressions.RegexOptions.Multiline).Groups["Patch"].Value)</AssemblyVersionPatch>
       <AssemblyVersionPreRelease>$([System.Text.RegularExpressions.Regex]::Match($(In), $(Pattern), System.Text.RegularExpressions.RegexOptions.Multiline).Groups["PreReleaseInfo"].Value)</AssemblyVersionPreRelease>
-      <AssemblyVersion>$(AssemblyVersionMajor).$(AssemblyVersionMinor).$(AssemblyVersionPatch)</AssemblyVersion>
+      <AssemblyVersion>$(AssemblyVersionMajor).$(AssemblyVersionMinor).$(AssemblyVersionPatch).$(VersionBuild)</AssemblyVersion>
     </PropertyGroup>
 
     <!-- File(s) to set the version number in. All legacy csproj's in the CMS use this shared info file. -->
@@ -101,6 +105,7 @@
     <AssemblyInfo
       AssemblyInfoFiles="@(AssemblyInfoFiles)"
       UpdateAssemblyInformationalVersion="true"
+      AssemblyVersion="$(AssemblyVersion)"
       AssemblyInformationalVersion="$(AssemblyVersion)-$(VersionSuffix)" />
   </Target>
 
