@@ -139,8 +139,10 @@ pipeline {
                 timeout(time: 1, unit: 'HOURS') {
                     script {
                         def qg = waitForQualityGate()
-                        if (qg.status != 'OK') {
+                        if (qg.status == 'ERROR') {
                             error "Pipeline aborted due to quality gate failure: ${qg.status}"
+                        } else if (qg.status != 'OK') {
+                            echo "Quality gate is unstable: ${qg.status}"
                         }
                     }
                 }
