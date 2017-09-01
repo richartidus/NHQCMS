@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.App_Start
     /// Bootstrap Hangfire to always run in the background.
     /// </summary>
     /// <remarks>See http://docs.hangfire.io/en/latest/deployment-to-production/making-aspnet-app-always-running.html for details.</remarks>
-    public class HangfireBootstrapper : IRegisteredObject
+    public class HangfireBootstrapper : IRegisteredObject, IDisposable
     {
         public static readonly HangfireBootstrapper Instance = new HangfireBootstrapper();
 
@@ -85,6 +85,11 @@ namespace Nato.Cms.App.Web.App_Start
             RecurringJob.AddOrUpdate<ICollaborationService>(
                 (collaborationService) =>
                 collaborationService.EndElapsedCollaborations(), Cron.Minutely);
+        }
+
+        public void Dispose()
+        {
+            _backgroundJobServer?.Dispose();
         }
     }
 }
