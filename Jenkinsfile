@@ -7,11 +7,10 @@ pipeline {
                 dir('TDL CaT CMS') {
                     withEnv([
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
-                        "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
+                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                     ]) {
                         withSonarQubeEnv('sonarqube') {
-                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe begin /n:NAT001 /k:NAT001 /d:sonar.branch=$env.BRANCH_NAME /s:\"%cd%/SonarQube.Analysis.xml\""
+                            sonarqubeUtils.msbuildStart("NAT001")
 
                             // Build web solution.
                             bat "nuget.exe restore"
@@ -33,7 +32,7 @@ pipeline {
                                     " /UseVsixExtensions:false /Logger:trx /Parallel"
                             );
 
-                            bat "$sonarQubeMsbuildHome\\SonarQube.Scanner.MSBuild.exe end"
+                            sonarqubeUtils.msbuildEnd()
                         }
                     }
 
@@ -135,16 +134,7 @@ pipeline {
                 warnings consoleParsers: [[parserName: 'MSBuild']]
 
                 // Check sonarqube quality gate.
-                timeout(time: 1, unit: 'HOURS') {
-                    script {
-                        def qg = waitForQualityGate()
-                        if (qg.status == 'ERROR') {
-                            error "Pipeline aborted due to quality gate failure: ${qg.status}"
-                        } else if (qg.status != 'OK') {
-                            echo "Quality gate is unstable: ${qg.status}"
-                        }
-                    }
-                }
+                sonarqubeUtils.waitQualityGate()
             }
         }
 
