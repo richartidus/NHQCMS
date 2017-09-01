@@ -74,6 +74,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                     return new RecordSectionHeaderResolver(_unitOfWork);
                 case ResolverIdSource.RevisionId:
                     return new RevisionResolver(_unitOfWork);
+                case ResolverIdSource.RevisionVotingPeriodLinkId:
+                    return new RevisionVotingPeriodLinkResolver(_unitOfWork);
                 case ResolverIdSource.VotingPeriodId:
                     return new VotingPeriodResolver(_unitOfWork);
 

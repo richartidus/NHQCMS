@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="revisionVotingPeriodLink">Revision Voting Period Link to convert to a view model.</param>
         public RevisionVotingPeriodViewModel(RevisionVotingPeriodLink revisionVotingPeriodLink)
         {
-            Id = revisionVotingPeriodLink.Revision.Id;
+            RevisionVotingPeriodLinkId = revisionVotingPeriodLink.Id;
             DocumentId = revisionVotingPeriodLink.Revision.Document.Id;
             ChangeProposalNumber = revisionVotingPeriodLink.Revision.DocumentNumberForRevision;
             RevisionNumber = revisionVotingPeriodLink.Revision.RevisionNumber;
@@ -32,9 +32,9 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Gets or sets the Id of the Revision Voting Period.
+        /// Gets or sets the ID of the <see cref="RevisionVotingPeriodLink"/>.
         /// </summary>
-        public int Id { get; set; }
+        public int RevisionVotingPeriodLinkId { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="Document"/>.
