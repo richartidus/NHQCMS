@@ -196,7 +196,6 @@ pipeline {
                 branch 'master'
             }
             steps {
-                // Deploy to master/development.
                 dir('deploy-master') {
                     // Deploy SharePoint solution to SP-NAT001-DEV (hosts master and development SharePoint sites).
                     dir('CMS Installer for SharePoint') {
@@ -244,11 +243,11 @@ pipeline {
             agent { label 'vs2017 && net46' }
             when {
                 branch 'release/*'
+                expression {
+                    return timeoutInput(timeoutTime: 30, timeoutUnit: 'MINUTES', inputMessage: 'Deploy to Staging (and push deployment package to Nexus)?')
+                }
             }
             steps {
-                input message: 'Deploy to Staging?'
-
-                // Deploy to staging.
                 dir('deploy-staging') {
                     // Push deployment packages to Nexus.
                     unstash 'CMS Package'
