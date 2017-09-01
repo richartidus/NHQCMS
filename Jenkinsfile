@@ -10,7 +10,7 @@ pipeline {
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                     ]) {
                         withSonarQubeEnv('sonarqube') {
-                            sonarqubeUtils.msbuildStart("NAT001")
+                            sonarqubeMsbuildStart("NAT001")
 
                             // Build web solution.
                             bat "nuget.exe restore"
@@ -32,7 +32,7 @@ pipeline {
                                     " /UseVsixExtensions:false /Logger:trx /Parallel"
                             );
 
-                            sonarqubeUtils.msbuildEnd()
+                            sonarqubeMsbuildEnd()
                         }
                     }
 
@@ -134,7 +134,7 @@ pipeline {
                 warnings consoleParsers: [[parserName: 'MSBuild']]
 
                 // Check sonarqube quality gate.
-                sonarqubeUtils.waitQualityGate()
+                sonarqubeQualityGate()
             }
         }
 
