@@ -135,6 +135,7 @@ pipeline {
                 // Record build warnings.
                 warnings consoleParsers: [[parserName: 'MSBuild']]
 
+                // Check sonarqube quality gate.
                 timeout(time: 1, unit: 'HOURS') {
                     script {
                         def qg = waitForQualityGate()
