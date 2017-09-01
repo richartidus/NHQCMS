@@ -73,7 +73,7 @@
         <div class="form-horizontal">
             @if (Model.Documents != null)
             {
-                <table id="voting-table" class="table table-sortable table-bordered">
+                <table id="voting-table" class="table table-bordered">
                     <thead>
                     <tr>
                         <th>CP Number</th>
@@ -186,9 +186,7 @@
         </div>
     }
 </div>
-@section styles{
-    @Styles.Render("~/Content/DataTables-Bootstrap")
-}
+
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Basic")
 }
