@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web
         protected override void OnApplicationStopped()
         {
             base.OnApplicationStopped();
-            HangfireBootstrapper.Instance.Stop();
+            HangfireBootstrapper.Instance.Stop(true);
         }
 
         /// <summary>

@@ -13,17 +13,36 @@ namespace Nato.Cms.App.Web.App_Start
     /// <remarks>See http://docs.hangfire.io/en/latest/deployment-to-production/making-aspnet-app-always-running.html for details.</remarks>
     public class HangfireBootstrapper : IRegisteredObject, IDisposable
     {
+        /// <summary>
+        /// The instance of the bootstrapper.
+        /// </summary>
         public static readonly HangfireBootstrapper Instance = new HangfireBootstrapper();
 
+        /// <summary>
+        /// Lock object to prevent multiple access.
+        /// </summary>
         private readonly object _lockObject = new object();
+
+        /// <summary>
+        /// Whether or not the Hangfire service has been started.
+        /// </summary>
         private bool _started;
 
+        /// <summary>
+        /// Server running background jobs.
+        /// </summary>
         private BackgroundJobServer _backgroundJobServer;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HangfireBootstrapper"/> class.
+        /// </summary>
         private HangfireBootstrapper()
         {
         }
 
+        /// <summary>
+        /// Starts an instance of the Hangfire service.
+        /// </summary>
         public void Start()
         {
             lock (_lockObject)
@@ -41,29 +60,34 @@ namespace Nato.Cms.App.Web.App_Start
             }
         }
 
-        public void Stop()
+        /// <summary>
+        /// Stops the instance of the Hangfire service.
+        /// </summary>
+        /// <param name="immediate">Whether to immeditely stop the instance.</param>
+        public void Stop(bool immediate)
         {
             lock (_lockObject)
             {
-                if(_backgroundJobServer != null)
-                {
-                    _backgroundJobServer.Dispose();
-                }
+                _backgroundJobServer?.Dispose();
+                _backgroundJobServer = null;
 
                 HostingEnvironment.UnregisterObject(this);
             }
         }
 
-        void IRegisteredObject.Stop(bool immediate)
+        /// <summary>
+        /// Dispose the instance.
+        /// </summary>
+        public void Dispose()
         {
-            Stop();
+            _backgroundJobServer?.Dispose();
         }
 
         /// <summary>
         /// Configures the settings for Hangfire.
         /// </summary>
         /// <remarks>Hangfire is OWIN based and is actually started in <see cref="HangfireDashboardStartup"/>.</remarks>
-        private void ConfigureHangfire()
+        private static void ConfigureHangfire()
         {
             // Store job configuration in CMS database.
             GlobalConfiguration.Configuration.UseSqlServerStorage("CmsContext");
@@ -85,11 +109,6 @@ namespace Nato.Cms.App.Web.App_Start
             RecurringJob.AddOrUpdate<ICollaborationService>(
                 (collaborationService) =>
                 collaborationService.EndElapsedCollaborations(), Cron.Minutely);
-        }
-
-        public void Dispose()
-        {
-            _backgroundJobServer?.Dispose();
         }
     }
 }
