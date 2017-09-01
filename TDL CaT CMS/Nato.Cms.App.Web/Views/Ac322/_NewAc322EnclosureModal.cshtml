@@ -38,6 +38,11 @@
             @Html.DropDownListFor(model => model.RevisionId, new SelectList(new List<SelectListItem>()), new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.RevisionId)
         </div>
+
+        <div id="warningFileTypeExtension" class="alert alert-warning hide" role="alert">
+            <i class="fa fa-warning"></i>
+            This file will not be included in the published AC/322 document (supported: .docx)
+        </div>
     </div>
 
     <div class="modal-footer">
@@ -114,7 +119,8 @@
                 $.each(response, function (index, item) {
                     var revisionOption = $('<option/>')
                         .val(item.Id)
-                        .text(item.DocumentNumberForRevision);
+                        .text(item.DocumentNumberForRevision)
+                        .data('file-type-extension', item.FileTypeExtension);
                     $("#@Html.IdFor(model => model.RevisionId)").append(revisionOption);
                 });
             }
@@ -124,11 +130,21 @@
 
         function onRevisionChange() {
             /// <summary>Changes the submit button disabled state when the selected revision is changed.</summary>
+            
+            // Hide warnings.
+            $('#warningFileTypeExtension').addClass('hide');
 
             if ($(this).val() === '') {
+                // Disable the submit button.
                 $('#@formId :submit').attr('disabled', 'disabled');
             } else {
+                // Enable the submit button.
                 $('#@formId :submit').removeAttr('disabled');
+
+                // Show warning if selected file type extension is not '.docx'.
+                if ($(this).find(':selected').data('file-type-extension') !== "docx") {
+                    $('#warningFileTypeExtension').removeClass('hide')
+                }
             }
         }
 

@@ -106,8 +106,8 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
             @Ajax.ModalLink(
-                "Publish Draft",
-                "Publish Draft",
+                "Publish",
+                "Publish",
                 "PublishDraftModal",
                 "Documents",
                 new { id = Model.DocumentId },
