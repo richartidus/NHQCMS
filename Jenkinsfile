@@ -10,7 +10,6 @@ pipeline {
 
                 dir('TDL CaT CMS') {
                     withEnv([
-                        "git_commit=${gitUtils.commitHashShort()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "sonarQubeMsbuildHome=${tool 'SonarQube MSBuild'}"
@@ -21,7 +20,7 @@ pipeline {
                             bat "nuget.exe restore"
                             bat "\"$msbuild15\"" +
                                 " \"NATO CMS.sln\"" +
-                                " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                                " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                             bat(returnStatus: true,
                                 script: "\"$vstest15\"" +
@@ -64,14 +63,13 @@ pipeline {
 
                 dir('CmsSharePointIntegration') {
                     withEnv([
-                        "git_commit=${gitUtils.commitHashShort()}",
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
                         "randomBuildNumber=${mathUtils.random(1, 65535)}"
                     ]) {
                         bat "nuget.exe restore"
                         bat "\"$msbuild15\"" +
                             " \"NATO CMS SharePoint Integration.sln\"" +
-                            " /p:VersionSuffix=B$env.BUILD_NUMBER+$git_commit;VersionBuild=$randomBuildNumber;IsPackaging=True;Configuration=Release"
+                            " /p:VersionSuffix=${versionSuffix()};VersionBuild=$randomBuildNumber;IsPackaging=True;Configuration=Release"
                     }
 
                     dir('Nato.Cms.SharePointIntegration/bin/Release') {
