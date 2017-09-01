@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.Tests
             urlHelperMock.Setup(url => url.Action("Open", "Notification", It.IsAny<object>()))
                 .Returns($"{rootUrl}Notification/Open/64");
 
-            var mvcUrlService = new MvcUrlService(rootUrl, urlHelperMock.Object);
+            var mvcUrlService = new MvcUrlService(new Uri(rootUrl), urlHelperMock.Object);
             var absoluteUrl = mvcUrlService.GetAbsoluteUrl("Notification", "Open");
 
             Assert.IsFalse(absoluteUrl.Contains(" "));

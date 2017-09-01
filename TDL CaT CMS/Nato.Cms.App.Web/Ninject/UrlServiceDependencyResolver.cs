@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Web;
 using System.Web.Configuration;
 using System.Web.Mvc;
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.Ninject
 
             Bind<IUrlService>()
                 .ToMethod(ninjectContext => new MvcUrlService(
-                    WebConfigurationManager.AppSettings["RootUrl"], new UrlHelper(requestContext)))
+                    new Uri(WebConfigurationManager.AppSettings["RootUrl"]), new UrlHelper(requestContext)))
                 .InTransientScope();
         }
     }
