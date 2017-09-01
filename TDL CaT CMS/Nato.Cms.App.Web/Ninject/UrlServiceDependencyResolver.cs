@@ -22,9 +22,15 @@ namespace Nato.Cms.App.Web.Ninject
         {
             // Since there is not always a HttpContext to use (e.g. Hangfire tasks) manually create the context.
             // See https://stackoverflow.com/a/2032257 for details.
-            var request = new HttpRequest("/", WebConfigurationManager.AppSettings["RootUrl"], string.Empty);
-            var response = new HttpResponse(new StringWriter());
-            var httpContext = new HttpContext(request, response);
+            var httpContext = HttpContext.Current;
+
+            if (httpContext == null)
+            {
+                var request = new HttpRequest("/", WebConfigurationManager.AppSettings["RootUrl"], string.Empty);
+                var response = new HttpResponse(new StringWriter());
+                httpContext = new HttpContext(request, response);
+            }
+
             var httpContextBase = new HttpContextWrapper(httpContext);
             var routeData = new RouteData();
             var requestContext = new RequestContext(httpContextBase, routeData);
