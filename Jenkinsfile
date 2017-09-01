@@ -166,15 +166,15 @@ pipeline {
                         unstash 'Documentation-Files'
                     }
 
-                    // Archive package artifacts.
-                    archiveArtifacts artifacts: '**', fingerprint: true
-
                     // Add current build log to package.
                     buildLog()
 
                     // Generate/stash package zip.
                     sh 'zip -r CMS_Package.zip *'
                     stash name: 'CMS Package', includes: 'CMS_Package.zip'
+
+                    // Archive package artifacts.
+                    archiveArtifacts artifacts: '**', fingerprint: true
                 }
             }
         }
