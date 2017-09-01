@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Models.Tests.NTDLIP
 
             DataLinkCategory category = new DataLinkCategory(name, 1);
 
-            Assert.AreNotEqual(name, category.Name);
+            Assert.AreEqual(name, category.Name);
         }
     }
 }
