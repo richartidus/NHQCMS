@@ -229,7 +229,8 @@
         ///<summary>Setup the data tables for the voting cast.</summary>
 
         $("#voting-table").dataTable({
-            paging : false,
+            paging: false,
+            searching: false,
             columnDefs: [
                 { "targets": "dt-no-sort", "orderable": false }
             ]
