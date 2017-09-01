@@ -41,6 +41,7 @@ pipeline {
                         mstestResults()
                     }
 
+                    // Stash web solution PowerShell scripts.
                     dir('Nato.Cms.App.Web') {
                         stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
                     }
