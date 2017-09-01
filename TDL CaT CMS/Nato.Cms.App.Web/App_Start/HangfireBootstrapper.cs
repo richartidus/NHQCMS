@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+﻿using System;
 using System.Web.Hosting;
 using Hangfire;
 using Nato.Cms.Domain.Repositories;
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.App_Start
             // standard kernel.
             var hangfireKernel = new StandardKernel();
 
-            hangfireKernel.Load(Assembly.GetExecutingAssembly());
+            hangfireKernel.Load(typeof(HangfireBootstrapper).Assembly);
             hangfireKernel.Bind<CmsDbContext>()
                 .ToSelf()
                 .InThreadScope()
