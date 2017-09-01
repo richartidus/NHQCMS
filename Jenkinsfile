@@ -155,7 +155,7 @@ pipeline {
 
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
-                    unstash 'WebSolution-Scripts'
+                        unstash 'WebSolution-Scripts'
                     }
 
                     dir('CMS Migration Tooling') {
