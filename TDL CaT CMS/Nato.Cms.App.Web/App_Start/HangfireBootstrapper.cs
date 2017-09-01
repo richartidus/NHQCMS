@@ -28,14 +28,16 @@ namespace Nato.Cms.App.Web.App_Start
         {
             lock (_lockObject)
             {
-                if (_started) return;
-                _started = true;
+                if (_started == false)
+                {
+                    _started = true;
 
-                HostingEnvironment.RegisterObject(this);
+                    HostingEnvironment.RegisterObject(this);
 
-                ConfigureHangfire();
+                    ConfigureHangfire();
 
-                _backgroundJobServer = new BackgroundJobServer();
+                    _backgroundJobServer = new BackgroundJobServer();
+                }
             }
         }
 
