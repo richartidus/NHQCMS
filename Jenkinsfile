@@ -178,7 +178,7 @@ pipeline {
                     }
 
                     // Add current build log to package.
-                    writeFile file: 'build.log', text: currentBuild.rawBuild.log
+                    buildLog()
 
                     // Archive package artifacts.
                     archiveArtifacts artifacts: '**', fingerprint: true
