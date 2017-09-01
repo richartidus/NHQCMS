@@ -39,8 +39,7 @@ pipeline {
 
                     // Record test results.
                     dir('TestResults') {
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass C:/vstest/mstest-to-junit.ps1"
-                        junit 'junit.xml'
+                        mstestResults()
                     }
 
                     // Stash web solution artifacts.
