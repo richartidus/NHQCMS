@@ -248,7 +248,7 @@ pipeline {
                             [ artifactId: 'nato-cms-package', type: 'zip', file: 'CMS_Package.zip' ]
                         ]
 
-                    // Deploy SharePoint solution to NAT001-STAGE.
+                    // Deploy SharePoint solution to SP-NAT001-STAGE.
                     dir('CMS Installer for SharePoint') {
                         unstash 'SharePointSolution-Files'
                         unstash 'SharePointSolution-TaskRunner'
@@ -276,15 +276,15 @@ pipeline {
                             Write-Host "Deployed to \$Computer."
                         """
 
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"NAT001-STAGE\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-STAGE\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     }
 
-                    // Deploy web solution to NAT001-STAGE.
+                    // Deploy web solution to SP-NAT001-STAGE.
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:NAT001-STAGE /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-STAGE /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
             }
