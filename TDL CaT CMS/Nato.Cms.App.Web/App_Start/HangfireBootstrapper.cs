@@ -80,7 +80,21 @@ namespace Nato.Cms.App.Web.App_Start
         /// </summary>
         public void Dispose()
         {
-            _backgroundJobServer?.Dispose();
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+
+        /// <summary>
+        /// Dispose the instance.
+        /// </summary>
+        /// <param name="disposing">Whether to dispose the instance</param>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _backgroundJobServer?.Dispose();
+            }
         }
 
         /// <summary>
