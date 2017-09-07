@@ -41,6 +41,11 @@ pipeline {
                         mstestResults()
                     }
 
+                    // Stash web solution PowerShell scripts.
+                    dir('Nato.Cms.App.Web') {
+                        stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
+                    }
+
                     // Stash web solution artifacts.
                     dir('Nato.Cms.App.Web/Release/NCMS App Web') {
                         stash name: 'WebSolution-Files', includes: '**'
@@ -150,6 +155,7 @@ pipeline {
 
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
+                        unstash 'WebSolution-Scripts'
                     }
 
                     dir('CMS Migration Tooling') {

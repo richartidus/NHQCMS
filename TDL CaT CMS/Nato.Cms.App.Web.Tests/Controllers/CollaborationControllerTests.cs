@@ -11,12 +11,10 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.JsonResultModels;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -36,33 +34,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void Initialize()
         {
             callback = false;
-        }
-
-        /// <summary>
-        /// Simple test.
-        /// Collaboration Controller contains a method for ending any elapsed collaborations
-        /// </summary>
-        [TestMethod]
-        public void EndElapsedCollaborations_HasMethod_DoesNotThrowAnyExceptions()
-        {
-            MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
-                        It.IsAny<bool>(),
-                        It.IsAny<bool>()))
-                .Throws(new ApplicationException());
-
-            var controller = GetMockedCollaborationsController(MockDocumentCollaborationRepository.Object);
-
-            try
-            {
-                controller.EndElapsedCollaborations();
-            }
-            catch (ApplicationException)
-            {
-                Assert.Fail("Exceptions was not handled");
-            }
         }
 
         /// <summary>
@@ -266,7 +237,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockContext.Object,
                 MockObject.Get<IDocumentRevisionService>(),
                 mockUserService.Object,
-                MockObject.Get<INotificationService>());
+                MockObject.Get<ICollaborationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
 
