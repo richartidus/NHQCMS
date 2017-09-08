@@ -66,6 +66,12 @@ namespace Nato.Cms.Domain.Models
         public virtual Group Group { get; protected set; }
 
         /// <summary>
+        /// Gets or sets the Sequence Number of the document.
+        /// </summary>
+        /// <remarks>Nullable for documents types that don't use a sequence number.</remarks>
+        public int? SequenceNumber { get; set; }
+
+        /// <summary>
         /// Gets the identifying number for the document
         /// </summary>
         public string DocumentNumber

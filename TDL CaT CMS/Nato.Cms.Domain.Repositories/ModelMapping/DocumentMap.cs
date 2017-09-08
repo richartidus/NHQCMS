@@ -19,6 +19,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(document => document.Title).IsRequired();
 
+            Property(document => document.SequenceNumber).IsOptional();
+
             // Optional because documents with Document type don't have a number.
             Property(document => document.DocumentNumberBase).IsOptional();
 
