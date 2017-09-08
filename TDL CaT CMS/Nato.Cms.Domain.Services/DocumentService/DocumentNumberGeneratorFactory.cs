@@ -32,7 +32,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             else if (document is ChangeProposal)
             {
-                generator = new ChangeProposalNumberGenerator(_unitOfWork);
+                var changeProposalDocument = document as ChangeProposal;
+                generator = new ChangeProposalNumberGenerator(_unitOfWork)
+                    .SetChangeProposalType(ChangeProposalType.SingleLink)
+                    .SetSequenceNumber(changeProposalDocument.Number)
+                    .SetConfigurationItem(changeProposalDocument.ConfigurationItem)
+                    .SetMeeting(meeting)
+                    .SetOriginator(changeProposalDocument.Originator);
             }
             // TODO: Implement remaining document types
             else
