@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the base part of the document number.
         /// </summary>
-        public string DocumentNumberBase { get; protected set; }
+        public string DocumentNumberBase { get; set; }
 
         /// <summary>
         /// Gets the revisions for this document
