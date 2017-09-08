@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
 
             Id = attachment.Id;
             Position = attachment.Position;
-            Group = attachment.AttachedRevision.Meeting.Group.Name;
+            Group = attachment.AttachedRevision.Document.Group.Name;
             Type = attachment.AttachedRevision.Document.Type.Name;
             RevisionId = attachment.AttachedRevision.Id;
             DocumentNumber = attachment.AttachedRevision.DocumentNumberForRevision;

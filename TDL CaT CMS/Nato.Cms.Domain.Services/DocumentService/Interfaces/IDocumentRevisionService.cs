@@ -87,6 +87,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void DraftPublish(Revision revision, User userPerformingAction);
 
         /// <summary>
+        /// Publishes a draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to publish.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="fileStream">Stream to publish to SharePoint.</param>
+        /// <param name="syncMetadata">Whether to sync metadata within the file before publishing.</param>
+        void DraftPublish(Revision revision, User userPerformingAction, Stream fileStream, bool syncMetadata = true);
+
+        /// <summary>
         /// Resync the metadata associated with a document with the data within the database.
         /// </summary>
         /// <param name="revision">Revision to resync.</param>
