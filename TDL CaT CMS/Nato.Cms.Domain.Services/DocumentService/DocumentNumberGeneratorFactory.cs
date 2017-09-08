@@ -1,6 +1,9 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -20,7 +23,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (document is Paper)
             {
-                generator = new PaperNumberGenerator(_unitOfWork);
+                var paperDocument = document as Paper;
+                generator = new PaperNumberGenerator(_unitOfWork)
+                    .SetPaperType(GetPaperDocumentNumberType(paperDocument))
+                    .SetSequenceNumber(999999)
+                    .SetOriginator(document.Originator)
+                    .SetMeeting(meeting);
             }
             else if (document is ChangeProposal)
             {
@@ -33,6 +41,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return generator;
+        }
+
+        private PaperDocumentType GetPaperDocumentNumberType(Paper paper)
+        {
+            var paperType = default(PaperDocumentType);
+
+            switch (paper.PaperType)
+            {
+                case PaperType.WorkingPaper:
+                    paperType = _unitOfWork.GetRepository<PaperDocumentType>().GetWorkingPaperType();
+                    break;
+                case PaperType.InformationPaper:
+                    paperType = _unitOfWork.GetRepository<PaperDocumentType>().GetInformationPaperType();
+                    break;
+                case PaperType.Presentation:
+                    paperType = _unitOfWork.GetRepository<PaperDocumentType>().GetPresentationType();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            return paperType;
         }
     }
 }
