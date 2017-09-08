@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         // TODO: Add overload for new documents (where a document object doesn't exist).
-        public IDocumentNumberGenerator GetGenerator<T>(T document) where T : Document
+        public IDocumentNumberGenerator GetGenerator<T>(T document, Meeting meeting) where T : Document
         {
             var generator = default(IDocumentNumberGenerator);
 

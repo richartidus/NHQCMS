@@ -11,6 +11,8 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
 
         private Revision _revisionChanging;
 
+        private Meeting _meeting;
+
         public DocumentNumberChangeViewModelBuilder(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
@@ -22,6 +24,12 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             return this;
         }
 
+        public DocumentNumberChangeViewModelBuilder SetMeeting(Meeting meeting)
+        {
+            _meeting = meeting;
+            return this;
+        }
+
         public DocumentNumberChangeViewModel Build()
         {
             if (_revisionChanging == null)
@@ -29,8 +37,13 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
                 throw new ArgumentNullException(nameof(SetRevisionChanging));
             }
 
+            if (_meeting == null)
+            {
+                throw new ArgumentNullException(nameof(SetMeeting));
+            }
+
             var newDocumentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(_unitOfWork);
-            var newDocumentNumberGenerator = newDocumentNumberGeneratorFactory.GetGenerator(_revisionChanging.Document);
+            var newDocumentNumberGenerator = newDocumentNumberGeneratorFactory.GetGenerator(_revisionChanging.Document, _meeting);
 
             return new DocumentNumberChangeViewModel
             {

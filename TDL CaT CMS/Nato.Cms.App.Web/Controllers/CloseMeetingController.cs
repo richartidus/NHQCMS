@@ -187,7 +187,8 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
             }
 
-            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork);
+            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork)
+                .SetMeeting(GetGroupsNextMeeting(meeting.Id));
 
             viewModel.DocumentNumberChanges = GetRepository<Revision>()
                 .Get()
