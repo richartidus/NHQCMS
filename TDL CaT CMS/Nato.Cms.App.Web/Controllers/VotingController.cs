@@ -58,22 +58,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a view for editing a revision's voting end date.
         /// </summary>
-        /// <param name="revisionId">Id of the revision that is being edited.</param>
-        /// <param name="groupId">Id of the group that is being accessed.</param>
+        /// <param name="revisionVotingPeriodLinkId">Id of the <see cref="RevisionVotingPeriodLink"/> being edited.</param>
         /// <returns>View for editing a revision's voting end date.</returns>
-        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "revisionVotingPeriodLinkId", ResolverIdSource.RevisionVotingPeriodLinkId)]
         [HttpGet]
-        public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
+        public ActionResult EditDocumentVotingEndDate(int revisionVotingPeriodLinkId)
         {
-            var documentVotingLink =
-                GetRepository<RevisionVotingPeriodLink>().Get(r => r.Revision.Id == revisionId).FirstOrDefault();
+            var revisionVotingPeriodLink = GetRepository<RevisionVotingPeriodLink>().Get(revisionVotingPeriodLinkId);
             var viewModel = new EditVotingRevisionViewModel
             {
-                End = documentVotingLink.End,
-                RevisionId = GetRepository<Revision>().Get(revisionId).Id,
-                GroupId = groupId,
-                DocumentName = documentVotingLink.Revision.DocumentNumberForRevision
+                RevisionVotingPeriodLinkId = revisionVotingPeriodLink.Id,
+                GroupId = revisionVotingPeriodLink.VotingPeriod.Meeting.Group.Id,
+                End = revisionVotingPeriodLink.End,
+                DocumentName = revisionVotingPeriodLink.Revision.DocumentNumberForRevision
             };
+
             return View(viewModel);
         }
 
@@ -83,7 +82,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing the new <see cref="Document"/> voting period dates.</param>
         /// <returns>Index view or view with errors, depending on success of operation.</returns>
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "GroupId")]
+        [RequireInGroupWithPermission(
+            Permission.VotingManagePeriods,
+            nameof(EditVotingRevisionViewModel.RevisionVotingPeriodLinkId),
+            ResolverIdSource.RevisionVotingPeriodLinkId)]
         [HttpPost]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
         {
@@ -94,13 +96,12 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var linkToUpdate = GetRepository<RevisionVotingPeriodLink>()
-                        .Get(revisionVotingPeriodLink => revisionVotingPeriodLink.Revision.Id == viewModel.RevisionId)
-                        .Single();
+                        .Get(viewModel.RevisionVotingPeriodLinkId);
 
                     linkToUpdate.End = viewModel.End.ToEndOfDay();
 
                     _revisionVotingPeriodLinkService.Save(linkToUpdate);
-                    result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = viewModel.GroupId });
+                    result = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = linkToUpdate.VotingPeriod.Meeting.Group.Id });
                 }
                 catch (ModelInvalidException exception)
                 {

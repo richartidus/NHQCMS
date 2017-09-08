@@ -116,7 +116,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                         var actionItemPostfixRun = new Run(
                             new Run(new Text("to be")),
                             CreateTextSpace(),
-                            new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text(actionItemStatus)));
+                            new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text(actionItemStatus)),
+                            new Run(new Text(".")));
 
                         // Create the title paragraph.
                         var actionItemTitleParagraph = new Paragraph(
@@ -163,7 +164,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                         new Run(new Text("as")),
                         CreateTextSpace(),
                         new Run(new RunProperties() { Bold = new Bold { Val = true } }, new Text("OPEN")),
-                        new Run(new Text($", with a new deadline of {recordAction.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}")));
+                        new Run(new Text($", with a new deadline of {recordAction.RecordActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}.")));
 
                     actionItemTitleParagraph.ParagraphProperties = new ParagraphProperties
                     {

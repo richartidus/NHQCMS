@@ -126,7 +126,7 @@
 
                                     <p id="@comment.ActionItem.FormattedNumber">
                                         @WriteCommentIndexIndent()
-                                        <span>agreed <b>@actionItemPrefix @WriteActionItemLink(comment.ActionItem)</b> to be <b>@actionItemStatus</b></span>
+                                        <span>agreed <b>@actionItemPrefix @WriteActionItemLink(comment.ActionItem)</b> to be <b>@actionItemStatus</b>.</span>
                                     </p>
 
                                     if (isNewActionItem)
@@ -155,7 +155,7 @@
                             {
                                 <p>
                                     @WriteCommentIndexIndent()
-                                    <span>agreed <b>@WriteActionItemLink(action.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.ActionItem.ActualDeadline</span>
+                                    <span>agreed <b>@WriteActionItemLink(action.ActionItem)</b> to be <b>RETAINED</b> as <b>OPEN</b>, with a new deadline of @action.ActionItem.ActualDeadline.</span>
                                 </p>
                             }
                         }
