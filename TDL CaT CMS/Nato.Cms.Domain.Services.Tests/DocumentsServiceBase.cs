@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <summary>
         /// Gets or sets the collaboration service for use in tests.
         /// </summary>
-        protected CollaborationService CollaborationService { get; set; }
+        protected ICollaborationService CollaborationService { get; set; }
 
         /// <summary>
         /// Initialise tests

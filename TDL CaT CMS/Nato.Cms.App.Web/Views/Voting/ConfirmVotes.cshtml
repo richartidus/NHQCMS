@@ -19,7 +19,7 @@
         @Html.HiddenFor(m => m.GroupId)
 
         <div class="form-horizontal">
-            <table class="table table-bordered">
+            <table id="confirm-votes-table" class="table table-bordered">
                 <thead>
                     <tr>
                         <th>CP Number</th>
@@ -122,12 +122,15 @@
 </script>
 
 <script type="text/javascript">
+    var dataTable;
+
     $(document).ready(function() {
         $('td span').parent().addClass('grey');
+        dataTable = SetupDataTable();
     });
 
     $('#confirmVotes').on("click", function() {
-        var votesWereConfirmed = $('input:checkbox:checked').length > 0;
+        var votesWereConfirmed = GetNumberOfConfirmedVotes() > 0;
         if (votesWereConfirmed) {
             GetModal();
         } else {
@@ -144,8 +147,8 @@
 
     // Finds all the votes and all the confirmed votes and displays this in a modal.
     function GetModal() {
-        var numberOfVotes = $('.voteRow').length;
-        var numberOfConfirmedVotes = $('.confirmCheckbox:checked').length;
+        var numberOfVotes = dataTable.rows('.voteRow').count();
+        var numberOfConfirmedVotes = GetNumberOfConfirmedVotes();
         var template = $('#confirmVoteBodyTemplate').clone().html();
 
         var body = template
@@ -155,11 +158,30 @@
         $('#confirmVoteBody').empty().append(body);
         $('#confirmVoteModal').modal().show();
     };
+
+    function SetupDataTable() {
+        ///<summary>Setup the DataTable for the confirm votes table.</summary>
+
+        return $("#confirm-votes-table").DataTable({
+            paging: false,
+            searching: false,
+            columnDefs: [
+                { "targets": "dt-no-sort", "orderable": false }
+            ]
+        });
+    }
+
+    function GetNumberOfConfirmedVotes() {
+        ///<summary>Retrieve the number of confirmed votes, contained within the datatable data.</summary>
+        ///<returns>Number of confirmed votes within the data tables.</returns>
+
+        return dataTable.$(".confirmCheckbox:checked", { "page": "all" }).length;
+    }
 </script>
 
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 @section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/DataTables-Basic")
 }
