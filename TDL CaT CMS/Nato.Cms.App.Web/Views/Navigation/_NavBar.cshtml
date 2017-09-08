@@ -82,6 +82,11 @@
                             <li>@Html.ActionLink("NATO Office Symbols", "Index", "OfficeSymbol")</li>
                             <li>@Html.ActionLink("NATO Ranks, Titles & Grades", "Index", "NatoRankTitle")</li>
                             <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>
+                            <li>
+                                <a href="@Url.Action(string.Empty, "Hangfire")" target="_blank">
+                                    Recurring Tasks <span class="fa fa-external-link"></span>
+                                </a>
+                            </li>
                             <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
                             <li>@Html.ActionLink("SharePoint Explorer", "Index", "SharePointExplorer")</li>
                             <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>

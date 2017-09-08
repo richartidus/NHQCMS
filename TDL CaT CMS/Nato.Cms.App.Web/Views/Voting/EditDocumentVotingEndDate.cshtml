@@ -10,8 +10,7 @@
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, "Unable to edit document voting end date.", new { @class = "alert alert-danger" }, "strong")
 
-        @Html.HiddenFor(model => model.RevisionId)
-        @Html.HiddenFor(model => model.GroupId)
+        @Html.HiddenFor(model => model.RevisionVotingPeriodLinkId)
 
         <div class="form-group">
             @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })

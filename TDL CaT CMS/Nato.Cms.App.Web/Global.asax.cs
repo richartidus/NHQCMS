@@ -3,6 +3,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using Nato.Cms.App.Web.App_Start;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Domain.Repositories;
@@ -27,6 +28,16 @@ namespace Nato.Cms.App.Web
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+            HangfireBootstrapper.Instance.Start();
+        }
+
+        /// <summary>
+        /// Called when the application is stopped.
+        /// </summary>
+        protected override void OnApplicationStopped()
+        {
+            base.OnApplicationStopped();
+            HangfireBootstrapper.Instance.Stop(true);
         }
 
         /// <summary>

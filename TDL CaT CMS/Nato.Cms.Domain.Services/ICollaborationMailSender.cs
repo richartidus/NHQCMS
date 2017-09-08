@@ -36,28 +36,28 @@ namespace Nato.Cms.Domain.Services
         /// State the user who has the document checked out
         /// </summary>
         /// <param name="user">User who has the document checked out</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        CollaborationMailSender SetCheckedOutUser(User user);
+        /// <returns>This <see cref="ICollaborationMailSender"/></returns>
+        ICollaborationMailSender SetCheckedOutUser(User user);
 
         /// <summary>
         /// Set the Document Collaboration
         /// </summary>
         /// <param name="documentCollaboration">Containing the Collaborators for a Revision</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        CollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration);
+        /// <returns>This <see cref="ICollaborationMailSender"/></returns>
+        ICollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration);
 
         /// <summary>
         /// Set a custom message to send in the email to the Collaboration.
         /// </summary>
         /// <param name="message">The message to send.</param>
         /// <returns>This object.</returns>
-        CollaborationMailSender SetMessage(string message);
+        ICollaborationMailSender SetMessage(string message);
 
         /// <summary>
         /// Set the collaboration termination reason
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        CollaborationMailSender SetReason(CollaborationChangeReason changeReason);
+        /// <returns>This <see cref="ICollaborationMailSender"/></returns>
+        ICollaborationMailSender SetReason(CollaborationChangeReason changeReason);
     }
 }

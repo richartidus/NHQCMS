@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Send mail and notifications regarding collaboration
         /// </summary>
-        private readonly CollaborationMailSender _collaborationMailBuilder;
+        private readonly ICollaborationMailSender _collaborationMailBuilder;
 
         /// <summary>
         /// Service to check the permissions between the current user and a document.
@@ -90,6 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -98,7 +99,8 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            ICollaborationMailSender collaborationMailSender)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -113,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
                 unitOfWork,
                 PermissionChecker,
                 documentRevisionService);
-            _collaborationMailBuilder = new CollaborationMailSender(notificationService);
+            _collaborationMailBuilder = collaborationMailSender;
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
