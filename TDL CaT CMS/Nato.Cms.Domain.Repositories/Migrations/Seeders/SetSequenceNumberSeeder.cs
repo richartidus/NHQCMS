@@ -34,6 +34,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             }
         }
 
+        /// <summary>
+        /// Deletes documents that have been deemed as un-neccessary.
+        /// </summary>
         private void DeleteUnknownDocuments()
         {
             var documentIdsToDelete = new[] { 6761, 6918, 7960, 6672 };
@@ -47,6 +50,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             DbContext.SaveChanges();
         }
 
+        /// <summary>
+        /// Fixs document numbers which have an incorrect format and would break the seed.
+        /// </summary>
         private void FixBrokenDocumentNumbers()
         {
             var documentFixes = new[]
