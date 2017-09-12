@@ -31,6 +31,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             {
                 DeleteUnknownDocuments();
                 FixBrokenDocumentNumbers();
+                DbContext.SaveChanges();
 
                 SetSequenceNumbers();
                 DbContext.SaveChanges();
@@ -49,8 +50,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 var documentToDelete = DbContext.Set<Document>().Single(document => document.Id == documentIdToDelete);
                 DbContext.Set<Document>().Remove(documentToDelete);
             }
-
-            DbContext.SaveChanges();
         }
 
         /// <summary>
@@ -93,8 +92,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 documentToFix.Title = documentFix.NewTitle;
                 documentToFix.DocumentNumberBase = documentFix.NewDocumentNumberBase;
             }
-
-            DbContext.SaveChanges();
         }
 
         /// <summary>
