@@ -1,4 +1,5 @@
-﻿using System.Data.Entity;
+﻿using System;
+using System.Data.Entity;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 
@@ -30,6 +31,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             {
                 DeleteUnknownDocuments();
                 FixBrokenDocumentNumbers();
+
+                SetSequenceNumbers();
                 DbContext.SaveChanges();
             }
         }
@@ -92,6 +95,19 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             }
 
             DbContext.SaveChanges();
+        }
+
+        /// <summary>
+        /// Sets the sequence number on all Paper documents.
+        /// </summary>
+        private void SetSequenceNumbers()
+        {
+            foreach (var documentToSet in DbContext.Set<Paper>())
+            {
+                // Sequence number is last two characters of base document number.
+                documentToSet.SequenceNumber = Convert.ToInt32(
+                    documentToSet.DocumentNumberBase.Substring(documentToSet.DocumentNumberBase.Length - 2));
+            }
         }
     }
 }
