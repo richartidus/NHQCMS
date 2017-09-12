@@ -29,12 +29,17 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             // sequence number set then the seed method has already been run against the database).
             if (DbContext.Set<Paper>().All(paper => paper.SequenceNumber == null))
             {
-                DeleteUnknownPapers();
-                FixBrokenPaperDocumentNumbers();
-                DbContext.SaveChanges();
+                using (var transaction = DbContext.Database.BeginTransaction())
+                {
+                    DeleteUnknownPapers();
+                    FixBrokenPaperDocumentNumbers();
+                    DbContext.SaveChanges();
 
-                SetSequenceNumbers();
-                DbContext.SaveChanges();
+                    SetSequenceNumbers();
+                    DbContext.SaveChanges();
+
+                    transaction.Commit();
+                }
             }
         }
 
