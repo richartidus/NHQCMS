@@ -24,9 +24,14 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
-            DeleteUnknownDocuments();
-            FixBrokenDocumentNumbers();
-            DbContext.SaveChanges();
+            // Only run seed if there are no documents with a sequence number (if there are documents with a
+            // sequence number set then the seed method has already been run against the database).
+            if (DbContext.Set<Document>().Any(document => document.SequenceNumber != null) == false)
+            {
+                DeleteUnknownDocuments();
+                FixBrokenDocumentNumbers();
+                DbContext.SaveChanges();
+            }
         }
 
         private void DeleteUnknownDocuments()
