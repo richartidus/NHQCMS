@@ -69,6 +69,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 new { DocumentId = 7989, NewTitle = "USA-M16-WP01-NLD approach to address stalled Technical Baselines (15_27)", NewDocumentNumberBase = "TDL-USA-M16-WP01" },
                 new { DocumentId = 7986, NewTitle = "USA Proposal to Host the 17th TDL CaT Meeting", NewDocumentNumberBase = "TDL-USA-M16-IP10" },
                 new { DocumentId = 7988, NewTitle = "Post 16th TDL CaT Meeting Documentation", NewDocumentNumberBase = "TDL-DLS-M17-WP01" },
+                new { DocumentId = 7984, NewTitle = "IP-Link 22 in NATO BMD", NewDocumentNumberBase = "TDL-DLS-M16-PT04" },
                 new { DocumentId = 6466, NewTitle = "CO response to GBR-M01-WP02-J12.4 Transactions and FRA-M01-WP01-FRA understandings on ACO-M55-WP01", NewDocumentNumberBase = "TDL-ACO-M02-WP01" }
             };
 
