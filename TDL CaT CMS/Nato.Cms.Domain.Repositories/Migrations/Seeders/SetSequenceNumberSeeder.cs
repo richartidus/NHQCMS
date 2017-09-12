@@ -24,7 +24,21 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
+            DeleteUnknownDocuments();
             FixBrokenDocumentNumbers();
+            DbContext.SaveChanges();
+        }
+
+        private void DeleteUnknownDocuments()
+        {
+            var documentIdsToDelete = new[] { 6761, 6918, 7960, 6672 };
+
+            foreach (var documentIdToDelete in documentIdsToDelete)
+            {
+                var documentToDelete = DbContext.Set<Document>().Single(document => document.Id == documentIdToDelete);
+                DbContext.Set<Document>().Remove(documentToDelete);
+            }
+
             DbContext.SaveChanges();
         }
 
@@ -32,8 +46,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         {
             var documentFixes = new[]
             {
-                new { DocumentId = 6761, NewTitle = "", NewDocumentNumberBase = "" },
-                new { DocumentId = 6918, NewTitle = "", NewDocumentNumberBase = "" },
                 new { DocumentId = 7978, NewTitle = "Data Link Migration Strategy", NewDocumentNumberBase = "TDL-ACT-M16-IP05" },
                 new { DocumentId = 7979, NewTitle = "Status Update TDL CaT XMLS - S13", NewDocumentNumberBase = "TDL-ACT-M16-PT01" },
                 new { DocumentId = 8002, NewTitle = "NCI Agency Status Update", NewDocumentNumberBase = "TDL-DLS-M16-PT02" },
@@ -57,9 +69,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 new { DocumentId = 7989, NewTitle = "USA-M16-WP01-NLD approach to address stalled Technical Baselines (15_27)", NewDocumentNumberBase = "TDL-USA-M16-WP01" },
                 new { DocumentId = 7986, NewTitle = "USA Proposal to Host the 17th TDL CaT Meeting", NewDocumentNumberBase = "TDL-USA-M16-IP10" },
                 new { DocumentId = 7988, NewTitle = "Post 16th TDL CaT Meeting Documentation", NewDocumentNumberBase = "TDL-DLS-M17-WP01" },
-                new { DocumentId = 7960, NewTitle = "", NewDocumentNumberBase = "" },
-                new { DocumentId = 7984, NewTitle = "", NewDocumentNumberBase = "" },
-                new { DocumentId = 6672, NewTitle = "", NewDocumentNumberBase = "" },
                 new { DocumentId = 6466, NewTitle = "CO response to GBR-M01-WP02-J12.4 Transactions and FRA-M01-WP01-FRA understandings on ACO-M55-WP01", NewDocumentNumberBase = "TDL-ACO-M02-WP01" }
             };
 
