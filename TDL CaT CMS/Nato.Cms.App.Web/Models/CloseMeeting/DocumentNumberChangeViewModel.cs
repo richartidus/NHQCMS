@@ -2,7 +2,7 @@
 {
     public class DocumentNumberChangeViewModel
     {
-        public int Id { get; set; }
+        public int DocumentId { get; set; }
 
         public string CurrentDocumentNumber { get; set; }
 
