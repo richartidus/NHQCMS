@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var paperDocument = document as Paper;
                 generator = new PaperNumberGenerator(_unitOfWork)
                     .SetPaperType(GetPaperDocumentNumberType(paperDocument))
-                    .SetSequenceNumber(999999)
+                    .SetSequenceNumber(document.SequenceNumber)
                     .SetOriginator(document.Originator)
                     .SetMeeting(meeting);
             }
