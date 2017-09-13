@@ -235,16 +235,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _documentModel.Author.GetParticipatingEntity(),
                 paperType);
 
-            var informationPaper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
+            var paper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
             {
                 Title = _documentModel.Title,
                 SequenceNumber = paperNumberGenerator.GetSequenceNumber()
             };
-            informationPaper.NewRevision(
+            paper.NewRevision(
                 _documentModel.Meeting,
                 _documentModel.Classification,
                 _documentModel.Releasability);
-            return informationPaper;
+            return paper;
         }
 
         /// <summary>
