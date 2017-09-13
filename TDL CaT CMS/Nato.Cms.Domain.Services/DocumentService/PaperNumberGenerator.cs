@@ -58,16 +58,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The number generator.</returns>
         public override string GetNumber()
         {
-            var nextPaperNumber = _sequenceNumber.HasValue ? _sequenceNumber.Value : GetNextPaperSequenceNumber();
             var documentNumberPrefix = string.Format(
                 "{0}-{1}-M{2:00}-{3}{4:00}",
                 Meeting.Group.DocumentPrefix,
                 Originator.Abbreviation,
                 Meeting.Number,
                 _paperType.PaperTypeAbbreviaton,
-                nextPaperNumber);
+                GetSequenceNumber());
 
             return documentNumberPrefix;
+        }
+
+        /// <summary>
+        /// Gets the sequence number component of the document number.
+        /// </summary>
+        /// <returns>Generated sequence number.</returns>
+        public int GetSequenceNumber()
+        {
+            return _sequenceNumber ?? GetNextPaperSequenceNumber();
         }
 
         /// <summary>
