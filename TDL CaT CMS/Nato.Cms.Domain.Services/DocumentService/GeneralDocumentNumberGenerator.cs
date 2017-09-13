@@ -69,6 +69,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date.ToString("yyyyMMdd")}";
         }
 
+        public string GetDocumentNumberForRevision()
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Validate that the generator is in a valid state to generate.
         /// </summary>

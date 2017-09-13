@@ -66,6 +66,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return documentNumber;
         }
 
+        public string GetDocumentNumberForRevision()
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Returns the document number using the provided format
         /// </summary>

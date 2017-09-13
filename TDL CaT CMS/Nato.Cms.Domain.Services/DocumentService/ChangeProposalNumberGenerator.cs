@@ -108,6 +108,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return documentNumber;
         }
 
+        public override string GetDocumentNumberForRevision()
+        {
+            return $"{GetNumber()}-R{_revisionNumber}";
+        }
+
         /// <summary>
         /// Generates a templated Change Proposal number, leaving a placeholder for the sequence number.
         /// </summary>

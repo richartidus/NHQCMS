@@ -97,6 +97,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return returnNumber;
         }
 
+        public string GetDocumentNumberForRevision()
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Determines the abbreviation to be used in the extension document number based on type of document
         /// </summary>

@@ -44,6 +44,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return string.Format(numberFormat, Branch.Name, GetNextSequenceNumber(), Year);
         }
 
+        public string GetDocumentNumberForRevision()
+        {
+            throw new System.NotImplementedException();
+        }
+
         /// <summary>
         /// Returns the next available sequence number for the IMSTAM document
         /// </summary>

@@ -20,6 +20,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private int? _sequenceNumber;
 
         /// <summary>
+        /// The title of the document.
+        /// </summary>
+        private string _title;
+
+
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="PaperNumberGenerator"/> class.
         /// </summary>
         /// <param name="unitOfWork">Data store to use for queries</param>
@@ -52,6 +59,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return this;
         }
 
+        public PaperNumberGenerator SetTitle(string title)
+        {
+            _title = title;
+
+            return this;
+        }
+
+        
+
         /// <summary>
         /// Returns the next available document number.
         /// </summary>
@@ -76,6 +92,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public int GetSequenceNumber()
         {
             return _sequenceNumber ?? GetNextPaperSequenceNumber();
+        }
+
+        public override string GetDocumentNumberForRevision()
+        {
+            string documentNumber;
+
+            if (_revisionNumber.HasValue && _revisionNumber > 0)
+            {
+                documentNumber = $"{GetNumber()}-R{_revisionNumber}-{_title}";
+            }
+            else
+            {
+                documentNumber = $"{GetNumber()}-{_title}";
+            }
+
+            return documentNumber;
         }
 
         /// <summary>

@@ -10,5 +10,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     {
         // TODO: Add overload taking in document details
         string GetNumber();
+
+        string GetDocumentNumberForRevision();
     }
 }

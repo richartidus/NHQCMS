@@ -15,6 +15,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// The revision number for the document.
+        /// </summary>
+        protected int? _revisionNumber;
+
+        /// <summary>
         /// Generates document numbers for document types submitted to capability teams
         /// </summary>
         /// <param name="unitOfWork">unit of work to be used by the generator</param>
@@ -33,6 +38,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public DocumentOwner Originator { get; set; }
 
+        public T SetRevisionNumber<T>(int? revisionNumber) where T : CapabilityTeamDocumentNumberGenerator
+        {
+            _revisionNumber = revisionNumber;
+
+            return this as T;
+        }
+
         /// <summary>
         /// Gets a repository for requested type
         /// </summary>
@@ -49,5 +61,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <returns></returns>
         public abstract string GetNumber();
+
+        public abstract string GetDocumentNumberForRevision();
     }
 }

@@ -28,7 +28,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     .SetPaperType(GetPaperDocumentNumberType(paperDocument))
                     .SetSequenceNumber(document.SequenceNumber)
                     .SetOriginator(document.Originator)
-                    .SetMeeting(meeting);
+                    .SetMeeting(meeting)
+                    .SetRevisionNumber<PaperNumberGenerator>(document.RevisionNumber)
+                    .SetTitle(document.Title);
             }
             else if (document is ChangeProposal)
             {
