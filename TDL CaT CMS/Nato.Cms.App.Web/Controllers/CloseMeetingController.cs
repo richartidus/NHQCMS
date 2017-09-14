@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -69,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", ResolverIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
-            var oldMeeting = viewModel.MeetingId;
+            var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
@@ -95,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                             viewModel.NewMeetingNumber = newMeeting.Number;
                             viewModel.NewMeetingId = newMeeting.Id;
-                            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
+                            viewModel.Meeting = oldMeeting;
                             viewModel.Meeting.Close();
                             GetRepository<Meeting>().Save(viewModel.Meeting);
                             newMeeting.Status = MeetingStatus.Open;
@@ -106,6 +107,10 @@ namespace Nato.Cms.App.Web.Controllers
                             votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
                             votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
                             viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
+
+                            // Migrate draft documents to new meeting.
+                            var draftMigrationService = new DraftMigrationService(UnitOfWork);
+                            draftMigrationService.MigrateDrafts(oldMeeting, newMeeting);
 
                             result = View("Success", viewModel);
                             transaction.Commit();
