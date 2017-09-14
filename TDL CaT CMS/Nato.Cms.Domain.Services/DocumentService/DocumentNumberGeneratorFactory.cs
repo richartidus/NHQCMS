@@ -40,7 +40,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     .SetSequenceNumber(changeProposalDocument.Number)
                     .SetConfigurationItem(changeProposalDocument.ConfigurationItem)
                     .SetMeeting(meeting)
-                    .SetOriginator(changeProposalDocument.Originator);
+                    .SetOriginator(changeProposalDocument.Originator)
+                    .SetRevisionNumber<ChangeProposalNumberGenerator>(document.RevisionNumber);
+            }
+            else if (document is CommentSheet)
+            {
+                var commentSheet = document as CommentSheet;
+                generator = new CommentSheetNumberGenerator(_unitOfWork)
+                    .SetMeeting(meeting)
+                    .SetOriginator(commentSheet.Originator)
+                    .SetRevisionNumber<CommentSheetNumberGenerator>(commentSheet.RevisionNumber)
+                    .SetChangeProposal(commentSheet.ChangeProposal)
+                    .SetChangeProposalGroupBase(commentSheet.ChangeProposalGroupBase);
             }
             // TODO: Implement remaining document types
             else
