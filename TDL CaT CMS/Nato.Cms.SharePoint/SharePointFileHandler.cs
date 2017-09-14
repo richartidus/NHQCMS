@@ -218,5 +218,11 @@ namespace Nato.Cms.SharePoint
             file.MoveTo($"{file.ListItemAllFields["FileDirRef"]}/{validFileName}", MoveOperations.Overwrite);
             _context.ExecuteQuery();
         }
+
+        public void MoveFile(SharePointFile file, string targetUrl)
+        {
+            file.MoveTo(targetUrl, MoveOperations.None);
+            _context.ExecuteQuery();
+        }
     }
 }

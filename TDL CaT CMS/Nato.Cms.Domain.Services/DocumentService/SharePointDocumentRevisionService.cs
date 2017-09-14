@@ -521,6 +521,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="draftRevision"></param>
+        /// <param name="currentMeeting"></param>
+        /// <param name="targetMeeting"></param>
+        public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting)
+        {
+            var sharePointDraftFile = GetDraftFileDetails(draftRevision);
+
+            draftRevision.Meeting = targetMeeting;
+
+            // Get the document owner web where the revision draft file will be located.
+            var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
+
+            _sharePointWebService.GetDraftRevisionList(draftRevision);
+
+            // Generate the revision draft file URL.
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
+            var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
+
+            _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
+            _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
+        }
+
+        /// <summary>
         /// Checks whether a <see cref="Revision"/> can be access by a <see cref="User"/> based on the security requirements.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>

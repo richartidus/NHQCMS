@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 
 namespace Nato.Cms.Domain.Services.MeetingServices
@@ -13,11 +14,15 @@ namespace Nato.Cms.Domain.Services.MeetingServices
     {
         private readonly UnitOfWork _unitOfWork;
 
+        private readonly SharePointDocumentRevisionService _sharePointDocumentRevisionService;
+
         private readonly DocumentNumberGeneratorFactory _documentNumberGeneratorFactory;
 
-        public DraftMigrationService(UnitOfWork unitOfWork)
+
+        public DraftMigrationService(UnitOfWork unitOfWork, SharePointDocumentRevisionService sharePointDocumentRevisionService)
         {
             _unitOfWork = unitOfWork;
+            _sharePointDocumentRevisionService = sharePointDocumentRevisionService;
             _documentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(unitOfWork);
         }
 
@@ -32,8 +37,6 @@ namespace Nato.Cms.Domain.Services.MeetingServices
 
             foreach (var draftToMigrate in draftsToMigrate)
             {
-                draftToMigrate.Meeting = targetMeeting;
-
                 if (draftToMigrate.RevisionNumber == 0)
                 {
                     var documentNumberGenerator =
@@ -42,6 +45,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     draftToMigrate.Document.DocumentNumberBase = documentNumberGenerator.GetNumber();
                 }
 
+                _sharePointDocumentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting);
                 revisionRepository.Save(draftToMigrate);
             }
         }
