@@ -1,7 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 
 namespace Nato.Cms.App.Web.Models.CloseMeeting
@@ -43,16 +42,33 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
                 throw new ArgumentNullException(nameof(SetMeeting));
             }
 
-            var newDocumentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(_unitOfWork);
-            var newDocumentNumberGenerator = newDocumentNumberGeneratorFactory.GetGenerator(_revisionChanging.Document, _meeting);
-
             return new DocumentNumberChangeViewModel
             {
                 DocumentId = _revisionChanging.Document.Id,
                 CurrentDocumentNumber = _revisionChanging.DocumentNumberForRevision,
-                NewDocumentNumber = newDocumentNumberGenerator.GetDocumentNumberForRevision(),
+                NewDocumentNumber = GetNewDocumentNumber(),
                 DocumentType = _revisionChanging.Document.Type.Name
             };
+        }
+
+        private string GetNewDocumentNumber()
+        {
+            var newDocumentNumber = default(string);
+
+            var newDocumentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(_unitOfWork);
+            var newDocumentNumberGenerator =
+                newDocumentNumberGeneratorFactory.GetGenerator(_revisionChanging.Document, _meeting);
+
+            if (_revisionChanging.RevisionNumber == 0)
+            {
+                newDocumentNumber = newDocumentNumberGenerator.GetDocumentNumberForRevision();
+            }
+            else
+            {
+                newDocumentNumber = _revisionChanging.DocumentNumberForRevision;
+            }
+
+            return newDocumentNumber;
         }
     }
 }
