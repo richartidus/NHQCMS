@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// A number generator for an Ac322 Extension document

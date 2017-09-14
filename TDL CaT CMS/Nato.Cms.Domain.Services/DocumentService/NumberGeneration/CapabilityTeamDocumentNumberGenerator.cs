@@ -1,8 +1,8 @@
-﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Generates document numbers for document types submitted to capability teams

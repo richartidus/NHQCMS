@@ -1,13 +1,10 @@
 ﻿using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
-    /// <summary>
-    /// Number generator for NHQC3S documents
-    /// </summary>
-    public class Nhqc3sDocumentNumberGenerator : IDocumentNumberGenerator
+    public class ImstamDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Unit of work this class will use to retrieve data
@@ -15,10 +12,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Number generator for NHQC3S documents
+        /// Generates AC322 document numbers
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use in retrieving data</param>
-        public Nhqc3sDocumentNumberGenerator(UnitOfWork unitOfWork)
+        public ImstamDocumentNumberGenerator(UnitOfWork unitOfWork)
         {
             m_unitOfWork = unitOfWork;
         }
@@ -29,19 +26,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public int Year { get; set; }
 
         /// <summary>
-        /// Branch the document will be from
-        /// </summary>
-        public Branch Branch { get; set; }
-
-        /// <summary>
         /// Gets document number
         /// </summary>
         /// <returns>Document number</returns>
         public string GetNumber()
         {
-            const string numberFormat = "NHQC3S({0}){1:D4}-{2}";
+            const string numberFormat = "IMSTAM(NHQC3S){0:D4}-{1}";
 
-            return string.Format(numberFormat, Branch.Name, GetNextSequenceNumber(), Year);
+            return string.Format(numberFormat, GetNextSequenceNumber(), Year);
         }
 
         public string GetDocumentNumberForRevision()
@@ -57,7 +49,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var nextSequenceNumber = 1;
 
-            var documentWithHigestSequenceNumber = GetNhqc3sDocumentWithHighestSequenceNumber();
+            var documentWithHigestSequenceNumber = GetImstamDocumentWithHighestSequenceNumber();
 
             if (documentWithHigestSequenceNumber != null)
             {
@@ -68,16 +60,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Retrieves the document with the highest sequence number for the selected year and branch
+        /// Retrieves the document with the highest sequence number for the select year
         /// </summary>
         /// <returns>Retrieved document</returns>
-        private Nhqc3sDocument GetNhqc3sDocumentWithHighestSequenceNumber()
+        private ImstamDocument GetImstamDocumentWithHighestSequenceNumber()
         {
-            var repository = m_unitOfWork.GetRepository<Nhqc3sDocument>();
+            var repository = m_unitOfWork.GetRepository<ImstamDocument>();
 
-            var higestDocument = repository.Get(
-                document => document.Year == Year
-                            && document.Branch.Id == Branch.Id)
+            var higestDocument = repository.Get(document => document.Year == Year)
                 .OrderByDescending(document => document.Number)
                 .FirstOrDefault();
 

@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Generator of document numbers for Capability Team papers
