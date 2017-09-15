@@ -9,6 +9,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
     /// Seeder that updates <see cref="Paper"/>s which have a null
     /// <see cref="Document.SequenceNumber"/> but should have one set.
     /// </summary>
+    /// <remarks>This seeder should be deleted once it has been run against all databases.</remarks>
     internal class SetSequenceNumberSeeder : BaseSeeder
     {
         /// <summary>

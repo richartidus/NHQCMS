@@ -57,11 +57,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         }
 
         /// <summary>
-        /// Gets document number
+        /// Generates the number for a document.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Generated number for the document.</returns>
         public abstract string GetNumber();
 
+        /// <summary>
+        /// Gets the number for a specific revision of a document.
+        /// </summary>
+        /// <returns>Generated number for a revision of a document.</returns>
         public abstract string GetDocumentNumberForRevision();
     }
 }

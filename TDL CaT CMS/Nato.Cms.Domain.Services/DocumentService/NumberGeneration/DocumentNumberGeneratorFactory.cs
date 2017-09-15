@@ -7,10 +7,20 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
+    /// <summary>
+    /// Factory to get the current <see cref="IDocumentNumberGenerator"/> for a <see cref="Document"/>.
+    /// </summary>
     public class DocumentNumberGeneratorFactory
     {
+        /// <summary>
+        /// Unit of work to use for data access.
+        /// </summary>
         private readonly UnitOfWork _unitOfWork;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentNumberGeneratorFactory"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
         public DocumentNumberGeneratorFactory(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;

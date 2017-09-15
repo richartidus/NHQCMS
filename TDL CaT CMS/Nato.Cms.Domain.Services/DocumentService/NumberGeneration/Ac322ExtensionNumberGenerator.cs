@@ -48,9 +48,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         public Ac322DocumentSubType DocumentType { get; set; }
 
         /// <summary>
-        /// Gets document number
+        /// Generates the number for a document.
         /// </summary>
-        /// <returns>Document number</returns>
+        /// <returns>Generated number for the document.</returns>
         public string GetNumber()
         {
             var returnNumber = string.Empty;
@@ -97,6 +97,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return returnNumber;
         }
 
+        /// <summary>
+        /// Gets the number for a specific revision of a document.
+        /// </summary>
+        /// <returns>Generated number for a revision of a document.</returns>
         public string GetDocumentNumberForRevision()
         {
             throw new NotImplementedException();

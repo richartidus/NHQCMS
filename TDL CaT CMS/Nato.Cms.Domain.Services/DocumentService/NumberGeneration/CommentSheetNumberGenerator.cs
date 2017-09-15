@@ -36,9 +36,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         }
 
         /// <summary>
-        /// Gets document number
+        /// Generates the number for a document.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Generated number for the document.</returns>
         public override string GetNumber()
         {
             var documentNumber = default(string);
@@ -63,6 +63,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return documentNumber;
         }
 
+        /// <summary>
+        /// Gets the number for a specific revision of a document.
+        /// </summary>
+        /// <returns>Generated number for a revision of a document.</returns>
         public override string GetDocumentNumberForRevision()
         {
             return GetNumber();

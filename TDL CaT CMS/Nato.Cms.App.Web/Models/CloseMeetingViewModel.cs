@@ -48,6 +48,9 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public IEnumerable<ChangeProposal> ChangeProposalsWithNoMovementsThisMeeting { get; set; }
 
+        /// <summary>
+        /// Contains a list of document numbers that will change when the meeting is closed.
+        /// </summary>
         public IEnumerable<DocumentNumberChangeViewModel> DocumentNumberChanges { get; set; }
     }
 }
