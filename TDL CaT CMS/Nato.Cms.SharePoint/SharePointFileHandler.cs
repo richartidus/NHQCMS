@@ -221,7 +221,11 @@ namespace Nato.Cms.SharePoint
 
         public void MoveFile(SharePointFile file, string targetUrl)
         {
+            _context.Load(file);
+            _context.ExecuteQuery();
+
             file.MoveTo(targetUrl, MoveOperations.None);
+
             _context.ExecuteQuery();
         }
     }
