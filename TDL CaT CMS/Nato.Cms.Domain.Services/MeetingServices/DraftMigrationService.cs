@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             _documentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(unitOfWork);
         }
 
-        public void MigrateDrafts(Meeting sourceMeeting, Meeting targetMeeting)
+        public void MigrateDrafts(Meeting sourceMeeting, Meeting targetMeeting, User userPerformingAction)
         {
             var revisionRepository = _unitOfWork.GetRepository<Revision>();
             var draftsToMigrate = revisionRepository
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     draftToMigrate.Document.DocumentNumberBase = documentNumberGenerator.GetNumber();
                 }
 
-                _sharePointDocumentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting);
+                _sharePointDocumentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting, userPerformingAction);
                 revisionRepository.Save(draftToMigrate);
             }
         }

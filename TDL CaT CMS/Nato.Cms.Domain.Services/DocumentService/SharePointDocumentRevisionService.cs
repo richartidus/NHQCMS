@@ -524,9 +524,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// 
         /// </summary>
         /// <param name="draftRevision"></param>
-        /// <param name="currentMeeting"></param>
         /// <param name="targetMeeting"></param>
-        public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting)
+        public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction)
         {
             var sharePointDraftFile = GetDraftFileDetails(draftRevision);
             if (sharePointDraftFile.CheckOutType != CheckOutType.None)
@@ -553,6 +552,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
 
             draftRevision.DraftFile.Name = Path.GetFileNameWithoutExtension(updatedFileName);
+            DraftResyncMetadata(draftRevision, userPerformingAction);
         }
 
         /// <summary>

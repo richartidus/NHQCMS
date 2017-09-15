@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                             // Migrate draft documents to new meeting.
                             var draftMigrationService = new DraftMigrationService(UnitOfWork, _sharePointDocumentRevisionService);
-                            draftMigrationService.MigrateDrafts(oldMeeting, newMeeting);
+                            draftMigrationService.MigrateDrafts(oldMeeting, newMeeting, GetCurrentUser());
 
                             result = View("Success", viewModel);
                             transaction.Commit();
