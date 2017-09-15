@@ -529,6 +529,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting)
         {
             var sharePointDraftFile = GetDraftFileDetails(draftRevision);
+            if (sharePointDraftFile.CheckOutType != CheckOutType.None)
+            {
+                _sharePointFileHandler.CheckOutDiscard(sharePointDraftFile);
+            }
 
             draftRevision.Meeting = targetMeeting;
 
