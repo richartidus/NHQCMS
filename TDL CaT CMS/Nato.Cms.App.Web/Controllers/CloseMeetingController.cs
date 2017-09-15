@@ -197,9 +197,9 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
             }
 
+            // Populate list of drafts that will be migrated when the meeting is closed.
             var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork)
                 .SetMeeting(GetGroupsNextMeeting(meeting.Id));
-
             viewModel.DocumentNumberChanges = GetRepository<Revision>()
                 .Get()
                 .Where(revision =>
