@@ -219,13 +219,18 @@ namespace Nato.Cms.SharePoint
             _context.ExecuteQuery();
         }
 
+        /// <summary>
+        /// Moves a file to a new URL.
+        /// </summary>
+        /// <param name="file">File to move.</param>
+        /// <param name="targetUrl">Server relative URL to move file to (including file name).</param>
         public void MoveFile(SharePointFile file, string targetUrl)
         {
+            // Ensure file is loaded before moving.
             _context.Load(file);
             _context.ExecuteQuery();
 
             file.MoveTo(targetUrl, MoveOperations.None);
-
             _context.ExecuteQuery();
         }
     }

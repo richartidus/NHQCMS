@@ -521,10 +521,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// 
+        /// Moves a draft revision from one meeting to another.
         /// </summary>
-        /// <param name="draftRevision"></param>
-        /// <param name="targetMeeting"></param>
+        /// <param name="draftRevision">Revision to move.</param>
+        /// <param name="targetMeeting">Meeting to move draft revision to.</param>
+        /// <param name="userPerformingAction">User performing the move.</param>
         public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction)
         {
             var sharePointDraftFile = GetDraftFileDetails(draftRevision);

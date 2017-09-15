@@ -12,13 +12,26 @@ namespace Nato.Cms.Domain.Services.MeetingServices
     /// </summary>
     public class DraftMigrationService
     {
+        /// <summary>
+        /// Unit of work to use for data access.
+        /// </summary>
         private readonly UnitOfWork _unitOfWork;
 
+        /// <summary>
+        /// Service to use when working with revisions stored in SharePoint.
+        /// </summary>
         private readonly SharePointDocumentRevisionService _sharePointDocumentRevisionService;
 
+        /// <summary>
+        /// Factory to use to get document number generators.
+        /// </summary>
         private readonly DocumentNumberGeneratorFactory _documentNumberGeneratorFactory;
 
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DraftMigrationService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        /// <param name="sharePointDocumentRevisionService">Service to use when working with revisions stored in SharePoint.</param>
         public DraftMigrationService(UnitOfWork unitOfWork, SharePointDocumentRevisionService sharePointDocumentRevisionService)
         {
             _unitOfWork = unitOfWork;
@@ -26,9 +39,16 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             _documentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(unitOfWork);
         }
 
+        /// <summary>
+        /// Migrate draft documents from one meeting to another.
+        /// </summary>
+        /// <param name="sourceMeeting">Meeting to transfer drafts from.</param>
+        /// <param name="targetMeeting">Meeting to transfer drafts to.</param>
+        /// <param name="userPerformingAction">Users performing the move.</param>
         public void MigrateDrafts(Meeting sourceMeeting, Meeting targetMeeting, User userPerformingAction)
         {
             var revisionRepository = _unitOfWork.GetRepository<Revision>();
+
             var draftsToMigrate = revisionRepository
                 .Get(revision =>
                     revision.Meeting != null &&
@@ -37,6 +57,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
 
             foreach (var draftToMigrate in draftsToMigrate)
             {
+                // Only revision 0 needs to have their document number regenerated.
                 if (draftToMigrate.RevisionNumber == 0)
                 {
                     var documentNumberGenerator =
