@@ -21,7 +21,6 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Logging;
 
@@ -29,15 +28,18 @@ namespace Nato.Cms.App.Web.Controllers
 {
     public class CloseMeetingController : CmsController
     {
-        private readonly SharePointDocumentRevisionService _sharePointDocumentRevisionService;
+        /// <summary>
+        /// Service to use when migrating drafts between <see cref="Meeting"/>s.
+        /// </summary>
+        private readonly DraftMigrationService _draftMigrationService;
 
         public CloseMeetingController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            SharePointDocumentRevisionService sharePointDocumentRevisionService)
+            DraftMigrationService draftMigrationService)
             : base(logger, unitOfWork)
         {
-            _sharePointDocumentRevisionService = sharePointDocumentRevisionService;
+            _draftMigrationService = draftMigrationService;
         }
 
         [HttpGet]
@@ -114,8 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
                             viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
 
                             // Migrate draft documents to new meeting.
-                            var draftMigrationService = new DraftMigrationService(UnitOfWork, _sharePointDocumentRevisionService);
-                            draftMigrationService.MigrateDrafts(oldMeeting, newMeeting, GetCurrentUser());
+                            _draftMigrationService.MigrateDrafts(oldMeeting, newMeeting, GetCurrentUser());
 
                             result = View("Success", viewModel);
                             transaction.Commit();
