@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
                     paperType = _unitOfWork.GetRepository<PaperDocumentType>().GetPresentationType();
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(nameof(paper.PaperType), $"Paper type {paper.PaperType} not implemented.");
             }
 
             return paperType;
