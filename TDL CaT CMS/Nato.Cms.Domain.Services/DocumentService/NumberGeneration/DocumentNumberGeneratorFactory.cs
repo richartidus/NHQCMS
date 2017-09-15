@@ -26,8 +26,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             _unitOfWork = unitOfWork;
         }
 
-        // TODO: Add overload for new documents (where a document object doesn't exist).
-        public IDocumentNumberGenerator GetGenerator<T>(T document, Meeting meeting) where T : Document
+        /// <summary>
+        /// Gets a configured document number generator for the provided document.
+        /// </summary>
+        /// <typeparam name="T">Type of document to generate the number for.</typeparam>
+        /// <param name="document">Document to get the configured generator for.</param>
+        /// <param name="meeting">Meeting the document number will be generated against.</param>
+        /// <returns>Configured document number generator.</returns>
+        public IDocumentNumberGenerator GetGenerator<T>(T document, Meeting meeting)
+            where T : Document
         {
             var generator = default(IDocumentNumberGenerator);
 
@@ -63,7 +70,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
                     .SetChangeProposal(commentSheet.ChangeProposal)
                     .SetChangeProposalGroupBase(commentSheet.ChangeProposalGroupBase);
             }
-            // TODO: Implement remaining document types
             else
             {
                 throw new NotImplementedException($"{typeof(Document)} type {typeof(T)} not implemented.");
@@ -72,6 +78,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return generator;
         }
 
+        /// <summary>
+        /// Gets the <see cref="PaperDocumentType"/> for the passed paper.
+        /// </summary>
+        /// <param name="paper">Paper to get type of.</param>
+        /// <returns>Type of paper.</returns>
         private PaperDocumentType GetPaperDocumentNumberType(Paper paper)
         {
             var paperType = default(PaperDocumentType);
