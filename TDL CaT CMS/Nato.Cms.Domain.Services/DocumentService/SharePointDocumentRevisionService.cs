@@ -541,13 +541,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             _sharePointWebService.GetDraftRevisionList(draftRevision);
 
+            var updatedFileName = SharePointFilenameValidator.GetValidSharePointFilename(
+                $"{draftRevision.DocumentNumberForRevision}.{draftRevision.DraftFile.Type.Extension}");
+
             // Generate the revision draft file URL.
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(updatedFileName);
             var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
 
             _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
             _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
+
+            draftRevision.DraftFile.Name = Path.GetFileNameWithoutExtension(updatedFileName);
         }
 
         /// <summary>
