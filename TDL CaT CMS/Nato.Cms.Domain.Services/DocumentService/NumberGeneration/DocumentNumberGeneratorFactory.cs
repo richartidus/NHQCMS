@@ -53,12 +53,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             {
                 var changeProposalDocument = document as ChangeProposal;
                 generator = new ChangeProposalNumberGenerator(_unitOfWork)
-                    .SetChangeProposalType(ChangeProposalType.SingleLink)
+                    .SetChangeProposalType(changeProposalDocument.IsMultiDocumentChangeProposal ? ChangeProposalType.MultiLink : ChangeProposalType.SingleLink)
                     .SetSequenceNumber(changeProposalDocument.Number)
                     .SetConfigurationItem(changeProposalDocument.ConfigurationItem)
                     .SetMeeting(meeting)
                     .SetOriginator(changeProposalDocument.Originator)
-                    .SetRevisionNumber<ChangeProposalNumberGenerator>(document.RevisionNumber);
+                    .SetRevisionNumber<ChangeProposalNumberGenerator>(document.RevisionNumber)
+                    .SetMultiDocumentGroup(changeProposalDocument.ChangeProposalGroup as MultiDocumentGroup);
             }
             else if (document is CommentSheet)
             {
