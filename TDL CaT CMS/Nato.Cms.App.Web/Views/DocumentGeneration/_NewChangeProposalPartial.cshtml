@@ -138,10 +138,10 @@
     /// <field name="typeInput" type="Object">jQuery object of the Type input element.</field>
     var typeInput;
 
-    /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Link input element.</field>
+    /// <field name="multiLinkInput" type="Object">jQuery object of the Multi Document input element.</field>
     var multiLinkInput;
 
-    /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Link Number input element.</field>
+    /// <field name="multiLinkNumberInput" type="Object">jQuery object of the Existing Multi Document Number input element.</field>
     var multiLinkNumberInput;
 
     /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
@@ -273,7 +273,7 @@
     }
 
     function onMultiLinkChange() {
-        /// <summary>Updates required fields depending on selected multi link existence.</summary>
+        /// <summary>Updates required fields depending on selected Multi Document existence.</summary>
 
         var selectedMultiLink = inputHelpers.getValueAsInt(multiLinkInput);
 
@@ -287,7 +287,7 @@
     }
 
     function onMultiLinkNumberChange() {
-        /// <summary>Updates required fields depending on selected multi link number.</summary>
+        /// <summary>Updates required fields depending on selected Multi Document number.</summary>
 
         if (multiDocumentDetailsAjaxRequest !== null) {
             multiDocumentDetailsAjaxRequest.abort();

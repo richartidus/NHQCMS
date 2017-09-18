@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             var singleLinkTitleRow = new TableRow();
             singleLinkTitleRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Single Link (SL) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Single Document (SD) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
                     new TableCellProperties()
                     {
                         GridSpan = new GridSpan() { Val = 7 },
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             var multiLinkTitleRow = new TableRow();
             multiLinkTitleRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Multi Link (ML) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Multi Document (MD) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
                     new TableCellProperties()
                     {
                         GridSpan = new GridSpan() { Val = 7 },

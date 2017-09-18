@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         }
 
         /// <summary>
-        /// Test creating a new Multi Link Group generates the correct number.
+        /// Test creating a new Multi Document Group generates the correct number.
         /// </summary>
         [TestMethod]
         public void ConvertSingleChangeProposaltoMultiGroup_GivenNewMultiLinkGroup_ReturnsCorrectNumber()

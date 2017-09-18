@@ -6,24 +6,24 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// Responsible for converting a Single Link Document into a Multi-Link document.
+    /// Responsible for converting a Single Document into a Multi Document.
     /// </summary>
     public class SingleDocumentConverterViewModel
     {
         /// <summary>
-        /// Gets or sets the document that is being converted from a Single link into a multi-link.
+        /// Gets or sets the document that is being converted from a Single Document into a Multi Document.
         /// </summary>
         public int SingleLinkChangeProposalId { get; set; }
 
         /// <summary>
-        /// Gets or sets whether the change proposal is creating a new multi link or using an existing one.
+        /// Gets or sets whether the change proposal is creating a new Multi Document or using an existing one.
         /// </summary>
         [DisplayName("New / Existing Multi Document")]
         [Required]
         public ChangeProposalExistingMultiLink? ExistingMultiLinks { get; set; }
 
         /// <summary>
-        /// Gets or sets the database ID of the existing multi link (not the ML number).
+        /// Gets or sets the database ID of the existing Multi Document (not the ML number).
         /// </summary>
         [Required]
         [DisplayName("Existing Multi Document Number")]

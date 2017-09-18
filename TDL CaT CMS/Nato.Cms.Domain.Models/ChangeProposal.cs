@@ -242,15 +242,15 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Convert the document into a multi link document.
+        /// Convert the document into a Multi Document document.
         /// </summary>
-        /// <param name="changeProposalGroup">Multi link group to attach the document to.</param>
+        /// <param name="changeProposalGroup">Multi Document group to attach the document to.</param>
         /// <param name="documentNumberBase">Document number to change base document with.</param>
         public void ConvertToMultiLinkDocument(ChangeProposalGroupBase changeProposalGroup, string documentNumberBase)
         {
             if (changeProposalGroup == null)
             {
-                throw new ArgumentNullException(nameof(changeProposalGroup), "Multi Link Group cannot be null.");
+                throw new ArgumentNullException(nameof(changeProposalGroup), "Multi Document Group cannot be null.");
             }
 
             if (string.IsNullOrWhiteSpace(documentNumberBase))

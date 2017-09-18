@@ -657,7 +657,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("The requested Multi Link Group could not be found.");
+                result = HttpNotFound("The requested Multi Document Group could not be found.");
             }
             catch (NoCurrentMeetingException)
             {
@@ -673,7 +673,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new multi link comment sheet revision.
+        /// Creates a new Multi Document comment sheet revision.
         /// </summary>
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>

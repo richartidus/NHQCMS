@@ -18,13 +18,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public ChangeProposalType? Type { get; set; }
 
         /// <summary>
-        /// Whether the change proposal is creating a new multi link or using an existing one.
+        /// Whether the change proposal is creating a new Multi Document or using an existing one.
         /// </summary>
         [DisplayName("New / Existing Multi Document")]
         public ChangeProposalExistingMultiLink? ExistingMultiLink { get; set; }
 
         /// <summary>
-        /// The database ID of the existing multi link (not the ML number).
+        /// The database ID of the existing Multi Document (not the MD number).
         /// </summary>
         [DisplayName("Existing Multi Document Number")]
         public int? ExistingMultilinkId { get; set; }

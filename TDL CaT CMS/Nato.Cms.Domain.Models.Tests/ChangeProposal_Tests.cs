@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Models.Tests
     public class ChangeProposal_Tests
     {
         /// <summary>
-        /// Tests that providing a null value as a Multi Link Group throws an <see cref="ArgumentNullException"/>.
+        /// Tests that providing a null value as a Multi Document Group throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenNullGroup_ThrowsArgumentNullException()
