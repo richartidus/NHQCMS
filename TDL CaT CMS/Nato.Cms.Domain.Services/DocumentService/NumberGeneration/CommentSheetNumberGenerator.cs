@@ -8,8 +8,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
     /// </summary>
     public class CommentSheetNumberGenerator : CapabilityTeamDocumentNumberGenerator
     {
+        /// <summary>
+        /// Change proposal the comment sheet is for (if single document).
+        /// </summary>
         private ChangeProposal _changeProposal;
 
+        /// <summary>
+        /// Change proposal group the comment sheet will be for (if multi document).
+        /// </summary>
         private ChangeProposalGroupBase _changeProposalGroupBase;
 
         /// <summary>
@@ -21,17 +27,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         {
         }
 
+        /// <summary>
+        /// Sets the change proposal the comment sheet is for (if single document).
+        /// </summary>
+        /// <param name="changeProposal">Change proposal the comment sheet is for (if single document).</param>
+        /// <returns>Updated generator.</returns>
         public CommentSheetNumberGenerator SetChangeProposal(ChangeProposal changeProposal)
         {
             _changeProposal = changeProposal;
-
             return this;
         }
 
+        /// <summary>
+        /// Sets the change proposal group the comment sheet is for (if multi document).
+        /// </summary>
+        /// <param name="changeProposalGroupBase">Change proposal group the comment sheet is for (if multi document).</param>
+        /// <returns>Updated generator.</returns>
         public CommentSheetNumberGenerator SetChangeProposalGroupBase(ChangeProposalGroupBase changeProposalGroupBase)
         {
             _changeProposalGroupBase = changeProposalGroupBase;
-
             return this;
         }
 
