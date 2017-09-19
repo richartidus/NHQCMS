@@ -23,7 +23,7 @@
     @if (Model.IsNato)
     {
         <div class="pull-right filter-groups-container">
-            <select id="filterGroupsButton" multiple="multiple" style="display: none;">
+            <select id="filter-groups-select" multiple="multiple" style="display: none;">
                 @foreach (var group in Model.AvailableGroups)
                 {
                     <option value="@group.Value" selected="selected">@group.Text</option>
@@ -58,7 +58,7 @@
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
                     isNato: '@Model.IsNato'
             });
-            $("#filterGroupsButton").multiselect({
+            $("#filter-groups-select").multiselect({
                 buttonText: function() { return "Filter Groups"; },
                 includeSelectAllOption: true,
                 dropRight: true,
@@ -70,7 +70,7 @@
 
         function filterApplyButton() {
             /// <summary>Button to submit group filters was pressed, filter those groups.</summary>
-            var checkedValues = $('#filterGroupsButton').val();
+            var checkedValues = $('#filter-groups-select').val();
             var checkedValuesAsInt = {};
 
             if (checkedValues !== null && checkedValues !== undefined) {
