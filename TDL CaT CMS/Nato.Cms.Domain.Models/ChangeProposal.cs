@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the title on the multi documents.
+        /// Gets the title on the Multi Documents.
         /// </summary>
         public int Number { get; private set; }
 
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the change proposal is part of a multi document group
+        /// Gets a value indicating whether the change proposal is part of a Multi Document group
         /// </summary>
         public bool IsMultiDocumentChangeProposal
         {

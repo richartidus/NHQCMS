@@ -674,10 +674,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Raises a new comment sheet revision for a multi document.
+        /// Raises a new comment sheet revision for a Multi Document.
         /// Creates a comment sheet if one does not already exist.
         /// </summary>
-        /// <param name="multiGroupBase">The multi document group the comment sheet is for.</param>
+        /// <param name="multiGroupBase">The Multi Document group the comment sheet is for.</param>
         /// <param name="raisingUser">The user raising the comment sheet.</param>
         /// <param name="classification">The classification for the comment sheet.</param>
         /// <param name="releasability">The releasability of the comment sheet.</param>
@@ -703,11 +703,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Raises a new comment sheet revision for a multi document.
+        /// Raises a new comment sheet revision for a Multi Document.
         /// Creates a comment sheet if one does not already exist.
         /// </summary>
         /// <param name="commentSheetType">Should always be the comment sheet type.</param>
-        /// <param name="multiGroupBase">The multi document group the comment sheet is for.</param>
+        /// <param name="multiGroupBase">The Multi Document group the comment sheet is for.</param>
         /// <param name="raisingUser">The user raising the comment sheet.</param>
         /// <param name="classification">The classification for the comment sheet.</param>
         /// <param name="releasability">The releasability of the comment sheet.</param>

@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Comment sheet made against a change proposal or multi document group.
+    /// Comment sheet made against a change proposal or Multi Document group.
     /// </summary>
     public class CommentSheet : CapabilityTeamDocument
     {
