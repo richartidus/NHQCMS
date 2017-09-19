@@ -23,14 +23,14 @@ namespace Nato.Cms.App.Web.Models
         public ChangeProposalExistingMultiLink? ExistingMultiLinks { get; set; }
 
         /// <summary>
-        /// Gets or sets the database ID of the existing Multi Document (not the ML number).
+        /// Gets or sets the database ID of the existing Multi Document (not the MD number).
         /// </summary>
         [Required]
         [DisplayName("Existing Multi Document Number")]
         public int? ExistingMultilinkId { get; set; }
 
         /// <summary>
-        /// Gets or sets list of existing multilink numbers.
+        /// Gets or sets list of existing Multi Document numbers.
         /// </summary>
         public SelectList ExistingMultiLinkNumbers { get; set; }
     }

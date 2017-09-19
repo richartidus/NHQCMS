@@ -1281,7 +1281,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
-        /// <param name="group">The group to use to populate multi link properties.</param>
+        /// <param name="group">The group to use to populate multi document properties.</param>
         private void PopulateNewMultiLinkCommentViewModelFields(
             NewMultiLinkCommentViewModel model,
             ChangeProposalGroupBase group)

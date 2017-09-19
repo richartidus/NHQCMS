@@ -158,7 +158,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         }
 
         /// <summary>
-        /// Ensure that the multilink group is present in the change proposal.
+        /// Ensure that the Multi Document group is present in the change proposal.
         /// </summary>
         [TestMethod]
         public void ConvertSingleChangeProposalToExistingMultiGroup_GivenMultiDocument_ExistsInChangeProposal()
