@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Calendar
@@ -14,7 +15,10 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <param name="user">The <see cref="User"/> to use.</param>
         public CalendarViewModel(User user)
         {
-            AvailableGroups = new SelectList(user.GetActiveGroups(), nameof(Group.Id), nameof(Group.Name));
+            AvailableGroups = new SelectList(
+                user.GetActiveGroups().OrderBy(group => group.Name),
+                nameof(Group.Id),
+                nameof(Group.Name));
             IsNato = user.IsNato();
         }
 
