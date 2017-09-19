@@ -68,6 +68,7 @@
 
         function initaliseFilterDropdown() {
             /// <summary>Initialises the Filter Group multiselect drop-down.</summary>
+
             $("#filter-groups-select").multiselect({
                 buttonText: function () { return "Filter Groups"; },
                 includeSelectAllOption: true,
@@ -78,6 +79,7 @@
 
         function groupFilterChange() {
             /// <summary>Handler for when the selected group filters are changed.</summary>
+
             var checkedValues = $('#filter-groups-select').val();
 
             // If any groups are selected, cast their values to integers.
