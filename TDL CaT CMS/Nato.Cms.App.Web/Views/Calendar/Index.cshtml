@@ -58,15 +58,21 @@
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
                     isNato: '@Model.IsNato'
             });
-            $("#filter-groups-select").multiselect({
-                buttonText: function() { return "Filter Groups"; },
-                includeSelectAllOption: true,
-                dropRight: true,
-                onChange: filterApplyButton
-            });
+
+            initaliseFilterDropdown();
             filterApplyButton();
             bindEventHandlers();
         });
+
+        function initaliseFilterDropdown() {
+            /// <summary>Initialises the Filter Group multiselect drop-down.</summary>
+            $("#filter-groups-select").multiselect({
+                buttonText: function () { return "Filter Groups"; },
+                includeSelectAllOption: true,
+                dropRight: true, // Drop right because button will be right-aligned
+                onChange: filterApplyButton
+            });
+        }
 
         function filterApplyButton() {
             /// <summary>Button to submit group filters was pressed, filter those groups.</summary>
