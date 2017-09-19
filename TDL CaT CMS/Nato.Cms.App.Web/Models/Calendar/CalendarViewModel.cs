@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Initializes a new instance of the <see cref="CalendarViewModel"/> class.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to use.</param>
+        /// <param name="user">The <see cref="User"/> viewing the calendar.</param>
         public CalendarViewModel(User user)
         {
             AvailableGroups = new SelectList(
