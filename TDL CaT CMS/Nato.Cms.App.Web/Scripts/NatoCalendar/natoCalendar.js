@@ -30,9 +30,7 @@
         /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
         var calendarOptions = {
             events: options.eventsUrl,
-            eventRender: function (event, element, view) {
-                return showEvent(event);
-            },
+            eventRender: showEvent,
             loading: function (isLoading, view) {
                 inputHelpers.setElementProcessing($('#processing'), isLoading);
             },
