@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Convert the Single Document into a multi-document.
+        /// Convert the Single Document into a Multi Document.
         /// </summary>
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>To the multi document details page.</returns>

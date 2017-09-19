@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ChangeProposal ChangeProposal { get; set; }
 
         /// <summary>
-        ///  Gets or sets the Change Proposal Group Base the Comment Sheet is for (if multi-document comment sheet).
+        ///  Gets or sets the Change Proposal Group Base the Comment Sheet is for (if Multi Document comment sheet).
         /// </summary>
         public virtual ChangeProposalGroupBase ChangeProposalGroupBase { get; set; }
 
