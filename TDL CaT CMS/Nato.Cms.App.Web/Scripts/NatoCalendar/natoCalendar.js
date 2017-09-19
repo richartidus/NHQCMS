@@ -6,7 +6,7 @@
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
 
-        /// <field name="filterGroupIds" type="Array">Group ID's to filter events by on the calenar.</field>
+        /// <field name="filterGroupIds" type="Array">Group ID's to filter events by on the calendar.</field>
         var filterGroupIds = [];
 
         /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
