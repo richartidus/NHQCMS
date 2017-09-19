@@ -9,24 +9,6 @@
         /// <field name="filterGroupIds" type="Array">Group ID's to filter events by on the calenar.</field>
         var filterGroupIds = [];
 
-        function showEvent(event) {
-            /// <summary>Handler for when an event is about to be shown on the calendar.</summary>
-            /// <param name="event" type="Object">Calendar event about to be displayed.</param>
-            /// <remarks>Hides events that should be filtered by returning false.</remarks>
-
-            if (event.groupId == null) {
-                return true;
-            }
-            else {
-                for (var i = 0; i < filterGroupIds.length; ++i) {
-                    if (filterGroupIds[i] === event.groupId) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-
         /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
         var calendarOptions = {
             events: options.eventsUrl,
@@ -114,6 +96,24 @@
 
             $('#calendar button').removeClass('fc-state-active');
             $(button).addClass('fc-state-active');
+        }
+
+        function showEvent(event) {
+            /// <summary>Handler for when an event is about to be shown on the calendar.</summary>
+            /// <param name="event" type="Object">Calendar event about to be displayed.</param>
+            /// <remarks>Hides events that should be filtered by returning false.</remarks>
+
+            if (event.groupId == null) {
+                return true;
+            }
+            else {
+                for (var i = 0; i < filterGroupIds.length; ++i) {
+                    if (filterGroupIds[i] === event.groupId) {
+                        return true;
+                    }
+                }
+                return false;
+            }
         }
 
         return calendar;
