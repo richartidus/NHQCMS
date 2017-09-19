@@ -6,8 +6,6 @@
 <div class="row-fluid clearfix">
     <h2 class="inline-block">@ViewBag.Title</h2>
 
-    <span id="processing" class="text-center calendar-processing"></span>
-
     @if (Model.IsNato)
     {
         <div class="pull-right">
@@ -33,6 +31,10 @@
             </select>
         </div>
     }
+    
+    <div class="pull-right">
+        <span id="processing" class="text-center calendar-processing"></span>
+    </div>
 </div>
 
 <div id="calendar"></div>
