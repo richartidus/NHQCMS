@@ -105,6 +105,7 @@
             /// <param name="groupIds" type="Object">List of group IDs to show.</param>
 
             filterGroupIds = groupIds;
+            calendar.fullCalendar('rerenderEvents');
         }
 
         function addActiveButton(button) {
