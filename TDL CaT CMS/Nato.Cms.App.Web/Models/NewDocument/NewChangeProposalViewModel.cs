@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewChangeProposalViewModel : NewCapabilityTeamDocumentViewModel
     {
         /// <summary>
-        /// Whether the proposal is a single or multi-link.
+        /// Whether the proposal is Single or Multi Document.
         /// </summary>
         [Required]
         public ChangeProposalType? Type { get; set; }

@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models
 {
     /// <summary>
-    /// Represents a Multi-Link <see cref="ChangeProposal"/> collection for display in the Movement Record.
+    /// Represents a Multi Document <see cref="ChangeProposal"/> collection for display in the Movement Record.
     /// </summary>
     public class MovementRecordMultiLinkModel
     {

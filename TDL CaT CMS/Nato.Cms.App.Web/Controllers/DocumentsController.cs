@@ -620,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a form to create a new comment sheet for a multi-link group.
+        /// Gets a form to create a new comment sheet for a Multi Document group.
         /// </summary>
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>

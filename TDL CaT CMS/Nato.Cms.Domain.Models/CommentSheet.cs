@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the Change Proposal the Comment Sheet is for (if single-link comment sheet).
+        /// Gets or sets the Change Proposal the Comment Sheet is for (if Single Document comment sheet).
         /// </summary>
         public virtual ChangeProposal ChangeProposal { get; set; }
 
