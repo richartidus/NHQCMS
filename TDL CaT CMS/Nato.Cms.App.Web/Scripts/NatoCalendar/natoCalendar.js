@@ -6,12 +6,14 @@
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
 
-        /// <field name="filterGroupIds" type="Object">The different group id's from the filter checkboxes.</field>
+        /// <field name="filterGroupIds" type="Array">Group ID's to filter events by on the calenar.</field>
         var filterGroupIds = [];
 
         var showEvent = function (event) {
-            /// <summary>Filter the groups, if user group show on calendar, interrogate meetings by groupId.</summary>
-            /// <param name="event" type="Object">Is the data passed from the view.</param>
+            /// <summary>Handler for when an event is about to be shown on the calendar.</summary>
+            /// <param name="event" type="Object">Calendar event about to be displayed.</param>
+            /// <remarks>Hides events that should be filtered by returning false.</remarks>
+
             if (event.groupId == null) {
                 return true;
             }
