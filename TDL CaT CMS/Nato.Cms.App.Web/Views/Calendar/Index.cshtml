@@ -62,7 +62,7 @@
             });
 
             initaliseFilterDropdown();
-            filterApplyButton();
+            groupFilterChange();
             bindEventHandlers();
         });
 
@@ -72,12 +72,11 @@
                 buttonText: function () { return "Filter Groups"; },
                 includeSelectAllOption: true,
                 dropRight: true, // Drop right because button will be right-aligned
-                onChange: filterApplyButton
+                onChange: groupFilterChange
             });
         }
 
-        function filterApplyButton() {
-            /// <summary>Button to submit group filters was pressed, filter those groups.</summary>
+        function groupFilterChange() {
             var checkedValues = $('#filter-groups-select').val();
             var checkedValuesAsInt = {};
 
