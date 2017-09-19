@@ -17,7 +17,7 @@
             }
             else {
                 for (var i = 0; i < filterGroupIds.length; ++i) {
-                    if (filterGroupIds[i].value == event.groupId) {
+                    if (filterGroupIds[i] === event.groupId) {
                         return true;
                     }
                 }

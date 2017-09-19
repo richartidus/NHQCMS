@@ -19,25 +19,13 @@
     <span id="processing" class="text-center calendar-processing"></span>
     @if (Model.IsNato)
     {
-        <div class="pull-right">
-            <div class="dropdown calendar-dropdown">
-                <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown">
-                    Filter
-                    <span class="caret"></span>
-                </button>
-                <ul class="dropdown-menu groups">
-                    <li class="dropdown-li-selectall"> <input type="checkbox" id="checkAll" checked />
-                    <label for="checkAll">Select All</label></li>
-                    @foreach (var group in Model.AvailableGroups)
-                    {
-                        <li class="dropdown-li-group">
-                            <input type="checkbox" class="groupsCheck" id="@group.Value" name="@group.Value" value="@group.Value" checked />
-                            <label for="@group.Value" class="group-label">@group.Text</label>
-                        </li>
-                    }
-                    <li><button class="btn btn-primary center-block" type="button" id="applyFilter" onclick="filterApplyButton()">Apply</button></li>
-                </ul>
-            </div>
+        <div class="pull-right" style="padding-right: 10px;">
+            <select id="filterGroupsButton" multiple="multiple" style="display: none;">
+                @foreach (var group in Model.AvailableGroups)
+                {
+                    <option value="@group.Value" selected="selected">@group.Text</option>
+                }
+            </select>
         </div>
     }
 </div>
@@ -46,11 +34,13 @@
 
 @section styles{
     @Styles.Render("~/bundles/CalendarStyles")
+    @Styles.Render("~/Content/bootstrap-multiselect")
 }
 
 @section scripts {
     @Scripts.Render("~/bundles/DataTables-Generic")
     @Scripts.Render("~/bundles/Calendar")
+    @Scripts.Render("~/bundles/bootstrap-multiselect")
 
     <script>
         /// <field name="natoCalendar" type="Object">The calendar for showing events.</field>
@@ -65,16 +55,26 @@
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
                     isNato: '@Model.IsNato'
             });
-
+            $("#filterGroupsButton").multiselect({
+                buttonText: function() { return "Filter Groups"; },
+                includeSelectAllOption: true,
+                dropRight: true,
+                onChange: filterApplyButton
+            });
             filterApplyButton();
             bindEventHandlers();
         });
 
         function filterApplyButton() {
             /// <summary>Button to submit group filters was pressed, filter those groups.</summary>
-            var checkedValues = $('.groupsCheck:checked');
+            var checkedValues = $('#filterGroupsButton').val();
+            var checkedValuesAsInt = {};
 
-            natoCalendar.setFilterGroupIds(checkedValues);
+            if (checkedValues !== null && checkedValues !== undefined) {
+                checkedValuesAsInt = checkedValues.map(function (x) { return parseInt(x); });
+            }
+
+            natoCalendar.setFilterGroupIds(checkedValuesAsInt);
             natoCalendar.fullCalendar('rerenderEvents');
         }
 
