@@ -9,7 +9,7 @@
         /// <field name="filterGroupIds" type="Array">Group ID's to filter events by on the calenar.</field>
         var filterGroupIds = [];
 
-        var showEvent = function (event) {
+        function showEvent(event) {
             /// <summary>Handler for when an event is about to be shown on the calendar.</summary>
             /// <param name="event" type="Object">Calendar event about to be displayed.</param>
             /// <remarks>Hides events that should be filtered by returning false.</remarks>
