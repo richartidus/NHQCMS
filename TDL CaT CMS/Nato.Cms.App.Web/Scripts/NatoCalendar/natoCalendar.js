@@ -3,11 +3,14 @@
     $.fn.NatoCalendar = function (options) {
         /// <summary>Initialize the calendar module.</summary>
 
+        /// <field name="natoEventFilterId" type="Number">Filter ID to use for NATO events (non-group events).</field>
+        var natoEventFilterId = -1;
+
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
 
-        /// <field name="filterGroupIds" type="Array">Group ID's to filter events by on the calendar.</field>
-        var filterGroupIds = [];
+        /// <field name="filterIds" type="Array">ID's to filter events by on the calendar.</field>
+        var filterIds = [];
 
         /// <field name="calendarOptions" type="Object">The options being provided to the calendar.</field>
         var calendarOptions = {
@@ -82,11 +85,12 @@
             calendar.fullCalendar('refetchEvents');
         };
 
-        calendar.setFilterGroupIds = function (groupIds) {
-            /// <summary>Sets the Group IDs to show on the calendar.</summary>
-            /// <param name="groupIds" type="Object">List of group IDs to show.</param>
+        calendar.setFilterIds = function (newFilterIds) {
+            /// <summary>Sets the IDs to filter on the calendar.</summary>
+            /// <param name="newFilterIds" type="Object">List of filter IDs to show.</param>
+            /// <remarks>Positive IDs are treated as Group ID filters. Negative IDs are for non-group event filters.</remarks>
 
-            filterGroupIds = groupIds;
+            filterIds = newFilterIds;
             calendar.fullCalendar('rerenderEvents');
         }
 
@@ -104,11 +108,16 @@
             /// <remarks>Hides events that should be filtered by returning false.</remarks>
 
             if (event.groupId == null) {
-                return true;
+                // Null groupId == NATO Event, check if NATO events are being filtered.
+                if (filterIds.indexOf(natoEventFilterId) >= 0) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
             else {
-                for (var i = 0; i < filterGroupIds.length; ++i) {
-                    if (filterGroupIds[i] === event.groupId) {
+                for (var i = 0; i < filterIds.length; ++i) {
+                    if (filterIds[i] === event.groupId) {
                         return true;
                     }
                 }

@@ -21,20 +21,30 @@
         </div>
     }
     
-    <div class="pull-right filter-groups-container">
+    <div class="pull-right filter-container">
         @* Select is hidden because it is replaced by bootstrap-multiselect in JS. *@
-        <select id="filter-groups-select" multiple="multiple" style="display: none;">
-            @foreach (var group in Model.FilterGroups)
+        <label for="filter-select">Events to show</label>
+        <select id="filter-select" multiple="multiple" style="display: none;">
+            @if (Model.IsNato)
             {
-                if (group.Selected)
-                {
-                    <option value="@group.Value" selected="selected">@group.Text</option>
-                }
-                else
-                {
-                    <option value="@group.Value">@group.Text</option>
-                }
+                <optgroup label="NATO Events">
+                    <option value="-1" selected="selected">NATO Events</option>
+                </optgroup>
             }
+
+            <optgroup label="Group Events">
+                @foreach (var group in Model.FilterGroups)
+                {
+                    if (group.Selected)
+                    {
+                        <option value="@group.Value" selected="selected">@group.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@group.Value">@group.Text</option>
+                    }
+                }
+            </optgroup>
         </select>
     </div>
 
@@ -71,7 +81,7 @@
 
             // Initialise group filtering.
             initaliseFilterDropdown();
-            groupFilterChange();
+            filterChange();
 
             bindEventHandlers();
         });
@@ -79,27 +89,27 @@
         function initaliseFilterDropdown() {
             /// <summary>Initialises the Filter Group multiselect drop-down.</summary>
 
-            $("#filter-groups-select").multiselect({
-                buttonText: function () { return "Filter Groups"; },
+            $("#filter-select").multiselect({
+                //buttonText: function () { return "Filter Groups"; },
                 includeSelectAllOption: true,
                 dropRight: true, // Drop right because button will be right-aligned
-                onChange: groupFilterChange,
+                onChange: filterChange,
                 maxHeight: 400
             });
         }
 
-        function groupFilterChange() {
-            /// <summary>Handler for when the selected group filters are changed.</summary>
+        function filterChange() {
+            /// <summary>Handler for when the selected filters are changed.</summary>
 
-            var checkedValues = $('#filter-groups-select').val();
+            var checkedValues = $('#filter-select').val();
 
-            // If any groups are selected, cast their values to integers.
+            // If any filters are selected, cast their values to integers.
             var checkedValuesAsInt = {};
             if (checkedValues !== null && checkedValues !== undefined) {
                 checkedValuesAsInt = checkedValues.map(function (x) { return parseInt(x); });
             }
 
-            natoCalendar.setFilterGroupIds(checkedValuesAsInt);
+            natoCalendar.setFilterIds(checkedValuesAsInt);
         }
 
         function newEventModal() {
