@@ -203,10 +203,10 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new StyleBundle("~/Content/bootstrap-multiselect").IncludeWithCssRewriteUrlTransform(
-                    "~/Scripts/bootstrap-multiselect-0.9.13/dist/css/bootstrap-multiselect.css"));
+                    "~/node_modules/bootstrap-multiselect/dist/css/bootstrap-multiselect.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/bootstrap-multiselect").Include(
-                    "~/Scripts/bootstrap-multiselect-0.9.13/dist/js/bootstrap-multiselect.js"));
+                    "~/node_modules/bootstrap-multiselect/dist/js/bootstrap-multiselect.js"));
         }
     }
 }

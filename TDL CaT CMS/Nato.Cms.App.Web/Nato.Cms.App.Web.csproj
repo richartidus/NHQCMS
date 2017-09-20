@@ -649,6 +649,7 @@
     <Content Include="Scripts\bootstrap-multiselect-0.9.13\LICENSE.md" />
     <Content Include="Scripts\bootstrap-multiselect-0.9.13\README.md" />
     <Content Include="Scripts\bootstrap-multiselect-0.9.13\tests\lib\MIT.LICENSE" />
+    <Content Include="package.json" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
