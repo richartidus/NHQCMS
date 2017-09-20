@@ -23,6 +23,10 @@
     margin-right: 5px;
 }
 
+.filter-container > label {
+    margin-right: 5px;
+}
+
 .calendar-container {
     height: calc(100vh - 205px);
 }
