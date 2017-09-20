@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
@@ -52,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = new CalendarViewModel(GetCurrentUser());
+            var viewModel = new CalendarViewModel(GetRepository<Group>().Get(), GetCurrentUser());
             return View(viewModel);
         }
 

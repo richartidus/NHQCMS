@@ -24,10 +24,16 @@
     <div class="pull-right filter-groups-container">
         @* Select is hidden because it is replaced by bootstrap-multiselect in JS. *@
         <select id="filter-groups-select" multiple="multiple" style="display: none;">
-            @foreach (var group in Model.AvailableGroups)
+            @foreach (var group in Model.FilterGroups)
             {
-                @* Default all values to selected, so all groups are included to start with. *@
-                <option value="@group.Value" selected="selected">@group.Text</option>
+                if (group.Selected)
+                {
+                    <option value="@group.Value" selected="selected">@group.Text</option>
+                }
+                else
+                {
+                    <option value="@group.Value">@group.Text</option>
+                }
             }
         </select>
     </div>
@@ -77,7 +83,8 @@
                 buttonText: function () { return "Filter Groups"; },
                 includeSelectAllOption: true,
                 dropRight: true, // Drop right because button will be right-aligned
-                onChange: groupFilterChange
+                onChange: groupFilterChange,
+                maxHeight: 400
             });
         }
 
