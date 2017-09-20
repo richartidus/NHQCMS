@@ -1763,6 +1763,7 @@
     <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
     <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
     <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
+    <Content Include="node_modules\**" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
