@@ -19,19 +19,19 @@
                 </tr>
             </table>
         </div>
-
-        <div class="pull-right filter-groups-container">
-            @* Select is hidden because it is replaced by bootstrap-multiselect in JS. *@
-            <select id="filter-groups-select" multiple="multiple" style="display: none;">
-                @foreach (var group in Model.AvailableGroups)
-                {
-                    @* Default all values to selected, so all groups are included to start with. *@
-                    <option value="@group.Value" selected="selected">@group.Text</option>
-                }
-            </select>
-        </div>
     }
     
+    <div class="pull-right filter-groups-container">
+        @* Select is hidden because it is replaced by bootstrap-multiselect in JS. *@
+        <select id="filter-groups-select" multiple="multiple" style="display: none;">
+            @foreach (var group in Model.AvailableGroups)
+            {
+                @* Default all values to selected, so all groups are included to start with. *@
+                <option value="@group.Value" selected="selected">@group.Text</option>
+            }
+        </select>
+    </div>
+
     <div class="pull-right">
         <span id="processing" class="text-center calendar-processing"></span>
     </div>
