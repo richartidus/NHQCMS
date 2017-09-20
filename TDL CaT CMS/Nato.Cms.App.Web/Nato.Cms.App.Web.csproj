@@ -617,7 +617,7 @@
     <Content Include="Views\Documents\PublishDraftModal\PublishDraftModalSuccess.cshtml" />
     <Content Include="Views\SharePointExplorer\DeleteFile.cshtml" />
     <None Include="AlwaysRunAppPool.ps1" />
-    <Content Include="package.json" />
+    <None Include="package.json" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
