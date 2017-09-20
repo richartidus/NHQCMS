@@ -620,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a form to create a new comment sheet for a multi-link group.
+        /// Gets a form to create a new comment sheet for a Multi Document group.
         /// </summary>
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
@@ -657,7 +657,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("The requested Multi Link Group could not be found.");
+                result = HttpNotFound("The requested Multi Document Group could not be found.");
             }
             catch (NoCurrentMeetingException)
             {
@@ -673,7 +673,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new multi link comment sheet revision.
+        /// Creates a new Multi Document comment sheet revision.
         /// </summary>
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
@@ -1281,7 +1281,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
-        /// <param name="group">The group to use to populate multi link properties.</param>
+        /// <param name="group">The group to use to populate Multi Document properties.</param>
         private void PopulateNewMultiLinkCommentViewModelFields(
             NewMultiLinkCommentViewModel model,
             ChangeProposalGroupBase group)

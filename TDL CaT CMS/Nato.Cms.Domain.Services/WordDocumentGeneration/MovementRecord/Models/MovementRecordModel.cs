@@ -36,13 +36,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models
         public Meeting Meeting { get; set; }
 
         /// <summary>
-        /// Gets or sets Single-Link Change Proposals collection.
+        /// Gets or sets Single Document Change Proposals collection.
         /// </summary>
         public List<MovementRecordSingleLinkModel> SingleLinks { get; set; }
             = new List<MovementRecordSingleLinkModel>();
 
         /// <summary>
-        /// Gets or sets Multi-Link Change Proposals collection.
+        /// Gets or sets Multi Document Change Proposals collection.
         /// </summary>
         public List<MovementRecordMultiLinkModel> MultiLinks { get; set; }
             = new List<MovementRecordMultiLinkModel>();

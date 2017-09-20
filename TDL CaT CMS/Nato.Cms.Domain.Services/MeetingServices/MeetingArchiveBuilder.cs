@@ -316,7 +316,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             var multiLinkLocation = MeetingZipDirectoryStructure.SubmissionDirectoryNoRevisionsMultiLink;
             var commentSheetLocation = MeetingZipDirectoryStructure.SubmissionDirectoryPreviousMeetingCommentSheets;
 
-            // Fetch the change proposals/comment sheets for the single-link records.
+            // Fetch the change proposals/comment sheets for the Single Document records.
             foreach (var configurationItemRecord in movementRecord.SingleLinks)
             {
                 // For each change proposal...
@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                 }
             }
 
-            // Fetch the change proposals/comment sheets for the multi-link records.
+            // Fetch the change proposals/comment sheets for the Multi Document records.
             foreach (var multiLinkGroup in movementRecord.MultiLinks)
             {
                 // For each change proposal...

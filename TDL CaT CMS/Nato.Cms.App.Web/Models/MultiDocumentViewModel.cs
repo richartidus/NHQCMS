@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models
             new List<MultiDocumentComponentsViewModel>();
 
         /// <summary>
-        /// The database ID of the multi document group.
+        /// The database ID of the Multi Document group.
         /// </summary>
         public int Id { get; set; }
 

@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Models.Tests
     public class ChangeProposal_Tests
     {
         /// <summary>
-        /// Tests that providing a null value as a Multi Link Group throws an <see cref="ArgumentNullException"/>.
+        /// Tests that providing a null value as a Multi Document Group throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenNullGroup_ThrowsArgumentNullException()
@@ -73,12 +73,12 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Assert that the document number base is updated when converting to a multi-document.
+        /// Assert that the document number base is updated when converting to a Multi Document.
         /// </summary>
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenDocumentNumberBase_SetsDocumentBaseNumber()
         {
-            const string documentNumber = "ML-123-456";
+            const string documentNumber = "MD-123-456";
             const string oldDocumentNumber = "TDL-SD-1428-P516-GBR-M13";
             var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
             var changeProposal = new ChangeProposal(oldDocumentNumber, null, null, 1428, null, GroupModels.GetValidGroup());
@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Assert that the Change Proposal group is updated when converting to a multi-document.
+        /// Assert that the Change Proposal group is updated when converting to a Multi Document.
         /// </summary>
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenChangeProposalGroup_SetsBaseChangeProposalGroup()

@@ -13,12 +13,12 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Responsible for converting Single Link documents into Multi-link documents.
+    /// Responsible for converting Single Documents into Multi Documents.
     /// </summary>
     public class ChangeProposalConverterController : CmsController
     {
         /// <summary>
-        /// Document conversion service for converting a single link document into a multi link document.
+        /// Document conversion service for converting a Single Document into a Multi Document.
         /// </summary>
         private readonly DocumentConversionService _documentConversionService;
 
@@ -36,10 +36,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return the view for converting a single link document to a multi link.
+        /// Return the view for converting a Single Document to a Multi Document.
         /// </summary>
-        /// <param name="id">Id of the change proposal to convert to a multi link.</param>
-        /// <returns>Partial view for converting a single link document to a multi link.</returns>
+        /// <param name="id">Id of the change proposal to convert to a Multi Document.</param>
+        /// <returns>Partial view for converting a Single Document to a Multi Document.</returns>
         [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.ChangeProposalId)]
         [HttpGet]
         public PartialViewResult GetConverterPartialView(int id)
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Convert the Single Document into a multi-document.
+        /// Convert the Single Document into a Multi Document.
         /// </summary>
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>To the multi document details page.</returns>

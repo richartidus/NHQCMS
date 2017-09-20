@@ -26,9 +26,9 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         }
 
         /// <summary>
-        /// Convert a single link <see cref="ChangeProposal"/> to a new multi link <see cref="ChangeProposal"/>.
+        /// Convert a Single Document <see cref="ChangeProposal"/> to a new Multi Document <see cref="ChangeProposal"/>.
         /// </summary>
-        /// <param name="changeProposal">Change Proposal to convert to a new multi link document.</param>
+        /// <param name="changeProposal">Change Proposal to convert to a new Multi Document.</param>
         public void ConvertSingleChangeProposalToNewMultiGroup(ChangeProposal changeProposal)
         {
             if (changeProposal == null)
@@ -46,10 +46,10 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         }
 
         /// <summary>
-        /// Convert a single link <see cref="ChangeProposal"/> to an existing multi link <see cref="ChangeProposal"/>.
+        /// Convert a Single Document <see cref="ChangeProposal"/> to an existing Multi Document <see cref="ChangeProposal"/>.
         /// </summary>
-        /// <param name="changeProposal">Change proposal to add to existing multi link.</param>
-        /// <param name="multiDocumentGroup">Existing multi link to add change proposal to.</param>
+        /// <param name="changeProposal">Change proposal to add to existing Multi Document.</param>
+        /// <param name="multiDocumentGroup">Existing Multi Document to add Change Proposal to.</param>
         public void ConvertSingleChangeProposalToExistingMultiGroup(ChangeProposal changeProposal, MultiDocumentGroup multiDocumentGroup)
         {
             if (changeProposal == null)
@@ -71,10 +71,10 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         }
 
         /// <summary>
-        /// Setup a <see cref="ChangeProposalNumberGenerator"/> for creating a number for a Multi Link Change Proposal.
+        /// Setup a <see cref="ChangeProposalNumberGenerator"/> for creating a number for a Multi Document Change Proposal.
         /// </summary>
         /// <param name="changeProposal">Change proposal to create number generator for.</param>
-        /// <returns>Number generator for a Multi Link Change Proposal.</returns>
+        /// <returns>Number generator for a Multi Document Change Proposal.</returns>
         private ChangeProposalNumberGenerator SetupNumberGenerator(ChangeProposal changeProposal)
         {
             var generator = new ChangeProposalNumberGenerator(_unitOfWork);

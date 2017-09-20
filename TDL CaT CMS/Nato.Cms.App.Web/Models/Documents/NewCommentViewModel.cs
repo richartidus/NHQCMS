@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Nato.Cms.App.Web.Models.Documents
 {
     /// <summary>
-    /// View model for creating a new comment sheet for a single link change proposal.
+    /// View model for creating a new comment sheet for a Single Document Change proposal.
     /// </summary>
     public class NewCommentViewModel : NewCommentBaseViewModel
     {
