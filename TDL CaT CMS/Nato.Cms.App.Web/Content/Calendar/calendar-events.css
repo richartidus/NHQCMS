@@ -22,3 +22,7 @@
 .filter-container {
     margin-right: 5px;
 }
+
+.calendar-container {
+    height: calc(100vh - 205px);
+}

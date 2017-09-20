@@ -65,7 +65,8 @@
                 left: 'prev,todayBtn,next createEventBtn',
                 center: 'title',
                 right: 'dayBtn,weekBtn,monthBtn,yearBtn'
-            }
+            },
+            height: 'parent'
         };
 
         if (options.isNato === 'True') {
