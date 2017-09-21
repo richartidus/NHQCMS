@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void AddConcreteSpecificationsToBuilder(
             SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
-            // TODO Determine which are SL, ML or CO proposals
+            // TODO Determine which are SD, MD or CO proposals
             if (ViewModel.IncludeSingleDocuments == false)
             {
                 specificationBuilder.AddAnd(cp => cp.ChangeProposalGroup != null);

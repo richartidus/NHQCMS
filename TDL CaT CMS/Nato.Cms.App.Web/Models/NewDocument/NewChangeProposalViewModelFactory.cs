@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         }
 
         /// <summary>
-        /// Gets a SelectList of existing multi link numbers ordered by number.
+        /// Gets a SelectList of existing Multi Document numbers ordered by number.
         /// </summary>
         /// <returns>SelectList of existing ML numbers ordered by number.</returns>
         protected SelectList GetExistingMultiLinkNumbersSelectList()

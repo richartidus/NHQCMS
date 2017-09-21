@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         private ConfigurationItem _configurationItem;
 
         /// <summary>
-        /// Multi document group.
+        /// Multi Document group.
         /// </summary>
         private MultiDocumentGroup _multiDocumentGroup;
 
@@ -76,9 +76,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         }
 
         /// <summary>
-        /// Set Multi document group for the generator
+        /// Set Multi Document group for the generator
         /// </summary>
-        /// <param name="multiDocumentGroup">Multi document group</param>
+        /// <param name="multiDocumentGroup">Multi Document group</param>
         /// <returns>This number generator</returns>
         public ChangeProposalNumberGenerator SetMultiDocumentGroup(MultiDocumentGroup multiDocumentGroup)
         {

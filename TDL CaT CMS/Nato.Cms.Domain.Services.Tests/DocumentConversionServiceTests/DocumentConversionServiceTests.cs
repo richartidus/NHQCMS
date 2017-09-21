@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         }
 
         /// <summary>
-        /// Test creating a new Multi Link Group generates the correct number.
+        /// Test creating a new Multi Document Group generates the correct number.
         /// </summary>
         [TestMethod]
         public void ConvertSingleChangeProposaltoMultiGroup_GivenNewMultiLinkGroup_ReturnsCorrectNumber()
@@ -158,7 +158,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         }
 
         /// <summary>
-        /// Ensure that the multilink group is present in the change proposal.
+        /// Ensure that the Multi Document group is present in the change proposal.
         /// </summary>
         [TestMethod]
         public void ConvertSingleChangeProposalToExistingMultiGroup_GivenMultiDocument_ExistsInChangeProposal()
@@ -204,9 +204,9 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
         }
 
         /// <summary>
-        /// Retrieve a list of multi document groups.
+        /// Retrieve a list of Multi Document groups.
         /// </summary>
-        /// <returns>A list of multi document groups.</returns>
+        /// <returns>A list of Multi Document groups.</returns>
         private List<MultiDocumentGroup> GetTestMultiDocumentGroups()
         {
             var group = new Group("Test Team");

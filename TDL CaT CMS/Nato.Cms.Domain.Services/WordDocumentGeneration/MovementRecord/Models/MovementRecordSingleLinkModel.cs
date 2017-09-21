@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord.Models
 {
     /// <summary>
-    /// Represents a Single-Link <see cref="ChangeProposal"/> collection for display in the Movement Record.
+    /// Represents a Single Document <see cref="ChangeProposal"/> collection for display in the Movement Record.
     /// </summary>
     public class MovementRecordSingleLinkModel
     {

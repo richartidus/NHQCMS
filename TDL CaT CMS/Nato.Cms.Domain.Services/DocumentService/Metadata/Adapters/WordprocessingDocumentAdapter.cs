@@ -343,7 +343,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <summary>
         /// Gets the content block for the Associated CPs section of the document.
         /// </summary>
-        /// <param name="parentChangeProposal">Change proposal that belongs to a multi document group.</param>
+        /// <param name="parentChangeProposal">Change proposal that belongs to a Multi Document group.</param>
         /// <returns><see cref="SdtContentBlock"/> containing Movements.</returns>
         private static SdtContentBlock GetAssociatedCPsContentBlock(ChangeProposal parentChangeProposal)
         {
