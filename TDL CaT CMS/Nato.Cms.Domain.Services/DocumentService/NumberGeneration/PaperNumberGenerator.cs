@@ -24,8 +24,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// </summary>
         private string _title;
 
-
-
         /// <summary>
         /// Initializes a new instance of the <see cref="PaperNumberGenerator"/> class.
         /// </summary>
@@ -65,8 +63,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 
             return this;
         }
-
-        
 
         /// <summary>
         /// Returns the next available document number.
