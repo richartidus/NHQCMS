@@ -44,6 +44,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return string.Format(numberFormat, Branch.Name, GetNextSequenceNumber(), Year);
         }
 
+        /// <summary>
+        /// Gets the document number for the specific revision the number is being generated for.
+        /// </summary>
+        /// <returns>Document number for the revision.</returns>
         public string GetDocumentNumberForRevision()
         {
             throw new System.NotImplementedException();

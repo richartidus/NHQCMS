@@ -38,6 +38,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// </summary>
         public DocumentOwner Originator { get; set; }
 
+        /// <summary>
+        /// Sets the revision number to generate the revision for.
+        /// </summary>
+        /// <typeparam name="T">Type of generator being updated.</typeparam>
+        /// <param name="revisionNumber">Revision number.</param>
+        /// <returns>Updated generator.</returns>
         public T SetRevisionNumber<T>(int? revisionNumber) where T : CapabilityTeamDocumentNumberGenerator
         {
             _revisionNumber = revisionNumber;

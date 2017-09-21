@@ -528,17 +528,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="userPerformingAction">User performing the move.</param>
         public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction)
         {
+            // Get draft file to mirgate and ensure file is not checked out (cannot move files that are checked out).
             var sharePointDraftFile = GetDraftFileDetails(draftRevision);
             if (sharePointDraftFile.CheckOutType != CheckOutType.None)
             {
                 _sharePointFileHandler.CheckOutDiscard(sharePointDraftFile);
             }
 
+            // Update the meeting associated with the draft within the CMS database.
             draftRevision.Meeting = targetMeeting;
 
             // Get the document owner web where the revision draft file will be located.
             var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
 
+            // Ensure draft list exists to move the file to.
             _sharePointWebService.GetDraftRevisionList(draftRevision);
 
             var updatedFileName = SharePointFilenameValidator.GetValidSharePointFilename(

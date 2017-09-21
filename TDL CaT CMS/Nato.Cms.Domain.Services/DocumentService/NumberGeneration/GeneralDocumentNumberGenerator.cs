@@ -69,6 +69,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date.ToString("yyyyMMdd")}";
         }
 
+        /// <summary>
+        /// Gets the document number for the specific revision the number is being generated for.
+        /// </summary>
+        /// <returns>Document number for the revision.</returns>
         public string GetDocumentNumberForRevision()
         {
             throw new NotImplementedException();

@@ -57,6 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return this;
         }
 
+        /// <summary>
+        /// Sets the title of the paper to generate the number for.
+        /// </summary>
+        /// <param name="title">Title of the papaer.</param>
+        /// <returns>Update number generator.</returns>
         public PaperNumberGenerator SetTitle(string title)
         {
             _title = title;
@@ -90,6 +95,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             return _sequenceNumber ?? GetNextPaperSequenceNumber();
         }
 
+        /// <summary>
+        /// Gets the document number for the specific revision the number is being generated for.
+        /// </summary>
+        /// <returns>Document number for the revision.</returns>
         public override string GetDocumentNumberForRevision()
         {
             string documentNumber;
