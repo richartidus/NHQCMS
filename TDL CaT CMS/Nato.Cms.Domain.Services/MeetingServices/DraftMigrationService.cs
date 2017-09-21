@@ -50,9 +50,11 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             var revisionRepository = _unitOfWork.GetRepository<Revision>();
 
             var draftsToMigrate = revisionRepository
-                .Get(revision =>
+                .UnderlyingDbSet()
+                .Where(revision =>
                     revision.Meeting != null &&
                     revision.Meeting.Id == sourceMeeting.Id)
+                .ToList() // ToList because IsDraft() cannot be translated to a store expression.
                 .Where(revision => revision.Status.IsDraft());
 
             foreach (var draftToMigrate in draftsToMigrate)
