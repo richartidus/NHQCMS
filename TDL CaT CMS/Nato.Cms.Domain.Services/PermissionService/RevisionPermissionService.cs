@@ -36,12 +36,15 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <returns>True if the user is a collaborator, false otherwise.</returns>
         public bool UserIsActiveCollaborator()
         {
+            // Check if user is explicitly included in the collaboration.
             var isActiveCollabortor = m_revision.ActiveCollaboration != null &&
                    m_revision.ActiveCollaboration.Collaborators.Any(
                        collaborator => collaborator.User.Id == m_user.Id);
 
+            // Check if user is in the correct group and has the same participating entity as the document originator.
             var isOriginatorOfCollaboration = m_revision.ActiveCollaboration != null &&
-                m_revision.ActiveCollaboration.OriginatorUser.Id == m_user.Id;
+                m_user.GetActiveGroups().Select(activeGroup => activeGroup.Id).Contains(m_revision.Meeting.Group.Id) &&
+                m_revision.Document.Originator.Id == m_user.GetParticipatingEntity().Id;
 
             return isActiveCollabortor || isOriginatorOfCollaboration;
         }
