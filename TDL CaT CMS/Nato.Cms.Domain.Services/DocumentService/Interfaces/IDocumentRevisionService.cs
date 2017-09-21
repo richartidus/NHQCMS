@@ -117,5 +117,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
         Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction);
+
+        /// <summary>
+        /// Moves a draft revision from one meeting to another.
+        /// </summary>
+        /// <param name="draftRevision">Revision to move.</param>
+        /// <param name="targetMeeting">Meeting to move draft revision to.</param>
+        /// <param name="userPerformingAction">User performing the move.</param>
+        void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction);
     }
 }

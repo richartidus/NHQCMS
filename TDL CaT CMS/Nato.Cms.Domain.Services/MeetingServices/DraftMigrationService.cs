@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 
 namespace Nato.Cms.Domain.Services.MeetingServices
@@ -18,9 +18,9 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Service to use when working with revisions stored in SharePoint.
+        /// Service to use when working with document revisions.
         /// </summary>
-        private readonly SharePointDocumentRevisionService _sharePointDocumentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Factory to use to get document number generators.
@@ -31,11 +31,11 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// Initializes a new instance of the <see cref="DraftMigrationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        /// <param name="sharePointDocumentRevisionService">Service to use when working with revisions stored in SharePoint.</param>
-        public DraftMigrationService(UnitOfWork unitOfWork, SharePointDocumentRevisionService sharePointDocumentRevisionService)
+        /// <param name="documentRevisionService">Service to use when working with document revisions.</param>
+        public DraftMigrationService(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
-            _sharePointDocumentRevisionService = sharePointDocumentRevisionService;
+            _documentRevisionService = documentRevisionService;
             _documentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(unitOfWork);
         }
 
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     draftToMigrate.Document.DocumentNumberBase = documentNumberGenerator.GetNumber();
                 }
 
-                _sharePointDocumentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting, userPerformingAction);
+                _documentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting, userPerformingAction);
                 revisionRepository.Save(draftToMigrate);
             }
         }
