@@ -83,7 +83,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// <returns>Generated number for a revision of a document.</returns>
         public override string GetDocumentNumberForRevision()
         {
-            return GetNumber();
+            var documentNumberForRevision = GetNumber();
+
+            if (_revisionNumber > 0)
+            {
+                documentNumberForRevision = $"{documentNumberForRevision}-R{_revisionNumber}";
+            }
+
+            return documentNumberForRevision;
         }
     }
 }
