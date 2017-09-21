@@ -44,7 +44,10 @@ else
             {
                 <tr>
                     <td class="col-md-1" id="@actionItem.FormattedNumber">
-                        <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = @Model.Meeting.Id })#@actionItem.FormattedNumber">
+                        @* Point links to Record of Meeting if it exists, otherwise use the Agenda. *@
+                        <a href="@Url.Action(
+                                Model.HasRecordOfMeeting ? "RecordOfMeeting" : "Agenda", "MeetingDocument",
+                                new {id = @Model.Meeting.Id})#@actionItem.FormattedNumber">
                             @actionItem.FormattedNumber
                         </a>
                     </td>
