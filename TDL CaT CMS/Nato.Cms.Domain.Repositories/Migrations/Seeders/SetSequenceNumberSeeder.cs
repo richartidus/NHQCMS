@@ -122,7 +122,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             foreach (var changeProposal in DbContext.Set<ChangeProposal>())
             {
                 changeProposal.SequenceNumber = changeProposal.Number;
-                changeProposal.Number = -1;
+                changeProposal.Number = 0;
             }
         }
     }
