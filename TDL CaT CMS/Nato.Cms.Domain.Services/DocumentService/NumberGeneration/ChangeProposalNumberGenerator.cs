@@ -175,9 +175,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         }
 
         /// <summary>
-        /// Gets the <see cref="ChangeProposal"/> with the highest <see cref="ChangeProposal.Number"/>.
+        /// Gets the <see cref="ChangeProposal"/> with the highest <see cref="Document.SequenceNumber"/>.
         /// </summary>
-        /// <returns>The <see cref="ChangeProposal"/> with the highest <see cref="ChangeProposal.Number"/>.</returns>
+        /// <returns>The <see cref="ChangeProposal"/> with the highest <see cref="Document.SequenceNumber"/>.</returns>
         private ChangeProposal GetHighestChangeProposal()
         {
             var highestChangeProposal = GetRepository<ChangeProposal>()
