@@ -101,21 +101,6 @@
     </div>
 }
 
-<center>
-
-    @Html.ValidationSummary(true)
-
-    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
-    {
-        <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
-    }
-    else
-    {
-        <h3 class="alert alert-warning">The meeting cannot be closed at this time.</h3>
-    }
-
-</center>
-
 @if (Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
 {
     <div class="panel panel-primary">
@@ -218,6 +203,21 @@
         </table>
     </div>
 </div>
+
+<center>
+
+    @Html.ValidationSummary(true)
+
+    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
+    {
+        <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
+    }
+    else
+    {
+        <h3 class="alert alert-warning">The meeting cannot be closed at this time.</h3>
+    }
+
+</center>
 
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
