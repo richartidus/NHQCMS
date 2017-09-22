@@ -528,34 +528,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="userPerformingAction">User performing the move.</param>
         public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction)
         {
-            // Get draft file to mirgate and ensure file is not checked out (cannot move files that are checked out).
-            var sharePointDraftFile = GetDraftFileDetails(draftRevision);
-            if (sharePointDraftFile.CheckOutType != CheckOutType.None)
+            // Does the draft file exist?
+            if (draftRevision.DraftFile != null && DraftExists(draftRevision))
             {
-                _sharePointFileHandler.CheckOutDiscard(sharePointDraftFile);
-            }
+                // Get draft file to mirgate and ensure file is not checked out (cannot move files that are checked out).
+                var sharePointDraftFile = GetDraftFileDetails(draftRevision);
+                if (sharePointDraftFile.CheckOutType != CheckOutType.None)
+                {
+                    _sharePointFileHandler.CheckOutDiscard(sharePointDraftFile);
+                }
 
-            // Update the meeting and filename associated with the draft within the CMS database.
-            draftRevision.Meeting = targetMeeting;
-            draftRevision.DraftFile.Name = draftRevision.DocumentNumberForRevision;
+                // Update the meeting and filename associated with the draft within the CMS database.
+                draftRevision.Meeting = targetMeeting;
+                draftRevision.DraftFile.Name = draftRevision.DocumentNumberForRevision;
 
-            // Get the document owner web where the revision draft file will be located.
-            var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
+                // Get the document owner web where the revision draft file will be located.
+                var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
 
-            // Ensure draft list exists to move the file to.
-            _sharePointWebService.GetDraftRevisionList(draftRevision);
+                // Ensure draft list exists to move the file to.
+                _sharePointWebService.GetDraftRevisionList(draftRevision);
 
-            // Generate the revision draft file URL.
-            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
-            var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
+                // Generate the revision draft file URL.
+                var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
+                var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
+                var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
 
-            // Move the file in SharePoint.
-            _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
-            _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
+                // Move the file in SharePoint.
+                _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
+                _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
 
             // Ensure the metadata within the file itself is up-to-date.
             DraftResyncMetadata(draftRevision, userPerformingAction);
+            }
+            else
+            {
+                // Still update the meeting within the CMS database.
+                draftRevision.Meeting = targetMeeting;
+            }
         }
 
         /// <summary>
