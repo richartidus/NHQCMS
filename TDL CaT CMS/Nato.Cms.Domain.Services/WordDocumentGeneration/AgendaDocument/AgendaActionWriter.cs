@@ -82,6 +82,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 {
                     ParagraphStyleId = new ParagraphStyleId { Val = StandardDocumentStyleInformation.ActionStyleId }
                 };
+                WordprocessingMLHelper.AddBookmark(actionItemTitleParagraph, $"ai{agendaAction.AgendaActionItem.FormattedNumber}");
                 actionParagraphs.Add(actionItemTitleParagraph);
 
                 // Calculate actionees.
