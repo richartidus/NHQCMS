@@ -535,8 +535,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _sharePointFileHandler.CheckOutDiscard(sharePointDraftFile);
             }
 
-            // Update the meeting associated with the draft within the CMS database.
+            // Update the meeting and filename associated with the draft within the CMS database.
             draftRevision.Meeting = targetMeeting;
+            draftRevision.DraftFile.Name = draftRevision.DocumentNumberForRevision;
 
             // Get the document owner web where the revision draft file will be located.
             var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
@@ -544,18 +545,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Ensure draft list exists to move the file to.
             _sharePointWebService.GetDraftRevisionList(draftRevision);
 
-            var updatedFileName = SharePointFilenameValidator.GetValidSharePointFilename(
-                $"{draftRevision.DocumentNumberForRevision}.{draftRevision.DraftFile.Type.Extension}");
-
             // Generate the revision draft file URL.
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(updatedFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
             var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
 
+            // Move the file in SharePoint.
             _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
             _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
 
-            draftRevision.DraftFile.Name = Path.GetFileNameWithoutExtension(updatedFileName);
+            // Ensure the metadata within the file itself is up-to-date.
             DraftResyncMetadata(draftRevision, userPerformingAction);
         }
 
