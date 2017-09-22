@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Repositories.Tests
             var repository = new Mock<TRepository>();
 
             // Setup for retrieving all samples from the mock repository.
-            repository.Setup(repo => repo.UnderlyingDbSet()).Returns(samples.AsQueryable);
+            repository.Setup(repo => repo.UnderlyingDbSet(false)).Returns(samples.AsQueryable);
             repository.Setup(repo => repo.Get(false)).Returns(samples);
 
             // Setup no-op on LoadCollection.

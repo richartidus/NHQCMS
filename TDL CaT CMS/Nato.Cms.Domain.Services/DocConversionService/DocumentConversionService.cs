@@ -1,8 +1,8 @@
-﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
+﻿using System;
 using Nato.Cms.Domain.Models;
-using System;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 
 namespace Nato.Cms.Domain.Services.DocConversionService
 {
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             generator.SetConfigurationItem(changeProposal.ConfigurationItem);
             generator.SetMeeting(changeProposal.GetLatestPublishedRevision().Meeting);
             generator.SetOriginator(changeProposal.Originator);
-            generator.SetSequenceNumber(changeProposal.Number);
+            generator.SetSequenceNumber(changeProposal.SequenceNumber);
             return generator;
         }
     }

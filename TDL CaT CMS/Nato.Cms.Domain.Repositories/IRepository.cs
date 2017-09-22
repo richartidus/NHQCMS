@@ -27,8 +27,9 @@ namespace Nato.Cms.Domain.Repositories
         /// <summary>
         /// Gets the underlying <see cref="IQueryable{TEntity}"/> that the repository uses.
         /// </summary>
+        /// <param name="includeArchived">Whether to include archived entities or not.</param>
         /// <returns>The underlying <see cref="IQueryable{TEntity}"/> that the repository uses.</returns>
-        IQueryable<TEntity> UnderlyingDbSet();
+        IQueryable<TEntity> UnderlyingDbSet(bool includeArchived = false);
 
         /// <summary>
         /// Helper to load a collection property.

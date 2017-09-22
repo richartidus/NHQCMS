@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                var latestCp = ChangeProposals.OrderByDescending(proposal => proposal.Number).FirstOrDefault();
+                var latestCp = ChangeProposals.OrderByDescending(proposal => proposal.SequenceNumber).FirstOrDefault();
                 return latestCp == null ? string.Empty : latestCp.Title;
             }
         }
