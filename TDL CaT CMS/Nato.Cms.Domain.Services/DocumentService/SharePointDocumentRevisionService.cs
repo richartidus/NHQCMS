@@ -557,8 +557,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
                 _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
 
-            // Ensure the metadata within the file itself is up-to-date.
-            DraftResyncMetadata(draftRevision, userPerformingAction);
+                // Ensure the metadata within the file itself is up-to-date.
+                DraftCheckOut(draftRevision, draftRevision.DraftFile.Author);
+                var fileStream = DraftFileStream(draftRevision, draftRevision.DraftFile.Author);
+                DraftCheckIn(draftRevision, fileStream, draftRevision.DraftFile.Type, userPerformingAction, "Updated Metadata", true);
             }
             else
             {
