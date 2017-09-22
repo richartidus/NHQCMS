@@ -52,7 +52,7 @@
     <table class="table table-bordered vertical-center">
         <tbody>
             @foreach (var record in singleLink.ChangeProposals
-                .OrderBy(record => record.ChangeProposal.Number))
+                .OrderBy(record => record.ChangeProposal.SequenceNumber))
             {
                 var cpCssClasses = "";
                 if (record.ChangeProposalRevision.Meeting.Id == Model.Meeting.Id)
@@ -110,7 +110,7 @@
     <table class="table table-bordered vertical-center">
         <tbody>
             @foreach (var record in multiLink.ChangeProposals
-                .OrderBy(record => record.ChangeProposal.Number))
+                .OrderBy(record => record.ChangeProposal.SequenceNumber))
             {
                 var cpCssClasses = "";
                 if (record.ChangeProposalRevision.Meeting.Id == Model.Meeting.Id)

@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             var highestChangeProposal = GetHighestChangeProposal();
             if (highestChangeProposal != null)
             {
-                nextChangeProposalNumber = highestChangeProposal.Number + 1;
+                nextChangeProposalNumber = highestChangeProposal.SequenceNumber.Value + 1;
             }
 
             return nextChangeProposalNumber;
@@ -185,7 +185,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
                     changeProposal =>
                         changeProposal.ConfigurationItem.Id == _configurationItem.Id &&
                         changeProposal.Group.Id == Meeting.Group.Id)
-                .OrderByDescending(changeProposal => changeProposal.Number)
+                .OrderByDescending(changeProposal => changeProposal.SequenceNumber)
                 .FirstOrDefault();
 
             return highestChangeProposal;

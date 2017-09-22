@@ -37,6 +37,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                     DbContext.SaveChanges();
 
                     SetSequenceNumbers();
+                    MigrateChangeProposalNumbers();
                     DbContext.SaveChanges();
 
                     transaction.Commit();
@@ -110,6 +111,18 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 // Sequence number is last two characters of base document number.
                 paperToSet.SequenceNumber = Convert.ToInt32(
                     paperToSet.DocumentNumberBase.Substring(paperToSet.DocumentNumberBase.Length - 2));
+            }
+        }
+
+        /// <summary>
+        /// Migrates existing Change Proposal sequence numbers to the new SequenceNumber property in Document.
+        /// </summary>
+        private void MigrateChangeProposalNumbers()
+        {
+            foreach (var changeProposal in DbContext.Set<ChangeProposal>())
+            {
+                changeProposal.SequenceNumber = changeProposal.Number;
+                changeProposal.Number = -1;
             }
         }
     }

@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             generator.SetConfigurationItem(changeProposal.ConfigurationItem);
             generator.SetMeeting(changeProposal.GetLatestPublishedRevision().Meeting);
             generator.SetOriginator(changeProposal.Originator);
-            generator.SetSequenceNumber(changeProposal.Number);
+            generator.SetSequenceNumber(changeProposal.SequenceNumber);
             return generator;
         }
     }

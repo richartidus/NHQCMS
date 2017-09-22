@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
                 var changeProposalDocument = document as ChangeProposal;
                 generator = new ChangeProposalNumberGenerator(_unitOfWork)
                     .SetChangeProposalType(changeProposalDocument.IsMultiDocumentChangeProposal ? ChangeProposalType.MultiLink : ChangeProposalType.SingleLink)
-                    .SetSequenceNumber(changeProposalDocument.Number)
+                    .SetSequenceNumber(changeProposalDocument.SequenceNumber)
                     .SetConfigurationItem(changeProposalDocument.ConfigurationItem)
                     .SetMeeting(meeting)
                     .SetOriginator(changeProposalDocument.Originator)
