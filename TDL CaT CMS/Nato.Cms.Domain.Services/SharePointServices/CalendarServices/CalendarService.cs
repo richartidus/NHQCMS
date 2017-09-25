@@ -32,18 +32,8 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         public CalendarService(ICalendarHandler calendarHandler, UnitOfWork unitOfWork)
         {
-            if (calendarHandler == null)
-            {
-                throw new ArgumentNullException(nameof(calendarHandler), "Calendar Handler cannot be null.");
-            }
-
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
-            }
-
-            _calendarHandler = calendarHandler;
-            _unitOfWork = unitOfWork;
+            _calendarHandler = calendarHandler ?? throw new ArgumentNullException(nameof(calendarHandler), $"{nameof(calendarHandler)} cannot be null.");
+            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
         }
 
         /// <summary>
