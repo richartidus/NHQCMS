@@ -25,22 +25,22 @@
         <select id="filter-select" multiple="multiple" style="display: none;">
             @if (Model.IsNato)
             {
-                <optgroup label="NATO Events">
+                <optgroup label="NATO Events" class="events-nato">
                     <option value="-1" selected="selected">NATO Events</option>
                 </optgroup>
             }
 
-            <optgroup label="Group Events">
-                @foreach (var group in Model.FilterGroups)
+            <optgroup label="My Groups Events" class="events-group-my">
+                @foreach (var myGroup in Model.FilterGroups.Where(group => group.Selected))
                 {
-                    if (group.Selected)
-                    {
-                        <option value="@group.Value" selected="selected">@group.Text</option>
-                    }
-                    else
-                    {
-                        <option value="@group.Value">@group.Text</option>
-                    }
+                    <option value="@myGroup.Value" selected="selected">@myGroup.Text</option>
+                }
+            </optgroup>
+
+            <optgroup label="Other Group Events" class="events-group-other">
+                @foreach (var otherGroup in Model.FilterGroups.Where(group => group.Selected == false))
+                {
+                    <option value="@otherGroup.Value">@otherGroup.Text</option>
                 }
             </optgroup>
         </select>
@@ -90,9 +90,9 @@
             /// <summary>Initialises the Filter Group multiselect drop-down.</summary>
 
             $("#filter-select").multiselect({
-                //buttonText: function () { return "Filter Groups"; },
                 includeSelectAllOption: true,
                 dropRight: true, // Drop right because button will be right-aligned
+                enableClickableOptGroups: true,
                 onChange: filterChange,
                 maxHeight: 400
             });
