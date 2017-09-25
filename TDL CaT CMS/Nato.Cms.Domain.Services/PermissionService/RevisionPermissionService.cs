@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Services.PermissionService
 {
@@ -12,22 +12,22 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <summary>
         /// The revision to check user permissions against.
         /// </summary>
-        private readonly Revision m_revision;
+        private readonly Revision _revision;
 
         /// <summary>
         /// The user to check revision permissions against.
         /// </summary>
-        private readonly User m_user;
+        private readonly User _user;
 
         /// <summary>
-        /// Gets a revision permission service for a revision.
+        /// Initializes a new instance of the <see cref="RevisionPermissionService"/> class.
         /// </summary>
         /// <param name="revision">The revision to check the permissions of.</param>
         /// <param name="user">The user to check the permission of.</param>
         public RevisionPermissionService(Revision revision, User user)
         {
-            m_revision = revision;
-            m_user = user;
+            _revision = revision;
+            _user = user;
         }
 
         /// <summary>
@@ -37,9 +37,9 @@ namespace Nato.Cms.Domain.Services.PermissionService
         public bool UserIsActiveCollaborator()
         {
             // Check if user is explicitly included in the collaboration.
-            var isActiveCollabortor = m_revision.ActiveCollaboration != null &&
-                   m_revision.ActiveCollaboration.Collaborators.Any(
-                       collaborator => collaborator.User.Id == m_user.Id);
+            var isActiveCollabortor = _revision.ActiveCollaboration != null &&
+                   _revision.ActiveCollaboration.Collaborators.Any(
+                       collaborator => collaborator.User.Id == _user.Id);
 
             // Check if user is in the correct group and has the same participating entity as the document originator.
             var isOriginatorOfCollaboration = _revision.ActiveCollaboration != null &&
