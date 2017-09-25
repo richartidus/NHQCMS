@@ -1,9 +1,8 @@
 ﻿using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {

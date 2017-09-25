@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
+using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -230,20 +231,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New paper</returns>
         private Paper BuildDomainModel(PaperDocumentType paperType)
         {
-            var documentNumber = CreatePaperNumber(
+            var paperNumberGenerator = CreatePaperNumberGenerator(
                 _documentModel.Meeting,
                 _documentModel.Author.GetParticipatingEntity(),
                 paperType);
 
-            var informationPaper = new Paper(documentNumber, _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
+            var paper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
             {
-                Title = _documentModel.Title
+                Title = _documentModel.Title,
+                SequenceNumber = paperNumberGenerator.GetSequenceNumber()
             };
-            informationPaper.NewRevision(
+            paper.NewRevision(
                 _documentModel.Meeting,
                 _documentModel.Classification,
                 _documentModel.Releasability);
-            return informationPaper;
+            return paper;
         }
 
         /// <summary>
@@ -330,13 +332,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Creates new document number for the specified paper type
+        /// Creates document number generator for the specified paper type.
         /// </summary>
-        /// <param name="meeting">Meeting document will be submitted to</param>
-        /// <param name="originator">Originator of the document</param>
-        /// <param name="paperType">Paper type</param>
-        /// <returns>Document number</returns>
-        private string CreatePaperNumber(Meeting meeting, DocumentOwner originator, PaperDocumentType paperType)
+        /// <param name="meeting">Meeting document will be submitted to.</param>
+        /// <param name="originator">Originator of the document.</param>
+        /// <param name="paperType">Paper type.</param>
+        /// <returns>Configured generator.</returns>
+        private PaperNumberGenerator CreatePaperNumberGenerator(Meeting meeting, DocumentOwner originator, PaperDocumentType paperType)
         {
             var paperNumberGenerator = new PaperNumberGenerator(_unitOfWork);
 
@@ -344,7 +346,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetOriginator(originator)
                 .SetMeeting(meeting);
 
-            return paperNumberGenerator.GetNumber();
+            return paperNumberGenerator;
         }
 
         /// <summary>
