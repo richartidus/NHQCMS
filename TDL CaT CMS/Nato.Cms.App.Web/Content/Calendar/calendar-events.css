@@ -14,19 +14,35 @@
     text-align: center;
 }
 
-.calendar-processing {
-    font-size: 16px;
-    margin-right: 5px;
+.processing-container {
+    font-size: 14px;
+    margin-top: 6px;
 }
 
-.filter-container {
-    margin-right: 5px;
+.filter-container, .key-container {
+    margin-left: 15px;
 }
 
-.filter-container > label {
+.filter-container > label, .key-container > label {
     margin-right: 5px;
 }
 
 .calendar-container {
     height: calc(100vh - 205px);
+}
+
+.btn-calendar-meeting {
+    background-color: #99e599;
+}
+
+.btn-calendar-tdy {
+    background-color: #ffad33;
+}
+
+.btn-calendar-leave {
+    background-color: #87cefa;
+}
+
+.btn-calendar-sick {
+    background-color: #ff7c7c;
 }
