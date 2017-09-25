@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
                 // For each change proposal...
                 foreach (var record in singleLink.ChangeProposals
-                    .OrderBy(record => record.ChangeProposal.Number))
+                    .OrderBy(record => record.ChangeProposal.SequenceNumber))
                 {
                     // Add row to table.
                     documentTable.AppendChild(PopulateSingleLinkRow(movementRecord.Meeting, record));
@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
                 // For each change proposal...
                 var records = multiDocumentGroup.ChangeProposals
-                    .OrderBy(record => record.ChangeProposal.Number);
+                    .OrderBy(record => record.ChangeProposal.SequenceNumber);
                 foreach (var record in records)
                 {
                     // Add row to table.
