@@ -20,6 +20,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
             }
 
             Id = meeting.Id;
+            GroupId = meeting.GroupId;
             Title = $"{meeting.Group.Name} Meeting {meeting.Number}";
             Description = string.Empty;
             Location = meeting.Location;

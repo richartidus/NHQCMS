@@ -54,6 +54,7 @@ namespace Nato.Cms.App.Web.Tests.Extensions
             {
                 Assert.AreEqual(mockEvent.Title, model.Title);
                 Assert.AreEqual(mockEvent.Id, model.Id);
+                Assert.AreEqual(mockEvent.GroupId, model.GroupId);
                 Assert.AreEqual(mockEvent.EventScope, model.EventScope);
             }
         }
