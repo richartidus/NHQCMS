@@ -217,7 +217,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         {
             var meetings = _unitOfWork
                 .GetRepository<Meeting>()
-                .Get(meeting => meeting.Start >= fromDate && meeting.End <= toDate)
+                .UnderlyingDbSet()
+                .Where(meeting => meeting.Start >= fromDate)
+                .ToList()
+                .Where(meeting => meeting.End <= toDate)
                 .Select(meeting => new MeetingCalendarEvent(meeting));
 
             return meetings;

@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = new CalendarViewModel(GetRepository<Group>().Get(), GetCurrentUser());
+            var viewModel = new CalendarViewModel(GetRepository<Group>().UnderlyingDbSet(), GetCurrentUser());
             return View(viewModel);
         }
 
