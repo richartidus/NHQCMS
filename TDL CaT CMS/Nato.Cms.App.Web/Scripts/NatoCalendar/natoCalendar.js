@@ -3,8 +3,14 @@
     $.fn.NatoCalendar = function (options) {
         /// <summary>Initialize the calendar module.</summary>
 
-        /// <field name="natoEventFilterId" type="Number">Filter ID to use for NATO events (non-group events).</field>
-        var natoEventFilterId = -1;
+        /// <field name="natoLeaveEventFilterId" type="Number">Filter ID to use for NATO leave events (non-group events).</field>
+        var natoLeaveEventFilterId = -1;
+
+        /// <field name="natoSickEventFilterId" type="Number">Filter ID to use for NATO sick events (non-group events).</field>
+        var natoSickEventFilterId = -2;
+
+        /// <field name="natoTdyEventFilterId" type="Number">Filter ID to use for NATO TDY events (non-group events).</field>
+        var natoTdyEventFilterId = -3;
 
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
@@ -108,9 +114,13 @@
             /// <param name="event" type="Object">Calendar event about to be displayed.</param>
             /// <remarks>Hides events that should be filtered by returning false.</remarks>
 
-            if (event.groupId == null) {
+            if (event.groupId === null) {
                 // Null groupId == NATO Event, check if NATO events are being filtered.
-                if (filterIds.indexOf(natoEventFilterId) >= 0) {
+                if (event.eventType === 1 && filterIds.indexOf(natoLeaveEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 2 && filterIds.indexOf(natoSickEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 3 && filterIds.indexOf(natoTdyEventFilterId) >= 0) {
                     return true;
                 } else {
                     return false;

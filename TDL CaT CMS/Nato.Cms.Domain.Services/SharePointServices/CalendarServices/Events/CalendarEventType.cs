@@ -10,22 +10,22 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// <summary>
         /// Indicates the event type is a meeting.
         /// </summary>
-        Meeting,
+        Meeting = 0,
 
         /// <summary>
         /// Indicates that the event type is for leave.
         /// </summary>
-        Leave,
+        Leave = 1,
 
         /// <summary>
         /// Indicates that the event type is for staff leave.
         /// </summary>
-        Sick,
+        Sick = 2,
 
         /// <summary>
         /// Indicates that the event type is for Temporary Duty.
         /// </summary>
         [Display(Name = "Temporary Duty (TDY)")]
-        TDY
+        TDY = 3
     }
 }

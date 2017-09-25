@@ -11,10 +11,10 @@
         <div class="pull-right key-container">
             <label>Key:</label>
             <div class="btn-group">
-                <span class="btn btn-calendar-meeting">Meeting</span>
-                <span class="btn btn-calendar-tdy">TDY</span>
                 <span class="btn btn-calendar-leave">Leave</span>
                 <span class="btn btn-calendar-sick">Sick</span>
+                <span class="btn btn-calendar-tdy">TDY</span>
+                <span class="btn btn-calendar-meeting">Meeting</span>
             </div>
         </div>
     }
@@ -25,19 +25,21 @@
         <select id="filter-select" multiple="multiple" style="display: none;">
             @if (Model.IsNato)
             {
-                <optgroup label="NATO Events" class="events-nato">
-                    <option value="-1" selected="selected">NATO Events</option>
+                <optgroup label="NATO" class="events-nato">
+                    <option value="-1" selected="selected">Leave</option>
+                    <option value="-2" selected="selected">Sick</option>
+                    <option value="-3" selected="selected">TDY</option>
                 </optgroup>
             }
 
-            <optgroup label="My Groups Events" class="events-group-my">
+            <optgroup label="My Groups" class="events-group-my">
                 @foreach (var myGroup in Model.FilterGroups.Where(group => group.Selected))
                 {
                     <option value="@myGroup.Value" selected="selected">@myGroup.Text</option>
                 }
             </optgroup>
 
-            <optgroup label="Other Group Events" class="events-group-other">
+            <optgroup label="Other Groups" class="events-group-other">
                 @foreach (var otherGroup in Model.FilterGroups.Where(group => group.Selected == false))
                 {
                     <option value="@otherGroup.Value">@otherGroup.Text</option>
