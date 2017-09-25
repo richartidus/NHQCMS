@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void AddConcreteSpecificationsToBuilder(
             SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
-            // TODO Determine which are SL, ML or CO proposals
+            // TODO Determine which are SD, MD or CO proposals
             if (ViewModel.IncludeSingleDocuments == false)
             {
                 specificationBuilder.AddAnd(cp => cp.ChangeProposalGroup != null);
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(
                     cp =>
-                        cp.Number == ViewModel.ChangeProposalNumber ||
+                        cp.SequenceNumber == ViewModel.ChangeProposalNumber ||
                         cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber);
             }
 
@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
                 cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.GetType().ToString() : string.Empty)
                 .ThenByDescending(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.Number : 0)
                 .ThenBy(cp => cp.ConfigurationItem.CiOrder)
-                .ThenByDescending(cp => cp.Number);
+                .ThenByDescending(cp => cp.SequenceNumber);
         }
 
         /// <summary>

@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Generates AC322 document numbers
     /// </summary>
-    public class Ac322DocumentNumberGenerator
+    public class Ac322DocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Unit of work this class will use to retrieve data
@@ -45,9 +45,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public int Year { get; set; }
 
         /// <summary>
-        /// Gets document number
+        /// Generates the number for a document.
         /// </summary>
-        /// <returns>Document number</returns>
+        /// <returns>Generated number for the document.</returns>
         public string GetNumber()
         {
             string documentNumber = string.Empty;
@@ -64,6 +64,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return documentNumber;
+        }
+
+        /// <summary>
+        /// Gets the number for a specific revision of a document.
+        /// </summary>
+        /// <returns>Generated number for a revision of a document.</returns>
+        public string GetDocumentNumberForRevision()
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>

@@ -44,7 +44,7 @@
     </thead>
 </table>
 
-<h3>Single Link (SL) Change Proposals</h3>
+<h3>Single Document (SD) Change Proposals</h3>
 @foreach (var singleLink in Model.MovementRecord.SingleLinks
     .OrderBy(singleLink => singleLink.ConfigurationItem.CiOrder))
 {
@@ -52,7 +52,7 @@
     <table class="table table-bordered vertical-center">
         <tbody>
             @foreach (var record in singleLink.ChangeProposals
-                .OrderBy(record => record.ChangeProposal.Number))
+                .OrderBy(record => record.ChangeProposal.SequenceNumber))
             {
                 var cpCssClasses = "";
                 if (record.ChangeProposalRevision.Meeting.Id == Model.Meeting.Id)
@@ -100,7 +100,7 @@
     </table>
 }
 
-<h3>Multi Link (ML) Change Proposals</h3>
+<h3>Multi Document (MD) Change Proposals</h3>
 @foreach (var multiLink in Model.MovementRecord.MultiLinks
     .OrderBy(multiLink => multiLink.MultiDocumentGroup.Number))
 {
@@ -110,7 +110,7 @@
     <table class="table table-bordered vertical-center">
         <tbody>
             @foreach (var record in multiLink.ChangeProposals
-                .OrderBy(record => record.ChangeProposal.Number))
+                .OrderBy(record => record.ChangeProposal.SequenceNumber))
             {
                 var cpCssClasses = "";
                 if (record.ChangeProposalRevision.Meeting.Id == Model.Meeting.Id)

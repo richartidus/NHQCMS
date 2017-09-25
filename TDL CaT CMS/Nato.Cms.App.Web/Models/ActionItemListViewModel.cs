@@ -17,6 +17,7 @@ namespace Nato.Cms.App.Web.Models
         public ActionItemListViewModel(Meeting meeting)
             : base(meeting)
         {
+            HasRecordOfMeeting = meeting.RecordOfMeeting != null;
         }
 
         /// <summary>
@@ -38,5 +39,12 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the current user's participating entity.
         /// </summary>
         public string ParticipatingEntity { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether there is a Record of Meeting for the
+        /// meeting being viewed.
+        /// </summary>
+        /// <remarks>Used to determine if Action Item links should target an Agenda or Record of Meeting.</remarks>
+        public bool HasRecordOfMeeting { get; set; }
     }
 }

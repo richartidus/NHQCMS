@@ -23,6 +23,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -614,8 +615,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets a information about an existing Multi Document group.
         /// </summary>
-        /// <param name="id">The database ID of the multi document group.</param>
-        /// <returns>JSON container containing information about the multi document group.</returns>
+        /// <param name="id">The database ID of the Multi Document group.</param>
+        /// <returns>JSON container containing information about the Multi Document group.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.ChangeProposalCreate, "id", ResolverIdSource.ChangeProposalGroupId)]

@@ -752,7 +752,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (changeProposal != null)
             {
-                result.ChangeProposalSequenceNumber = changeProposal.Number;
+                result.ChangeProposalSequenceNumber = changeProposal.SequenceNumber.Value;
                 result.ConfigurationItemAgendaOrder = changeProposal.ConfigurationItem.CiOrder;
 
                 if (changeProposal.IsMultiDocumentChangeProposal)

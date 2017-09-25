@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public bool CoordinatedImplementation { get; set; }
 
         /// <summary>
-        /// Gets or sets the multi document group the change proposal belongs to (null for none).
+        /// Gets or sets the Multi Document group the change proposal belongs to (null for none).
         /// </summary>
         public MultiDocumentGroup MultiDocumentGroup { get; set; }
 

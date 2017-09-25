@@ -3,12 +3,12 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Generator for generating a number for a General Document.
     /// </summary>
-    public class GeneralDocumentNumberGenerator
+    public class GeneralDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// The <see cref="Group"/> that is used to generate the new document number.
@@ -67,6 +67,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             Validate();
 
             return $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date.ToString("yyyyMMdd")}";
+        }
+
+        /// <summary>
+        /// Gets the document number for the specific revision the number is being generated for.
+        /// </summary>
+        /// <returns>Document number for the revision.</returns>
+        public string GetDocumentNumberForRevision()
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
