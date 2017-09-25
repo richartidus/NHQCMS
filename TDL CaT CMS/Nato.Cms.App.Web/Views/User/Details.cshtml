@@ -38,8 +38,8 @@
             {
                 <th class="dt-no-sort">Email Action Notifications</th>
                 <th class="dt-no-sort">Email Information Notifications</th>
+                <th class="dt-no-sort"></th>
             }
-            <th class="dt-no-sort"></th>
         </tr>
     </thead>
 
@@ -82,12 +82,9 @@
                             @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
                         <![endif]-->
                     </td>
-                }
-                @if (Model.IsCurrentUser)
-                {
-                <td style="text-align: right;">
-                    @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
-                </td>
+                    <td style="text-align: right;">
+                        @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
+                    </td>
                 }
             </tr>
         }
