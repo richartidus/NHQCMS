@@ -1,13 +1,13 @@
 ﻿using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Number generator for NHQC3S documents
     /// </summary>
-    public class Nhqc3sDocumentNumberGenerator
+    public class Nhqc3sDocumentNumberGenerator : IDocumentNumberGenerator
     {
         /// <summary>
         /// Unit of work this class will use to retrieve data
@@ -42,6 +42,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             const string numberFormat = "NHQC3S({0}){1:D4}-{2}";
 
             return string.Format(numberFormat, Branch.Name, GetNextSequenceNumber(), Year);
+        }
+
+        /// <summary>
+        /// Gets the document number for the specific revision the number is being generated for.
+        /// </summary>
+        /// <returns>Document number for the revision.</returns>
+        public string GetDocumentNumberForRevision()
+        {
+            throw new System.NotImplementedException();
         }
 
         /// <summary>

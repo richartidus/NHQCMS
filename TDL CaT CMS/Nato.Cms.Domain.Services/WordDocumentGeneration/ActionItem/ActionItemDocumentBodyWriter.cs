@@ -198,8 +198,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             // Should we include hyperlink?
             if (_withHyperlink)
             {
+                // Link to the Record of Meeting document.
                 var documentName = $"Record of the {NumberOrdinal.Ordinal(actionItem.Meeting.Number)} {actionItem.Meeting.Group.Name} Meeting.docx";
                 var fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryRecordOfMeeting}/{documentName}";
+
+                // If Record of Meeting doesn't exist, link to Agenda document instead.
+                if (actionItem.Meeting.RecordOfMeeting == null)
+                {
+                    documentName = $"{NumberOrdinal.Ordinal(actionItem.Meeting.Number)} {actionItem.Meeting.Group.Name} Meeting Agenda.docx";
+                    fileLocationRelativeToDocument = $@"../../{MeetingZipDirectoryStructure.AgendaDirectoryAgenda}/{documentName}";
+                }
+
                 var fileUri = new Uri($"{fileLocationRelativeToDocument}#ai{actionItem.FormattedNumber}", UriKind.RelativeOrAbsolute);
                 var fileHyperlink = _wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true);
 

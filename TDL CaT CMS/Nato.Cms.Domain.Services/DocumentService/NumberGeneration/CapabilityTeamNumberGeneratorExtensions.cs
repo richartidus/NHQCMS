@@ -1,7 +1,7 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Extension methods to allow fluent API Chaining of capability team number generator

@@ -110,6 +110,10 @@
     <Compile Include="Migrations\201704111040199_RemoveExplicitReviewerId.Designer.cs">
       <DependentUpon>201704111040199_RemoveExplicitReviewerId.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201709081334512_AddSequenceNumber.cs" />
+    <Compile Include="Migrations\201709081334512_AddSequenceNumber.Designer.cs">
+      <DependentUpon>201709081334512_AddSequenceNumber.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -119,6 +123,7 @@
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
+    <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
@@ -251,6 +256,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201704111040199_RemoveExplicitReviewerId.resx">
       <DependentUpon>201704111040199_RemoveExplicitReviewerId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201709081334512_AddSequenceNumber.resx">
+      <DependentUpon>201709081334512_AddSequenceNumber.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
