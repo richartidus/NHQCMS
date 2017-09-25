@@ -14,6 +14,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         int Id { get; set; }
 
         /// <summary>
+        /// Gets or sets the Id of the group the calendar event is for (if one).
+        /// </summary>
+        int? GroupId { get; set; }
+
+        /// <summary>
         /// Gets or sets the title of the calendar event.
         /// </summary>
         string Title { get; set; }
