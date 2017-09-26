@@ -34,7 +34,7 @@ pipeline {
                                     " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
                                     " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
                                     " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
-                                    " /UseVsixExtensions:false /Logger:trx /Parallel"
+                                    " /UseVsixExtensions:false /Logger:trx /Parallel /Enablecodecoverage"
                             );
 
                             sonarqubeMsbuildEnd()
