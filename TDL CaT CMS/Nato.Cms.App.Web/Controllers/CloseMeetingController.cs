@@ -7,9 +7,11 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -19,17 +21,25 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class CloseMeetingController : CmsController
     {
+        /// <summary>
+        /// Service to use when migrating drafts between <see cref="Meeting"/>s.
+        /// </summary>
+        private readonly DraftMigrationService _draftMigrationService;
+
         public CloseMeetingController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            DraftMigrationService draftMigrationService)
             : base(logger, unitOfWork)
         {
+            _draftMigrationService = draftMigrationService;
         }
 
         [HttpGet]
@@ -67,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", ResolverIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
-            var oldMeeting = viewModel.MeetingId;
+            var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
@@ -93,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                             viewModel.NewMeetingNumber = newMeeting.Number;
                             viewModel.NewMeetingId = newMeeting.Id;
-                            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == oldMeeting);
+                            viewModel.Meeting = oldMeeting;
                             viewModel.Meeting.Close();
                             GetRepository<Meeting>().Save(viewModel.Meeting);
                             newMeeting.Status = MeetingStatus.Open;
@@ -104,6 +114,9 @@ namespace Nato.Cms.App.Web.Controllers
                             votingPeriodViewModel.VotingPeriodStartDate = viewModel.VotingPeriodStartDate;
                             votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
                             viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
+
+                            // Migrate draft documents to new meeting.
+                            _draftMigrationService.MigrateDrafts(oldMeeting, newMeeting, GetCurrentUser());
 
                             result = View("Success", viewModel);
                             transaction.Commit();
@@ -184,6 +197,17 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
                 viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
             }
+
+            // Populate list of drafts that will be migrated when the meeting is closed.
+            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork)
+                .SetMeeting(GetGroupsNextMeeting(meeting.Id));
+            viewModel.DocumentNumberChanges = GetRepository<Revision>()
+                .Get()
+                .Where(revision =>
+                    revision.Meeting != null
+                    && revision.Meeting.Id == meeting.Id
+                    && revision.Status.IsDraft())
+                .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
 
             return View(viewModel);
         }

@@ -9,15 +9,15 @@ namespace Nato.Cms.App.Web.Models.Documents
     public class NewMultiLinkCommentViewModel : NewCommentBaseViewModel
     {
         /// <summary>
-        /// ID of the multi link group to create a new comment sheet for.
+        /// ID of the Multi Document group to create a new comment sheet for.
         /// </summary>
         [Required]
         public int MultiLinkGroupId { get; set; }
 
         /// <summary>
-        /// The number of the multi link group the comment sheet will be for. Used for display only.
+        /// The number of the Multi Document group the comment sheet will be for. Used for display only.
         /// </summary>
-        [DisplayName("Multi Link Group Number")]
+        [DisplayName("Multi Document Group Number")]
         public string MultiLinkGroupNumber { get; set; }
     }
 }

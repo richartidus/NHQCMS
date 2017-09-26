@@ -74,11 +74,6 @@ namespace Nato.Cms.Domain.Models
             set
             {
                 _status = value;
-
-                if (AccountIsRequest() == false)
-                {
-                    _requestReason = null;
-                }
             }
         }
 
@@ -105,12 +100,6 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                if (AccountIsRequest() == false && value != null)
-                {
-                    throw new InvalidStatusException(
-                        "Request reason can only be set on accounts that are pending approval/activation.");
-                }
-
                 if (AccountIsRequest() && string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException(

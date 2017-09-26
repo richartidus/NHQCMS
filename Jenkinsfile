@@ -12,6 +12,11 @@ pipeline {
                         withSonarQubeEnv('sonarqube') {
                             sonarqubeMsbuildStart("NAT001")
 
+                            // Install client dependencies.
+                            dir('Nato.Cms.App.Web') {
+                                bat "npm install"
+                            }
+
                             // Build web solution.
                             bat "nuget.exe restore"
                             bat "\"$msbuild15\"" +

@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Comment sheet made against a change proposal or multi document group.
+    /// Comment sheet made against a change proposal or Multi Document group.
     /// </summary>
     public class CommentSheet : CapabilityTeamDocument
     {
@@ -36,12 +36,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the Change Proposal the Comment Sheet is for (if single-link comment sheet).
+        /// Gets or sets the Change Proposal the Comment Sheet is for (if Single Document comment sheet).
         /// </summary>
         public virtual ChangeProposal ChangeProposal { get; set; }
 
         /// <summary>
-        ///  Gets or sets the Change Proposal Group Base the Comment Sheet is for (if multi-document comment sheet).
+        ///  Gets or sets the Change Proposal Group Base the Comment Sheet is for (if Multi Document comment sheet).
         /// </summary>
         public virtual ChangeProposalGroupBase ChangeProposalGroupBase { get; set; }
 

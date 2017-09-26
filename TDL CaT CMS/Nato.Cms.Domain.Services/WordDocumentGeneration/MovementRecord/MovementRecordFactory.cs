@@ -75,50 +75,50 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     LastMovementInMeeting = lastMovementInMeeting != null ? lastMovementInMeeting.Section.Name : "-"
                 };
 
-                // Is this a multi-link document?
+                // Is this a Multi Document document?
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {
-                    // Do we have an existing multi-link group to add this document to?
+                    // Do we have an existing Multi Document group to add this document to?
                     var existingMultiLinkCollection = model.MultiLinks.FirstOrDefault(
                         multilink => multilink.MultiDocumentGroup.Number == changeProposal.ChangeProposalGroup.Number);
                     if (existingMultiLinkCollection != null)
                     {
-                        // Add to the multi-link group.
+                        // Add to the Multi Document group.
                         existingMultiLinkCollection.ChangeProposals.Add(changeProposalViewModel);
                     }
                     else
                     {
-                        // Create a new multi-link group.
+                        // Create a new Multi Document group.
                         var newMultiLink = new MovementRecordMultiLinkModel()
                         {
                             MultiDocumentGroup = changeProposal.ChangeProposalGroup as MultiDocumentGroup,
                         };
                         newMultiLink.ChangeProposals.Add(changeProposalViewModel);
 
-                        // Add to the multi-link group.
+                        // Add to the Multi Document group.
                         model.MultiLinks.Add(newMultiLink);
                     }
                 }
                 else
                 {
-                    // Do we have an existing single-link group to add this document to?
+                    // Do we have an existing Single Document group to add this document to?
                     var existingSingleLinkCollection = model.SingleLinks.FirstOrDefault(
                         multilink => multilink.ConfigurationItem.Id == changeProposal.ConfigurationItem.Id);
                     if (existingSingleLinkCollection != null)
                     {
-                        // Add to the single-link group.
+                        // Add to the Single Document group.
                         existingSingleLinkCollection.ChangeProposals.Add(changeProposalViewModel);
                     }
                     else
                     {
-                        // Create a new single-link group.
+                        // Create a new Single Document group.
                         var newSingleLink = new MovementRecordSingleLinkModel()
                         {
                             ConfigurationItem = changeProposal.ConfigurationItem,
                         };
                         newSingleLink.ChangeProposals.Add(changeProposalViewModel);
 
-                        // Add to the single-link group.
+                        // Add to the Single Document group.
                         model.SingleLinks.Add(newSingleLink);
                     }
                 }
@@ -185,10 +185,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     .Select(revision => revision.ApprovedDate.Value);
             actionDates.AddRange(commentSheetPublishedDates);
 
-            // Is this a multi-link change proposal?
+            // Is this a Multi Document change proposal?
             if (changeProposal.IsMultiDocumentChangeProposal)
             {
-                // Add the last multi-link comment sheet published dates.
+                // Add the last Multi Document comment sheet published dates.
                 var multiLinkCommentSheetPublishedDates = changeProposal.ChangeProposalGroup.CommentSheets
                     .Select(commentSheet => commentSheet.GetLatestRevisionAvailableAtMeeting(meeting))
                         .Where(revision => revision != null && revision.ApprovedDate.HasValue)

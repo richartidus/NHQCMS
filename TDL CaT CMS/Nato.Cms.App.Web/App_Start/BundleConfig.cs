@@ -200,6 +200,13 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/jsTree").Include(
                     "~/Scripts/jstree.js"));
+
+            bundles.Add(
+                new StyleBundle("~/Content/bootstrap-multiselect").IncludeWithCssRewriteUrlTransform(
+                    "~/node_modules/bootstrap-multiselect/dist/css/bootstrap-multiselect.css"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/bootstrap-multiselect").Include(
+                    "~/node_modules/bootstrap-multiselect/dist/js/bootstrap-multiselect.js"));
         }
     }
 }

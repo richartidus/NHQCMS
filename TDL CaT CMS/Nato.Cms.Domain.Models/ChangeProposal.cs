@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="longNumber">The long number of the document.</param>
         /// <param name="originator">The originator of the document.</param>
         /// <param name="configurationItem">The configuration item for the document.</param>
-        /// <param name="number">The number of the document.</param>
+        /// <param name="sequenceNumber">The sequence number of the document.</param>
         /// <param name="type">The type of the document.</param>
         /// <param name="group">The group of the document.</param>
         /// <param name="id">The Id of the document.</param>
@@ -27,14 +27,14 @@ namespace Nato.Cms.Domain.Models
             string longNumber,
             DocumentOwner originator,
             ConfigurationItem configurationItem,
-            int number,
+            int sequenceNumber,
             CapabilityTeamDocumentType type,
             Group group,
             int id = default(int))
             : base(longNumber, originator, type, group, id)
         {
             ConfigurationItem = configurationItem;
-            Number = number;
+            SequenceNumber = sequenceNumber;
         }
 
         /// <summary>
@@ -45,9 +45,14 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the title on the multi documents.
+        /// Legacy way of accessing the sequence number of a change proposal.
+        /// Use <see cref="Document.SequenceNumber"/> instead.
         /// </summary>
-        public int Number { get; private set; }
+        /// <remarks>
+        /// TODO: Remove this once REACH has migrated the data from this property to <see cref="Document.SequenceNumber"/>.
+        /// </remarks>
+        [Obsolete("Replaced by Document.SequenceNumber.")]
+        public int Number { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the change proposel is mandatory for implementation by National and NATO systems
@@ -85,7 +90,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ChangeProposalGroupBase ChangeProposalGroup { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the change proposal is part of a multi document group
+        /// Gets a value indicating whether the change proposal is part of a Multi Document group
         /// </summary>
         public bool IsMultiDocumentChangeProposal
         {
@@ -242,15 +247,15 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Convert the document into a multi link document.
+        /// Convert the document into a Multi Document document.
         /// </summary>
-        /// <param name="changeProposalGroup">Multi link group to attach the document to.</param>
+        /// <param name="changeProposalGroup">Multi Document group to attach the document to.</param>
         /// <param name="documentNumberBase">Document number to change base document with.</param>
         public void ConvertToMultiLinkDocument(ChangeProposalGroupBase changeProposalGroup, string documentNumberBase)
         {
             if (changeProposalGroup == null)
             {
-                throw new ArgumentNullException(nameof(changeProposalGroup), "Multi Link Group cannot be null.");
+                throw new ArgumentNullException(nameof(changeProposalGroup), "Multi Document Group cannot be null.");
             }
 
             if (string.IsNullOrWhiteSpace(documentNumberBase))
@@ -289,7 +294,7 @@ namespace Nato.Cms.Domain.Models
             {
                 DocumentNumberBase = documentNumber;
                 ConfigurationItem = configurationItem;
-                Number = changeProposalNumber;
+                SequenceNumber = changeProposalNumber;
             }
             else
             {

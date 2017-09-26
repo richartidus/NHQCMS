@@ -3,7 +3,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 {
     /// <summary>
     /// Generates change proposal numbers
@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private ConfigurationItem _configurationItem;
 
         /// <summary>
-        /// Multi document group.
+        /// Multi Document group.
         /// </summary>
         private MultiDocumentGroup _multiDocumentGroup;
 
@@ -76,9 +76,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Set Multi document group for the generator
+        /// Set Multi Document group for the generator
         /// </summary>
-        /// <param name="multiDocumentGroup">Multi document group</param>
+        /// <param name="multiDocumentGroup">Multi Document group</param>
         /// <returns>This number generator</returns>
         public ChangeProposalNumberGenerator SetMultiDocumentGroup(MultiDocumentGroup multiDocumentGroup)
         {
@@ -88,9 +88,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Generates Change Proposal numbers
+        /// Generates the number for a document.
         /// </summary>
-        /// <returns>Change Proposal number</returns>
+        /// <returns>Generated number for the document.</returns>
         public override string GetNumber()
         {
             var documentRelevancy = GetDocumentRelevancyNumber();
@@ -106,6 +106,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Meeting.Number);
 
             return documentNumber;
+        }
+
+        /// <summary>
+        /// Gets the number for a specific revision of a document.
+        /// </summary>
+        /// <returns>Generated number for a revision of a document.</returns>
+        public override string GetDocumentNumberForRevision()
+        {
+            return $"{GetNumber()}-R{_revisionNumber}";
         }
 
         /// <summary>
@@ -159,16 +168,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var highestChangeProposal = GetHighestChangeProposal();
             if (highestChangeProposal != null)
             {
-                nextChangeProposalNumber = highestChangeProposal.Number + 1;
+                nextChangeProposalNumber = highestChangeProposal.SequenceNumber.Value + 1;
             }
 
             return nextChangeProposalNumber;
         }
 
         /// <summary>
-        /// Gets the <see cref="ChangeProposal"/> with the highest <see cref="ChangeProposal.Number"/>.
+        /// Gets the <see cref="ChangeProposal"/> with the highest <see cref="Document.SequenceNumber"/>.
         /// </summary>
-        /// <returns>The <see cref="ChangeProposal"/> with the highest <see cref="ChangeProposal.Number"/>.</returns>
+        /// <returns>The <see cref="ChangeProposal"/> with the highest <see cref="Document.SequenceNumber"/>.</returns>
         private ChangeProposal GetHighestChangeProposal()
         {
             var highestChangeProposal = GetRepository<ChangeProposal>()
@@ -176,7 +185,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     changeProposal =>
                         changeProposal.ConfigurationItem.Id == _configurationItem.Id &&
                         changeProposal.Group.Id == Meeting.Group.Id)
-                .OrderByDescending(changeProposal => changeProposal.Number)
+                .OrderByDescending(changeProposal => changeProposal.SequenceNumber)
                 .FirstOrDefault();
 
             return highestChangeProposal;
