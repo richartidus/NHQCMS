@@ -30,12 +30,16 @@
             <th>Name</th>
             <th>User Type</th>
             <th>Permission</th>
+            @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
+            {
+                <th>Reason</th>
+            }   
             @if (Model.IsCurrentUser)
             {
                 <th class="dt-no-sort">Email Action Notifications</th>
                 <th class="dt-no-sort">Email Information Notifications</th>
+                <th class="dt-no-sort"></th>
             }
-            <th class="dt-no-sort"></th>
         </tr>
     </thead>
 
@@ -50,6 +54,17 @@
                 <td>@Html.DisplayName(item.Group.Name)</td>
                 <td>@roleName</td>
                 <td>@additionalRoleName</td>
+                @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
+                {
+                    if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Group.Id == item.Group.Id && x.Role == AccountRole.GroupManager))
+                    {
+                        <td>@(item.RequestReason ?? "Unknown")</td>
+                    }
+                    else
+                    {
+                        <td>-</td>
+                    }
+                }
                 @if (Model.IsCurrentUser)
                 {
                     <td>
@@ -74,13 +89,10 @@
                             @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
                         <![endif]-->
                     </td>
-                }
-                <td style="text-align: right;">
-                    @if (Model.IsCurrentUser)
-                {
+                    <td style="text-align: right;">
                         @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
-                    }
-                </td>
+                    </td>
+                }
             </tr>
         }
     </tbody>

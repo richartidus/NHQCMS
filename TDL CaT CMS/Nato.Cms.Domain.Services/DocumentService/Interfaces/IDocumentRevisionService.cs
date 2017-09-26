@@ -11,12 +11,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentRevisionService
     {
         /// <summary>
-        /// Delete the provided draft <see cref="Revision"/>.
+        /// Deletes the draft <see cref="Revision"/> (and <see cref="Document"/> if only drafts exist).
         /// </summary>
         /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
         /// <param name="userPerofrmingAction">The <see cref="User"/> performing the action.</param>
         /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
-        void DeleteDraft(Revision revision, User userPerofrmingAction);
+        void DraftDelete(Revision revision, User userPerofrmingAction);
 
         /// <summary>
         /// Gets whether a draft <see cref="Revision"/> exists.
@@ -87,6 +87,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void DraftPublish(Revision revision, User userPerformingAction);
 
         /// <summary>
+        /// Publishes a draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to publish.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="fileStream">Stream to publish to SharePoint.</param>
+        /// <param name="syncMetadata">Whether to sync metadata within the file before publishing.</param>
+        void DraftPublish(Revision revision, User userPerformingAction, Stream fileStream, bool syncMetadata = true);
+
+        /// <summary>
         /// Resync the metadata associated with a document with the data within the database.
         /// </summary>
         /// <param name="revision">Revision to resync.</param>
@@ -108,5 +117,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
         Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction);
+
+        /// <summary>
+        /// Moves a draft revision from one meeting to another.
+        /// </summary>
+        /// <param name="draftRevision">Revision to move.</param>
+        /// <param name="targetMeeting">Meeting to move draft revision to.</param>
+        /// <param name="userPerformingAction">User performing the move.</param>
+        void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction);
     }
 }

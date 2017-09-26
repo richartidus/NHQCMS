@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models
     public class StartCollaborationViewModel
     {
         /// <summary>
-        /// Constructor for view model
+        /// Initializes a new instance of the <see cref="StartCollaborationViewModel"/> class.
         /// </summary>
         public StartCollaborationViewModel()
         {

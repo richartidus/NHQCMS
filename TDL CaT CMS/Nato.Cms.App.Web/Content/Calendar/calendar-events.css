@@ -13,3 +13,36 @@
 .fc-event.fc-not-end, .fc-event.all-day-event {
     text-align: center;
 }
+
+.processing-container {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.filter-container, .key-container {
+    margin-left: 15px;
+}
+
+.filter-container > label, .key-container > label {
+    margin-right: 5px;
+}
+
+.calendar-container {
+    height: calc(100vh - 205px);
+}
+
+.btn-calendar-meeting {
+    background-color: #99e599;
+}
+
+.btn-calendar-tdy {
+    background-color: #ffad33;
+}
+
+.btn-calendar-leave {
+    background-color: #87cefa;
+}
+
+.btn-calendar-sick {
+    background-color: #ff7c7c;
+}

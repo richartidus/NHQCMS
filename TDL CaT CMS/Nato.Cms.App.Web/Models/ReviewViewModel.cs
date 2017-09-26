@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models
         private List<ReviewViewModel> returnValue = new List<ReviewViewModel>();
 
         /// <summary>
-        /// Takes the Domain Model for the DGWM Work Flow for conversion into the view model
+        /// Initializes a new instance of the <see cref="ReviewViewModel"/> class.
         /// </summary>
         /// <param name="workFlows">Domain Model</param>
         /// <param name="user">User making the request</param>
@@ -68,6 +68,21 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         private User User { get; set; }
 
+        /// <summary>
+        /// Gets the view model for the review dashboard
+        /// </summary>
+        /// <returns>Returns all the review lines for all the documents for the user specified</returns>
+        public IEnumerable<ReviewViewModel> GetViewModel()
+        {
+            foreach (var workFlow in WorkFlows)
+            {
+                Document = workFlow.Document;
+                FindDocumentsCurrentReviewState(workFlow.ReviewerLines);
+            }
+
+            return returnValue;
+        }
+
         private void DetermineIHubWorkflow()
         {
             if (m_iHubPublishinguser != null)
@@ -87,21 +102,6 @@ namespace Nato.Cms.App.Web.Models
                     }
                 }
             }
-        }
-
-        /// <summary>
-        /// Gets the view model for the review dashboard
-        /// </summary>
-        /// <returns>Returns all the review lines for all the documents for the user specified</returns>
-        public IEnumerable<ReviewViewModel> GetViewModel()
-        {
-            foreach (var workFlow in WorkFlows)
-            {
-                Document = workFlow.Document;
-                FindDocumentsCurrentReviewState(workFlow.ReviewerLines);
-            }
-
-            return returnValue;
         }
 
         /// <summary>

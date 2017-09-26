@@ -1,0 +1,16 @@
+﻿<div class="modal-body">
+    <div class="alert alert-success" style="margin-bottom: 0;">
+        <span class="glyphicon glyphicon-ok"></span> Draft revision has been published.
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-primary" data-dismiss="modal">Finish</button>
+</div>
+
+<script>
+    $(function () {
+        $("#ajaxModal").on('hidden.bs.modal', function () {
+            location.reload();
+        });
+    });
+</script>

@@ -77,12 +77,14 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new StyleBundle("~/Content/DataTables-Bootstrap").IncludeWithCssRewriteUrlTransform(
-                    "~/Content/DataTables/css/dataTables.bootstrap.css"));
+                    "~/Content/DataTables/css/dataTables.bootstrap.css",
+                    "~/Content/DataTables/css/fixedColumns.bootstrap.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Generic").Include(
                     "~/Scripts/moment.min.js",
                     "~/Scripts/DataTables/jquery.dataTables.min.js",
                     "~/Scripts/DataTables/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables/dataTables.fixedColumns.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                     "~/Scripts/DataTable-GenericInit.js"));
             bundles.Add(
@@ -90,6 +92,7 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/moment.min.js",
                     "~/Scripts/DataTables/jquery.dataTables.min.js",
                     "~/Scripts/DataTables/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables/dataTables.fixedColumns.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
 
             bundles.Add(
@@ -197,6 +200,13 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/jsTree").Include(
                     "~/Scripts/jstree.js"));
+
+            bundles.Add(
+                new StyleBundle("~/Content/bootstrap-multiselect").IncludeWithCssRewriteUrlTransform(
+                    "~/node_modules/bootstrap-multiselect/dist/css/bootstrap-multiselect.css"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/bootstrap-multiselect").Include(
+                    "~/node_modules/bootstrap-multiselect/dist/js/bootstrap-multiselect.js"));
         }
     }
 }

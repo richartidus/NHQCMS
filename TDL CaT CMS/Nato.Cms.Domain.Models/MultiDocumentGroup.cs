@@ -6,15 +6,16 @@
     public class MultiDocumentGroup : ChangeProposalGroupBase
     {
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="MultiDocumentGroup"/> class.
         /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected MultiDocumentGroup()
             : base()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="MultiDocumentGroup"/> class.
         /// </summary>
         /// <param name="number"></param>
         public MultiDocumentGroup(Group group, int number)

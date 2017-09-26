@@ -8,19 +8,20 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentType"/> class.
         /// </summary>
-        protected DocumentType()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DocumentType"/> class.
-        /// </summary>
         /// <param name="name">Name of the type</param>
         /// <param name="isDeprecated">Whether document type is deprecated</param>
         protected DocumentType(string name, bool isDeprecated)
         {
             Name = name;
             IsDeprecated = isDeprecated;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentType"/> class.
+        /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
+        protected DocumentType()
+        {
         }
 
         /// <summary>

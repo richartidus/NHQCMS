@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
     public class CmsGlobalRoleController : CmsController
     {
         /// <summary>
-        /// Constructs the controller, providing the needed objects to inherit from the base class
+        /// Initializes a new instance of the <see cref="CmsGlobalRoleController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>

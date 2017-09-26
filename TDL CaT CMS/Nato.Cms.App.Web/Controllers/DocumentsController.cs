@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Send mail and notifications regarding collaboration
         /// </summary>
-        private readonly CollaborationMailSender _collaborationMailBuilder;
+        private readonly ICollaborationMailSender _collaborationMailBuilder;
 
         /// <summary>
         /// Service to check the permissions between the current user and a document.
@@ -90,6 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -98,7 +99,8 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            ICollaborationMailSender collaborationMailSender)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -113,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
                 unitOfWork,
                 PermissionChecker,
                 documentRevisionService);
-            _collaborationMailBuilder = new CollaborationMailSender(notificationService);
+            _collaborationMailBuilder = collaborationMailSender;
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
@@ -416,7 +418,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to delete.</param>
         /// <returns>A modal view for confirming the deletion of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
         public PartialViewResult DeleteDraftModal(int id)
         {
             var document = GetRepository<Document>().Get(id);
@@ -437,11 +438,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Success or error result of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.DocumentsCheckOutInDraft, "id", ResolverIdSource.DocumentId)]
         public PartialViewResult DeleteDraftForDocument(int documentId)
         {
             var document = GetRepository<Document>().Get(documentId);
-            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess", document.Group.Id);
+            var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess");
 
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
             if (!permissionService.CanDeleteDraft(document))
@@ -454,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
             }
 
-            _documentRevisionService.DeleteDraft(document.Draft, GetCurrentUser());
+            _documentRevisionService.DraftDelete(document.Draft, GetCurrentUser());
 
             return returnResult;
         }
@@ -620,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a form to create a new comment sheet for a multi-link group.
+        /// Gets a form to create a new comment sheet for a Multi Document group.
         /// </summary>
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
@@ -657,7 +657,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException)
             {
-                result = HttpNotFound("The requested Multi Link Group could not be found.");
+                result = HttpNotFound("The requested Multi Document Group could not be found.");
             }
             catch (NoCurrentMeetingException)
             {
@@ -673,7 +673,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new multi link comment sheet revision.
+        /// Creates a new Multi Document comment sheet revision.
         /// </summary>
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
@@ -844,13 +844,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Publish a draft document to its group.
+        /// Processes a request to return a modal confirming the publication of a <see cref="IDocument"/> draft.
         /// </summary>
-        /// <param name="id">Database ID of the document containing a draft.</param>
-        /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        public ActionResult PublishDraft(int id)
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to publish.</param>
+        /// <returns>A modal view for confirming the publication of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
+        [HttpGet]
+        public PartialViewResult PublishDraftModal(int id)
         {
             var documentPublishing = GetRepository<Document>().Get(id);
+
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
+            documentPermissionService.RequiresDocumentPermissionFromProperty(
+                documentPublishing,
+                document => document.PublishRejectPermission);
+
+            var viewModel = new PublishDraftViewModel(documentPublishing);
+            return PartialView("PublishDraftModal/PublishDraftModal", viewModel);
+        }
+
+        /// <summary>
+        /// Process a request to publish a draft <see cref="Revision"/> for a <see cref="IDocument"/>.
+        /// </summary>
+        /// <param name="documentId">The Id of the <see cref="IDocument"/> to publish a draft <see cref="Revision"/> for.</param>
+        /// <returns>Success or error result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult PublishDraftForDocument(int documentId)
+        {
+            var documentPublishing = GetRepository<Document>().Get(documentId);
 
             var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
             documentPermissionService.RequiresDocumentPermissionFromProperty(
@@ -866,8 +887,7 @@ namespace Nato.Cms.App.Web.Controllers
             var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
             notificationService.NotifyDraftPublish(documentPublishing);
 
-            TempData["PublishSuccess"] = true;
-            return RedirectToAction("Document", new { id });
+            return PartialView("PublishDraftModal/PublishDraftModalSuccess");
         }
 
         /// <summary>
@@ -1261,7 +1281,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
         /// </summary>
         /// <param name="model">The view model to populate.</param>
-        /// <param name="group">The group to use to populate multi link properties.</param>
+        /// <param name="group">The group to use to populate Multi Document properties.</param>
         private void PopulateNewMultiLinkCommentViewModelFields(
             NewMultiLinkCommentViewModel model,
             ChangeProposalGroupBase group)

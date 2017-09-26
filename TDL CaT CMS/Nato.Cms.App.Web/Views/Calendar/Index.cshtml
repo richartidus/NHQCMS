@@ -2,38 +2,70 @@
 @{
     ViewBag.Title = "NHQC3S Calendar";
 }
+
 <div class="row-fluid clearfix">
     <h2 class="inline-block">@ViewBag.Title</h2>
 
     @if (Model.IsNato)
     {
-        <div class="pull-right">
-            <table class="table table-bordered" style="width: auto;">
-                <tr>
-                    <td>Key:</td>
-                    <td style="background-color: #99e599;">Meeting</td>
-                    <td style="background-color: #ffad33;">TDY</td>
-                    <td style="background-color: #87cefa;">Leave</td>
-                    <td style="background-color: #ff7c7c;">Sick</td>
-                </tr>
-            </table>
+        <div class="pull-right key-container">
+            <label>Key:</label>
+            <div class="btn-group">
+                <span class="btn btn-calendar-leave">Leave</span>
+                <span class="btn btn-calendar-sick">Sick</span>
+                <span class="btn btn-calendar-tdy">TDY</span>
+                <span class="btn btn-calendar-meeting">Meeting</span>
+            </div>
         </div>
     }
+    
+    <div class="pull-right filter-container">
+        @* Select is hidden because it is replaced by bootstrap-multiselect in JS. *@
+        <label for="filter-select">Events to show:</label>
+        <select id="filter-select" multiple="multiple" style="display: none;">
+            @if (Model.IsNato)
+            {
+                <optgroup label="NATO" class="events-nato">
+                    <option value="-1" selected="selected">Leave</option>
+                    <option value="-2" selected="selected">Sick</option>
+                    <option value="-3" selected="selected">TDY</option>
+                </optgroup>
+            }
 
-    <div class="pull-right">
-        <span id="processing" style="font-size: 16px" class="text-center"></span>
+            <optgroup label="My Groups" class="events-group-my">
+                @foreach (var myGroup in Model.FilterGroups.Where(group => group.Selected))
+                {
+                    <option value="@myGroup.Value" selected="selected">@myGroup.Text</option>
+                }
+            </optgroup>
+
+            <optgroup label="Other Groups" class="events-group-other">
+                @foreach (var otherGroup in Model.FilterGroups.Where(group => group.Selected == false))
+                {
+                    <option value="@otherGroup.Value">@otherGroup.Text</option>
+                }
+            </optgroup>
+        </select>
+    </div>
+
+    <div class="pull-right processing-container">
+        <span id="processing" class="text-center calendar-processing"></span>
     </div>
 </div>
 
-<div id="calendar"></div>
+<div class="calendar-container">
+    <div id="calendar"></div>
+</div>
 
 @section styles{
     @Styles.Render("~/bundles/CalendarStyles")
+    @Styles.Render("~/Content/bootstrap-multiselect")
 }
 
 @section scripts {
     @Scripts.Render("~/bundles/DataTables-Generic")
     @Scripts.Render("~/bundles/Calendar")
+    @Scripts.Render("~/bundles/bootstrap-multiselect")
 
     <script>
         /// <field name="natoCalendar" type="Object">The calendar for showing events.</field>
@@ -47,10 +79,40 @@
                     newEventClickCallback: newEventModal,
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
                     isNato: '@Model.IsNato'
-                });
+            });
+
+            // Initialise group filtering.
+            initaliseFilterDropdown();
+            filterChange();
 
             bindEventHandlers();
         });
+
+        function initaliseFilterDropdown() {
+            /// <summary>Initialises the Filter Group multiselect drop-down.</summary>
+
+            $("#filter-select").multiselect({
+                includeSelectAllOption: true,
+                dropRight: true, // Drop right because button will be right-aligned
+                enableClickableOptGroups: true,
+                onChange: filterChange,
+                maxHeight: 400
+            });
+        }
+
+        function filterChange() {
+            /// <summary>Handler for when the selected filters are changed.</summary>
+
+            var checkedValues = $('#filter-select').val();
+
+            // If any filters are selected, cast their values to integers.
+            var checkedValuesAsInt = {};
+            if (checkedValues !== null && checkedValues !== undefined) {
+                checkedValuesAsInt = checkedValues.map(function (x) { return parseInt(x); });
+            }
+
+            natoCalendar.setFilterIds(checkedValuesAsInt);
+        }
 
         function newEventModal() {
             /// <summary>Show the New Event modal.</summary>

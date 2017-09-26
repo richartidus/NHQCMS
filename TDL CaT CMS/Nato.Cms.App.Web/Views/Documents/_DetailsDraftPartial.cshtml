@@ -105,15 +105,18 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
-            @Html.ActionLink("Publish", "PublishDraft", new { id = Model.DocumentId }, new { id = "PublishButton", @class = "btn btn-default", data_publishing_text = "Publishing..." })
+            @Ajax.ModalLink(
+                "Publish",
+                "Publish",
+                "PublishDraftModal",
+                "Documents",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-default"},
+                AjaxModalSize.Medium)
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
         {
             @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-        }
-        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
-        {
-            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Reject))
         {
@@ -137,17 +140,21 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Delete))
         {
             @Ajax.ModalLink(
-           "Delete Draft",
-           "Delete Draft",
-           "DeleteDraftModal",
-           "Documents",
-           new { id = Model.DocumentId },
-           new { @class = "btn btn-default", id = "deleteDraft" },
-           AjaxModalSize.Medium)
+                "Delete Draft",
+                "Delete Draft",
+                "DeleteDraftModal",
+                "Documents",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-default"},
+                AjaxModalSize.Medium)
         }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
+        {
+            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
         {

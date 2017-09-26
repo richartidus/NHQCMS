@@ -1,11 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Models;
-using System.Collections.Generic;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration</param>
         /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
+        public ICollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             _changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
             _changeReason = changeReason;
@@ -147,7 +147,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="documentCollaboration">Containing the Collaborators for a Revision</param>
         /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        public CollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
+        public ICollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
         {
             _documentCollaboration = documentCollaboration;
             CheckDocumentCollaboration();
@@ -159,7 +159,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="user">User who has the document checked out</param>
         /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        public CollaborationMailSender SetCheckedOutUser(User user)
+        public ICollaborationMailSender SetCheckedOutUser(User user)
         {
             if (user != null)
             {
@@ -174,7 +174,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="message">The message to send.</param>
         /// <returns>This object.</returns>
-        public CollaborationMailSender SetMessage(string message)
+        public ICollaborationMailSender SetMessage(string message)
         {
             if (message == null)
             {

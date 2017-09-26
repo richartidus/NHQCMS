@@ -1,5 +1,4 @@
-﻿@model int
-<div class="modal-body">
+﻿<div class="modal-body">
     <div class="alert alert-success" style="margin-bottom: 0;">
         <span class="glyphicon glyphicon-ok"></span> Draft revision has been deleted.
     </div>
@@ -11,7 +10,7 @@
 <script>
     $(function () {
         $("#ajaxModal").on('hidden.bs.modal', function () {
-            window.location.href = "@Url.Action("Index", "Group", new { id = Model })";
+            window.location.href = "@Url.Action("DraftSubmissions", "Submissions")";
         })
     })
 </script>

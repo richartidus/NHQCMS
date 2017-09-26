@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
     public sealed class CannotReviseDocumentException : Exception
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CannotReviseDocumentExceptionException"/> class.
+        /// Initializes a new instance of the <see cref="CannotReviseDocumentException"/> class.
         /// </summary>
         public CannotReviseDocumentException()
             : base()
@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CannotReviseDocumentExceptionException"/> class.
+        /// Initializes a new instance of the <see cref="CannotReviseDocumentException"/> class.
         /// </summary>
         /// <param name="message">The message.</param>
         public CannotReviseDocumentException(string message)
@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Models.Exceptions
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CannotReviseDocumentExceptionException"/> class.
+        /// Initializes a new instance of the <see cref="CannotReviseDocumentException"/> class.
         /// </summary>
         /// <param name="message">The message.</param>
         /// <param name="innerException">The inner exception.</param>

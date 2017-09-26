@@ -36,6 +36,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         public int Id { get; set; }
 
         /// <summary>
+        /// Gets or sets the Id of the group.
+        /// </summary>
+        [DataMember(Name = "groupId")]
+        public int? GroupId { get; set; }
+
+        /// <summary>
         /// Gets or sets the title of the Calendar Event.
         /// </summary>
         [DataMember(Name = "title")]
@@ -58,6 +64,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// </summary>
         [DataMember(Name = "eventScope")]
         public CalendarEventScope EventScope { get; set; }
+
+        /// <summary>
+        /// Gets or sets the value of the event type for the Calendar Event.
+        /// </summary>
+        [DataMember(Name = "eventType")]
+        public CalendarEventType EventType { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the event is an all day event.
@@ -90,8 +102,10 @@ namespace Nato.Cms.App.Web.Models.Calendar
         private void ConstructSelf(ICalendarEvent calendarEvent)
         {
             Id = calendarEvent.Id;
+            GroupId = calendarEvent.GroupId;
             Title = calendarEvent.Title;
             EventScope = calendarEvent.EventScope;
+            EventType = calendarEvent.EventType;
             StartTime = calendarEvent.StartTime;
 
             // A day is added in the case of all day events. See https://fullcalendar.io/docs/event_data/Event_Object/.

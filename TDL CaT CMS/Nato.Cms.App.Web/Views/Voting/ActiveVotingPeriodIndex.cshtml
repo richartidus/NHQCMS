@@ -73,7 +73,7 @@
         <div class="form-horizontal">
             @if (Model.Documents != null)
             {
-                <table class="table table-bordered">
+                <table id="voting-table" class="table table-bordered">
                     <thead>
                     <tr>
                         <th>CP Number</th>
@@ -186,6 +186,11 @@
         </div>
     }
 </div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Basic")
+}
+
 <script type="text/javascript">
     // Read a page's GET URL variables and return them as an associative array.
     function getUrlVars() {
@@ -214,7 +219,19 @@
         if (queryTail.success) {
             $('#votingWasSuccessful').show();
         };
-    });
-</script>
 
-@Scripts.Render("~/bundles/DataTables-Generic")
+        SetupDataTable();
+    });
+
+    function SetupDataTable() {
+        ///<summary>Setup the data tables for the voting cast.</summary>
+
+        $("#voting-table").dataTable({
+            paging: false,
+            searching: false,
+            columnDefs: [
+                { "targets": "dt-no-sort", "orderable": false }
+            ]
+        });
+    }
+</script>

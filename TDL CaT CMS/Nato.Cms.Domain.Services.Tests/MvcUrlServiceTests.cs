@@ -18,13 +18,13 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void GetAbsouluteUrl_SpacesAreEscaped_SpacesReplacedWithPercent20()
         {
+            var rootUrl = "https://customers.borwell.com/nato/CMS App Web/";
+
             var urlHelperMock = new Mock<UrlHelper>();
-            urlHelperMock.Setup(url => url.Action("Open", "Notification", It.IsAny<object>(), "https"))
-                .Returns("https://customers.borwell.com/nato/CMS App Web/Notification/Open/64");
+            urlHelperMock.Setup(url => url.Action("Open", "Notification", It.IsAny<object>()))
+                .Returns($"{rootUrl}Notification/Open/64");
 
-            var requestUri = new Uri("https://customers.borwell.com/nato/CMS App Web/");
-
-            var mvcUrlService = new MvcUrlService(urlHelperMock.Object, requestUri);
+            var mvcUrlService = new MvcUrlService(new Uri(rootUrl), urlHelperMock.Object);
             var absoluteUrl = mvcUrlService.GetAbsoluteUrl("Notification", "Open");
 
             Assert.IsFalse(absoluteUrl.Contains(" "));

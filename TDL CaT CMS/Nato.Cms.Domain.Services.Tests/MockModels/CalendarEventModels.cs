@@ -1,5 +1,6 @@
 ﻿using System;
 using Moq;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
 namespace Nato.Cms.Domain.Services.Tests.MockModels
@@ -17,7 +18,8 @@ namespace Nato.Cms.Domain.Services.Tests.MockModels
         public static Mock<ICalendarEvent> GetMockValidCalendarEvent(int id = 1)
         {
             var calendarEvent = new Mock<ICalendarEvent>();
-            calendarEvent.Setup(mockEVent => mockEVent.Id).Returns(id);
+            calendarEvent.Setup(mockEvent => mockEvent.Id).Returns(id);
+            calendarEvent.Setup(mockEvent => mockEvent.GroupId).Returns(GroupModels.GetValidGroup().Id);
             calendarEvent.Setup(mockEvent => mockEvent.Title).Returns("Example Calendar Event");
             calendarEvent.Setup(mockEvent => mockEvent.Description).Returns("Calendar Event Description");
             calendarEvent.Setup(mockEvent => mockEvent.EventType).Returns(CalendarEventType.Leave);

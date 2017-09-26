@@ -75,6 +75,15 @@
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Hangfire.Core, Version=1.6.14.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.Core.1.6.14\lib\net45\Hangfire.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.Ninject, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.Ninject.1.2.0\lib\net45\Hangfire.Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="Hangfire.SqlServer, Version=1.6.14.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.SqlServer.1.6.14\lib\net45\Hangfire.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
       <Private>True</Private>
@@ -95,6 +104,12 @@
     <Reference Include="Microsoft.Online.SharePoint.Client.Tenant, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.SharePoint2013.CSOM.15.0.4711.1000\lib\net45\Microsoft.Online.SharePoint.Client.Tenant.dll</HintPath>
       <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.3.1.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.1.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.SharePoint.Client, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.SharePoint2013.CSOM.15.0.4711.1000\lib\net45\Microsoft.SharePoint.Client.dll</HintPath>
@@ -153,6 +168,9 @@
     <Reference Include="NLog.Web, Version=0.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <HintPath>..\packages\NLog.Web.4.2.1\lib\net35\NLog.Web.dll</HintPath>
       <Private>True</Private>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
     </Reference>
     <Reference Include="RazorGenerator.Mvc, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
       <HintPath>..\packages\RazorGenerator.Mvc.2.4.7\lib\net40\RazorGenerator.Mvc.dll</HintPath>
@@ -232,8 +250,10 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="App_Start\ApplicationPreload.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\HangfireBootstrapper.cs" />
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -275,7 +295,9 @@
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireSuperUserHangfireFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
+    <Compile Include="Filters\GroupResolver\RevisionVotingPeriodLinkResolver.cs" />
     <Compile Include="Filters\GroupResolver\AgendaResolver.cs" />
     <Compile Include="Filters\GroupResolver\RecordActionCommentResolver.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
@@ -304,6 +326,8 @@
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
+    <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
+    <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
@@ -322,6 +346,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
@@ -555,18 +580,14 @@
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
-    <Compile Include="Ninject\CalendarHandlerResolver.cs" />
-    <Compile Include="Ninject\NinjectBindings.cs" />
-    <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
-    <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\GroupLogoServiceDependencyResolver.cs" />
+    <Compile Include="Ninject\ImsHeaderLogoFileServiceDependencyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
-    <Compile Include="Ninject\CalendarServiceResolver.cs" />
-    <Compile Include="Ninject\MissingFileServiceDependancyResolver.cs" />
-    <Compile Include="Ninject\UserServiceResolver.cs" />
-    <Compile Include="Ninject\SharePointRevisionServiceDependancyResolver.cs" />
-    <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\SimpleDependencyResolvers.cs" />
+    <Compile Include="Ninject\SharePointDependencyResolvers.cs" />
+    <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
@@ -594,6 +615,11 @@
     <Content Include="Views\DocumentReview\_RetractReviewModal.cshtml" />
     <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModal.cshtml" />
     <Content Include="Views\Documents\DeleteDraftModal\DeleteDraftModalSuccess.cshtml" />
+    <Content Include="Views\Documents\PublishDraftModal\PublishDraftModal.cshtml" />
+    <Content Include="Views\Documents\PublishDraftModal\PublishDraftModalSuccess.cshtml" />
+    <Content Include="Views\SharePointExplorer\DeleteFile.cshtml" />
+    <None Include="AlwaysRunAppPool.ps1" />
+    <None Include="package.json" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -995,6 +1021,7 @@
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
+    <Compile Include="App_Start\HangfireDashboardStartup.cs" />
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
@@ -1146,9 +1173,8 @@
     <Compile Include="Models\RespondActionItemViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
-    <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
-    <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
+    <Compile Include="Ninject\MailHandlerDependencyResolver.cs" />
     <Compile Include="Models\RecordSectionHeaderViewModel.cs" />
     <Compile Include="Models\ReportViewModel.cs" />
     <Compile Include="Models\SaveResultViewModel.cs" />
@@ -1167,7 +1193,6 @@
     <Compile Include="Models\Groups\Participants\ParticipantsUserViewModel.cs" />
     <Compile Include="Models\Users\UserRowViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModel.cs" />
-    <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
     <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
     <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
@@ -1217,7 +1242,6 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsInfoViewModel.cs" />
-    <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewConfigurationFactories\MeetingDocumentAssociationPartialViewFactory.cs" />
     <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
@@ -1694,7 +1718,6 @@
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
-    <Content Include="Views\Shared\DisplayTemplates\_VotingResultsTablePartial.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
     <Content Include="Views\Shared\ErrorAlert.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
@@ -1742,6 +1765,7 @@
     <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
     <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
     <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
+    <Content Include="node_modules\**" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

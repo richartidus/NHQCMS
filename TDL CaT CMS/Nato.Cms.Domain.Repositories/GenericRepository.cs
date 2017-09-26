@@ -31,14 +31,7 @@ namespace Nato.Cms.Domain.Repositories
         private bool m_disposed = false;
 
         /// <summary>
-        /// For unit testing
-        /// </summary>
-        protected GenericRepository()
-        {
-        }
-
-        /// <summary>
-        /// Context to be used by the repository
+        /// Initializes a new instance of the <see cref="GenericRepository{TEntity}"/> class.
         /// </summary>
         /// <param name="dbContext">Context that this repository will use to access the database</param>
         public GenericRepository(CmsDbContext dbContext)
@@ -48,12 +41,41 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="GenericRepository{TEntity}"/> class.
+        /// </summary>
+        /// <remarks>For unit testing.</remarks>
+        protected GenericRepository()
+        {
+        }
+
+        /// <summary>
         /// Gets the underlying <see cref="IQueryable{TEntity}"/> that the repository uses.
         /// </summary>
+        /// <param name="includeArchived">Whether to include archived entities or not.</param>
         /// <returns>The underlying <see cref="IQueryable{TEntity}"/> that the repository uses.</returns>
-        public virtual IQueryable<TEntity> UnderlyingDbSet()
+        public virtual IQueryable<TEntity> UnderlyingDbSet(bool includeArchived = false)
         {
-            return entities;
+            var underlyingDbSet = entities as IQueryable<TEntity>;
+
+            // Filter out archived if not including them.
+            if (includeArchived == false)
+            {
+                underlyingDbSet = underlyingDbSet.Where(entity => entity.Archived == false);
+            }
+
+            return underlyingDbSet;
+        }
+
+        /// <summary>
+        /// Helper to load a collection property.
+        /// </summary>
+        /// <param name="entity">The entity to load.</param>
+        /// <param name="navigationProperty">The collection property to load.</param>
+        /// <typeparam name="TElement">The collection property type.</typeparam>
+        public virtual void LoadCollection<TElement>(TEntity entity, Expression<Func<TEntity, ICollection<TElement>>> navigationProperty)
+            where TElement : class
+        {
+            context.Entry(entity).Collection(navigationProperty).Load();
         }
 
         /// <summary>
@@ -229,6 +251,38 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
+        /// Archives the supplied entity
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="archive">True to archive the entity, false to unarchive.</param>
+        public virtual void Archive(TEntity entity, bool archive = true)
+        {
+            entity.Archived = archive;
+            Save(entity);
+        }
+
+        /// <summary>
+        /// Carries our disposal of this object
+        /// </summary>
+        /// <param name="disposing">True when use called</param>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!m_disposed)
+            {
+                if (disposing)
+                {
+                    // managed resources
+                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call
+                    context.Dispose();
+                }
+
+                // unmanaged resources
+            }
+
+            m_disposed = true;
+        }
+
+        /// <summary>
         /// Ensures an entity has been retrieved from the database
         /// </summary>
         /// <param name="id"></param>
@@ -262,38 +316,6 @@ namespace Nato.Cms.Domain.Repositories
         {
             entities.Add(newEntity);
             context.SaveChanges();
-        }
-
-        /// <summary>
-        /// Archives the supplied entity
-        /// </summary>
-        /// <param name="entity"></param>
-        /// <param name="archive">True to archive the entity, false to unarchive.</param>
-        public virtual void Archive(TEntity entity, bool archive = true)
-        {
-            entity.Archived = archive;
-            Save(entity);
-        }
-
-        /// <summary>
-        /// Carries our disposal of this object
-        /// </summary>
-        /// <param name="disposing">True when use called</param>
-        protected virtual void Dispose(bool disposing)
-        {
-            if (!m_disposed)
-            {
-                if (disposing)
-                {
-                    // managed resources
-                    // TODO: review the disposal of this context.  This context is passed to the repository and so shouldn't being disposing by it. Check there is no negative consequences to removing the call
-                    context.Dispose();
-                }
-
-                // unmanaged resources
-            }
-
-            m_disposed = true;
         }
     }
 }

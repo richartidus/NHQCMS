@@ -41,14 +41,14 @@
         public const string SubmissionDirectory = "3 Submissions";
 
         /// <summary>
-        /// Submissions - Single Link Change Proposals.
+        /// Submissions - Single Document Change Proposals.
         /// </summary>
-        public const string SubmissionDirectorySingleLinkChangeProposals = SubmissionDirectory + @"\01 Single Link (SL) DLCPs";
+        public const string SubmissionDirectorySingleLinkChangeProposals = SubmissionDirectory + @"\01 Single Document (SD) DLCPs";
 
         /// <summary>
-        /// Submissions - Multi Link Change Proposals.
+        /// Submissions - Multi Document Change Proposals.
         /// </summary>
-        public const string SubmissionDirectoryMultiLinkChangeProposals = SubmissionDirectory + @"\02 Multi Link (ML) DLCPs";
+        public const string SubmissionDirectoryMultiLinkChangeProposals = SubmissionDirectory + @"\02 Multi Document (MD) DLCPs";
 
         /// <summary>
         /// Submissions - Change Proposal Comment Sheets.
@@ -81,14 +81,14 @@
         public const string SubmissionDirectoryNoRevisions = SubmissionDirectory + @"\08 DLCPs without new Revisions";
 
         /// <summary>
-        /// Submissions - Change Proposals without new Revisions - Single Link Change Proposals.
+        /// Submissions - Change Proposals without new Revisions - Single Document Change Proposals.
         /// </summary>
-        public const string SubmissionDirectoryNoRevisionsSingleLink = SubmissionDirectoryNoRevisions + @"\01 Single Link(SL) DLCPs";
+        public const string SubmissionDirectoryNoRevisionsSingleLink = SubmissionDirectoryNoRevisions + @"\01 Single Document(SD) DLCPs";
 
         /// <summary>
-        /// Submissions - Change Proposals without new Revisions - Multi Link Change Proposals.
+        /// Submissions - Change Proposals without new Revisions - Multi Document Change Proposals.
         /// </summary>
-        public const string SubmissionDirectoryNoRevisionsMultiLink = SubmissionDirectoryNoRevisions + @"\02 Multi Link(ML) DLCPs";
+        public const string SubmissionDirectoryNoRevisionsMultiLink = SubmissionDirectoryNoRevisions + @"\02 Multi Document(MD) DLCPs";
 
         /// <summary>
         /// Submissions - Previous Meeting Comment Sheets.

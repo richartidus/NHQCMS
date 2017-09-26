@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
         public int ConfigurationItemId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Multi-Link document Id.
+        /// Gets or sets the Multi Document Id.
         /// </summary>
         public int? MultiLinkId { get; set; }
     }

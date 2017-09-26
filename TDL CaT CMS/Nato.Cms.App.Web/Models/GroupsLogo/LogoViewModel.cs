@@ -12,11 +12,6 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
     public class LogoViewModel
     {
         /// <summary>
-        /// The maximum length a file name can be
-        /// </summary>
-        private const uint m_maximumFileNameLength = 100;
-
-        /// <summary>
         /// List of file types that are allowed to be returned from the view
         /// </summary>
         internal Dictionary<string, string> m_listOfAcceptableFileTypes = new Dictionary<string, string>
@@ -26,6 +21,11 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
             { "image/pjpeg", ".jpeg" },
             { "image/png", ".png" }
         };
+
+        /// <summary>
+        /// The maximum length a file name can be
+        /// </summary>
+        private const uint m_maximumFileNameLength = 100;
 
         /// <summary>
         /// 2 Megabyte is 2097152 Bytes

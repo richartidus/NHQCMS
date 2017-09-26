@@ -327,6 +327,8 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
+                viewModel.CurrentUser = currentUser;
+
                 if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
                 {
                     viewModel.IsCurrentUser = true;
@@ -995,7 +997,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets a list of pending accounts that the passed super user can activate.
         /// </summary>
-        /// <param name="currentUser">The supper user who can activate the requests.</param>
+        /// <param name="currentUser">The super user who can activate the requests.</param>
         /// <returns>List of accounts that are pending activation.</returns>
         private List<Account> GetPendingSuperUserActivations(User currentUser)
         {

@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models
     public class ChangeProposalSearchHitViewModel : DocumentSearchBaseViewModel
     {
         /// <summary>
-        /// The change proposal number, looks similar to: SL-033-5501-ACO-M02.
+        /// The change proposal number, looks similar to: SD-033-5501-ACO-M02.
         /// </summary>
         [DisplayName("Change Proposal number")]
         public string ChangeProposalNumber { get; set; }

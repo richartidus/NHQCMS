@@ -29,11 +29,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Opportunity for inheritors to add additional properties common to that IMS document type
-        /// </summary>
-        protected abstract void AddAdditionalConcretePropertiesToViewModel();
-
-        /// <summary>
         /// Adds AC322 view model specific data to the view model
         /// </summary>
         public override void AddConcretePropertiesToViewModel()
@@ -81,5 +76,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             return m_imsDocument.DocumentNumber;
         }
+
+        /// <summary>
+        /// Opportunity for inheritors to add additional properties common to that IMS document type
+        /// </summary>
+        protected abstract void AddAdditionalConcretePropertiesToViewModel();
     }
 }

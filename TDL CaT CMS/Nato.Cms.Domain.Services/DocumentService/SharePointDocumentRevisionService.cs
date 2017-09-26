@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
@@ -86,12 +87,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Delete the provided draft <see cref="Revision"/>.
+        /// Deletes the draft <see cref="Revision"/> (and <see cref="Document"/> if only drafts exist).
         /// </summary>
         /// <param name="revision">The draft <see cref="Revision"/> that is to be deleted.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <exception cref="ModelInvalidException">Exception thrown if the <see cref="Revision"/> is not in a valid state.</exception>
-        public void DeleteDraft(Revision revision, User userPerformingAction)
+        public void DraftDelete(Revision revision, User userPerformingAction)
         {
             // Make sure the revision is in the draft state.
             if (revision.Status != RevisionStatus.Draft)
@@ -110,7 +111,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    var hasOnlyRevisions = revision.Document.OnlyContainsDrafts;
+                    var hasOnlyDraftRevision = revision.Document.OnlyContainsDrafts;
+
+                    // Remove any associated collaborations from the database.
+                    DeleteAssociatedCollaborations(revision);
 
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
@@ -119,12 +123,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     }
 
                     // Delete the draft revision from the database.
+                    var revisionDocumentId = revision.Document.Id;
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
-                    // If we only have revision, delete the document as well.
-                    if (hasOnlyRevisions)
+                    // If we only have a draft revision...
+                    if (hasOnlyDraftRevision)
                     {
-                        _unitOfWork.GetRepository<Document>().Delete(revision.Document.Id);
+                        // Delete any associated document attachments from the database.
+                        DeleteAssociatedAttachments(revisionDocumentId);
+
+                        // Delete the document.
+                        _unitOfWork.GetRepository<Document>().Delete(revisionDocumentId);
                     }
 
                     // If we have a draft file, delete it from the SharePoint.
@@ -386,7 +395,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             // Fetch the revision draft stream.
             var fileStream = DraftFileStream(revision, userPerformingAction);
+            DraftPublish(revision, userPerformingAction, fileStream);
+        }
 
+        /// <summary>
+        /// Publishes a draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to publish.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="fileStream">Stream to publish to SharePoint.</param>
+        /// <param name="syncMetadata">Whether to sync metadata within the file before publishing.</param>
+        public void DraftPublish(Revision revision, User userPerformingAction, Stream fileStream, bool syncMetadata = true)
+        {
             // Populate the revision published file.
             revision.PublishedFile = new File(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
 
@@ -404,9 +424,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
                 var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
-                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
-                var metadataSync = metadataSyncFactory.GetMetadataSync();
-                metadataSync.Sync();
+
+                if (syncMetadata)
+                {
+                    var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                    var metadataSync = metadataSyncFactory.GetMetadataSync();
+                    metadataSync.Sync();
+                }
+
                 sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException)
@@ -493,6 +518,55 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Update SharePoint file name.
             _sharePointFileHandler.UpdateName(sharePointFile, revision.DraftFile.FullFileName);
+        }
+
+        /// <summary>
+        /// Moves a draft revision from one meeting to another.
+        /// </summary>
+        /// <param name="draftRevision">Revision to move.</param>
+        /// <param name="targetMeeting">Meeting to move draft revision to.</param>
+        /// <param name="userPerformingAction">User performing the move.</param>
+        public void MoveDraftRevisionToMeeting(Revision draftRevision, Meeting targetMeeting, User userPerformingAction)
+        {
+            // Does the draft file exist?
+            if (draftRevision.DraftFile != null && DraftExists(draftRevision))
+            {
+                // Get draft file to mirgate and ensure file is not checked out (cannot move files that are checked out).
+                var sharePointDraftFile = GetDraftFileDetails(draftRevision);
+                if (sharePointDraftFile.CheckOutType != CheckOutType.None)
+                {
+                    _sharePointFileHandler.CheckOutDiscard(sharePointDraftFile);
+                }
+
+                // Update the meeting and filename associated with the draft within the CMS database.
+                draftRevision.Meeting = targetMeeting;
+                draftRevision.DraftFile.Name = draftRevision.DocumentNumberForRevision;
+
+                // Get the document owner web where the revision draft file will be located.
+                var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
+
+                // Ensure draft list exists to move the file to.
+                _sharePointWebService.GetDraftRevisionList(draftRevision);
+
+                // Generate the revision draft file URL.
+                var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
+                var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
+                var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
+
+                // Move the file in SharePoint.
+                _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
+                _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
+
+                // Ensure the metadata within the file itself is up-to-date.
+                DraftCheckOut(draftRevision, draftRevision.DraftFile.Author);
+                var fileStream = DraftFileStream(draftRevision, draftRevision.DraftFile.Author);
+                DraftCheckIn(draftRevision, fileStream, draftRevision.DraftFile.Type, userPerformingAction, "Updated Metadata", true);
+            }
+            else
+            {
+                // Still update the meeting within the CMS database.
+                draftRevision.Meeting = targetMeeting;
+            }
         }
 
         /// <summary>
@@ -699,7 +773,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ensures the correct <see cref="DocumentContentType"/> is set on the SharePoint file.
+        /// Ensures the correct <see cref="DocumentRevisionContentTypeIds"/> is set on the SharePoint file.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <param name="file">The <see cref="SharePointFile"/> to update.</param>
@@ -803,6 +877,67 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 // We've timed out! Log this but continue without PDF as a published file.
                 _logger.Error($"PDF conversion timed out for revision ID: {revision.Id}.");
+            }
+        }
+
+        /// <summary>
+        /// Deletes any associated <see cref="DocumentCollaboration"/>s of a <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to delete associated <see cref="DocumentCollaboration"/>s from.</param>
+        private void DeleteAssociatedCollaborations(Revision revision)
+        {
+            foreach (var collaboration in revision.Collaborations.ToList())
+            {
+                // Remove any associated collaborators.
+                foreach (var collaborator in collaboration.Collaborators.ToList())
+                {
+                    _unitOfWork.GetRepository<Collaborator>().Delete(collaborator.Id);
+                }
+
+                // Remove any collaborator messages.
+                foreach (var collaborationMessage in collaboration.CollaborationMessages.ToList())
+                {
+                    _unitOfWork.GetRepository<CollaborationMessage>().Delete(collaborationMessage.Id);
+                }
+
+                _unitOfWork.GetRepository<DocumentCollaboration>().Delete(collaboration.Id);
+            }
+        }
+
+        /// <summary>
+        /// Deletes any associated attachments of a <see cref="Document"/>.
+        /// </summary>
+        /// <param name="documentId">The <see cref="Document"/> to delete associated attachments from.</param>
+        private void DeleteAssociatedAttachments(int documentId)
+        {
+            // Delete any references.
+            var documentReferences = _unitOfWork.GetRepository<Ac322DocumentReference>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentReference in documentReferences)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentReference>().Delete(documentReference.Id);
+            }
+
+            // Delete any annexes.
+            var documentAnnexes = _unitOfWork.GetRepository<Ac322DocumentAnnex>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentAnnex in documentAnnexes)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentAnnex>().Delete(documentAnnex.Id);
+            }
+
+            // Delete any enclosures.
+            var documentEnclosures = _unitOfWork.GetRepository<Ac322DocumentEnclosure>()
+                                        .UnderlyingDbSet()
+                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .ToList();
+            foreach (var documentEnclosure in documentEnclosures)
+            {
+                _unitOfWork.GetRepository<Ac322DocumentEnclosure>().Delete(documentEnclosure.Id);
             }
         }
     }

@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private ImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Factory that will build a view model for the Create AC/322 extension view.
+        /// Initializes a new instance of the <see cref="NewAc322ExtensionViewModelFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">The unit of work the factory will use</param>
         /// <param name="currentUser">The user attempting to view the create extension view page</param>

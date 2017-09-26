@@ -1,9 +1,8 @@
 ﻿using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -13,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewPaperViewModelFactory : NewDocumentViewModelFactoryBase<NewPaperViewModel>
     {
         /// <summary>
-        /// Factory that builds a new capability team paper document view model
+        /// Initializes a new instance of the <see cref="NewPaperViewModelFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>

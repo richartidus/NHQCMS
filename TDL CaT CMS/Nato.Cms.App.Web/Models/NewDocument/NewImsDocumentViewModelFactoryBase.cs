@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private T m_viewModelBeingBuilt;
 
         /// <summary>
-        /// Factory that builds a new Ims document view model
+        /// Initializes a new instance of the <see cref="NewImsDocumentViewModelFactoryBase{T}"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>

@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
 using Ninject;
 
@@ -53,10 +54,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 // Fetch the collaboration and determine whether the current user is involved.
                 var collaboration = unitOfWork.GetRepository<DocumentCollaboration>().Get(collaborationIdToResolve);
-                var isCollaborator = collaboration.Collaborators.Any(collaborator => collaborator.User.Id == currentUser.Id);
-                var isOriginator = collaboration.OriginatorUser.Id == currentUser.Id;
-
-                if (isCollaborator == false && isOriginator == false)
+                var revisionPermissionService = new RevisionPermissionService(collaboration.Revision, currentUser);
+                if (revisionPermissionService.UserIsActiveCollaborator() == false)
                 {
                     var errorAlert = new ErrorAlertView
                     {

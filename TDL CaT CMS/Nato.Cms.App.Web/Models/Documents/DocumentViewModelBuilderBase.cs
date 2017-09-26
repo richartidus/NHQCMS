@@ -109,6 +109,18 @@ namespace Nato.Cms.App.Web.Models.Documents
             return ViewModel;
         }
 
+        /// <summary>
+        /// Constructs the view model
+        /// </summary>
+        public abstract DocumentViewModel ConstructViewModel();
+
+        /// <summary>
+        /// Add properties specific to implementation of the view model
+        /// </summary>
+        public abstract void AddConcretePropertiesToViewModel();
+
+        public abstract string GetDocumentNumber();
+
         private void AddGenericPropertiesToViewModel()
         {
             ViewModel.Id = Document.Id;
@@ -189,7 +201,12 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (_documentPermissionService.CanDeleteDraft(Document) && !SharePointDraftIsCheckedOut())
             {
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
+                // Hide delete draft if under active collaboration.
+                var draftRevision = Document.GetUnpublishedRevision();
+                if (draftRevision.Status != RevisionStatus.UnderCollaboration)
+                {
+                    buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
+                }
             }
 
             return buttonsToShow;
@@ -569,17 +586,5 @@ namespace Nato.Cms.App.Web.Models.Documents
                 .Select(revision => new RevisionViewModel(revision))
                 .OrderByDescending(revision => revision.RevisionNumber);
         }
-
-        /// <summary>
-        /// Constructs the view model
-        /// </summary>
-        public abstract DocumentViewModel ConstructViewModel();
-
-        /// <summary>
-        /// Add properties specific to implementation of the view model
-        /// </summary>
-        public abstract void AddConcretePropertiesToViewModel();
-
-        public abstract string GetDocumentNumber();
     }
 }

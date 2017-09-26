@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         : SearchControllerBase<ChangeProposalSearchViewModel, ChangeProposalSearchHitViewModel, ChangeProposal>
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ProposalSearchController"/> class.
         /// </summary>
         /// <param name="logger"></param>
         /// <param name="unitOfWork"></param>
@@ -41,16 +41,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Code executed before any public actions (in base class) to check permissions.
-        /// </summary>
-        /// <param name="groupId">The database ID of the group the search is for.</param>
-        protected override void PermissionCheck(int groupId)
-        {
-            var group = GetRepository<Group>().Get(groupId);
-            RequireCurrentUserHasGroupPermission(group, Permission.ChangeProposalSearch);
-        }
-
-        /// <summary>
         /// Returns editions for matching id
         /// </summary>
         /// <param name="id"></param>
@@ -66,6 +56,16 @@ namespace Nato.Cms.App.Web.Controllers
             var dropDownData = editions.Select(ed => new { ed.Id, ed.Name });
 
             return Json(dropDownData, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Code executed before any public actions (in base class) to check permissions.
+        /// </summary>
+        /// <param name="groupId">The database ID of the group the search is for.</param>
+        protected override void PermissionCheck(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            RequireCurrentUserHasGroupPermission(group, Permission.ChangeProposalSearch);
         }
 
         protected override void PopulateConcreteViewModelSpecificProperties()
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void AddConcreteSpecificationsToBuilder(
             SpecificationBuilder<ChangeProposal> specificationBuilder)
         {
-            // TODO Determine which are SL, ML or CO proposals
+            // TODO Determine which are SD, MD or CO proposals
             if (ViewModel.IncludeSingleDocuments == false)
             {
                 specificationBuilder.AddAnd(cp => cp.ChangeProposalGroup != null);
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(
                     cp =>
-                        cp.Number == ViewModel.ChangeProposalNumber ||
+                        cp.SequenceNumber == ViewModel.ChangeProposalNumber ||
                         cp.ChangeProposalGroup.Number == ViewModel.ChangeProposalNumber);
             }
 
@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
                 cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.GetType().ToString() : string.Empty)
                 .ThenByDescending(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.Number : 0)
                 .ThenBy(cp => cp.ConfigurationItem.CiOrder)
-                .ThenByDescending(cp => cp.Number);
+                .ThenByDescending(cp => cp.SequenceNumber);
         }
 
         /// <summary>

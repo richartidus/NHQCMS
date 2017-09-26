@@ -24,9 +24,9 @@ namespace Nato.Cms.App.Web.Models
         public int ChangeProposalSequenceNumber { get; set; }
 
         /// <summary>
-        /// Multi document group number that the change proposal belongs to
+        /// Multi Document group number that the change proposal belongs to
         /// </summary>
-        /// <remarks>Null if the CP is not part of a multi document group</remarks>
+        /// <remarks>Null if the CP is not part of a Multi Document group</remarks>
         public int? MultiDocumentNumber { get; set; }
 
         /// <summary>

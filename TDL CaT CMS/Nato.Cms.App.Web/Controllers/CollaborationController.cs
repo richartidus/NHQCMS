@@ -6,8 +6,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
@@ -31,7 +29,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document service the controller will use
         /// </summary>
-        private readonly CollaborationService _collaborationService;
+        private readonly ICollaborationService _collaborationService;
 
         /// <summary>
         /// Service to work with <see cref="User"/> entities.
@@ -45,17 +43,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="userService">Service to work with <see cref="User"/> entities.</param>
-        /// <param name="notificationService">Service to use for creating notifications.</param>
+        /// <param name="collaborationService">Service to use for working with collaborations.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             IUserService userService,
-            INotificationService notificationService)
+            ICollaborationService collaborationService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
-            _collaborationService = new CollaborationService(unitOfWork, new CollaborationMailSender(notificationService), logger);
+            _collaborationService = collaborationService;
             _userService = userService;
         }
 
@@ -136,51 +134,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Query method that determines if current user can perform collaboration on a document
-        /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
-        protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
-        {
-            return document.CanStartCollaborationOnDocument(GetCurrentUser());
-        }
-
-        /// <summary>
-        /// Requires that the current user can collaborate on a document.
-        /// </summary>
-        /// <param name="documentId">The database ID of the document to perform a collaboration action on.</param>
-        private void RequireUserCanStartCollaboration(int documentId)
-        {
-            var document = GetRepository<Document>().Get(documentId);
-
-            if (!CanCurrentUserStartCollaborationOnDocument(document))
-            {
-                throw new MissingPermissionException(
-                    "User does not have permission to start collaboration on the document.");
-            }
-        }
-
-        /// <summary>
-        /// Converts the provided collaborator view models into a corresponding collaborator domain object
-        /// </summary>
-        /// <param name="collaboratorViewModels"></param>
-        /// <returns></returns>
-        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(
-            IEnumerable<CollaboratorViewModel> collaboratorViewModels)
-        {
-            var collaborators = new List<Collaborator>();
-
-            foreach (var collaboratorViewModel in collaboratorViewModels)
-            {
-                var user = GetRepository<User>().Get(collaboratorViewModel.UserId);
-                var collaborator = new Collaborator(user, collaboratorViewModel.CollaborationRight);
-                collaborators.Add(collaborator);
-            }
-
-            return collaborators;
-        }
-
-        /// <summary>
         /// Search list of users for names matching search text
         /// Filters out users who would not be able to work on the document due to releasability clauses
         /// </summary>
@@ -210,106 +163,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a list of user who have the right accessibility access.
-        /// Will also filter out users who are from the same participating entity who have access to the group already
-        /// </summary>
-        /// <param name="revision">The revision to retrieve eligible users for.</param>
-        /// <param name="searchText">The search text to find collaborators for.</param>
-        /// <returns>Lists of users who have the right accessibility access.</returns>
-        private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
-        {
-            var eligibleUsers = default(IEnumerable<User>);
-
-            if (revision.Document is CapabilityTeamDocument)
-            {
-                eligibleUsers = GetEligibleUsersForCapabilityTeamDocument(revision, searchText);
-            }
-            else if (revision.Document is ImsDocument)
-            {
-                eligibleUsers = GetEligibleUsersForImsDocument(revision, searchText);
-            }
-            else if (revision.Document is GeneralDocument)
-            {
-                eligibleUsers = GetEligibleUsersForGeneralDocument(revision, searchText);
-            }
-            else
-            {
-                throw new NotImplementedException(
-                    string.Format("Cannot get eligible users for document type {0}.", revision.Document.GetType()));
-            }
-
-            return eligibleUsers;
-        }
-
-        /// <summary>
-        /// Returns a list of user who have the right accessibility access for a capability team document.
-        /// Will also filter out users who are from the same participating entity who have access to the group already
-        /// </summary>
-        /// <param name="revision">The revision to get users for.</param>
-        /// <param name="searchText">The search term to use when finding users.</param>
-        /// <returns>List of matching users.</returns>
-        private IEnumerable<User> GetEligibleUsersForCapabilityTeamDocument(Revision revision, string searchText)
-        {
-            // Get users whose name matches the search text.
-            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
-
-            // Filter out users whose nations community prevents them from seeing the document based on releasability.
-            eligibleUsers = eligibleUsers.Where(user =>
-                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                revision.Releasability.Nations.Contains(user.Nationality));
-
-            // Filter out users who would already be able to collaborate (they are from same nation and in the group).
-            return eligibleUsers.Where(user =>
-                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
-                || user.Accounts.Count(account => account.Group.Id == revision.Meeting.Group.Id) == 0);
-        }
-
-        /// <summary>
-        /// Returns a list of user who have the right accessibility access for a <see cref="GeneralDocument"/>
-        /// Will also filter out users who are from the same participating entity who have access to the group already
-        /// </summary>
-        /// <param name="revision">The revision to get users for.</param>
-        /// <param name="searchText">The search term to use when finding users.</param>
-        /// <returns>List of matching users.</returns>
-        private IEnumerable<User> GetEligibleUsersForGeneralDocument(Revision revision, string searchText)
-        {
-            var document = revision.Document as GeneralDocument;
-
-            // Get users whose name matches the search text.
-            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
-
-            // Filter out users whose nations community prevents them from seeing the document based on releasability.
-            eligibleUsers = eligibleUsers.Where(user =>
-                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                revision.Releasability.Nations.Contains(user.Nationality));
-
-            // Filter out users who would already be able to collaborate (they are from same nation and in the group).
-            return eligibleUsers.Where(user =>
-                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
-                || user.Accounts.Count(account => account.Group.Id == document.Group.Id) == 0);
-        }
-
-        /// <summary>
-        /// Returns a list of user who have the right accessibility access for an IMS document.
-        /// </summary>
-        /// <param name="revision">The revision to get users for.</param>
-        /// <param name="searchText">The search term to use when finding users.</param>
-        /// <returns>List of matching users.</returns>
-        private IEnumerable<User> GetEligibleUsersForImsDocument(Revision revision, string searchText)
-        {
-            // Get users whose name matches the search text.
-            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
-
-            // Filter out users whose nations community prevents them from seeing the document based on releasability.
-            eligibleUsers = eligibleUsers.Where(user =>
-                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                revision.Releasability.Nations.Contains(user.Nationality));
-
-            // Filter out the current user.
-            return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);
-        }
-
-        /// <summary>
         /// Returns a row for a collaborator
         /// </summary>
         /// <param name="userId"></param>
@@ -326,38 +179,6 @@ namespace Nato.Cms.App.Web.Controllers
                 CollaborationRight = collaborationRight
             };
             return PartialView("_CollaboratorRow", model);
-        }
-
-        /// <summary>
-        /// End collaboration on any Documents where the target end date is less than the current date
-        /// </summary>
-        [AllowAnonymous]
-        public void EndElapsedCollaborations()
-        {
-            try
-            {
-                if (Request.IsLocal)
-                {
-                    _collaborationService.EndElapsedCollaborations();
-                }
-                else
-                {
-                    Logger.Info("End Elapsed Collaborations was accessed externally");
-                }
-            }
-            catch (Exception exception)
-            {
-                try
-                {
-                    _collaborationService.AlertSuperUsersOfFailure();
-                    Logger.LogUnhandledException(exception);
-                }
-                catch
-                {
-                }
-
-                // If the logging fails, silently fail
-            }
         }
 
         /// <summary>
@@ -510,6 +331,151 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Query method that determines if current user can perform collaboration on a document
+        /// </summary>
+        /// <param name="document"></param>
+        /// <returns></returns>
+        protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
+        {
+            return document.CanStartCollaborationOnDocument(GetCurrentUser());
+        }
+
+        /// <summary>
+        /// Requires that the current user can collaborate on a document.
+        /// </summary>
+        /// <param name="documentId">The database ID of the document to perform a collaboration action on.</param>
+        private void RequireUserCanStartCollaboration(int documentId)
+        {
+            var document = GetRepository<Document>().Get(documentId);
+
+            if (!CanCurrentUserStartCollaborationOnDocument(document))
+            {
+                throw new MissingPermissionException(
+                    "User does not have permission to start collaboration on the document.");
+            }
+        }
+
+        /// <summary>
+        /// Converts the provided collaborator view models into a corresponding collaborator domain object
+        /// </summary>
+        /// <param name="collaboratorViewModels"></param>
+        /// <returns></returns>
+        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(
+            IEnumerable<CollaboratorViewModel> collaboratorViewModels)
+        {
+            var collaborators = new List<Collaborator>();
+
+            foreach (var collaboratorViewModel in collaboratorViewModels)
+            {
+                var user = GetRepository<User>().Get(collaboratorViewModel.UserId);
+                var collaborator = new Collaborator(user, collaboratorViewModel.CollaborationRight);
+                collaborators.Add(collaborator);
+            }
+
+            return collaborators;
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access.
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision">The revision to retrieve eligible users for.</param>
+        /// <param name="searchText">The search text to find collaborators for.</param>
+        /// <returns>Lists of users who have the right accessibility access.</returns>
+        private IEnumerable<User> GetEligibleUsers(Revision revision, string searchText)
+        {
+            var eligibleUsers = default(IEnumerable<User>);
+
+            if (revision.Document is CapabilityTeamDocument)
+            {
+                eligibleUsers = GetEligibleUsersForCapabilityTeamDocument(revision, searchText);
+            }
+            else if (revision.Document is ImsDocument)
+            {
+                eligibleUsers = GetEligibleUsersForImsDocument(revision, searchText);
+            }
+            else if (revision.Document is GeneralDocument)
+            {
+                eligibleUsers = GetEligibleUsersForGeneralDocument(revision, searchText);
+            }
+            else
+            {
+                throw new NotImplementedException(
+                    string.Format("Cannot get eligible users for document type {0}.", revision.Document.GetType()));
+            }
+
+            return eligibleUsers;
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for a capability team document.
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForCapabilityTeamDocument(Revision revision, string searchText)
+        {
+            // Get users whose name matches the search text.
+            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
+
+            // Filter out users whose nations community prevents them from seeing the document based on releasability.
+            eligibleUsers = eligibleUsers.Where(user =>
+                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.Nationality));
+
+            // Filter out users who would already be able to collaborate (they are from same nation and in the group).
+            return eligibleUsers.Where(user =>
+                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                || user.Accounts.Count(account => account.Group.Id == revision.Meeting.Group.Id) == 0);
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for a <see cref="GeneralDocument"/>
+        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForGeneralDocument(Revision revision, string searchText)
+        {
+            var document = revision.Document as GeneralDocument;
+
+            // Get users whose name matches the search text.
+            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
+
+            // Filter out users whose nations community prevents them from seeing the document based on releasability.
+            eligibleUsers = eligibleUsers.Where(user =>
+                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.Nationality));
+
+            // Filter out users who would already be able to collaborate (they are from same nation and in the group).
+            return eligibleUsers.Where(user =>
+                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                || user.Accounts.Count(account => account.Group.Id == document.Group.Id) == 0);
+        }
+
+        /// <summary>
+        /// Returns a list of user who have the right accessibility access for an IMS document.
+        /// </summary>
+        /// <param name="revision">The revision to get users for.</param>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForImsDocument(Revision revision, string searchText)
+        {
+            // Get users whose name matches the search text.
+            IEnumerable<User> eligibleUsers = _userService.SearchUsers(searchText).ToList();
+
+            // Filter out users whose nations community prevents them from seeing the document based on releasability.
+            eligibleUsers = eligibleUsers.Where(user =>
+                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.Nationality));
+
+            // Filter out the current user.
+            return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);
         }
 
         /// <summary>

@@ -89,98 +89,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Set up meeting fourteen
-        /// </summary>
-        private void SetupMeetingFourteen()
-        {
-            MeetingFourteen = new Meeting(14, DateTime.Now.AddMonths(2), DateTime.Now.AddMonths(2).AddDays(1), TdlCat);
-        }
-
-        /// <summary>
-        /// Sets up the meeting sixteen object
-        /// </summary>
-        private void SetupMeetingSixteen()
-        {
-            MeetingSixteen = new Meeting(16, DateTime.Now.AddMonths(4), DateTime.Now.AddMonths(4).AddDays(1), TdlCat);
-        }
-
-        /// <summary>
-        /// Sets up the meeting fifteen object
-        /// </summary>
-        private void SetupMeetingFifteen()
-        {
-            MeetingFifteen = new Meeting(15, DateTime.Now.AddMonths(3), DateTime.Now.AddMonths(3).AddDays(1), TdlCat);
-        }
-
-        private void SetupSectionC()
-        {
-            C = new Section("C", 2, true, true, true);
-        }
-
-        /// <summary>
-        /// Sets up Section B movement
-        /// </summary>
-        private void SetupSectionB()
-        {
-            B = new Section("B", 1, true, true, true);
-        }
-
-        /// <summary>
-        /// Sets up the meeting 13 object
-        /// </summary>
-        private void SetupMeetingThirteen()
-        {
-            MeetingThirteen = new Meeting(13, DateTime.Now.AddMonths(1), DateTime.Now.AddMonths(1).AddDays(1), TdlCat);
-        }
-
-        /// <summary>
-        /// Sets up the meeting 12 object
-        /// </summary>
-        private void SetupMeetingTwelve()
-        {
-            MeetingTwelve = new Meeting(12, DateTime.Now, DateTime.Now.AddDays(1), TdlCat);
-        }
-
-        /// <summary>
-        /// Sets up the TDL CaT group
-        /// </summary>
-        private void SetupTdlCat()
-        {
-            TdlCat = new Group("TDL CaT");
-        }
-
-        /// <summary>
-        /// Sets up the classification
-        /// </summary>
-        private void SetupClassification()
-        {
-            Classification = new Classification("NATO Unclassified");
-        }
-
-        /// <summary>
-        /// Sets up the releasabilty object
-        /// </summary>
-        private void SetupReleasability()
-        {
-            Releasability = new Releasability("NATO Only");
-        }
-
-        /// <summary>
-        /// Setsup the change proposal
-        /// </summary>
-        private void SetupChangeProposal()
-        {
-            var documentType = new CapabilityTeamDocumentType("Change Proposal", false);
-            var owner = new Nation("United Kingdom", 0)
-            {
-                Abbreviation = "GBR"
-            };
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", owner);
-
-            ChangeProposal = new ChangeProposal("SL-1234-5516-GBR-M12", owner, configurationItem, 1234, documentType, GroupModels.GetValidGroup(), 0);
-        }
-
-        /// <summary>
         /// Change proposal with a revision 0 prints correctly
         /// </summary>
         [TestMethod]
@@ -309,6 +217,98 @@ namespace Nato.Cms.Domain.Services.Tests
             ChangeProposal.NewRevision(MeetingSixteen, Classification, Releasability);
 
             AssertDatablockSameAsExpected(expectedResults);
+        }
+
+        /// <summary>
+        /// Set up meeting fourteen
+        /// </summary>
+        private void SetupMeetingFourteen()
+        {
+            MeetingFourteen = new Meeting(14, DateTime.Now.AddMonths(2), DateTime.Now.AddMonths(2).AddDays(1), TdlCat);
+        }
+
+        /// <summary>
+        /// Sets up the meeting sixteen object
+        /// </summary>
+        private void SetupMeetingSixteen()
+        {
+            MeetingSixteen = new Meeting(16, DateTime.Now.AddMonths(4), DateTime.Now.AddMonths(4).AddDays(1), TdlCat);
+        }
+
+        /// <summary>
+        /// Sets up the meeting fifteen object
+        /// </summary>
+        private void SetupMeetingFifteen()
+        {
+            MeetingFifteen = new Meeting(15, DateTime.Now.AddMonths(3), DateTime.Now.AddMonths(3).AddDays(1), TdlCat);
+        }
+
+        private void SetupSectionC()
+        {
+            C = new Section("C", 2, true, true, true);
+        }
+
+        /// <summary>
+        /// Sets up Section B movement
+        /// </summary>
+        private void SetupSectionB()
+        {
+            B = new Section("B", 1, true, true, true);
+        }
+
+        /// <summary>
+        /// Sets up the meeting 13 object
+        /// </summary>
+        private void SetupMeetingThirteen()
+        {
+            MeetingThirteen = new Meeting(13, DateTime.Now.AddMonths(1), DateTime.Now.AddMonths(1).AddDays(1), TdlCat);
+        }
+
+        /// <summary>
+        /// Sets up the meeting 12 object
+        /// </summary>
+        private void SetupMeetingTwelve()
+        {
+            MeetingTwelve = new Meeting(12, DateTime.Now, DateTime.Now.AddDays(1), TdlCat);
+        }
+
+        /// <summary>
+        /// Sets up the TDL CaT group
+        /// </summary>
+        private void SetupTdlCat()
+        {
+            TdlCat = new Group("TDL CaT");
+        }
+
+        /// <summary>
+        /// Sets up the classification
+        /// </summary>
+        private void SetupClassification()
+        {
+            Classification = new Classification("NATO Unclassified");
+        }
+
+        /// <summary>
+        /// Sets up the releasabilty object
+        /// </summary>
+        private void SetupReleasability()
+        {
+            Releasability = new Releasability("NATO Only");
+        }
+
+        /// <summary>
+        /// Setsup the change proposal
+        /// </summary>
+        private void SetupChangeProposal()
+        {
+            var documentType = new CapabilityTeamDocumentType("Change Proposal", false);
+            var owner = new Nation("United Kingdom", 0)
+            {
+                Abbreviation = "GBR"
+            };
+            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", owner);
+
+            ChangeProposal = new ChangeProposal("SD-1234-5516-GBR-M12", owner, configurationItem, 1234, documentType, GroupModels.GetValidGroup(), 0);
         }
 
         /// <summary>

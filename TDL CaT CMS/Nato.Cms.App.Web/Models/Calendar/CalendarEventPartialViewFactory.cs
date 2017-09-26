@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Retrieve the view for viewing a calendar event.
         /// </summary>
         /// <param name="calendarEvent">Calendar event to retrieve the view for.</param>
-        /// /// <param name="currentUser">The user viewing the event.</param>
+        /// <param name="currentUser">The user viewing the event.</param>
         /// <returns>The data transfer object for viewing a calendar event.</returns>
         private ViewDto GetViewCalendarEventView(ICalendarEvent calendarEvent, User currentUser)
         {

@@ -20,6 +20,29 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
+        /// Given a revision, ensure that the time can be set when the revision is approved.
+        /// </summary>
+        [TestMethod]
+        public void Approve_MustBeCreatedWithDateTime_TimeIsSet()
+        {
+            var revisionUnderTest = GetARevisionObject();
+            revisionUnderTest.SetToApproved(ApprovedRevisionDate);
+            Assert.AreEqual(ApprovedRevisionDate, revisionUnderTest.ApprovedDate);
+        }
+
+        /// <summary>
+        /// Given a revision, ensure that when the revision is approved, that the <see cref="RevisionStatus"/>
+        /// is set to Approved.
+        /// </summary>
+        [TestMethod]
+        public void Approve_SetsStatus_StatusSetToApproved()
+        {
+            var revisionUnderTest = GetARevisionObject();
+            revisionUnderTest.SetToApproved(ApprovedRevisionDate);
+            Assert.AreEqual(RevisionStatus.Approved, revisionUnderTest.Status);
+        }
+
+        /// <summary>
         /// Factory method to create revision objects.
         /// </summary>
         /// <returns>A <see cref="Revision"/> object set up with the global variables.</returns>
@@ -43,29 +66,6 @@ namespace Nato.Cms.App.Web.Tests
             var revisionUnderTest = new Revision(revisionNumber, meeting, classification, releasability, testDocument);
 
             return revisionUnderTest;
-        }
-
-        /// <summary>
-        /// Given a revision, ensure that the time can be set when the revision is approved.
-        /// </summary>
-        [TestMethod]
-        public void Approve_MustBeCreatedWithDateTime_TimeIsSet()
-        {
-            var revisionUnderTest = GetARevisionObject();
-            revisionUnderTest.SetToApproved(ApprovedRevisionDate);
-            Assert.AreEqual(ApprovedRevisionDate, revisionUnderTest.ApprovedDate);
-        }
-
-        /// <summary>
-        /// Given a revision, ensure that when the revision is approved, that the <see cref="RevisionStatus"/>
-        /// is set to Approved.
-        /// </summary>
-        [TestMethod]
-        public void Approve_SetsStatus_StatusSetToApproved()
-        {
-            var revisionUnderTest = GetARevisionObject();
-            revisionUnderTest.SetToApproved(ApprovedRevisionDate);
-            Assert.AreEqual(RevisionStatus.Approved, revisionUnderTest.Status);
         }
     }
 }

@@ -41,6 +41,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             new SetNullMeetingRaisedAtSeeder<BaseAction>(context).Seed();
             new SetNullMeetingRaisedAtSeeder<BaseActionItem>(context).Seed();
             new SetNullMeetingRaisedAtSeeder<BaseReference>(context).Seed();
+
+            // Set sequence number on documents if not yet set.
+            new SetSequenceNumberSeeder(context).Seed();
         }
     }
 }

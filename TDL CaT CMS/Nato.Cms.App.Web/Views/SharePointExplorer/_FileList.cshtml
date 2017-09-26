@@ -2,6 +2,13 @@
 @using Nato.Cms.App.Web.Models.SharePointExplorer
 @model FileWrapper
 <ul>
+    <li data-jstree='{"icon":"fa fa-download"}' data-endpoint="@Url.Action(
+            "DownloadFile",
+            new
+            {
+                serverRelativeFile = Model.File.ServerRelativeUrl,
+                webId = Model.WebId
+            })">Click to Download</li>
     <li data-jstree='{"icon":"fa fa-user"}'
         class="jstree-closed"
         data-node-type="@NodeType.User"
@@ -25,7 +32,7 @@
             "DiscardCheckOutOnFile",
             new
             {
-                serverRelativeUrl = Model.File.ServerRelativeUrl,
+                serverRelativeFile = Model.File.ServerRelativeUrl,
                 webId = Model.WebId
             })">Click to Discard Check Out</li>
     }
@@ -76,4 +83,11 @@
     <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersion: @Model.File.UIVersion</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>UIVersionLabel: @Model.File.UIVersionLabel</li>
     <li data-jstree='{"icon":"fa fa-list-alt"}'>Versions: @Model.File.Versions</li>
+    <li data-jstree='{"icon":"fa fa-trash"}' data-endpoint="@Url.Action(
+            "DeleteFile",
+            new
+            {
+                serverRelativeFile = Model.File.ServerRelativeUrl,
+                webId = Model.WebId
+            })">Click to Delete File</li>
 </ul>

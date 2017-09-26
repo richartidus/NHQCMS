@@ -1,0 +1,36 @@
+﻿using Nato.Cms.App.Web.Services;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.FileStates;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Ninject.Modules;
+
+namespace Nato.Cms.App.Web.Ninject
+{
+    /// <summary>
+    /// Resolves simple dependencies between interfaces and concrete implementations.
+    /// </summary>
+    public class SimpleDependencyResolvers : NinjectModule
+    {
+        /// <summary>
+        /// Sets up the binding between the interfaces and the concrete implementations.
+        /// </summary>
+        public override void Load()
+        {
+            Bind<ICalendarHandler>().To<SharePointCalendarHandler>();
+            Bind<ICalendarService>().To<CalendarService>();
+            Bind<ICollaborationMailSender>().To<CollaborationMailSender>();
+            Bind<ICollaborationService>().To<CollaborationService>();
+            Bind<IFormsAuthenticationService>().To<FormsAuthenticationService>();
+            Bind<IMembershipService>().To<AspMembershipService>();
+            Bind<IMissingFileService>().To<MissingFileService>();
+            Bind<INotificationService>().To<NotificationService>();
+            Bind<IUserService>().To<UserService>();
+        }
+    }
+}

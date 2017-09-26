@@ -150,41 +150,6 @@ input[type="checkbox"].input-validation-error {
     width: 10px;
 }
 
-#results table {
-    height: 687px;
-    width: 1589px;
-    max-width: 1589px;
-}
-
-#results thead, #results tbody {
-    float: left;
-    width: 1604px;
-}
-
-#results > table > tbody {
-    max-height: 630px;
-    overflow: scroll;
-}
-
-#results td, #results th {
-    float: left;
-    height: 110px;
-    width: 49px;
-    word-wrap: break-word;
-}
-
-#results th {
-    height: 58px;
-}
-
-    #results td:nth-child(2), #results th:nth-child(2) {
-        width: 76px;
-    }
-
-    #results td:first-child, #results th:first-child {
-        width: 90px;
-    }
-
 .content-wrapper {
     padding: 5px;
     height: 100%;

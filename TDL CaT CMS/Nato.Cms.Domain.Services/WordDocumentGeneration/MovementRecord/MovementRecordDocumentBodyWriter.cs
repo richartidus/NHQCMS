@@ -79,11 +79,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             // Add the table header row.
             documentTable.Append(GenerateTableHeader());
 
-            // Add single-link header.
+            // Add Single Document header.
             var singleLinkTitleRow = new TableRow();
             singleLinkTitleRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Single Link (SL) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Single Document (SD) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
                     new TableCellProperties()
                     {
                         GridSpan = new GridSpan() { Val = 7 },
@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     }));
             documentTable.Append(singleLinkTitleRow);
 
-            // For each configuration item for single-link change proposals...
+            // For each configuration item for Single Document change proposals...
             foreach (var singleLink in movementRecord.SingleLinks
                 .OrderBy(singleLink => singleLink.ConfigurationItem.CiOrder))
             {
@@ -106,18 +106,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
                 // For each change proposal...
                 foreach (var record in singleLink.ChangeProposals
-                    .OrderBy(record => record.ChangeProposal.Number))
+                    .OrderBy(record => record.ChangeProposal.SequenceNumber))
                 {
                     // Add row to table.
                     documentTable.AppendChild(PopulateSingleLinkRow(movementRecord.Meeting, record));
                 }
             }
 
-            // Add multi-link header.
+            // Add Multi Document header.
             var multiLinkTitleRow = new TableRow();
             multiLinkTitleRow.Append(
                 new TableCell(
-                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Multi Link (ML) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle("Multi Document (MD) CPS", StandardDocumentStyleInformation.TableSubHeaderCollectionStyleId),
                     new TableCellProperties()
                     {
                         GridSpan = new GridSpan() { Val = 7 },
@@ -125,13 +125,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     }));
             documentTable.Append(multiLinkTitleRow);
 
-            // For each multi-link group...
+            // For each Multi Document group...
             foreach (var multiDocumentGroup in movementRecord.MultiLinks
                 .OrderBy(multiDocumentGroup => multiDocumentGroup.MultiDocumentGroup.Number))
             {
                 var multiLinkGroupRow = new TableRow();
 
-                // Add multi-link group title.
+                // Add Multi Document group title.
                 multiLinkGroupRow.Append(
                     new TableCell(
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle($"ML{multiDocumentGroup.MultiDocumentGroup.Number}", StandardDocumentStyleInformation.TableSubHeaderCollectionItemStyleId),
@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
                 // For each change proposal...
                 var records = multiDocumentGroup.ChangeProposals
-                    .OrderBy(record => record.ChangeProposal.Number);
+                    .OrderBy(record => record.ChangeProposal.SequenceNumber);
                 foreach (var record in records)
                 {
                     // Add row to table.
@@ -195,11 +195,11 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         }
 
         /// <summary>
-        /// Generate the Single-Link <see cref="ChangeProposal"/> record row.
+        /// Generate the Single Document <see cref="ChangeProposal"/> record row.
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
         /// <param name="record">The <see cref="MovementRecordChangeProposalModel"/> to use.</param>
-        /// <returns>The populated Single-Link <see cref="ChangeProposal"/> record row.</returns>
+        /// <returns>The populated Single Document <see cref="ChangeProposal"/> record row.</returns>
         private TableRow PopulateSingleLinkRow(Meeting meeting, MovementRecordChangeProposalModel record)
         {
             var changeProposalRow = new TableRow();
@@ -269,13 +269,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         }
 
         /// <summary>
-        /// Generate the Multi-Link <see cref="ChangeProposal"/> record row.
+        /// Generate the Multi Document <see cref="ChangeProposal"/> record row.
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
-        /// <param name="multiDocumentGroup">The Multi-Link collection for this record.</param>
+        /// <param name="multiDocumentGroup">The Multi Document collection for this record.</param>
         /// <param name="record">The <see cref="MovementRecordChangeProposalModel"/> to use.</param>
-        /// <param name="firstRow">Whether this is the first row in the Multi-Link collection.</param>
-        /// <returns>The populated Multi-Link <see cref="ChangeProposal"/> record row.</returns>
+        /// <param name="firstRow">Whether this is the first row in the Multi Document collection.</param>
+        /// <returns>The populated Multi Document <see cref="ChangeProposal"/> record row.</returns>
         private TableRow PopulateMultiLinkRow(Meeting meeting, MovementRecordMultiLinkModel multiDocumentGroup, MovementRecordChangeProposalModel record, bool firstRow)
         {
             var changeProposalRow = new TableRow();
@@ -329,7 +329,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             // Is this the first record of the collection?
             if (firstRow)
             {
-                // Multi-Link comment sheets...
+                // Multi Document comment sheets...
                 var commentSheetRevisionsParagraphs = new Paragraph();
                 var commentSheetsRevision = multiDocumentGroup.CommentSheetsRevision(meeting)
                     .OrderBy(commentSheetRevision => commentSheetRevision.Meeting.Id)

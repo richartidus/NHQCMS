@@ -1,20 +1,20 @@
-﻿using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
     /// Service for the interaction with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public class CollaborationService
+    public class CollaborationService : ICollaborationService
     {
         /// <summary>
         /// Unit of Work for interaction with the database.
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 catch (SmtpException exception)
                 {
                     HandleException(
-                        "An error occured whilst sending mail. Collaboration has been successfully ended.",
+                        "An error occurred whilst sending mail. Collaboration has been successfully ended.",
                         exception);
                 }
                 catch (Exception exception)
@@ -132,9 +132,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = default(List<DocumentCollaboration>);
-
-            itemUnderCollaboration = _unitOfWork.GetRepository<DocumentCollaboration>()
+            var itemUnderCollaboration = _unitOfWork.GetRepository<DocumentCollaboration>()
                 .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
                 .ToList();
 

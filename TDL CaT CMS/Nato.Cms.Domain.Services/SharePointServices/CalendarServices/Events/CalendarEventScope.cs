@@ -8,11 +8,11 @@
         /// <summary>
         /// Indicates that the scope of the event is for a meeting.
         /// </summary>
-        Meeting,
+        Meeting = 0,
 
         /// <summary>
         /// Indiciates that the scope of a event is a calendar event.
         /// </summary>
-        Calendar
+        Calendar = 1
     }
 }

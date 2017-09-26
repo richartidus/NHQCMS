@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Filters
         }
 
         /// <summary>
-        /// Constructor which prepares the attribute.
+        /// Initializes a new instance of the <see cref="GroupSideBarAttribute"/> class.
         /// </summary>
         /// <param name="idProperty">The name of the property containing the ID of the group the sidebar is for.</param>
         public GroupSideBarAttribute(string idProperty, ResolverIdSource sourceType = ResolverIdSource.GroupId)

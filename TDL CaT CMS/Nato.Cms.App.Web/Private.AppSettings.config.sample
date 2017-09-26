@@ -4,6 +4,9 @@ Private.AppSettings.config XML must exist in same location as Web.config.
 It must contain the following appSettings.
 -->
 <appSettings>
+  <!-- Web application settings -->
+  <add key="RootUrl" value="ROOT_URL" />
+
   <!-- SharePoint settings -->
   <add key="SharePointUrl" value="SHAREPOINT_NHQC3S_URL" />
   <add key="SystemAccountUsername" value="CMS_System_ACCOUNT_USERNAME" />

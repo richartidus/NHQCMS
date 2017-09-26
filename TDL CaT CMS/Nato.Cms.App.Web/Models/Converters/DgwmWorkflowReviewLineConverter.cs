@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Constructer for the Converter, passing in a unit of work for accessing repositories
+        /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLineConverter"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to access repositories</param>
         public DgwmWorkflowReviewLineConverter(UnitOfWork unitOfWork)
@@ -130,23 +130,6 @@ namespace Nato.Cms.App.Web.Models.Converters
         }
 
         /// <summary>
-        /// Return the relevant Review Line State, derived from a Review line domain model. If the line does not have a
-        /// Reviewer, and the review line is not iHubPublishing, the review line state is set to Not Required.
-        /// </summary>
-        /// <param name="reviewLine">Review line to retrieve a review line state for</param>
-        /// <returns>Review line state for the review line domain model</returns>
-        private DgwmWorkflowReviewLineState GetReviewLineStateForViewModel(DgwmWorkflowReviewLine reviewLine)
-        {
-            var reviewLineState = reviewLine.ReviewLineState;
-            if (reviewLine.Reviewer == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
-            {
-                reviewLineState = DgwmWorkflowReviewLineState.NotRequired;
-            }
-
-            return reviewLineState;
-        }
-
-        /// <summary>
         /// Convert a list of domain models to a view model
         /// </summary>
         /// <param name="domainModels">Domain models, to be converted to view models</param>
@@ -211,6 +194,23 @@ namespace Nato.Cms.App.Web.Models.Converters
         private bool ReviewLineIsNew(DgwmWorkflowReviewLineViewModel viewModel)
         {
             return viewModel.ReviewLineID == 0;
+        }
+
+        /// <summary>
+        /// Return the relevant Review Line State, derived from a Review line domain model. If the line does not have a
+        /// Reviewer, and the review line is not iHubPublishing, the review line state is set to Not Required.
+        /// </summary>
+        /// <param name="reviewLine">Review line to retrieve a review line state for</param>
+        /// <returns>Review line state for the review line domain model</returns>
+        private DgwmWorkflowReviewLineState GetReviewLineStateForViewModel(DgwmWorkflowReviewLine reviewLine)
+        {
+            var reviewLineState = reviewLine.ReviewLineState;
+            if (reviewLine.Reviewer == null && reviewLine.ReviewerType != DgwmReviewerType.IHubPublishing)
+            {
+                reviewLineState = DgwmWorkflowReviewLineState.NotRequired;
+            }
+
+            return reviewLineState;
         }
     }
 }

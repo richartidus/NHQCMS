@@ -22,6 +22,13 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
 
             Id = revision.Id;
             DocumentNumberForRevision = revision.DocumentNumberForRevision;
+
+            // Determine the file type extension of the published file.
+            var publishedFile = revision.PublishedOriginalFile ?? revision.PublishedFile;
+            if (publishedFile != null)
+            {
+                FileTypeExtension = publishedFile.Type.Extension;
+            }
         }
 
         /// <summary>
@@ -33,5 +40,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         /// Gets the document number / title for the <see cref="Revision"/> that can be referenced.
         /// </summary>
         public string DocumentNumberForRevision { get; private set; }
+
+        /// <summary>
+        /// Gets the revision file type extension.
+        /// </summary>
+        public string FileTypeExtension { get; private set; }
     }
 }

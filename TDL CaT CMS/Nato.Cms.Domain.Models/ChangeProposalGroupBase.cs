@@ -15,14 +15,15 @@ namespace Nato.Cms.Domain.Models
         private ICollection<CommentSheet> m_commentSheets = new Collection<CommentSheet>();
 
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="ChangeProposalGroupBase"/> class.
         /// </summary>
+        /// <remarks>Entity Framework constructor.</remarks>
         protected ChangeProposalGroupBase()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ChangeProposalGroupBase"/> class.
         /// </summary>
         /// <param name="group">Group the number belongs to</param>
         /// <param name="number">Number of group</param>
@@ -83,7 +84,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                var latestCp = ChangeProposals.OrderByDescending(proposal => proposal.Number).FirstOrDefault();
+                var latestCp = ChangeProposals.OrderByDescending(proposal => proposal.SequenceNumber).FirstOrDefault();
                 return latestCp == null ? string.Empty : latestCp.Title;
             }
         }

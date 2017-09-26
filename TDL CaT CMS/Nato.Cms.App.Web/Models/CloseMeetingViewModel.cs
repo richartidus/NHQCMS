@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.App.Web.Models.Interfaces;
 using Nato.Cms.Domain.Models;
 
@@ -46,5 +47,10 @@ namespace Nato.Cms.App.Web.Models
         /// the meeting that is about to be closed.
         /// </summary>
         public IEnumerable<ChangeProposal> ChangeProposalsWithNoMovementsThisMeeting { get; set; }
+
+        /// <summary>
+        /// Contains a list of document numbers that will change when the meeting is closed.
+        /// </summary>
+        public IEnumerable<DocumentNumberChangeViewModel> DocumentNumberChanges { get; set; }
     }
 }
