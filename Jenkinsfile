@@ -12,7 +12,7 @@ pipeline {
                     ]) {
                         withSonarQubeEnv('sonarqube') {
                             sonarqubeMsbuildStart("NAT001",
-                                "/d:sonar.cs.vstest.reportsPaths=\"%CD%\TestResults\*.trx\" /d:sonar.cs.vscoveragexml.reportsPaths=\"%CD%\VisualStudio.coveragexml\"")
+                                "/d:sonar.cs.vstest.reportsPaths=\"%CD%/TestResults/*.trx\" /d:sonar.cs.vscoveragexml.reportsPaths=\"%CD%/VisualStudio.coveragexml\"")
 
                             // Install client dependencies.
                             dir('Nato.Cms.App.Web') {
@@ -26,7 +26,7 @@ pipeline {
                                 " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                             // Run tests.
-                            bat "\"$codeCoverage15\" collect /output:\"%CD%\VisualStudio.coverage\""
+                            bat "\"$codeCoverage15\" collect /output:\"%CD%/VisualStudio.coverage\""
                             bat(returnStatus: true,
                                 script: "\"$vstest15\"" +
                                     " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
@@ -39,7 +39,7 @@ pipeline {
                                     " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
                                     " /UseVsixExtensions:false /Logger:trx /Parallel"
                             );
-                            bat "\"$codeCoverage15\" analyze /output:\"%CD%\VisualStudio.coveragexml\" \"%CD%\VisualStudio.coverage\""
+                            bat "\"$codeCoverage15\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
 
                             sonarqubeMsbuildEnd()
                         }
