@@ -7,7 +7,7 @@ pipeline {
                 dir('TDL CaT CMS') {
                     withEnv([
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
+                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                         "codeCoverage15=${tool name: 'Code Coverage 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                     ]) {
                         withSonarQubeEnv('sonarqube') {
