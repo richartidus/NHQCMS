@@ -28,7 +28,7 @@ pipeline {
                             // Run tests.
                             bat(returnStatus: true,
                                 script: "\"$codeCoverage15\" collect /output:\"%CD%/VisualStudio.coverage\"" +
-                                    "\"$vstest15\"" +
+                                    " \"$vstest15\"" +
                                         " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
                                         " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
                                         " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
