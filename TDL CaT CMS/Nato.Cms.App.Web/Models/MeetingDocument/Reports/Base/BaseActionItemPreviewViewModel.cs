@@ -76,9 +76,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
             var formattedActionees = "Nations and SCs";
             if (actionItem.IncludeAllActionees == false)
             {
+                // Show explicity include actionees and exempt in the report.
+                var actioneesList = actionItem.ExplicitlyIncludedActionees.Concat(actionItem.SelfExemptedActionees);
                 formattedActionees = string.Join(
                     ", ",
-                    actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                    actioneesList.OrderBy(actionee => actionee.Abbreviation).Select(actionee => actionee.Abbreviation).ToArray());
             }
 
             return formattedActionees;

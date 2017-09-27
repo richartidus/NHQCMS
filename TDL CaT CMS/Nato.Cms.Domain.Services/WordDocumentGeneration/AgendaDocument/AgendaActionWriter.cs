@@ -89,7 +89,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                 var actionees = "Nations and SCs";
                 if (agendaAction.AgendaActionItem.IncludeAllActionees == false)
                 {
-                    actionees = string.Join(", ", agendaAction.AgendaActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                    // Show explicity include actionees and exempt in the report.
+                    var actioneesList = agendaAction.AgendaActionItem.ExplicitlyIncludedActionees.Concat(agendaAction.AgendaActionItem.SelfExemptedActionees);
+                    actionees = string.Join(", ", actioneesList.OrderBy(actionee => actionee.Abbreviation).Select(actionee => actionee.Abbreviation).ToArray());
                 }
 
                 // Add the actionees/deadline.
