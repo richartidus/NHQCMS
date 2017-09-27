@@ -21,7 +21,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
             ActualDescription = actionItem.Description;
             InitialActionees = GetFormattedActionees(actionItem);
             ActualActionees = GetFormattedActionees(actionItem);
-            SelfExemptActionees = GetFormattedSelfExemptActionees(actionItem);
             InitialDeadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
             ActualDeadline = actionItem.Deadline.ToString("dd-MMM-yyyy");
             InitialRaising = actionItem.IsInitialRaising;
@@ -53,11 +52,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         public string ActualActionees { get; }
 
         /// <summary>
-        /// Gets or sets the self exempt actionees for the item.
-        /// </summary>
-        public string SelfExemptActionees { get; protected set; }
-
-        /// <summary>
         /// Gets or sets the initial deadline for the item.
         /// </summary>
         public string InitialDeadline { get; protected set; }
@@ -82,9 +76,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
             var formattedActionees = "Nations and SCs";
             if (actionItem.IncludeAllActionees == false)
             {
+                // Show explicity include actionees and exempt in the report.
+                var actioneesList = actionItem.ExplicitlyIncludedActionees.Concat(actionItem.SelfExemptedActionees);
                 formattedActionees = string.Join(
                     ", ",
-                    actionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                    actioneesList.OrderBy(actionee => actionee.Abbreviation).Select(actionee => actionee.Abbreviation).ToArray());
             }
 
             return formattedActionees;

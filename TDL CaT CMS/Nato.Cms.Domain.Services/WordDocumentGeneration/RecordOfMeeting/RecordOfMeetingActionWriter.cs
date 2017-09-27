@@ -219,14 +219,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var actionees = "Nations and SCs";
             if (baseActionItem.IncludeAllActionees == false)
             {
-                actionees = string.Join(", ", baseActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
-            }
-
-            // Calculate Self Exempt actionees.
-            var selfExemptActionees = "No Self-Exempt";
-            if (baseActionItem.SelfExemptedActionees.Any() && baseActionItem.SelfExemptedActionees != null)
-            {
-                selfExemptActionees = string.Join(", ", baseActionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                // Show explicity include actionees and exempt in the report.
+                var actioneesList = baseActionItem.ExplicitlyIncludedActionees.Concat(baseActionItem.SelfExemptedActionees);
+                actionees = string.Join(", ", actioneesList.OrderBy(actionee => actionee.Abbreviation).Select(actionee => actionee.Abbreviation).ToArray());
             }
 
             // Add the actionees/deadline.
@@ -235,8 +230,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                 new Run(new Text(baseActionItem.Description)),
                 new Break(),
                 new Run(new Text($"- {actionees}")),
-                new Break(),
-                new Run(new Text($"Self Exempt - {selfExemptActionees}")),
                 new Break(),
                 new Run(new Text($"- {baseActionItem.Deadline.Date.ToString("dd-MMM-yyyy")}"))
             };
