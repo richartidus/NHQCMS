@@ -85,22 +85,5 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
 
             return formattedActionees;
         }
-
-        /// <summary>
-        /// Gets self exempted actionees formatted for display in a <see cref="Record"/> preview.
-        /// </summary>
-        /// <param name="actionItem">Item to format actionees of.</param>
-        /// <returns>Formatted self exempt actionee string to display in view.</returns>
-        protected static string GetFormattedSelfExemptActionees(BaseActionItem actionItem)
-        {
-            // Calculate Self Exempt actionees.
-            var selfExemptActionees = "No Self-Exempt";
-            if (actionItem.SelfExemptedActionees.Any() && actionItem.SelfExemptedActionees != null)
-            {
-                selfExemptActionees = string.Join(", ", actionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation).ToArray());
-            }
-
-            return selfExemptActionees;
-        }
     }
 }
