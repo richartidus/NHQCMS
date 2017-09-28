@@ -21,11 +21,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User user);
 
         /// <summary>
-        /// Send notification to super users if the automatic termination of collaboration fails
-        /// </summary>
-        void AlertSuperUsersOfFailure();
-
-        /// <summary>
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaboration">List of collaborations to update in the database</param>

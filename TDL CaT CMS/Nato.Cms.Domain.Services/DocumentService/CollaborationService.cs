@@ -59,20 +59,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Send notification to super users if the automatic termination of collaboration fails
-        /// </summary>
-        public void AlertSuperUsersOfFailure()
-        {
-            var superUsers = _unitOfWork.GetRepository<User>().Get(u => u.SuperUser);
-
-            foreach (var superUser in superUsers)
-            {
-                _collaborationMailSender
-                    .NotifyOfAutomaticCollaborationEndFailure(superUser);
-            }
-        }
-
-        /// <summary>
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaboration">List of collaborations to update in the database</param>
