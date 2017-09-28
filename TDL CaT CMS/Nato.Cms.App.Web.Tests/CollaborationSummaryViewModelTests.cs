@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Tests
                 }
             };
 
-            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision())
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser())
             {
                 CollaborationMessages = collaborationMessages
             };
