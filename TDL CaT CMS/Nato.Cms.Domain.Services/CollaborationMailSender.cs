@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -236,7 +237,7 @@ namespace Nato.Cms.Domain.Services
             // Check the document collaboration has been set.
             if (_documentCollaboration == null)
             {
-                throw new ArgumentNullException(nameof(_documentCollaboration), "You must set a document collaboration.");
+                throw new BuilderException("You must set a document collaboration.", nameof(_documentCollaboration));
             }
 
             // Check the document collaboration has some collaboartors!
@@ -248,7 +249,7 @@ namespace Nato.Cms.Domain.Services
             // Check the reason has been set.
             if (_changeReason == default(CollaborationChangeReason))
             {
-                throw new ArgumentNullException(nameof(_changeReason), "You must set a change reason.");
+                throw new BuilderException("You must set a change reason.", nameof(_changeReason));
             }
         }
 

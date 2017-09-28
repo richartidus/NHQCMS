@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -253,7 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 StopCollaboration(document);
             }
-            catch (ArgumentNullException exception)
+            catch (BuilderException exception)
             {
                 try
                 {
@@ -282,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 NotifyIntensionToStopCollabotation(document);
             }
-            catch (ArgumentNullException exception)
+            catch (BuilderException exception)
             {
                 try
                 {
