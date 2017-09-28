@@ -98,16 +98,17 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
+                            var currentUser = GetCurrentUser();
                             var collaborationDetails = new NewCollaborationDetails()
                             {
                                 EndDate = model.EndDate,
                                 Revision = document.GetUnpublishedRevision(),
                                 Collaborators = ConvertCollaboratorViewModels(model.Collaborators),
-                                User = GetCurrentUser(),
+                                User = currentUser,
                                 Message = model.Message
                             };
 
-                            _collaborationService.StartCollaboration(collaborationDetails);
+                            _collaborationService.StartCollaboration(collaborationDetails, currentUser);
                             returnAction = Json(new { success = true });
                         }
                         catch (Exception ex)
@@ -535,9 +536,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Stop collaboration on a document
+        /// Stop collaboration on a document.
         /// </summary>
-        /// <param name="document"></param>
+        /// <param name="document">The document to stop.</param>
         private void StopCollaboration(Document document)
         {
             var documentCollaborations = DocumentCollaborations(document);
@@ -546,32 +547,33 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 _collaborationService.EndCollaboration(
                     documentCollaboration,
-                    CollaborationChangeReason.OriginatorStoppedCollaboration);
+                    CollaborationChangeReason.OriginatorStoppedCollaboration, 
+                    GetCurrentUser());
             }
         }
 
         /// <summary>
-        /// Notify all collaborators that the originator wishes to stop collaboration
+        /// Notify all collaborators that the originator wishes to stop collaboration.
         /// </summary>
-        /// <param name="document"></param>
+        /// <param name="document">The document to notify about.</param>
         private void NotifyIntensionToStopCollabotation(Document document)
         {
             var documentCollaborations = DocumentCollaborations(document);
 
             foreach (var documentCollaboration in documentCollaborations)
             {
-                var cmsUser = _documentRevisionService.DraftCheckedOutTo(documentCollaboration.Revision);
-
                 _collaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
                     CollaborationChangeReason.OriginatorWantsToStopCollaboration,
-                    cmsUser);
+                    GetCurrentUser());
             }
         }
 
         /// <summary>
         ///  Get all revisions where status is under collaborations, take all collaborations for these revisions
         /// </summary>
+        /// <param name="document">The document to fetch.</param>
+        /// <returns>The document collaboartions.</returns>
         private IEnumerable<DocumentCollaboration> DocumentCollaborations(Document document)
         {
             var documentCollaborations = document.Revisions
@@ -581,10 +583,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Determines whether a supplied revision is checked out in SharePoint
+        /// Determines whether a supplied revision is checked out in SharePoint.
         /// </summary>
-        /// <param name="revision">Revision make check on</param>
-        /// <returns></returns>
+        /// <param name="revision">Revision make check on.</param>
+        /// <returns>Whether a supplied revision is checked out in SharePoint.</returns>
         private bool IsRevisionCheckedOut(Revision revision)
         {
             return _documentRevisionService.DraftCheckedOut(revision);

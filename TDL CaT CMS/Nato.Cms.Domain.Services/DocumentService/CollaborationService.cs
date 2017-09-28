@@ -48,12 +48,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Starts a phase of a collaboration on a document revision
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
+        /// <param name="currentUser">The current user performing the action.</param>
         /// <returns>Created collaboration document</returns>
-        public DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails)
+        public DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser)
         {
             ValidateStartCollaborationParameters(collaborationDetails);
             var collaboration = CreateCollaboration(collaborationDetails);
-            InitiateCollaboration(collaboration, collaborationDetails.Message);
+            InitiateCollaboration(collaboration, collaborationDetails.Message, currentUser);
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
             return collaboration;
         }
@@ -63,7 +64,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="documentCollaboration">List of collaborations to update in the database</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
-        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason)
+        /// <param name="currentUser">The current user performing the action.</param>
+        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser)
         {
             var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
@@ -77,7 +79,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(reason)
-                        .Send();
+                        .NotifyCollaborators(currentUser);
                 }
                 catch (SmtpException exception)
                 {
@@ -100,17 +102,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="documentCollaboration">Collaboration that is to be ended.</param>
         /// <param name="reason">The reason that the caller wishes to end the collaboration.</param>
-        /// <param name="userCheckedOutTo">The user that the collaboration's document is checked out to currently.</param>
+        /// <param name="currentUser">The current user performing the action.</param>
         public void NotifyIntentionToStopCollaboration(
             DocumentCollaboration documentCollaboration,
             CollaborationChangeReason reason,
-            User userCheckedOutTo)
+            User currentUser)
         {
             _collaborationMailSender
                 .SetDocumentCollaboration(documentCollaboration)
                 .SetReason(reason)
-                .SetCheckedOutUser(userCheckedOutTo)
-                .Send();
+                .NotifyCollaborators(currentUser);
         }
 
         /// <summary>
@@ -124,7 +125,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             foreach (var collaboration in itemUnderCollaboration)
             {
-                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
+                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired, null);
             }
         }
 
@@ -148,7 +149,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     TimeSubmitted = DateTime.UtcNow
                 };
 
-                SaveCollaborationMessage(collaborationMessage);
+                SaveCollaborationMessage(collaborationMessage, user);
             }
         }
 
@@ -156,13 +157,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Save the collaboration message and notify the users of the collaboration.
         /// </summary>
         /// <param name="message">Collaboration Message to save and notify users for.</param>
-        private void SaveCollaborationMessage(CollaborationMessage message)
+        /// <param name="user">The user who created the message.</param>
+        private void SaveCollaborationMessage(CollaborationMessage message, User user)
         {
-            // Originator User is added as a collaborator, as this is not stored in the Collaborators property.
-            var collaborators = new List<Collaborator>(message.Collaboration.Collaborators);
+            // Add message to collaboartion.
             var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
             collaborationMessageRepo.Save(message);
-            _collaborationMailSender.NotifyCollaboratorsOfNewMessage(message, collaborators);
+
+            // Send notification.
+            _collaborationMailSender.NotifyNewMessage(message, user);
         }
 
         /// <summary>
@@ -257,7 +260,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="collaboration">Collaboration to be initiated</param>
         /// <param name="message">The optional message to send to the Collaborators.</param>
-        private void InitiateCollaboration(DocumentCollaboration collaboration, string message)
+        /// <param name="currentUser">The current user performing the action.</param>
+        private void InitiateCollaboration(DocumentCollaboration collaboration, string message, User currentUser)
         {
             var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
@@ -268,8 +272,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     _collaborationMailSender
                         .SetDocumentCollaboration(collaboration)
                         .SetReason(CollaborationChangeReason.NewCollaboration)
-                        .SetMessage(message)
-                        .Send();
+                        .SetCustomMessage(message)
+                        .NotifyCollaborators(currentUser);
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)

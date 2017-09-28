@@ -25,7 +25,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// </summary>
         /// <param name="documentCollaboration">List of collaborations to update in the database</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
-        void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason);
+        /// <param name="currentUser">The current user performing the action.</param>
+        void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser);
 
         /// <summary>
         /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
@@ -38,14 +39,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// </summary>
         /// <param name="documentCollaboration">Collaboration that is to be ended.</param>
         /// <param name="reason">The reason that the caller wishes to end the collaboration.</param>
-        /// <param name="userCheckedOutTo">The user that the collaboration's document is checked out to currently.</param>
-        void NotifyIntentionToStopCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User userCheckedOutTo);
+        /// <param name="currentUser">The current user performing the action.</param>
+        void NotifyIntentionToStopCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser);
 
         /// <summary>
         /// Starts a phase of a collaboration on a document revision
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
+        /// <param name="currentUser">The current user performing the action.</param>
         /// <returns>Created collaboration document</returns>
-        DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails);
+        DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser);
     }
 }
