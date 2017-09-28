@@ -7,10 +7,12 @@ pipeline {
                 dir('TDL CaT CMS') {
                     withEnv([
                         "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
+                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
+                        "codeCoverage15=${tool name: 'Code Coverage 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                     ]) {
                         withSonarQubeEnv('sonarqube') {
-                            sonarqubeMsbuildStart("NAT001")
+                            sonarqubeMsbuildStart("NAT001",
+                                "/d:sonar.cs.vstest.reportsPaths=\"%CD%/TestResults/*.trx\" /d:sonar.cs.vscoveragexml.reportsPaths=\"%CD%/VisualStudio.coveragexml\"")
 
                             // Install client dependencies.
                             dir('Nato.Cms.App.Web') {
@@ -25,17 +27,19 @@ pipeline {
 
                             // Run tests.
                             bat(returnStatus: true,
-                                script: "\"$vstest15\"" +
-                                    " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                                    " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                                    " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                                    " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                    " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                                    " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                    " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                                    " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
-                                    " /UseVsixExtensions:false /Logger:trx /Parallel"
+                                script: "\"$codeCoverage15\" collect /output:\"%CD%/VisualStudio.coverage\"" +
+                                    " \"$vstest15\"" +
+                                        " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
+                                        " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
+                                        " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
+                                        " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                        " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
+                                        " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                        " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
+                                        " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
+                                        " /UseVsixExtensions:false /Logger:trx /Parallel"
                             );
+                            bat "\"$codeCoverage15\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
 
                             sonarqubeMsbuildEnd()
                         }
