@@ -53,25 +53,8 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual(nameof(User), exception.ParamName);
+                Assert.AreEqual("user", exception.ParamName);
             }
-        }
-
-        /// <summary>
-        /// Ensures that providing a <see cref="User"/> argument associates it to both the <see cref="DocumentCollaboration.Collaborators"/>
-        /// set and the <see cref="DocumentCollaboration.OriginatorUser"/> property.
-        /// </summary>
-        [TestMethod]
-        public void DocumentCollaboration_GivenUser_AssociatesUser()
-        {
-            var user = UserModels.GetValidUser();
-            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
-
-            // Retrieve the users contained within Collaborators to determine if the user was set correctly.
-            var collaborationUsers = documentCollaboration.Collaborators.Select(collaborator => collaborator.User);
-
-            Assert.AreEqual(user, documentCollaboration.OriginatorUser);
-            Assert.IsTrue(collaborationUsers.Contains(user));
         }
 
         /// <summary>
@@ -87,7 +70,7 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual(nameof(Revision), exception.ParamName);
+                Assert.AreEqual("revision", exception.ParamName);
             }
         }
 

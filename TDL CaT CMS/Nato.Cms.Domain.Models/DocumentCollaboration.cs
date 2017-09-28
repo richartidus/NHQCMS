@@ -16,23 +16,13 @@ namespace Nato.Cms.Domain.Models
         /// <param name="endDate">End date of the collaboration.</param>
         /// <param name="revision">Revision of document to be collaborated on.</param>
         /// <param name="user">User that started the collaboration.</param>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
         public DocumentCollaboration(DateTime endDate, Revision revision, User user)
         {
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(User), "User cannot be null.");
-            }
-
-            if (revision == null)
-            {
-                throw new ArgumentNullException(nameof(Revision), "Revision cannot be null.");
-            }
-
             StartDate = DateTime.UtcNow;
             TargetEndDate = endDate.ToEndOfDay();
-            Revision = revision;
-            OriginatorUser = user;
-            Collaborators.Add(new Collaborator(user, CollaborationRight.ReadWrite));
+            Revision = revision ?? throw new ArgumentNullException(nameof(revision), $"{nameof(revision)} cannot be null.");
+            OriginatorUser = user ?? throw new ArgumentNullException(nameof(user), $"{nameof(user)} cannot be null.");
         }
 
         /// <summary>
