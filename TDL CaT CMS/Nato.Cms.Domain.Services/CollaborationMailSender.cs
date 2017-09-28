@@ -230,7 +230,7 @@ namespace Nato.Cms.Domain.Services
             // Check the document collaboration has been set.
             if (_documentCollaboration == null)
             {
-                throw new NullReferenceException("You must set a document collaboration.");
+                throw new ArgumentNullException(nameof(_documentCollaboration), "You must set a document collaboration.");
             }
 
             // Check the document collaboration has some collaboartors!
@@ -242,7 +242,7 @@ namespace Nato.Cms.Domain.Services
             // Check the reason has been set.
             if (_changeReason == default(CollaborationChangeReason))
             {
-                throw new NullReferenceException("You must set a change reason.");
+                throw new ArgumentNullException(nameof(_changeReason), "You must set a change reason.");
             }
         }
 

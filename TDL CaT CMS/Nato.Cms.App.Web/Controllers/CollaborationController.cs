@@ -253,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 StopCollaboration(document);
             }
-            catch (NullReferenceException exception)
+            catch (ArgumentNullException exception)
             {
                 try
                 {
@@ -282,7 +282,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 NotifyIntensionToStopCollabotation(document);
             }
-            catch (NullReferenceException exception)
+            catch (ArgumentNullException exception)
             {
                 try
                 {
@@ -547,7 +547,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 _collaborationService.EndCollaboration(
                     documentCollaboration,
-                    CollaborationChangeReason.OriginatorStoppedCollaboration, 
+                    CollaborationChangeReason.OriginatorStoppedCollaboration,
                     GetCurrentUser());
             }
         }
