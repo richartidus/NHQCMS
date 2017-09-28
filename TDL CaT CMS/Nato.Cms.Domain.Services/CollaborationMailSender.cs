@@ -154,6 +154,12 @@ namespace Nato.Cms.Domain.Services
         /// <param name="currentUser">The current user.</param>
         public void NotifyNewMessage(CollaborationMessage message, User currentUser)
         {
+            // Check message is valid.
+            if (message == null)
+            {
+                throw new ArgumentNullException(nameof(message), $"{nameof(message)} cannot be null.");
+            }
+
             // Fetch the users to send the message to.
             var users = message.Collaboration.Collaborators.Select(collaborator => collaborator.User).ToList();
             users.Add(message.Collaboration.OriginatorUser);

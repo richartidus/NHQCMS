@@ -52,10 +52,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Created collaboration document</returns>
         public DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser)
         {
+            // Check details are valid.
+            if (collaborationDetails == null)
+            {
+                throw new ArgumentNullException(nameof(collaborationDetails), $"{nameof(collaborationDetails)} cannot be null.");
+            }
+
             ValidateStartCollaborationParameters(collaborationDetails);
+
+            // Create collaboration.
             var collaboration = CreateCollaboration(collaborationDetails);
             InitiateCollaboration(collaboration, collaborationDetails.Message, currentUser);
+
+            // Send message to collaborators.
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
+
             return collaboration;
         }
 
