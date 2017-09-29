@@ -242,6 +242,9 @@ pipeline {
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
                         bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+
+                        bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'Default Web Site/NATO/CMS', 'Default Web Site/NATO/CMS_LB' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
+                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
             }
