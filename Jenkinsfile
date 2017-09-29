@@ -200,6 +200,9 @@ pipeline {
 
         stage('Deploy - Master') {
             agent { label 'vs2017 && net46' }
+            when {
+                branch 'master'
+            }
             steps {
                 dir('deploy-master') {
                     // Deploy SharePoint solution to SP-NAT001-DEV (hosts master and development SharePoint sites).
@@ -238,9 +241,6 @@ pipeline {
                         unstash 'WebSolution-Files'
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
-
-                        bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'Default Web Site/NATO/CMS', 'Default Web Site LB/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
                         bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
