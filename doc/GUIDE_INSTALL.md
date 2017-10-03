@@ -309,7 +309,7 @@ On the first IIS application instance, please perform the following steps to ens
 
 On the other IIS application instances, please perform the following steps to ensure load balancing works correctly:
 
-1. Open `IIS Manager`, select the 'CMS App Web' site and then click on `Advance Settings...` in the right-hand context menu.
+1. Open `IIS Manager`, select the 'CMS App Web' site and then click on `Advanced Settings...` in the right-hand context menu.
 
 1. In the `ID` field, set the value to the same number set on the first instance (eg: 8000) and then click `OK` to confirm.
 
