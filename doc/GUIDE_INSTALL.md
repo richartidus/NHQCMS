@@ -284,6 +284,45 @@ The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoin
 
 1. Run DocumentMigrationTool.exe. The tool will configure the required SharePoint sites, migrate the documents and create an initial user account. Type 'M' to start the migration and type 'Y' to confirm.
 
+### Optional: Setup Load Balancing
+The CMS application can be installed within a Web Farm, allowing for multiple instances of the application to be installed which can be load balanced.
+
+On the first IIS application instance, please perform the following steps to ensure load balancing works correctly:
+
+1. Open a command prompt and navigate to `C:\Windows\Microsoft.NET\Framework\v4.0.30319`
+
+1. Run the following command to setup the SQL Session State database:
+
+    `aspnet_regsql -ssadd -S CMS_DB_SERVER -sstype p -U DOMAIN\CMS_Account -P PASSWORD`
+
+1. Open `IIS Manager`, select the 'CMS App Web' site and then click on `Advanced Settings...` in the right-hand context menu.
+
+1. In the `ID` field, set the value to a number (eg: 8000) and then click `OK` to confirm. Note this number, as we will need to use the same number on the other instances.
+
+1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then click `Generate Keys` in the right-hand context menu and then click `Apply`. Note the `Validation key` and `Decryption key` values, as we will need to use the same values on the other instances.
+
+1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+
+1. Run the following command to restart the IIS site:
+
+    ```iisreset```
+
+On the other IIS application instances, please perform the following steps to ensure load balancing works correctly:
+
+1. Open `IIS Manager`, select the 'CMS App Web' site and then click on `Advanced Settings...` in the right-hand context menu.
+
+1. In the `ID` field, set the value to the same number set on the first instance (eg: 8000) and then click `OK` to confirm.
+
+1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then set the `Validation key` and `Decryption key` values using the first instance details and then click `Apply`.
+
+1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+
+1. Run the following command to restart the IIS site:
+
+    ```iisreset```
+
+Now setup your load balancer and test to ensure that the session state is maintained across the IIS instances as they change.
+
 ### Final steps
 The CMS installation is complete. You can now open Internet Explorer and navigate to the CMS application web site. The initial account created by the Document Migration Tool can be used to log into the system.
 
@@ -342,6 +381,23 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 1. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
 
 1. Check that the upgrade was successfully deployed by logging into the CMS App Web site.
+
+### Optional: Setup Load Balancing
+If the CMS application is setup behind a load balancer, you will need to reconfigure the following settings as they are lost during a CMS application upgrade:
+
+For each IIS application instances, please perform the following steps to ensure load balancing works correctly:
+
+1. Open `IIS Manager`, select the 'CMS App Web' site.
+
+1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then set the `Validation key` and `Decryption key` values using the first instance details and then click `Apply`.
+
+1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+
+1. Run the following command to restart the IIS site:
+
+    ```iisreset```
+
+Now test to ensure that session state is maintained across the IIS instances as they change.
 
 ### Final steps
 The CMS upgrade is complete. You can now open Internet Explorer and navigate to the CMS application web site.
