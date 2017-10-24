@@ -99,7 +99,7 @@ pipeline {
                 }
 
                 stage('Build - Documentation') {
-                    agent { label 'mdp2pdf' }
+                    agent { docker 'borwell/mdp2pdf' }
                     steps {
                         // Build documentation.
                         mdp2pdf 'doc'
