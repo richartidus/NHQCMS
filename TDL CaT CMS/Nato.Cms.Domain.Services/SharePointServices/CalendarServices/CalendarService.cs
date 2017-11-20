@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
@@ -20,17 +21,19 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         private readonly ICalendarHandler _calendarHandler;
 
         /// <summary>
+        /// Unit of work to use for data access.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CalendarService"/> class.
         /// </summary>
         /// <param name="calendarHandler">The handler for interacting with calendar storage.</param>
-        public CalendarService(ICalendarHandler calendarHandler)
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        public CalendarService(ICalendarHandler calendarHandler, UnitOfWork unitOfWork)
         {
-            if (calendarHandler == null)
-            {
-                throw new ArgumentNullException(nameof(calendarHandler), "Calendar Handler cannot be null.");
-            }
-
-            _calendarHandler = calendarHandler;
+            _calendarHandler = calendarHandler ?? throw new ArgumentNullException(nameof(calendarHandler), $"{nameof(calendarHandler)} cannot be null.");
+            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
         }
 
         /// <summary>
@@ -42,7 +45,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         /// <returns>Calendar Events for the provided <see cref="User"/>.</returns>
         public IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate)
         {
-            var events = GetMeetingEvents(user, fromDate, toDate).ToList();
+            var events = GetMeetingEvents(fromDate, toDate).ToList();
             var sharePointEvents = GetCalendarHandlerEvents(user, fromDate, toDate);
             events.AddRange(sharePointEvents);
 
@@ -195,18 +198,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
-        /// Retrieve the <see cref="Meeting"/> events for a <see cref="User"/>.
+        /// Retrieve the <see cref="Meeting"/> events for a specific timeframe.
         /// </summary>
-        /// <param name="user">User to retrieve <see cref="MeetingCalendarEvent"/> for.</param>
         /// <param name="fromDate">The date from which to query the events.</param>
         /// <param name="toDate">The date to which to query the events.</param>
-        /// <returns>Meeting Calendar Events for the provided <see cref="User"/>.</returns>
-        private IEnumerable<ICalendarEvent> GetMeetingEvents(User user, DateTime fromDate, DateTime toDate)
+        /// <returns>Meeting Calendar Events for the timeframe.</returns>
+        private IEnumerable<ICalendarEvent> GetMeetingEvents(DateTime fromDate, DateTime toDate)
         {
-            var groups = user.GetActiveGroups();
-            var meetings = groups.SelectMany(group => group.Meetings
-                .Where(meeting => meeting.Start >= fromDate && meeting.End <= toDate)
-                .Select(meeting => new MeetingCalendarEvent(meeting)));
+            var meetings = _unitOfWork
+                .GetRepository<Meeting>()
+                .UnderlyingDbSet()
+                .Where(meeting => meeting.Start >= fromDate)
+                .ToList()
+                .Where(meeting => meeting.End <= toDate)
+                .Select(meeting => new MeetingCalendarEvent(meeting));
 
             return meetings;
         }

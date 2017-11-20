@@ -11,6 +11,8 @@ using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Moq.Language.Flow;
 using Nato.Cms.Common;
+using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Common.Extensions;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -27,12 +29,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_DocumentCollaborationTargetEndDateCorrect_TargetEndDateTimeSetToEndOfDay()
         {
             var user = new User();
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Revision = Revision,
+                Collaborators = Collaborators,
+                User = user
+            };
 
-            var collaboration = CollaborationService.StartCollaboration(
-                EndDateForCollaboration,
-                Revision,
-                Collaborators,
-                user);
+            var collaboration = CollaborationService.StartCollaboration(collaborationDetails, user);
 
             Assert.AreEqual(EndDateForCollaboration.ToEndOfDay(), collaboration.TargetEndDate);
         }
@@ -44,12 +49,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_DocumentCollaborationDocumentSet_RevisionSetToProvidedDocument()
         {
             var user = new User();
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Revision = Revision,
+                Collaborators = Collaborators,
+                User = user
+            };
 
-            var collaboration = CollaborationService.StartCollaboration(
-                EndDateForCollaboration,
-                Revision,
-                Collaborators,
-                user);
+            var collaboration = CollaborationService.StartCollaboration(collaborationDetails, user);
 
             Assert.AreEqual(Revision, collaboration.Revision);
         }
@@ -61,12 +69,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_EnsureRevisionStateChanged_RevisionStateChangedToUnderCollaboration()
         {
             var user = new User();
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Revision = Revision,
+                Collaborators = Collaborators,
+                User = user
+            };
 
-            var collaboration = CollaborationService.StartCollaboration(
-                EndDateForCollaboration,
-                Revision,
-                Collaborators,
-                user);
+            var collaboration = CollaborationService.StartCollaboration(collaborationDetails, user);
 
             Assert.AreEqual(RevisionStatus.UnderCollaboration, collaboration.Revision.Status);
         }
@@ -77,17 +88,20 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_EnsureRevisionNotNull_ArgumentNullExceptionThrown()
         {
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = Collaborators,
+                User = UserModels.GetValidUser()
+            };
+
             try
             {
-                CollaborationService.StartCollaboration(
-                    EndDateForCollaboration,
-                    null,
-                    Collaborators,
-                    It.IsAny<User>());
+                CollaborationService.StartCollaboration(collaborationDetails, null);
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("revision", ex.ParamName);
+                Assert.AreEqual(nameof(NewCollaborationDetails.Revision), ex.ParamName);
                 return;
             }
 
@@ -106,7 +120,15 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
                 .Callback(() => saveMethodCalled = true);
 
-            CollaborationService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators, user);
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = Collaborators,
+                Revision = Revision,
+                User = user
+            };
+
+            CollaborationService.StartCollaboration(collaborationDetails, user);
 
             Assert.IsTrue(saveMethodCalled);
         }
@@ -117,13 +139,21 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_EnsureCollaboratorsNotNull_ArugmentNullExceptionThrown()
         {
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = null,
+                Revision = Revision,
+                User = UserModels.GetValidUser()
+            };
+
             try
             {
-                CollaborationService.StartCollaboration(EndDateForCollaboration, Revision, null, It.IsAny<User>());
+                CollaborationService.StartCollaboration(collaborationDetails, null);
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("collaborators", ex.ParamName);
+                Assert.AreEqual(nameof(NewCollaborationDetails.Collaborators), ex.ParamName);
                 return;
             }
 
@@ -137,18 +167,21 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_EnsureCollaboratorsListNotEmpty_ArgumentExcpetionThrown()
         {
             var collaborators = new List<Collaborator>();
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = collaborators,
+                Revision = Revision,
+                User = UserModels.GetValidUser()
+            };
 
             try
             {
-                CollaborationService.StartCollaboration(
-                    EndDateForCollaboration,
-                    Revision,
-                    collaborators,
-                    It.IsAny<User>());
+                CollaborationService.StartCollaboration(collaborationDetails, null);
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("collaborators", ex.ParamName);
+                Assert.AreEqual(nameof(NewCollaborationDetails.Collaborators), ex.ParamName);
                 return;
             }
 
@@ -162,14 +195,21 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_EndDateBeforeTodaysDate_ArgumentExceptionThrown()
         {
             var badDate = DateTime.UtcNow.Date.Subtract(new TimeSpan(1, 0, 0, 0));
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = badDate,
+                Collaborators = Collaborators,
+                Revision = Revision,
+                User = UserModels.GetValidUser()
+            };
 
             try
             {
-                CollaborationService.StartCollaboration(badDate, Revision, Collaborators, It.IsAny<User>());
+                CollaborationService.StartCollaboration(collaborationDetails, null);
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("endDate", ex.ParamName);
+                Assert.AreEqual(nameof(NewCollaborationDetails.EndDate), ex.ParamName);
                 return;
             }
 
@@ -183,12 +223,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_CollaboratorsAddedToCollaboration_ReturnedCollaborationContainsCollaborators()
         {
             var user = new User();
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = Collaborators,
+                Revision = Revision,
+                User = user
+            };
 
-            var collaboration = CollaborationService.StartCollaboration(
-                EndDateForCollaboration,
-                Revision,
-                Collaborators,
-                user);
+            var collaboration = CollaborationService.StartCollaboration(collaborationDetails, user);
 
             foreach (var collaborator in Collaborators)
             {
@@ -203,18 +246,21 @@ namespace Nato.Cms.Domain.Services.Tests
         public void StartCollaboration_NoDuplicateCollaboratorsAllowed_ArgumentExceptionThrown()
         {
             var badCollaboratorList = new List<Collaborator> { Collaborators.First(), Collaborators.First() };
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = badCollaboratorList,
+                Revision = Revision,
+                User = UserModels.GetValidUser()
+            };
 
             try
             {
-                CollaborationService.StartCollaboration(
-                    EndDateForCollaboration,
-                    Revision,
-                    badCollaboratorList,
-                    It.IsAny<User>());
+                CollaborationService.StartCollaboration(collaborationDetails, null);
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("collaborators", ex.ParamName);
+                Assert.AreEqual(nameof(NewCollaborationDetails.Collaborators), ex.ParamName);
                 return;
             }
 
@@ -254,7 +300,15 @@ namespace Nato.Cms.Domain.Services.Tests
                         Revision.Document.Id))
                 .Callback(() => sendNotificationCollaboratorCalled = true);
 
-            CollaborationService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators, user);
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = Collaborators,
+                Revision = Revision,
+                User = user
+            };
+
+            CollaborationService.StartCollaboration(collaborationDetails, user);
             Assert.IsTrue(sendNotificationCollaboratorCalled);
         }
 
@@ -264,7 +318,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void StartCollaboration_NotificationsSentToEachCollaborators_SendNotificationCallCountMatchesCollaboratorCount()
         {
-            int notificationCallCount = 0;
+            var usersNotified = new List<User>();
 
             Collaborators.Add(CreateCollaborator(2, "John", "Smith", CollaborationRight.ReadWrite));
 
@@ -278,12 +332,29 @@ namespace Nato.Cms.Domain.Services.Tests
                         It.IsAny<string>(),
                         It.IsAny<string>(),
                         It.IsAny<int>()))
-                .Callback(() => notificationCallCount++);
+                .Callback<User, Group, Notification.Categories, string, string, string, int?>(
+                (userNotified, b, c, d, f, g, t) => usersNotified.Add(userNotified));
 
             var user = new User();
-            CollaborationService.StartCollaboration(EndDateForCollaboration, Revision, Collaborators, user);
+            var collaborationDetails = new NewCollaborationDetails()
+            {
+                EndDate = EndDateForCollaboration,
+                Collaborators = Collaborators,
+                Revision = Revision,
+                User = user
+            };
 
-            Assert.AreEqual(Collaborators.Count(), notificationCallCount);
+            CollaborationService.StartCollaboration(collaborationDetails, null);
+
+            // Ensure that the two collaborators and the originator user is notified.
+            Assert.IsTrue(usersNotified.Count == 3);
+            Assert.IsTrue(usersNotified.Contains(user)); // Ensure that the originator user was notified.
+
+            foreach(var collaborator in Collaborators)
+            {
+                // Ensure collaborators were notified.
+                Assert.IsTrue(usersNotified.Contains(collaborator.User));
+            }
         }
 
         /// <summary>
@@ -369,11 +440,10 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Check that only one email is sent to each collaborator per document that is under collaboration
-        /// document was put under collaboration)
+        /// Check that only one email is sent to each collaborator per document that is under collaboration.
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailTwice()
         {
             var sendNotificationCollaboratorCalled = 0;
             var expiredCollaborations = GetExpiredCollaborations();
@@ -400,7 +470,8 @@ namespace Nato.Cms.Domain.Services.Tests
 
             CollaborationService.EndElapsedCollaborations();
 
-            Assert.IsTrue(sendNotificationCollaboratorCalled == 1);
+            // Email is sent only to the collaborators (1) and the originator (1).
+            Assert.IsTrue(sendNotificationCollaboratorCalled == 2);
         }
 
         /// <summary>
@@ -428,7 +499,7 @@ namespace Nato.Cms.Domain.Services.Tests
 
             try
             {
-                collaborationMailBuilder.SetDocumentCollaboration(expiredCollaborations);
+                collaborationMailBuilder.SetDocumentCollaboration(expiredCollaborations).NotifyCollaborators(null);
                 Assert.Fail("No Argument Exception was thrown for an empty collaborators list");
             }
             catch (ArgumentException)
@@ -458,7 +529,7 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
 
-            var actual = collaborationMailBuilder.SetMessage("Test Message");
+            var actual = collaborationMailBuilder.SetCustomMessage("Test Message");
 
             Assert.IsInstanceOfType(actual, typeof(CollaborationMailSender));
         }
@@ -499,14 +570,14 @@ namespace Nato.Cms.Domain.Services.Tests
 
             var collaborationMailBuilder = new CollaborationMailSender(MockNotificationService.Object);
 
-            var documentCollaboration = new DocumentCollaboration(EndDateForCollaboration, Revision);
+            var documentCollaboration = new DocumentCollaboration(EndDateForCollaboration, Revision, UserModels.GetValidUser());
 
             documentCollaboration.Collaborators.Add(new Collaborator(collaborator.User, CollaborationRight.Read));
 
             collaborationMailBuilder
                 .SetDocumentCollaboration(documentCollaboration)
                 .SetReason(CollaborationChangeReason.NewCollaboration)
-                .SetMessage(message).Send();
+                .SetCustomMessage(message).NotifyCollaborators(null);
 
             Assert.IsTrue(correctMessageBodyWasFormed);
         }
@@ -528,18 +599,19 @@ namespace Nato.Cms.Domain.Services.Tests
             var collaborationMailSender = new CollaborationMailSender(notificationService.Object);
             var collaborationMessage = new CollaborationMessage()
             {
-                Collaboration = new DocumentCollaboration(DateTime.UtcNow, revision.Object),
+                Collaboration = new DocumentCollaboration(DateTime.UtcNow, revision.Object, UserModels.GetValidUser()),
                 Message = "This is an example message.",
                 TimeSubmitted = DateTime.UtcNow,
                 Author = UserModels.GetValidUser()
             };
             var collaborators = new List<Collaborator>()
             {
-                new Collaborator(new User(1), CollaborationRight.Read),
+                new Collaborator(new User(2), CollaborationRight.Read),
                 new Collaborator(new User(3), CollaborationRight.Read)
             };
+            collaborationMessage.Collaboration.Collaborators.AddRange(collaborators);
 
-            collaborationMailSender.NotifyCollaboratorsOfNewMessage(collaborationMessage, collaborators);
+            collaborationMailSender.NotifyNewMessage(collaborationMessage, UserModels.GetValidUser());
             var emailSentToAllCollaborators = collaborators.All(collaborator => collaborationsSentTo.Any(user => user.Id == collaborator.User.Id));
             Assert.IsTrue(emailSentToAllCollaborators);
         }

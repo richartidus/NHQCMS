@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
     public class GroupViewModel
     {
         /// <summary>
-        /// Database Id for the Group
+        /// Gets or sets Database Id for the Group
         /// </summary>
         public int Id { get; set; }
 

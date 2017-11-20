@@ -19,32 +19,7 @@
 <SonarQubeAnalysisProperties  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
 
   <Property Name="sonar.exclusions">
-    **/NLog.xsd,
-    **/Content/bootstrap**,
-    **/Content/BBConverter**,
-    **/Content/DataTables**,
-    **/Content/font-awesome**,
-    **/Content/images**,
-    **/Content/less**,
-    **/Content/themes**,
-    **/Content/wysibb**,
-    **/obj/**,
-    **/Scripts/*.intellisense.js,
-    **/Scripts/_references.js,
-    **/Scripts/ajax-form.js,
-    **/Scripts/bootbox**,
-    **/Scripts/bootstrap**,
-    **/Scripts/DataTables**,
-    **/Scripts/es5-shim**,
-    **/Scripts/firstopinion-formatter.js**,
-    **/Scripts/FullCalendar**,
-    **/Scripts/html5shiv**,
-    **/Scripts/jquery**,
-    **/Scripts/jstree**,
-    **/Scripts/modernizr**,
-    **/Scripts/moment**,
-    **/Scripts/respond**,
-    **/Scripts/sprintf.js**
+    **/NLog.xsd,**/Content/bootstrap**,**/Content/BBConverter**,**/Content/DataTables**,**/Content/font-awesome**,**/Content/images**,**/Content/less**,**/Content/themes**,**/Content/wysibb**,**/node_modules/**,**/obj/**,**/Scripts/*.intellisense.js,**/Scripts/_references.js,**/Scripts/ajax-form.js,**/Scripts/bootbox**,**/Scripts/bootstrap**,**/Scripts/DataTables**,**/Scripts/es5-shim**,**/Scripts/firstopinion-formatter.js**,**/Scripts/FullCalendar**,**/Scripts/html5shiv**,**/Scripts/jquery**,**/Scripts/jstree**,**/Scripts/modernizr**,**/Scripts/moment**,**/Scripts/respond**,**/Scripts/sprintf.js**
   </Property>
 
   <!--

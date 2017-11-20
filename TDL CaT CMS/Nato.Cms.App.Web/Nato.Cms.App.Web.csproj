@@ -621,6 +621,7 @@
     <Content Include="Views\Documents\PublishDraftModal\PublishDraftModalSuccess.cshtml" />
     <Content Include="Views\SharePointExplorer\DeleteFile.cshtml" />
     <None Include="AlwaysRunAppPool.ps1" />
+    <None Include="package.json" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1766,6 +1767,7 @@
     <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
     <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
     <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
+    <Content Include="node_modules\**" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

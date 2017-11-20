@@ -219,7 +219,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             var actionees = "Nations and SCs";
             if (baseActionItem.IncludeAllActionees == false)
             {
-                actionees = string.Join(", ", baseActionItem.ExplicitlyIncludedActionees.Select(actionee => actionee.Abbreviation).ToArray());
+                // Show explicity include actionees and exempt in the report.
+                var actioneesList = baseActionItem.ExplicitlyIncludedActionees.Concat(baseActionItem.SelfExemptedActionees);
+                actionees = string.Join(", ", actioneesList.OrderBy(actionee => actionee.Abbreviation).Select(actionee => actionee.Abbreviation).ToArray());
             }
 
             // Add the actionees/deadline.

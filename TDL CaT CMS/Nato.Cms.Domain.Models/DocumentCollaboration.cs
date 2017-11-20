@@ -13,14 +13,16 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaboration"/> class.
         /// </summary>
-        /// <param name="endDate">End date of the collaboration</param>
-        /// <param name="revision">Revision of document to be collaborated on</param>
-        public DocumentCollaboration(DateTime endDate, Revision revision)
+        /// <param name="endDate">End date of the collaboration.</param>
+        /// <param name="revision">Revision of document to be collaborated on.</param>
+        /// <param name="user">User that started the collaboration.</param>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        public DocumentCollaboration(DateTime endDate, Revision revision, User user)
         {
             StartDate = DateTime.UtcNow;
             TargetEndDate = endDate.ToEndOfDay();
-            Revision = revision;
-            Collaborators = new List<Collaborator>();
+            Revision = revision ?? throw new ArgumentNullException(nameof(revision), $"{nameof(revision)} cannot be null.");
+            OriginatorUser = user ?? throw new ArgumentNullException(nameof(user), $"{nameof(user)} cannot be null.");
         }
 
         /// <summary>
@@ -75,23 +77,11 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the collaborators working on the document
         /// </summary>
-        public virtual ICollection<Collaborator> Collaborators { get; private set; }
+        public virtual ICollection<Collaborator> Collaborators { get; private set; } = new List<Collaborator>();
 
         /// <summary>
         /// Gets or sets the messages submitted within the collaboration.
         /// </summary>
         public virtual ICollection<CollaborationMessage> CollaborationMessages { get; set; }
-
-        /// <summary>
-        /// Set the user who started the collaboration
-        /// </summary>
-        /// <param name="user">The user who started the collaboration.</param>
-        public void SetUserWhoStartedCollaboration(User user)
-        {
-            if (user != null)
-            {
-                OriginatorUser = user;
-            }
-        }
     }
 }

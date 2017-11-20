@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
-    /// Responsible for sending collaboration notifications
+    /// Responsible for sending collaboration notifications.
     /// </summary>
     public class CollaborationMailSender : ICollaborationMailSender
     {
@@ -21,104 +21,55 @@ namespace Nato.Cms.Domain.Services
             @"{0} has added a new message for the collaboration on document: {1}, at {2}.";
 
         /// <summary>
-        /// Responsible for sending notifications and emails to members of a Group
+        /// Responsible for sending notifications and emails.
         /// </summary>
         private readonly INotificationService _notificationService;
 
         /// <summary>
-        /// Local store of the <see cref="CollaborationChangeReason"/>
-        /// </summary>
-        private CollaborationChangeReason _changeReason = default(CollaborationChangeReason);
-
-        /// <summary>
-        /// Contains the reason for document collaboration termination <see cref="CollaborationChangeReason"/>
-        /// </summary>
-        private string _changeReasonDisplayName = default(string);
-
-        /// <summary>
-        /// Holds the user that has <see cref="_documentCollaboration"/> checked out
-        /// </summary>
-        private User _checkOutUser;
-
-        /// <summary>
-        /// Contains the display text for displaying the access right to a document
-        /// </summary>
-        private Collaborator _collaborator = default(Collaborator);
-
-        /// <summary>
-        /// Relating to the <see cref="Revision"/> under collaboration
+        /// Relating to the <see cref="Revision"/> under collaboration.
         /// </summary>
         private DocumentCollaboration _documentCollaboration = default(DocumentCollaboration);
 
         /// <summary>
-        /// Email body
+        /// Local store of the <see cref="CollaborationChangeReason"/>/
         /// </summary>
-        private string _notificationMessage = default(string);
+        private CollaborationChangeReason _changeReason = default(CollaborationChangeReason);
 
         /// <summary>
-        /// The optional custom message to include when starting a Collaboration.
+        /// Contains the reason for collaboration termination <see cref="CollaborationChangeReason"/>.
+        /// </summary>
+        private string _changeReasonDisplayName = default(string);
+
+        /// <summary>
+        /// The optional custom message to include when starting a collaboration.
         /// </summary>
         private string _customMessage = default(string);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CollaborationMailSender"/> class.
         /// </summary>
-        /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications</param>
+        /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications.</param>
         public CollaborationMailSender(INotificationService notificationService)
         {
             _notificationService = notificationService;
         }
 
         /// <summary>
-        /// Send the notification to the user
+        /// Set the <see cref="DocumentCollaboration"/>.
         /// </summary>
-        public void Send()
+        /// <param name="documentCollaboration">The <see cref="DocumentCollaboration"/> to use.</param>
+        /// <returns>This <see cref="CollaborationMailSender"/>.</returns>
+        public ICollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
         {
-            if (_checkOutUser != null)
-            {
-                SendNotification(_checkOutUser);
-            }
-            else
-            {
-                foreach (var collaborator in _documentCollaboration.Collaborators)
-                {
-                    _collaborator = collaborator;
-                    SendNotification(collaborator.User);
-                }
-            }
-
-            ResetBuilder();
+            _documentCollaboration = documentCollaboration;
+            return this;
         }
 
         /// <summary>
-        /// Notify the user who started collaboration that the originator has actioned their check out
+        /// Set the collaboration termination reason.
         /// </summary>
-        public void NotifyOriginator()
-        {
-            SendNotification(_documentCollaboration.OriginatorUser);
-            ResetBuilder();
-        }
-
-        /// <summary>
-        /// If the automatic collaboration ending fails, notify a given user
-        /// </summary>
-        /// <param name="user">Typically a Super User</param>
-        public void NotifyOfAutomaticCollaborationEndFailure(User user)
-        {
-            var emailHandler = _notificationService.GetEmailHandler();
-            var email = emailHandler.NewMailMessageFromSystem(user.Email, user.AdditionalEmail);
-
-            email.Subject = "[CMS System Alert] Failed to end collaborations that have expired!";
-            email.Body = ExpiredCollaborationsFailedToStop();
-
-            emailHandler.SendMessage(email);
-        }
-
-        /// <summary>
-        /// Set the collaboration termination reason
-        /// </summary>
-        /// <param name="changeReason">Reason for ending the collaboration</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
+        /// <param name="changeReason">Reason for ending the collaboration.</param>
+        /// <returns>This <see cref="CollaborationMailSender"/>.</returns>
         public ICollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
             _changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
@@ -127,93 +78,111 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Figures out what notification message to send based on the <see cref="CollaborationChangeReason"/>
-        /// </summary>
-        private void DetermineSetNotificationMessage()
-        {
-            switch (_changeReason)
-            {
-                case CollaborationChangeReason.TimeExpired:
-                case CollaborationChangeReason.OriginatorStoppedCollaboration:
-                    _notificationMessage = CollaborationEnded();
-                    break;
-                case CollaborationChangeReason.NewCollaboration:
-                    _notificationMessage = CollaborationStarted();
-                    break;
-                case CollaborationChangeReason.OriginatorWantsToStopCollaboration:
-                    _notificationMessage = OriginatorWantsToEndCollaboration();
-                    break;
-                default:
-                    _notificationMessage = CollaborationActioned();
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// Set the Document Collaboration
-        /// </summary>
-        /// <param name="documentCollaboration">Containing the Collaborators for a Revision</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        public ICollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
-        {
-            _documentCollaboration = documentCollaboration;
-            CheckDocumentCollaboration();
-            return this;
-        }
-
-        /// <summary>
-        /// State the user who has the document checked out
-        /// </summary>
-        /// <param name="user">User who has the document checked out</param>
-        /// <returns>This <see cref="CollaborationMailSender"/></returns>
-        public ICollaborationMailSender SetCheckedOutUser(User user)
-        {
-            if (user != null)
-            {
-                _checkOutUser = user;
-            }
-
-            return this;
-        }
-
-        /// <summary>
         /// Set a custom message to send in the email to the Collaboration.
         /// </summary>
         /// <param name="message">The message to send.</param>
         /// <returns>This object.</returns>
-        public ICollaborationMailSender SetMessage(string message)
+        public ICollaborationMailSender SetCustomMessage(string message)
         {
-            if (message == null)
-            {
-                _customMessage = string.Empty;
-            }
-
             _customMessage = message;
-
             return this;
         }
 
         /// <summary>
-        /// Notify all collaborators of a collaboration that a new message has been added.
+        /// Send the appropriate notification to all collaborators.
+        /// </summary>
+        /// <param name="currentUser">The current user.</param>
+        public void NotifyCollaborators(User currentUser)
+        {
+            // Validate builder.
+            ValidateBuilder();
+
+            // Send notification to each collaborator.
+            foreach (var collaborator in _documentCollaboration.Collaborators)
+            {
+                // Skip if collaborator is current user.
+                if (currentUser == null || currentUser.Id != collaborator.User.Id)
+                {
+                    var notificationMessage = DetermineSetNotificationMessage(collaborator.User);
+                    _notificationService.SendNotification(
+                        collaborator.User,
+                        _documentCollaboration.Revision.Document.Group,
+                        Notification.Categories.Action,
+                        notificationMessage,
+                        "Documents",
+                        "Document",
+                        _documentCollaboration.Revision.Document.Id);
+                }
+            }
+
+            // Also notify originator (skip if is current user)?
+            if (currentUser == null || currentUser.Id != _documentCollaboration.OriginatorUser.Id)
+            {
+                NotifyOriginator();
+            }
+
+            // Reset the builder.
+            ResetBuilder();
+        }
+
+        /// <summary>
+        /// Send the appropriate notification to the collaboration originator.
+        /// </summary>
+        public void NotifyOriginator()
+        {
+            // Validate builder.
+            ValidateBuilder();
+
+            // Send notification to originator.
+            var notificationMessage = DetermineSetNotificationMessage(_documentCollaboration.OriginatorUser);
+            _notificationService.SendNotification(
+                _documentCollaboration.OriginatorUser,
+                _documentCollaboration.Revision.Document.Group,
+                Notification.Categories.Action,
+                notificationMessage,
+                "Documents",
+                "Document",
+                _documentCollaboration.Revision.Document.Id);
+
+            // Reset the builder.
+            ResetBuilder();
+        }
+
+        /// <summary>
+        /// Notify all collaborators/originator of a collaboration that a new message has been added.
         /// </summary>
         /// <param name="message">Message that has been added to the collaboration.</param>
-        /// <param name="collaborators">Collaborators that are to be notified.</param>
-        public void NotifyCollaboratorsOfNewMessage(CollaborationMessage message, IEnumerable<Collaborator> collaborators)
+        /// <param name="currentUser">The current user.</param>
+        public void NotifyNewMessage(CollaborationMessage message, User currentUser)
         {
-            var authorName = $"{message.Author.FirstName} {message.Author.LastName}";
-            foreach (var collaborator in collaborators)
+            // Check message is valid.
+            if (message == null)
             {
-                _notificationMessage = string.Format(
-                    NewCollaborationMessageBody,
-                    authorName,
-                    message.Collaboration.Revision.Document.DocumentNumber,
-                    message.TimeSubmitted.ToLongTimeString());
+                throw new ArgumentNullException(nameof(message), $"{nameof(message)} cannot be null.");
+            }
 
+            // Fetch the users to send the message to.
+            var users = message.Collaboration.Collaborators.Select(collaborator => collaborator.User).ToList();
+            users.Add(message.Collaboration.OriginatorUser);
+
+            // Remove the current user, as they are the one sending the message.
+            users.Remove(currentUser);
+
+            // Form the mesage to send.
+            var notificationMessage = string.Format(
+                NewCollaborationMessageBody,
+                $"{message.Author.FirstName} {message.Author.LastName}",
+                message.Collaboration.Revision.Document.DocumentNumber,
+                message.TimeSubmitted.ToLongTimeString());
+
+            // Send the message to the users.
+            foreach (var user in users)
+            {
                 _notificationService.SendNotification(
-                    collaborator.User,
+                    user,
                     message.Collaboration.Revision.Document.Group,
                     Notification.Categories.Information,
-                    _notificationMessage,
+                    notificationMessage,
                     "Documents",
                     "Document",
                     message.Collaboration.Revision.Document.Id);
@@ -221,59 +190,147 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Resets all the internal properties once it has build an object
+        /// Figures out what notification message to send based on the <see cref="CollaborationChangeReason"/>.
+        /// </summary>
+        /// <param name="user">User to send notifications to.</param>
+        /// <returns>The notification message to use.</returns>
+        private string DetermineSetNotificationMessage(User user)
+        {
+            var notificationMessage = string.Empty;
+
+            switch (_changeReason)
+            {
+                case CollaborationChangeReason.TimeExpired:
+                case CollaborationChangeReason.OriginatorStoppedCollaboration:
+                    notificationMessage = CollaborationEnded();
+                    break;
+                case CollaborationChangeReason.NewCollaboration:
+                    notificationMessage = CollaborationStarted(user);
+                    break;
+                case CollaborationChangeReason.OriginatorWantsToStopCollaboration:
+                    notificationMessage = OriginatorWantsToEndCollaboration();
+                    break;
+                default:
+                    notificationMessage = CollaborationActioned();
+                    break;
+            }
+
+            return notificationMessage;
+        }
+
+        /// <summary>
+        /// Resets all the internal properties of the builder, ready for reuse.
         /// </summary>
         private void ResetBuilder()
         {
-            _notificationMessage = default(string);
             _documentCollaboration = default(DocumentCollaboration);
             _changeReasonDisplayName = default(string);
             _changeReason = default(CollaborationChangeReason);
-            _collaborator = default(Collaborator);
-            _checkOutUser = default(User);
             _customMessage = default(string);
         }
 
         /// <summary>
-        /// Send notifications to a user
+        /// Validate the builder settings.
         /// </summary>
-        /// <param name="user">User to send notifications to</param>
-        private void SendNotification(User user)
+        private void ValidateBuilder()
         {
-            DetermineSetNotificationMessage();
-            _notificationService.SendNotification(
-                user,
-                _documentCollaboration.Revision.Document.Group,
-                Notification.Categories.Action,
-                _notificationMessage,
-                "Documents",
-                "Document",
-                _documentCollaboration.Revision.Document.Id);
-        }
-
-        /// <summary>
-        /// Checks that the document collaboration has every collaborator
-        /// </summary>
-        private void CheckDocumentCollaboration()
-        {
+            // Check the document collaboration has been set.
             if (_documentCollaboration == null)
             {
-                throw new NullReferenceException("There are no document collaborations");
+                throw new BuilderException("You must set a document collaboration.", nameof(_documentCollaboration));
             }
 
-            if (!_documentCollaboration.Collaborators.Any())
+            // Check the document collaboration has some collaboartors!
+            if (_documentCollaboration.Collaborators.Any() == false)
             {
-                throw new ArgumentException("Collaborators cannot be empty");
+                throw new ArgumentException("Collaborators cannot be empty.");
+            }
+
+            // Check the reason has been set.
+            if (_changeReason == default(CollaborationChangeReason))
+            {
+                throw new BuilderException("You must set a change reason.", nameof(_changeReason));
             }
         }
 
         /// <summary>
-        /// Gets the display text for the collaboration right
+        /// Email body message for collaborations that have expired.
         /// </summary>
-        /// <returns></returns>
-        private string GetDisplayTextForCollaborationRight(CollaborationRight right)
+        /// <returns>Message body.</returns>
+        private string CollaborationEnded()
         {
-            var fieldInfo = right.GetType().GetField(right.ToString());
+            return string.Format(
+                @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
+                _documentCollaboration.Revision.Document.DocumentNumber,
+                _changeReasonDisplayName);
+        }
+
+        /// <summary>
+        /// Email body message for collaborations that have been started.
+        /// </summary>
+        /// <param name="user">User to send notifications to.</param>
+        /// <returns>Message body.</returns>
+        private string CollaborationStarted(User user)
+        {
+            var stringBuilder = new StringBuilder();
+
+            // Fetch the collaboration details.
+            var collaboratorDetails = _documentCollaboration.Collaborators.SingleOrDefault(collaborator => collaborator.User.Id == user.Id);
+
+            // Main body content.
+            var mainBody = string.Format(
+                @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}.",
+                _documentCollaboration.Revision.Document.DocumentNumber,
+                _documentCollaboration.TargetEndDate.ToLongDateString());
+            if (collaboratorDetails != default(Collaborator))
+            {
+                mainBody += string.Format(
+                    " You have been allocated {0} access to the document.",
+                    GetDisplayTextForCollaborationRight(collaboratorDetails));
+            }
+
+            stringBuilder.AppendLine(mainBody);
+
+            // Add custom message?
+            if (string.IsNullOrEmpty(_customMessage) == false)
+            {
+                stringBuilder.AppendLine(_customMessage);
+            }
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Email body message for when the collaborator wants to end the collaboration.
+        /// </summary>
+        /// <returns>Message body.</returns>
+        private string OriginatorWantsToEndCollaboration()
+        {
+            return string.Format(
+                @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
+                _changeReasonDisplayName,
+                _documentCollaboration.Revision.Document.DocumentNumber);
+        }
+
+        /// <summary>
+        /// Email body message for collaborations that have been actioned (generic).
+        /// </summary>
+        /// <returns>Message body.</returns>
+        private string CollaborationActioned()
+        {
+            return string.Format(
+                "Collaboration on document: {0} has been actioned by the collaborator.",
+                _documentCollaboration.Revision.Document.DocumentNumber);
+        }
+
+        /// <summary>
+        /// Gets the display text for the collaboration right.
+        /// </summary>
+        /// <param name="collaborator">The collaborator to use.</param>
+        /// <returns>The formatted text.</returns>
+        private string GetDisplayTextForCollaborationRight(Collaborator collaborator)
+        {
+            var fieldInfo = collaborator.CollaborationRight.GetType().GetField(collaborator.CollaborationRight.ToString());
 
             var descriptionAttributes = fieldInfo.GetCustomAttributes(
                 typeof(DisplayAttribute),
@@ -284,79 +341,7 @@ namespace Nato.Cms.Domain.Services
                 return string.Empty;
             }
 
-            return (descriptionAttributes.Length > 0) ? descriptionAttributes[0].Name : right.ToString();
-        }
-
-        /// <summary>
-        /// Email body message for collaborations that have expired
-        /// </summary>
-        /// <returns>Message body</returns>
-        private string CollaborationEnded()
-        {
-            return string.Format(
-                @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                _documentCollaboration.Revision.Document.DocumentNumber,
-                _changeReasonDisplayName);
-        }
-
-        /// <summary>
-        /// Email body message for when the collaborator wants to end the collaboration
-        /// </summary>
-        /// <returns>Message body</returns>
-        private string OriginatorWantsToEndCollaboration()
-        {
-            return string.Format(
-                @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
-                _changeReasonDisplayName,
-                _documentCollaboration.Revision.Document.DocumentNumber);
-        }
-
-        /// <summary>
-        /// Email body message for collaborations that have been started
-        /// </summary>
-        /// <returns>Message body</returns>
-        private string CollaborationStarted()
-        {
-            var stringBuilder = new StringBuilder();
-
-            var mainBody = string.Format(
-                @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
-                _documentCollaboration.Revision.Document.DocumentNumber,
-                _documentCollaboration.TargetEndDate.ToLongDateString(),
-                GetDisplayTextForCollaborationRight(_collaborator.CollaborationRight));
-
-            stringBuilder.AppendLine(mainBody);
-
-            if (!string.IsNullOrEmpty(_customMessage))
-            {
-                stringBuilder.AppendLine(_customMessage);
-            }
-
-            return stringBuilder.ToString();
-        }
-
-        /// <summary>
-        /// Email body message for collaborations that have been actioned (generic)
-        /// </summary>
-        /// <returns>Message body</returns>
-        private string CollaborationActioned()
-        {
-            return string.Format(
-                "Collaboration on document: {0} has been actioned by the collaborator.",
-                _documentCollaboration.Revision.Document.DocumentNumber);
-        }
-
-        /// <summary>
-        /// Email body message for when the collaboration expired tool has failed
-        /// </summary>
-        /// <returns>Message body</returns>
-        private string ExpiredCollaborationsFailedToStop()
-        {
-            return string.Format(
-                "Automatic termination of collaboration failed" +
-                Environment.NewLine +
-                Environment.NewLine +
-                "Please contact your system administrator");
+            return (descriptionAttributes.Length > 0) ? descriptionAttributes[0].Name : collaborator.CollaborationRight.ToString();
         }
     }
 }

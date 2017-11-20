@@ -1,101 +1,114 @@
 pipeline {
     agent none
     stages {
-        stage('Build - Web Solution') {
-            agent { label 'vs2017 && net46' }
-            steps {
-                dir('TDL CaT CMS') {
-                    withEnv([
-                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                        "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
-                    ]) {
-                        withSonarQubeEnv('sonarqube') {
-                            sonarqubeMsbuildStart("NAT001")
+        stage('Build') {
+            parallel {
+                stage('Build - Web Solution') {
+                    agent { label 'vs2017 && net46' }
+                    steps {
+                        dir('TDL CaT CMS') {
+                            withEnv([
+                                "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
+                                "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
+                                "codeCoverage15=${tool name: 'Code Coverage 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
+                            ]) {
+                                withSonarQubeEnv('sonarqube') {
+                                    sonarqubeMsbuildStart("NAT001",
+                                        "/d:sonar.cs.vstest.reportsPaths=\"%CD%/TestResults/*.trx\" /d:sonar.cs.vscoveragexml.reportsPaths=\"%CD%/VisualStudio.coveragexml\"")
 
-                            // Build web solution.
-                            bat "nuget.exe restore"
-                            bat "\"$msbuild15\"" +
-                                " \"NATO CMS.sln\"" +
-                                " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
+                                    // Install client dependencies.
+                                    dir('Nato.Cms.App.Web') {
+                                        bat "npm install"
+                                    }
 
-                            // Run tests.
-                            bat(returnStatus: true,
-                                script: "\"$vstest15\"" +
-                                    " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                                    " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                                    " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                                    " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                    " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                                    " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                    " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                                    " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
-                                    " /UseVsixExtensions:false /Logger:trx /Parallel"
-                            );
+                                    // Build web solution.
+                                    bat "nuget.exe restore"
+                                    bat "\"$msbuild15\"" +
+                                        " \"NATO CMS.sln\"" +
+                                        " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
-                            sonarqubeMsbuildEnd()
+                                    // Run tests.
+                                    bat(returnStatus: true,
+                                        script: "\"$codeCoverage15\" collect /output:\"%CD%/VisualStudio.coverage\"" +
+                                            " \"$vstest15\"" +
+                                                " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
+                                                " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
+                                                " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
+                                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                                " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
+                                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                                " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
+                                                " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
+                                                " /UseVsixExtensions:false /Logger:trx /Parallel"
+                                    );
+                                    bat "\"$codeCoverage15\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
+
+                                    sonarqubeMsbuildEnd()
+                                }
+                            }
+
+                            // Record test results.
+                            dir('TestResults') {
+                                mstestResults()
+                            }
+
+                            // Stash web solution PowerShell scripts.
+                            dir('Nato.Cms.App.Web') {
+                                stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
+                            }
+
+                            // Stash web solution artifacts.
+                            dir('Nato.Cms.App.Web/Release/NCMS App Web') {
+                                stash name: 'WebSolution-Files', includes: '**'
+                            }
+
+                            // Stash web solution dlls for DMT build.
+                            dir('Nato.Cms.App.Web/bin') {
+                                stash name: 'WebSolution-Dlls', includes: 'Nato**'
+                            }
                         }
                     }
+                }
 
-                    // Record test results.
-                    dir('TestResults') {
-                        mstestResults()
-                    }
+                stage('Build - SharePoint Solution') {
+                    agent { label 'sharepoint2013 && net46' }
+                    steps {
+                        dir('CmsSharePointIntegration') {
+                            withEnv([
+                                "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
+                            ]) {
+                                // Build SharePoint solution.
+                                bat "nuget.exe restore"
+                                bat "\"$msbuild15\"" +
+                                    " \"NATO CMS SharePoint Integration.sln\"" +
+                                    " /p:VersionSuffix=${versionSuffix()};VersionBuild=${mathUtils.random(1, 65535)};IsPackaging=True;Configuration=Release"
+                            }
 
-                    // Stash web solution PowerShell scripts.
-                    dir('Nato.Cms.App.Web') {
-                        stash name: 'WebSolution-Scripts', includes: 'AlwaysRunAppPool.ps1'
-                    }
+                            // Stash SharePoint solution artifacts.
+                            dir('Nato.Cms.SharePointIntegration/bin/Release') {
+                                stash name: 'SharePointSolution-Files', includes: 'NATO CMS SharePoint Integration.wsp'
+                            }
 
-                    // Stash web solution artifacts.
-                    dir('Nato.Cms.App.Web/Release/NCMS App Web') {
-                        stash name: 'WebSolution-Files', includes: '**'
-                    }
-
-                    // Stash web solution dlls for DMT build.
-                    dir('Nato.Cms.App.Web/bin') {
-                        stash name: 'WebSolution-Dlls', includes: 'Nato**'
+                            // Stash SharePoint deployment scripts.
+                            dir('SolutionUpdater') {
+                                stash name: 'SharePointSolution-TaskRunner', includes: 'TaskRunner.ps1'
+                                stash name: 'SharePointSolution-Updater', includes: 'UpdateSolution.ps1'
+                            }
+                        }
                     }
                 }
-            }
-        }
 
-        stage('Build - SharePoint Solution') {
-            agent { label 'sharepoint2013 && net46' }
-            steps {
-                dir('CmsSharePointIntegration') {
-                    withEnv([
-                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
-                    ]) {
-                        // Build SharePoint solution.
-                        bat "nuget.exe restore"
-                        bat "\"$msbuild15\"" +
-                            " \"NATO CMS SharePoint Integration.sln\"" +
-                            " /p:VersionSuffix=${versionSuffix()};VersionBuild=${mathUtils.random(1, 65535)};IsPackaging=True;Configuration=Release"
+                stage('Build - Documentation') {
+                    agent { docker 'borwell/mdp2pdf' }
+                    steps {
+                        // Build documentation.
+                        mdp2pdf 'doc'
+
+                        // Stash documentation artifacts.
+                        dir('doc') {
+                            stash name: 'Documentation-Files', includes: '*.pdf'
+                        }
                     }
-
-                    // Stash SharePoint solution artifacts.
-                    dir('Nato.Cms.SharePointIntegration/bin/Release') {
-                        stash name: 'SharePointSolution-Files', includes: 'NATO CMS SharePoint Integration.wsp'
-                    }
-
-                    // Stash SharePoint deployment scripts.
-                    dir('SolutionUpdater') {
-                        stash name: 'SharePointSolution-TaskRunner', includes: 'TaskRunner.ps1'
-                        stash name: 'SharePointSolution-Updater', includes: 'UpdateSolution.ps1'
-                    }
-                }
-            }
-        }
-
-        stage('Build - Documentation') {
-            agent { label 'mdp2pdf' }
-            steps {
-                // Build documentation.
-                mdp2pdf 'doc'
-
-                // Stash documentation artifacts.
-                dir('doc') {
-                    stash name: 'Documentation-Files', includes: '*.pdf'
                 }
             }
         }
