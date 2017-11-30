@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<Nato.Cms.App.Web.Models.Groups.Participants.ParticipantsUserViewModel>
 
 <div class="row-fluid">
-    <table class="table table-middle table-hover sortable-table">
+    <table class="table table-middle table-hover sortable-table-csv">
         <thead>
             <tr>
                 <th>@Html.DisplayNameFor(model => model.Nation)</th>
@@ -15,7 +15,7 @@
                 <th>@Html.DisplayNameFor(model => model.Position)</th>
                 @if ((bool)TempData["AllowMoreUserDetails"])
             {
-                    <th class="dt-no-sort"></th>
+                    <th class="dt-no-sort no-export"></th>
                 }
             </tr>
         </thead>
