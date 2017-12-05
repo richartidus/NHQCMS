@@ -139,9 +139,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return new NavBarNotificationsViewModel(
                         GetRepository<Notification>()
-                            .Get()
+                            .UnderlyingDbSet()
                             .Where(x => x.User.Id == userId && x.Read == false)
-                            .OrderByDescending(x => x.Time),
+                            .OrderByDescending(x => x.Time)
+                            .ToList(),
                         userId);
         }
 
