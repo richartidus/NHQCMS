@@ -1,36 +1,30 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// Represents a single pending account for action.
+    /// </summary>
     public class PendingAccountActionViewModel
     {
         /// <summary>
-        /// Possible actions to perform on a pending account.
-        /// </summary>
-        public enum PendingAction
-        {
-            Approve,
-
-            Activate
-        }
-
-        /// <summary>
-        /// The ID of the account the action is being performed on.
+        /// Gets or sets the ID of the account the action is being performed on.
         /// </summary>
         [Required]
         public int AccountId { get; set; }
 
         /// <summary>
-        /// The role selected by the HoD or group manager for the pending account to have.
+        /// Gets or sets the role selected by the HoD or group manager for the pending account to have.
         /// </summary>
         [Required]
         public AccountRole ActualRole { get; set; }
 
         /// <summary>
-        /// The action to perform on the account.
+        /// Gets or sets the action to perform on the account.
         /// </summary>
         [Required]
-        public PendingAction Action { get; set; }
+        public AccountApprovalActionType Action { get; set; }
     }
 }
