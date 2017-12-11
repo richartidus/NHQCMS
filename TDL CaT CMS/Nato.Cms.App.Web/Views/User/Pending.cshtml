@@ -1,4 +1,7 @@
 ﻿@using Nato.Cms.Domain.Models.Enums
+@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models;
+@using Nato.Cms.App.Web.Models.Users.Enums;
 @model Nato.Cms.App.Web.Models.PendingAccountsViewModel
 @{
     ViewBag.Title = "Pending";
@@ -219,9 +222,9 @@ else
             @foreach (var approvalRequest in Model.PendingManagerActivations)
             {
                 var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<AccountRole>(approvalRequest.Account.Role);
+                @Html.AntiForgeryToken()
                 using (Html.BeginForm())
                 {
-                    @Html.AntiForgeryToken()
                     @Html.Hidden("AccountId", approvalRequest.Account.Id)
                     <div class="panel panel-default">
                         <div class="panel-heading" style="font-size: 24px;">
@@ -363,7 +366,8 @@ else
                                         <span class="input-group-addon">Actual User Type</span>
                                         @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
                                         <span class="input-group-btn">
-                                            <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                            @Html.Hidden("Action", AccountApprovalActionType.Activate)
+                                            <button name="Action" value="Activate" type="submit" class="btn btn-success form-submit"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                         </span>
                                     </div>
                                 }
@@ -392,152 +396,190 @@ else
                 var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<AccountRole>(approvalRequest.Account.Role);
                 using (Html.BeginForm())
                 {
-                    @Html.AntiForgeryToken()
-                    @Html.Hidden("AccountId", approvalRequest.Account.Id)
-                    <div class="panel panel-default">
-                        <div class="panel-heading" style="font-size: 24px;">
-                            @approvalRequest.Account.User.FirstName @approvalRequest.Account.User.LastName
+            @Html.AntiForgeryToken()
+            @Html.Hidden("AccountId", approvalRequest.Account.Id)
+            <div class="panel panel-default">
+                <div class="panel-heading" style="font-size: 24px;">
+                    @approvalRequest.Account.User.FirstName @approvalRequest.Account.User.LastName
+                </div>
+
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <td>Group</td>
+                            <td>@approvalRequest.Account.Group.Name</td>
+                        </tr>
+                        <tr>
+                            <td>Rank / Title</td>
+                            <td>@approvalRequest.Account.User.NatoRankTitle</td>
+                        </tr>
+                        @if (approvalRequest.Account.User.NatoGrade != null)
+                                {
+                                <tr>
+                                    <td>NATO Grade</td>
+                                    <td>@approvalRequest.Account.User.NatoGrade.Name</td>
+                                </tr>
+                                }
+                        @if (approvalRequest.Account.User.MilitaryService != null)
+                                {
+                                <tr>
+                                    <td>Military Service</td>
+                                    <td>@approvalRequest.Account.User.MilitaryService.Name</td>
+                                </tr>
+                                }
+                        <tr>
+                            <td>Last Name</td>
+                            <td>@approvalRequest.Account.User.LastName</td>
+                        </tr>
+                        <tr>
+                            <td>First Name</td>
+                            <td>@approvalRequest.Account.User.FirstName</td>
+                        </tr>
+                        <tr>
+                            <td>Nationality</td>
+                            <td>@approvalRequest.Account.User.Nationality.Name</td>
+                        </tr>
+
+                        <tr>
+                            <td>Organisation / Company</td>
+                            <td>@approvalRequest.Account.User.Organisation</td>
+                        </tr>
+                        <tr>
+                            <td>Position / Job Title</td>
+                            <td>@approvalRequest.Account.User.Position</td>
+                        </tr>
+
+                        @if (approvalRequest.Account.User.AddressLine1 != null)
+                                {
+                                <tr>
+                                    <td>Address Line 1</td>
+                                    <td>@approvalRequest.Account.User.AddressLine1</td>
+                                </tr>
+                                }
+                        @if (approvalRequest.Account.User.AddressLine2 != null)
+                                {
+                                <tr>
+                                    <td>Address Line 2</td>
+                                    <td>@approvalRequest.Account.User.AddressLine2</td>
+                                </tr>
+                                }
+                        <tr>
+                            <td>Address Line 3</td>
+                            <td>@approvalRequest.Account.User.AddressLine3</td>
+                        </tr>
+                        <tr>
+                            <td>City</td>
+                            <td>@approvalRequest.Account.User.City</td>
+                        </tr>
+                        @if (approvalRequest.Account.User.State != null)
+                                {
+                                <tr>
+                                    <td>House Number</td>
+                                    <td>@approvalRequest.Account.User.State</td>
+                                </tr>
+                                }
+                        <tr>
+                            <td>Zip Code</td>
+                            <td>@approvalRequest.Account.User.ZipCode</td>
+                        </tr>
+                        <tr>
+                            <td>Country</td>
+                            <td>@approvalRequest.Account.User.Country.Name</td>
+                        </tr>
+
+                        <tr>
+                            <td>Phone</td>
+                            <td>@approvalRequest.Account.User.Phone</td>
+                        </tr>
+                        @if (approvalRequest.Account.User.Fax != null)
+                                {
+                                <tr>
+                                    <td>Fax</td>
+                                    <td>@approvalRequest.Account.User.Fax</td>
+                                </tr>
+                                }
+
+                        <tr>
+                            <td>Email</td>
+                            <td>@approvalRequest.Account.User.Email</td>
+                        </tr>
+                        @if (approvalRequest.Account.User.AdditionalEmail != null)
+                                {
+                                <tr>
+                                    <td>Additional Email</td>
+                                    <td>@approvalRequest.Account.User.AdditionalEmail</td>
+                                </tr>
+                                }
+
+                        <tr>
+                            <td>Reason for Request</td>
+                            <td style="white-space: pre-line;">@approvalRequest.Account.RequestReason</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="panel-footer">
+                    <div class="btn-toolbar pull-right">
+                        <div class="input-group" style="max-width: 400px;">
+                            <span class="input-group-addon">Requested User Type</span>
+                            <input type="text" value="@requestedRole" class="form-control" readonly />
                         </div>
 
-                        <table class="table table-bordered">
-                            <tbody>
-                                <tr>
-                                    <td>Group</td>
-                                    <td>@approvalRequest.Account.Group.Name</td>
-                                </tr>
-                                <tr>
-                                    <td>Rank / Title</td>
-                                    <td>@approvalRequest.Account.User.NatoRankTitle</td>
-                                </tr>
-                                @if (approvalRequest.Account.User.NatoGrade != null)
-                                {
-                                    <tr>
-                                        <td>NATO Grade</td>
-                                        <td>@approvalRequest.Account.User.NatoGrade.Name</td>
-                                    </tr>
-                                }
-                                @if (approvalRequest.Account.User.MilitaryService != null)
-                                {
-                                    <tr>
-                                        <td>Military Service</td>
-                                        <td>@approvalRequest.Account.User.MilitaryService.Name</td>
-                                    </tr>
-                                }
-                                <tr>
-                                    <td>Last Name</td>
-                                    <td>@approvalRequest.Account.User.LastName</td>
-                                </tr>
-                                <tr>
-                                    <td>First Name</td>
-                                    <td>@approvalRequest.Account.User.FirstName</td>
-                                </tr>
-                                <tr>
-                                    <td>Nationality</td>
-                                    <td>@approvalRequest.Account.User.Nationality.Name</td>
-                                </tr>
+                        <div class="input-group" style="max-width: 450px;">
+                            <span class="input-group-addon">Actual User Type</span>
+                            @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
+                            <span class="input-group-btn">
+                                <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                            </span>
+                        </div>
 
-                                <tr>
-                                    <td>Organisation / Company</td>
-                                    <td>@approvalRequest.Account.User.Organisation</td>
-                                </tr>
-                                <tr>
-                                    <td>Position / Job Title</td>
-                                    <td>@approvalRequest.Account.User.Position</td>
-                                </tr>
-
-                                @if (approvalRequest.Account.User.AddressLine1 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 1</td>
-                                        <td>@approvalRequest.Account.User.AddressLine1</td>
-                                    </tr>
-                                }
-                                @if (approvalRequest.Account.User.AddressLine2 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 2</td>
-                                        <td>@approvalRequest.Account.User.AddressLine2</td>
-                                    </tr>
-                                }
-                                <tr>
-                                    <td>Address Line 3</td>
-                                    <td>@approvalRequest.Account.User.AddressLine3</td>
-                                </tr>
-                                <tr>
-                                    <td>City</td>
-                                    <td>@approvalRequest.Account.User.City</td>
-                                </tr>
-                                @if (approvalRequest.Account.User.State != null)
-                                {
-                                    <tr>
-                                        <td>House Number</td>
-                                        <td>@approvalRequest.Account.User.State</td>
-                                    </tr>
-                                }
-                                <tr>
-                                    <td>Zip Code</td>
-                                    <td>@approvalRequest.Account.User.ZipCode</td>
-                                </tr>
-                                <tr>
-                                    <td>Country</td>
-                                    <td>@approvalRequest.Account.User.Country.Name</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Phone</td>
-                                    <td>@approvalRequest.Account.User.Phone</td>
-                                </tr>
-                                @if (approvalRequest.Account.User.Fax != null)
-                                {
-                                    <tr>
-                                        <td>Fax</td>
-                                        <td>@approvalRequest.Account.User.Fax</td>
-                                    </tr>
-                                }
-
-                                <tr>
-                                    <td>Email</td>
-                                    <td>@approvalRequest.Account.User.Email</td>
-                                </tr>
-                                @if (approvalRequest.Account.User.AdditionalEmail != null)
-                                {
-                                    <tr>
-                                        <td>Additional Email</td>
-                                        <td>@approvalRequest.Account.User.AdditionalEmail</td>
-                                    </tr>
-                                }
-
-                                <tr>
-                                    <td>Reason for Request</td>
-                                    <td style="white-space: pre-line;">@approvalRequest.Account.RequestReason</td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <div class="panel-footer">
-                            <div class="btn-toolbar pull-right">
-                                <div class="input-group" style="max-width: 400px;">
-                                    <span class="input-group-addon">Requested User Type</span>
-                                    <input type="text" value="@requestedRole" class="form-control" readonly />
-                                </div>
-
-                                <div class="input-group" style="max-width: 450px;">
-                                    <span class="input-group-addon">Actual User Type</span>
-                                    @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
-                                    <span class="input-group-btn">
-                                        <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
-                                    </span>
-                                </div>
-
-                                <div class="btn-group">
-                                    <a href="@Url.Action("PendingReject", new { id = @approvalRequest.Account.Id })" class="btn btn-danger">Reject</a>
-                                </div>
-                            </div>
-                            <div class="clearfix"></div>
+                        <div class="btn-group">
+                            <a href="@Url.Action("PendingReject", new { id = @approvalRequest.Account.Id })" class="btn btn-danger">Reject</a>
                         </div>
                     </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
                 }
             }
         </div>
     }
+}
+@section scripts
+{
+    <script>
+        $(function () {
+            BindEventHandlers();
+        });
+
+        function BindEventHandlers() {
+            /// <summary>Bind the event handlers for the page.</summary>
+
+            BindOnFormSubmit();
+        }
+
+        function BindOnFormSubmit() {
+            /// <summary>Override the Form Submit post, and replace with our own callback.</summary>
+
+            $("form").submit(function (event) {
+                event.preventDefault();
+
+                $.ajax({
+                    url: '@Url.Action("AccessRequestConfirmationModal", "User")',
+                        datatype: 'json',
+                        type: "POST",
+
+                        data: $(this).serialize(),
+                        success: function (responseData) {
+                            ajaxModalHelpers.replaceResponse(responseData);
+                            $("#ajaxModalLabel").text("Action Confirmation");
+                            $("#ajaxModal").modal('show');
+                        },
+                        error: function (responseData) {
+                            $(this).replaceWith(responseData.responseText);
+                        }
+                    });
+            });
+        }
+    </script>
 }
