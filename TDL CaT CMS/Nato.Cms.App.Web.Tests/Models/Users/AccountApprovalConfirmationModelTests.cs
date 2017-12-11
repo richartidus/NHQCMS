@@ -171,6 +171,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users
             Assert.AreEqual(organisation, model.NatoOrganisation);
         }
 
+        /// <summary>
+        /// Ensures that providing an <see cref="Account"/> with a corresponding 
+        /// <see cref="SupportStaff"/> sets the <see cref="AccountApprovalConfirmationModel.SupportStaff"/> field.
+        /// /// </summary>
         [TestMethod]
         public void Construct_GivenAccountWithSupportStaff_SetsSupportStaff()
         {
