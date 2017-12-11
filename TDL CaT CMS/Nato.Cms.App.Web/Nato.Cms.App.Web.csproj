@@ -1417,6 +1417,7 @@
     <Content Include="Views\SharePointExplorer\_RootFolderList.cshtml" />
     <Content Include="Views\SharePointExplorer\_FileList.cshtml" />
     <Content Include="Views\SharePointExplorer\_UserList.cshtml" />
+    <Content Include="Views\User\_AccessRequestConfirmationModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
