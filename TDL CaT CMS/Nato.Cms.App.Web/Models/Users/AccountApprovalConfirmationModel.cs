@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -53,41 +54,49 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the First Name of the <see cref="User"/>.
         /// </summary>
+        [Display(Name = "First Name")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Gets or sets the Last Name of hte <see cref="User"/>.
         /// </summary>
+        [Display(Name = "Last Name")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Gets or sets the Nationality of the <see cref="User"/>.
         /// </summary>
+        [Display(Name = "Nationality")]
         public string Nationality { get; set; }
 
         /// <summary>
-        /// Gets or sets the Working Eni
+        /// Gets or sets the Working Entity for the <see cref="User"/>.
         /// </summary>
+        [Display(Name = "Working Entity")]
         public Statuses WorkingEntity { get; set; }
 
         /// <summary>
         /// Gets or sets the NATO organisation for the <see cref="User"/>, if applicable.
         /// </summary>
+        [Display(Name = "NATO Organisation")]
         public string NatoOrganisation { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="SupportStaff"/> for the <see cref="User"/>, if applicable.
         /// </summary>
+        [Display(Name = "Support Staff")]
         public string SupportStaff { get; set; }
 
         /// <summary>
         /// Gets or sets the email address of the <see cref="User"/>
         /// </summary>
+        [Display(Name = "Email Address")]
         public string EmailAddress { get; set; }
 
         /// <summary>
         /// Gets or sets the Approval Type for the action.
         /// </summary>
+        [Display(Name = "Action")]
         public AccountApprovalActionType ApprovalType { get; set; }
 
         /// <summary>
