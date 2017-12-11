@@ -32,6 +32,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
+using Nato.Cms.App.Web.Models.Users.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -529,10 +530,10 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         switch (model.Action)
                         {
-                            case PendingAccountActionViewModel.PendingAction.Approve:
+                            case AccountApprovalActionType.Approve:
                                 workflow.Approve(currentUser, model.ActualRole);
                                 break;
-                            case PendingAccountActionViewModel.PendingAction.Activate:
+                            case AccountApprovalActionType.Activate:
                                 workflow.Activate(currentUser, model.ActualRole);
                                 break;
                             default:
@@ -562,6 +563,47 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             result = RedirectToAction("Pending", "User");
+            return result;
+        }
+
+        /// <summary>
+        /// Returns the confirmation modal for the operation requested.
+        /// </summary>
+        /// <param name="model">
+        /// The view model containing the requested <see cref="Account"/> details,
+        /// and the action being performed.
+        /// </param>
+        /// <returns>A view result containing the confirmation modal, or an error.</returns>
+        [HttpPost]
+        public PartialViewResult AccessRequestConfirmationModal(PendingAccountActionViewModel model)
+        {
+            var result = default(PartialViewResult);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                var account = GetRepository<Account>().Get(model.AccountId);
+
+                var rolesBuilder = new AllowedRolesBuilder(UnitOfWork);
+                var allowedRoles = rolesBuilder
+                    .SetAccessRequest((AccessRequest)account)
+                    .Build();
+
+                var viewModel = new AccountApprovalConfirmationModel(account, model.ActualRole, model.Action);
+                result = PartialView("_AccessRequestConfirmationModal", viewModel);
+                Response.StatusCode = 200;
+            }
+            else
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Invalid Request",
+                    Message = "The request provided was invalid."
+                };
+
+                result = error.ErrorPartialViewResult;
+            }
+
             return result;
         }
 
