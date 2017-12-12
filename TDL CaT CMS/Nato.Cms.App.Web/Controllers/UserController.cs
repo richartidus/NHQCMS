@@ -595,11 +595,17 @@ namespace Nato.Cms.App.Web.Controllers
                     Title = "Invalid Request",
                     Message = "The request provided was invalid."
                 };
-
                 result = error.ErrorPartialViewResult;
             }
 
             return result;
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult AccessRequestConfirmation(PendingAccountActionViewModel model)
+        {
+            return Pending(model);
         }
 
         /// <summary>
