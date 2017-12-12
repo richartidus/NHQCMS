@@ -584,11 +584,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var account = GetRepository<Account>().Get(model.AccountId);
 
-                var rolesBuilder = new AllowedRolesBuilder(UnitOfWork);
-                var allowedRoles = rolesBuilder
-                    .SetAccessRequest((AccessRequest)account)
-                    .Build();
-
                 var viewModel = new AccountApprovalConfirmationModel(account, model.ActualRole, model.Action);
                 result = PartialView("_AccessRequestConfirmationModal", viewModel);
                 Response.StatusCode = 200;
