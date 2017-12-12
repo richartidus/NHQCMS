@@ -1,16 +1,16 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
     /// <summary>
-    /// Model for the Account Approval Confirmation.
+    /// Model for the Pending Account Action Confirmation.
     /// </summary>
-    public class AccountApprovalConfirmationModel
+    public class AccountApprovalConfirmationModel : PendingAccountActionViewModel
     {
         /// <summary>
         /// The constant name of the NHQC3S organisation.
@@ -36,20 +36,10 @@ namespace Nato.Cms.App.Web.Models.Users
             Nationality = account.User.Nationality.Name;
             WorkingEntity = account.User.Status;
             EmailAddress = account.User.Email;
-            ApprovalType = approvalActionType;
-            Role = selectedRole;
+            Action = approvalActionType;
+            ActualRole = selectedRole;
             SetNatoOrganisationAndSupportStaff(account);
         }
-
-        /// <summary>
-        /// Gets or sets the Account Id
-        /// </summary>
-        public int AccountId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected <see cref="Role"/> for the <see cref="User"/>, if applicable.
-        /// </summary>
-        public AccountRole? Role { get; set; }
 
         /// <summary>
         /// Gets or sets the First Name of the <see cref="User"/>.
@@ -92,12 +82,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Display(Name = "Email Address")]
         public string EmailAddress { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Approval Type for the action.
-        /// </summary>
-        [Display(Name = "Action")]
-        public AccountApprovalActionType ApprovalType { get; set; }
 
         /// <summary>
         /// Calculate and set the <see cref="NatoOrganisation"/> and <see cref="SupportStaff"/> fields.
