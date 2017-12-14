@@ -29,7 +29,7 @@ function ApplyDatatableStyling() {
                 exportOptions: {
                     columns: ':not(.no-export)',
                     format: {
-                        body: function (data, type, row) {
+                        body: function (data) {
                             data = data.replace(/<br\s*\/?>/ig, '\n');
                             data = data.replace(/(<([^>]+)>)/ig, '');
                             return data.endsWith('\n') ? data.substring(0, data.length - 1) : data;
