@@ -466,6 +466,10 @@ input[type=file] {
     margin-bottom: 0;
 }
 
+.export-buttons {
+    margin-left: 5px;
+}
+
 /* Report management styles */
 .managing-label {
     margin: 0 5px;

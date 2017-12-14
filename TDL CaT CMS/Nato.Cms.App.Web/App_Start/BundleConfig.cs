@@ -78,6 +78,7 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new StyleBundle("~/Content/DataTables-Bootstrap").IncludeWithCssRewriteUrlTransform(
                     "~/Content/DataTables/css/dataTables.bootstrap.css",
+                    "~/Content/DataTables/css/buttons.bootstrap.css",
                     "~/Content/DataTables/css/fixedColumns.bootstrap.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Generic").Include(
@@ -85,6 +86,9 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/DataTables/jquery.dataTables.min.js",
                     "~/Scripts/DataTables/dataTables.bootstrap.js",
                     "~/Scripts/DataTables/dataTables.fixedColumns.js",
+                    "~/Scripts/DataTables/dataTables.buttons.js",
+                    "~/Scripts/DataTables/buttons.html5.js",
+                    "~/Scripts/DataTables/buttons.bootstrap.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                     "~/Scripts/DataTable-GenericInit.js"));
             bundles.Add(
@@ -93,6 +97,9 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/DataTables/jquery.dataTables.min.js",
                     "~/Scripts/DataTables/dataTables.bootstrap.js",
                     "~/Scripts/DataTables/dataTables.fixedColumns.js",
+                    "~/Scripts/DataTables/dataTables.buttons.js",
+                    "~/Scripts/DataTables/buttons.html5.js",
+                    "~/Scripts/DataTables/buttons.bootstrap.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
 
             bundles.Add(
