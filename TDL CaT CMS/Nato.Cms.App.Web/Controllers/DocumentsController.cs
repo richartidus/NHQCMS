@@ -385,9 +385,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 _documentRevisionService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
 
-                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
-                notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
-
                 NotifyOriginator(documentDiscarding);
 
                 TempData["DiscardCheckOutSuccess"] = true;

@@ -89,35 +89,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Sends notifications to relevant users about a draft revision of a document being checked out.
-        /// </summary>
-        /// <param name="document">The document that has been checked out.</param>
-        /// <param name="userCheckingOut">The user that the document has been checked out to.</param>
-        public void NotifyDraftCheckedOut(Document document, User userCheckingOut)
-        {
-            var draftRevision = document.GetUnpublishedRevision();
-
-            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
-            foreach (var userToNotify in usersToNotify)
-            {
-                var notificationMessage = string.Format(
-                    "Draft document '{0}' has been checked out by {1} {2}.",
-                    document.DocumentNumber,
-                    userCheckingOut.FirstName,
-                    userCheckingOut.LastName);
-
-                SendNotification(
-                    userToNotify,
-                    document.Group,
-                    Notification.Categories.Information,
-                    notificationMessage,
-                    "Documents",
-                    "Document",
-                    document.Id);
-            }
-        }
-
-        /// <summary>
         /// Sends notifications to relevant users about a draft revision of a document being requested for publishing.
         /// </summary>
         /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
