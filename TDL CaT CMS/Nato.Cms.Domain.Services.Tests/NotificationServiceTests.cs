@@ -41,27 +41,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedOut(Document, User)"/>
-        /// method is called.
-        /// </summary>
-        [TestMethod]
-        public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
-        {
-            var document = NewDocument();
-            var user = UserModels.GetValidUser();
-            var notificationService = NewNotificationServiceForDocumentStatusChanging();
-            var expectedMessage = string.Format(
-                "Draft document '{0}' has been checked out by {1} {2}.",
-                document.DocumentNumber,
-                user.FirstName,
-                user.LastName);
-
-            notificationService.NotifyDraftCheckedOut(document, user);
-
-            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
-        }
-
-        /// <summary>
         /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckOutDiscarded(Document, User)"/>
         /// method is called.
         /// </summary>

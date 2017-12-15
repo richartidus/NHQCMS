@@ -89,36 +89,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Sends notifications to relevant users about a check out on a draft revision being discarded.
-        /// </summary>
-        /// <param name="document">The document where the check out has been discarded.</param>
-        /// <param name="userDiscardingCheckOut">The user that has discarded the check out.</param>
-        public void NotifyDraftCheckOutDiscarded(Document document, User userDiscardingCheckOut)
-        {
-            var draftRevision = document.GetUnpublishedRevision();
-
-            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
-            foreach (var userToNotify in usersToNotify)
-            {
-                var notificationMessage =
-                    string.Format(
-                        "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.DocumentNumber,
-                        userDiscardingCheckOut.FirstName,
-                        userDiscardingCheckOut.LastName);
-
-                SendNotification(
-                    userToNotify,
-                    document.Group,
-                    Notification.Categories.Information,
-                    notificationMessage,
-                    "Documents",
-                    "Document",
-                    document.Id);
-            }
-        }
-
-        /// <summary>
         /// Sends notifications to relevant users about a draft revision of a document being checked out.
         /// </summary>
         /// <param name="document">The document that has been checked out.</param>

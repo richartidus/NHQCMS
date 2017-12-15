@@ -322,9 +322,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 _documentRevisionService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
 
-                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
-                notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
-
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
             }
