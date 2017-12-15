@@ -85,6 +85,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
+
+                    // Add history of collaboration ending.
+                    documentCollaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = currentUser ?? documentCollaboration.OriginatorUser,
+                        Message = currentUser != null ? "Collaboration ended - Ended by user." : "Collaboration ended - Time Expired.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
                     collaborationRepository.Save(documentCollaboration);
                     transaction.Commit();
                     _collaborationMailSender
