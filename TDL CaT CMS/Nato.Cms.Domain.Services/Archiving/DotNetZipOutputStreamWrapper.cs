@@ -50,18 +50,22 @@ namespace Nato.Cms.Domain.Services.Archiving
         /// <param name="fileDestination">Destination of where to place the file in the directory structure.</param>
         public void AddFile(Stream stream, string fileDestination)
         {
-            // Ensure file stream is at start before writing to the zip stream.
-            stream.Position = 0;
-
-            // Add an entry to the zip to mark that a new file is being added.
-            _zipOutputStream.PutNextEntry(fileDestination);
-
-            // While there is still stream data to read, write it to the zip stream.
-            var buffer = new byte[2048];
-            var dataToRead = 0;
-            while ((dataToRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+            // Check file hasn't already been added to zip.
+            if (_zipOutputStream.ContainsEntry(fileDestination) == false)
             {
-                _zipOutputStream.Write(buffer, 0, dataToRead);
+                // Ensure file stream is at start before writing to the zip stream.
+                stream.Position = 0;
+
+                // Add an entry to the zip to mark that a new file is being added.
+                _zipOutputStream.PutNextEntry(fileDestination);
+
+                // While there is still stream data to read, write it to the zip stream.
+                var buffer = new byte[2048];
+                var dataToRead = 0;
+                while ((dataToRead = stream.Read(buffer, 0, buffer.Length)) > 0)
+                {
+                    _zipOutputStream.Write(buffer, 0, dataToRead);
+                }
             }
         }
 
