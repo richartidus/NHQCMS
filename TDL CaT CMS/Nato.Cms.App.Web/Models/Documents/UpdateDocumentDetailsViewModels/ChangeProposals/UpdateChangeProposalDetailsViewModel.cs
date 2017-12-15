@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets or sets the Id of the <see cref="ConfigurationItemEdition"/> that has been selected.
         /// </summary>
-        [DisplayName("Target Configuration Item Edition")]
+        [DisplayName("Configuration Item Edition")]
         public int? ConfigurationItemEditionId { get; set; }
 
         /// <summary>
