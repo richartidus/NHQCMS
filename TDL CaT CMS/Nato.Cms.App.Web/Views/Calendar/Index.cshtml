@@ -6,19 +6,24 @@
 <div class="row-fluid clearfix">
     <h2 class="inline-block">@ViewBag.Title</h2>
 
-    @if (Model.IsNato)
-    {
         <div class="pull-right key-container">
             <label>Key:</label>
             <div class="btn-group">
-                <span class="btn btn-calendar-leave">Leave</span>
-                <span class="btn btn-calendar-sick">Sick</span>
-                <span class="btn btn-calendar-tdy">TDY</span>
-                <span class="btn btn-calendar-meeting">Meeting</span>
+                @if (Model.IsNato)
+                {
+                    <span class="btn btn-calendar-leave">Leave</span>
+                    <span class="btn btn-calendar-sick">Sick</span>
+                    <span class="btn btn-calendar-tdy">TDY</span>
+                }
+                <span class="btn btn-calendar-meeting">Group</span>
+                <span class="btn btn-calendar-external-meeting">Meeting</span>
+                <span class="btn btn-calendar-external-visit">Visit</span>
+                <span class="btn btn-calendar-external-conference">Conference</span>
+                <span class="btn btn-calendar-external-exercise">Exercise</span>
+                <span class="btn btn-calendar-external-holiday">Holiday</span>
             </div>
         </div>
-    }
-    
+
     <div class="pull-right filter-container">
         @* Select is hidden because it is replaced by bootstrap-multiselect in JS. *@
         <label for="filter-select">Events to show:</label>
@@ -31,6 +36,14 @@
                     <option value="-3" selected="selected">TDY</option>
                 </optgroup>
             }
+
+            <optgroup label="External" class="events-external">
+                <option value="-4" selected="selected">Meeting</option>
+                <option value="-5" selected="selected">Visit</option>
+                <option value="-6" selected="selected">Conference</option>
+                <option value="-7" selected="selected">Exercise</option>
+                <option value="-8" selected="selected">Holiday</option>
+            </optgroup>
 
             <optgroup label="My Groups" class="events-group-my">
                 @foreach (var myGroup in Model.FilterGroups.Where(group => group.Selected))
