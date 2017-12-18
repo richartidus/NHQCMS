@@ -46,3 +46,23 @@
 .btn-calendar-sick {
     background-color: #ff7c7c;
 }
+
+.btn-calendar-external-meeting {
+    background-color: lightsteelblue;
+}
+
+.btn-calendar-external-visit {
+    background-color: lightsalmon;
+}
+
+.btn-calendar-external-conference {
+    background-color: lightpink;
+}
+
+.btn-calendar-external-exercise {
+    background-color: lightgray;
+}
+
+.btn-calendar-external-holiday {
+    background-color: antiquewhite;
+}

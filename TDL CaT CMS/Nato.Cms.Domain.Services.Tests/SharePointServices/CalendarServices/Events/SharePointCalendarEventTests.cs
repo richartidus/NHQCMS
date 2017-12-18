@@ -89,33 +89,17 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
 
         /// <summary>
         /// Ensures that the <see cref="SharePointCalendarEvent.UserCanModify(User)"/> returns false
-        /// if the provided <see cref="User"/> is not of the status <see cref="Statuses.NATO"/>.
-        /// </summary>
-        [TestMethod]
-        public void UserCanEdit_GivenUserNotNato_ReturnsFalse()
-        {
-            var user = UserModels.GetValidUser();
-            user.Status = Statuses.Industry;
-
-            var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
-
-            Assert.IsFalse(natoUserCalendarEvent.UserCanModify(user));
-        }
-
-        /// <summary>
-        /// Ensures that the <see cref="SharePointCalendarEvent.UserCanModify(User)"/> returns false
         /// if the provided <see cref="User"/> is not the same user that created the event.
         /// </summary>
         [TestMethod]
-        public void UserCanEdit_GivenUserNatoDifferentUser_ReturnsFalse()
+        public void UserCanEdit_GivenDifferentUser_ReturnsFalse()
         {
             var user = UserModels.GetValidUser();
             var userToCheck = UserModels.GetValidUser(2);
-            userToCheck.Status = Statuses.NATO;
 
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
 
-            Assert.IsFalse(natoUserCalendarEvent.UserCanModify(user));
+            Assert.IsFalse(natoUserCalendarEvent.UserCanModify(userToCheck));
         }
 
         /// <summary>
@@ -123,10 +107,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
         /// if the provided <see cref="User"/> is in a valid state.
         /// </summary>
         [TestMethod]
-        public void UserCanEdit_GivenUserNatoAndSameUser_ReturnsTrue()
+        public void UserCanEdit_GivenSameUser_ReturnsTrue()
         {
             var user = UserModels.GetValidUser();
-            user.Status = Statuses.NATO;
 
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Sick);
 

@@ -17,11 +17,21 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Initializes a new instance of the <see cref="NewCalendarEventViewModel"/> class.
         /// </summary>
+        /// <remarks>Needed by MVC.</remarks>
         public NewCalendarEventViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NewCalendarEventViewModel"/> class.
+        /// </summary>
+        /// <param name="isNatoStaff">Indicates whether the user is NATO staff.</param>
+        public NewCalendarEventViewModel(bool isNatoStaff)
         {
             var currentTime = DateTimeOffset.UtcNow;
             StartTime = currentTime.RoundDownMinutes(30);
             EndTime = StartTime.AddMinutes(30);
+            EventTypes = ConstructEventTypesSelectList(isNatoStaff);
         }
 
         /// <summary>
@@ -68,7 +78,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets the select list of the <see cref="CalendarEventType"/> options available.
         /// </summary>
-        public SelectList EventTypes => ConstructEventTypesSelectList();
+        public SelectList EventTypes { get; }
 
         /// <summary>
         /// Convert the view model to a <see cref="SharePointCalendarEvent"/> domain model.
@@ -91,15 +101,24 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Construct the <see cref="SelectList"/> for the <see cref="CalendarEventType"/>s available.
         /// </summary>
+        /// <param name="isNatoStaff">Indicates whether the user is NATO staff.</param>
         /// <returns>Select list for the <see cref="CalendarEventType"/>s available.</returns>
-        private SelectList ConstructEventTypesSelectList()
+        private SelectList ConstructEventTypesSelectList(bool isNatoStaff)
         {
-            var eventTypes = new List<CalendarEventType>()
+            var eventTypes = new List<CalendarEventType>();
+
+            if (isNatoStaff)
             {
-                CalendarEventType.Leave,
-                CalendarEventType.Sick,
-                CalendarEventType.TDY
-            };
+                eventTypes.Add(CalendarEventType.Leave);
+                eventTypes.Add(CalendarEventType.Sick);
+                eventTypes.Add(CalendarEventType.TDY);
+            }
+
+            eventTypes.Add(CalendarEventType.ExternalMeeting);
+            eventTypes.Add(CalendarEventType.ExternalVisit);
+            eventTypes.Add(CalendarEventType.ExternalConference);
+            eventTypes.Add(CalendarEventType.ExternalExercise);
+            eventTypes.Add(CalendarEventType.ExternalHoliday);
 
             return WebEnumHelper.GetSelectListFromEnumList(eventTypes);
         }

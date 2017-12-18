@@ -115,8 +115,9 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// </summary>
         /// <param name="fromDate">The date from which to query the events.</param>
         /// <param name="toDate">The date to which to query the events.</param>
+        /// <param name="isNatoStaff">Whether the user is NATO staff.</param>
         /// <returns>The <see cref="ICalendarEvent"/>s contained within the SharePoint.</returns>
-        public IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate)
+        public IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate, bool isNatoStaff)
         {
             var events = new List<ICalendarEvent>();
             var list = GetCalendarSharePointList();
@@ -132,7 +133,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
             foreach (var item in listItems)
             {
                 var sharePointEvent = _eventBuilder.WithListItem(item).Build();
-                events.Add(sharePointEvent);
+                if (isNatoStaff || sharePointEvent.IsNatoEvent() == false)
+                {
+                    events.Add(sharePointEvent);
+                }
             }
 
             return events;
@@ -142,13 +146,18 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// Retrieve a <see cref="ICalendarEvent"/> from the SharePoint via it's <see cref="ICalendarEvent.Id"/> property.
         /// </summary>
         /// <param name="id">Id of the event to retrieve with.</param>
+        /// <param name="isNatoStaff">Whether the user is NATO staff.</param>
         /// <returns>Calendar event retrieved.</returns>
-        public ICalendarEvent GetEvent(int id)
+        public ICalendarEvent GetEvent(int id, bool isNatoStaff)
         {
-            var calendarEvent = default(ICalendarEvent);
             var list = GetCalendarSharePointList();
             var listItem = GetListItemById(list, id);
-            calendarEvent = _eventBuilder.WithListItem(listItem).Build();
+            var calendarEvent = _eventBuilder.WithListItem(listItem).Build();
+
+            if (isNatoStaff == false && calendarEvent.IsNatoEvent())
+            {
+                throw new CalendarAccessDeniedException("User is not of a NATO status.");
+            }
 
             return calendarEvent;
         }

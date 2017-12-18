@@ -21,7 +21,9 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Initializes a new instance of the <see cref="UpdateCalendarEventViewModel"/> class.
         /// </summary>
         /// <param name="calendarEvent">The calendar event to create the view model with.</param>
-        public UpdateCalendarEventViewModel(ICalendarEvent calendarEvent)
+        /// <param name="isNatoStaff">Indicates whether the user is NATO staff.</param>
+        public UpdateCalendarEventViewModel(ICalendarEvent calendarEvent, bool isNatoStaff)
+            : base(isNatoStaff)
         {
             if (calendarEvent == null)
             {
