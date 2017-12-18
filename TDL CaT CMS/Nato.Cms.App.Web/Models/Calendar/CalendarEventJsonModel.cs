@@ -139,6 +139,27 @@ namespace Nato.Cms.App.Web.Models.Calendar
                     Color = "#99e599"; // Light Green
                     TextColor = "#000000"; // Black
                     break;
+                case CalendarEventType.ExternalMeeting:
+                    Color = "lightsteelblue";
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.ExternalVisit:
+                    Color = "lightsalmon";
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.ExternalConference:
+                    Color = "lightpink";
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.ExternalExercise:
+                    Color = "lightgray";
+                    TextColor = "#000000"; // Black
+                    break;
+                case CalendarEventType.ExternalHoliday:
+                    Color = "antiquewhite";
+                    TextColor = "#000000"; // Black
+                    break;
+
             }
         }
     }
