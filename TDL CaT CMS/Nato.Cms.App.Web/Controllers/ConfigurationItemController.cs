@@ -61,6 +61,30 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", new ConfigurationItemListViewModel(group, configurationItems));
         }
 
+        /// <summary>
+        /// Returns view with list of configuration items for the group supplied.
+        /// </summary>
+        /// <param name="id">Id of the group to show configuration items for.</param>
+        /// <returns>View showing active configuration items for a group.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
+        [GroupSideBar("id")]
+        public ActionResult Archived(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+            var configurationItems = _configurationItemService
+                .GetArchivedForGroup(group)
+                .Select(configurationItem => new ConfigurationItemViewModel
+                {
+                    Id = configurationItem.Id,
+                    Abbreviation = configurationItem.Abbreviation,
+                    Custodian = configurationItem.Custodian.Name,
+                    Name = configurationItem.Name
+                });
+
+            return View("Archived", new ConfigurationItemListViewModel(group, configurationItems));
+        }
+
         /////// <summary>
         /////// Returns a view for creating a new configuration item
         /////// </summary>

@@ -11,7 +11,7 @@
             @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
         </div>
         <div class="btn-group">
-            @Html.ActionLink("View Archived", "Archived", null, new { @class = "btn btn-default" })
+            @Html.ActionLink("View Archived", "Archived", new { id = Model.GroupId }, new { @class = "btn btn-default" })
         </div>
     </div>
 </div>
