@@ -85,6 +85,25 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Archived", new ConfigurationItemListViewModel(group, configurationItems));
         }
 
+        /// <summary>
+        /// Returns the view for archiving a <see cref="ConfigurationItem"/> entity.
+        /// </summary>
+        /// <param name="id">Id for the <see cref="ConfigurationItem"/> to archive.</param>
+        /// <returns>View for archiving a <see cref="ConfigurationItem"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var configurationItem = _configurationItemService.Get(id);
+
+            return View(new ConfigurationItemViewModel
+            {
+                Id = configurationItem.Id,
+                Abbreviation = configurationItem.Abbreviation,
+                Custodian = configurationItem.Custodian.Name,
+                Name = configurationItem.Name
+            });
+        }
+
         /////// <summary>
         /////// Returns a view for creating a new configuration item
         /////// </summary>
