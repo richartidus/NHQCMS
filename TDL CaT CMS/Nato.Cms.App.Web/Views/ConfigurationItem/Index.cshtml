@@ -1,7 +1,7 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.ConfigurationItemViewModel>
+﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemListViewModel
 
 @{
-    ViewBag.Title = string.Format("{0} Configuration Items", ViewBag.GroupName);
+    ViewBag.Title = $"{Model.GroupName} Configuration Items";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -13,20 +13,20 @@
         <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                @Html.DisplayNameFor(model => model.ConfigurationItems.First().Name)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Abbreviation)
+                @Html.DisplayNameFor(model => model.ConfigurationItems.First().Abbreviation)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CustodianName)
+                @Html.DisplayNameFor(model => model.ConfigurationItems.First().Custodian)
             </th>
             <th class="dt-no-sort"></th>
             <th class="dt-no-sort"></th>
         </tr>
         </thead>
         <tbody>
-        @foreach (var item in Model)
+        @foreach (var item in Model.ConfigurationItems)
         {
             <tr>
                 <td>
@@ -36,7 +36,7 @@
                     @Html.DisplayFor(modelItem => item.Abbreviation)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.CustodianName)
+                    @Html.DisplayFor(modelItem => item.Custodian)
                 </td>
                 <td>
                     @Html.ActionLink("Editions", "Index", "ConfigurationItemEdition", new { id = item.Id }, null)
