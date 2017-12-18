@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         public IEnumerable<ICalendarEvent> GetCalendarEvents(User user, DateTime fromDate, DateTime toDate)
         {
             var events = GetMeetingEvents(fromDate, toDate).ToList();
-            var sharePointEvents = GetCalendarHandlerEvents(user, fromDate, toDate);
+            var sharePointEvents = _calendarHandler.GetEvents(fromDate, toDate, user.IsNato());
             events.AddRange(sharePointEvents);
 
             return events;
@@ -67,12 +67,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             // Figure out if it is a Meeting event or a Calendar event, via its scope.
             if (eventScope == CalendarEventScope.Calendar)
             {
-                if (user.IsNato() == false)
-                {
-                    throw new CalendarAccessDeniedException("User is not of a NATO status.");
-                }
-
-                calendarEvent = _calendarHandler.GetEvent(eventId);
+                calendarEvent = _calendarHandler.GetEvent(eventId, user.IsNato());
             }
             else
             {
@@ -117,7 +112,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             }
 
             // Ensure that the event exists, and that the user can edit it.
-            var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id);
+            var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id, user.IsNato());
             if (calendarEventToUpdate.UserCanModify(user) == false)
             {
                 throw new CalendarAccessDeniedException("User cannot edit event.");
@@ -156,25 +151,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             }
 
             _calendarHandler.DeleteEvent(calendarEvent);
-        }
-
-        /// <summary>
-        /// Retrieve the <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The user to retrieve the events for.</param>
-        /// <param name="fromDate">The date from which to query the events.</param>
-        /// <param name="toDate">The date to which to query the events.</param>
-        /// <returns>The <see cref="ICalendarEvent"/> entities for a <see cref="User"/>.</returns>
-        /// <remarks>If the <see cref="User"/> is not a NATO user, no events are returned.</remarks>
-        private IEnumerable<ICalendarEvent> GetCalendarHandlerEvents(User user, DateTime fromDate, DateTime toDate)
-        {
-            var events = new List<ICalendarEvent>();
-            if (user.IsNato())
-            {
-                events.AddRange(_calendarHandler.GetEvents(fromDate, toDate));
-            }
-
-            return events;
         }
 
         /// <summary>

@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Calendar
         {
             try
             {
-                var calendarEventViewModel = new UpdateCalendarEventViewModel(null);
+                var calendarEventViewModel = new UpdateCalendarEventViewModel(null, false);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Calendar
         {
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1).Object;
 
-            var viewModel = new UpdateCalendarEventViewModel(calendarEvent);
+            var viewModel = new UpdateCalendarEventViewModel(calendarEvent, true);
 
             Assert.AreEqual(calendarEvent.Id, viewModel.Id);
             Assert.AreEqual(calendarEvent.StartTime, viewModel.StartTime);
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Calendar
         {
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent().Object;
 
-            var viewModel = new UpdateCalendarEventViewModel(calendarEvent);
+            var viewModel = new UpdateCalendarEventViewModel(calendarEvent, false);
 
             try
             {
@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Calendar
             var user = UserModels.GetValidUser(1);
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent().Object;
 
-            var viewModel = new UpdateCalendarEventViewModel(calendarEvent);
+            var viewModel = new UpdateCalendarEventViewModel(calendarEvent, true);
 
             var domainModel = viewModel.ToDomainModel(user);
 

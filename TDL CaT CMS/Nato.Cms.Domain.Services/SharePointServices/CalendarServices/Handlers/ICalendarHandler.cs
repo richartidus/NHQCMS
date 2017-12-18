@@ -32,16 +32,18 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// </summary>
         /// <param name="fromDate">The from date to retrieve the events from.</param>
         /// <param name="toDate">The to date to retrieve the events to.</param>
+        /// <param name="isNatoStaff">Whether the user is NATO staff.</param>
         /// <returns>All of the <see cref="ICalendarEvent"/> entities within a calendar.</returns>
-        IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate);
+        IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate, bool isNatoStaff);
 
         /// <summary>
         /// Retrieve the event via its <see cref="ICalendarEvent.Id"/>.
         /// </summary>
         /// <param name="id">Id of the <see cref="ICalendarEvent.Id"/>.</param>
+        /// <param name="isNatoStaff">Whether the user is NATO staff.</param>
         /// <returns>
         /// The <see cref="ICalendarEvent"/>, retrieved via its <see cref="ICalendarEvent.Id"/> property.
         /// </returns>
-        ICalendarEvent GetEvent(int id);
+        ICalendarEvent GetEvent(int id, bool isNatoStaff);
     }
 }

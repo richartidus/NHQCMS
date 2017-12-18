@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             _calendarHandler = new Mock<ICalendarHandler>();
             _calendarEvent = CalendarEventModels.GetMockValidCalendarEvent();
-            _calendarHandler.Setup(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>())).Returns(new List<ICalendarEvent>()
+            _calendarHandler.Setup(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<bool>())).Returns(new List<ICalendarEvent>()
             {
                CalendarEventModels.GetMockValidCalendarEvent(2).Object,
                CalendarEventModels.GetMockValidCalendarEvent(3).Object,
@@ -234,7 +234,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void GetCalendarEvents_GivenUserIsNato_ReturnsHandlerEvents()
         {
             var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
-            var expectedEvents = _calendarHandler.Object.GetEvents(DateTime.UtcNow, DateTime.UtcNow);
+            var expectedEvents = _calendarHandler.Object.GetEvents(DateTime.UtcNow, DateTime.UtcNow, It.IsAny<bool>());
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
 
@@ -244,22 +244,6 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             {
                 Assert.IsTrue(events.Contains(handlerEvent));
             }
-        }
-
-        /// <summary>
-        /// Ensures that if the <see cref="User.Status"/> is not set to <see cref="Statuses.NATO"/>,
-        /// the <see cref="ICalendarHandler.GetEvents"/> method is not called.
-        /// </summary>
-        [TestMethod]
-        public void GetCalendarEvents_GivenUserIsNotNato_DoesNotReturnHandlerEvents()
-        {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
-            var user = UserModels.GetValidUser();
-            user.Status = Statuses.National;
-
-            var events = service.GetCalendarEvents(user, DateTime.UtcNow.AddYears(-1), DateTime.UtcNow.AddYears(1));
-
-            _calendarHandler.Verify(handler => handler.GetEvents(It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Never);
         }
 
         /// <summary>
@@ -276,7 +260,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
 
             var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Calendar, user);
 
-            _calendarHandler.Verify(handler => handler.GetEvent(eventId));
+            _calendarHandler.Verify(handler => handler.GetEvent(eventId, It.IsAny<bool>()));
         }
 
         /// <summary>
@@ -298,30 +282,6 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
                 Assert.Fail($"{nameof(CalendarEventNotFoundException)} not thrown.");
             }
             catch (CalendarEventNotFoundException)
-            {
-                // Test passed.
-            }
-        }
-
-        /// <summary>
-        /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Calendar"/>,
-        /// but the <see cref="User.Status"/> is not set to <see cref="Statuses.NATO"/>, a
-        /// <see cref="CalendarAccessDeniedException"/>.
-        /// </summary>
-        [TestMethod]
-        public void GetCalendarEvent_GivenEventScopeNatoAndUserStatusNotNato_ThrowsCalendarAccessDeniedException()
-        {
-            const int eventId = 1;
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
-            var user = UserModels.GetValidUser();
-            user.Status = Statuses.National;
-
-            try
-            {
-                var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Calendar, user);
-                Assert.Fail($"{nameof(CalendarAccessDeniedException)} not thrown.");
-            }
-            catch (CalendarAccessDeniedException)
             {
                 // Test passed.
             }
