@@ -46,5 +46,14 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         {
             return user.IsNato() && User.Id == user.Id;
         }
+
+        /// <summary>
+        /// Determines if the event is NATO-only.
+        /// </summary>
+        /// <returns>Whether the event is NATO-only.</returns>
+        public bool IsNatoEvent()
+        {
+            return EventType == CalendarEventType.Leave || EventType == CalendarEventType.Sick || EventType == CalendarEventType.TDY;
+        }
     }
 }
