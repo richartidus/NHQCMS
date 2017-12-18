@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
         public override bool UserCanModify(User user)
         {
-            return user.IsNato() && User.Id == user.Id;
+            return User.Id == user.Id;
         }
 
         /// <summary>
