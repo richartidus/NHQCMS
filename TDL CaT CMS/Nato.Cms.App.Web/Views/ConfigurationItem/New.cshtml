@@ -9,6 +9,7 @@
     @using (Html.BeginForm("New", "ConfigurationItem", FormMethod.Post, new { id = "create-form", enctype = "multipart/form-data" }))
     {
         @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.GroupId)
 
         <div class="form-horizontal">
             @Html.ValidationSummary(true, "Unable to create Configuration Item.", new { @class = "alert alert-danger" }, "strong")
