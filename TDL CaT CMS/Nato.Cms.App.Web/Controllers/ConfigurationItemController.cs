@@ -210,14 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", new ConfigurationItemNewViewModel
             {
                 GroupId = id,
-                Custodians = new SelectList(
-                    _documentOwnerService
-                        .GetAll()
-                        .ToList()
-                        .OrderByDescending(custodian => custodian.GetType().ToString())
-                        .ThenBy(custodian => custodian.Name),
-                    nameof(DocumentOwner.Id),
-                    nameof(DocumentOwner.Name))
+                Custodians = GetCustodiansSelectList()
             });
         }
 
@@ -233,14 +226,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
-            submittedModel.Custodians = new SelectList(
-                _documentOwnerService
-                    .GetAll()
-                    .ToList()
-                    .OrderByDescending(custodian => custodian.GetType().ToString())
-                    .ThenBy(custodian => custodian.Name),
-                nameof(DocumentOwner.Id),
-                nameof(DocumentOwner.Name));
+            submittedModel.Custodians = GetCustodiansSelectList();
             ActionResult result = View("New", submittedModel);
 
             if (ModelState.IsValid)
@@ -282,14 +268,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = configurationItem.Name,
                 Abbreviation = configurationItem.Abbreviation,
                 CustodianId = configurationItem.Custodian.Id,
-                Custodians = new SelectList(
-                    _documentOwnerService
-                        .GetAll()
-                        .ToList()
-                        .OrderByDescending(custodian => custodian.GetType().ToString())
-                        .ThenBy(custodian => custodian.Name),
-                    nameof(DocumentOwner.Id),
-                    nameof(DocumentOwner.Name)),
+                Custodians = GetCustodiansSelectList(),
                 Sponsored = configurationItem.Sponsored
             });
         }
@@ -305,14 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-            viewModel.Custodians = new SelectList(
-                _documentOwnerService
-                    .GetAll()
-                    .ToList()
-                    .OrderByDescending(custodian => custodian.GetType().ToString())
-                    .ThenBy(custodian => custodian.Name),
-                nameof(DocumentOwner.Id),
-                nameof(DocumentOwner.Name));
+            viewModel.Custodians = GetCustodiansSelectList();
             ActionResult result = View("Update", viewModel);
 
             if (ModelState.IsValid)
@@ -331,6 +303,22 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets the select list to use for custodian drop-downs.
+        /// </summary>
+        /// <returns>Populated select list.</returns>
+        private SelectList GetCustodiansSelectList()
+        {
+            return new SelectList(
+                _documentOwnerService
+                    .GetAll()
+                    .ToList()
+                    .OrderByDescending(custodian => custodian.GetType().ToString())
+                    .ThenBy(custodian => custodian.Name),
+                nameof(DocumentOwner.Id),
+                nameof(DocumentOwner.Name));
         }
     }
 }
