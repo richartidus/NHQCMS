@@ -93,6 +93,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to archive.</param>
         /// <returns>View for archiving a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
+        [RequireInGroupWithPermission(
+            Permission.ChangeProposalManageConfigurationItems,
+            "id",
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(int id)
         {
             var configurationItem = _configurationItemService.Get(id);
@@ -114,6 +119,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.ChangeProposalManageConfigurationItems,
+            nameof(ConfigurationItemArchiveViewModel.Id),
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(ConfigurationItemArchiveViewModel viewModel)
         {
             var configurationItem = _configurationItemService.Get(viewModel.Id);
@@ -128,6 +138,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to reinstate.</param>
         /// <returns>View for reinstating a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
+        [RequireInGroupWithPermission(
+            Permission.ChangeProposalManageConfigurationItems,
+            "id",
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(int id)
         {
             var configurationItem = _configurationItemService.Get(id, true);
@@ -149,6 +164,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(
+            Permission.ChangeProposalManageConfigurationItems,
+            nameof(ConfigurationItemArchiveViewModel.Id),
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(ConfigurationItemArchiveViewModel viewModel)
         {
             var configurationItem = _configurationItemService.Get(viewModel.Id, true);
@@ -163,6 +183,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the group to assoicate the <see cref="ConfigurationItem"/> with.</param>
         /// <returns>View containing the New form.</returns>
         [HttpGet]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
+        [GroupSideBar("id")]
         public ActionResult New(int id)
         {
             return View("New", new ConfigurationItemNewViewModel
@@ -185,6 +207,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, nameof(ConfigurationItemNewViewModel.GroupId))]
+        [GroupSideBar(nameof(ConfigurationItemNewViewModel.GroupId))]
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
@@ -221,6 +245,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the <see cref="ConfigurationItem"/> to update.</param>
         /// <returns>View to update an <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
+        [RequireInGroupWithPermission(
+            Permission.ChangeProposalManageConfigurationItems,
+            nameof(ConfigurationItemUpdateViewModel.Id),
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(int id)
         {
             var configurationItem = _configurationItemService.Get(id);
@@ -248,6 +277,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
             viewModel.Custodians = new SelectList(
