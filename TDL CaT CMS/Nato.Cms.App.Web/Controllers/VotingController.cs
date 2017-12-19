@@ -185,6 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
                 documentVotingLinkIds.ForEach(d => model.Results.Add(ConvertToVoteResultsViewModel(d, votingEntities)));
 
                 model.Results = model.Results.OrderBy(votingResult => votingResult.MultiDocumentNumber ?? 0)
+                    .ThenBy(votingResult => votingResult.ConfigurationItemName)
                     .ThenBy(votingResult => votingResult.ChangeProposalSequenceNumber).ToList();
 
                 result = View("VotingResults", model);
@@ -752,6 +753,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (changeProposal != null)
             {
                 result.ChangeProposalSequenceNumber = changeProposal.SequenceNumber.Value;
+                result.ConfigurationItemName = changeProposal.ConfigurationItem.Name;
 
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {

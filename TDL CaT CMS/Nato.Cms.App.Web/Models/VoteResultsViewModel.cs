@@ -28,5 +28,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <remarks>Null if the CP is not part of a Multi Document group</remarks>
         public int? MultiDocumentNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the <see cref="ConfigurationItem"/>.
+        /// </summary>
+        public string ConfigurationItemName { get; set; }
     }
 }
