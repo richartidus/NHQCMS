@@ -27,9 +27,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return Repository
                 .UnderlyingDbSet()
-                .Where(configurationItem =>
-                    configurationItem.Archived &&
-                    configurationItem.Group.Id == group.Id);
+                .Where(configurationItem => configurationItem.Group.Id == group.Id);
         }
 
         /// <summary>
@@ -40,9 +38,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public IQueryable<ConfigurationItem> GetArchivedForGroup(Group group)
         {
             return Repository
-                .UnderlyingDbSet()
+                .UnderlyingDbSet(true)
                 .Where(configurationItem =>
-                    configurationItem.Archived == !true &&
+                    configurationItem.Archived &&
                     configurationItem.Group.Id == group.Id);
         }
     }
