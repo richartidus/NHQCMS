@@ -95,12 +95,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var configurationItem = _configurationItemService.Get(id);
 
-            return View(new ConfigurationItemViewModel
+            return View(new ConfigurationItemArchiveViewModel
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
                 Custodian = configurationItem.Custodian.Name,
-                Name = configurationItem.Name
+                Name = configurationItem.Name,
+                GroupId = configurationItem.Group.Id
             });
         }
 
