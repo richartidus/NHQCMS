@@ -12,6 +12,16 @@ namespace Nato.Cms.Domain.Models
     public class ConfigurationItem : DataStoreEntityBase
     {
         /// <summary>
+        /// Maximum length for <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 100;
+
+        /// <summary>
+        /// Maximum length for <see cref="Abbreviation"/>.
+        /// </summary>
+        public const int AbbreviationMaxLength = 10;
+
+        /// <summary>
         /// Storage for property <see cref="Name"/>.
         /// </summary>
         private string _name;

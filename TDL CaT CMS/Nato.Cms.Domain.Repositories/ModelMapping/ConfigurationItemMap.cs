@@ -16,10 +16,10 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(ci => ci.Name)
                 .IsRequired()
-                .HasMaxLength(100);
+                .HasMaxLength(ConfigurationItem.NameMaxLength);
             Property(ci => ci.Abbreviation)
                 .IsRequired()
-                .HasMaxLength(10);
+                .HasMaxLength(ConfigurationItem.AbbreviationMaxLength);
 
             HasRequired(ci => ci.Custodian);
 
