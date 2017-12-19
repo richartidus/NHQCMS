@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns view with list of configuration items for the group supplied.
         /// </summary>
         /// <param name="id">Id of the group to show configuration items for.</param>
-        /// <returns>View showing active configuration items for a group.</returns>
+        /// <returns>View showing archived configuration items for a group.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
