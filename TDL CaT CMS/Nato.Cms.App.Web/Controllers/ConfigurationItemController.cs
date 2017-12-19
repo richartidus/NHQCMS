@@ -1,13 +1,18 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.ConfigurationItems;
+using Nato.Cms.App.Web.Models.ImsHeaderLogos;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -153,6 +158,65 @@ namespace Nato.Cms.App.Web.Controllers
             _configurationItemService.Archive(configurationItem, false);
 
             return RedirectToAction("Index", new { id = configurationItem.Group.Id });
+        }
+
+
+        /// <summary>
+        /// Gets a form to create a new <see cref="ConfigurationItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the group to assoicate the <see cref="ConfigurationItem"/> with.</param>
+        /// <returns>View containing the New form.</returns>
+        [HttpGet]
+        public ActionResult New(int id)
+        {
+            return View("New", new ConfigurationItemNewViewModel
+            {
+                GroupId = id,
+                Custodians = new SelectList(
+                    GetRepository<DocumentOwner>()
+                        .Get()
+                        .OrderByDescending(custodian => custodian.GetType().ToString())
+                        .ThenBy(custodian => custodian.Name),
+                    nameof(DocumentOwner.Id),
+                    nameof(DocumentOwner.Name))
+        });
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="ConfigurationItem"/>.
+        /// </summary>
+        /// <param name="submittedModel">Data submitted for the new item.</param>
+        /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(
+            [Bind(Include = "Name,Abbreviation,GroupId,CustodianId")] ConfigurationItemNewViewModel submittedModel)
+        {
+            submittedModel.Custodians = new SelectList(
+                GetRepository<DocumentOwner>()
+                    .Get()
+                    .OrderByDescending(custodian => custodian.GetType().ToString())
+                    .ThenBy(custodian => custodian.Name),
+                nameof(DocumentOwner.Id),
+                nameof(DocumentOwner.Name));
+            ActionResult result = View("New", submittedModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var domainModelBuilder = new ConfigurationItemDomainModelBuilder(UnitOfWork);
+                    var domainModel = domainModelBuilder.SetViewModel(submittedModel).Build();
+                    _configurationItemService.Save(domainModel);
+                    result = RedirectToAction("Index", new { id = submittedModel.GroupId });
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
         }
 
         /////// <summary>

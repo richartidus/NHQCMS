@@ -8,7 +8,7 @@
 
     <div class="pull-right btn-toolbar">
         <div class="btn-group">
-            @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
+            @Html.ActionLink("New", "New", new { id = Model.GroupId }, new { @class = "btn btn-primary" })
         </div>
         <div class="btn-group">
             @Html.ActionLink("View Archived", "Archived", new { id = Model.GroupId }, new { @class = "btn btn-default" })

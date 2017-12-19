@@ -1,23 +1,22 @@
-﻿@model Nato.Cms.App.Web.Models.ConfigurationItemViewModel
-
+﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemNewViewModel
 @{
     ViewBag.Title = "New Configuration Item";
 }
 
 <h2>@ViewBag.Title</h2>
+
 <div class="row-fluid">
-    @using (Html.BeginForm())
+    @using (Html.BeginForm("New", "ConfigurationItem", FormMethod.Post, new { id = "create-form", enctype = "multipart/form-data" }))
     {
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
             @Html.ValidationSummary(true, "Unable to create Configuration Item.", new { @class = "alert alert-danger" }, "strong")
-            @Html.HiddenFor(model => model.GroupId)
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Name)
                 </div>
             </div>
@@ -29,17 +28,18 @@
                     @Html.ValidationMessageFor(model => model.Abbreviation)
                 </div>
             </div>
+
             <div class="form-group">
-                @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.DropDownListFor(model => model.CustodianId, new SelectList(ViewBag.Custodians, "Id", "Name"), new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.CustodianId, Model.Custodians, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.CustodianId)
                 </div>
             </div>
 
             <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Create" class="btn btn-primary"/>
+                <div class="col-md-offset-2 col-md-3">
+                    <button type="submit" class="btn btn-primary" data-initial="Create">Create</button>
                 </div>
             </div>
         </div>
@@ -49,3 +49,23 @@
         @Html.ActionLink("Back to List", "Index", new { id = Model.GroupId })
     </div>
 </div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#create-form").submit(onFormSubmit);
+        });
+
+        function onFormSubmit() {
+            /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
+
+            var submittedForm = $(this);
+            if (inputHelpers.formIsValid(submittedForm)) {
+                var submitButton = submittedForm.find(":submit");
+                inputHelpers.setButtonProcessingState(submitButton, true);
+            }
+        }
+    </script>
+}
