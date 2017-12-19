@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return Repository
                 .UnderlyingDbSet()
                 .Where(configurationItem =>
-                    configurationItem.Active &&
+                    configurationItem.Archived &&
                     configurationItem.Group.Id == group.Id);
         }
 
@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return Repository
                 .UnderlyingDbSet()
                 .Where(configurationItem =>
-                    configurationItem.Active == !true &&
+                    configurationItem.Archived == !true &&
                     configurationItem.Group.Id == group.Id);
         }
     }

@@ -118,6 +118,10 @@
     <Compile Include="Migrations\201712181411349_AddSponsoredToConfigurationItem.Designer.cs">
       <DependentUpon>201712181411349_AddSponsoredToConfigurationItem.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712190942130_RemoveUnusedCiProperties.cs" />
+    <Compile Include="Migrations\201712190942130_RemoveUnusedCiProperties.Designer.cs">
+      <DependentUpon>201712190942130_RemoveUnusedCiProperties.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -266,6 +270,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712181411349_AddSponsoredToConfigurationItem.resx">
       <DependentUpon>201712181411349_AddSponsoredToConfigurationItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712190942130_RemoveUnusedCiProperties.resx">
+      <DependentUpon>201712190942130_RemoveUnusedCiProperties.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

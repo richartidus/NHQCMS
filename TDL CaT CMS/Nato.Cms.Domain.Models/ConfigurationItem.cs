@@ -171,23 +171,8 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<ConfigurationItemEdition> Editions { get; protected set; } = new Collection<ConfigurationItemEdition>();
 
         /// <summary>
-        /// Gets or sets a value indicating whether the configuration item is active.
-        /// </summary>
-        public bool Active { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the configuration item is dormant.
-        /// </summary>
-        public bool Dormant { get; set; }
-
-        /// <summary>
         /// Gets or sets a value indicating whether this is a sponsored item.
         /// </summary>
         public bool Sponsored { get; set; }
-
-        /// <summary>
-        /// Gets or sets configuration item ordering.
-        /// </summary>
-        public int CiOrder { get; set; }
     }
 }

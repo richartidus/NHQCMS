@@ -28,10 +28,5 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <remarks>Null if the CP is not part of a Multi Document group</remarks>
         public int? MultiDocumentNumber { get; set; }
-
-        /// <summary>
-        /// The Agenda order of the configuration item that proposal has been raised against
-        /// </summary>
-        public int ConfigurationItemAgendaOrder { get; set; }
     }
 }
