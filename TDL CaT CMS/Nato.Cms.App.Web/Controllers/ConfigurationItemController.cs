@@ -105,6 +105,56 @@ namespace Nato.Cms.App.Web.Controllers
             });
         }
 
+        /// <summary>
+        /// Processes a request to archive a <see cref="ConfigurationItem"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the item to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ConfigurationItemArchiveViewModel viewModel)
+        {
+            var configurationItem = _configurationItemService.Get(viewModel.Id);
+            _configurationItemService.Archive(configurationItem);
+
+            return RedirectToAction("Index", new { id = configurationItem.Group.Id });
+        }
+
+        /// <summary>
+        /// Returns the view for reinstating a <see cref="ConfigurationItem"/> entity.
+        /// </summary>
+        /// <param name="id">Id for the <see cref="ConfigurationItem"/> to reinstate.</param>
+        /// <returns>View for reinstating a <see cref="ConfigurationItem"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var configurationItem = _configurationItemService.Get(id, true);
+
+            return View(new ConfigurationItemArchiveViewModel
+            {
+                Id = configurationItem.Id,
+                Abbreviation = configurationItem.Abbreviation,
+                Custodian = configurationItem.Custodian.Name,
+                Name = configurationItem.Name,
+                GroupId = configurationItem.Group.Id
+            });
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="ConfigurationItem"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the item to reinstate.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ConfigurationItemArchiveViewModel viewModel)
+        {
+            var configurationItem = _configurationItemService.Get(viewModel.Id, true);
+            _configurationItemService.Archive(configurationItem, false);
+
+            return RedirectToAction("Index", new { id = configurationItem.Group.Id });
+        }
+
         /////// <summary>
         /////// Returns a view for creating a new configuration item
         /////// </summary>

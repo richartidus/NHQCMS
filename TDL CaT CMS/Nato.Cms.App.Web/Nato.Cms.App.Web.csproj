@@ -625,6 +625,7 @@
     <None Include="package.json" />
     <Content Include="Views\ConfigurationItem\Archived.cshtml" />
     <Content Include="Views\ConfigurationItem\Archive.cshtml" />
+    <Content Include="Views\ConfigurationItem\Reinstate.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
