@@ -1298,7 +1298,6 @@
     <Content Include="Views\Nation\Archive.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
-    <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
     <Content Include="Views\Community\Update.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
