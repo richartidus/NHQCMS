@@ -26,5 +26,10 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// Gets or sets the name of <see cref="ConfigurationItem.Custodian"/>.
         /// </summary>
         public string Custodian { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this is a sponsored item.
+        /// </summary>
+        public bool Sponsored { get; set; }
     }
 }

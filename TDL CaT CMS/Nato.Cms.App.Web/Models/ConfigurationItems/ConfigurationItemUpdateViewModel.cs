@@ -50,5 +50,11 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// Gets or sets the list of available custodians to select from.
         /// </summary>
         public SelectList Custodians { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this is a sponsored item.
+        /// </summary>
+        [Required]
+        public bool Sponsored { get; set; }
     }
 }

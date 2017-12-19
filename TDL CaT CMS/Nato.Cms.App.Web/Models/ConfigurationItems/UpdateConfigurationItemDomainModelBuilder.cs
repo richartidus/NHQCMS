@@ -62,6 +62,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
 
             _domainModel.Name = _viewModel.Name;
             _domainModel.Abbreviation = _viewModel.Abbreviation;
+            _domainModel.Sponsored = _viewModel.Sponsored;
 
             var custodian = _unitOfWork.GetRepository<DocumentOwner>().Get(_viewModel.CustodianId);
             _domainModel.Custodian = custodian;

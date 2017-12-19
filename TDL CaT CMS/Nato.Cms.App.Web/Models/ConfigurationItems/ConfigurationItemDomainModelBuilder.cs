@@ -54,7 +54,8 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
 
             return new ConfigurationItem(_viewModel.Name, _viewModel.Abbreviation, custodian)
             {
-                Group = group
+                Group = group,
+                Sponsored = _viewModel.Sponsored
             };
         }
 

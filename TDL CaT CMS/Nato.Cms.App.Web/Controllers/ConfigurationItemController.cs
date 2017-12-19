@@ -57,7 +57,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = configurationItem.Id,
                     Abbreviation = configurationItem.Abbreviation,
                     Custodian = configurationItem.Custodian.Name,
-                    Name = configurationItem.Name
+                    Name = configurationItem.Name,
+                    Sponsored = configurationItem.Sponsored
                 });
 
             return View("Index", new ConfigurationItemListViewModel(group, configurationItems));
@@ -81,7 +82,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = configurationItem.Id,
                     Abbreviation = configurationItem.Abbreviation,
                     Custodian = configurationItem.Custodian.Name,
-                    Name = configurationItem.Name
+                    Name = configurationItem.Name,
+                    Sponsored = configurationItem.Sponsored
                 });
 
             return View("Archived", new ConfigurationItemListViewModel(group, configurationItems));
@@ -108,6 +110,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Abbreviation = configurationItem.Abbreviation,
                 Custodian = configurationItem.Custodian.Name,
                 Name = configurationItem.Name,
+                Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id
             });
         }
@@ -153,6 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Abbreviation = configurationItem.Abbreviation,
                 Custodian = configurationItem.Custodian.Name,
                 Name = configurationItem.Name,
+                Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id
             });
         }
@@ -197,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .ThenBy(custodian => custodian.Name),
                     nameof(DocumentOwner.Id),
                     nameof(DocumentOwner.Name))
-        });
+            });
         }
 
         /// <summary>
@@ -266,7 +270,8 @@ namespace Nato.Cms.App.Web.Controllers
                         .OrderByDescending(custodian => custodian.GetType().ToString())
                         .ThenBy(custodian => custodian.Name),
                     nameof(DocumentOwner.Id),
-                    nameof(DocumentOwner.Name))
+                    nameof(DocumentOwner.Name)),
+                Sponsored = configurationItem.Sponsored
             });
         }
 
