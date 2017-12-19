@@ -8,7 +8,7 @@
 
     <div class="pull-right btn-toolbar">
         <div class="btn-group">
-            @Html.ActionLink("View Active", "Index", null, new { @class = "btn btn-default" })
+            @Html.ActionLink("View Active", "Index", new { id = Model.GroupId }, new { @class = "btn btn-default" })
         </div>
     </div>
 </div>
