@@ -190,7 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult New(
-            [Bind(Include = "Name,Abbreviation,GroupId,CustodianId")] ConfigurationItemNewViewModel submittedModel)
+            [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
             submittedModel.Custodians = new SelectList(
                 GetRepository<DocumentOwner>()
