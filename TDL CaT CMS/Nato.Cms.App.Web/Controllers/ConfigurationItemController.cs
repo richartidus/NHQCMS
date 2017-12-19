@@ -219,6 +219,68 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets the view to update a <see cref="ConfigurationItem"/>.
+        /// </summary>
+        /// <param name="id">Database ID of the <see cref="ConfigurationItem"/> to update.</param>
+        /// <returns>View to update an <see cref="ConfigurationItem"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var configurationItem = _configurationItemService.Get(id);
+            return View("Update", new ConfigurationItemUpdateViewModel
+            {
+                Id = configurationItem.Id,
+                GroupId = configurationItem.Group.Id,
+                Name = configurationItem.Name,
+                Abbreviation = configurationItem.Abbreviation,
+                CustodianId = configurationItem.Custodian.Id,
+                Custodians = new SelectList(
+                    GetRepository<DocumentOwner>()
+                        .Get()
+                        .OrderByDescending(custodian => custodian.GetType().ToString())
+                        .ThenBy(custodian => custodian.Name),
+                    nameof(DocumentOwner.Id),
+                    nameof(DocumentOwner.Name))
+            });
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="ConfigurationItem"/>.
+        /// </summary>
+        /// <param name="viewModel">View model to update the <see cref="ConfigurationItem"/> with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
+        {
+            viewModel.Custodians = new SelectList(
+                GetRepository<DocumentOwner>()
+                    .Get()
+                    .OrderByDescending(custodian => custodian.GetType().ToString())
+                    .ThenBy(custodian => custodian.Name),
+                nameof(DocumentOwner.Id),
+                nameof(DocumentOwner.Name));
+            ActionResult result = View("Update", viewModel);
+
+            if (ModelState.IsValid)
+            {
+                var domainModelToUpdate = _configurationItemService.Get(viewModel.Id);
+                var domainModelBuilder = new UpdateConfigurationItemDomainModelBuilder(UnitOfWork).SetDomainModel(domainModelToUpdate).SetViewModel(viewModel);
+                try
+                {
+                    _configurationItemService.Save(domainModelBuilder.Build());
+                    result = RedirectToAction("Index", new { id = domainModelToUpdate.Group.Id });
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
+        }
+
         /////// <summary>
         /////// Returns a view for creating a new configuration item
         /////// </summary>
