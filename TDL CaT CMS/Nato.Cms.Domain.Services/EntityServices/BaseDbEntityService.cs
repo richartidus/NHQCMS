@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
@@ -50,9 +51,20 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Returns all entities of type from the database.
         /// </summary>
         /// <returns>IEnumerable of entities.</returns>
+        [Obsolete("Use GetAll instead.")]
         public virtual IEnumerable<T> Get()
         {
             return Repository.Get();
+        }
+
+        /// <summary>
+        /// Gets a queryable of all entities.
+        /// </summary>
+        /// <param name="includeArchived">Whether to include archived entities.</param>
+        /// <returns>Queryable of all items in repository.</returns>
+        public IQueryable<T> GetAll(bool includeArchived = false)
+        {
+            return Repository.UnderlyingDbSet(includeArchived);
         }
 
         /// <summary>

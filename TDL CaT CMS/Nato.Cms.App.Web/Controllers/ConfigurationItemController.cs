@@ -25,18 +25,34 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ConfigurationItemService _configurationItemService;
 
         /// <summary>
+        /// Service for interacting with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly GroupService _groupService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="DocumentOwner"/> entities.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ConfigurationItemController"/> class.
         /// </summary>
         /// <param name="logger">Logger to log information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="configurationItemService">Service for interacting with <see cref="ConfigurationItem"/> entities.</param>
+        /// <param name="groupService">Service for interacting with <see cref="Group"/> entities.</param>
+        /// <param name="documentOwnerService">Service for interacting with <see cref="DocumentOwner"/> entities.</param>
         public ConfigurationItemController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            ConfigurationItemService configurationItemService)
+            ConfigurationItemService configurationItemService,
+            GroupService groupService,
+            DocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(logger, unitOfWork)
         {
             _configurationItemService = configurationItemService;
+            _groupService = groupService;
+            _documentOwnerService = documentOwnerService;
         }
 
         /// <summary>
@@ -49,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-            var group = GetRepository<Group>().Get(id);
+            var group = _groupService.Get(id);
             var configurationItems = _configurationItemService
                 .GetActiveForGroup(group)
                 .Select(configurationItem => new ConfigurationItemViewModel
@@ -74,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Archived(int id)
         {
-            var group = GetRepository<Group>().Get(id);
+            var group = _groupService.Get(id);
             var configurationItems = _configurationItemService
                 .GetArchivedForGroup(group)
                 .Select(configurationItem => new ConfigurationItemViewModel
@@ -195,8 +211,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 GroupId = id,
                 Custodians = new SelectList(
-                    GetRepository<DocumentOwner>()
-                        .Get()
+                    _documentOwnerService
+                        .GetAll()
+                        .ToList()
                         .OrderByDescending(custodian => custodian.GetType().ToString())
                         .ThenBy(custodian => custodian.Name),
                     nameof(DocumentOwner.Id),
@@ -217,8 +234,9 @@ namespace Nato.Cms.App.Web.Controllers
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
             submittedModel.Custodians = new SelectList(
-                GetRepository<DocumentOwner>()
-                    .Get()
+                _documentOwnerService
+                    .GetAll()
+                    .ToList()
                     .OrderByDescending(custodian => custodian.GetType().ToString())
                     .ThenBy(custodian => custodian.Name),
                 nameof(DocumentOwner.Id),
@@ -265,8 +283,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Abbreviation = configurationItem.Abbreviation,
                 CustodianId = configurationItem.Custodian.Id,
                 Custodians = new SelectList(
-                    GetRepository<DocumentOwner>()
-                        .Get()
+                    _documentOwnerService
+                        .GetAll()
+                        .ToList()
                         .OrderByDescending(custodian => custodian.GetType().ToString())
                         .ThenBy(custodian => custodian.Name),
                     nameof(DocumentOwner.Id),
@@ -287,8 +306,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
             viewModel.Custodians = new SelectList(
-                GetRepository<DocumentOwner>()
-                    .Get()
+                _documentOwnerService
+                    .GetAll()
+                    .ToList()
                     .OrderByDescending(custodian => custodian.GetType().ToString())
                     .ThenBy(custodian => custodian.Name),
                 nameof(DocumentOwner.Id),
