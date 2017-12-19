@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// </summary>
         [Required]
         [MaxLength(ConfigurationItem.NameMaxLength)]
-        [RegularExpression("[a-zA-Z0-9\\s\\(\\)\\.\\-/]+", ErrorMessage = "The field {0} can only contain letters, numbers, spaces and ().-/")]
+        [RegularExpression(ConfigurationItem.NameRegex, ErrorMessage = "The field {0} can only contain letters, numbers, spaces and ().-/")]
         public string Name { get; set; }
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// </summary>
         [Required]
         [MaxLength(ConfigurationItem.AbbreviationMaxLength)]
-        [RegularExpression("[a-zA-Z0-9\\-]+", ErrorMessage = "The field {0} can only contain letters, numbers and -")]
+        [RegularExpression(ConfigurationItem.AbbreviationRegex, ErrorMessage = "The field {0} can only contain letters, numbers and -")]
         public string Abbreviation { get; set; }
 
         /// <summary>

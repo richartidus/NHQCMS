@@ -17,9 +17,19 @@ namespace Nato.Cms.Domain.Models
         public const int NameMaxLength = 100;
 
         /// <summary>
+        /// Regex to use when validating <see cref="Name"/>.
+        /// </summary>
+        public const string NameRegex = "[a-zA-Z0-9\\s\\(\\)\\.\\-/]+";
+
+        /// <summary>
         /// Maximum length for <see cref="Abbreviation"/>.
         /// </summary>
         public const int AbbreviationMaxLength = 10;
+
+        /// <summary>
+        /// Regex to use when validating <see cref="Abbreviation"/>.
+        /// </summary>
+        public const string AbbreviationRegex = "[a-zA-Z0-9\\-]+";
 
         /// <summary>
         /// Storage for property <see cref="Name"/>.
