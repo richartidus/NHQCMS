@@ -435,7 +435,33 @@ namespace Nato.Cms.Domain.Services.SharePointServices
                 _sharePointContext.Web.Webs.Where(web => web.Title == containerTitle));
             _sharePointContext.ExecuteQuery();
 
-            return containerWebForType.Single();
+            var containerWeb = containerWebForType.SingleOrDefault();
+
+            // If site doesn't exist, create it.
+            if (containerWeb == default(Web))
+            {
+                // Define how the new SharePoint Web should be.
+                var webCreationInformation = new WebCreationInformation
+                {
+                    Title = containerTitle,
+                    Description = $"Container site for {containerTitle} within the NATO CMS application.",
+                    WebTemplate = SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION,
+                    Url = SharePointHelper.GetUrlOfString(containerTitle),
+                    UseSamePermissionsAsParentSite = true
+                };
+
+                // Add the Web to the container site and ExecuteQuery to commit the new Web.
+                containerWeb = _sharePointContext.Web.Webs.Add(webCreationInformation);
+                _sharePointContext.ExecuteQuery();
+
+                // If null the creation failed; throw exception.
+                if (containerWeb == null)
+                {
+                    throw new WebCreationException(webCreationInformation.Title);
+                }
+            }
+
+            return containerWeb;
         }
 
         /// <summary>
@@ -468,6 +494,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             if (containerType == typeof(NatoBody) || containerType.BaseType == typeof(NatoBody))
             {
                 return "NATO Bodies";
+            }
+
+            if (containerType == typeof(MultinationalOrganisation) || containerType.BaseType == typeof(MultinationalOrganisation))
+            {
+                return "Non-NATO Organisation";
             }
 
             throw new NotImplementedException($"Getting container site name for '{containerType}' is not implemented.");
