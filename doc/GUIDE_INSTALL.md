@@ -351,7 +351,7 @@ The CMS installation is complete. You can now open Internet Explorer and navigat
 
 The following should be carried out in the order as layed out in this document.
 
-We recommend that you perform a full backup of all server instances before continuing with the upgrade of the CMS.
+> We recommend that you perform a full backup of all server instances before continuing with the upgrade of the CMS.
 
 ### Upgrade the 'NATO CMS SharePoint Integration' package
 
@@ -427,3 +427,78 @@ Now test to ensure that session state is maintained across the IIS instances as 
 ### Final upgrade steps
 
 The CMS upgrade is complete. You can now open Internet Explorer and navigate to the CMS application web site.
+
+## Rollback Instructions
+
+The following should be carried out in the order as layed out in this document.
+
+> To rollback the CMS the backups taken at the start of the upgrade procedure are required.
+
+### Rollback the 'NATO CMS SharePoint Integration' package
+
+Restore the backup of the SharePoint instance taken at the start of the upgrade procedure.
+
+### Rollback the 'Nato.Cms.App.Web.deploy' package
+
+The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required by the CMS.
+
+> The previous version of the 'CMS Installer Package' will be required to rollback the package.
+
+1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used.
+
+1. Copy the previous version of the 'CMS Installer Package' onto the server and extract it.
+
+1. Open the 'Command Prompt' and navigate to the 'CMS Installer for IIS' folder within the extracted 'CMS Installer Package'.
+
+1. Run the following command to rollback the 'Nato.Cms.App.Web.deploy': ```Nato.Cms.App.Web.deploy.cmd /y```
+
+1. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
+
+1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
+    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
+    - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
+    - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
+    - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
+    - ```SMTP_SERVER_NAME``` The address of the SMTP server to be used to send system emails
+    - ```MAIL_NO_REPLY_ADDRESS``` The email address that will be used to send system emails from (e.g. noreply@borwell.com)
+
+1. Open an administration PowerShell prompt, cd to the 'CMS Installer Package' folder and run the AlwaysRunAppPool.ps1 script.
+
+1. Open the 'Command Prompt' and navigate to 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
+
+1. Run the following command to encrypt the appSettings section of the web.config file:
+
+    ```aspnet_regiis -pe "appSettings" -site "CMS App Web" -app "/"```
+
+1. Run the following command to restart the IIS site:
+
+    ```iisreset```
+
+1. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
+
+1. Open SQL Server Management Studio. Restore the backup of the CMS database that was taken at the start of the upgrade procedure.
+
+1. Check that the rollback was successfully deployed by logging into the CMS App Web site.
+
+### Optional: Rollback Load Balancing
+
+If the CMS application is setup behind a load balancer, you will need to reconfigure the following settings as they are lost during a CMS application rollback:
+
+For each IIS application instances, please perform the following steps to ensure load balancing works correctly:
+
+1. Open `IIS Manager`, select the 'CMS App Web' site.
+
+1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then set the `Validation key` and `Decryption key` values using the first instance details and then click `Apply`.
+
+1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+
+1. Run the following command to restart the IIS site:
+
+    ```iisreset```
+
+Now test to ensure that session state is maintained across the IIS instances as they change.
+
+### Final rollback steps
+
+The CMS rollback is complete. You can now open Internet Explorer and navigate to the CMS application web site.
