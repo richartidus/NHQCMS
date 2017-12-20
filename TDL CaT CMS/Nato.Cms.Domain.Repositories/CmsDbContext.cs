@@ -52,6 +52,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new NationMap());
             modelBuilder.Configurations.Add(new NatoBodyMap());
             modelBuilder.Configurations.Add(new SupportStaffMap());
+            modelBuilder.Configurations.Add(new MultinationalOrganisationMap());
 
             // Meeting entity configurations
             modelBuilder.Configurations.Add(new AgendaMap());

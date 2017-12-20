@@ -122,6 +122,10 @@
     <Compile Include="Migrations\201712190942130_RemoveUnusedCiProperties.Designer.cs">
       <DependentUpon>201712190942130_RemoveUnusedCiProperties.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.cs" />
+    <Compile Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.Designer.cs">
+      <DependentUpon>201712200940142_AddMultinationalOrganisationDocumentOwner.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -167,6 +171,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\MultinationalOrganisationMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
@@ -273,6 +278,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712190942130_RemoveUnusedCiProperties.resx">
       <DependentUpon>201712190942130_RemoveUnusedCiProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.resx">
+      <DependentUpon>201712200940142_AddMultinationalOrganisationDocumentOwner.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
