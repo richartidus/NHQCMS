@@ -121,9 +121,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 
             var json = new MeetingAttendeeJson(user);
 
-            Assert.IsTrue(json.EmailAddress.Contains(user.Email));
-            Assert.IsTrue(json.EmailAddress.Contains(user.AdditionalEmail));
-        }
+            Assert.IsTrue(json.EmailAddress.Contains(user.Email));        }
 
         /// <summary>
         /// Ensures that the <see cref="MeetingAttendeeJson.RankTitle"/> model is constructed correctly
