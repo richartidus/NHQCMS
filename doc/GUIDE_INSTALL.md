@@ -74,7 +74,7 @@ The 'NATO CMS SharePoint Integration' package provides the resources required by
 
 The CMS requires a SharePoint Web Application to be created and to have the Extranet Collaboration Manager (ExCM) software configured on it.
 
-In SharePoint 2013 Central Administration create a new Web Application and configure ExCM on it. Instructions on how to do this can be found at the ExCM website: http://excm2013.helpdocsonline.com/excm-2013-installation-guide, however some steps require additional actions, as listed below:
+In SharePoint 2013 Central Administration create a new Web Application and configure ExCM on it. Instructions on how to do this can be found at the [ExCM website](http://excm2013.premierpointsolutions.com/home), however some steps require additional actions, as listed below:
 
 - STEP 1, ACTION 8: When setting the properties of the new Web Application the "Word Automation Services" connection must be enabled. This can be verified and set in the "Service Application Connections" section of the web application properties, as shown below.
 
@@ -184,7 +184,7 @@ The CMS requires an IIS server to be configured:
 
 1. Click OK on the group properties dialog and then close the Local Users and Groups management console.
 
-1. Install the Microsoft Web Deploy extension: http://www.iis.net/downloads/microsoft/web-deploy
+1. Install the [Microsoft Web Deploy extension](http://www.iis.net/downloads/microsoft/web-deploy).
 
 1. Right-click the Start button, click 'Run', enter 'services.msc' and click OK.
 
