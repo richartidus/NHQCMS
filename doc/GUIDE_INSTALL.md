@@ -1,11 +1,15 @@
 # NATO - CMS: Install Guide
 
 ## Introduction
+
 This document contains instructions on how to install/upgrade the NHQC3S CMS application, referred to as the CMS here on in, on to the NATO server infrastructure.
 
 ## Dependencies
+
 ### Server Applications
+
 The following server applications are required to install the CMS:
+
 - Microsoft SharePoint Server 2013 instance
   - March 2015 Cumulative Update (build 15.0.4701.1001) or later to be installed.
   - Extranet Collaboration Manager license for configuration later in the deployment procedure.
@@ -16,14 +20,18 @@ The following server applications are required to install the CMS:
 All Microsoft applications must be running on Windows Server 2012 R2 Standard or higher.
 
 ### Resources
+
 The following resources are required to install the CMS:
+
 - CMS Installer Package (provide by borwell Ltd)
 - DLWGCMDB database backup (provide by DLSS)
 - DLWGVoting database backup (provide by DLSS)
 - DLWG documents backup (provide by DLSS)
 
 ### CMS Installer Package
+
 The CMS Installer Package contains the following folders:
+
 - CMS Installer for SharePoint
   - This contains the files required to install the CMS SharePoint application
 - CMS Installer for IIS
@@ -35,6 +43,7 @@ The CMS Installer Package contains the following folders:
     - This contains the application required to migrate the existing DLWG document into the CMS
 
 ## Installation Instructions
+
 The following should be carried out in the order as layed out in this document.
 
 We recommend that you perform a full backup of all server instances before continuing with the installation of the CMS.
@@ -42,11 +51,13 @@ We recommend that you perform a full backup of all server instances before conti
 **NOTE: If you have already installed the CMS application and want to perform an upgrade, please use the 'Upgrade Instructions' section instead.**
 
 ### Create Active Directory account
+
 An active directory account is required to run the CMS. This account will be used to run the application pool on the IIS server and gain access to the database instance.
 
 - Create an Active Directory account for the CMS. This account does not need any additional permissions at this time.
 
 ### Install the 'NATO CMS SharePoint Integration' package
+
 The 'NATO CMS SharePoint Integration' package provides the resources required by the CMS, including document, list and site templates:
 
 1. Log in to the SharePoint 2013 server via Remote Desktop. An account with administrative permissions on the SharePoint farm must be used.
@@ -60,17 +71,18 @@ The 'NATO CMS SharePoint Integration' package provides the resources required by
 1. Check that the installation was successfully deployed by logging into the SharePoint 2013 Central Administration and navigating to the System Settings -> NATO CMS SharePoint Integration -> View CMS SharePoint Integration Versions
 
 ### Setup the SharePoint Web Application and Site Collection
+
 The CMS requires a SharePoint Web Application to be created and to have the Extranet Collaboration Manager (ExCM) software configured on it.
 
 In SharePoint 2013 Central Administration create a new Web Application and configure ExCM on it. Instructions on how to do this can be found at the ExCM website: http://excm2013.helpdocsonline.com/excm-2013-installation-guide, however some steps require additional actions, as listed below:
 
-  - STEP 1, ACTION 8: When setting the properties of the new Web Application the "Word Automation Services" connection must be enabled. This can be verified and set in the "Service Application Connections" section of the web application properties, as shown below.
+- STEP 1, ACTION 8: When setting the properties of the new Web Application the "Word Automation Services" connection must be enabled. This can be verified and set in the "Service Application Connections" section of the web application properties, as shown below.
 
-  - STEP 2, ACTION 4: When creating the site collection use the Team Site template.
+- STEP 2, ACTION 4: When creating the site collection use the Team Site template.
 
-  - STEP 9, ACTION 4 - 6: A system account also needs to be created in addition to the Administrator account. Make a note of the username of this account for use later in the deployment process.
+- STEP 9, ACTION 4 - 6: A system account also needs to be created in addition to the Administrator account. Make a note of the username of this account for use later in the deployment process.
 
-  - STEP 9, ACTION 8: Ensure that the system account created in the step above is also added as a site collection administrator.
+- STEP 9, ACTION 8: Ensure that the system account created in the step above is also added as a site collection administrator.
 
 Once the Web Application has been created, perform the following steps:
 
@@ -85,6 +97,7 @@ Once the Web Application has been created, perform the following steps:
 1. Click OK.
 
 ### Create the SharePoint NHQC3S top-level site
+
 The CMS requires a top-level site to be created for the NHQC3S using the 'NATO CMS Top-Level Site' template:
 
 1. Navigate to the SharePoint team site created previously. Log in using an account with administrative privileges.
@@ -100,6 +113,7 @@ The CMS requires a top-level site to be created for the NHQC3S using the 'NATO C
     - Leave the rest of the settings and click "Create".
 
 ### Setup the CMS database permisisons for Extranet Collaboration Manager
+
 The active directory account created for the CMS needs to be given permission to access the Extranet Collaboration Manager database:
 
 1. Log in to the SQL server hosting the Extranet Directory database using SQL Management Studio.
@@ -115,6 +129,7 @@ The active directory account created for the CMS needs to be given permission to
 1. Click OK.
 
 ### Create the CMS database
+
 The CMS requires a SQL database instance to be created:
 
 1. Log in to the SQL server that will be hosting the CMS database using SQL Management Studio.
@@ -139,6 +154,7 @@ The CMS requires a SQL database instance to be created:
 1. Click OK.
 
 ### Setup the IIS server
+
 The CMS requires an IIS server to be configured:
 
 1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used.
@@ -191,6 +207,7 @@ The CMS requires an IIS server to be configured:
 1. Ensure that the IIS server trusts the SharePoint servers SSL certificate (if using HTTPS) by opening Internet Explorer and navigate to the SharePoint Team Site created previously. Ensure that no certificate warnings were shown when navigating to the site. If there was a certificate warning the server must be configured to trust the certificate used by the SharePoint site.
 
 ### Install the 'Nato.Cms.App.Web.deploy' package
+
 The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required by the CMS.
 
 1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used.
@@ -235,13 +252,14 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to restart the IIS site:
 
-    ```iisreset ```
+    ```iisreset```
 
 1. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
 
 1. Open Internet Explorer and navigate to the CMS App Web site (http://localhost). At the log in screen click 'Request Access', which may take some time initally as the database instance of the CMS is initilaised. Then close Internet Explorer.
 
 ### Migrate the DLWG databases
+
 The CMS requires the exisiting DLWG databases to migrated into the CMS database instance:
 
 1. Log in to the SQL server that will be hosting the CMS database using SQL Management Studio.
@@ -263,6 +281,7 @@ The CMS requires the exisiting DLWG databases to migrated into the CMS database 
 1. If successful the DLWGCMDB and DLWGVoting databases can be dropped and removed.
 
 ### Migrate the DLWG documents
+
 The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoint instance:
 
 1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used.
@@ -285,6 +304,7 @@ The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoin
 1. Run DocumentMigrationTool.exe. The tool will configure the required SharePoint sites, migrate the documents and create an initial user account. Type 'M' to start the migration and type 'Y' to confirm.
 
 ### Optional: Setup Load Balancing
+
 The CMS application can be installed within a Web Farm, allowing for multiple instances of the application to be installed which can be load balanced.
 
 On the first IIS application instance, please perform the following steps to ensure load balancing works correctly:
@@ -324,14 +344,17 @@ On the other IIS application instances, please perform the following steps to en
 Now setup your load balancer and test to ensure that the session state is maintained across the IIS instances as they change.
 
 ### Final steps
+
 The CMS installation is complete. You can now open Internet Explorer and navigate to the CMS application web site. The initial account created by the Document Migration Tool can be used to log into the system.
 
 ## Upgrade Instructions
+
 The following should be carried out in the order as layed out in this document.
 
 We recommend that you perform a full backup of all server instances before continuing with the upgrade of the CMS.
 
 ### Upgrade the 'NATO CMS SharePoint Integration' package
+
 The 'NATO CMS SharePoint Integration' package provides the resources required by the CMS, including document, list and site templates:
 
 1. Log in to the SharePoint 2013 server via Remote Desktop. An account with administrative permissions on the SharePoint farm must be used.
@@ -345,6 +368,7 @@ The 'NATO CMS SharePoint Integration' package provides the resources required by
 1. Check that the upgrade was successfully deployed by logging into the SharePoint 2013 Central Administration and navigating to the System Settings -> Farm Management -> Manage farm solutions.
 
 ### Upgrade the 'Nato.Cms.App.Web.deploy' package
+
 The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required by the CMS.
 
 1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used.
@@ -376,13 +400,14 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to restart the IIS site:
 
-    ```iisreset ```
+    ```iisreset```
 
 1. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
 
 1. Check that the upgrade was successfully deployed by logging into the CMS App Web site.
 
 ### Optional: Setup Load Balancing
+
 If the CMS application is setup behind a load balancer, you will need to reconfigure the following settings as they are lost during a CMS application upgrade:
 
 For each IIS application instances, please perform the following steps to ensure load balancing works correctly:
@@ -400,4 +425,5 @@ For each IIS application instances, please perform the following steps to ensure
 Now test to ensure that session state is maintained across the IIS instances as they change.
 
 ### Final steps
+
 The CMS upgrade is complete. You can now open Internet Explorer and navigate to the CMS application web site.
