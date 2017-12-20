@@ -1,0 +1,46 @@
+﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemArchiveViewModel
+@{
+    ViewBag.Title = "Archive Configuration Item";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    <p>Are you sure you want to archive this Configuration Item?</p>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2" />
+                <col class="col-xs-6" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Name)</td>
+                    <td>@Html.DisplayFor(item => item.Name)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Abbreviation)</td>
+                    <td>@Html.DisplayFor(model => model.Abbreviation)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Custodian)</td>
+                    <td>@Html.DisplayFor(model => model.Custodian)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Sponsored)</td>
+                    <td>@Html.DisplayFor(model => model.Sponsored)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pull-right">
+            @Html.ActionLink("Cancel", "Index", new { id = Model.GroupId }, new { @class = "btn btn-default" })
+            <button type="submit" class="btn btn-warning">Archive</button>
+        </div>
+    }
+</div>

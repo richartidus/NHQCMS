@@ -1,0 +1,35 @@
+﻿using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Models.ConfigurationItems
+{
+    /// <summary>
+    /// View model for viewing details of a <see cref="ConfigurationItem"/>.
+    /// </summary>
+    public class ConfigurationItemViewModel
+    {
+        /// <summary>
+        /// Gets or sets the <see cref="DataStoreEntityBase.Id"/> of the item.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets <see cref="ConfigurationItem.Name"/>.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets <see cref="ConfigurationItem.Abbreviation"/>.
+        /// </summary>
+        public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of <see cref="ConfigurationItem.Custodian"/>.
+        /// </summary>
+        public string Custodian { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this is a sponsored item.
+        /// </summary>
+        public bool Sponsored { get; set; }
+    }
+}

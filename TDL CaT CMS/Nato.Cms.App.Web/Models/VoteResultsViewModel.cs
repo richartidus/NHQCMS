@@ -30,8 +30,8 @@ namespace Nato.Cms.App.Web.Models
         public int? MultiDocumentNumber { get; set; }
 
         /// <summary>
-        /// The Agenda order of the configuration item that proposal has been raised against
+        /// Gets or sets the name of the <see cref="ConfigurationItem"/>.
         /// </summary>
-        public int ConfigurationItemAgendaOrder { get; set; }
+        public string ConfigurationItemName { get; set; }
     }
 }

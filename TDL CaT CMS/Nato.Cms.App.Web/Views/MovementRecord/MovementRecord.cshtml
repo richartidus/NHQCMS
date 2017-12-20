@@ -46,7 +46,7 @@
 
 <h3>Single Document (SD) Change Proposals</h3>
 @foreach (var singleLink in Model.MovementRecord.SingleLinks
-    .OrderBy(singleLink => singleLink.ConfigurationItem.CiOrder))
+    .OrderBy(singleLink => singleLink.ConfigurationItem.Name))
 {
     <h4>@singleLink.ConfigurationItem.Name</h4>
     <table class="table table-bordered vertical-center">

@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void PopulateConcreteViewModelSpecificProperties()
         {
             ViewModel.ConfigurationItems = new SelectList(
-                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == ViewModel.GroupId).OrderBy(c => c.CiOrder),
+                GetRepository<ConfigurationItem>().Get(c => c.Group.Id == ViewModel.GroupId).OrderBy(c => c.Name),
                 "Id",
                 "Name");
             ViewModel.Sections = new SelectList(
@@ -162,7 +162,7 @@ namespace Nato.Cms.App.Web.Controllers
             return results.OrderBy(
                 cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.GetType().ToString() : string.Empty)
                 .ThenByDescending(cp => cp.ChangeProposalGroup != null ? cp.ChangeProposalGroup.Number : 0)
-                .ThenBy(cp => cp.ConfigurationItem.CiOrder)
+                .ThenBy(cp => cp.ConfigurationItem.Name)
                 .ThenByDescending(cp => cp.SequenceNumber);
         }
 
