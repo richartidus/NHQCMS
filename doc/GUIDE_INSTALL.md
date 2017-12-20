@@ -226,8 +226,8 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
     - ```EXTRANET_DB_SERVER``` The server name of the SQL server hosting the Extranet Collaboration Manager database instance
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
-    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. https://customers.borwell.com/nato/cms)
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
+    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
@@ -256,7 +256,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
 
-1. Open Internet Explorer and navigate to the CMS App Web site (http://localhost). At the log in screen click 'Request Access', which may take some time initally as the database instance of the CMS is initilaised. Then close Internet Explorer.
+1. Open Internet Explorer and navigate to the CMS App Web site `http://localhost`. At the log in screen click 'Request Access', which may take some time initally as the database instance of the CMS is initilaised. Then close Internet Explorer.
 
 ### Migrate the DLWG databases
 
@@ -294,7 +294,7 @@ The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoin
     - ```EXTRANET_DB_SERVER``` The server name of the SQL server hosting the Extranet Collaboration Manager database instance
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config. Then open the file in a text editor and modify the following values:
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```Documents_Root_Folder``` The folder containing the documents from the CMDB to migrate (can be left as a blank string if there are no documents to migrate).
@@ -382,8 +382,8 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 1. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
-    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. https://customers.borwell.com/nato/cms)
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
+    - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
