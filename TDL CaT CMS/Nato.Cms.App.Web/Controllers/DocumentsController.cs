@@ -589,7 +589,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     classification,
                     releasability,
-                    GetSharePointContext());
+                    GetSharePointContext(),
+                    model.CreateTemplate);
 
                 result = RedirectToAction("Document", new { id = commentSheetId });
             }
@@ -702,7 +703,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     classification,
                     releasability,
-                    GetSharePointContext());
+                    GetSharePointContext(),
+                    model.CreateTemplate);
 
                 result = RedirectToAction("Document", new { id = commentSheetId });
             }
