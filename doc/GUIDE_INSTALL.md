@@ -406,7 +406,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Check that the upgrade was successfully deployed by logging into the CMS App Web site.
 
-### Optional: Setup Load Balancing
+### Optional: Reconfigure Load Balancing
 
 If the CMS application is setup behind a load balancer, you will need to reconfigure the following settings as they are lost during a CMS application upgrade:
 
@@ -424,6 +424,6 @@ For each IIS application instances, please perform the following steps to ensure
 
 Now test to ensure that session state is maintained across the IIS instances as they change.
 
-### Final steps
+### Final upgrade steps
 
 The CMS upgrade is complete. You can now open Internet Explorer and navigate to the CMS application web site.
