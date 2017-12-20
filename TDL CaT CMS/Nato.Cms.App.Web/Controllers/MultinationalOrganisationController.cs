@@ -151,11 +151,8 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(MultinationalOrganisationViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                var archivedEntity = _multinationalOrganisationService.Get(model.Id);
-                _multinationalOrganisationService.Archive(archivedEntity);
-            }
+            var archivedEntity = _multinationalOrganisationService.Get(model.Id);
+            _multinationalOrganisationService.Archive(archivedEntity);
 
             return RedirectToAction("Index");
         }
