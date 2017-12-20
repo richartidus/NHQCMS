@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             // For each configuration item for Single Document change proposals...
             foreach (var singleLink in movementRecord.SingleLinks
-                .OrderBy(singleLink => singleLink.ConfigurationItem.CiOrder))
+                .OrderBy(singleLink => singleLink.ConfigurationItem.Name))
             {
                 var configurationItemTitleRow = new TableRow();
 

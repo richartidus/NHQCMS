@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props')" />
   <Import Project="..\CommonProperties.targets" />
-  <Import Project="..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" />
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -186,8 +186,6 @@
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
       <Private>True</Private>
@@ -328,6 +326,13 @@
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
+    <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemListViewModel.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemUpdateViewModel.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemNewViewModel.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
@@ -620,6 +625,10 @@
     <Content Include="Views\SharePointExplorer\DeleteFile.cshtml" />
     <None Include="AlwaysRunAppPool.ps1" />
     <None Include="package.json" />
+    <Content Include="Views\ConfigurationItem\Archived.cshtml" />
+    <Content Include="Views\ConfigurationItem\Archive.cshtml" />
+    <Content Include="Views\ConfigurationItem\Reinstate.cshtml" />
+    <Content Include="Views\ConfigurationItem\New.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1289,7 +1298,6 @@
     <Content Include="Views\Nation\Archive.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
-    <Content Include="Views\ConfigurationItem\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
     <Content Include="Views\Community\Update.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
@@ -1608,7 +1616,6 @@
     <Content Include="Views\ConfigurationItemEdition\New.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Update.cshtml" />
     <Content Include="Views\ConfigurationItem\Index.cshtml" />
-    <Content Include="Views\ConfigurationItem\New.cshtml" />
     <Content Include="Views\DocumentGeneration\Index.cshtml" />
     <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
     <Content Include="Views\DocumentReview\ConfirmReviewLines.cshtml" />
@@ -1851,9 +1858,9 @@
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
-    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props'))" />
     <Error Condition="!Exists('..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets'))" />
     <Error Condition="!Exists('..\packages\MSBuild.Extension.Pack.1.9.0\build\net40\MSBuild.Extension.Pack.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MSBuild.Extension.Pack.1.9.0\build\net40\MSBuild.Extension.Pack.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.2.6.1\build\Microsoft.Net.Compilers.props'))" />
   </Target>
   <Import Project="..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets" Condition="Exists('..\packages\RazorGenerator.MsBuild.2.4.7\build\RazorGenerator.MsBuild.targets')" />
   <Target Name="CleanupRazorGenerator" AfterTargets="Clean">
