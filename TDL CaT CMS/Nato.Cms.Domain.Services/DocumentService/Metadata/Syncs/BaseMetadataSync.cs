@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     associatedDocument,
                     document => document.Title,
                     handler => handler.Title,
-                    GetMetadataSourcePriority(MetadataSourcePriority.PrioritiseDocumentProperty, prioritizeCms));
+                    GetMetadataSourcePriority(SyncTitleMetadataSourcePriority(), prioritizeCms));
 
                 SyncMetadataProperty(
                     assignedClassification,
@@ -81,6 +81,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             {
                 throw new MetadataSyncException(exception);
             }
+        }
+
+        /// <summary>
+        /// Gets the direction to sync the Title metadata in.
+        /// </summary>
+        /// <returns>Source priority to get title metadata from.</returns>
+        private MetadataSourcePriority SyncTitleMetadataSourcePriority()
+        {
+            // By default sync the CMS title to the document title.
+            var titleSyncPriority = MetadataSourcePriority.PrioritiseCmsDataStoreProperty;
+
+            if (Revision.RevisionNumber == 0)
+            {
+                // If Revision 0 allow syncing title from document to CMS instead (Rev 1 onwards title cannot be changed from document).
+                titleSyncPriority = MetadataSourcePriority.PrioritiseDocumentProperty;
+            }
+
+            return titleSyncPriority;
         }
 
         /// <summary>
