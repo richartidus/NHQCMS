@@ -531,6 +531,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     DocumentId = changeProposal.Id,
                     ClassificationId = changeProposal.Classification.Id,
+                    CreateTemplate = true
                 };
                 PopulateNewCommentViewModelFields(viewModel, changeProposal);
 
@@ -642,6 +643,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MultiLinkGroupId = changeProposalGroup.Id,
                     MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
                     ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
+                    CreateTemplate = true
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
 

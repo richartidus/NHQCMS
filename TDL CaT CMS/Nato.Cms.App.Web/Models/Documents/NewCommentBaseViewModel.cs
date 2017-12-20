@@ -25,5 +25,12 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Contains releasability information for the new revision
         /// </summary>
         public EditorForReleasabilityViewModel Releasability { get; set; }
+
+        /// <summary>
+        /// Whether a template should be created for the new document.
+        /// </summary>
+        [Required]
+        [DisplayName("Template")]
+        public bool CreateTemplate { get; set; }
     }
 }
