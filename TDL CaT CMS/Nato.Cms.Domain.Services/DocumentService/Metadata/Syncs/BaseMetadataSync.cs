@@ -84,24 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         }
 
         /// <summary>
-        /// Gets the direction to sync the Title metadata in.
-        /// </summary>
-        /// <returns>Source priority to get title metadata from.</returns>
-        private MetadataSourcePriority SyncTitleMetadataSourcePriority()
-        {
-            // By default sync the CMS title to the document title.
-            var titleSyncPriority = MetadataSourcePriority.PrioritiseCmsDataStoreProperty;
-
-            if (Revision.RevisionNumber == 0)
-            {
-                // If Revision 0 allow syncing title from document to CMS instead (Rev 1 onwards title cannot be changed from document).
-                titleSyncPriority = MetadataSourcePriority.PrioritiseDocumentProperty;
-            }
-
-            return titleSyncPriority;
-        }
-
-        /// <summary>
         /// Updates additional metadata on top of the base class's metadata.
         /// </summary>
         /// <param name="prioritizeCms">Boolean value indicating to prioritize the CMS.</param>
@@ -244,6 +226,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                 default:
                     throw new NotImplementedException("Metadata source priority is not implemented.");
             }
+        }
+
+        /// <summary>
+        /// Gets the direction to sync the Title metadata in.
+        /// </summary>
+        /// <returns>Source priority to get title metadata from.</returns>
+        private MetadataSourcePriority SyncTitleMetadataSourcePriority()
+        {
+            // By default sync the CMS title to the document title.
+            var titleSyncPriority = MetadataSourcePriority.PrioritiseCmsDataStoreProperty;
+
+            if (Revision.RevisionNumber == 0)
+            {
+                // If Revision 0 allow syncing title from document to CMS instead (Rev 1 onwards title cannot be changed from document).
+                titleSyncPriority = MetadataSourcePriority.PrioritiseDocumentProperty;
+            }
+
+            return titleSyncPriority;
         }
 
         /// <summary>
