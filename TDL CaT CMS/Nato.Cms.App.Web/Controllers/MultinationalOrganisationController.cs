@@ -42,9 +42,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var entities = _multinationalOrganisationService.Get()
-                    .Select(entity => new MultinationalOrganisationViewModel(entity))
-                    .OrderBy(entity => entity.Name);
+            var entities = _multinationalOrganisationService.GetAll()
+                .ToList()
+                .Select(entity => new MultinationalOrganisationViewModel(entity))
+                .OrderBy(entity => entity.Name);
 
             return View(entities);
         }
@@ -165,7 +166,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archived()
         {
             var archivedEntities = _multinationalOrganisationService
-                .GetArchivedEntities()
+                .GetAllArchived()
+                .ToList()
                 .Select(multinationalOrganisation => new MultinationalOrganisationViewModel(multinationalOrganisation));
 
             return View(archivedEntities);

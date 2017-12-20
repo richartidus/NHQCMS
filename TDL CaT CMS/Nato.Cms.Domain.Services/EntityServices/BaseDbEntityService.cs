@@ -68,9 +68,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Gets a queryable of all archived entities.
+        /// </summary>
+        /// <returns>Queryable of all archived items in repository.</returns>
+        public IEnumerable<T> GetAllArchived()
+        {
+            return Repository.UnderlyingDbSet(true).Where(entity => entity.Archived == true);
+        }
+
+        /// <summary>
         /// Get all entities that are set to archived.
         /// </summary>
         /// <returns>All archived entities.</returns>
+        [Obsolete("Use GetAllArchived instead.")]
         public IEnumerable<T> GetArchivedEntities()
         {
             return Repository.Get(entity => entity.Archived, true);
