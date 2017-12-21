@@ -14,10 +14,10 @@
 
 <h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
 
-<div id="results">
+<div id="results" class="voting-results">
     @if (Model.Results.Any())
     {
-        <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center">
+        <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center"  >
             <thead>
                 <tr>
                     <th>Change Proposal</th>
@@ -74,17 +74,15 @@
 
             $.fn.dataTable.moment('DD/MM/YYYY');
             $('#votingResultsTable').DataTable({
-                columnDefs: [
-                    { 'targets': 'dt-no-sort', 'orderable': false }
-                ],
                 fixedColumns: {
                     leftColumns: 2
                 },
-                order: [],
                 paging: false,
                 scrollY: 'calc(100vh - 370px)',
                 scrollX: true
             });
+
+            $('#votingResultsTable').width('100%');
         });
     </script>
 }
