@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private SelectList BuildSectionSelectList()
         {
-            var sections = new SelectList(GetRepository<Section>().Get(), "Id", "Name");
+            var sections = new SelectList(GetRepository<Section>().Get().OrderBy(section => section.MovementOrder), "Id", "Name");
             return sections;
         }
 
