@@ -28,9 +28,9 @@ else
             @foreach (var ac322Reference in Model.Attachments)
             {
                 <tr data-reference-id="@ac322Reference.Id">
-                    <td style="width: 80px;">@Html.DisplayFor(model => ac322Reference.Position)</td>
-                    <td>@Html.DisplayFor(model => ac322Reference.Group)</td>
-                    <td>@Html.DisplayFor(model => ac322Reference.Type)</td>
+                    <td style="width: 80px !important;">@Html.DisplayFor(model => ac322Reference.Position)</td>
+                    <td style="width: 20% !important;">@Html.DisplayFor(model => ac322Reference.Group)</td>
+                    <td style="width: 10% !important;">@Html.DisplayFor(model => ac322Reference.Type)</td>
                     <td>
                         @Html.ActionLink(
                                 ac322Reference.DocumentNumber,
@@ -39,7 +39,7 @@ else
                                 new { id = ac322Reference.RevisionId, original = false },
                                 null)
                     </td>
-                    <td class="text-right" style="width: 275px;">
+                    <td class="text-right">
                         @if (Model.CanEditMetadata)
                         {
                             <div class="btn-group reorder-group">
