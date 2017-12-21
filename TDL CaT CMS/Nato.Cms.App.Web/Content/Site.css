@@ -532,3 +532,11 @@ input[type=file] {
     overflow-x: hidden;
 }
 /* End jQuery UI auto-complete styles */
+
+/*Voting infomation*/
+
+.voting-results {
+    font-size: 10px;
+}
+
+/*End Voting infomation*/
