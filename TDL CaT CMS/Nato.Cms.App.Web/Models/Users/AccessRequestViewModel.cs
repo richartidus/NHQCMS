@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -74,6 +75,12 @@ namespace Nato.Cms.App.Web.Models.Users
         public int NationId { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="MultinationalOrganisation"/> the user is requesting (if applicable).
+        /// </summary>
+        [DisplayName("Non-NATO Organisation")]
+        public int? MultinationalOrganisationId { get; set; }
+
+        /// <summary>
         /// Gets or sets the list of groups for group drop-down.
         /// </summary>
         public SelectList Groups { get; set; }
@@ -105,5 +112,10 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of <see cref="OfficeSymbol"/> for the Office Symbol drop-down.
         /// </summary>
         public IEnumerable<DataSelectListItem> OfficeSymbols { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="MultinationalOrganisation"/> for the drop-down.
+        /// </summary>
+        public SelectList MultinationalOrganisations { get; set; }
     }
 }

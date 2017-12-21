@@ -1,5 +1,7 @@
 ﻿using System;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -22,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Users
 
             Id = user.Id;
             Nation = user.Nationality.Name;
-            Status = user.Status.ToString();
+            Status = EnumHelper.GetValueDisplayName<Statuses>(user.Status);
             Name = user.DisplayName;
             Email = user.Email;
             Phone = user.Phone;

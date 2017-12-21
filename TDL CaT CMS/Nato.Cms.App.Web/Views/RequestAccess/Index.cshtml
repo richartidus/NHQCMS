@@ -71,6 +71,12 @@
             </div>
 
             <div class="form-group hide">
+                @Html.LabelFor(model => model.MultinationalOrganisationId)
+                @Html.DropDownListFor(model => model.MultinationalOrganisationId, Model.MultinationalOrganisations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MultinationalOrganisationId)
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.OrganisationId)
                 @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.OrganisationId)
@@ -227,7 +233,7 @@
     @Scripts.Render("~/bundles/formatter")
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
-    <script type="text/javascript">
+<script type="text/javascript">
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
             /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
@@ -247,7 +253,8 @@
                 position: $("#@Html.IdFor(model => model.Position)"),
                 group: $("#@Html.IdFor(model => model.GroupId)"),
                 userType: $("#@Html.IdFor(model => model.UserType)"),
-                militaryService: $("#@Html.IdFor(model => model.MilitaryServiceId)")
+                militaryService: $("#@Html.IdFor(model => model.MilitaryServiceId)"),
+                multinationalOrganisation: $("#@Html.IdFor(model => model.MultinationalOrganisationId)")
             };
         }
 
@@ -265,5 +272,5 @@
             var formHandler = new RequestAccessDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
         });
-    </script>
+</script>
 }

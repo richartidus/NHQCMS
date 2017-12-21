@@ -78,7 +78,7 @@ CoreUserDetailsFormHandler.prototype.onStatusChange = function () {
         this.inputFields.natoGrade,
         this.inputFields.subStatus,
         this.inputFields.militaryService];
-    if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
+    if (selectedStatus === Enum.Statuses.NATO || selectedStatus === Enum.Statuses.MultinationalOrganisation || isNaN(selectedStatus)) {
         inputsToHide.push(this.inputFields.organisation, this.inputFields.position);
     }
     inputHelpers.hideInputs(inputsToHide);
@@ -102,6 +102,12 @@ CoreUserDetailsFormHandler.prototype.onStatusChange = function () {
             inputsToRequire = [
                 this.inputFields.title,
                 this.inputFields.organisation,
+                this.inputFields.position
+            ];
+            break;
+        case Enum.Statuses.MultinationalOrganisation:
+            inputsToRequire = [
+                this.inputFields.subStatus,
                 this.inputFields.position
             ];
             break;

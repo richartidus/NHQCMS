@@ -126,6 +126,10 @@
     <Compile Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.Designer.cs">
       <DependentUpon>201712200940142_AddMultinationalOrganisationDocumentOwner.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.cs" />
+    <Compile Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.Designer.cs">
+      <DependentUpon>201712201646465_AddMultinationalOrganisationToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -281,6 +285,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.resx">
       <DependentUpon>201712200940142_AddMultinationalOrganisationDocumentOwner.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.resx">
+      <DependentUpon>201712201646465_AddMultinationalOrganisationToUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

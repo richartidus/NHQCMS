@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateOrganisationFields()
         {
-            if (_viewModel.Status != Statuses.NATO)
+            if (_viewModel.Status != Statuses.NATO && _viewModel.Status != Statuses.MultinationalOrganisation)
             {
                 ValidateOrganisationField();
             }
@@ -201,6 +201,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case Statuses.NATO:
                     ValidateSubStatusField();
                     ValidateOfficeSymbolField();
+                    break;
+                case Statuses.MultinationalOrganisation:
+                    ValidateSubStatusField();
                     break;
                 default:
                     Result.AddFieldError(nameof(IUserDetailsViewModel.Status), ErrorStatusInvalid);
