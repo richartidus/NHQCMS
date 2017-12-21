@@ -758,7 +758,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var contributerMessage = string.Format(
                 "You have been added as a Contributor for document {0} by {1}.",
-                document.DocumentNumber,
+                document.DocumentName,
                 UserHelper.GetFullUserName(GetCurrentUser()));
             SendEmailAndNotification(contributerMessage, contributerUser, workflow);
 
@@ -766,7 +766,7 @@ namespace Nato.Cms.App.Web.Controllers
                 "{0} has been added by {1} as a Contributor for document {2}.",
                 UserHelper.GetFullUserName(contributerUser),
                 UserHelper.GetFullUserName(GetCurrentUser()),
-                document.DocumentNumber);
+                document.DocumentName);
             SendEmailAndNotification(OriginatorMessage, originatorUser, workflow);
         }
 
@@ -782,7 +782,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (workflow.State != DgwmWorkflowState.Closed)
             {
                 SendEmailAndNotification(
-                    string.Format("New activity on the workflow review for document {0}", document.DocumentNumber),
+                    string.Format("New activity on the workflow review for document {0}", document.DocumentName),
                     originatorUser,
                     workflowFromDb);
 
@@ -790,7 +790,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var currentReviewerFromRepo = workflowFromDb.GetReviewingReviewLine().Reviewer;
                     SendEmailAndNotification(
-                        string.Format("Document {0} is ready for your approval", document.DocumentNumber),
+                        string.Format("Document {0} is ready for your approval", document.DocumentName),
                         currentReviewerFromRepo,
                         workflowFromDb);
                 }
@@ -799,7 +799,7 @@ namespace Nato.Cms.App.Web.Controllers
                     foreach (var user in GetIHubUsers())
                     {
                         SendEmailAndNotification(
-                            string.Format("Document {0} is ready for your approval.", document.DocumentNumber),
+                            string.Format("Document {0} is ready for your approval.", document.DocumentName),
                             user,
                             workflowFromDb);
                     }
@@ -810,7 +810,7 @@ namespace Nato.Cms.App.Web.Controllers
                 SendEmailAndNotification(
                     string.Format(
                         "The review workflow has finished and is now closed for document {0}",
-                        document.DocumentNumber),
+                        document.DocumentName),
                     originatorUser,
                     workflowFromDb);
 
@@ -819,7 +819,7 @@ namespace Nato.Cms.App.Web.Controllers
                     SendEmailAndNotification(
                         string.Format(
                             "The review workflow has finished and is now closed for document {0}",
-                            document.DocumentNumber),
+                            document.DocumentName),
                         user,
                         workflowFromDb);
                 }

@@ -3,7 +3,7 @@
 
 @helper DisplayResponse(ActionItemResponse response)
 {
-    @Html.ActionLink(response.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = response.Revision.Id, original = false }, null)
+    @Html.ActionLink(response.Revision.DocumentName, "ViewRevision", "Documents", new { id = response.Revision.Id, original = false }, null)
 }
 
 @foreach (var meetingKey in Model.MeetingsWithResponses.Keys.OrderBy(key => key.End))

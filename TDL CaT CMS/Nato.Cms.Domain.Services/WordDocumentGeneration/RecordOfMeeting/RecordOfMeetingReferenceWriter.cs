@@ -80,7 +80,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
             }
 
             // Create the default paragraph.
-            referenceParagraph = WordprocessingMLHelper.QuickParagraphCreate(reportReference.Revision.DocumentNumberForRevision);
+            referenceParagraph = WordprocessingMLHelper.QuickParagraphCreate(reportReference.Revision.DocumentName);
 
             // Should we include hyperlink?
             if (_withHyperlink)
@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeeting
                     var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                     // Update paragraph with hyperlink.
-                    referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(reportReference.Revision.DocumentNumberForRevision)))
+                    referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(reportReference.Revision.DocumentName)))
                     {
                         Id = fileHyperlink.Id
                     });

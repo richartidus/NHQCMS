@@ -22,7 +22,5 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Meetings { get; set; }
 
         public SelectList Sections { get; set; }
-
-        public string ChangeProposalName { get; set; }
     }
 }

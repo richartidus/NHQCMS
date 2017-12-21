@@ -153,8 +153,8 @@ namespace Nato.Cms.Domain.Models.Tests
             var draftChangeProposal = SetUpNewChangeProposalToBeUnderTest("TDL-SD-1428-P516-GBR-M13-R0");
             AddDraftRevisionToDocument(draftChangeProposal);
 
-            // TDL-GBR-M13-IP01-Test Document
-            var draftInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document");
+            // TDL-GBR-M13-IP01
+            var draftInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01");
             AddDraftRevisionToDocument(draftInformationPaper);
 
             // TDL-SD-1428-P516-GBR-M13-R0-USA-C-M13
@@ -258,8 +258,8 @@ namespace Nato.Cms.Domain.Models.Tests
             AddPublishedRevisionToDocument(publishedChangeProposal, 0);
             AddDraftRevisionToDocument(publishedChangeProposal);
 
-            // TDL-GBR-M13-IP01-Test Document
-            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-Test Document");
+            // TDL-GBR-M13-IP01
+            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01");
             AddPublishedRevisionToDocument(publishedInformationPaper, 0);
             AddDraftRevisionToDocument(publishedInformationPaper);
 
@@ -300,8 +300,8 @@ namespace Nato.Cms.Domain.Models.Tests
             AddPublishedRevisionToDocument(publishedChangeProposal, 0);
             AddPublishedRevisionToDocument(publishedChangeProposal, DateTime.Now.AddMinutes(5));
 
-            // TDL-GBR-M13-IP01-Test Document
-            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-R1-Test Document");
+            // TDL-GBR-M13-IP01
+            var publishedInformationPaper = SetUpNewInformationPaperToBeUnderTest("TDL-GBR-M13-IP01-R1");
             AddPublishedRevisionToDocument(publishedInformationPaper, 0);
             AddPublishedRevisionToDocument(publishedInformationPaper, DateTime.Now.AddMinutes(5));
 

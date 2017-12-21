@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             }
 
             Id = recordReference.Id;
-            DocumentNumberForRevision = recordReference.Revision.DocumentNumberForRevision;
+            DocumentNumberForRevision = recordReference.Revision.DocumentName;
             State = recordReference.State;
             RecordAgendaItemId = recordReference.RecordAgendaItem.Id;
         }

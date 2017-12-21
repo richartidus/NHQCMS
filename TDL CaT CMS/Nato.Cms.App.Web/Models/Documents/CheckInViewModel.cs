@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public void PopulateInformationProperties(Document documentCheckingInTo)
         {
             DocumentId = documentCheckingInTo.Id;
-            DocumentNumber = documentCheckingInTo.Draft.DocumentNumberForRevision;
+            DocumentNumber = documentCheckingInTo.Draft.DocumentName;
         }
     }
 }

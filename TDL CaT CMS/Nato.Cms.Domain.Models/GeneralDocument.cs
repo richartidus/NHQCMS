@@ -165,39 +165,28 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this.
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number to get revision for.</param>
-        /// <returns>Document number for the revision provided.</returns>
-        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentNumber(int revisionNumber)
         {
-            var documentNumber = string.Empty;
+            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}" : DocumentNumberBase;
+        }
 
-            if (revisionNumber > 0)
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentName(int revisionNumber)
+        {
+            var documentNumber = GenerateRevisionDocumentNumber(revisionNumber);
+
+            if (DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
             {
-                if (DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
-                {
-                    // If the Document Number has been generated, append the Revision Number and Title.
-                    documentNumber = $"{DocumentNumberBase}-R{revisionNumber}-{Title}";
-                }
-                else
-                {
-                    // If the Document Number has been custom-made, only append the Revision Number.
-                    documentNumber = $"{DocumentNumberBase}-R{revisionNumber}";
-                }
-            }
-            else
-            {
-                if (DocumentNumberGenerationType == DocumentNumberGenerationType.Generated)
-                {
-                    // If the Document Number has been generated, append the Title.
-                    documentNumber = $"{DocumentNumberBase}-{Title}";
-                }
-                else
-                {
-                    // If the Document Number has been custom-made, do not append the Title.
-                    documentNumber = DocumentNumberBase;
-                }
+                // Append the title.
+                documentNumber = $"{documentNumber}-{Title}";
             }
 
             return documentNumber;

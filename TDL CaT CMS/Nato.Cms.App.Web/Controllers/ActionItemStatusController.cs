@@ -375,7 +375,7 @@ namespace Nato.Cms.App.Web.Controllers
                             new DocumentViewModel
                             {
                                 FileRevisionId = latestRevision.Id,
-                                FileRevisionTitle = document.DocumentNumber,
+                                FileRevisionTitle = document.DocumentName,
                             });
                     }
                 }

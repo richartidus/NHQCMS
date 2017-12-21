@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
                 RevisionVotingPeriodLinkId = revisionVotingPeriodLink.Id,
                 GroupId = revisionVotingPeriodLink.VotingPeriod.Meeting.Group.Id,
                 End = revisionVotingPeriodLink.End,
-                DocumentName = revisionVotingPeriodLink.Revision.DocumentNumberForRevision
+                DocumentName = revisionVotingPeriodLink.Revision.DocumentName
             };
 
             return View(viewModel);
@@ -690,7 +690,7 @@ namespace Nato.Cms.App.Web.Controllers
                 RevisionId = revisionBeingVotedOn.Id,
                 ChangeProposalId = revisionBeingVotedOn.Document.Id,
                 Section = currentSection.Name,
-                Name = revisionBeingVotedOn.DocumentNumberForRevision,
+                Name = revisionBeingVotedOn.DocumentName,
                 MoveOrder = sectionUserCanVoteFrom.MovementOrder,
                 SectionVotedTo = sectionVotedTo,
                 DocumentTitle = revisionBeingVotedOn.Document.Title,
@@ -733,7 +733,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentVotingLink =
                 GetRepository<RevisionVotingPeriodLink>().Get(dv => dv.Id == documentVotingLinkId).First();
 
-            result.DlcpNumber = documentVotingLink.Revision.DocumentNumberForRevision;
+            result.DlcpNumber = documentVotingLink.Revision.DocumentName;
             result.DocId = documentVotingLink.Revision.Document.Id;
             result.VotingEntities = votingEntities;
 

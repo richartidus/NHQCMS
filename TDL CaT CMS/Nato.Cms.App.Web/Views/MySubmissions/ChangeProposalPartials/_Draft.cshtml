@@ -22,7 +22,7 @@
                 {
                     <tr>
                         <td>
-                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                            @Html.ActionLink(revision.DocumentNumber, "Document", "Documents", new { id = revision.Document.Id }, null)
                         </td>
                         <td>@revision.Document.Title</td>
                         <td>@viewModel.ChangeProposal.ConfigurationItem.Name</td>

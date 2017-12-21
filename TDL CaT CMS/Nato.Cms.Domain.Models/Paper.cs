@@ -150,34 +150,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns the document number for a specific revision.
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number.</param>
-        /// <returns>Document number.</returns>
-        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentNumber(int revisionNumber)
         {
-            return GetNumberedTypeDocumentNumberForRevision(revisionNumber);
+            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}" : DocumentNumberBase;
         }
 
         /// <summary>
-        /// Gets the <see cref="GetDocumentNumberForRevision"/> for a document with a <see cref="Document.Type"/> that has a document number.
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number.</param>
-        /// <returns>Document number.</returns>
-        private string GetNumberedTypeDocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentName(int revisionNumber)
         {
-            string documentNumber;
-
-            if (revisionNumber > 0)
-            {
-                documentNumber = $"{DocumentNumberBase}-R{revisionNumber}-{Title}";
-            }
-            else
-            {
-                documentNumber = $"{DocumentNumberBase}-{Title}";
-            }
-
-            return documentNumber;
+            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}-{Title}" : $"{DocumentNumberBase}-{Title}";
         }
 
         /// <summary>

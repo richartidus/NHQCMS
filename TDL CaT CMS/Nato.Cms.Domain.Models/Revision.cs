@@ -126,7 +126,12 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the document number of the revision.
         /// </summary>
-        public string DocumentNumberForRevision => Document.DocumentNumberForRevision(RevisionNumber);
+        public string DocumentNumber => Document.RevisionDocumentNumber(RevisionNumber);
+
+        /// <summary>
+        /// Gets the document name of the revision.
+        /// </summary>
+        public string DocumentName => Document.RevisionDocumentName(RevisionNumber);
 
         /// <summary>
         /// Gets the status of the revision.

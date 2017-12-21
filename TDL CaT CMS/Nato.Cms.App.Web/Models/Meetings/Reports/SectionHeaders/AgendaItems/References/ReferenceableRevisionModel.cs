@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             }
 
             Id = revision.Id;
-            DocumentNumberForRevision = revision.DocumentNumberForRevision;
+            DocumentNumberForRevision = revision.DocumentName;
 
             // Determine the file type extension of the published file.
             var publishedFile = revision.PublishedOriginalFile ?? revision.PublishedFile;

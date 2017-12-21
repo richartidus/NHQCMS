@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var viewModel = new ReferenceableRevisionModel(expectedRevision);
 
             Assert.AreEqual(expectedRevision.Id, viewModel.Id);
-            Assert.AreEqual(expectedRevision.DocumentNumberForRevision, viewModel.DocumentNumberForRevision);
+            Assert.AreEqual(expectedRevision.DocumentName, viewModel.DocumentNumberForRevision);
         }
 
         /// <summary>

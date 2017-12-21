@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         protected BaseReferencePreviewViewModel(TReference reference)
         {
             Position = reference.Position;
-            RevisionDocumentNumber = reference.Revision.DocumentNumberForRevision;
+            RevisionDocumentNumber = reference.Revision.DocumentName;
             RevisionId = reference.Revision.Id;
 
             if (reference.IsInitialRaising)

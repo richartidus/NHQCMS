@@ -281,7 +281,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var mainBody =
                 string.Format(
                     @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.",
-                    Revision.Document.DocumentNumber,
+                    Revision.Document.DocumentName,
                     EndDateForCollaboration.ToLongDateString());
 
             var stringBuilder = new StringBuilder();
@@ -547,7 +547,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var mainBody =
                 string.Format(
                     @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.",
-                    Revision.Document.DocumentNumber,
+                    Revision.Document.DocumentName,
                     EndDateForCollaboration.ToLongDateString());
 
             stringBuilder.AppendLine(mainBody);

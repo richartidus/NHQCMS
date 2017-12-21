@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
         public DeleteAgendaReferenceViewModel(AgendaReference agendaReference)
         {
             Id = agendaReference.Id;
-            DocumentNumberForRevision = agendaReference.Revision.DocumentNumberForRevision;
+            DocumentNumberForRevision = agendaReference.Revision.DocumentName;
             AgendaAgendaItemId = agendaReference.AgendaAgendaItem.Id;
         }
 

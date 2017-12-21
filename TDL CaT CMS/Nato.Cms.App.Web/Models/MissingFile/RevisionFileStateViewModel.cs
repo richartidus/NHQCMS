@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.MissingFile
         {
             RevisionId = revisionFileState.Revision.Id;
             RevisionStatus = revisionFileState.Revision.Status;
-            RevisionDocumentNumber = revisionFileState.Revision.DocumentNumberForRevision;
+            RevisionDocumentNumber = revisionFileState.Revision.DocumentName;
             DocumentId = revisionFileState.Revision.Document.Id;
 
             HasDraftDatabase = revisionFileState.HasDraftDatabase;

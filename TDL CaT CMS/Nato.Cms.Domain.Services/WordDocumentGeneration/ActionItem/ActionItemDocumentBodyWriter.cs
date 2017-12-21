@@ -297,7 +297,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                 foreach (var response in allResponseAllMeetings[meetingKey])
                 {
                     // Create default response name run.
-                    OpenXmlElement responseNameRun = new Run(new Text(response.Revision.DocumentNumberForRevision));
+                    OpenXmlElement responseNameRun = new Run(new Text(response.Revision.DocumentName));
 
                     // Should we include hyperlink?
                     if (_withHyperlink && response.Revision.PublishedFile != null)
@@ -320,7 +320,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                         var fileHyperlink = _wordDocument.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                         // Update response name run with hyperlink.
-                        responseNameRun = new Hyperlink(new Run(new Text(response.Revision.DocumentNumberForRevision)))
+                        responseNameRun = new Hyperlink(new Run(new Text(response.Revision.DocumentName)))
                         {
                             Id = fileHyperlink.Id
                         };

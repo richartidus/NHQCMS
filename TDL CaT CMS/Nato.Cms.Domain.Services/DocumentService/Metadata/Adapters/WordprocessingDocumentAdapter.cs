@@ -210,7 +210,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     contentBlock.AppendChild(
                         new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                            new Run(new Text(reference.AttachedRevision.DocumentNumberForRevision))));
+                            new Run(new Text(reference.AttachedRevision.DocumentName))));
                 }
             }
             else
@@ -294,7 +294,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new Run(
                                 new Text($"Annex {annex.Position}:"),
                                 new TabChar(),
-                                new Text(annex.AttachedRevision.DocumentNumberForRevision))));
+                                new Text(annex.AttachedRevision.DocumentName))));
                 }
 
                 foreach (var enclosure in enclosures.OrderBy(enclosure => enclosure.Position))
@@ -305,7 +305,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new Run(
                                 new Text($"Enclosure {enclosure.Position}:"),
                                 new TabChar(),
-                                new Text(enclosure.AttachedRevision.DocumentNumberForRevision))));
+                                new Text(enclosure.AttachedRevision.DocumentName))));
                 }
 
                 contentBlock.AppendChild(new Paragraph(

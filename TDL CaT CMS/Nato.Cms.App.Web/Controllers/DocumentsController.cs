@@ -443,7 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (document.HasDraft == false)
             {
-                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
+                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentName}");
             }
 
             _documentRevisionService.DraftDelete(document.Draft, GetCurrentUser());
@@ -1147,7 +1147,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     DocumentId = revision.Document.Id,
                     Title = revision.Document.Title,
-                    DocumentNumber = revision.DocumentNumberForRevision,
+                    DocumentNumber = revision.DocumentNumber,
                     Classification = revision.Classification.Name,
                     Owner = revision.Document.Originator.Abbreviation,
                     Type = revision.Document.Type.Name,
@@ -1265,7 +1265,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateNewCommentViewModelFields(NewCommentViewModel model, Document document)
         {
             model.DocumentId = document.Id;
-            model.DocumentNumber = document.DocumentNumber;
+            model.DocumentNumber = document.DocumentName;
             PopulateNewCommentBaseViewModelFields(model, document);
         }
 
@@ -1293,7 +1293,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
         {
             model.DocumentId = document.Id;
-            model.DocumentNumber = document.DocumentNumber;
+            model.DocumentNumber = document.DocumentName;
             model.Classifications = GetClassificationsSelectList();
             model.Releasability = BuildReleasabiltyModelForDocument(document);
         }

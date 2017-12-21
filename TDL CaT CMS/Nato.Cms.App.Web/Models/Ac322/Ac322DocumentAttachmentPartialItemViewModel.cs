@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
             Group = attachment.AttachedRevision.Document.Group.Name;
             Type = attachment.AttachedRevision.Document.Type.Name;
             RevisionId = attachment.AttachedRevision.Id;
-            DocumentNumber = attachment.AttachedRevision.DocumentNumberForRevision;
+            DocumentNumber = attachment.AttachedRevision.DocumentName;
         }
 
         /// <summary>

@@ -287,7 +287,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             if (string.IsNullOrWhiteSpace(document.DocumentNumberBase))
             {
-                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"Document Number cannot be empty.");
+                throw new ModelInvalidException("DocumentNumber", $"Document Number cannot be empty.");
             }
 
             var containsDocumentNumberBase = _unitOfWork.GetRepository<T>()
@@ -296,7 +296,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .Any();
             if (containsDocumentNumberBase)
             {
-                throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A Document with a number of '{document.DocumentNumberBase}' already exists.");
+                throw new ModelInvalidException("DocumentNumber", $"A Document with a number of '{document.DocumentNumberBase}' already exists.");
             }
         }
 
@@ -314,7 +314,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 if (string.IsNullOrWhiteSpace(generalDocument.DocumentNumberBase))
                 {
-                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"General Document Number cannot be empty.");
+                    throw new ModelInvalidException("DocumentNumber", "General Document Number cannot be empty.");
                 }
 
                 var containsDocumentNumberBase = _unitOfWork.GetRepository<GeneralDocument>()
@@ -326,7 +326,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     .Any();
                 if (containsDocumentNumberBase)
                 {
-                    throw new ModelInvalidException(nameof(Document.DocumentNumber), $"A General Document with a number of '{generalDocument.DocumentNumber}' already exists.");
+                    throw new ModelInvalidException("DocumentNumber", $"A General Document with a number of '{generalDocument.DocumentNumber}' already exists.");
                 }
             }
         }
