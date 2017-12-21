@@ -49,5 +49,10 @@
         /// Gets the group type that documents of this type can be submitted to
         /// </summary>
         public GroupType? GroupTypeSubmissibleTo { get; private set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the document type can be created by any user type.
+        /// </summary>
+        public bool AllowAllCreate { get; set; }
     }
 }

@@ -130,6 +130,10 @@
     <Compile Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.Designer.cs">
       <DependentUpon>201712201646465_AddMultinationalOrganisationToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.cs" />
+    <Compile Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.Designer.cs">
+      <DependentUpon>201712211055363_AddAllowAllCreateToDocumentType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -137,6 +141,7 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
@@ -288,6 +293,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.resx">
       <DependentUpon>201712201646465_AddMultinationalOrganisationToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.resx">
+      <DependentUpon>201712211055363_AddAllowAllCreateToDocumentType.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
