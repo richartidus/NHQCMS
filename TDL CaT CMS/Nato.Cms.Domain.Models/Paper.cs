@@ -170,11 +170,11 @@ namespace Nato.Cms.Domain.Models
 
             if (revisionNumber > 0)
             {
-                documentNumber = $"{DocumentNumberBase}-R{revisionNumber}";
+                documentNumber = $"{DocumentNumberBase}-R{revisionNumber}-{Title}";
             }
             else
             {
-                documentNumber = DocumentNumberBase;
+                documentNumber = $"{DocumentNumberBase}-{Title}";
             }
 
             return documentNumber;
