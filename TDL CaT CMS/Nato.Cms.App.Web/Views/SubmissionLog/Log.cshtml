@@ -23,7 +23,7 @@ Meeting Archive: @Html.DropDownListFor(model => model.MeetingId, Model.Available
                     @foreach (var revision in documentTypeRevisions)
                     {
                         <li>
-                            @Html.ActionLink(revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = revision.Id, original = false }, null)
+                            @Html.ActionLink(revision.DocumentName, "ViewRevision", "Documents", new { id = revision.Id, original = false }, null)
                         </li>
                     }
                 </ul>

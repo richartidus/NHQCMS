@@ -514,7 +514,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             CheckRevisionSecurityRequirements(revision, userPerformingAction);
 
             // Update draft revision filename to new document name.
-            revision.DraftFile.Name = revision.Document.DocumentNumber;
+            revision.DraftFile.Name = revision.DocumentName;
 
             // Update SharePoint file name.
             _sharePointFileHandler.UpdateName(sharePointFile, revision.DraftFile.FullFileName);
@@ -540,7 +540,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 // Update the meeting and filename associated with the draft within the CMS database.
                 draftRevision.Meeting = targetMeeting;
-                draftRevision.DraftFile.Name = draftRevision.DocumentNumberForRevision;
+                draftRevision.DraftFile.Name = draftRevision.DocumentName;
 
                 // Get the document owner web where the revision draft file will be located.
                 var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(draftRevision.Document.Originator);
@@ -626,7 +626,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private SharePointFile CreateDraftFile(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction)
         {
             // Populate the revision draft file.
-            revision.DraftFile = new File(revision.DocumentNumberForRevision, fileType, userPerformingAction);
+            revision.DraftFile = new File(revision.DocumentName, fileType, userPerformingAction);
 
             // Fetch the list to create the draft file within.
             var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision);

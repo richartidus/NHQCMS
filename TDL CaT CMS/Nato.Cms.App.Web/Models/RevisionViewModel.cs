@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models
             MeetingNumber = GetMeetingNumber(revision);
             ApprovedDate = revision.ApprovedDate;
             Status = revision.Status;
-            DocumentNumberForRevision = revision.DocumentNumberForRevision;
+            DocumentNumberForRevision = revision.DocumentName;
             DraftCheckedOut = checkedOutTo;
             HasPublishedOriginalFile = revision.PublishedOriginalFile != null;
         }

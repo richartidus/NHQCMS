@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage =
                     string.Format(
                         "{1} {2} has requested that draft document '{0}' should be published.",
-                        document.DocumentNumber,
+                        document.DocumentName,
                         userRequestingPublish.FirstName,
                         userRequestingPublish.LastName);
 
@@ -129,7 +129,7 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = $"{document.Originator.Name} has published '{document.DocumentNumber}' to the {document.Group.Name} group.";
+                var notificationMessage = $"{document.Originator.Name} has published '{document.DocumentName}' to the {document.Group.Name} group.";
 
                 SendNotification(
                     userToNotify,
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
-                        document.DocumentNumber,
+                        document.DocumentName,
                         userRejectingDraft.FirstName,
                         userRejectingDraft.LastName,
                         reason);

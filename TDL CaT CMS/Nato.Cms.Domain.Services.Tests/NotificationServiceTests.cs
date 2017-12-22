@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                 "{1} {2} has requested that draft document '{0}' should be published.",
-                document.DocumentNumber,
+                document.DocumentName,
                 user.FirstName,
                 user.LastName);
 
@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expectedMessage = string.Format(
                     "{0} has published '{1}' to the {2} group.",
                     document.Originator.Name,
-                    document.DocumentNumber,
+                    document.DocumentName,
                     document.GetLatestPublishedRevision().Meeting.Group.Name);
 
             notificationService.NotifyDraftPublish(document);
@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expectedMessage = string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
-                        document.DocumentNumber,
+                        document.DocumentName,
                         user.FirstName,
                         user.LastName,
                         reason);

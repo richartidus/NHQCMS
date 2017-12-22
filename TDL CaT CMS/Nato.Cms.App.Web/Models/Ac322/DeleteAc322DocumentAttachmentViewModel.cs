@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         public DeleteAc322DocumentAttachmentViewModel(Ac322DocumentAttachment attachment)
         {
             Id = attachment.Id;
-            DocumentNumberForRevision = attachment.AttachedRevision.DocumentNumberForRevision;
+            DocumentNumberForRevision = attachment.AttachedRevision.DocumentName;
         }
 
         /// <summary>

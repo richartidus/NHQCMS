@@ -44,7 +44,6 @@ namespace Nato.Cms.App.Web.Controllers
                     MeetingId = group.CurrentMeeting.Id,
                     Sections = sections,
                     ChangeProposalId = changeProposal.Id,
-                    ChangeProposalName = changeProposal.DocumentNumber,
                     Meetings = meetings,
                 };
             }

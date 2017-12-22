@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
@@ -44,6 +45,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             : base(document)
         {
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
+        }
+
+        /// <summary>
+        /// Sets the Title metadata.
+        /// </summary>
+        /// <param name="title">New value for the metadata.</param>
+        public override void SetTitle(string title)
+        {
+            base.SetTitle(title);
+
+            SetContentControlBlockValue(
+                "DescriptiveTitle",
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(title, "Title")),
+                true);
         }
 
         /// <summary>
@@ -167,15 +182,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="controlTag">The name of the tag property of the content control to change.</param>
         /// <param name="newContent">The new <see cref="SdtContentBlock"/> to use for the content control.</param>
-        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent)
+        /// <param name="removeControlTag">Whether to remove the control tag after its found.</param>
+        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent, bool removeControlTag = false)
         {
             var sdtBlocks = Package.MainDocumentPart.Document.Descendants<SdtBlock>();
             var controlBlock = sdtBlocks.FirstOrDefault(
-                block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+                block => block.SdtProperties.GetFirstChild<Tag>()?.Val.Value == controlTag);
             if (controlBlock != null)
             {
                 controlBlock.SdtContentBlock = newContent;
                 RemovePlaceholders(controlBlock);
+
+                if (removeControlTag)
+                {
+                    controlBlock.SdtProperties.GetFirstChild<Tag>().Remove();
+                }
             }
         }
 
@@ -210,7 +231,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     contentBlock.AppendChild(
                         new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                            new Run(new Text(reference.AttachedRevision.DocumentNumberForRevision))));
+                            new Run(new Text(reference.AttachedRevision.DocumentName))));
                 }
             }
             else
@@ -294,7 +315,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new Run(
                                 new Text($"Annex {annex.Position}:"),
                                 new TabChar(),
-                                new Text(annex.AttachedRevision.DocumentNumberForRevision))));
+                                new Text(annex.AttachedRevision.DocumentName))));
                 }
 
                 foreach (var enclosure in enclosures.OrderBy(enclosure => enclosure.Position))
@@ -305,7 +326,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new Run(
                                 new Text($"Enclosure {enclosure.Position}:"),
                                 new TabChar(),
-                                new Text(enclosure.AttachedRevision.DocumentNumberForRevision))));
+                                new Text(enclosure.AttachedRevision.DocumentName))));
                 }
 
                 contentBlock.AppendChild(new Paragraph(

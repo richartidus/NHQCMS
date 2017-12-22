@@ -32,6 +32,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .WillCascadeOnDelete(false);
 
             Ignore(document => document.DocumentNumber);
+            Ignore(document => document.DocumentName);
             Ignore(document => document.Classification);
             Ignore(document => document.Releasability);
             Ignore(document => document.RevisionNumber);

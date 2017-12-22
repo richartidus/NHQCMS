@@ -390,7 +390,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             };
 
             // Create the default paragraph.
-            revisionParagraph = new Run(runProperties, new Text(revision.DocumentNumberForRevision));
+            revisionParagraph = new Run(runProperties, new Text(revision.DocumentNumber));
 
             // Should we include hyperlink?
             if (_withHyperlink)
@@ -409,7 +409,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                     };
 
                     // Update paragraph with hyperlink.
-                    revisionParagraph = new Run(new Hyperlink(new Run(runHyperlinkProperties, new Text(revision.DocumentNumberForRevision)))
+                    revisionParagraph = new Run(new Hyperlink(new Run(runHyperlinkProperties, new Text(revision.DocumentNumber)))
                     {
                         Id = fileHyperlink.Id
                     });

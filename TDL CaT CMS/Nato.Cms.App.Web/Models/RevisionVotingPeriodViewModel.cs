@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models
         {
             RevisionVotingPeriodLinkId = revisionVotingPeriodLink.Id;
             DocumentId = revisionVotingPeriodLink.Revision.Document.Id;
-            ChangeProposalNumber = revisionVotingPeriodLink.Revision.DocumentNumberForRevision;
+            ChangeProposalNumber = revisionVotingPeriodLink.Revision.DocumentName;
             RevisionNumber = revisionVotingPeriodLink.Revision.RevisionNumber;
             VotingStarted = revisionVotingPeriodLink.Start;
             VotingEnded = revisionVotingPeriodLink.End;

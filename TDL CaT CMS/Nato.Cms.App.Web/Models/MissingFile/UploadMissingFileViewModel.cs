@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.MissingFile
         public UploadMissingFileViewModel(Revision revision)
         {
             RevisionId = revision.Id;
-            RevisionDocumentNumber = revision.DocumentNumberForRevision;
+            RevisionDocumentNumber = revision.DocumentName;
         }
 
         /// <summary>

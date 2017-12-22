@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="revision">Revision to construct view model with.</param>
         public SuggestedVotingItemsViewModel(Revision revision)
         {
-            Name = revision.DocumentNumberForRevision;
+            Name = revision.DocumentName;
             DocId = revision.Id;
         }
 

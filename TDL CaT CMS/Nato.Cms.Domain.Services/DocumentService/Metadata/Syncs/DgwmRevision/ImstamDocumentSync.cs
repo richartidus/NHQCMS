@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
         {
             SyncMetadataProperty(
                 Revision,
-                revision => revision.DocumentNumberForRevision,
+                revision => revision.DocumentNumber,
                 handler => handler.DocumentNumber,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
