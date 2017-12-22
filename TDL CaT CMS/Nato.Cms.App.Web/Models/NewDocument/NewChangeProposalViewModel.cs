@@ -51,6 +51,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
         public int CurrentMeeting { get; set; }
 
+        [DisplayName("National Code")]
+        public string NationalCode { get; set; }
+
         public SelectList ConfigurationItems { get; set; }
 
         public SelectList ExistingMultiLinkNumbers { get; set; }

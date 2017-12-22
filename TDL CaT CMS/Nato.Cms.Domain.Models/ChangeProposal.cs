@@ -65,6 +65,11 @@ namespace Nato.Cms.Domain.Models
         public DateTime? NatoEffectiveDate { get; set; }
 
         /// <summary>
+        /// Gets or sets the national code.
+        /// </summary>
+        public string NationalCode { get; set; }
+
+        /// <summary>
         /// Gets or sets the edition of the configuration item being targeted
         /// </summary>
         public virtual ConfigurationItemEdition TargetEdition { get; set; }

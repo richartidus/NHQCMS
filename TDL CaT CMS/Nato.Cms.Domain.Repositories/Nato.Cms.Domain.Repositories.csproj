@@ -134,6 +134,10 @@
     <Compile Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.Designer.cs">
       <DependentUpon>201712211055363_AddAllowAllCreateToDocumentType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712221449570_AddNationalCode.cs" />
+    <Compile Include="Migrations\201712221449570_AddNationalCode.Designer.cs">
+      <DependentUpon>201712221449570_AddNationalCode.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -296,6 +300,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.resx">
       <DependentUpon>201712211055363_AddAllowAllCreateToDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712221449570_AddNationalCode.resx">
+      <DependentUpon>201712221449570_AddNationalCode.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

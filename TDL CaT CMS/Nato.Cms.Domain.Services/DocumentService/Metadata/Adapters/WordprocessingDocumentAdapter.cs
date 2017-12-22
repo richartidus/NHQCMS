@@ -153,6 +153,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the <see cref="ConfigurationItem"/> type.
+        /// </summary>
+        /// <param name="configurationItem">The <see cref="ConfigurationItem"/> type to use.</param>
+        public void SetConfigurationItemType(ConfigurationItem configurationItem)
+        {
+            SetContentControlRunValue("ChangeTypeTitle", GetChangeTypeTitleContentBlock(configurationItem.Sponsored));
+            SetContentControlRunValue("ChangeTypeNumber", GetChangeTypeNumberContentBlock(configurationItem.Sponsored));
+            SetContentControlRunValue("ChangeTypeVersion", GetChangeTypeVersionContentBlock(configurationItem.Sponsored));
+        }
+
+        /// <summary>
         /// Update the page count.
         /// </summary>
         public void UpdatePageCount()
@@ -169,7 +180,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             var sdtRuns = Package.MainDocumentPart.Document.Descendants<SdtRun>();
             var controlRun = sdtRuns.FirstOrDefault(
-                run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+                run => run.SdtProperties.GetFirstChild<Tag>()?.Val.Value == controlTag);
             if (controlRun != null)
             {
                 controlRun.SdtContentRun = newContent;
@@ -435,6 +446,39 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             return new SdtContentRun(new Run(new Text(
                 Package.ExtendedFilePropertiesPart.Properties.Pages.Text)));
+        }
+
+        /// <summary>
+        /// Gets the content block for the change type title.
+        /// </summary>
+        /// <param name="isSponsored">Whether the associated configuration item is sponsored.</param>
+        /// <returns>SdtContentRun.</returns>
+        private SdtContentRun GetChangeTypeTitleContentBlock(bool isSponsored)
+        {
+            return new SdtContentRun(new Run(new Text(
+                isSponsored ? "CHANGE REQUEST" : "CHANGE PROPOSAL")));
+        }
+
+        /// <summary>
+        /// Gets the content block for the change type number.
+        /// </summary>
+        /// <param name="isSponsored">Whether the associated configuration item is sponsored.</param>
+        /// <returns>SdtContentRun.</returns>
+        private SdtContentRun GetChangeTypeNumberContentBlock(bool isSponsored)
+        {
+            return new SdtContentRun(new Run(new DocumentFormat.OpenXml.Wordprocessing.RunProperties { Bold = new Bold { Val = true } }, new Text(
+                isSponsored ? "CR NUMBER" : "CP NUMBER")));
+        }
+
+        /// <summary>
+        /// Gets the content block for the change type version.
+        /// </summary>
+        /// <param name="isSponsored">Whether the associated configuration item is sponsored.</param>
+        /// <returns>SdtContentRun.</returns>
+        private SdtContentRun GetChangeTypeVersionContentBlock(bool isSponsored)
+        {
+            return new SdtContentRun(new Run(new DocumentFormat.OpenXml.Wordprocessing.RunProperties { Bold = new Bold { Val = true } }, new Text(
+                isSponsored ? "SPONSORED ITEM VERSION" : "CONFIGURATION ITEM VERSION")));
         }
     }
 }

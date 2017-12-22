@@ -398,6 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItem = configurationItem,
                     CoordinatedImplementation = model.Cir,
                     Ned = model.Ned,
+                    NationalCode = model.NationalCode,
                     MultiDocumentGroup = existingMultiLink,
                     ChangeProposalType = model.Type.Value,
                     TargetEdition = edition

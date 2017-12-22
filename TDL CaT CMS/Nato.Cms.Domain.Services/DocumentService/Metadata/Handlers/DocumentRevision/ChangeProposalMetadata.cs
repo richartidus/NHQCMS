@@ -93,5 +93,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRev
             get { throw new NotImplementedException(); }
             set { MetadataAdapter.UpdatePageCount(); }
         }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ConfigurationItem"/> type metadata of a document.
+        /// </summary>
+        public ConfigurationItem ConfigurationItemType
+        {
+            get { throw new NotImplementedException(); }
+            set { MetadataAdapter.SetConfigurationItemType(value); }
+        }
     }
 }

@@ -101,6 +101,14 @@
     </div>
 
     <div class="form-group">
+        @Html.LabelFor(model => model.NationalCode, new { @class = "col-sm-3 control-label" })
+        <div class="col-sm-9">
+            @Html.TextBoxFor(model => model.NationalCode, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.NationalCode)
+        </div>
+    </div>
+
+    <div class="form-group">
         <label class="col-sm-3 control-label">Document Number</label>
         <div class="col-sm-9">
             <p class="form-control-static">

@@ -21,6 +21,9 @@ namespace Nato.Cms.App.Web.Models
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime? NatoEffectiveDate { get; set; }
 
+        [DisplayName("National Code")]
+        public string NationalCode { get; set; }
+
         public IEnumerable<CommentSheetViewModel> Comments
         {
             get { return m_comments; }

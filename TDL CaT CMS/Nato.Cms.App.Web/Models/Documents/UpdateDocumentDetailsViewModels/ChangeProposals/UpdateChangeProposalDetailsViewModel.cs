@@ -25,6 +25,12 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         public DateTime? Ned { get; set; }
 
         /// <summary>
+        /// Gets or sets the national code.
+        /// </summary>
+        [DisplayName("National Code")]
+        public string NationalCode { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="ConfigurationItem"/> entities available for selection.
         /// </summary>
         public SelectList ConfigurationItems { get; set; }

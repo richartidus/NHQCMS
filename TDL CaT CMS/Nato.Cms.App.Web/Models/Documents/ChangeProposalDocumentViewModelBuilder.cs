@@ -62,6 +62,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             ChangeProposalViewModel.CoOrdinatedImplementationRequired = ChangeProposal.CoordinatedImplementationRequired;
             ChangeProposalViewModel.NatoEffectiveDate = ChangeProposal.NatoEffectiveDate;
+            ChangeProposalViewModel.NationalCode = ChangeProposal.NationalCode;
             ChangeProposalViewModel.ConfigurationItem = ChangeProposal.ConfigurationItem.Name;
 
             AddCommentSheetsToViewModel();

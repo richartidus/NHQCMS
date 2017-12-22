@@ -564,6 +564,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             changeProposal.NatoEffectiveDate = changeProposalDetails.Ned;
             changeProposal.TargetEdition = changeProposalDetails.TargetEdition;
             changeProposal.Title = changeProposalDetails.Title;
+            changeProposal.NationalCode = changeProposalDetails.NationalCode;
 
             if (changeProposalDetails.ChangeProposalType == ChangeProposalType.MultiLink)
             {

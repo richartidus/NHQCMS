@@ -109,6 +109,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         void SetCoordinatedImplementation(bool required);
 
         /// <summary>
+        /// Sets the <see cref="ConfigurationItem"/> type.
+        /// </summary>
+        /// <param name="configurationItem">The <see cref="ConfigurationItem"/> type to use.</param>
+        void SetConfigurationItemType(ConfigurationItem configurationItem);
+
+        /// <summary>
         /// Update the page count.
         /// </summary>
         void UpdatePageCount();
