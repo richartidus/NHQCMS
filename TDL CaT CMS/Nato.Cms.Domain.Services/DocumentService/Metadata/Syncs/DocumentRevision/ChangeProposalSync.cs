@@ -53,6 +53,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevisi
                 handler => handler.NatoEffectiveDate,
                 GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
 
+            SyncMetadataProperty(
+                ChangeProposal,
+                changeProposal => changeProposal.NationalCode,
+                handler => handler.NationalCode,
+                GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+
             SetMetadataProperty(
                 ChangeProposal,
                 MetadataHandler,
