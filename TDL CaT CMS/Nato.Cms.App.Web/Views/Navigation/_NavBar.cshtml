@@ -105,43 +105,37 @@
         </div>
     </div>
 </nav>
+
 @*Script that shows the progress on network requests.*@
 <script>
     var progressbar = $( '#progressbar' );
     var progressbarValue = progressbar.find( '.ui-progressbar-value' );
-    
+
     progressbar.progressbar({ value: false });
-    
-    function progress(percentage)
-    {
+
+    function progress(percentage) {
         var val;
-        if (percentage != undefined) 
-        {
+        if (percentage != undefined) {
             val = percentage;
-        }
-        else 
-        {
+        } else {
             val = progressbar.progressbar( 'value' ) || 0;
-         }
+        }
         progressbar.progressbar( 'value', val + 2 );
- 
+
         if ( val < 99 ) {
-            setTimeout( progress, 10 * (val+1) );
+            setTimeout( progress, 10 * (val + 1) );
         }
     }
-    
-    $( document ).ajaxStart( function() 
-    {
+
+    $( document ).ajaxStart( function() {
         progress(0);
         progressbar.show();
     });
-    
-    $( document ).ajaxComplete( function() 
-    {
+
+    $( document ).ajaxComplete( function() {
         progress(100);
-        setTimeout( function()
-        {
+        setTimeout( function() {
             progressbar.hide();
-        },750);
+        }, 750);
     });
 </script>

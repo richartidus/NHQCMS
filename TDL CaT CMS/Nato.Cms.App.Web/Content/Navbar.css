@@ -91,25 +91,22 @@
 }
 
 /*Network Bar*/
-.ui-progressbar {
-    width: 100%;
+#progressbar {
+    border: 0 !important;
+    background-color: transparent;
     height: 3px;
+    width: 100%;
     position: fixed;
     left: 0;
     top: 0;
     z-index: 1031;
-    border: 0 !important;
-    background-color: transparent;
-}
-.ui-progressbar .ui-progressbar-value {
-    margin: 0;
-    height: 4px;
-    border: 0 !important;
 }
 
 #progressbar .ui-progressbar-value {
+    border: 0 !important;
     background-color: #337ab7;
     box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
-    overflow: visible;
+    height: 4px;
+    margin: 0;
 }
 /*End Network Bar*/
