@@ -184,6 +184,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the <see cref="ConfigurationItem"/> type.
+        /// </summary>
+        /// <param name="configurationItem">The <see cref="ConfigurationItem"/> type to use.</param>
+        public void SetConfigurationItemType(ConfigurationItem configurationItem)
+        {
+            // Do nothing; not stored in SharePoint metadata.
+        }
+
+        /// <summary>
         /// Update the page count.
         /// </summary>
         public void UpdatePageCount()

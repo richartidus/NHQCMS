@@ -70,6 +70,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevisi
                 handler => handler.Movements);
 
             SetMetadataProperty(
+                ChangeProposal.ConfigurationItem,
+                MetadataHandler,
+                handler => handler.ConfigurationItemType);
+
+            SetMetadataProperty(
                 0,
                 MetadataHandler,
                 handler => handler.TotalPages);
