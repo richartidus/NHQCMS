@@ -78,6 +78,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             {
                 viewModel.Cir = ChangeProposal.CoordinatedImplementationRequired;
                 viewModel.Ned = ChangeProposal.NatoEffectiveDate;
+                viewModel.NationalCode = ChangeProposal.NationalCode;
                 viewModel.ConfigurationItemId = ChangeProposal.ConfigurationItem.Id;
                 viewModel.ConfigurationItemEditionId = ChangeProposal.TargetEdition?.Id;
                 viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(ChangeProposal.ConfigurationItem.Id);

@@ -68,6 +68,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
             constructedChangeProposal.NatoEffectiveDate = _changeProposalViewModel.Ned;
+            constructedChangeProposal.NationalCode = _changeProposalViewModel.NationalCode;
 
             revision.Releasability = ReleasabilityMembersHelper
                 .DetermineReleasabilityFromViewModel(_changeProposalViewModel.ReleasabilityId, _changeProposalViewModel.OriginatorsChoice.Members);
