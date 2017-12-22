@@ -158,12 +158,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="configurationItem">The <see cref="ConfigurationItem"/> type to use.</param>
         public void SetConfigurationItemType(ConfigurationItem configurationItem)
         {
+            var isSponsored = false;
             if (configurationItem != null)
             {
-                SetContentControlRunValue("ChangeTypeTitle", GetChangeTypeTitleContentBlock(configurationItem.Sponsored));
-                SetContentControlRunValue("ChangeTypeNumber", GetChangeTypeNumberContentBlock(configurationItem.Sponsored));
-                SetContentControlRunValue("ChangeTypeVersion", GetChangeTypeVersionContentBlock(configurationItem.Sponsored));
+                isSponsored = configurationItem.Sponsored;
             }
+
+            SetContentControlRunValue("ChangeTypeTitle", GetChangeTypeTitleContentBlock(isSponsored));
+            SetContentControlRunValue("ChangeTypeNumber", GetChangeTypeNumberContentBlock(isSponsored));
+            SetContentControlRunValue("ChangeTypeVersion", GetChangeTypeVersionContentBlock(isSponsored));
         }
 
         /// <summary>
