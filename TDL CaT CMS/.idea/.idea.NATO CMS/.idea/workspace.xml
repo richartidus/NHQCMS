@@ -1,0 +1,1930 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="f26a176a-3873-4997-b8ce-c7ecde0a6e58" name="Default" comment="" />
+    <option name="TRACKING_ENABLED" value="true" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseView">
+    <option name="SHOW_INTERMEDIATE" value="true" />
+    <option name="GROUP_SCHEMA" value="true" />
+    <option name="GROUP_CONTENTS" value="false" />
+    <option name="SORT_POSITIONED" value="false" />
+    <option name="SHOW_TABLE_DETAILS" value="true" />
+    <option name="SHOW_EMPTY_GROUPS" value="false" />
+    <option name="AUTO_SCROLL_FROM_SOURCE" value="false" />
+    <expand />
+    <select />
+  </component>
+  <component name="FileEditorManager">
+    <leaf>
+      <file leaf-file-name="AccountController.cs" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AccountController.cs">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="463">
+              <caret line="70" column="68" lean-forward="false" selection-start-line="70" selection-start-column="68" selection-end-line="70" selection-end-column="68" />
+              <folding>
+                <marker date="1513935223466" expanded="false" signature="6:420" ph="..." />
+                <marker date="1513935223466" expanded="true" signature="460:5448" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="467:573" ph="/// Controller containing endpoints related to &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+                <marker date="1513935223466" expanded="true" signature="624:5446" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="639:752" ph="/// Service to use when working with &lt;see cref=&quot;Account&quot;/&gt; entities. ... " />
+                <marker date="1513935223466" expanded="true" signature="819:942" ph="/// Builder to use when creating &lt;see cref=&quot;DeleteAccountViewModel&quot;/&gt; objects. ... " />
+                <marker date="1513935223466" expanded="true" signature="1039:1412" ph="/// Initializes a new instance of the &lt;see cref=&quot;AccountController&quot;/&gt; class. ... " />
+                <marker date="1513935223466" expanded="true" signature="1565:1760" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="1770:2047" ph="/// Gets confirmation page to delete an &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+                <marker date="1513935223466" expanded="true" signature="2199:2526" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="2536:2813" ph="/// Processes a request to delete an &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+                <marker date="1513935223466" expanded="true" signature="2876:3009" ph="[...]" />
+                <marker date="1513935223466" expanded="true" signature="3078:4096" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="3204:3352" ph="/* Get the user the account is assigned to before we delete the account, so we can redirect to the users ... */" />
+                <marker date="1513935223466" expanded="true" signature="3505:3596" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="3660:4058" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="4106:4647" ph="/// Delete the account, validating that a new &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; has been selected if nec ... " />
+                <marker date="1513935223466" expanded="true" signature="4745:5440" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="4840:5324" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="4906:5128" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="5149:5310" ph="{...}" />
+                <marker date="1513935223466" expanded="true" signature="5341:5430" ph="{...}" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="Delete.cshtml" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Account/Delete.cshtml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="375">
+              <caret line="42" column="81" lean-forward="true" selection-start-line="42" selection-start-column="81" selection-end-line="42" selection-end-column="81" />
+              <folding>
+                <marker date="1513935421721" expanded="true" signature="63:105" ph="@..." />
+                <marker date="1513935421721" expanded="true" signature="132:3063" ph="&lt;div.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="330:680" ph="@..." />
+                <marker date="1513935421721" expanded="true" signature="377:680" ph="{...}" />
+                <marker date="1513935421721" expanded="true" signature="396:674" ph="&lt;div.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="686:1074" ph="@..." />
+                <marker date="1513935421721" expanded="true" signature="742:1074" ph="{...}" />
+                <marker date="1513935421721" expanded="true" signature="757:1068" ph="&lt;div.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="1080:3056" ph="@..." />
+                <marker date="1513935421721" expanded="true" signature="1105:3056" ph="{...}" />
+                <marker date="1513935421721" expanded="true" signature="1251:2742" ph="&lt;table.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="1314:1430" ph="&lt;colgroup.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="1443:2725" ph="&lt;tbody.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="1467:1661" ph="&lt;tr.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="1678:1860" ph="&lt;tr.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="1877:2059" ph="&lt;tr.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="2076:2248" ph="&lt;tr.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="2265:2704" ph="@..." />
+                <marker date="1513935421721" expanded="true" signature="2312:2704" ph="{...}" />
+                <marker date="1513935421721" expanded="true" signature="2351:2686" ph="&lt;tr.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="2466:2660" ph="&lt;td.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="2751:3050" ph="&lt;div.../&gt;" />
+                <marker date="1513935421721" expanded="true" signature="2909:3035" ph="@..." />
+                <marker date="1513935421721" expanded="true" signature="2930:3035" ph="{...}" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="DeleteAccountViewModelBuilder.cs" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Accounts/DeleteAccountViewModelBuilder.cs">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="412">
+              <caret line="99" column="52" lean-forward="false" selection-start-line="99" selection-start-column="52" selection-end-line="99" selection-end-column="52" />
+              <folding>
+                <marker date="1513778635453" expanded="false" signature="6:190" ph="..." />
+                <marker date="1513778635453" expanded="true" signature="234:5050" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="241:335" ph="/// Builder for the &lt;see cref=&quot;DeleteAccountViewModel&quot;/&gt;. ... " />
+                <marker date="1513778635453" expanded="true" signature="382:5048" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="397:493" ph="/// Unit of work for interaction with the database. ... " />
+                <marker date="1513778635453" expanded="true" signature="543:633" ph="/// Account to construct the view model from. ... " />
+                <marker date="1513778635453" expanded="true" signature="677:779" ph="/// Existing view model to construct the view model from. ... " />
+                <marker date="1513778635453" expanded="true" signature="840:1065" ph="/// Boolean value indicating whether the view model is for a &lt;see cref=&quot;User&quot;/&gt; that is the last &lt;see cref=&quot;Accou ... " />
+                <marker date="1513778635453" expanded="true" signature="1108:1334" ph="/// Initializes a new instance of the &lt;see cref=&quot;DeleteAccountViewModelBuilder&quot;/&gt; class. ... " />
+                <marker date="1513778635453" expanded="true" signature="1402:1627" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="1448:1578" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="1637:1915" ph="/// Associate the &lt;see cref=&quot;Account&quot;/&gt; to construct the view model from. ... " />
+                <marker date="1513778635453" expanded="true" signature="1989:2066" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="2076:2359" ph="/// Associate the &lt;see cref=&quot;DeleteAccountViewModel&quot;/&gt; to construct the view model from. ... " />
+                <marker date="1513778635453" expanded="true" signature="2452:2533" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="2543:2975" ph="/// Associate whether the user is the last &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; within the ... " />
+                <marker date="1513778635453" expanded="true" signature="3046:3127" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="3137:3292" ph="/// Construct the view model. ... " />
+                <marker date="1513778635453" expanded="true" signature="3338:3973" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="3454:3885" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="3983:4272" ph="/// Return the available users to be selected for the new &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; role. ... " />
+                <marker date="1513778635453" expanded="true" signature="4318:5042" ph="{...}" />
+                <marker date="1513778635453" expanded="true" signature="4409:4955" ph="{...}" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+    </leaf>
+  </component>
+  <component name="FindInProjectRecents">
+    <findStrings>
+      <find>get</find>
+      <find>UpdateMovementHistory</find>
+    </findStrings>
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AdditionalRolesController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ResetPasswordController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/DocumentService/Metadata/Handlers/DocumentRevision/ChangeProposalMetadata.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Account/Delete.cshtml" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/CollaborationMailSender.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/DocumentUpdateController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ImsHeaderLogoController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NationController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NatoAgencyController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/EntityServices/AccountService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AccountController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/CloseMeetingController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MilitaryServiceController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/CloseMeeting/DocumentNumberChangeViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MovementRecordController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/DocumentReviewController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireInCollaborationAttribute.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MeetingFileController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MeetingDocumentAssociationController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/Ac322Controller.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireInTdlCatWithPermissionAttribute.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/DocumentGenerationController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/ICollaborationMailSender.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ClassificationController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireInGroupWithPermissionAttribute.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Documents/ChangeProposal.cshtml" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Accounts/DeleteAccountViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/NewCalendarEventViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/CalendarEventPartialViewFactory.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/UpdateCalendarEventViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/ViewMeetingCalendarEventViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/ChangeProposalDocumentViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Movements/ChangeMovement.cshtml" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/DocumentViewModelBuilderBase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Helpers/NinjectHelper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Builders/PendingAccountsViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/ImsDocumentViewModelBuilderBase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/App_Start/HangfireBootstrapper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/UpdateDistributionListDomainModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/NewDistributionListViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/UpdateDocumentDetailsViewModels/ChangeProposals/UpdateChangeProposalDomainModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/NewDistributionListDomainModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Converters/DgwmWorkflowProcessConverter.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/UpdateDistributionListViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/CollaborationController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/VotingController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/OfficeSymbolController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/CommunityController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/Builders/LogEntryQueryBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/DistributionListController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/RequestAccessController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/MovementHistoryViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/CalendarController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ConfigurationItemController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/DocumentsController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ActionItemStatusController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ChangeProposalConverterController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ReportController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NatoRankTitleController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MissingFileController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MySubmissionsController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MeetingDocumentController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/ActionItemStatusList/ActionItemStatusViewModelBuilder.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NotificationController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/GroupController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NatoBodyController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/RecordActionCommentController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AgendaController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MeetingAttendanceController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ReleasabilityController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/SupportStaffController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/UserController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web.Tests/Controllers/CollaborationControllerTests.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/CmsController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MovementsController.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/PermissionController.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="IdeDocumentHistory">
+    <option name="CHANGED_PATHS">
+      <list>
+        <option value="$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AccountController.cs" />
+        <option value="$PROJECT_DIR$/Nato.Cms.App.Web/Views/Account/Delete.cshtml" />
+      </list>
+    </option>
+  </component>
+  <component name="JsBuildToolGruntFileManager" detection-done="true" sorting="DEFINITION_ORDER" />
+  <component name="JsBuildToolPackageJson" detection-done="true" sorting="DEFINITION_ORDER" />
+  <component name="JsGulpfileManager">
+    <detection-done>true</detection-done>
+    <sorting>DEFINITION_ORDER</sorting>
+  </component>
+  <component name="ProjectView">
+    <navigator currentView="SolutionExplorer" proportions="" version="1">
+      <flattenPackages />
+      <showMembers />
+      <showModules />
+      <showLibraryContents />
+      <hideEmptyPackages />
+      <abbreviatePackageNames />
+      <autoscrollToSource />
+      <autoscrollFromSource />
+      <sortByType />
+      <manualOrder />
+      <foldersAlwaysOnTop value="true" />
+    </navigator>
+    <panes>
+      <pane id="Scratches" />
+      <pane id="SolutionExplorer">
+        <subPane>
+          <expand>
+            <path>
+              <item name="" type="13324e5d:SolutionExplorerViewPane$ProjectViewPaneTreeStructure$createRoot$1" />
+              <item name="NATO CMS (17 projects)" type="977d5f41:SolutionExplorerNodeRider" />
+            </path>
+            <path>
+              <item name="" type="13324e5d:SolutionExplorerViewPane$ProjectViewPaneTreeStructure$createRoot$1" />
+              <item name="NATO CMS (17 projects)" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Nato.Cms.App.Web" type="977d5f41:SolutionExplorerNodeRider" />
+            </path>
+            <path>
+              <item name="" type="13324e5d:SolutionExplorerViewPane$ProjectViewPaneTreeStructure$createRoot$1" />
+              <item name="NATO CMS (17 projects)" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Nato.Cms.App.Web" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Controllers" type="977d5f41:SolutionExplorerNodeRider" />
+            </path>
+            <path>
+              <item name="" type="13324e5d:SolutionExplorerViewPane$ProjectViewPaneTreeStructure$createRoot$1" />
+              <item name="NATO CMS (17 projects)" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Nato.Cms.App.Web" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Views" type="977d5f41:SolutionExplorerNodeRider" />
+            </path>
+            <path>
+              <item name="" type="13324e5d:SolutionExplorerViewPane$ProjectViewPaneTreeStructure$createRoot$1" />
+              <item name="NATO CMS (17 projects)" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Nato.Cms.App.Web" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Views" type="977d5f41:SolutionExplorerNodeRider" />
+              <item name="Account" type="977d5f41:SolutionExplorerNodeRider" />
+            </path>
+          </expand>
+          <select />
+        </subPane>
+        <option name="show-file-system" value="false" />
+        <option name="show-all-items" value="false" />
+      </pane>
+    </panes>
+  </component>
+  <component name="PropertiesComponent">
+    <property name="SearchEverywhereHistoryKey" value="account&#9;FILE&#9;file://C:/Projects/NATO/cms/TDL CaT CMS/Nato.Cms.App.Web/Controllers/AccountController.cs" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="restartRequiresConfirmation" value="false" />
+  </component>
+  <component name="RunDashboard">
+    <option name="ruleStates">
+      <list>
+        <RuleState>
+          <option name="name" value="ConfigurationTypeDashboardGroupingRule" />
+        </RuleState>
+        <RuleState>
+          <option name="name" value="StatusDashboardGroupingRule" />
+        </RuleState>
+      </list>
+    </option>
+  </component>
+  <component name="RunManager" selected=".NET Project.Web">
+    <configuration name="Default JavaScript" type="JavascriptDebugType" factoryName="JavaScript Debug" uri="http://localhost:44300/NATO CMS" />
+    <configuration name="Web JavaScript" type="JavascriptDebugType" factoryName="JavaScript Debug" uri="https://localhost:44300/" />
+    <configuration name="Web" type="DotNetProject" factoryName=".NET Project">
+      <option name="EXE_PATH" value="C:/Program Files/IIS Express/iisexpress.exe" />
+      <option name="PROGRAM_PARAMETERS" value="&quot;/config:$PROJECT_DIR$/.idea/config/applicationhost.config&quot; /site:Nato.Cms.App.Web /apppool:Clr4IntegratedAppPool" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Nato.Cms.App.Web" />
+      <option name="PASS_PARENT_ENVS" value="1" />
+      <envs />
+      <option name="USE_MONO" value="0" />
+      <option name="USE_EXTERNAL_CONSOLE" value="0" />
+      <option name="PROJECT_PATH" value="$PROJECT_DIR$/Nato.Cms.App.Web/Nato.Cms.App.Web.csproj" />
+      <option name="PROJECT_OUTPUT_TRACKING" value="1" />
+      <option name="PROJECT_KIND" value="Web" />
+      <option name="PROJECT_TFM" value=".NETFramework,Version=v4.5" />
+      <browser start="true" with-js-debugger="true" url="https://localhost:44300/" />
+    </configuration>
+    <list size="3">
+      <item index="0" class="java.lang.String" itemvalue=".NET Project.Web" />
+      <item index="1" class="java.lang.String" itemvalue="JavaScript Debug.Default JavaScript" />
+      <item index="2" class="java.lang.String" itemvalue="JavaScript Debug.Web JavaScript" />
+    </list>
+  </component>
+  <component name="ShelveChangesManager" show_recycled="false">
+    <option name="remove_strategy" value="false" />
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="aaf258b7-c09b-42fd-b763-fd1a785d03ec" name="Default" comment="" />
+      <created>1513869127961</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1513869127961</updated>
+      <workItem from="1513869129073" duration="8279000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TimeTrackingManager">
+    <option name="totallyTimeSpent" value="8279000" />
+  </component>
+  <component name="TodoView">
+    <todo-panel id="selected-file">
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+    <todo-panel id="all">
+      <are-packages-shown value="true" />
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+  </component>
+  <component name="ToolWindowManager">
+    <frame x="-1928" y="-8" width="1936" height="1056" extended-state="6" />
+    <editor active="true" />
+    <layout>
+      <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32934782" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
+      <window_info id="Errors In Solution" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.17377399" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="true" content_ui="tabs" />
+      <window_info id="Unit Tests" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32934782" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="Run" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.32934782" sideWeight="0.5" order="2" side_tool="false" content_ui="tabs" />
+      <window_info id="Version Control" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="false" weight="0.33" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="Terminal" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32934782" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="NuGet" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32934782" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.20788912" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+      <window_info id="Build" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32934782" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="Database" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32995737" sideWeight="0.5" order="-1" side_tool="false" content_ui="tabs" />
+      <window_info id="Find" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Structure" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+      <window_info id="Debug" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.1826087" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
+      <window_info id="Favorites" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="-1" side_tool="true" content_ui="tabs" />
+      <window_info id="Cvs" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="4" side_tool="false" content_ui="tabs" />
+      <window_info id="Hierarchy" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="2" side_tool="false" content_ui="combo" />
+      <window_info id="Message" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
+      <window_info id="Commander" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="0" side_tool="false" content_ui="tabs" />
+      <window_info id="Inspection" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.4" sideWeight="0.5" order="5" side_tool="false" content_ui="tabs" />
+      <window_info id="Ant Build" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.25" sideWeight="0.5" order="1" side_tool="false" content_ui="tabs" />
+    </layout>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="1" />
+  </component>
+  <component name="VcsContentAnnotationSettings">
+    <option name="myLimit" value="2678400000" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AccountController.cs</url>
+          <line>93</line>
+          <properties documentPath="$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AccountController.cs">
+            <startOffsets>
+              <startOffset value="4072" />
+            </startOffsets>
+            <endOffsets>
+              <endOffset value="4086" />
+            </endOffsets>
+          </properties>
+        </line-breakpoint>
+      </breakpoints>
+      <option name="time" value="1" />
+    </breakpoint-manager>
+    <watches-manager />
+  </component>
+  <component name="editorHistoryManager">
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MovementRecordController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="320">
+          <caret line="94" column="53" lean-forward="false" selection-start-line="94" selection-start-column="53" selection-end-line="94" selection-end-column="53" />
+          <folding>
+            <marker date="1513778635181" expanded="false" signature="6:429" ph="..." />
+            <marker date="1513778635181" expanded="true" signature="469:4483" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="476:574" ph="/// Controller for displaying/generating the Movement Record. ... " />
+            <marker date="1513778635181" expanded="true" signature="632:4481" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="647:752" ph="/// Service to use when creating a Movement Record document. ... " />
+            <marker date="1513778635181" expanded="true" signature="841:1139" ph="/// Initializes a new instance of the &lt;see cref=&quot;MovementRecordController&quot;/&gt; class. ... " />
+            <marker date="1513778635181" expanded="true" signature="1257:1361" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="1371:1668" ph="/// Determines the current Movement Record to show for the &lt;see cref=&quot;Group&quot;/&gt;. ... " />
+            <marker date="1513778635181" expanded="true" signature="1819:2457" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="1986:2111" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="2128:2447" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="2210:2382" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="2467:2784" ph="/// Generates and downloads the Movement Record HTML view, with navigation tions. ... " />
+            <marker date="1513778635181" expanded="true" signature="3097:3367" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="3377:3653" ph="/// Generates and downloads the Movement Record word document. ... " />
+            <marker date="1513778635181" expanded="true" signature="3978:4475" ph="{...}" />
+            <marker date="1513778635181" expanded="true" signature="4378:4464" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MySubmissionsController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="320">
+          <caret line="149" column="67" lean-forward="false" selection-start-line="149" selection-start-column="67" selection-end-line="149" selection-end-column="67" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NationController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="167" column="41" lean-forward="false" selection-start-line="167" selection-start-column="41" selection-end-line="167" selection-end-column="41" />
+          <folding>
+            <marker date="1513778635191" expanded="false" signature="6:455" ph="..." />
+            <marker date="1513778635191" expanded="true" signature="495:8354" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="502:582" ph="/// Controller responsible for Nation views ... " />
+            <marker date="1513778635191" expanded="true" signature="655:8352" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="670:778" ph="/// Builder for building &lt;see cref=&quot;NationViewModel&quot;/&gt; objects. ... " />
+            <marker date="1513778635191" expanded="true" signature="861:960" ph="/// Builder for building &lt;see cref=&quot;Nation&quot;/&gt; objects. ... " />
+            <marker date="1513778635191" expanded="true" signature="1047:1155" ph="/// Service for interacting with &lt;see cref=&quot;Nation&quot;/&gt; entities. ... " />
+            <marker date="1513778635191" expanded="true" signature="1220:1620" ph="/// Initializes a new instance of the &lt;see cref=&quot;NationController&quot;/&gt; class. ... " />
+            <marker date="1513778635191" expanded="true" signature="1811:2073" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="2083:2208" ph="/// Default action. ... " />
+            <marker date="1513778635191" expanded="true" signature="2262:2513" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="2523:2680" ph="/// Returns view with a form to create a new nation. ... " />
+            <marker date="1513778635191" expanded="true" signature="2732:2817" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="2827:3089" ph="/// Returns a view for reinstating a &lt;see cref=&quot;Nation&quot;/&gt;. ... " />
+            <marker date="1513778635191" expanded="true" signature="3153:3333" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="3343:3620" ph="/// Processes a request to reinstate a &lt;see cref=&quot;Nation&quot;/&gt;. ... " />
+            <marker date="1513778635191" expanded="true" signature="3739:3947" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="3957:4214" ph="/// Action for creating a new object of type &lt;see cref=&quot;TEntity&quot;/&gt; in the data store ... " />
+            <marker date="1513778635191" expanded="true" signature="4350:4885" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="4446:4849" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="4480:4673" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="4729:4835" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="4895:5131" ph="/// Returns a view for updating a &lt;see cref=&quot;Nation&quot;/&gt; ... " />
+            <marker date="1513778635191" expanded="true" signature="5192:5375" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="5385:5691" ph="/// Updates an entity matching the id of the supplied view model with the new values supplied in the model ... " />
+            <marker date="1513778635191" expanded="true" signature="5807:6671" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="5909:6629" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="5943:6453" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="6509:6615" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="6681:6940" ph="/// Retrieves the view for archiving a &lt;see cref=&quot;Nation&quot;/&gt;. ... " />
+            <marker date="1513778635191" expanded="true" signature="7002:7185" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="7195:7464" ph="/// Processes a request to archive a &lt;see cref=&quot;Nation&quot;/&gt;. ... " />
+            <marker date="1513778635191" expanded="true" signature="7577:7815" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="7623:7758" ph="{...}" />
+            <marker date="1513778635191" expanded="true" signature="7825:8031" ph="/// Retrieve the view for viewing archived &lt;see cref=&quot;Nation&quot;/&gt; entities. ... " />
+            <marker date="1513778635191" expanded="true" signature="8088:8346" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NatoAgencyController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="134" column="44" lean-forward="false" selection-start-line="134" selection-start-column="44" selection-end-line="134" selection-end-column="44" />
+          <folding>
+            <marker date="1513778635190" expanded="false" signature="6:395" ph="..." />
+            <marker date="1513778635190" expanded="true" signature="435:8351" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="442:537" ph="/// Handles requests from views for the NATO Agency object ... " />
+            <marker date="1513778635190" expanded="true" signature="614:8349" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="629:741" ph="/// Service for interaction with &lt;see cref=&quot;NatoAgency&quot;/&gt; entities. ... " />
+            <marker date="1513778635190" expanded="true" signature="814:918" ph="/// Builder for &lt;see cref=&quot;NatoAgencyViewModel&quot;/&gt; entities. ... " />
+            <marker date="1513778635190" expanded="true" signature="999:1094" ph="/// Builder for &lt;see cref=&quot;NatoAgency&quot;/&gt; entities. ... " />
+            <marker date="1513778635190" expanded="true" signature="1179:1469" ph="/// Initializes a new instance of the &lt;see cref=&quot;NatoAgencyController&quot;/&gt; class. ... " />
+            <marker date="1513778635190" expanded="true" signature="1583:1827" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="1837:2045" ph="/// Returns view with all the &lt;see cref=&quot;NatoAgency&quot;/&gt; entities currently stored. ... " />
+            <marker date="1513778635190" expanded="true" signature="2099:2293" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="2303:2587" ph="/// Gets the view for updating a &lt;see cref=&quot;NatoAgency&quot;/&gt; entity. ... " />
+            <marker date="1513778635190" expanded="true" signature="2648:2859" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="2869:3145" ph="/// Processes a request to update a &lt;see cref=&quot;NatoAgency&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="3265:4105" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="3404:4067" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="3438:3891" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="3947:4053" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="4115:4306" ph="/// Returns view to create a new &lt;see cref=&quot;NatoAgency&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="4358:4430" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="4440:4741" ph="/// Processes a request to create a new &lt;see cref=&quot;NatoAgency&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="4858:5487" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="4997:5449" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="5031:5273" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="5329:5435" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="5497:5761" ph="/// Return view for archiving a &lt;see cref=&quot;NatoAgency&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="5823:6032" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="6042:6286" ph="/// Processes a request to archive a &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="6403:6577" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="6587:6801" ph="/// Retrieve the view for viewing archived &lt;see cref=&quot;NatoAgency&quot;/&gt; entities. ... " />
+            <marker date="1513778635190" expanded="true" signature="6858:7105" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="7115:7379" ph="/// Processes a request to reinstate a &lt;see cref=&quot;NatoAgency&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="7443:7668" ph="{...}" />
+            <marker date="1513778635190" expanded="true" signature="7678:7976" ph="/// Processes a request to resintate a &lt;see cref=&quot;NatoAgency&quot;/&gt;. ... " />
+            <marker date="1513778635190" expanded="true" signature="8109:8343" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NatoBodyController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="142" column="46" lean-forward="false" selection-start-line="142" selection-start-column="46" selection-end-line="142" selection-end-column="46" />
+          <folding>
+            <marker date="1513778635189" expanded="false" signature="6:447" ph="..." />
+            <marker date="1513778635189" expanded="true" signature="487:7406" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="494:585" ph="/// Controller used for managing partcipating entities ... " />
+            <marker date="1513778635189" expanded="true" signature="660:7404" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="675:785" ph="/// Service for interacting with &lt;see cref=&quot;NatoBody&quot;/&gt; entities. ... " />
+            <marker date="1513778635189" expanded="true" signature="854:1261" ph="/// Initializes a new instance of the &lt;see cref=&quot;NatoBodyController&quot;/&gt; class. ... " />
+            <marker date="1513778635189" expanded="true" signature="1417:1523" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="1533:1677" ph="/// Returns view for managing all Nato bodies ... " />
+            <marker date="1513778635189" expanded="true" signature="1731:1915" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="1925:2054" ph="/// Returns a view for setting ... " />
+            <marker date="1513778635189" expanded="true" signature="2106:2176" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="2186:2418" ph="/// Creates a new NATO body based on the view model supplied ... " />
+            <marker date="1513778635189" expanded="true" signature="2556:3066" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="2654:3028" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="2688:2852" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="2908:3014" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="3076:3352" ph="/// Returns a view for editing a NATO body matching the specified id. ... " />
+            <marker date="1513778635189" expanded="true" signature="3413:3544" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="3554:3793" ph="/// Carries out an update action with the supplied model ... " />
+            <marker date="1513778635189" expanded="true" signature="3911:4676" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="4015:4632" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="4049:4456" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="4512:4618" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="4686:4968" ph="/// Returns a view for archiving the specified &lt;see cref=&quot;NatoBody&quot;/&gt;. ... " />
+            <marker date="1513778635189" expanded="true" signature="5030:5181" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="5191:5407" ph="/// Archives the supplied &lt;see cref=&quot;NatoBody&quot;/&gt;. ... " />
+            <marker date="1513778635189" expanded="true" signature="5522:5797" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="5650:5740" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="5807:6017" ph="/// Gets a list of all archived &lt;see cref=&quot;NatoBody&quot;/&gt; entities. ... " />
+            <marker date="1513778635189" expanded="true" signature="6074:6303" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="6313:6569" ph="/// Reinstate an existing &lt;see cref=&quot;NatoBody&quot;/&gt;. ... " />
+            <marker date="1513778635189" expanded="true" signature="6633:6786" ph="{...}" />
+            <marker date="1513778635189" expanded="true" signature="6796:7075" ph="/// Processes a request to reinstate a &lt;see cref=&quot;NatoBody&quot;/&gt;. ... " />
+            <marker date="1513778635189" expanded="true" signature="7192:7398" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NatoRankTitleController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="121" column="47" lean-forward="false" selection-start-line="121" selection-start-column="47" selection-end-line="121" selection-end-column="47" />
+          <folding>
+            <marker date="1513778635197" expanded="false" signature="6:330" ph="..." />
+            <marker date="1513778635197" expanded="true" signature="370:7258" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="377:467" ph="/// Controller for managing NATO Ranks and/or Titles. ... " />
+            <marker date="1513778635197" expanded="true" signature="547:7256" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="562:677" ph="/// Service for interacting with &lt;see cref=&quot;NatoRankTitle&quot;/&gt; entities. ... " />
+            <marker date="1513778635197" expanded="true" signature="756:1049" ph="/// Initializes a new instance of the &lt;see cref=&quot;NatoRankTitleController&quot;/&gt; class. ... " />
+            <marker date="1513778635197" expanded="true" signature="1191:1285" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="1295:1434" ph="/// Default action. ... " />
+            <marker date="1513778635197" expanded="true" signature="1470:1745" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="1755:1936" ph="/// Returns view with a form to create a new NATO Rank or Title. ... " />
+            <marker date="1513778635197" expanded="true" signature="1988:2102" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="2112:2340" ph="/// Creates a new NATO rank or title. ... " />
+            <marker date="1513778635197" expanded="true" signature="2479:3077" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="2579:3033" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="2613:2833" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="2901:3019" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="3087:3300" ph="/// Gets page to update a NATO rank or title. ... " />
+            <marker date="1513778635197" expanded="true" signature="3361:3544" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="3554:3786" ph="/// Updates a NATO rank or title. ... " />
+            <marker date="1513778635197" expanded="true" signature="3905:4474" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="4003:4432" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="4037:4256" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="4312:4418" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="4484:4746" ph="/// Gets a view to confirm to delete a rank/title. ... " />
+            <marker date="1513778635197" expanded="true" signature="4808:4980" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="4990:5223" ph="/// Deletes a NATO Rank / title. ... " />
+            <marker date="1513778635197" expanded="true" signature="5343:5537" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="5547:5772" ph="/// Returns a view displaying all archived &lt;see cref=&quot;NatoRankTitle&quot;/&gt; entities. ... " />
+            <marker date="1513778635197" expanded="true" signature="5829:6070" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="6080:6383" ph="/// Retrieve the view for reinstating a &lt;see cref=&quot;NatoRankTitle&quot;/&gt; entity. ... " />
+            <marker date="1513778635197" expanded="true" signature="6447:6621" ph="{...}" />
+            <marker date="1513778635197" expanded="true" signature="6631:6910" ph="/// Processes a request to reinstate a &lt;see cref=&quot;NatoRankTitle&quot;/&gt; entity. ... " />
+            <marker date="1513778635197" expanded="true" signature="7036:7250" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/NotificationController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="435">
+          <caret line="168" column="58" lean-forward="false" selection-start-line="168" selection-start-column="58" selection-end-line="168" selection-end-column="58" />
+          <folding>
+            <marker date="1513778635198" expanded="false" signature="6:357" ph="..." />
+            <marker date="1513778635198" expanded="true" signature="397:6649" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="404:474" ph="/// Controller for Notifications. ... " />
+            <marker date="1513778635198" expanded="true" signature="530:6647" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="545:663" ph="/// Service to use when working with &lt;see cref=&quot;Notification&quot;/&gt; entities. ... " />
+            <marker date="1513778635198" expanded="true" signature="740:1196" ph="/// Initializes a new instance of the &lt;see cref=&quot;NotificationController&quot;/&gt; class. ... " />
+            <marker date="1513778635198" expanded="true" signature="1411:1528" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="1538:1696" ph="/// Gets the home page of the controller. ... " />
+            <marker date="1513778635198" expanded="true" signature="1732:2091" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="2101:2375" ph="/// Marks a notification as read, then redirects. ... " />
+            <marker date="1513778635198" expanded="true" signature="2416:3773" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="2685:2789" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="2806:3735" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="3073:3592" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="3146:3287" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="3312:3574" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="3613:3721" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="3783:4075" ph="/// Deletes a &lt;see cref=&quot;Notification&quot;/&gt;. ... " />
+            <marker date="1513778635198" expanded="true" signature="4136:4397" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="4407:4655" ph="/// Processes a request to delete a &lt;see cref=&quot;Notification&quot;/&gt;. ... " />
+            <marker date="1513778635198" expanded="true" signature="4788:5085" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="5095:5262" ph="/// Deletes all notifications for the currently logged in user. ... " />
+            <marker date="1513778635198" expanded="true" signature="5365:5500" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="5510:5683" ph="/// Marks all notifications as read for the currently logged in user. ... " />
+            <marker date="1513778635198" expanded="true" signature="5790:5929" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="5939:6318" ph="/// Requires the currently logged in &lt;see cref=&quot;User&quot;/&gt; to be assigned to the provided &lt;see cref=&quot;Notification&quot;/&gt; ... " />
+            <marker date="1513778635198" expanded="true" signature="6402:6641" ph="{...}" />
+            <marker date="1513778635198" expanded="true" signature="6517:6631" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/OfficeSymbolController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="178" column="68" lean-forward="false" selection-start-line="178" selection-start-column="68" selection-end-line="178" selection-end-column="68" />
+          <folding>
+            <marker date="1513778635205" expanded="false" signature="6:344" ph="..." />
+            <marker date="1513778635205" expanded="true" signature="384:7830" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="391:493" ph="/// Controller for actions related to &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="572:7828" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="587:692" ph="/// Service to work with &lt;see cref=&quot;OfficeSymbol&quot;/&gt; objects. ... " />
+            <marker date="1513778635205" expanded="true" signature="769:1054" ph="/// Initializes a new instance of the &lt;see cref=&quot;OfficeSymbolController&quot;/&gt; class. ... " />
+            <marker date="1513778635205" expanded="true" signature="1195:1287" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="1297:1467" ph="/// Gets a list of all available &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="1521:1681" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="1691:1857" ph="/// Gets the view to create a new &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="1909:2130" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="2140:2425" ph="/// Processes a request to create a new &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="2547:3344" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="2749:3306" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="2783:3106" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="3174:3292" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="3354:3596" ph="/// Gets the view to update an &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="3657:3938" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="3948:4226" ph="/// Processes a request to update an &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="4354:5157" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="4559:5119" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="4593:4919" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="4987:5105" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="5167:5432" ph="/// Archives an existing &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="5494:5656" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="5666:5910" ph="/// Processes a request to archive a &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="6036:6226" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="6236:6405" ph="/// Gets a list of all archived &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="6462:6705" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="6715:6985" ph="/// Reinstate an existing &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="7049:7213" ph="{...}" />
+            <marker date="1513778635205" expanded="true" signature="7223:7488" ph="/// Processes a request to reinstate a &lt;see cref=&quot;OfficeSymbol&quot;/&gt;. ... " />
+            <marker date="1513778635205" expanded="true" signature="7616:7822" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/PermissionController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="124" column="69" lean-forward="false" selection-start-line="124" selection-start-column="69" selection-end-line="124" selection-end-column="69" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/RecordActionCommentController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="163" column="61" lean-forward="false" selection-start-line="163" selection-start-column="61" selection-end-line="163" selection-end-column="61" />
+          <folding>
+            <marker date="1513778635212" expanded="false" signature="6:671" ph="..." />
+            <marker date="1513778635212" expanded="true" signature="711:9338" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="718:818" ph="/// Controller for handling &lt;see cref=&quot;RecordActionComment&quot;/&gt;s. ... " />
+            <marker date="1513778635212" expanded="true" signature="881:9336" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="896:1014" ph="/// Service to use when working with &lt;see cref=&quot;RecordAction&quot;/&gt; entities. ... " />
+            <marker date="1513778635212" expanded="true" signature="1091:1216" ph="/// Service to use when working with &lt;see cref=&quot;RecordActionComment&quot;/&gt; entities. ... " />
+            <marker date="1513778635212" expanded="true" signature="1307:1585" ph="/// Initializes a new instance of the &lt;see cref=&quot;RecordActionCommentController&quot;/&gt; class. ... " />
+            <marker date="1513778635212" expanded="true" signature="1708:1886" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="1896:2203" ph="/// Gets a modal to manage the &lt;see cref=&quot;RecordActionComment&quot;/&gt;s of a &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635212" expanded="true" signature="2377:2559" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="2569:2838" ph="/// Gets a modal to delete a &lt;see cref=&quot;RecordActionComment&quot;/&gt;. ... " />
+            <marker date="1513778635212" expanded="true" signature="3021:3217" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="3227:3476" ph="/// Deletes a &lt;see cref=&quot;RecordActionComment&quot;/&gt; from a modal. ... " />
+            <marker date="1513778635212" expanded="true" signature="3726:3996" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="4006:4415" ph="/// Swaps the positions of two &lt;see cref=&quot;RecordActionComment&quot;/&gt; entities. ... " />
+            <marker date="1513778635212" expanded="true" signature="4679:4978" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="4988:5297" ph="/// Gets the modal contents for commenting on a &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635212" expanded="true" signature="5484:5671" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="5681:5967" ph="/// Processes a request to update an existing &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635212" expanded="true" signature="6269:7230" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="6440:6756" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="6540:6680" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="6808:7192" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="7240:7557" ph="/// Gets the modal contents for updating a &lt;see cref=&quot;RecordActionComment&quot;/&gt;. ... " />
+            <marker date="1513778635212" expanded="true" signature="7759:7956" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="7966:8248" ph="/// Processes a request to update an existing &lt;see cref=&quot;RecordActionComment&quot;/&gt;. ... " />
+            <marker date="1513778635212" expanded="true" signature="8518:9330" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="8697:8853" ph="{...}" />
+            <marker date="1513778635212" expanded="true" signature="8905:9292" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ReleasabilityController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="452">
+          <caret line="187" column="33" lean-forward="false" selection-start-line="187" selection-start-column="33" selection-end-line="187" selection-end-column="33" />
+          <folding>
+            <marker date="1513778635213" expanded="false" signature="6:393" ph="..." />
+            <marker date="1513778635213" expanded="true" signature="433:9125" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="440:517" ph="/// Controller for Releasability actions ... " />
+            <marker date="1513778635213" expanded="true" signature="597:9123" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="612:727" ph="/// Service for interacting with &lt;see cref=&quot;Releasability&quot;/&gt; entities. ... " />
+            <marker date="1513778635213" expanded="true" signature="806:918" ph="/// Builder for constructing &lt;see cref=&quot;ReleasabilityViewModel&quot;/&gt;s. ... " />
+            <marker date="1513778635213" expanded="true" signature="1015:1124" ph="/// Builder for constructing &lt;see cref=&quot;Releasability&quot;/&gt; models. ... " />
+            <marker date="1513778635213" expanded="true" signature="1225:1518" ph="/// Initializes a new instance of the &lt;see cref=&quot;ReleasabilityController&quot;/&gt; class. ... " />
+            <marker date="1513778635213" expanded="true" signature="1660:1942" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="1952:2084" ph="/// Gets the Index view. ... " />
+            <marker date="1513778635213" expanded="true" signature="2138:2743" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="2753:2881" ph="/// Gets the New view. ... " />
+            <marker date="1513778635213" expanded="true" signature="2933:3065" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="3075:3371" ph="/// Processes a request to create a new &lt;see cref=&quot;Releasability&quot;/&gt; entity. ... " />
+            <marker date="1513778635213" expanded="true" signature="3491:4133" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="3589:4095" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="3766:3919" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="3975:4081" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="4143:4424" ph="/// Retrieves the view for updating a &lt;see cref=&quot;Releasability&quot;/&gt;. ... " />
+            <marker date="1513778635213" expanded="true" signature="4485:4754" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="4764:5019" ph="/// Updates the Releasability within the database ... " />
+            <marker date="1513778635213" expanded="true" signature="5138:5951" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="5236:5909" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="5270:5733" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="5789:5895" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="5961:6187" ph="/// Return the view for showing all archived &lt;see cref=&quot;Releasability&quot;/&gt; entities. ... " />
+            <marker date="1513778635213" expanded="true" signature="6244:6556" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="6566:6860" ph="/// Gets a view for archiving a &lt;see cref=&quot;Releasability&quot;/&gt; entity. ... " />
+            <marker date="1513778635213" expanded="true" signature="6922:7195" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="7205:7498" ph="/// Processes a request to archive a &lt;see cref=&quot;Releasability&quot;/&gt;. ... " />
+            <marker date="1513778635213" expanded="true" signature="7622:7812" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="7822:8105" ph="/// Return the view for reinstating a &lt;see cref=&quot;Releasability&quot;/&gt;. ... " />
+            <marker date="1513778635213" expanded="true" signature="8169:8450" ph="{...}" />
+            <marker date="1513778635213" expanded="true" signature="8460:8756" ph="/// Processes a request to reinstate a &lt;see cref=&quot;Releasability&quot;/&gt;. ... " />
+            <marker date="1513778635213" expanded="true" signature="8882:9117" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ReportController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="473" column="37" lean-forward="false" selection-start-line="473" selection-start-column="37" selection-end-line="473" selection-end-column="37" />
+          <folding>
+            <marker date="1513778635221" expanded="false" signature="6:3098" ph="..." />
+            <marker date="1513778635221" expanded="true" signature="3138:49819" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="3145:3259" ph="/// Controller for managing requests to view and manipulate a Meeting Report. ... " />
+            <marker date="1513778635221" expanded="true" signature="3379:49817" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="3394:3513" ph="/// Service to use when working with &lt;see cref=&quot;RecordService&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="3578:3703" ph="/// Service to use when working with &lt;see cref=&quot;RecordSectionHeader&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="3794:3916" ph="/// Service to use when working with &lt;see cref=&quot;RecordAgendaItem&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="4001:4122" ph="/// Service to use when working with &lt;see cref=&quot;RecordReference&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="4205:4323" ph="/// Service to use when working with &lt;see cref=&quot;RecordAction&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="4400:4522" ph="/// Service to use when working with &lt;see cref=&quot;RecordActionItem&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="4607:4704" ph="/// Builder for new &lt;see cref=&quot;RecordActionItem&quot;/&gt;s. ... " />
+            <marker date="1513778635221" expanded="true" signature="4817:4920" ph="/// Builder for exisiting &lt;see cref=&quot;RecordActionItem&quot;/&gt;s. ... " />
+            <marker date="1513778635221" expanded="true" signature="5039:5434" ph="/// Initializes a new instance of the &lt;see cref=&quot;ReportController&quot;/&gt; class. ... " />
+            <marker date="1513778635221" expanded="true" signature="5588:6330" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="6340:6559" ph="/// Gets the Report for editing based on a &lt;see cref=&quot;Meeting&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="6716:6936" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="6946:7119" ph="/// Navigate to /Report to get the default Index result. ... " />
+            <marker date="1513778635221" expanded="true" signature="7393:7779" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="7619:7732" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="7789:8205" ph="/// Gets the partial panel used to display &lt;see cref=&quot;RecordSectionHeader&quot;/&gt; entities associated with an ... " />
+            <marker date="1513778635221" expanded="true" signature="8400:8615" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="8625:9059" ph="/// Swaps the positions of two &lt;see cref=&quot;RecordSectionHeader&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="9126:9280" ph="[...]" />
+            <marker date="1513778635221" expanded="true" signature="9390:9738" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="9748:10117" ph="/// Gets the modal contents for creating a new &lt;see cref=&quot;RecordSectionHeader&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="10315:10576" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="10586:10861" ph="/// Processes a request to create a new &lt;see cref=&quot;RecordSectionHeader&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="10924:11095" ph="[...]" />
+            <marker date="1513778635221" expanded="true" signature="11199:12111" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="11279:11558" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="11610:12073" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="12121:12440" ph="/// Gets the modal contents for updating an &lt;see cref=&quot;RecordSectionHeader&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="12642:12845" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="12855:13127" ph="/// Processes a request to update an &lt;see cref=&quot;RecordSectionHeader&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="13190:13371" ph="[...]" />
+            <marker date="1513778635221" expanded="true" signature="13481:14251" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="13561:13853" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="13905:14213" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="14261:14717" ph="/// Gets the partial panel used to display &lt;see cref=&quot;RecordAgendaItem&quot;/&gt; entities associated with an ... " />
+            <marker date="1513778635221" expanded="true" signature="14744:14897" ph="[...]" />
+            <marker date="1513778635221" expanded="true" signature="14973:15202" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="15212:15628" ph="/// Swaps the positions of two &lt;see cref=&quot;RecordAgendaItem&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="15907:16235" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="16245:16649" ph="/// Gets the modal contents for creating a new &lt;see cref=&quot;RecordAgendaItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="16883:17177" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="17187:17459" ph="/// Processes a request to create a new &lt;see cref=&quot;RecordAgendaItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="17522:17716" ph="[...]" />
+            <marker date="1513778635221" expanded="true" signature="17814:18708" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="17894:18161" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="18213:18670" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="18718:19028" ph="/// Gets the modal contents for updating an &lt;see cref=&quot;RecordAgendaItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="19224:19418" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="19428:19697" ph="/// Processes a request to update an &lt;see cref=&quot;RecordAgendaItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="19760:19935" ph="[...]" />
+            <marker date="1513778635221" expanded="true" signature="20039:20794" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="20119:20399" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="20451:20756" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="20804:21245" ph="/// Gets the partial panel used to display &lt;see cref=&quot;RecordReference&quot;/&gt; entities associated with a ... " />
+            <marker date="1513778635221" expanded="true" signature="21454:21658" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="21668:22078" ph="/// Swaps the positions of two &lt;see cref=&quot;RecordReference&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="22352:22666" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="22676:23071" ph="/// Gets the modal contents for creating a new &lt;see cref=&quot;RecordReference&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="23295:23578" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="23588:23859" ph="/// Processes a request to create a new &lt;see cref=&quot;RecordReference&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="24134:25022" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="24214:24477" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="24529:24984" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="25032:25342" ph="/// Gets a list of &lt;see cref=&quot;Revision&quot;/&gt; that can be added as a reference. ... " />
+            <marker date="1513778635221" expanded="true" signature="25656:26814" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="25751:26633" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="25785:26273" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="26323:26619" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="26362:26553" ph="/* If group has no current meeting, just return an empty list since there are no documents that can ... */" />
+            <marker date="1513778635221" expanded="true" signature="26650:26776" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="26824:27129" ph="/// Gets the modal contents for updating a &lt;see cref=&quot;RecordReference&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="27323:27514" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="27524:27791" ph="/// Processes a request to update a &lt;see cref=&quot;RecordReference&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="28055:28805" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="28135:28411" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="28463:28767" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="28815:29258" ph="/// Gets the partial panel used to display &lt;see cref=&quot;RecordActionItem&quot;/&gt; entities associated with a ... " />
+            <marker date="1513778635221" expanded="true" signature="29468:29692" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="29702:30100" ph="/// Gets the modal contents for creating a new &lt;see cref=&quot;RecordActionItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="30325:30611" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="30621:30893" ph="/// Processes a request to create a new &lt;see cref=&quot;RecordActionItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="31170:32049" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="31250:31502" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="31554:32011" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="32059:32387" ph="/// Gets the modal contents for updating an existing &lt;see cref=&quot;RecordActionItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="32581:32851" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="32861:33139" ph="/// Processes a request to update an existing &lt;see cref=&quot;RecordActionItem&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="33404:34302" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="33484:33749" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="33801:34264" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="34312:34747" ph="/// Gets the partial panel used to display &lt;see cref=&quot;RecordAction&quot;/&gt; entities associated with a ... " />
+            <marker date="1513778635221" expanded="true" signature="34953:35151" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="35161:35495" ph="/// Processes a request to update the &lt;see cref=&quot;RecordAction.Status&quot;/&gt; of an existing ... " />
+            <marker date="1513778635221" expanded="true" signature="35753:35962" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="35972:36364" ph="/// Swaps the positions of two &lt;see cref=&quot;RecordAction&quot;/&gt; entities. ... " />
+            <marker date="1513778635221" expanded="true" signature="36621:36902" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="36912:37208" ph="/// Gets the modal contents for updating a &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="37394:37576" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="37586:37850" ph="/// Processes a request to update a &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="38103:38838" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="38183:38447" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="38499:38800" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="38848:39234" ph="/// Gets the modal contents for creating a new &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="39455:39651" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="39661:39929" ph="/// Processes a request to create a new &lt;see cref=&quot;RecordAction&quot;/&gt;. ... " />
+            <marker date="1513778635221" expanded="true" signature="40198:40917" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="40278:40529" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="40581:40879" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="40927:41120" ph="/// Returns all the section headers for a given meeting. ... " />
+            <marker date="1513778635221" expanded="true" signature="41321:41589" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="41599:41894" ph="/// Takes a new Section Header from the View and stores this inside of the Database. ... " />
+            <marker date="1513778635221" expanded="true" signature="42127:42215" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="42225:42411" ph="/// Get the next position for the Section Headers. ... " />
+            <marker date="1513778635221" expanded="true" signature="42574:43043" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="42763:42825" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="42842:42944" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="43053:43331" ph="/// Given the Id of a Meeting Action Item/Report Section header, set the bit to ... " />
+            <marker date="1513778635221" expanded="true" signature="43523:44267" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="43605:44062" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="43778:44048" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="44103:44189" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="44277:44655" ph="/// Method responsible for actually saving the section header. Performs validation on the view model ... " />
+            <marker date="1513778635221" expanded="true" signature="44759:45942" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="44841:45249" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="45287:45415" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="45457:45554" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="45602:45722" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="45760:45864" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="45952:46439" ph="/// Based on a Report Id, return that given Report from the Database with the associated ... " />
+            <marker date="1513778635221" expanded="true" signature="46504:46927" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="46689:46889" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="46937:47389" ph="/// Given a Report with a populated ReportSectionHeader list, return the ReportSectionHeader list ... " />
+            <marker date="1513778635221" expanded="true" signature="47501:48480" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="47632:48420" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="47774:48307" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="47928:48287" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="48490:48678" ph="/// Order the Section Headers based on the position. ... " />
+            <marker date="1513778635221" expanded="true" signature="48829:49009" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="49019:49247" ph="/// Takes Section Header data from the view (view-model) and produces the actual model. ... " />
+            <marker date="1513778635221" expanded="true" signature="49389:49811" ph="{...}" />
+            <marker date="1513778635221" expanded="true" signature="49595:49766" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/RequestAccessController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="197" column="85" lean-forward="false" selection-start-line="197" selection-start-column="85" selection-end-line="197" selection-end-column="85" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/ResetPasswordController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="44" column="16" lean-forward="false" selection-start-line="44" selection-start-column="16" selection-end-line="44" selection-end-column="16" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/SupportStaffController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="163" column="77" lean-forward="false" selection-start-line="163" selection-start-column="77" selection-end-line="163" selection-end-column="77" />
+          <folding>
+            <marker date="1513778635237" expanded="false" signature="6:447" ph="..." />
+            <marker date="1513778635237" expanded="true" signature="487:7651" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="494:573" ph="/// Controller for managing Support Staff. ... " />
+            <marker date="1513778635237" expanded="true" signature="652:7649" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="667:764" ph="/// Service to work with &lt;see cref=&quot;SupportStaff&quot;/&gt;. ... " />
+            <marker date="1513778635237" expanded="true" signature="841:1261" ph="/// Initializes a new instance of the &lt;see cref=&quot;SupportStaffController&quot;/&gt; class. ... " />
+            <marker date="1513778635237" expanded="true" signature="1458:1572" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="1582:1751" ph="/// Gets a list of Support Staff within the system. ... " />
+            <marker date="1513778635237" expanded="true" signature="1805:2016" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="2026:2222" ph="/// Gets the new view to create a new Support Staff group. ... " />
+            <marker date="1513778635237" expanded="true" signature="2274:2348" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="2358:2580" ph="/// Processes data from the new view form. ... " />
+            <marker date="1513778635237" expanded="true" signature="2722:3267" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="2827:3229" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="2861:3029" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="3097:3215" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="3277:3455" ph="/// Gets a list of all archived &lt;see cref=&quot;SupportStaff&quot;/&gt; entities. ... " />
+            <marker date="1513778635237" expanded="true" signature="3512:3761" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="3771:4063" ph="/// Retrieve a &lt;see cref=&quot;SupportStaff&quot;/&gt; for archiving. ... " />
+            <marker date="1513778635237" expanded="true" signature="4125:4292" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="4302:4553" ph="/// Processes a request to archive a &lt;see cref=&quot;SupportStaff&quot;/&gt;. ... " />
+            <marker date="1513778635237" expanded="true" signature="4672:4862" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="4872:5124" ph="/// Gets a form to update the requested Support Staff. ... " />
+            <marker date="1513778635237" expanded="true" signature="5185:5332" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="5342:5612" ph="/// Processes an update to a SupportStaff entity. ... " />
+            <marker date="1513778635237" expanded="true" signature="5734:6509" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="5832:6471" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="5866:6295" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="6351:6457" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="6519:6826" ph="/// Returns the confirmation view for reinstating a &lt;see cref=&quot;SupportStaff&quot;/&gt;. ... " />
+            <marker date="1513778635237" expanded="true" signature="6890:7059" ph="{...}" />
+            <marker date="1513778635237" expanded="true" signature="7069:7354" ph="/// Processes a request to reinstate a &lt;see cref=&quot;SupportStaff&quot;/&gt;. ... " />
+            <marker date="1513778635237" expanded="true" signature="7421:7643" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/UserController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="214">
+          <caret line="608" column="40" lean-forward="false" selection-start-line="608" selection-start-column="40" selection-end-line="608" selection-end-column="40" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/VotingController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="282">
+          <caret line="276" column="94" lean-forward="false" selection-start-line="276" selection-start-column="94" selection-end-line="276" selection-end-column="94" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="252">
+          <caret line="88" column="58" lean-forward="false" selection-start-line="88" selection-start-column="58" selection-end-line="88" selection-end-column="58" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireInCollaborationAttribute.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="56" column="78" lean-forward="false" selection-start-line="56" selection-start-column="78" selection-end-line="56" selection-end-column="78" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireInGroupWithPermissionAttribute.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="214">
+          <caret line="83" column="46" lean-forward="false" selection-start-line="83" selection-start-column="46" selection-end-line="83" selection-end-column="46" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Filters/Authorization/RequireInTdlCatWithPermissionAttribute.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="214">
+          <caret line="64" column="46" lean-forward="false" selection-start-line="64" selection-start-column="46" selection-end-line="64" selection-end-column="46" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Helpers/NinjectHelper.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="391">
+          <caret line="23" column="19" lean-forward="false" selection-start-line="23" selection-start-column="19" selection-end-line="23" selection-end-column="19" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/ActionItemStatusList/ActionItemStatusViewModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="192" column="16" lean-forward="false" selection-start-line="192" selection-start-column="16" selection-end-line="192" selection-end-column="16" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/CalendarEventPartialViewFactory.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="133" column="85" lean-forward="false" selection-start-line="133" selection-start-column="85" selection-end-line="133" selection-end-column="85" />
+          <folding>
+            <marker date="1513778635465" expanded="false" signature="6:340" ph="..." />
+            <marker date="1513778635465" expanded="true" signature="384:7052" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="391:515" ph="/// Factory for constructing a partial view for viewing a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="564:7050" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="579:680" ph="/// The view for editing a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="790:891" ph="/// The view for viewing a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="999:1143" ph="/// The view for viewing a &lt;see cref=&quot;ICalendarEvent&quot;/&gt; that is related to a &lt;see cref=&quot;Meeting&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="1270:1372" ph="/// The view for deleting a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="1484:1580" ph="/// Unit of work for interaction with the database. ... " />
+            <marker date="1513778635465" expanded="true" signature="1639:1755" ph="/// Meeting attendance service for handling the attendance of meetings. ... " />
+            <marker date="1513778635465" expanded="true" signature="1843:2201" ph="/// Initializes a new instance of the &lt;see cref=&quot;CalendarEventPartialViewFactory&quot;/&gt; class. ... " />
+            <marker date="1513778635465" expanded="true" signature="2323:2821" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="2369:2498" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="2549:2706" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="2831:3202" ph="/// Retrieve the partial view for viewing a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="3290:3674" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="3402:3510" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="3527:3635" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="3684:4056" ph="/// Retrieve the partial view for deleting a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="4146:4615" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="4258:4355" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="4372:4576" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="4625:4900" ph="/// Retrieve the view for deleting a &lt;see cref=&quot;ICalendarEvent&quot;/&gt;. ... " />
+            <marker date="1513778635465" expanded="true" signature="4988:5147" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="5157:5502" ph="/// Retrieve the view for viewing a calendar event. ... " />
+            <marker date="1513778635465" expanded="true" signature="5599:6406" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="5787:6178" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="6195:6342" ph="{...}" />
+            <marker date="1513778635465" expanded="true" signature="6416:6761" ph="/// Retrieve the view for editing a calendar event. ... " />
+            <marker date="1513778635465" expanded="true" signature="6865:7044" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/NewCalendarEventViewModel.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="89" column="47" lean-forward="false" selection-start-line="89" selection-start-column="47" selection-end-line="89" selection-end-column="47" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/UpdateCalendarEventViewModel.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="235">
+          <caret line="59" column="47" lean-forward="false" selection-start-line="59" selection-start-column="47" selection-end-line="59" selection-end-column="47" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Calendar/ViewMeetingCalendarEventViewModel.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="201">
+          <caret line="37" column="80" lean-forward="false" selection-start-line="37" selection-start-column="80" selection-end-line="37" selection-end-column="80" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/CloseMeeting/DocumentNumberChangeViewModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="184">
+          <caret line="93" column="91" lean-forward="false" selection-start-line="93" selection-start-column="91" selection-end-line="93" selection-end-column="91" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Converters/DgwmWorkflowProcessConverter.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="197">
+          <caret line="106" column="48" lean-forward="false" selection-start-line="106" selection-start-column="48" selection-end-line="106" selection-end-column="48" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/NewDistributionListDomainModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="64" column="17" lean-forward="false" selection-start-line="64" selection-start-column="17" selection-end-line="64" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/NewDistributionListViewModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="93" column="17" lean-forward="false" selection-start-line="93" selection-start-column="17" selection-end-line="93" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/UpdateDistributionListDomainModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="248">
+          <caret line="91" column="19" lean-forward="false" selection-start-line="91" selection-start-column="19" selection-end-line="91" selection-end-column="19" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/DistributionLists/UpdateDistributionListViewModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="132" column="17" lean-forward="false" selection-start-line="132" selection-start-column="17" selection-end-line="132" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/ChangeProposalDocumentViewModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="229" column="90" lean-forward="false" selection-start-line="229" selection-start-column="90" selection-end-line="229" selection-end-column="90" />
+          <folding>
+            <marker date="1513778635588" expanded="false" signature="6:191" ph="..." />
+            <marker date="1513778635588" expanded="true" signature="236:10605" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="325:10603" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="340:415" ph="/// Document revision service. ... " />
+            <marker date="1513778635588" expanded="true" signature="492:723" ph="/// Initializes a new instance of the &lt;see cref=&quot;ChangeProposalDocumentViewModelBuilder&quot;/&gt; class. ... " />
+            <marker date="1513778635588" expanded="true" signature="827:911" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="921:1016" ph="/// Gets the name of the view that is being built. ... " />
+            <marker date="1513778635588" expanded="true" signature="1056:1121" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="1131:1245" ph="/// Gets the Change Proposal that the view model is being built from. ... " />
+            <marker date="1513778635588" expanded="true" signature="1291:1366" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="1376:1471" ph="/// Gets the view model that is being constructed. ... " />
+            <marker date="1513778635588" expanded="true" signature="1535:1620" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="1630:1809" ph="/// Construct a new &lt;see cref=&quot;ChangeProposalViewModel&quot;/&gt;. ... " />
+            <marker date="1513778635588" expanded="true" signature="1872:1942" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="1952:2060" ph="/// Add properties specific to implementation of the view model ... " />
+            <marker date="1513778635588" expanded="true" signature="2124:2832" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="2585:2676" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="2693:2822" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="2842:3040" ph="/// Return the document number for the &lt;see cref=&quot;ChangeProposal&quot;/&gt;. ... " />
+            <marker date="1513778635588" expanded="true" signature="3091:3165" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="3175:3488" ph="/// Returns a boolean value as to whether the current user can add the Change Proposal to a &lt;see cref=&quot;MultiDocum ... " />
+            <marker date="1513778635588" expanded="true" signature="3541:4115" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="3750:4065" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="4125:4239" ph="/// Add information regarding MultiDocument groups to the view mdoel. ... " />
+            <marker date="1513778635588" expanded="true" signature="4306:5186" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="4759:4905" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="5005:5175" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="5196:5299" ph="/// Add &lt;see cref=&quot;Movement&quot;/&gt; entities to the view model. ... " />
+            <marker date="1513778635588" expanded="true" signature="5346:5500" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="5510:5617" ph="/// Add &lt;see cref=&quot;CommentSheet&quot;/&gt; entities to the view model. ... " />
+            <marker date="1513778635588" expanded="true" signature="5668:6042" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="5935:6032" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="6052:6398" ph="/// Convert &lt;see cref=&quot;Movement&quot;/&gt; entities to &lt;see cref=&quot;MovementViewModel&quot;/&gt; entities. ... " />
+            <marker date="1513778635588" expanded="true" signature="6498:7077" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="6775:7026" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="7087:7471" ph="/// Convert &lt;see cref=&quot;CommentSheet&quot;/&gt; entities to &lt;see cref=&quot;CommentSheetViewModel&quot;/&gt; entities. ... " />
+            <marker date="1513778635588" expanded="true" signature="7589:10597" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="7712:10557" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="7847:9269" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="7957:8548" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="8616:8956" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="9027:9198" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="9340:10543" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="9450:9822" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="9890:10230" ph="{...}" />
+            <marker date="1513778635588" expanded="true" signature="10301:10472" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/DocumentViewModelBuilderBase.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="248">
+          <caret line="187" column="61" lean-forward="false" selection-start-line="187" selection-start-column="61" selection-end-line="187" selection-end-column="61" />
+          <folding>
+            <marker date="1513778635597" expanded="false" signature="6:595" ph="..." />
+            <marker date="1513778635597" expanded="true" signature="640:24974" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="647:769" ph="/// Base class from which implementors of the &lt;see cref=&quot;IDocumentViewModelBuilder&quot;/&gt; ... " />
+            <marker date="1513778635597" expanded="true" signature="852:24972" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="867:985" ph="/// Service to use when checking if a user has permissions on a document. ... " />
+            <marker date="1513778635597" expanded="true" signature="1066:1141" ph="/// Document revision service. ... " />
+            <marker date="1513778635597" expanded="true" signature="1218:1352" ph="/// Latest revision for the document or draft revision if there is no published revision. ... " />
+            <marker date="1513778635597" expanded="true" signature="1404:1484" ph="/// Logger for logging information. ... " />
+            <marker date="1513778635597" expanded="true" signature="1527:1645" ph="/// Gets the name of the view that is to be used with document view model ... " />
+            <marker date="1513778635597" expanded="true" signature="1704:1809" ph="/// Gets the unit of work for interaction with the database. ... " />
+            <marker date="1513778635597" expanded="true" signature="1881:1982" ph="/// Gets the user that is interacting with the document. ... " />
+            <marker date="1513778635597" expanded="true" signature="2045:2140" ph="/// Gets the view model that is being constructed. ... " />
+            <marker date="1513778635597" expanded="true" signature="2218:2324" ph="/// Gets the document that is used to construct the document. ... " />
+            <marker date="1513778635597" expanded="true" signature="2392:2907" ph="///Construct the view model. ... " />
+            <marker date="1513778635597" expanded="true" signature="3129:4314" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="4003:4133" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="4324:4398" ph="/// Constructs the view model ... " />
+            <marker date="1513778635597" expanded="true" signature="4472:4580" ph="/// Add properties specific to implementation of the view model ... " />
+            <marker date="1513778635597" expanded="true" signature="4754:5169" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="5214:6814" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="5384:5436" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="5511:5980" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="6099:6202" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="6277:6562" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="6607:6757" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="6824:7024" ph="/// Gets the buttons to show in the draft partial. ... " />
+            <marker date="1513778635597" expanded="true" signature="7079:8483" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="7244:7365" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="7519:7608" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="7716:7821" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="7838:7956" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="8060:8438" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="8292:8424" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="8493:8669" ph="/// Gets the draft buttons to show if a draft is checked in. ... " />
+            <marker date="1513778635597" expanded="true" signature="8733:10070" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="8972:9540" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="9305:9447" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="9724:10025" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="9879:10011" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="10080:10374" ph="/// Gets the draft buttons to show if a draft is being collaborated on. ... " />
+            <marker date="1513778635597" expanded="true" signature="10464:11086" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="10687:10796" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="10909:11041" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="11096:11406" ph="/// Get draft buttons for a document which is not currently being collaborated on. ... " />
+            <marker date="1513778635597" expanded="true" signature="11499:11966" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="11655:11776" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="11793:11921" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="11976:12275" ph="/// Gets the draft button to show if a document has a collaboration history. ... " />
+            <marker date="1513778635597" expanded="true" signature="12364:12866" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="12485:12821" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="12691:12807" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="12876:13114" ph="/// Gets the draft buttons to show if a document is checked out to the user viewing the document. ... " />
+            <marker date="1513778635597" expanded="true" signature="13194:13581" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="13591:13846" ph="/// Gets the permission required to use a specific draft button. ... " />
+            <marker date="1513778635597" expanded="true" signature="13925:15304" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="14020:15256" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="15314:15597" ph="/// Gets the collaboration right required to use a specific draft button. ... " />
+            <marker date="1513778635597" expanded="true" signature="15691:16517" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="15798:16461" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="16527:16842" ph="/// Returns the button if the user the builder is for has permission to use the button. ... " />
+            <marker date="1513778635597" expanded="true" signature="16937:18239" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="17028:17253" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="17154:17239" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="17303:18119" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="17400:18105" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="17990:18087" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="18161:18189" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="18249:18489" ph="/// Check whether or not the user the builder is for has the checkout on the draft document. ... " />
+            <marker date="1513778635597" expanded="true" signature="18543:18913" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="18758:18859" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="18923:19147" ph="/// Checks if the SharePoint draft file is checked out. ... " />
+            <marker date="1513778635597" expanded="true" signature="19198:19314" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="19324:19527" ph="/// Checks if the draft revision for the document exists in SharePoint. ... " />
+            <marker date="1513778635597" expanded="true" signature="19572:19684" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="19694:19995" ph="/// Determines whether the user can publish the document ... " />
+            <marker date="1513778635597" expanded="true" signature="20084:21000" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="20256:20617" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="20667:20866" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="20908:20936" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="21117:22474" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="21307:22354" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="21435:22340" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="21625:22137" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="21857:22113" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="22528:23119" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="23129:23345" ph="/// Retrieve the summary view model for a &lt;see cref=&quot;DocumentCollaboration&quot;/&gt;. ... " />
+            <marker date="1513778635597" expanded="true" signature="23426:23891" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="23559:23837" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="23677:23823" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="23901:24108" ph="/// If the current user is a collaborator on the document if there is a draft. ... " />
+            <marker date="1513778635597" expanded="true" signature="24150:24663" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="24341:24617" ph="{...}" />
+            <marker date="1513778635597" expanded="true" signature="24720:24966" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/UpdateDocumentDetailsViewModels/ChangeProposals/UpdateChangeProposalDomainModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="197">
+          <caret line="104" column="85" lean-forward="false" selection-start-line="104" selection-start-column="85" selection-end-line="104" selection-end-column="85" />
+          <folding>
+            <marker date="1513778635645" expanded="false" signature="6:269" ph="..." />
+            <marker date="1513778635645" expanded="true" signature="362:6853" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="369:519" ph="/// Builder for a &lt;see cref=&quot;ChangeProposal&quot;/&gt; entity, from a &lt;see cref=&quot;UpdateChangeProposalDetailsViewModel&quot;/&gt;. ... " />
+            <marker date="1513778635645" expanded="true" signature="624:6851" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="639:734" ph="/// View model to construct the domain model with. ... " />
+            <marker date="1513778635645" expanded="true" signature="823:1196" ph="/// Initializes a new instance of the &lt;see cref=&quot;UpdateChangeProposalDomainModelBuilder&quot;/&gt; class. ... " />
+            <marker date="1513778635645" expanded="true" signature="1386:1406" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="1416:1676" ph="/// Set the view model to use to construct the domain model. ... " />
+            <marker date="1513778635645" expanded="true" signature="1792:1888" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="1898:2083" ph="/// Construct the domain model from the view model set. ... " />
+            <marker date="1513778635645" expanded="true" signature="2121:3779" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="2719:3187" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="2846:2976" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="3789:3999" ph="/// Validate that the builder is in a state to build. ... " />
+            <marker date="1513778635645" expanded="true" signature="4031:4292" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="4091:4282" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="4302:4629" ph="/// Create a new Change Proposal object, with a new Document Number. ... " />
+            <marker date="1513778635645" expanded="true" signature="4720:5824" ph="{...}" />
+            <marker date="1513778635645" expanded="true" signature="5834:6199" ph="/// Retrieve the selected &lt;see cref=&quot;ConfigurationItemEdition&quot;/&gt; for the &lt;see cref=&quot;ChangeProposal&quot;/&gt;. ... " />
+            <marker date="1513778635645" expanded="true" signature="6299:6845" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Documents/ImsDocumentViewModelBuilderBase.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="53" column="62" lean-forward="false" selection-start-line="53" selection-start-column="62" selection-end-line="53" selection-end-column="62" />
+          <folding>
+            <marker date="1513778635611" expanded="false" signature="6:196" ph="..." />
+            <marker date="1513778635611" expanded="true" signature="241:3218" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="248:351" ph="/// Base class which with common logic for IMS document view model ... " />
+            <marker date="1513778635611" expanded="true" signature="440:3216" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="455:540" ph="/// Document property as an IMS document ... " />
+            <marker date="1513778635611" expanded="true" signature="582:654" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="664:761" ph="/// View model propert as an IMS document view model ... " />
+            <marker date="1513778635611" expanded="true" signature="817:903" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="913:1015" ph="/// Adds AC322 view model specific data to the view model ... " />
+            <marker date="1513778635611" expanded="true" signature="1079:2747" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="1352:1528" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="2096:2678" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="2319:2550" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="2571:2664" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="2757:2865" ph="/// Returns the document number ... " />
+            <marker date="1513778635611" expanded="true" signature="2916:2985" ph="{...}" />
+            <marker date="1513778635611" expanded="true" signature="2995:3132" ph="/// Opportunity for inheritors to add additional properties common to that IMS document type ... " />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web.Tests/Controllers/CollaborationControllerTests.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="147" column="17" lean-forward="false" selection-start-line="147" selection-start-column="17" selection-end-line="147" selection-end-column="17" />
+          <folding>
+            <marker date="1513778634715" expanded="false" signature="6:755" ph="..." />
+            <marker date="1513778634715" expanded="true" signature="801:10064" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="808:902" ph="/// Unit tests for &lt;see cref=&quot;CollaborationController&quot;/&gt;. ... " />
+            <marker date="1513778634715" expanded="true" signature="987:10062" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="1083:1133" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="1143:1282" ph="/// Stop all collaborations for a given document. Check that the Revision is set back to draft ... " />
+            <marker date="1513778634715" expanded="true" signature="1362:1575" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="1585:1732" ph="/// Ensure that on a successful stop collaboration that the user is returned back to the document page ... " />
+            <marker date="1513778634715" expanded="true" signature="1816:2081" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="2091:2210" ph="/// Ensure that on re-direct, that the correct document number is returned ... " />
+            <marker date="1513778634715" expanded="true" signature="2292:2540" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="2550:2683" ph="/// Test that if a collaboration is ended twice just return to the documents page anyway ... " />
+            <marker date="1513778634715" expanded="true" signature="2763:3077" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="3087:3290" ph="/// Ensure that if the problem is within the document service, that the exception is handled to ... " />
+            <marker date="1513778634715" expanded="true" signature="3390:3903" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="3687:3754" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="3795:3893" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="3913:4076" ph="/// Test that searching for a collaborator returns the collaborator ... " />
+            <marker date="1513778634715" expanded="true" signature="4189:6453" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="6463:6887" ph="/// Get a &lt;see cref=&quot;CollaborationController&quot;/&gt; for use within a test. ... " />
+            <marker date="1513778634715" expanded="true" signature="7070:7631" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="7641:7781" ph="/// Get a document for use in Mocks. ... " />
+            <marker date="1513778634715" expanded="true" signature="7826:8830" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="8840:9208" ph="/// Builds a &lt;see cref=&quot;CollaborationController&quot;/&gt; with a mocked context ... " />
+            <marker date="1513778634715" expanded="true" signature="9373:10056" ph="{...}" />
+            <marker date="1513778634715" expanded="true" signature="9424:9593" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Scripts/bootstrap.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding>
+            <element signature="n#!!doc" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$USER_HOME$/AppData/Local/Google/Chrome/User Data/Default/Extensions/bhlhnicpbhignbdhedgjhgdocnmhomnp/2.0_0/js/global-shortcut.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Documents/ChangeProposal.cshtml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="172">
+          <caret line="381" column="17" lean-forward="false" selection-start-line="381" selection-start-column="17" selection-end-line="381" selection-end-column="17" />
+          <folding>
+            <marker date="1513778637689" expanded="true" signature="91:214" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="181:214" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="257:1441" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="303:1434" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="338:1423" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="378:660" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="421:583" ph="&lt;button.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="674:946" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="960:1126" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1139:1408" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1476:5473" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1514:1597" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1602:4562" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1636:4551" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1678:1965" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1805:1946" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="1978:2258" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="2107:2239" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="2271:2575" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="2412:2556" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="2588:2923" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="2745:2904" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="2936:3295" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="3077:3276" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="3308:3622" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="3454:3603" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="3635:3931" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="3772:3912" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="3944:4536" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="3982:4536" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="4013:4522" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="4151:4499" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="4199:4472" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="4261:4472" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="4567:5466" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="4698:5466" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="4713:5460" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="4752:5141" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="4779:5141" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="4810:5127" ph="@{...}" />
+            <marker date="1513778637689" expanded="true" signature="5155:5445" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="5251:5445" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="5475:5565" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="5500:5565" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="5567:5676" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="5621:5676" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="5678:15996" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="5705:15996" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="5765:13917" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="5780:13911" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="5826:5932" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="5945:13896" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="5986:6138" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="6024:6138" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="6155:9779" ph="&lt;table.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="6213:6545" ph="&lt;thead.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="6245:6516" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="6566:9408" ph="&lt;tbody.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="6599:9379" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="6639:9379" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="6694:9353" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="6985:8614" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="7026:8576" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="7070:7704" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="7406:7666" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="7792:8576" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="7925:8226" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="8271:8538" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="8647:9319" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="8688:9281" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="8735:9063" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="9104:9281" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="9429:9753" ph="&lt;tfoot.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="9461:9724" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="9494:9694" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="9797:13877" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="9835:13877" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="9950:13859" ph="&lt;table.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="10012:10376" ph="&lt;thead.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="10048:10343" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="10401:13426" ph="&lt;tbody.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="10438:13393" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="10497:13393" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="10560:13363" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="10867:12576" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="10912:12534" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="10956:11618" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="11304:11576" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="11710:12534" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="11851:12164" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="12213:12492" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="12613:13325" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="12658:13283" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="12705:13049" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="13094:13283" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="13451:13830" ph="&lt;tfoot.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="13487:13797" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="13524:13763" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="13976:15994" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="13991:15988" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14037:14138" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14151:15973" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14192:15954" ph="&lt;table.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14250:14515" ph="&lt;thead.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14282:14486" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14536:15444" ph="&lt;tbody.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14569:15415" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="14611:15415" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="14666:15389" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14943:15355" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="14984:15317" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="15010:15317" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="15089:15279" ph="&lt;a.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="15465:15929" ph="&lt;tfoot.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="15497:15900" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="15523:15900" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="15578:15874" ph="&lt;tr.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="15615:15840" ph="&lt;td.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="15998:16163" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="16038:16163" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="16165:17157" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="16238:17157" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="16245:17139" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="16335:17105" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="16374:17066" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="16418:16687" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="16704:16752" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="16769:17047" ph="&lt;div.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="17159:18518" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="17186:18518" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="17193:18516" ph="&lt;script.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="17224:17359" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="17413:17924" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="17778:17912" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="17982:18501" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="18118:18489" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="18330:18473" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="18520:19113" ph="@..." />
+            <marker date="1513778637689" expanded="true" signature="18557:19113" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="18564:19111" ph="&lt;script.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="18611:19095" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="18747:19083" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="18960:19067" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="19300:20965" ph="&lt;script.../&gt;" />
+            <marker date="1513778637689" expanded="true" signature="19327:19460" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="19520:19763" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="19822:20953" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="20069:20263" ph="{...}" />
+            <marker date="1513778637689" expanded="true" signature="20573:20934" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/CloseMeetingController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-459">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding>
+            <marker date="1513778635116" expanded="false" signature="6:1084" ph="..." />
+            <marker date="1513778635116" expanded="true" signature="1124:26467" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="1182:26465" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="1197:1314" ph="/// Service to use when migrating drafts between &lt;see cref=&quot;Meeting&quot;/&gt;s. ... " />
+            <marker date="1513778635116" expanded="true" signature="1584:1664" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="1882:2638" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="2029:2137" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="2154:2596" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="2243:2535" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="2648:2958" ph="/// The post back from the meeting closure. ... " />
+            <marker date="1513778635116" expanded="true" signature="3250:6523" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="3880:3966" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="3983:6485" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="4037:6291" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="4145:6273" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="4195:5712" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="5757:6251" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="6312:6471" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="6533:6880" ph="/// Gets the next meeting by selecting the top date from a list of groups meetings. ... " />
+            <marker date="1513778635116" expanded="true" signature="7046:7633" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="7246:7588" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="7643:8046" ph="/// Given a Meeting Id, close a meeting. ... " />
+            <marker date="1513778635116" expanded="true" signature="8252:9983" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="8902:9320" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="9993:10202" ph="/// Validate the Close Meeting view model. If errors have occurred, add them to the model state. ... " />
+            <marker date="1513778635116" expanded="true" signature="10286:10705" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="10312:10549" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="10601:10695" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="10715:11005" ph="/// Reconstruct a view model with the properties required by the view. ... " />
+            <marker date="1513778635116" expanded="true" signature="11102:11987" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="11170:11976" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="11997:12260" ph="/// Gets the new &lt;see cref=&quot;Meeting&quot;/&gt; and creates an &lt;see cref=&quot;Agenda&quot;/&gt; based on the previous &lt;see cref=&quot;Meeti ... " />
+            <marker date="1513778635116" expanded="true" signature="12327:12574" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="12584:13053" ph="/// Creates the new &lt;see cref=&quot;Agenda&quot;/&gt; for the &lt;see cref=&quot;Meeting&quot;/&gt;. ... " />
+            <marker date="1513778635116" expanded="true" signature="13132:19027" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="13565:19017" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="13760:13929" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="14270:19003" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="14469:14674" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="15183:15848" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="15392:15745" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="16253:17627" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="16538:17605" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="16751:17125" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="17400:17579" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="17900:18985" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="18046:18963" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="18256:18658" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="19037:19472" ph="/// Creates a &lt;see cref=&quot;AgendaActionItem&quot;/&gt; for the &lt;see cref=&quot;AgendaAction&quot;/&gt;. ... " />
+            <marker date="1513778635116" expanded="true" signature="19613:21255" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="19748:20290" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="20434:20694" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="20553:20680" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="20825:20926" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="21265:21764" ph="/// Get all the change proposals for the meeting. ... " />
+            <marker date="1513778635116" expanded="true" signature="21865:22902" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="22498:22829" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="22696:22815" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="22912:23085" ph="/// Determined whether a voting period exists for the current meeting. ... " />
+            <marker date="1513778635116" expanded="true" signature="23176:23775" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="23851:24212" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="24311:24989" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="24999:25396" ph="/// Returns whether all meeting actions are closed for the given meeting ... " />
+            <marker date="1513778635116" expanded="true" signature="25462:25676" ph="{...}" />
+            <marker date="1513778635116" expanded="true" signature="25686:26075" ph="/// Checks (for the given meeting group) to see whether there is a meeting that is newer than the current meeting ... " />
+            <marker date="1513778635116" expanded="true" signature="26129:26459" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/DocumentService/Metadata/Handlers/DocumentRevision/ChangeProposalMetadata.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="299">
+          <caret line="74" column="28" lean-forward="false" selection-start-line="74" selection-start-column="28" selection-end-line="74" selection-end-column="28" />
+          <folding>
+            <marker date="1513778639259" expanded="false" signature="6:109" ph="..." />
+            <marker date="1513778639259" expanded="true" signature="196:3474" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="203:317" ph="/// Represents metadata within documents of the Change Proposal content type. ... " />
+            <marker date="1513778639259" expanded="true" signature="386:3472" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="401:619" ph="/// Initializes a new instance of the &lt;see cref=&quot;ChangeProposalMetadata&quot;/&gt; class. ... " />
+            <marker date="1513778639259" expanded="true" signature="727:747" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="757:871" ph="/// Gets or sets the ConfigurationItemVersion metadata of a document. ... " />
+            <marker date="1513778639259" expanded="true" signature="918:1118" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="1128:1283" ph="/// Gets or sets a value indicating whether the CoordinatedImplementation metadata of a document has been set. ... " />
+            <marker date="1513778639259" expanded="true" signature="1329:1523" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="1533:1640" ph="/// Gets or sets the NatoEffectiveDate metadata of a document. ... " />
+            <marker date="1513778639259" expanded="true" signature="1683:2257" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="1709:1974" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="1991:2247" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="2267:2369" ph="/// Gets or sets the NationalCode metadata of a document. ... " />
+            <marker date="1513778639259" expanded="true" signature="2404:2580" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="2590:2705" ph="/// Gets or sets the AssociatedChangeProposals metadata of a document. ... " />
+            <marker date="1513778639259" expanded="true" signature="2761:2911" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="2921:3020" ph="/// Gets or sets the Movements metadata of a document. ... " />
+            <marker date="1513778639259" expanded="true" signature="3060:3194" ph="{...}" />
+            <marker date="1513778639259" expanded="true" signature="3204:3304" ph="/// Gets or sets the TotalPages metadata of a document. ... " />
+            <marker date="1513778639259" expanded="true" signature="3334:3466" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/App_Start/HangfireBootstrapper.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="216">
+          <caret line="69" column="13" lean-forward="true" selection-start-line="69" selection-start-column="13" selection-end-line="69" selection-end-column="13" />
+          <folding>
+            <marker date="1513778634885" expanded="true" signature="6:165" ph="..." />
+            <marker date="1513778634885" expanded="true" signature="203:4085" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="210:443" ph="/// Bootstrap Hangfire to always run in the background. ... " />
+            <marker date="1513778634885" expanded="true" signature="514:4083" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="529:611" ph="/// The instance of the bootstrapper. ... " />
+            <marker date="1513778634885" expanded="true" signature="712:800" ph="/// Lock object to prevent multiple access. ... " />
+            <marker date="1513778634885" expanded="true" signature="870:972" ph="/// Whether or not the Hangfire service has been started. ... " />
+            <marker date="1513778634885" expanded="true" signature="1013:1093" ph="/// Server running background jobs. ... " />
+            <marker date="1513778634885" expanded="true" signature="1161:1285" ph="/// Initializes a new instance of the &lt;see cref=&quot;HangfireBootstrapper&quot;/&gt; class. ... " />
+            <marker date="1513778634885" expanded="true" signature="1324:1344" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="1354:1446" ph="/// Starts an instance of the Hangfire service. ... " />
+            <marker date="1513778634885" expanded="true" signature="1474:1840" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="1568:1816" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="1850:2027" ph="/// Stops the instance of the Hangfire service. ... " />
+            <marker date="1513778634885" expanded="true" signature="2068:2301" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="2311:2381" ph="/// Dispose the instance. ... " />
+            <marker date="1513778634885" expanded="true" signature="2411:2497" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="2508:2654" ph="/// Dispose the instance. ... " />
+            <marker date="1513778634885" expanded="true" signature="2709:2833" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="2746:2823" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="2843:3050" ph="/// Configures the settings for Hangfire. ... " />
+            <marker date="1513778634885" expanded="true" signature="3098:4077" ph="{...}" />
+            <marker date="1513778634885" expanded="true" signature="3259:3392" ph="/* Create a unique Ninject kernel for Hangfire, since it's can't use request based scopes used by the ... */" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/MovementHistoryViewModel.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="68">
+          <caret line="7" column="17" lean-forward="false" selection-start-line="7" selection-start-column="17" selection-end-line="7" selection-end-column="17" />
+          <folding>
+            <marker date="1513778636000" expanded="false" signature="6:109" ph="..." />
+            <marker date="1513778636000" expanded="true" signature="144:743" ph="{...}" />
+            <marker date="1513778636000" expanded="true" signature="188:741" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/MovementsController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="9" column="23" lean-forward="true" selection-start-line="9" selection-start-column="23" selection-end-line="9" selection-end-column="23" />
+          <folding>
+            <marker date="1513872928240" expanded="false" signature="6:289" ph="..." />
+            <marker date="1513872928240" expanded="true" signature="329:6020" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="384:6018" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="528:548" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="804:1938" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="1316:1707" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="1404:1692" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="1724:1866" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="1948:2121" ph="/// Updates the movement history for a Change Proposal. ... " />
+            <marker date="1513872928240" expanded="true" signature="2385:3153" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="2481:2871" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="2901:3045" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="3163:3318" ph="/// Deletes the movement from the system ... " />
+            <marker date="1513872928240" expanded="true" signature="3553:4357" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="3635:4161" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="3785:4146" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="4205:4310" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="4674:5262" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="4753:5035" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="5065:5220" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="5315:5495" ph="{...}" />
+            <marker date="1513872928240" expanded="true" signature="5581:6012" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Movements/ChangeMovement.cshtml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="42" lean-forward="false" selection-start-line="0" selection-start-column="42" selection-end-line="0" selection-end-column="42" />
+          <folding>
+            <marker date="1513872819476" expanded="true" signature="57:733" ph="@..." />
+            <marker date="1513872819476" expanded="true" signature="76:733" ph="{...}" />
+            <marker date="1513872819476" expanded="true" signature="83:288" ph="&lt;div.../&gt;" />
+            <marker date="1513872819476" expanded="true" signature="294:731" ph="&lt;div.../&gt;" />
+            <marker date="1513872819476" expanded="true" signature="376:720" ph="&lt;div.../&gt;" />
+            <marker date="1513872819476" expanded="true" signature="406:561" ph="&lt;div.../&gt;" />
+            <marker date="1513872819476" expanded="true" signature="574:705" ph="&lt;div.../&gt;" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.Domain.Services/EntityServices/AccountService.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="242">
+          <caret line="113" column="20" lean-forward="false" selection-start-line="113" selection-start-column="20" selection-end-line="113" selection-end-column="20" />
+          <folding>
+            <marker date="1513778639361" expanded="false" signature="6:299" ph="..." />
+            <marker date="1513778639361" expanded="true" signature="350:8930" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="357:454" ph="/// Service for working with &lt;see cref=&quot;Account&quot;/&gt; entities. ... " />
+            <marker date="1513778639361" expanded="true" signature="517:8928" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="532:618" ph="/// Service to use to send notifications. ... " />
+            <marker date="1513778639361" expanded="true" signature="696:1000" ph="/// Initializes a new instance of the &lt;see cref=&quot;AccountService&quot;/&gt; class. ... " />
+            <marker date="1513778639361" expanded="true" signature="1126:1354" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="1181:1287" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="1364:1541" ph="/// Deletes an &lt;see cref=&quot;Account&quot;/&gt; from the repository. ... " />
+            <marker date="1513778639361" expanded="true" signature="1585:2112" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="1628:1722" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="1791:2102" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="1825:1947" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="1981:2088" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="2122:2484" ph="/// Delete an account, specifying a new &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; for the participating entity. ... " />
+            <marker date="1513778639361" expanded="true" signature="2567:3695" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="2618:2725" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="2763:2916" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="3068:3685" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="3102:3530" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="3564:3671" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="3705:4240" ph="/// Returns a boolean value as to whether an account is the last active Head of Delegation ... " />
+            <marker date="1513778639361" expanded="true" signature="4308:4563" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="4573:5057" ph="/// Validate the provided new &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt;. ... " />
+            <marker date="1513778639361" expanded="true" signature="5141:5428" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="5281:5418" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="5438:5594" ph="/// Delete an &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+            <marker date="1513778639361" expanded="true" signature="5646:6106" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="5669:5822" ph="/* Get the user and group the account is assigned to before we delete the account, so we can notify ... */" />
+            <marker date="1513778639361" expanded="true" signature="6116:6778" ph="/// Returns a boolean value indicating whether a selected account is suitable for a new &lt;see cref=&quot;AccountRole.He ... " />
+            <marker date="1513778639361" expanded="true" signature="6891:7159" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="7169:7471" ph="/// Notifies a &lt;see cref=&quot;User&quot;/&gt; that their &lt;see cref=&quot;Account&quot;/&gt; has been deleted. ... " />
+            <marker date="1513778639361" expanded="true" signature="7537:7940" ph="{...}" />
+            <marker date="1513778639361" expanded="true" signature="7950:8355" ph="/// Notifies a &lt;see cref=&quot;User&quot;/&gt; that their &lt;see cref=&quot;Account&quot;/&gt; has been deleted. ... " />
+            <marker date="1513778639361" expanded="true" signature="8463:8922" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Models/Accounts/DeleteAccountViewModelBuilder.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="412">
+          <caret line="99" column="52" lean-forward="false" selection-start-line="99" selection-start-column="52" selection-end-line="99" selection-end-column="52" />
+          <folding>
+            <marker date="1513778635453" expanded="false" signature="6:190" ph="..." />
+            <marker date="1513778635453" expanded="true" signature="234:5050" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="241:335" ph="/// Builder for the &lt;see cref=&quot;DeleteAccountViewModel&quot;/&gt;. ... " />
+            <marker date="1513778635453" expanded="true" signature="382:5048" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="397:493" ph="/// Unit of work for interaction with the database. ... " />
+            <marker date="1513778635453" expanded="true" signature="543:633" ph="/// Account to construct the view model from. ... " />
+            <marker date="1513778635453" expanded="true" signature="677:779" ph="/// Existing view model to construct the view model from. ... " />
+            <marker date="1513778635453" expanded="true" signature="840:1065" ph="/// Boolean value indicating whether the view model is for a &lt;see cref=&quot;User&quot;/&gt; that is the last &lt;see cref=&quot;Accou ... " />
+            <marker date="1513778635453" expanded="true" signature="1108:1334" ph="/// Initializes a new instance of the &lt;see cref=&quot;DeleteAccountViewModelBuilder&quot;/&gt; class. ... " />
+            <marker date="1513778635453" expanded="true" signature="1402:1627" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="1448:1578" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="1637:1915" ph="/// Associate the &lt;see cref=&quot;Account&quot;/&gt; to construct the view model from. ... " />
+            <marker date="1513778635453" expanded="true" signature="1989:2066" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="2076:2359" ph="/// Associate the &lt;see cref=&quot;DeleteAccountViewModel&quot;/&gt; to construct the view model from. ... " />
+            <marker date="1513778635453" expanded="true" signature="2452:2533" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="2543:2975" ph="/// Associate whether the user is the last &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; within the ... " />
+            <marker date="1513778635453" expanded="true" signature="3046:3127" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="3137:3292" ph="/// Construct the view model. ... " />
+            <marker date="1513778635453" expanded="true" signature="3338:3973" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="3454:3885" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="3983:4272" ph="/// Return the available users to be selected for the new &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; role. ... " />
+            <marker date="1513778635453" expanded="true" signature="4318:5042" ph="{...}" />
+            <marker date="1513778635453" expanded="true" signature="4409:4955" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Controllers/AccountController.cs">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="463">
+          <caret line="70" column="68" lean-forward="false" selection-start-line="70" selection-start-column="68" selection-end-line="70" selection-end-column="68" />
+          <folding>
+            <marker date="1513935223466" expanded="false" signature="6:420" ph="..." />
+            <marker date="1513935223466" expanded="true" signature="460:5448" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="467:573" ph="/// Controller containing endpoints related to &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+            <marker date="1513935223466" expanded="true" signature="624:5446" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="639:752" ph="/// Service to use when working with &lt;see cref=&quot;Account&quot;/&gt; entities. ... " />
+            <marker date="1513935223466" expanded="true" signature="819:942" ph="/// Builder to use when creating &lt;see cref=&quot;DeleteAccountViewModel&quot;/&gt; objects. ... " />
+            <marker date="1513935223466" expanded="true" signature="1039:1412" ph="/// Initializes a new instance of the &lt;see cref=&quot;AccountController&quot;/&gt; class. ... " />
+            <marker date="1513935223466" expanded="true" signature="1565:1760" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="1770:2047" ph="/// Gets confirmation page to delete an &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+            <marker date="1513935223466" expanded="true" signature="2199:2526" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="2536:2813" ph="/// Processes a request to delete an &lt;see cref=&quot;Account&quot;/&gt;. ... " />
+            <marker date="1513935223466" expanded="true" signature="2876:3009" ph="[...]" />
+            <marker date="1513935223466" expanded="true" signature="3078:4096" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="3204:3352" ph="/* Get the user the account is assigned to before we delete the account, so we can redirect to the users ... */" />
+            <marker date="1513935223466" expanded="true" signature="3505:3596" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="3660:4058" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="4106:4647" ph="/// Delete the account, validating that a new &lt;see cref=&quot;AccountRole.HeadOfDelegation&quot;/&gt; has been selected if nec ... " />
+            <marker date="1513935223466" expanded="true" signature="4745:5440" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="4840:5324" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="4906:5128" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="5149:5310" ph="{...}" />
+            <marker date="1513935223466" expanded="true" signature="5341:5430" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Nato.Cms.App.Web/Views/Account/Delete.cshtml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="375">
+          <caret line="42" column="81" lean-forward="true" selection-start-line="42" selection-start-column="81" selection-end-line="42" selection-end-column="81" />
+          <folding>
+            <marker date="1513935421721" expanded="true" signature="63:105" ph="@..." />
+            <marker date="1513935421721" expanded="true" signature="132:3063" ph="&lt;div.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="330:680" ph="@..." />
+            <marker date="1513935421721" expanded="true" signature="377:680" ph="{...}" />
+            <marker date="1513935421721" expanded="true" signature="396:674" ph="&lt;div.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="686:1074" ph="@..." />
+            <marker date="1513935421721" expanded="true" signature="742:1074" ph="{...}" />
+            <marker date="1513935421721" expanded="true" signature="757:1068" ph="&lt;div.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="1080:3056" ph="@..." />
+            <marker date="1513935421721" expanded="true" signature="1105:3056" ph="{...}" />
+            <marker date="1513935421721" expanded="true" signature="1251:2742" ph="&lt;table.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="1314:1430" ph="&lt;colgroup.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="1443:2725" ph="&lt;tbody.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="1467:1661" ph="&lt;tr.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="1678:1860" ph="&lt;tr.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="1877:2059" ph="&lt;tr.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="2076:2248" ph="&lt;tr.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="2265:2704" ph="@..." />
+            <marker date="1513935421721" expanded="true" signature="2312:2704" ph="{...}" />
+            <marker date="1513935421721" expanded="true" signature="2351:2686" ph="&lt;tr.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="2466:2660" ph="&lt;td.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="2751:3050" ph="&lt;div.../&gt;" />
+            <marker date="1513935421721" expanded="true" signature="2909:3035" ph="@..." />
+            <marker date="1513935421721" expanded="true" signature="2930:3035" ph="{...}" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+  </component>
+</project>
