@@ -3,7 +3,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests

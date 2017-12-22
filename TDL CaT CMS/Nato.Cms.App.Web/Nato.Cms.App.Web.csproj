@@ -269,6 +269,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\MultinationalOrganisationController.cs" />
     <Compile Include="Controllers\RecordActionCommentController.cs" />
     <Compile Include="Controllers\DistributionListController.cs" />
     <Compile Include="Controllers\DocumentUpdateController.cs" />
@@ -488,6 +489,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderViewModel.cs" />
     <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
+    <Compile Include="Models\MultinationalOrganisations\MultinationalOrganisationViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
@@ -629,6 +631,12 @@
     <Content Include="Views\ConfigurationItem\Archive.cshtml" />
     <Content Include="Views\ConfigurationItem\Reinstate.cshtml" />
     <Content Include="Views\ConfigurationItem\New.cshtml" />
+    <Content Include="Views\MultinationalOrganisation\Archive.cshtml" />
+    <Content Include="Views\MultinationalOrganisation\Archived.cshtml" />
+    <Content Include="Views\MultinationalOrganisation\Index.cshtml" />
+    <Content Include="Views\MultinationalOrganisation\New.cshtml" />
+    <Content Include="Views\MultinationalOrganisation\Reinstate.cshtml" />
+    <Content Include="Views\MultinationalOrganisation\Update.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

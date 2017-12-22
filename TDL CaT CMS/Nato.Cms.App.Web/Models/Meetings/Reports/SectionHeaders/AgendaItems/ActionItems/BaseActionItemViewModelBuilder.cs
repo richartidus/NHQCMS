@@ -19,12 +19,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         protected BaseActionItemViewModelBuilder(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork));
-            }
-
-            UnitOfWork = unitOfWork;
+            UnitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
         }
 
         /// <summary>
@@ -55,6 +50,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             availableActionees.AddRange(UnitOfWork.GetRepository<NatoBody>().Get());
             availableActionees.Add(Meeting.Group.SupportStaff);
             availableActionees.AddRange(Meeting.Releasability.AllNations.Where(nation => nation.Archived == false));
+            availableActionees.AddRange(UnitOfWork.GetRepository<MultinationalOrganisation>().UnderlyingDbSet());
 
             return availableActionees;
         }

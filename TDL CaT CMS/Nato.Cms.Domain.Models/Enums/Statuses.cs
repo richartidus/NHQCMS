@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Enums
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// The sector a person can belong to.
@@ -18,6 +20,12 @@
         /// <summary>
         /// Sector for people who work for a company.
         /// </summary>
-        Industry = 3
+        Industry = 3,
+
+        /// <summary>
+        /// Sector for people who work for a Non-NATO multinational organisation.
+        /// </summary>
+        [Display(Name="Non-NATO Organisation")]
+        MultinationalOrganisation = 4
     }
 }

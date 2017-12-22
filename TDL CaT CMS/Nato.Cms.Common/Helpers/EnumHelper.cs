@@ -93,12 +93,17 @@ namespace Nato.Cms.Common.Helpers
         /// <returns>The name specified in the Display attribute if it exists, otherwise the field name.</returns>
         public static string GetFieldDisplayName(FieldInfo fieldInfo)
         {
-            var displayName = fieldInfo.GetValue(null).ToString();
+            var displayName = string.Empty;
 
-            var displayAttribute = GetDisplayAttribute(fieldInfo);
-            if (displayAttribute != null)
+            if (fieldInfo != null)
             {
-                displayName = displayAttribute.Name;
+                displayName = fieldInfo.GetValue(null).ToString();
+
+                var displayAttribute = GetDisplayAttribute(fieldInfo);
+                if (displayAttribute != null)
+                {
+                    displayName = displayAttribute.Name;
+                }
             }
 
             return displayName;

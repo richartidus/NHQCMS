@@ -396,7 +396,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var subStatus = default(SubStatuses?);
 
-            if (request.Status == Statuses.NATO || request.Status == Statuses.National)
+            if (request.Status == Statuses.NATO || request.Status == Statuses.National || request.Status == Statuses.MultinationalOrganisation)
             {
                 subStatus = request.SubStatus;
             }
@@ -549,6 +549,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
+        /// Gets the <see cref="MultinationalOrganisation"/> for the access request.
+        /// </summary>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
+        /// <returns>The <see cref="MultinationalOrganisation"/> if one is specified.</returns>
+        private MultinationalOrganisation GetMultinationalOrganisation(IAccessRequestViewModel request)
+        {
+            var multinationalOrganisation = default(MultinationalOrganisation);
+
+            if (request.Status == Statuses.MultinationalOrganisation)
+            {
+                multinationalOrganisation = UnitOfWork.GetRepository<MultinationalOrganisation>().Get(request.MultinationalOrganisationId.Value);
+            }
+
+            return multinationalOrganisation;
+        }
+
+        /// <summary>
         /// Gets the organisation name for the access request.
         /// </summary>
         /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
@@ -560,8 +577,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             switch (request.OrganisationId)
             {
                 case null:
-                    // Not a NATO organisation, use user input.
-                    organisationName = request.Organisation;
+                    if (request.Status == Statuses.MultinationalOrganisation)
+                    {
+                        // Use Multinational name.
+                        organisationName = UnitOfWork.GetRepository<MultinationalOrganisation>().Get(request.MultinationalOrganisationId.Value).Name;
+                    }
+                    else
+                    {
+                        // Not a NATO organisation, use user input.
+                        organisationName = request.Organisation;
+                    }
                     break;
                 case (int)NatoOrganisations.NHQC3S:
                     // NHQC3S NATO organisation.
@@ -694,7 +719,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 City = request.City,
                 State = request.State,
                 ZipCode = request.ZipCode,
-                Country = UnitOfWork.GetRepository<Nation>().Get(request.CountryId)
+                Country = UnitOfWork.GetRepository<Nation>().Get(request.CountryId),
+                MultinationalOrganisation = GetMultinationalOrganisation(request)
             };
         }
 

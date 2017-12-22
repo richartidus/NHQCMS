@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             Nation = $"{user.Nationality.Abbreviation}";
             MilitaryService = user.MilitaryService?.Abbreviation ?? "Civ";
             Organisation = GetOrganisation(user);
-            EmailAddress = GetEmailAddress(user);
+            EmailAddress = user.Email;
             RankTitle = user.NatoRankTitle.Name;
             PhoneFax = GetPhoneFax(user);
             ParticipatingEntity = user.GetParticipatingEntity().Name;
@@ -120,26 +120,6 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
 
             stringBuilder.AppendLine(user.Country.Name);
             stringBuilder.AppendLine(user.ZipCode);
-
-            return stringBuilder.ToString();
-        }
-
-        /// <summary>
-        /// Gets or sets the Email value for the atendee.
-        /// </summary>
-        /// <param name="user">User to retrieve value from.</param>
-        /// <returns>Email addresss value for a user.</returns>
-        private string GetEmailAddress(User user)
-        {
-            var stringBuilder = new StringBuilder();
-
-            stringBuilder.Append(user.Email);
-
-            if (string.IsNullOrWhiteSpace(user.AdditionalEmail) == false)
-            {
-                stringBuilder.AppendLine();
-                stringBuilder.Append(user.AdditionalEmail);
-            }
 
             return stringBuilder.ToString();
         }

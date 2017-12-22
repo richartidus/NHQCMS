@@ -44,6 +44,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set sequence number on documents if not yet set.
             new SetSequenceNumberSeeder(context).Seed();
+
+            // Set information paper/presentation to allow all to create, if not yet set.
+            new UpdateDocumentTypeSeeder(context).Seed();
         }
     }
 }

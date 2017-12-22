@@ -10,6 +10,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     /// </summary>
     internal class NationMap : EntityTypeConfiguration<Nation>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NationMap"/> class.
+        /// </summary>
         public NationMap()
         {
             ToTable(nameof(Nation));

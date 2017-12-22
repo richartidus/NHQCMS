@@ -122,7 +122,6 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
             var json = new MeetingAttendeeJson(user);
 
             Assert.IsTrue(json.EmailAddress.Contains(user.Email));
-            Assert.IsTrue(json.EmailAddress.Contains(user.AdditionalEmail));
         }
 
         /// <summary>

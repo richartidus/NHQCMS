@@ -606,13 +606,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="classification">The classification for the comment sheet.</param>
         /// <param name="releasability">The releasability of the comment sheet.</param>
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <param name="createTemplate">Whether to create a template in SharePoint.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         public int RaiseCommentSheet(
             ChangeProposal changeProposal,
             User raisingUser,
             Classification classification,
             Releasability releasability,
-            ClientContext sharePointContext)
+            ClientContext sharePointContext,
+            bool createTemplate)
         {
             var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
 
@@ -623,7 +625,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 classification,
                 releasability,
                 sharePointContext,
-                DocumentRevisionContentTypeIds.CommentSheet);
+                DocumentRevisionContentTypeIds.CommentSheet,
+                createTemplate);
         }
 
         /// <summary>
@@ -636,6 +639,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="releasability">The releasability of the comment sheet.</param>
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
         /// <param name="contentTypeId">The SharePoint content type for a comment sheet.</param>
+        /// <param name="createTemplate">Whether to create a template in SharePoint.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         private int GenerateNewCommentSheet(
             CapabilityTeamDocumentType commentSheetType,
@@ -644,7 +648,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             Classification classification,
             Releasability releasability,
             ClientContext sharePointContext,
-            string contentTypeId)
+            string contentTypeId,
+            bool createTemplate)
         {
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(),
@@ -656,21 +661,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ChangeProposal>().Save(changeProposal);
             var commentSheet = commentSheetRevision.Document;
 
-            var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision, _imsHeaderLogoService);
+            if (createTemplate)
+            {
+                var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision, _imsHeaderLogoService);
 
-            GetRepository<ChangeProposal>().Save(changeProposal);
+                GetRepository<ChangeProposal>().Save(changeProposal);
 
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                commentSheetRevision,
-                documentCreator.GenerateStream(),
-                GetRepository<FileType>().GetDocx(),
-                raisingUser,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(commentSheetRevision);
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
+                    commentSheetRevision,
+                    documentCreator.GenerateStream(),
+                    GetRepository<FileType>().GetDocx(),
+                    raisingUser,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(commentSheetRevision);
 
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(commentSheetRevision, raisingUser);
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(commentSheetRevision, raisingUser);
+            }
 
             return commentSheet.Id;
         }
@@ -684,13 +692,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="classification">The classification for the comment sheet.</param>
         /// <param name="releasability">The releasability of the comment sheet.</param>
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
+        /// <param name="createTemplate">Whether to create a template in SharePoint.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         public int RaiseMultiLinkCommentSheet(
             ChangeProposalGroupBase multiGroupBase,
             User raisingUser,
             Classification classification,
             Releasability releasability,
-            ClientContext sharePointContext)
+            ClientContext sharePointContext,
+            bool createTemplate)
         {
             var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
 
@@ -701,7 +711,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 classification,
                 releasability,
                 sharePointContext,
-                DocumentRevisionContentTypeIds.CommentSheet);
+                DocumentRevisionContentTypeIds.CommentSheet,
+                createTemplate);
         }
 
         /// <summary>
@@ -715,6 +726,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="releasability">The releasability of the comment sheet.</param>
         /// <param name="sharePointContext">Context to use when working with SharePoint.</param>
         /// <param name="contentTypeId">The SharePoint content type for a comment sheet.</param>
+        /// <param name="createTemplate">Whether to create a template in SharePoint.</param>
         /// <returns>ID of the comment sheet the comment sheet revision belongs to.</returns>
         private int GenerateNewMultiLinkCommentSheet(
             CapabilityTeamDocumentType commentSheetType,
@@ -723,7 +735,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             Classification classification,
             Releasability releasability,
             ClientContext sharePointContext,
-            string contentTypeId)
+            string contentTypeId,
+            bool createTemplate)
         {
             var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
                 raisingUser.GetParticipatingEntity(),
@@ -735,21 +748,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
             var commentSheet = commentSheetRevision.Document;
 
-            var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision, _imsHeaderLogoService);
+            if (createTemplate)
+            {
+                var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision, _imsHeaderLogoService);
 
-            GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
+                GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                commentSheetRevision,
-                documentCreator.GenerateStream(),
-                GetRepository<FileType>().GetDocx(),
-                raisingUser,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(commentSheetRevision);
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
+                    commentSheetRevision,
+                    documentCreator.GenerateStream(),
+                    GetRepository<FileType>().GetDocx(),
+                    raisingUser,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(commentSheetRevision);
 
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(commentSheetRevision, raisingUser);
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(commentSheetRevision, raisingUser);
+            }
 
             return commentSheet.Id;
         }

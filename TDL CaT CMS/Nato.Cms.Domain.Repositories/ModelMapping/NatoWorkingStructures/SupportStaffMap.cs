@@ -8,6 +8,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     /// </summary>
     public class SupportStaffMap : EntityTypeConfiguration<SupportStaff>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SupportStaffMap"/> class.
+        /// </summary>
         public SupportStaffMap()
         {
             ToTable(nameof(SupportStaff));

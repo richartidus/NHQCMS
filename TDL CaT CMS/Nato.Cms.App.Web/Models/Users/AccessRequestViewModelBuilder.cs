@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
@@ -33,6 +33,11 @@ namespace Nato.Cms.App.Web.Models.Users
         private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
+        /// Service to use when working with <see cref="MultinationalOrganisationService"/> entities.
+        /// </summary>
+        private readonly MultinationalOrganisationService _multinationalOrganisationService;
+
+        /// <summary>
         /// View model being populated.
         /// </summary>
         private AccessRequestViewModel _viewModel;
@@ -44,18 +49,14 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         public AccessRequestViewModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork));
-            }
-
             if (sharePointWebService == null)
             {
                 throw new ArgumentNullException(nameof(sharePointWebService));
             }
 
-            _unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
             _supportStaffService = new SupportStaffService(_unitOfWork, sharePointWebService);
+            _multinationalOrganisationService = new MultinationalOrganisationService(_unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -109,6 +110,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.SupportStaffs = GetSupportStaffSelectList();
             _viewModel.MilitaryServices = GetMilitaryServiceSelectList();
             _viewModel.Nationalities = GetNationalitiesList();
+            _viewModel.MultinationalOrganisations = GetMultinationalOrganisations();
         }
 
         /// <summary>
@@ -254,6 +256,18 @@ namespace Nato.Cms.App.Web.Models.Users
                     DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
                 })
                 .OrderBy(nation => nation.Text);
+        }
+
+        /// <summary>
+        /// Get a list for the <see cref="MultinationalOrganisation"/> field.
+        /// </summary>
+        /// <returns>A list for the <see cref="MultinationalOrganisation"/> field.</returns>
+        private SelectList GetMultinationalOrganisations()
+        {
+            return new SelectList(
+                _multinationalOrganisationService.GetAll(),
+                nameof(MultinationalOrganisation.Id),
+                nameof(MultinationalOrganisation.Name));
         }
     }
 }

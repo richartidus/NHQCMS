@@ -196,18 +196,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         /// </summary>
         /// <param name="user">The <see cref="User"/> to use.</param>
         /// <returns>The populated Email paragraphs.</returns>
-        private List<Paragraph> GenerateEmailAddress(User user)
+        private Paragraph GenerateEmailAddress(User user)
         {
-            var paragraphs = new List<Paragraph>();
-
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.Email, StandardDocumentStyleInformation.TableCellBoldStyleId));
-
-            if (string.IsNullOrWhiteSpace(user.AdditionalEmail) == false)
-            {
-                paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.AdditionalEmail));
-            }
-
-            return paragraphs;
+            return WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.Email, StandardDocumentStyleInformation.TableCellBoldStyleId);
         }
 
         /// <summary>
