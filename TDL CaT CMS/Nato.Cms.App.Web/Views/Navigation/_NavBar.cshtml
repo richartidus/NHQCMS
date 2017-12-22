@@ -125,9 +125,8 @@
          }
         progressbar.progressbar( 'value', val + 2 );
  
-        if ( val < 99 ) 
-        {
-            setTimeout( progress, 80 );
+        if ( val < 99 ) {
+            setTimeout( progress, 10 * (val+1) );
         }
     }
     
@@ -143,6 +142,6 @@
         setTimeout( function()
         {
             progressbar.hide();
-        },200);
+        },750);
     });
 </script>
