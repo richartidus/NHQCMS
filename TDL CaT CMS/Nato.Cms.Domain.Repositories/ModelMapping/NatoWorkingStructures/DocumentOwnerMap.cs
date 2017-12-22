@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     internal class DocumentOwnerMap : EntityTypeConfiguration<DocumentOwner>
     {
         /// <summary>
-        /// Nato Entity mapping for EF
+        /// Initializes a new instance of the <see cref="DocumentOwnerMap"/> class.
         /// </summary>
         public DocumentOwnerMap()
         {

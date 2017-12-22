@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -65,6 +64,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     break;
                 case Statuses.NATO:
                     allowedRoles = GetNatoRoles();
+                    break;
+                case Statuses.MultinationalOrganisation:
+                    allowedRoles = AccessRequestMultinationalOrganisationWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
                     break;
                 case null:
                     break;
