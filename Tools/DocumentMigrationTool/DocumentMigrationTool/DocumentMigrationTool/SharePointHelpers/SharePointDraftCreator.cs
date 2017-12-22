@@ -84,7 +84,7 @@ namespace DocumentMigrationTool.SharePointHelpers
             }
             else
             {
-                fileName = string.Format("{0}.{1}", revision.DocumentNumberForRevision, fileType.Extension);
+                fileName = string.Format("{0}.{1}", revision.DocumentName, fileType.Extension);
             }
 
             var sharePointFile = StoreFileInList(draftsList, fileName, editableStream);
