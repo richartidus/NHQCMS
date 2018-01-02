@@ -27,5 +27,5 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 // These values should be manually updated when a feature is changed using the format 'Major.Minor.Patch.0'.
 // Note: .0 in AssemblyInformationalVersion is updated via the SetBuildNumber MSBuild task.
-[assembly: AssemblyVersion("1.0.6.0")]
-[assembly: AssemblyInformationalVersion("1.0.6.0")]
+[assembly: AssemblyVersion("1.0.7.0")]
+[assembly: AssemblyInformationalVersion("1.0.7.0")]
