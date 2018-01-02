@@ -85,15 +85,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                     $"{nameof(SetViewModel)} not called or set to null.",
                     nameof(SetViewModel));
             }
-
-            // Ensure at least one actionee has been selected.
-            if (_viewModel.Actionees.IncludeAllActionees == false
-                && _viewModel.Actionees.ExplicitlyIncludedActionees.Items.Any(actionee => actionee.Checked) == false)
-            {
-                throw new ModelInvalidException(
-                    nameof(_viewModel.Actionees),
-                    "At least one actionee must be included.");
-            }
         }
 
         /// <summary>
