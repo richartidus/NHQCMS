@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             {
                 throw new ModelInvalidException(
                     nameof(_viewModel.Actionees),
-                    "At lease one actionee must be included.");
+                    "At least one actionee must be included.");
             }
         }
 
