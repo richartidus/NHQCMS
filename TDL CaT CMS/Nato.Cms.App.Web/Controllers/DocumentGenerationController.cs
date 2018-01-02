@@ -373,12 +373,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
-                var edition = default(ConfigurationItemEdition);
-
-                if (model.ConfigurationItemEditionId != null)
-                {
-                    edition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId.Value);
-                }
+                var edition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId);
 
                 var currentMeeting = configurationItem.Group.CurrentMeeting;
                 var existingMultiLink = default(MultiDocumentGroup);

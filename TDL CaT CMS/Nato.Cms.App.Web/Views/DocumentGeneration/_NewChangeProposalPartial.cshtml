@@ -55,7 +55,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.ConfigurationItemEditionId, new { @class = "col-sm-3 control-label" })
         <div class="col-sm-9">
-            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control", @disabled = "disabled" })
+            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
         </div>
     </div>
