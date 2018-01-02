@@ -26,9 +26,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         /// <param name="modelErrors">Dictionary to add model errors to.</param>
         protected override void Validate(RecordActionItem entity, Dictionary<string, string> modelErrors)
         {
-            // Ensure that at least one actionee is included, either via IncludeAllActionees or an explicit inclusion.
+            // Ensure that at least one actionee is included, either via IncludeAllActionees, an explicit inclusion or a self exemption.
             if (entity.IncludeAllActionees == false
-                && entity.ExplicitlyIncludedActionees.Any() == false)
+                && entity.ExplicitlyIncludedActionees.Any() == false
+                && entity.SelfExemptedActionees.Any() == false)
             {
                 modelErrors.Add(string.Empty, "At least one actionee must be included.");
             }
