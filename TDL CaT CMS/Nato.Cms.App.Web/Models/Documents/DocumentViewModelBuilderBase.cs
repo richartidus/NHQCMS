@@ -143,6 +143,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var draftViewModel = new DocumentsDraftViewModel
             {
                 DocumentId = Document.Id,
+                RevisionId = draftRevision.Id,
                 RevisionStatus = draftRevision.Status,
                 UserCanStartCollaborationOnDocument = Document.CanStartCollaborationOnDocument(User),
                 UserHasPermissionToStartOrCancelCollaborationOnDocument =
