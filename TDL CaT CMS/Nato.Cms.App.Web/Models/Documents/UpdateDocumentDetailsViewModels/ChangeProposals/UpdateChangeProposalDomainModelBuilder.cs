@@ -2,6 +2,7 @@
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
@@ -63,9 +64,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 }
 
                 constructedChangeProposal.Title = _changeProposalViewModel.Title;
-                constructedChangeProposal.TargetEdition = UnitOfWork
-                    .GetRepository<ConfigurationItemEdition>()
-                    .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value);
+                constructedChangeProposal.TargetEdition = GetConfigurationItemEdition();
                 constructedChangeProposal.NationalCode = _changeProposalViewModel.NationalCode;
             }
 
@@ -114,6 +113,23 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber, changeProposalNumber);
 
             return existingChangeProposal;
+        }
+
+        /// <summary>
+        /// Retrieve the selected <see cref="ConfigurationItemEdition"/> for the <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <returns>The selected <see cref="ConfigurationItemEdition"/>.</returns>
+        private ConfigurationItemEdition GetConfigurationItemEdition()
+        {
+            // Configuration item edition is required if updating the first revision of a proposal.
+            if (_changeProposalViewModel.ConfigurationItemEditionId.HasValue == false)
+            {
+                throw new ModelInvalidException(nameof(_changeProposalViewModel.ConfigurationItemEditionId), "Configuration Item Edition is required.");
+            }
+
+            return UnitOfWork
+                .GetRepository<ConfigurationItemEdition>()
+                .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value);
         }
     }
 }
