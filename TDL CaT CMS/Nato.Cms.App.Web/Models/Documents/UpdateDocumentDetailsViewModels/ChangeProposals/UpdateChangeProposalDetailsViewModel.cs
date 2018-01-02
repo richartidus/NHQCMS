@@ -45,6 +45,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Gets or sets the Id of the <see cref="ConfigurationItemEdition"/> that has been selected.
         /// </summary>
+        /// <remarks>This field is now required, but nullable because some existing documents in system do not have a CI edition.</remarks>
+        [Required]
         [DisplayName("Configuration Item Edition")]
         public int? ConfigurationItemEditionId { get; set; }
 

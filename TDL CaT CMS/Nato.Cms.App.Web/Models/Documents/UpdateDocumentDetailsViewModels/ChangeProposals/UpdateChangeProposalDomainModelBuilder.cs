@@ -63,7 +63,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 }
 
                 constructedChangeProposal.Title = _changeProposalViewModel.Title;
-                constructedChangeProposal.TargetEdition = GetConfigurationItemEdition(constructedChangeProposal);
+                constructedChangeProposal.TargetEdition = UnitOfWork
+                    .GetRepository<ConfigurationItemEdition>()
+                    .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value);
                 constructedChangeProposal.NationalCode = _changeProposalViewModel.NationalCode;
             }
 
@@ -112,25 +114,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             existingChangeProposal.ChangeConfigurationItem(configurationItem, changeProposalLongNumber, changeProposalNumber);
 
             return existingChangeProposal;
-        }
-
-        /// <summary>
-        /// Retrieve the selected <see cref="ConfigurationItemEdition"/> for the <see cref="ChangeProposal"/>.
-        /// </summary>
-        /// <param name="changeProposal"><see cref="ChangeProposal"/> to retrieve <see cref="ConfigurationItemEdition"/> for.</param>
-        /// <returns>The selected <see cref="ConfigurationItemEdition"/>.</returns>
-        private ConfigurationItemEdition GetConfigurationItemEdition(ChangeProposal changeProposal)
-        {
-            var editionSelected = _changeProposalViewModel.ConfigurationItemEditionId.HasValue;
-
-            // Required by EF to access the value, otherwise lazy-loading does not assign null values.
-            var editionToUpdate = changeProposal.TargetEdition;
-            editionToUpdate = editionSelected
-                ? UnitOfWork.GetRepository<ConfigurationItemEdition>()
-                    .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value)
-                : null;
-
-            return editionToUpdate;
         }
     }
 }
