@@ -61,31 +61,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         }
 
         /// <summary>
-        /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> throws if no actionees have been
-        /// selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_NoActionees_Throws()
-        {
-            var viewModel = GetValidViewModel();
-            viewModel.Actionees.IncludeAllActionees = false;
-            viewModel.Actionees.ExplicitlyIncludedActionees = new ActioneeListViewModel();
-
-            var builder = GetBuilderWithMocks();
-            builder.SetViewModel(viewModel);
-
-            try
-            {
-                builder.Build();
-                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
-            }
-            catch (ModelInvalidException exception)
-            {
-                CollectionAssert.Contains(exception.ModelErrors.Keys, nameof(NewRecordActionItemViewModel.Actionees));
-            }
-        }
-
-        /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets standard properties on
         /// <see cref="RecordActionItem"/>.
         /// </summary>
