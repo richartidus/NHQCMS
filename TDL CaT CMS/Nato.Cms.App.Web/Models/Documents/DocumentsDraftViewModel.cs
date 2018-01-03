@@ -29,6 +29,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         public int RevisionId { get; set; }
 
         /// <summary>
+        /// Gets or sets the document number for the draft <see cref="Revision"/>.
+        /// </summary>
+        public string DocumentNumber { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the draft has an electronic copy stored within SharePoint.
         /// Used to show an alert informing users to check in an initial draft if one doesn't exist.
         /// </summary>
