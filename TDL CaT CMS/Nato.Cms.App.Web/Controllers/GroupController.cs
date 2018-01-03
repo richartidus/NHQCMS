@@ -371,6 +371,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
 
+            viewModel.CollaborationsViewModel = GetCollaborationViewModel(group.Id);
             return View("Index", viewModel);
         }
 
@@ -976,6 +977,28 @@ namespace Nato.Cms.App.Web.Controllers
 
             ViewBag.GroupName = GetRepository<Group>().Get(groupId).Name;
             return accounts.Select(account => new ParticipantsUserViewModel(account));
+        }
+        
+        /// <summary>
+        /// Generate the Collaborations View Model
+        /// </summary>
+        /// <returns>View Model containing the documents as an originator and a collaborator</returns>
+        private MyCollaborationViewModel GetCollaborationViewModel(int groupId)
+        {
+            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email)&& dc.Revision.Document.Group.Id == groupId)
+                .ToList();
+
+            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email && c.Revision.Document.Group.Id == groupId)
+                .ToList();
+
+            return new MyCollaborationViewModel
+            {
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
+                UsersEmail = GetCurrentUser().Email
+            };
         }
     }
 }
