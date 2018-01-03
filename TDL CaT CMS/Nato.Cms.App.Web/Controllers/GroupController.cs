@@ -370,8 +370,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
-
             viewModel.CollaborationsViewModel = GetCollaborationViewModel(group.Id);
+
             return View("Index", viewModel);
         }
 
