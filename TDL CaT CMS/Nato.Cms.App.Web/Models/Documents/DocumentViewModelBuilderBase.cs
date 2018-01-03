@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Domain.Models;

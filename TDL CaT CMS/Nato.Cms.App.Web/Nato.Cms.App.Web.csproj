@@ -434,7 +434,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModel.cs" />
-    <Compile Include="Models\CollaborationHistoryViewModel.cs" />
+    <Compile Include="Models\Collaborations\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\ActionItemStatusList\ActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModelBuilder.cs" />

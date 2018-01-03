@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Domain.Models;
 

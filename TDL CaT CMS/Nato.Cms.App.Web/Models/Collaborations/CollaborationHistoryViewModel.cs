@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// Represents a history of the <see cref="DocumentCollaboration"/>s for a <see cref="Document"/>
