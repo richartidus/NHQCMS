@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -236,9 +237,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CollaborationHistory(int id)
         {
             var view = default(ActionResult);
-            if (UserCanViewCollaborationHistory(id))
+
+            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            if (collaboration.UserCanViewCollaborationHistory(GetCurrentUser()))
             {
-                var collaboration = GetRepository<DocumentCollaboration>().Get(id);
                 view = View("CollaborationHistory", collaboration);
             }
             else
@@ -491,62 +493,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out the current user.
             return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether the current user can view the history of a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="id">Id of the <see cref="DocumentCollaboration"/>.</param>
-        /// <returns>Boolean value as to whether the current user can view the history of a <see cref="DocumentCollaboration"/>.</returns>
-        private bool UserCanViewCollaborationHistory(int id)
-        {
-            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
-
-            return UserIsInCollaborationGroup(collaboration) || UserIsPartOfCollaboration(collaboration);
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether the current <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="collaboration">Collaboration to determine whether the current user is in the <see cref="DocumentCollaboration"/>'s group.</param>
-        /// <returns>
-        /// Boolean value as to whether the current <see cref="User"/> is included within the <see cref="DocumentCollaboration"/>'s group.
-        /// </returns>
-        /// <remarks>
-        /// If the document is an <see cref="ImsDocument"/>, then a check is performed to see if the user is a member of a NATO Support Staff.
-        /// </remarks>
-        private bool UserIsInCollaborationGroup(DocumentCollaboration collaboration)
-        {
-            var isInCollaborationGroup = false;
-            if (collaboration.Revision.Document is ImsDocument)
-            {
-                isInCollaborationGroup = GetCurrentUser().IsNatoSupportStaff();
-            }
-            else if (collaboration.Revision.Document is GeneralDocument)
-            {
-                var document = collaboration.Revision.Document as GeneralDocument;
-                var group = document.Group;
-                isInCollaborationGroup = GetCurrentUser().GetActiveGroups().Contains(group);
-            }
-            else if (collaboration.Revision.Document is CapabilityTeamDocument)
-            {
-                var group = collaboration.Revision.Meeting.Group;
-                isInCollaborationGroup = GetCurrentUser().GetActiveGroups().Contains(group);
-            }
-
-            return isInCollaborationGroup;
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether the current <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="collaboration">Collaboration to determine whether the current <see cref="User"/> is part of.</param>
-        /// <returns>Boolean value as to whether the current <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.</returns>
-        private bool UserIsPartOfCollaboration(DocumentCollaboration collaboration)
-        {
-            var currentUserId = GetCurrentUser().Id;
-            return collaboration.Collaborators.Any(collaborator => collaborator.User.Id == currentUserId)
-                || collaboration.OriginatorUser.Id == currentUserId;
         }
 
         /// <summary>
