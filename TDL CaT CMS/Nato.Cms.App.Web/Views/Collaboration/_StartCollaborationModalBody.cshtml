@@ -98,45 +98,62 @@
             }).done(_userSearchSuccess);
         };
         $("#search").autocomplete(
-        {
-            minLength: 1,
-            delay: 200,
-            source: _autoCompleteRetrieveAction,
-            select: function(event, ui) {
-                event.preventDefault();
-                $("#search").val(ui.item.label);
-                $("#search").data("collaborator", ui.item.value);
-            },
-            focus: function(event, ui) {
-                event.preventDefault();
-                $("#search").val(ui.item.label);
-                $("#search").data("collaborator", ui.item.value);
-            }
-        });
+            {
+                minLength: 1,
+                delay: 200,
+                source: _autoCompleteRetrieveAction,
+                select: function(event, ui) {
+                    event.preventDefault();
+                    $("#search").val(ui.item.label);
+                    $("#search").data("collaborator", ui.item.value);
+                },
+                focus: function(event, ui) {
+                    event.preventDefault();
+                    $("#search").val(ui.item.label);
+                    $("#search").data("collaborator", ui.item.value);
+                }
+            });
     }
 
     function SetUpAddCollaboratorButton() {
         ///<summary>Sets up the handler for the add collaborator button click event</summary>
         $("#addCollaborator").click(function() {
-            $.ajax({
-                method: "POST",
-                contentType: "application/json",
-                url: '@Url.Action("GetCollaboratorRow", "Collaboration")',
-                data: JSON.stringify({
-                    userId: $("#search").data("collaborator"),
-                    collaborationRight: $("#collaborationRight").val()
-                })
+            var name = $("#search").val().trim();
+            if (isValidCollaborator(name)) {
+                $.ajax({
+                    method: "POST",
+                    contentType: "application/json",
+                    url: '@Url.Action("GetCollaboratorRow", "Collaboration")',
+                    data: JSON.stringify({
+                        userId: $("#search").data("collaborator"),
+                        collaborationRight: $("#collaborationRight").val()
+                    })
+                }).done(function(html) {
+                    $("#collaboratorList").append(html);
+                    $("#search").val("");
+                    $("#search").data("collaborator", "");
+                });
             }
-            ).done(function(html) {
-                $("#collaboratorList").append(html);
-                $("#search").val("");
-                $("#search").data("collaborator", "");
-            }
-            );
         });
-
-
     }
 
+    function isValidCollaborator(name) {
+        ///<summary>Checks if the collaborator is valid.</summary>
+        var valid = name !== "";
+        
+//        Check if the collaborator already exists.
+        var found = false;
+        $(".collaboratorRow").each(function(index, value) {
+            if(found === false){
+                $.each(value,function(i, element) {
+                    if(element){
+                        found = element.toString().indexOf(name) !== -1;
+                    }
+                    return !found;
+                });
+            }
+        });
+        return !found && valid;
+    }
 
 </script>
