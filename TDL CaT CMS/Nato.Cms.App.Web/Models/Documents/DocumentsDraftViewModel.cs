@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets or sets the history of <see cref="DocumentCollaboration"/>s.
         /// </summary>
-        public CollaborationHistoryViewModel CollaborationHistory { get; set; }
+        public CollaborationHistoryModalViewModel CollaborationHistory { get; set; }
 
         /// <summary>
         /// Gets or sets an enum of flags to work out which draft buttons to display.

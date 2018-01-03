@@ -224,7 +224,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult CollaborationHistoryModal(int id)
         {
             var revision = GetRepository<Revision>().Get(id);
-            return PartialView("_CollaborationHistoryModal", new CollaborationHistoryViewModel(revision.Collaborations));
+            return PartialView("_CollaborationHistoryModal", new CollaborationHistoryModalViewModel(revision.Collaborations));
         }
 
         /// <summary>

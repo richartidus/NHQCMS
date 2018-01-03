@@ -529,7 +529,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
-            draftViewModel.CollaborationHistory = new CollaborationHistoryViewModel(previousCollaborations);
+            draftViewModel.CollaborationHistory = new CollaborationHistoryModalViewModel(previousCollaborations);
         }
 
         private void AddUserInformationToViewModel()

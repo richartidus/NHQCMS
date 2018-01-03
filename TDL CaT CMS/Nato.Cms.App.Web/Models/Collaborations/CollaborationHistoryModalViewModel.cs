@@ -6,13 +6,13 @@ namespace Nato.Cms.App.Web.Models.Collaborations
     /// <summary>
     /// Represents a history of the <see cref="DocumentCollaboration"/>s for a <see cref="Document"/>
     /// </summary>
-    public class CollaborationHistoryViewModel
+    public class CollaborationHistoryModalViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CollaborationHistoryViewModel"/> class.
+        /// Initializes a new instance of the <see cref="CollaborationHistoryModalViewModel"/> class.
         /// </summary>
         /// <param name="collaborations">Collaborations to construct view model with.</param>
-        public CollaborationHistoryViewModel(IEnumerable<DocumentCollaboration> collaborations)
+        public CollaborationHistoryModalViewModel(IEnumerable<DocumentCollaboration> collaborations)
         {
             Collaborations = collaborations;
         }
