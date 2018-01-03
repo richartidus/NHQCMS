@@ -30,7 +30,7 @@
                             {
                                 <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = revision.Id, original = true }))</small>
                             }
-                            @if (revision.CollaborationHistory.Collaborations.Any())
+                            @if (revision.ShowCollaborationHistoryButton)
                             {
                                 @Ajax.ModalLink(
                                     "Collaboration History",

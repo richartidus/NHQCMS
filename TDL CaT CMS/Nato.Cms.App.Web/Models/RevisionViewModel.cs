@@ -30,7 +30,6 @@ namespace Nato.Cms.App.Web.Models
             DocumentNumberForRevision = revision.DocumentName;
             DraftCheckedOut = checkedOutTo;
             HasPublishedOriginalFile = revision.PublishedOriginalFile != null;
-            CollaborationHistory = new CollaborationHistoryViewModel(revision.Collaborations);
         }
 
         /// <summary>
@@ -94,9 +93,13 @@ namespace Nato.Cms.App.Web.Models
         public RevisionStatus Status { get; }
 
         /// <summary>
-        /// Gets or sets collaborations that have occurred against the revision.
+        /// Gets or sets a value indicating whether to show the Collaboration History button.
         /// </summary>
-        public CollaborationHistoryViewModel CollaborationHistory { get; set; }
+        /// <remarks>
+        /// The button is shown depending on if the revision had any collaborations and if
+        /// the viewing user has access to the history.
+        /// </remarks>
+        public bool ShowCollaborationHistoryButton { get; set; }
 
         /// <summary>
         /// Retrieve the <see cref="Meeting"/> number for the <see cref="Revision"/>.
