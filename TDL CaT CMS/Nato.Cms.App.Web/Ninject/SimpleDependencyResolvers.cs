@@ -31,6 +31,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IMissingFileService>().To<MissingFileService>();
             Bind<INotificationService>().To<NotificationService>();
             Bind<IUserService>().To<UserService>();
+            Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
         }
     }
 }

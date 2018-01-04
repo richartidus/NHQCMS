@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for working with <see cref="DocumentCollaboration"/> entities.
         /// </summary>
-        private readonly DocumentCollaborationService _documentCollaborationService;
+        private readonly IDocumentCollaborationService _documentCollaborationService;
 
         /// <summary>
         /// Service for working with <see cref="SupportStaff"/> entities.
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
             IUrlService urlService,
             IMailHandler mailHandler,
             ISharePointWebService sharePointWebService,
-            DocumentCollaborationService documentCollaborationService)
+            IDocumentCollaborationService documentCollaborationService)
             : base(logger, unitOfWork)
         {
             _documentCollaborationService = documentCollaborationService ?? throw new ArgumentNullException(nameof(documentCollaborationService));

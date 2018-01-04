@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <summary>
     /// DocumentCollaborationService provides access to collect DocumentCollaborations.
     /// </summary>
-    public class DocumentCollaborationService : BaseDbEntityService<DocumentCollaboration>
+    public class DocumentCollaborationService : BaseDbEntityService<DocumentCollaboration>, IDocumentCollaborationService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
