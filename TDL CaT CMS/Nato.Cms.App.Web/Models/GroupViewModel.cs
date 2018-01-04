@@ -11,8 +11,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class GroupViewModel
     {
-        public MyCollaborationViewModel CollaborationsViewModel { get; set; }
-        
         /// <summary>
         /// Gets or sets Database Id for the Group
         /// </summary>
