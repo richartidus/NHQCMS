@@ -995,7 +995,7 @@ namespace Nato.Cms.App.Web.Controllers
         private MyCollaborationViewModel GetCollaborationViewModel(int groupId)
         {
             var user = GetCurrentUser();
-            Group group = _groupService.Get(groupId);
+            var group = _groupService.Get(groupId);
 
             var documentsAsCollaborator = _documentCollaborationService.GetActiveForUserAsCollaboratorGroup(user, group).ToList();
             var documentsAsOriginator = _documentCollaborationService.GetActiveForUserAsOriginatorGroup(user, group).ToList();
