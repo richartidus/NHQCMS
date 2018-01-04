@@ -5,17 +5,25 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     public class HomeController : CmsController
     {
+        /// <summary>
+        /// Service for working with <see cref="DocumentCollaboration"/> entities.
+        /// </summary>
+        private readonly DocumentCollaborationService _documentCollaborationService;
+
         public HomeController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            DocumentCollaborationService documentCollaborationService)
             : base(logger, unitOfWork)
         {
+            _documentCollaborationService = documentCollaborationService ?? throw new System.ArgumentNullException(nameof(documentCollaborationService));
         }
 
         [HttpGet]
@@ -138,13 +146,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View Model containing the documents as an originator and a collaborator</returns>
         private MyCollaborationViewModel GetCollaborationViewModel()
         {
-            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
-                .ToList();
-
-            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
-                .ToList();
+            var user = GetCurrentUser();
+            var documentsAsCollaborator = _documentCollaborationService.GetActiveForUserAsCollaborator(user).ToList();
+            var documentsAsOriginator = _documentCollaborationService.GetActiveForUserAsOriginator(user).ToList();
 
             return new MyCollaborationViewModel
             {
