@@ -21,7 +21,8 @@ using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
-    /// <inheritdoc />
+    /// <inheritdoc> <see cref="T:Nato.Cms.Domain.Models.Tests.DocumentsServiceBase"/> 
+    /// </inheritdoc>
     /// <summary>
     /// Unit tests for <see cref="T:Nato.Cms.App.Web.Controllers.CollaborationController" />.
     /// </summary>
