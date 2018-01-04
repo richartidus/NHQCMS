@@ -98,21 +98,21 @@
             }).done(_userSearchSuccess);
         };
         $("#search").autocomplete(
-            {
-                minLength: 1,
-                delay: 200,
-                source: _autoCompleteRetrieveAction,
-                select: function(event, ui) {
-                    event.preventDefault();
-                    $("#search").val(ui.item.label);
-                    $("#search").data("collaborator", ui.item.value);
-                },
-                focus: function(event, ui) {
-                    event.preventDefault();
-                    $("#search").val(ui.item.label);
-                    $("#search").data("collaborator", ui.item.value);
-                }
-            });
+        {
+            minLength: 1,
+            delay: 200,
+            source: _autoCompleteRetrieveAction,
+            select: function(event, ui) {
+                event.preventDefault();
+                $("#search").val(ui.item.label);
+                $("#search").data("collaborator", ui.item.value);
+            },
+            focus: function(event, ui) {
+                event.preventDefault();
+                $("#search").val(ui.item.label);
+                $("#search").data("collaborator", ui.item.value);
+            }
+        });
     }
 
     function SetUpAddCollaboratorButton() {
@@ -138,14 +138,15 @@
     }
 
     function isValidCollaborator(name) {
-        ///<summary>Checks if the collaborator is valid.</summary>
+        /// <summary>Checks if the collaborator is valid.</summary>
+
         var valid = name !== "";
-        
-//        Check if the collaborator already exists.
+
+        // Check if the collaborator already exists.
         var found = false;
         $(".collaboratorRow").each(function(index, value) {
             if(found === false){
-                $.each(value,function(i, element) {
+                $.each(value, function(i, element) {
                     if(element){
                         found = element.toString().indexOf(name) !== -1;
                     }
