@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Web.Helpers;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
@@ -22,18 +21,22 @@ using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
+    /// <inheritdoc />
     /// <summary>
-    /// Unit tests for <see cref="CollaborationController"/>.
+    /// Unit tests for <see cref="T:Nato.Cms.App.Web.Controllers.CollaborationController" />.
     /// </summary>
     [TestClass]
     public class CollaborationControllerTests : DocumentsServiceBase
     {
-        private bool callback;
+        private bool _callback;
 
+        /// <summary>
+        /// TestInitialize
+        /// </summary>
         [TestInitialize]
         public void Initialize()
         {
-            callback = false;
+            _callback = false;
         }
 
         /// <summary>
@@ -46,7 +49,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             controller.Stop(It.IsAny<int>());
 
-            Assert.IsTrue(callback);
+            Assert.IsTrue(_callback);
         }
 
         /// <summary>
@@ -172,12 +175,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockedDocumentRepository = new Mock<GenericRepository<Document>>();
             mockedDocumentRepository.Setup(setup => setup.Get(It.IsAny<int>()))
                 .Returns(GetMockedDocument())
-                .Callback(() => callback = true);
+                .Callback(() => _callback = true);
 
             var mockContext = MockPermissionObjectsHelper.GetMockUnitOfWork();
             mockContext.RegisterMockRepository(repository);
             mockContext.RegisterMockRepository(mockedDocumentRepository.Object);
-            return GetCollaborationController(mockContext);
+            return GetCollaborationController(mockContext, new Mock<IUserService>());
         }
 
         /// <summary>
@@ -223,15 +226,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <param name="mockUserService">Optional <see cref="IUserService"/> to use in the controller.</param>
         /// <returns>Returns a mocked Collaboration Controller</returns>
         private CollaborationController GetCollaborationController(
-            Mock<UnitOfWork> mockContext,
-            Mock<IUserService> mockUserService = null)
+            IMock<UnitOfWork> mockContext,
+            IMock<IUserService> mockUserService)
         {
-            if (mockUserService == null)
-            {
-                // A mock user service has not been provided, use a default one.
-                mockUserService = new Mock<IUserService>();
-            }
-
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
