@@ -496,6 +496,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
 
         public void Dispose()
         {
+            GC.SuppressFinalize(this);
             _errorLogWriter?.Dispose();
         }
     }
