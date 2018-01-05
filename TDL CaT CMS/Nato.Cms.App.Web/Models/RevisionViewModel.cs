@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Models
 
             Id = revision.Id;
             RevisionNumber = revision.RevisionNumber;
+            DocumentNumber = revision.DocumentNumber;
             MeetingNumber = GetMeetingNumber(revision);
             ApprovedDate = revision.ApprovedDate;
             Status = revision.Status;
@@ -42,6 +43,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Revision Number")]
         public int RevisionNumber { get; }
+
+        /// <summary>
+        /// Gets the document number of the revision.
+        /// </summary>
+        public string DocumentNumber;
 
         /// <summary>
         /// Gets a value indicating whether the draft is checked out.
