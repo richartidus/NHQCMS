@@ -1,4 +1,6 @@
-﻿'use strict';
+﻿var CoreUserDetailsFormHandler, inputHelpers;
+
+'use strict';
 
 // =======================================
 // CONSTRUCTOR

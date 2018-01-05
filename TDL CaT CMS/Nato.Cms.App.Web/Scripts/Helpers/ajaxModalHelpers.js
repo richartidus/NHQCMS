@@ -1,4 +1,6 @@
-﻿'use strict';
+﻿var modalHelpers;
+
+'use strict';
 var ajaxModalHelpers = {
     // Helper methods for working with a modal loaded via AJAX. Used in conjunction with AjaxHelperExtensions.
 

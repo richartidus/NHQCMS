@@ -1,4 +1,6 @@
-﻿'use strict';
+﻿var AjaxPanel, ajaxHelpers;
+
+'use strict';
 function ReportEditor(editor) {
     /// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
     var _self = this;

@@ -1,4 +1,6 @@
-﻿"use strict";
+﻿var ajaxHelpers;
+
+"use strict";
 var modalHelpers = {
     //Helpers for working with Bootstrap Modals.
 
