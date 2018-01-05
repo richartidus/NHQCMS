@@ -1,4 +1,4 @@
-﻿var CoreUserDetailsFormHandler, inputHelpers;
+﻿var CoreUserDetailsFormHandler, inputHelpers, Enum;
 
 'use strict';
 
