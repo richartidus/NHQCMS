@@ -60,7 +60,7 @@ namespace Nato.Cms.Common.Mail
         /// </summary>
         public void Dispose()
         {
-            m_client?.Dispose();
+            m_client.Dispose();
         }
     }
 }
