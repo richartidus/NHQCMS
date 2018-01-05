@@ -54,5 +54,13 @@ namespace Nato.Cms.Common.Mail
 
             return mailMessage;
         }
+
+        /// <summary>
+        /// Cleans up client.
+        /// </summary>
+        public void Dispose()
+        {
+            m_client?.Dispose();
+        }
     }
 }

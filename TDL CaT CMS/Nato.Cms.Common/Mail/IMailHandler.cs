@@ -1,11 +1,12 @@
-﻿using System.Net.Mail;
+﻿using System;
+using System.Net.Mail;
 
 namespace Nato.Cms.Common.Mail
 {
     /// <summary>
     /// Interface that email handlers must implement.
     /// </summary>
-    public interface IMailHandler
+    public interface IMailHandler : IDisposable
     {
         /// <summary>
         /// Sends a mail message to its recipients.
