@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
@@ -34,6 +35,8 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -42,6 +45,7 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -90,6 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builder for exisiting <see cref="RecordActionItem"/>s.
         /// </summary>
         private readonly UpdateRecordActionItemDomainModelBuilder _updateRecordActionItemDomainModelBuilder;
+        private readonly SharePointDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ReportController"/> class.
@@ -97,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService, SharePointDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _recordService = new RecordService(unitOfWork);
@@ -108,6 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
             _recordActionItemService = new RecordActionItemService(unitOfWork);
             _newRecordActionItemDomainModelBuilder = new NewRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
             _updateRecordActionItemDomainModelBuilder = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
+            _documentRevisionService = documentRevisionService ?? throw new ArgumentNullException(nameof(documentRevisionService));
         }
 
         /// <summary>
@@ -929,6 +935,57 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Downloads a referenced document revision.
+        /// </summary>
+        /// <param name="id">Database ID of the <see cref="RecordReference"/> containing the revision to download.</param>
+        /// <returns>File stream of the requested revision document.</returns>
+        [HttpGet]
+        public ActionResult ViewReferencedRevision(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var reference = _recordReferenceService.Get(id);
+                var revision = reference.Revision;
+
+                var revisionFile = revision.PublishedFile;
+
+                // TODO: CHECK REFERENCE PERMISSION
+
+                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
+
+                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
+                {
+                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound($"View published - revision {id} could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn($"View published - could not open revision {id}. Releasability server error: {exception.Message}");
+
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
+            }
+            catch (RevisionFileNotFoundException exception)
+            {
+                Logger.Warn($"View published - could not open revision {id}. SharePoint server error: {exception.Message}");
+
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Electronic Copy Not Found",
+                    Message = "The electronic copy of the requested document could not be found."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Method responsible for actually saving the section header. Performs validation on the view model
         /// to ensure that the data is valid.
         /// </summary>
@@ -1049,6 +1106,21 @@ namespace Nato.Cms.App.Web.Controllers
                 Record = record
             };
             return sectionHeader;
+        }
+
+        /// <summary>
+        /// Gets an <see cref="ErrorAlertView"/> containing an error message for when a
+        /// <see cref="Domain.Models.User"/> is denied access to a document.
+        /// </summary>
+        /// <returns><see cref="ErrorAlertView"/> containing document access denied error message.</returns>
+        private ErrorAlertView GetDocumentAccessDeniedErrorView()
+        {
+            return new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You cannot access this document.",
+                Description = "Access has been restricted based on your account information."
+            };
         }
     }
 }
