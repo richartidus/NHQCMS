@@ -142,26 +142,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var result = logoHelper.SetViewModel(viewModel).ToString();
 
-            Guid guid;
-            Guid.TryParse(result, out guid);
+            Guid.TryParse(result, out var guid);
 
-            if (guid == null)
-            {
-                Assert.Fail("Was not a guid");
-            }
+            Assert.IsInstanceOfType(guid,typeof(Guid),"Was not a guid");
         }
 
         /// <summary>
         /// Get an image as a byte array
         /// </summary>
         /// <param name="size">width and height of the image</param>
+        /// <param name="format">Imageformat to use.</param>
         /// <returns>Returns an image</returns>
         private MemoryStream GetImageMemoryStream(int size, ImageFormat format)
         {
             var image = new Bitmap(size, size);
             var memoryStream = new MemoryStream();
             image.Save(memoryStream, format);
-
+            image.Dispose();
             return memoryStream;
         }
 
