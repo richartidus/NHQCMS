@@ -158,14 +158,19 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
         {
-            <a class="btn btn-default" id="collaborationHistory-button">Collaboration History</a>
+            @Ajax.ModalLink(
+                "Collaboration History",
+                $"{Model.DocumentNumber} Collaboration History",
+                "CollaborationHistoryModal",
+                "Collaboration",
+                new { id = Model.RevisionId },
+                new { @class = "btn btn-default" })
         }
 
     </div>
 </div>
 
 <div id="collaborationModal-Target"></div>
-@{ Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryModal.cshtml", Model.CollaborationHistory);}
 
 @Scripts.Render("~/bundles/downloadpromptjs")
 @Scripts.Render("~/bundles/DataTables-Basic")
@@ -186,10 +191,6 @@
             columnDefs: [
                 { "targets": "dt-no-sort", "orderable": false }
             ]
-        });
-
-        $("#collaborationHistory-button").click(function () {
-            $("#collaborationHistory-modal").modal();
         });
 
         $("#startCollaboration-button").click(function() {

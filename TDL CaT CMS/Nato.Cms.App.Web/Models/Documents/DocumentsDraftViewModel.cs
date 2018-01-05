@@ -24,6 +24,16 @@ namespace Nato.Cms.App.Web.Models.Documents
         public int DocumentId { get; set; }
 
         /// <summary>
+        /// Gets or sets the ID of the draft <see cref="Revision"/>.
+        /// </summary>
+        public int RevisionId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the document number for the draft <see cref="Revision"/>.
+        /// </summary>
+        public string DocumentNumber { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the draft has an electronic copy stored within SharePoint.
         /// Used to show an alert informing users to check in an initial draft if one doesn't exist.
         /// </summary>
@@ -68,11 +78,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets a list of collaborators for the document.
         /// </summary>
         public ICollection<CollaboratorViewModel> Collaborators { get; set; }
-
-        /// <summary>
-        /// Gets or sets the history of <see cref="DocumentCollaboration"/>s.
-        /// </summary>
-        public CollaborationHistoryViewModel CollaborationHistory { get; set; }
 
         /// <summary>
         /// Gets or sets an enum of flags to work out which draft buttons to display.
