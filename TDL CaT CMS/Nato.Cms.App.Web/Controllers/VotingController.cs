@@ -318,9 +318,9 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
-                    model = new VotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
+                    var errorViewModel = new VotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
 
-                    view = View("EditPeriod", model);
+                    view = View("EditPeriod", errorViewModel);
                 }
             }
 
@@ -359,8 +359,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                model = RemoveChangeProposalsWithNoVotes(model);
-                returnValue = View("ConfirmVotes", model);
+                var viewModel = RemoveChangeProposalsWithNoVotes(model);
+                returnValue = View("ConfirmVotes", viewModel);
             }
 
             return returnValue;

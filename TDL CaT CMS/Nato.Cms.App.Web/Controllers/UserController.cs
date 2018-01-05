@@ -618,12 +618,12 @@ namespace Nato.Cms.App.Web.Controllers
                         LogExceptionAndAddToModelStateError(exception);
 
                         var targetAccount = GetRepository<Account>().Get(model.AccountId);
-                        model = new AccountRejectionViewModel
+                        var errorViewModel = new AccountRejectionViewModel
                         {
                             Account = targetAccount,
                             AccountId = targetAccount.Id
                         };
-                        result = View("PendingReject", model);
+                        result = View("PendingReject", errorViewModel);
                     }
                 }
             }
@@ -660,8 +660,8 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
-                    model = GetModelWithPopulatedSelectLists(model);
-                    result = View("Update", model);
+                    var errorViewModel = GetModelWithPopulatedSelectLists(model);
+                    result = View("Update", errorViewModel);
                 }
             }
             else
@@ -833,8 +833,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View of the New page.</returns>
         protected override ActionResult PrepareNewView(UserDetailsViewModel model)
         {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            var viewModel = GetModelWithPopulatedSelectLists(model);
+            return View(viewModel);
         }
 
         /// <summary>

@@ -56,14 +56,14 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException("Name");
                 }
 
-                m_name = value;
+                m_name = trimValue;
             }
         }
 
@@ -79,20 +79,20 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (string.IsNullOrWhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(trimValue))
                 {
                     throw new ArgumentException("Abbreviation is required.");
                 }
 
-                if (value.Length > ABBREVIATION_MAX_LENGTH)
+                if (trimValue.Length > ABBREVIATION_MAX_LENGTH)
                 {
                     throw new ArgumentException(
-                        string.Format("Abbreviation cannot exceed {0} characters.", ABBREVIATION_MAX_LENGTH));
+                        $"Abbreviation cannot exceed {ABBREVIATION_MAX_LENGTH} characters.");
                 }
 
-                m_abbreviation = value;
+                m_abbreviation = trimValue;
             }
         }
 

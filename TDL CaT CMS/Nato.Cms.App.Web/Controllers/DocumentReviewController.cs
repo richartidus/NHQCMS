@@ -237,8 +237,8 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityException ex)
             {
                 Logger.Error(ex.Message);
-                viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                returnResult = View("EditReviewLines", viewModel);
+                var errorViewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                returnResult = View("EditReviewLines", errorViewModel);
             }
 
             return returnResult;
@@ -263,11 +263,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (defaultActiveReviewer == null)
             {
                 // Validation to guarantee at least two users are selected
-                viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                var validationViewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                 ModelState.AddModelError(
                     "No Reviewers",
                     "Please select an additional reviewer to allow review process.");
-                returnResult = View("ConfirmReviewLines", viewModel);
+                returnResult = View("ConfirmReviewLines", validationViewModel);
             }
             else
             {
@@ -289,8 +289,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     transaction.Rollback();
                     Logger.Error(ex.Message);
-                    viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
-                    returnResult = View("ConfirmReviewLines", viewModel);
+                    var errorViewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                    returnResult = View("ConfirmReviewLines", errorViewModel);
                 }
             }
 
