@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Delete_Null_Throws()
         {
-            var accountService = GetAccountService();
+            var accountService = GetAccountService(null, null);
 
             try
             {
@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             mockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
 
             var accountToDelete = AccountModels.GetValidAccount();
-            var accountService = GetAccountService(mockUnitOfWork.Object);
+            var accountService = GetAccountService(mockUnitOfWork.Object, null);
 
             accountService.Delete(accountToDelete);
 
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void DeleteWithNewHod_GivenNullHodAccount_ThrowsArgumentNullException()
         {
-            var service = GetAccountService();
+            var service = GetAccountService(null, null);
             try
             {
                 service.DeleteWithNewHod(AccountModels.GetValidAccount(), null);
@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void DeleteWithHod_GivenNullAccount_ThrowsArgumentNullException()
         {
-            var service = GetAccountService();
+            var service = GetAccountService(null, null);
             try
             {
                 service.DeleteWithNewHod(null, AccountModels.GetValidAccount());
@@ -145,8 +145,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void DeleteWithHod_GivenInvalidHodAccount_ThrowsModelInvalidException()
         {
-            var service = GetAccountService();
-            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var service = GetAccountService(null, null);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var userAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 2);
             try
             {
@@ -166,8 +166,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void DeleteWithHod_GivenAccounts_DeletesAccount()
         {
-            var service = GetAccountService();
-            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var service = GetAccountService(null, null);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
 
             service.DeleteWithNewHod(accountToDelete, userAccount);
@@ -182,7 +182,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void DeleteWithHod_GivenAccounts_SetsNewHod()
         {
-            var service = GetAccountService();
+            var service = GetAccountService(null, null);
             var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
             var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
 
@@ -201,7 +201,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void DeleteWithHod_GivenAccounts_NotifiesUserOfDelete()
         {
             var mockNotificationService = new Mock<INotificationService>();
-            var service = GetAccountService(null, mockNotificationService.Object);
+            var service = GetAccountService(null,mockNotificationService.Object);
             var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
             var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
 
@@ -225,8 +225,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void DeleteWithHod_GivenAccounts_NotifiesUserOfAccountRoleChange()
         {
             var mockNotificationService = new Mock<INotificationService>();
-            var service = GetAccountService(null, mockNotificationService.Object);
-            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var service = GetAccountService(null,mockNotificationService.Object);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
 
             service.DeleteWithNewHod(accountToDelete, userAccount);
@@ -248,12 +248,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenLastHod_ReturnsTrue()
         {
-            var accountService = GetAccountService();
+            var accountService = GetAccountService(null, null);
             var group = new Mock<Group>();
             var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
-                AccountModels.GetValidAccount(AccountRole.User, 1),
+                AccountModels.GetValidAccount(AccountRole.User),
                 account.Object
             };
 
@@ -270,12 +270,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenInactiveHod_ReturnsFalse()
         {
-            var accountService = GetAccountService();
+            var accountService = GetAccountService(null,null);
             var group = new Mock<Group>();
             var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
-                AccountModels.GetValidAccount(AccountRole.User, 1),
+                AccountModels.GetValidAccount(AccountRole.User),
                 account.Object
             };
 
@@ -292,12 +292,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void IsLastHodOfParticipatingEntity_GivenMultipleHods_ReturnsFalse()
         {
-            var accountService = GetAccountService();
+            var accountService = GetAccountService(null,null);
             var group = new Mock<Group>();
             var account = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation, 2);
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
-                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1),
+                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation),
                 account.Object
             };
 
@@ -314,8 +314,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         /// <param name="notificationService">Notification service to pass to the service. Null to use a mock.</param>
         /// <returns>Created service.</returns>
         private AccountService GetAccountService(
-            UnitOfWork unitOfWork = null,
-            INotificationService notificationService = null)
+            UnitOfWork unitOfWork,
+            INotificationService notificationService)
         {
             // If a unit of work has not been provided, use a populated mock one.
             if (unitOfWork == null)

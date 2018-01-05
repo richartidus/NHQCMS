@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -91,18 +92,10 @@ namespace Nato.Cms.App.Web.Tests.Filters
         /// <returns>Dictionary of key pairs.</returns>
         private Dictionary<string, string> LogMessageToDictionary(string logMessage)
         {
-            var keyPairs = new Dictionary<string, string>();
+            var localLog = RemoveWhiteSpaceFromSeperators(logMessage);
+            var elements = MessageElementsToArray(localLog);
 
-            logMessage = RemoveWhiteSpaceFromSeperators(logMessage);
-            var elements = MessageElementsToArray(logMessage);
-
-            foreach (var element in elements)
-            {
-                var keyPairArray = ElementToArray(element);
-                keyPairs.Add(keyPairArray[0], keyPairArray[1]);
-            }
-
-            return keyPairs;
+            return elements.Select(ElementToArray).ToDictionary(keyPairArray => keyPairArray[0], keyPairArray => keyPairArray[1]);
         }
 
         /// <summary>
