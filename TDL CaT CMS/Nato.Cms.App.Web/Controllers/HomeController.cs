@@ -15,12 +15,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for working with <see cref="DocumentCollaboration"/> entities.
         /// </summary>
-        private readonly DocumentCollaborationService _documentCollaborationService;
+        private readonly IDocumentCollaborationService _documentCollaborationService;
 
         public HomeController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            DocumentCollaborationService documentCollaborationService)
+            IDocumentCollaborationService documentCollaborationService)
             : base(logger, unitOfWork)
         {
             _documentCollaborationService = documentCollaborationService ?? throw new System.ArgumentNullException(nameof(documentCollaborationService));
