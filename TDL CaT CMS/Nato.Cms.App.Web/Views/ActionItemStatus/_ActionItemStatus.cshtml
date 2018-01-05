@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 
 @if (Model == null)
@@ -113,6 +114,17 @@ else
                                     {
                                         <span>@actionee.Abbreviation, </span>
                                     }
+                                }
+
+                                if (Model.UserIsGroupManager)
+                                {
+                                    @Ajax.ModalLink(
+                                                  " ",
+                                                  "Modify Exemptions",
+                                                  "RemoveActioneeFromExemptList",
+                                                  "ActionItemStatus",
+                                                  new { exemptActioneeId = actionee.Id, actionItemId = actionItem.Id },
+                                                  new { @class = "text-danger managing-section-close fa fa-close" })
                                 }
                             }
                         </strong>

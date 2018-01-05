@@ -317,6 +317,7 @@
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusList\RemoveActioneeFromExemptListViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventJsonModel.cs" />
     <Compile Include="Models\Calendar\CalendarViewModel.cs" />
     <Compile Include="Models\Calendar\DeleteCalendarEventViewModel.cs" />
@@ -600,6 +601,7 @@
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <None Include="Views\ActionItemStatus\_RemoveActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />

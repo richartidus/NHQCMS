@@ -1,0 +1,58 @@
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using System.ComponentModel;
+
+namespace Nato.Cms.App.Web.Models.ActionItemStatusList
+{
+    /// <summary>
+    /// View model to represent an actionee assigned to the exempt list in the <see cref="RecordActionItem"/>.
+    /// </summary>
+    /// <remarks>
+    /// An actionee is a type of <see cref="DocumentOwner"/>.
+    /// </remarks>
+    public class RemoveActioneeFromExemptListViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RemoveActioneeFromExemptListViewModel"/> class.
+        /// </summary>
+        /// <param name="exemptActionee">The Actionee this view-model represents.</param>
+        /// <param name="actionItemId">The ID of the <see cref="BaseActionItem"/> being modified.</param>
+        public RemoveActioneeFromExemptListViewModel(DocumentOwner exemptActionee, int actionItemId)
+        {
+            ActionItemId = actionItemId;
+            ActioneeId = exemptActionee.Id;
+            ActioneeName = exemptActionee.Name;
+            ActioneeAbbreviation = exemptActionee.Abbreviation;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RemoveActioneeFromExemptListViewModel"/> class.
+        /// </summary>
+        public RemoveActioneeFromExemptListViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the Actionee <see cref="DataStoreEntityBase.Id"/> value.
+        /// </summary>
+        public int ActioneeId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ActionItem <see cref="DataStoreEntityBase.Id"/> value.
+        /// </summary>
+        public int ActionItemId { get; set; }
+
+        /// <summary>
+        /// Gets the Actionee's name.
+        /// </summary>
+        [DisplayName("Actionee Name")]
+        public string ActioneeName { get; private set; }
+
+        /// <summary>
+        /// Gets the Actionee's abbreviation.
+        /// </summary>
+        [DisplayName("Actionee Abbreviation")]
+        public string ActioneeAbbreviation { get; private set; }
+    }
+}
