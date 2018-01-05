@@ -8,6 +8,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// Return a boolean value as to whether the user can view the history of a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="documentCollaboration"><see cref="DocumentCollaboration"/> to check permissions of.</param>
+        /// <param name="user">The <see cref="User"/> to check for.</param>
         /// <returns>Boolean value as to whether the user can view the history of a <see cref="DocumentCollaboration"/>.</returns>
         public static bool UserCanViewCollaborationHistory(this DocumentCollaboration documentCollaboration, User user)
         {
@@ -17,6 +18,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <summary>
         /// Return a boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
         /// </summary>
+        /// <param name="user">The <see cref="User"/> to check for.</param>
         /// <param name="collaboration">Collaboration to determine whether the user is in the <see cref="DocumentCollaboration"/>'s group.</param>
         /// <returns>
         /// Boolean value as to whether the <see cref="User"/> is included within the <see cref="DocumentCollaboration"/>'s group.
@@ -49,6 +51,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <summary>
         /// Return a boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
         /// </summary>
+        /// <param name="user">The <see cref="User"/> to check for.</param>
         /// <param name="collaboration">Collaboration to determine whether the <see cref="User"/> is part of.</param>
         /// <returns>Boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.</returns>
         private static bool UserIsPartOfCollaboration(User user, DocumentCollaboration collaboration)
