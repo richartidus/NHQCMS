@@ -17,7 +17,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
     /// <summary>
     /// Builder to create a ZIP archive for a <see cref="Meeting"/>.
     /// </summary>
-    internal class MeetingArchiveBuilder
+    internal class MeetingArchiveBuilder : IDisposable
     {
         /// <summary>
         /// Unit of work to use for data access.
@@ -492,6 +492,11 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             }
 
             return actionItemsForMeeting;
+        }
+
+        public void Dispose()
+        {
+            _errorLogWriter?.Dispose();
         }
     }
 }
