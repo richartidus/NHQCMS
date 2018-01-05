@@ -212,19 +212,17 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <returns>Full destination path</returns>
         private string createDocumentSavePath(string targetDirectory, string documentName)
         {
+
+            var directory = targetDirectory;
             // check that the target directory ends with and if it doesn't adds it
-            char targetDirectoryEndCharacter = targetDirectory[targetDirectory.Length - 1];
+            var targetDirectoryEndCharacter = targetDirectory[targetDirectory.Length - 1];
 
             if ((targetDirectoryEndCharacter != '/') || (targetDirectoryEndCharacter != '\\'))
             {
-                targetDirectory = targetDirectory + @"/";
+                directory = targetDirectory + @"/";
             }
 
-            string fullSaveLocation = string.Format(
-                @"{0}{1}.{2}",
-                targetDirectory,
-                documentName,
-                m_wordProcessingExtension);
+            var fullSaveLocation = $@"{directory}{documentName}.{m_wordProcessingExtension}";
             return fullSaveLocation;
         }
 

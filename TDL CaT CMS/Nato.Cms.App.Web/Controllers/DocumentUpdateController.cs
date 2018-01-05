@@ -66,12 +66,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Processes a request to update a <see cref="Paper"/>'s details.
         /// </summary>
-        /// <param name="viewModel">View model containing post data for the request.</param>
+        /// <param name="model">View model containing post data for the request.</param>
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
+        public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel model)
         {
+            var viewModel = model;
             var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(viewModel.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), viewModel);
@@ -99,6 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 viewModel = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), viewModel);
             }
 
             return result;
@@ -107,12 +109,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Processes a request to update a <see cref="GeneralDocument"/>'s details.
         /// </summary>
-        /// <param name="viewModel">View model containing post data for the request.</param>
+        /// <param name="model">View model containing post data for the request.</param>
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel viewModel)
+        public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel model)
         {
+            var viewModel = model;
             var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(viewModel.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), viewModel);
@@ -140,6 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 viewModel = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), viewModel);
             }
 
             return result;
@@ -152,8 +156,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the success of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
+        public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel model)
         {
+            var viewModel = model;
             var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), viewModel);
@@ -180,6 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), viewModel);
             }
 
             return result;

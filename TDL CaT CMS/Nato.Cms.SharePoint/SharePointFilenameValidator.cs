@@ -15,16 +15,17 @@ namespace Nato.Cms.SharePoint
         /// <returns>Escaped file name for use in SharePoint.</returns>
         public static string GetValidSharePointFilename(string fullFilename)
         {
+            var fullFilenameParsed = fullFilename;
             var illegalCharactersRegex = new Regex(@"[~""#%&*:<>?/{|}\\]");
-            fullFilename = illegalCharactersRegex.Replace(fullFilename, string.Empty);
+            fullFilenameParsed = illegalCharactersRegex.Replace(fullFilenameParsed, string.Empty);
 
-            while (fullFilename.StartsWith("_") || fullFilename.StartsWith("."))
+            while (fullFilenameParsed.StartsWith("_") || fullFilenameParsed.StartsWith("."))
             {
-                fullFilename = fullFilename.Remove(0, 1);
+                fullFilenameParsed = fullFilenameParsed.Remove(0, 1);
             }
 
-            var fileName = Path.GetFileNameWithoutExtension(fullFilename);
-            var fileExtension = Path.GetExtension(fullFilename);
+            var fileName = Path.GetFileNameWithoutExtension(fullFilenameParsed);
+            var fileExtension = Path.GetExtension(fullFilenameParsed);
 
             while (fileName.Contains(".."))
             {
@@ -70,8 +71,8 @@ namespace Nato.Cms.SharePoint
                 }
             }
 
-            fullFilename = fileName + fileExtension;
-            return fullFilename;
+            fullFilenameParsed = fileName + fileExtension;
+            return fullFilenameParsed;
         }
     }
 }
