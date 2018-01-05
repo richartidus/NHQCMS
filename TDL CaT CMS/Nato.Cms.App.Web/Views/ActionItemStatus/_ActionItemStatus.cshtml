@@ -90,44 +90,25 @@ else
                         </strong>
                     </td>
                     <td class="col-md-1">
-                        <strong>
-                            @foreach (var actionee in actionItem.ExemptActionees)
-                            {
-                                if (actionItem.ExemptActionees.Count() == 1 || actionee.Id == actionItem.ExemptActionees.Last().Id)
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-danger">@actionee.Abbreviation</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation</span>
-                                    }
-                                }
-                                else
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-danger">@actionee.Abbreviation</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation, </span>
-                                    }
-                                }
+                        @foreach (var actionee in actionItem.ExemptActionees)
+                        {
+                            <span class="@(@Model.ParticipatingEntity == actionee.Abbreviation ? "label label-danger lable-action-item inline-block" : "label lable-action-item label-action-item-default inline-block" )">
+                                    <strong>
+                                        @actionee.Abbreviation
+                                    </strong>
 
-                                if (Model.UserIsGroupManager)
-                                {
-                                    @Ajax.ModalLink(
-                                                  " ",
-                                                  "Modify Exemptions",
-                                                  "RemoveActioneeFromExemptList",
-                                                  "ActionItemStatus",
-                                                  new { exemptActioneeId = actionee.Id, actionItemId = actionItem.Id },
-                                                  new { @class = "text-danger managing-section-close fa fa-close" })
-                                }
-                            }
-                        </strong>
+                                    @if (Model.UserIsGroupManager)
+                                    {
+                                        @Ajax.ModalLink(
+                                                " ",
+                                                "Modify Exemptions",
+                                                "RemoveActioneeFromExemptList",
+                                                "ActionItemStatus",
+                                                new { exemptActioneeId = actionee.Id, actionItemId = actionItem.Id },
+                                                new { @class = Model.ParticipatingEntity == actionee.Abbreviation ? "text-impact-red fa fa-close no-underline" : "text-danger fa fa-close no-underline" })
+                                        }
+                                </span>
+                        }
                     </td>
                     <td class="col-md-1 text-center">
                         <strong>

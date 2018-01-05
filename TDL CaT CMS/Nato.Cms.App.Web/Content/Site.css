@@ -540,3 +540,24 @@ input[type=file] {
 }
 
 /*End Voting infomation*/
+
+.lable-action-item {
+    font-size: 12px;
+}
+
+.label-action-item-default {
+    background-color: #dadada;
+    color: black;
+}
+
+.text-impact-red {
+    color: #5f1313;
+}
+    .text-impact-red:hover {
+        color: black;
+    }
+
+.no-underline, 
+.no-underline:hover {
+    text-decoration: none;
+}
