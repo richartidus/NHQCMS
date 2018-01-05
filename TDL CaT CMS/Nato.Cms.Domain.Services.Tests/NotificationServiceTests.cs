@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Delete_NullNotification_Throws()
         {
-            var notificationService = GetNotificationServiceWithMocks();
+            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -155,7 +155,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void DeleteAllForUser_NullUser_Throws()
         {
-            var notificationService = GetNotificationServiceWithMocks();
+            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -203,7 +203,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void MarkAllAsReadForUser_NullUser_Throws()
         {
-            var notificationService = GetNotificationServiceWithMocks();
+            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -256,13 +256,8 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Setting to null will create repositories containing no data.
         /// </param>
         /// <returns>Created service.</returns>
-        private static NotificationService GetNotificationServiceWithMocks(UnitOfWork unitOfWork = null)
+        private static NotificationService GetNotificationServiceWithMocks(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                unitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
-            }
-
             var mailHandler = new Mock<IMailHandler>().Object;
             var urlService = new Mock<IUrlService>().Object;
 
