@@ -27,22 +27,23 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             bool noTracking = false)
             where TDocument : Document
         {
-            if (specificationBuilder == null)
+            var builder = specificationBuilder;
+            if (builder == null)
             {
-                specificationBuilder = new SpecificationBuilder<TDocument>(d => d.Archived == false);
+                builder = new SpecificationBuilder<TDocument>(d => d.Archived == false);
             }
             else
             {
-                specificationBuilder.AddAnd(d => d.Archived == false);
+                builder.AddAnd(d => d.Archived == false);
             }
 
             if (group != null)
             {
-                specificationBuilder.AddAnd(document => document.Group.Id == group.Id);
+                builder.AddAnd(document => document.Group.Id == group.Id);
             }
 
-            specificationBuilder.AddAnd(document => document.Revisions.Any(r => r.Status == RevisionStatus.Approved));
-            var specification = specificationBuilder.ToSpecification();
+            builder.AddAnd(document => document.Revisions.Any(r => r.Status == RevisionStatus.Approved));
+            var specification = builder.ToSpecification();
 
             var results = default(IEnumerable<TDocument>);
 

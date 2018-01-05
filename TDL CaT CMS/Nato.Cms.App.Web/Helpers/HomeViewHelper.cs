@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Helpers
             string parsedCode = string.Empty;
             if (bbCode != null)
             {
-                bbCode = bbCode.Replace("\r\n", "[br]");
+                var bbCodeParsed = bbCode.Replace("\r\n", "[br]");
                 var parser = new BBCodeParser(
                     new[]
                     {
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Helpers
                             new BBAttribute("href", "href")),
                     });
 
-                parsedCode = parser.ToHtml(bbCode);
+                parsedCode = parser.ToHtml(bbCodeParsed);
             }
 
             return parsedCode;

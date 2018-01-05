@@ -80,9 +80,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
                 }
 
                 // Trim any white-space from the value.
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                _name = value;
+                _name = trimValue;
             }
         }
     }

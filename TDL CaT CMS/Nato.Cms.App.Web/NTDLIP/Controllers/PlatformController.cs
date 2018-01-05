@@ -77,15 +77,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 var errorReference = Logger.LogUnhandledException(ex);
                 model.Message = new ProcessViewModelMessage(
                     MessageType.Error,
-                    string.Format(
-                        "Platform could not be saved. Please contact your system administrator. Error reference: - {0}",
-                        errorReference));
+                    $"Platform could not be saved. Please contact your system administrator. Error reference: - {errorReference}");
             }
 
-            model = AppendModelLists(model);
-            TempData["Message"] = model.Message;
+            var viewModel = AppendModelLists(model);
+            TempData["Message"] = viewModel.Message;
 
-            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
+            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", viewModel);
         }
 
         [HttpPost]
@@ -157,9 +155,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     reference);
             }
 
-            model = AppendModelLists(model);
-            TempData["Message"] = model.Message;
-            partialView = ReturnPartialForEditingOrCreation(model);
+            var viewModel = AppendModelLists(model);
+            TempData["Message"] = viewModel.Message;
+            partialView = ReturnPartialForEditingOrCreation(viewModel);
             return partialView;
         }
 
@@ -196,11 +194,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     "Temporary Data Link Implementation Deletion failed. The referenced Data Link Implementation does not exist.");
             }
 
-            model = AppendModelLists(model);
-            TempData["Message"] = model.Message;
+            var viewModel = AppendModelLists(model);
+            TempData["Message"] = viewModel.Message;
             ModelState.Clear();
 
-            return ReturnPartialForEditingOrCreation(model);
+            return ReturnPartialForEditingOrCreation(viewModel);
         }
 
         /// <summary>
@@ -252,8 +250,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             else
             {
-                model = AppendModelLists(model);
-                returnView = View("../../NTDLIP/Views/Platform/Add", model);
+                var viewModel = AppendModelLists(model);
+                returnView = View("../../NTDLIP/Views/Platform/Add", viewModel);
             }
 
             return returnView;
@@ -302,14 +300,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 var errorReference = Logger.LogUnhandledException(ex);
                 model.Message = new ProcessViewModelMessage(
                     MessageType.Error,
-                    string.Format(
-                        "Error saving Data Link Implementation. Please contact your system administrator. Error Reference - {0}",
-                        errorReference));
+                    $"Error saving Data Link Implementation. Please contact your system administrator. Error Reference - {errorReference}");
             }
 
-            model = AppendModelLists(model);
+            var viewModel = AppendModelLists(model);
             TempData["Message"] = model.Message;
-            return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", model);
+            return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", viewModel);
         }
 
         /// <summary>

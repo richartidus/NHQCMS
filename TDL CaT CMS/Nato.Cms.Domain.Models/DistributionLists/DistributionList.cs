@@ -56,17 +56,17 @@ namespace Nato.Cms.Domain.Models.DistributionLists
                 }
 
                 // Trim any white space from ends of value.
-                value = value.Trim();
+                var trimValue = value.Trim();
 
                 // Ensure value is not too long.
-                if (value.Length > NameMaxLength)
+                if (trimValue.Length > NameMaxLength)
                 {
                     throw new ArgumentException(
                         $"{nameof(Name)} cannot exceed {NameMaxLength} characters.", nameof(Name));
                 }
 
                 // Set the value.
-                _name = value;
+                _name = trimValue;
             }
         }
 

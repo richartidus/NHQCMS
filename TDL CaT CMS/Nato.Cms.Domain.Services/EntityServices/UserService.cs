@@ -80,10 +80,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
             // Get the next term to search for.
             var searchTerm = searchParts.FirstOrDefault();
 
+            var query = usersQuery;
+            
             // If there is another search term to search for, add Where clause to the query.
             if (searchTerm != null)
             {
-                usersQuery = usersQuery.Where(user =>
+                query = usersQuery.Where(user =>
                     user.FirstName.Contains(searchTerm) ||
                     user.LastName.Contains(searchTerm) ||
                     user.NatoRankTitle.Name.Contains(searchTerm) ||
@@ -93,10 +95,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 searchParts.RemoveAt(0);
 
                 // Re-curse to filter by any remaining terms.
-                usersQuery = FilterUsersQueryByTerms(searchParts, usersQuery);
+                query = FilterUsersQueryByTerms(searchParts, query);
             }
 
-            return usersQuery;
+            return query;
         }
 
         /// <summary>

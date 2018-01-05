@@ -183,7 +183,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void DeleteWithHod_GivenAccounts_SetsNewHod()
         {
             var service = GetAccountService(null, null);
-            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
 
             service.DeleteWithNewHod(accountToDelete, userAccount);
@@ -202,7 +202,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var mockNotificationService = new Mock<INotificationService>();
             var service = GetAccountService(null,mockNotificationService.Object);
-            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, 1);
+            var accountToDelete = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var userAccount = AccountModels.GetValidAccount(AccountRole.User, 2);
 
             service.DeleteWithNewHod(accountToDelete, userAccount);
@@ -317,22 +317,24 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             UnitOfWork unitOfWork,
             INotificationService notificationService)
         {
+            var work = unitOfWork;
+            var notification = notificationService;
             // If a unit of work has not been provided, use a populated mock one.
             if (unitOfWork == null)
             {
                 _mockAccountRepository = UnitOfWorkMocker.MockAccountSetup();
                 var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
                 mockUnitOfWork.RegisterMockRepository(_mockAccountRepository.Object);
-                unitOfWork = mockUnitOfWork.Object;
+                work = mockUnitOfWork.Object;
             }
 
             // If a notification service has not been provided, use a mock one.
             if (notificationService == null)
             {
-                notificationService = new Mock<INotificationService>().Object;
+                notification = new Mock<INotificationService>().Object;
             }
 
-            return new AccountService(unitOfWork, notificationService);
+            return new AccountService(work, notification);
         }
     }
 }

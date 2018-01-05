@@ -58,20 +58,20 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException("Name cannot be empty.");
                 }
 
                 var regex = new Regex(NameAllowedRegex);
-                if (!regex.IsMatch(value))
+                if (!regex.IsMatch(trimValue))
                 {
                     throw new ArgumentException("Name contains invalid characters.");
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 
