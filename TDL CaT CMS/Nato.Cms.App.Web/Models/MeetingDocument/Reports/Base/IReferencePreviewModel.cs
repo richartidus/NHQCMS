@@ -18,8 +18,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         string RevisionDocumentNumber { get; }
 
         /// <summary>
-        /// Gets the data store ID of the referenced revision.
+        /// Gets the data store ID of the reference.
         /// </summary>
-        int RevisionId { get; }
+        int ReferenceId { get; }
     }
 }
