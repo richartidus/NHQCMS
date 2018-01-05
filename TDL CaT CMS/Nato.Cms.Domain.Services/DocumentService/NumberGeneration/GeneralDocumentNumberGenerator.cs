@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         {
             Validate();
 
-            return $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date.ToString("yyyyMMdd")}";
+            return $"{_group.DocumentPrefix}-{_participatingEntity.Abbreviation}-DOC{_date:yyyyMMdd}";
         }
 
         /// <summary>
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
                 throw new BuilderException("Participating Entity cannot be null.", nameof(SetDocumentOwner));
             }
 
-            if (_date == null)
+            if (Equals(_date, default(DateTimeOffset)) == false)
             {
                 throw new BuilderException("Date cannot be null.", nameof(SetDate));
             }
