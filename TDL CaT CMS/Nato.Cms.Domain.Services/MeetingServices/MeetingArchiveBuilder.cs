@@ -496,8 +496,16 @@ namespace Nato.Cms.Domain.Services.MeetingServices
 
         public void Dispose()
         {
+            Dispose(true);
             GC.SuppressFinalize(this);
-            _errorLogWriter?.Dispose();
+        }
+        
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _errorLogWriter.Dispose();
+            }
         }
     }
 }
