@@ -1,4 +1,7 @@
-﻿function AjaxPanel(panelElement, title, endpoint) {
+﻿// External helper reference.
+var ajaxHelpers;
+
+function AjaxPanel(panelElement, title, endpoint) {
     /// <summary>Object that represents a bootstrap panel that is loaded via AJAX.</summary>
     /// <param name="panelElement" type="Object">jQuery object of the panel in the DOM.</param>
     /// <param name="title" type="String">Title to show in the panel's heading.</param>
@@ -18,7 +21,7 @@
 
     /// <field name="_xhr" type="Object">XHR object associated with the AJAX request that loads the panel.</field>
     var _xhr = null;
-
+    
     this.loadPanel = function (requestData) {
         /// <summary>Begins the AJAX call to load the content of the panel from the server.</summary>
         /// <param name="requestData" type="Object">Data to send in the GET request to the server.</param>
@@ -68,12 +71,7 @@
         /// <summary>Replaces the panels content to show a processing message.</summary>
 
         this.clearPanel();
-        var ajaxHelpers;
-        if (ajaxHelpers === null){
-            ajaxHelpers = null; 
-        }else {
-            this.setPanelBodyHtml(ajaxHelpers.getProcessingSpinner());
-        }
+        this.setPanelBodyHtml(ajaxHelpers.getProcessingSpinner());
     };
 
     this.setPanelBodyHtml = function (html) {
