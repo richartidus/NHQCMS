@@ -73,8 +73,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 case ResolverIdSource.RecordId:
                     meeting = unitOfWork.GetRepository<Record>().Get(meetingIdToResolve).Meeting;
                     break;
-                case ResolverIdSource.RecordReferenceId:
-                    meeting = unitOfWork.GetRepository<RecordReference>().Get(meetingIdToResolve).Meeting;
+                case ResolverIdSource.BaseReferenceId:
+                    meeting = unitOfWork.GetRepository<BaseReference>().Get(meetingIdToResolve).Meeting;
                     break;
                 default:
                     throw new NotImplementedException($"{_meetingIdSource} has not been implemented.");

@@ -50,6 +50,11 @@ namespace Nato.Cms.App.Web.Filters
         BaseActionItemId,
 
         /// <summary>
+        /// Resolves from a <see cref="BaseReference"/> ID.
+        /// </summary>
+        BaseReferenceId,
+
+        /// <summary>
         /// Resolves from a <see cref="RecordActionComment"/> ID.
         /// </summary>
         RecordActionCommentId,

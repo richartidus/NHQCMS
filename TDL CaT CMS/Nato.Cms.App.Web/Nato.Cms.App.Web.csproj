@@ -296,6 +296,7 @@
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserHangfireFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
+    <Compile Include="Filters\GroupResolver\BaseReferenceResolver.cs" />
     <Compile Include="Filters\GroupResolver\RevisionVotingPeriodLinkResolver.cs" />
     <Compile Include="Filters\GroupResolver\AgendaResolver.cs" />
     <Compile Include="Filters\GroupResolver\RecordActionCommentResolver.cs" />
