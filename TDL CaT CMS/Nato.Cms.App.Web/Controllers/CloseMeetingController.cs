@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.CloseMeeting;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -48,7 +49,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Close(int id)
         {
             var returnable = default(ActionResult);
-            if (!AreAllMeetingActionsDiscussed(id) || !HasANewMeetingBeenOpened(id))
+            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            if (!AreAllMeetingActionsDiscussed(id) || !HasANewMeetingBeenOpened(id) || GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting).Any())
             {
                 returnable = RedirectToAction("CloseMeeting", new { id = id });
             }
@@ -56,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new CloseMeetingViewModel
                 {
-                    Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id),
+                    Meeting = meeting,
                     EndDate = DateTime.Today.ToShortDateString(),
                     VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == id)
                 };
@@ -98,6 +100,11 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
+                            if (GetActionItemsWithDeadlinesBeforeMeetingClosedDate(viewModel.Meeting).Any())
+                            {
+                                throw new CannotCloseMeetingException();
+                            }
+
                             CreateNewMeetingAgenda(viewModel.Meeting.Id);
                             var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
 
@@ -171,6 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// - Check that all Meeting Actions are closed.
         /// - Check that all active Change Proposals have a Movement Record.
         /// - The Next Meeting has been entered.
+        /// - Do not allow a meeting to be closed if any action item have deadlines before the closed date (including).
         /// </summary>
         /// <param name="id">The meeting to be closed.</param>
         /// <returns>Model containing validation information.</returns>
@@ -187,6 +195,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
             viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
+            viewModel.ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting);
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
@@ -210,6 +219,23 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
 
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Get Action Items that have deadlines before the <see cref="Meeting"/> close date.
+        /// </summary>
+        /// <param name="meeting">The close date contained within the meeting details.</param>
+        /// <returns>Action Items preventing the <see cref="Meeting"/> from closing.</returns>
+        private IEnumerable<AgendaActionItemPartialItemViewModel> GetActionItemsWithDeadlinesBeforeMeetingClosedDate(Meeting meeting)
+        {
+            var actionItems = GetRepository<AgendaActionItem>().Get()
+                .Where(agendaActionItem =>
+                    agendaActionItem.Meeting.Id == meeting.Id &&
+                    agendaActionItem.Deadline < meeting.End)
+                .Select(agendaActionItem =>
+                    new AgendaActionItemPartialItemViewModel(agendaActionItem));
+
+            return actionItems;
         }
 
         /// <summary>
@@ -244,11 +270,11 @@ namespace Nato.Cms.App.Web.Controllers
                 VotingPeriod = GetRepository<VotingPeriod>()
                     .Get()
                     .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.Meeting.Id),
-                ChangeProposalsWithNoMovementsThisMeeting =
-                    GetListOfChangeProposalsWithNoMovements(viewModelToRebuild.Meeting),
+                ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(viewModelToRebuild.Meeting),
                 AllReportActionsClosed = AreAllMeetingActionsDiscussed(viewModelToRebuild.Meeting.Id),
                 ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(viewModelToRebuild.Meeting.Id),
-                VotingPeriodStartDate = viewModelToRebuild.VotingPeriodStartDate
+                VotingPeriodStartDate = viewModelToRebuild.VotingPeriodStartDate,
+                ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(viewModelToRebuild.Meeting)
             };
         }
 

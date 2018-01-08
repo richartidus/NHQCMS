@@ -3,12 +3,18 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.App.Web.Models.Interfaces;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class CloseMeetingViewModel : INewMeetingDateViewModel
     {
+        /// <summary>
+        /// Gets or sets any Action Items that have deadlines before the close date.
+        /// </summary>
+        public IEnumerable<AgendaActionItemPartialItemViewModel> ActionItemsWithDeadlinesBeforeMeetingClosedDate { get; set; }
+
         public bool AllReportActionsClosed { get; set; }
 
         public bool ANewMeetingHasBeenOpened { get; set; }
