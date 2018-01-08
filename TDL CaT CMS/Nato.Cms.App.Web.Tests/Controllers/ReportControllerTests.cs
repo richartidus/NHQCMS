@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade.Object,
                 MockObject.Get<ISharePointWebService>(),
-                MockObject.Get<SharePointDocumentRevisionService>());
+                MockObject.Get<IDocumentRevisionService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
             var expected =
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade,
                 MockObject.Get<ISharePointWebService>(),
-                MockObject.Get<SharePointDocumentRevisionService>());
+                MockObject.Get<IDocumentRevisionService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
 
@@ -117,7 +117,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade,
                 MockObject.Get<ISharePointWebService>(),
-                MockObject.Get<SharePointDocumentRevisionService>());
+                MockObject.Get<IDocumentRevisionService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade,
                 MockObject.Get<ISharePointWebService>(),
-                MockObject.Get<SharePointDocumentRevisionService>());
+                MockObject.Get<IDocumentRevisionService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade,
                 MockObject.Get<ISharePointWebService>(),
-                MockObject.Get<SharePointDocumentRevisionService>());
+                MockObject.Get<IDocumentRevisionService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ILogger>(),
                 mockFacade.Object,
                 MockObject.Get<ISharePointWebService>(),
-                MockObject.Get<SharePointDocumentRevisionService>());
+                MockObject.Get<IDocumentRevisionService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
