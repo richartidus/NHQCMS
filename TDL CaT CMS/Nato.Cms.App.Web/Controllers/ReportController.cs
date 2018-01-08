@@ -940,6 +940,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the <see cref="RecordReference"/> containing the revision to download.</param>
         /// <returns>File stream of the requested revision document.</returns>
         [HttpGet]
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.RecordReferenceId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.RecordReferenceId)]
         public ActionResult ViewReferencedRevision(int id)
         {
             var result = default(ActionResult);
@@ -950,8 +952,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var revision = reference.Revision;
 
                 var revisionFile = revision.PublishedFile;
-
-                // TODO: CHECK REFERENCE PERMISSION
 
                 var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
 

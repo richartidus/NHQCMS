@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Ninject;
@@ -71,6 +72,9 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                     break;
                 case ResolverIdSource.RecordId:
                     meeting = unitOfWork.GetRepository<Record>().Get(meetingIdToResolve).Meeting;
+                    break;
+                case ResolverIdSource.RecordReferenceId:
+                    meeting = unitOfWork.GetRepository<RecordReference>().Get(meetingIdToResolve).Meeting;
                     break;
                 default:
                     throw new NotImplementedException($"{_meetingIdSource} has not been implemented.");
