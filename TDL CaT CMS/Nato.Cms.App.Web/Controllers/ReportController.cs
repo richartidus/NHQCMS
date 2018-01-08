@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
@@ -35,8 +34,6 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -45,7 +42,6 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -96,18 +92,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly UpdateRecordActionItemDomainModelBuilder _updateRecordActionItemDomainModelBuilder;
 
         /// <summary>
-        /// Service for working with document revisions stored in SharePoint.
-        /// </summary>
-        private readonly IDocumentRevisionService _documentRevisionService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="ReportController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        /// <param name="documentRevisionService">Service for working with document revisions stored in SharePoint.</param>
-        public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService, IDocumentRevisionService documentRevisionService)
+        public ReportController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _recordService = new RecordService(unitOfWork);
@@ -118,7 +108,6 @@ namespace Nato.Cms.App.Web.Controllers
             _recordActionItemService = new RecordActionItemService(unitOfWork);
             _newRecordActionItemDomainModelBuilder = new NewRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
             _updateRecordActionItemDomainModelBuilder = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
-            _documentRevisionService = documentRevisionService ?? throw new ArgumentNullException(nameof(documentRevisionService));
         }
 
         /// <summary>
