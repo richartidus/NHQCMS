@@ -70,7 +70,7 @@
                     @foreach (var reference in agendaItem.References.OrderBy(reference => reference.Position))
                     {
                         <li class="@WriteReportStyleClasses(reference.Styles)">
-                            @Html.ActionLink(reference.RevisionDocumentNumber, "ViewReferencedRevision", "Report", new { id = reference.ReferenceId }, null)
+                            @Html.ActionLink(reference.RevisionDocumentNumber, "ViewReferencedRevision", "MeetingDocument", new { id = reference.ReferenceId }, null)
                         </li>
                     }
                 </ol>

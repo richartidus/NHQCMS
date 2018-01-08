@@ -940,57 +940,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Downloads a referenced document revision.
-        /// </summary>
-        /// <param name="id">Database ID of the <see cref="RecordReference"/> containing the revision to download.</param>
-        /// <returns>File stream of the requested revision document.</returns>
-        [HttpGet]
-        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.RecordReferenceId)]
-        [RequireMeetingAgendaReleasability("id", ResolverIdSource.RecordReferenceId)]
-        public ActionResult ViewReferencedRevision(int id)
-        {
-            var result = default(ActionResult);
-
-            try
-            {
-                var reference = _recordReferenceService.Get(id);
-                var revision = reference.Revision;
-
-                var revisionFile = revision.PublishedFile;
-
-                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
-
-                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
-                {
-                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
-                };
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound($"View published - revision {id} could not be found.");
-            }
-            catch (ReleasabilityException exception)
-            {
-                Logger.Warn($"View published - could not open revision {id}. Releasability server error: {exception.Message}");
-
-                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
-            }
-            catch (RevisionFileNotFoundException exception)
-            {
-                Logger.Warn($"View published - could not open revision {id}. SharePoint server error: {exception.Message}");
-
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Electronic Copy Not Found",
-                    Message = "The electronic copy of the requested document could not be found."
-                };
-                result = errorView.ErrorViewResult;
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Method responsible for actually saving the section header. Performs validation on the view model
         /// to ensure that the data is valid.
         /// </summary>
@@ -1111,21 +1060,6 @@ namespace Nato.Cms.App.Web.Controllers
                 Record = record
             };
             return sectionHeader;
-        }
-
-        /// <summary>
-        /// Gets an <see cref="ErrorAlertView"/> containing an error message for when a
-        /// <see cref="Domain.Models.User"/> is denied access to a document.
-        /// </summary>
-        /// <returns><see cref="ErrorAlertView"/> containing document access denied error message.</returns>
-        private ErrorAlertView GetDocumentAccessDeniedErrorView()
-        {
-            return new ErrorAlertView
-            {
-                Title = "Access Denied",
-                Message = "You cannot access this document.",
-                Description = "Access has been restricted based on your account information."
-            };
         }
     }
 }
