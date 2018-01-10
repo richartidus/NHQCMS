@@ -132,6 +132,11 @@ namespace Nato.Cms.App.Web.Filters
         /// <summary>
         /// Resolves from a <see cref="VotingPeriod"/> ID.
         /// </summary>
-        VotingPeriodId
+        VotingPeriodId,
+
+        /// <summary>
+        /// Resolve from a <see cref="ActionItemResponse"/> ID.
+        /// </summary>
+        ActionItemResponseId
     }
 }

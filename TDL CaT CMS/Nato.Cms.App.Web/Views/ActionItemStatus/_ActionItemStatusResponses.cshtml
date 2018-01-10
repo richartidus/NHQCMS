@@ -1,26 +1,43 @@
 ﻿@using Nato.Cms.Domain.Models
+@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ActionItemStatusList.ActionItemStatusViewModel
 
 @helper DisplayResponse(ActionItemResponse response)
-{
-    @Html.ActionLink(response.Revision.DocumentName, "ViewRevision", "Documents", new { id = response.Revision.Id, original = false }, null)
-}
-
-@foreach (var meetingKey in Model.MeetingsWithResponses.Keys.OrderBy(key => key.End))
-{
-    foreach (var response in Model.MeetingsWithResponses[meetingKey])
     {
-        <div>
-            @if (response.Meeting.Id == Model.MeetingId)
-            {
-                <strong>
-                    @DisplayResponse(response)
-                </strong>
-            }
-            else
-            {
-                @DisplayResponse(response)
-            }
-        </div>
-    }
+        @Html.ActionLink(response.Revision.DocumentName, "ViewRevision", "Documents", new { id = response.Revision.Id, original = false }, null)
 }
+<table class="table table-striped table-condensed">
+    @foreach (var meetingKey in Model.MeetingsWithResponses.Keys.OrderBy(key => key.End))
+    {
+        foreach (var response in Model.MeetingsWithResponses[meetingKey])
+        {
+            <tr>
+                <td>
+                    @if (response.Meeting.Id == Model.MeetingId)
+                    {
+                        <strong>
+                            @DisplayResponse(response)
+                        </strong>
+                    }
+                    else
+                    {
+                        @DisplayResponse(response)
+                    }
+                </td>
+                @if (Model.UserIsGroupManager)
+                {
+                    <td class="text-right">
+
+                        @Ajax.ModalLink(
+                                       " ",
+                                       "Modify Responses Received",
+                                       "DeleteResponseItemModal",
+                                       "ActionItemStatus",
+                                       new { responseId = response.Id },
+                                       new { @class = "fa fa-close btn btn-danger btn-xs" })
+                    </td>
+                }
+            </tr>
+        }
+    }
+</table>

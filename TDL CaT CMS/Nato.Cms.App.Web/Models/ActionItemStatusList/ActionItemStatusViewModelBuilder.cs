@@ -88,6 +88,8 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             PopulateResponsesReceived();
             PopulateCanRespond();
 
+            _viewModel.UserIsGroupManager = (_currentUser.GetRoleInGroup(_actionItem.Meeting.Group) == AccountRole.GroupManager);
+
             return _viewModel;
         }
 

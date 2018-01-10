@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.ActionItemStatus;
 using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
@@ -14,6 +15,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -30,16 +32,24 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
+        /// Service for working with an <see cref="ActionItemResponse"/>.
+        /// </summary>
+        private readonly ActionItemResponseService _actionItemResponseService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="actionItemResponseService">Service for working with an <see cref="ActionItemResponse"/>.</param>
         public ActionItemStatusController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ActionItemResponseService actionItemResponseService)
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
+            _actionItemResponseService = actionItemResponseService;
         }
 
         /// <summary>
@@ -215,6 +225,33 @@ namespace Nato.Cms.App.Web.Controllers
                  .Build();
 
             return PartialView("~/Views/ActionItemStatus/_ActionItemStatusResponses.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for confirming the removal of a response from a meeting action item.
+        /// </summary>
+        /// <param name="responseId">ID of the <see cref="ActionItemResponse"/>.</param>
+        /// <returns>Modal contents with conformation form to remove the <see cref="ActionItemResponse"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "responseId", ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult DeleteResponseItemModal(int responseId)
+        {
+            var response = GetRepository<ActionItemResponse>().Get(responseId);
+            var viewModel = new RemoveResponseFromActionItemStatusViewModel(response);
+
+            return PartialView("_RemoveResponseFromMeetingActionItemModal", viewModel);
+        }
+
+        // Thing that actually deletes the response.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(RemoveResponseFromActionItemStatusViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult RemoveResponseFromActionItemStatus(RemoveResponseFromActionItemStatusViewModel viewModel)
+        {
+            var response = GetRepository<ActionItemResponse>().Get(viewModel.ResponseId);
+            _actionItemResponseService.DeleteResponse(response);
+
+            return default(PartialViewResult);
         }
 
         /// <summary>
