@@ -639,7 +639,6 @@
     <Content Include="Views\MultinationalOrganisation\New.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Reinstate.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Update.cshtml" />
-    <Content Include="stylecop.json" />
     <Content Include="Views\ActionItemStatus\_RemoveResponseFromMeetingActionItemModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
