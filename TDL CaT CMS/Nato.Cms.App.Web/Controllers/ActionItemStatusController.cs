@@ -253,7 +253,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult RemoveResponseFromActionItemStatus(RemoveResponseFromActionItemStatusViewModel viewModel)
         {
             var response = GetRepository<ActionItemResponse>().Get(viewModel.ResponseId);
-            _actionItemResponseService.DeleteResponse(response);
+            _actionItemResponseService.Delete(response);
 
             return default(PartialViewResult);
         }

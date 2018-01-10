@@ -21,8 +21,8 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         /// <summary>
         /// Deletes an <see cref="ActionItemResponse"/> from the data store.
         /// </summary>
-        /// <param name="actionItemResponse">The response to delete.</param>
-        public void DeleteResponse(ActionItemResponse actionItemResponse)
+        /// <param name="actionItemResponse">Action item response to delete.</param>
+        public void Delete(ActionItemResponse actionItemResponse)
         {
             if (actionItemResponse == null)
             {
