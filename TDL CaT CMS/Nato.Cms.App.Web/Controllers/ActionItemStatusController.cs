@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.ActionItemStatus;
 using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
@@ -237,7 +236,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult DeleteResponseItemModal(int responseId)
         {
             var response = GetRepository<ActionItemResponse>().Get(responseId);
-            var viewModel = new RemoveResponseFromActionItemStatusViewModel(response);
+            var viewModel = new DeleteActionItemResponseViewModel(response);
 
             return PartialView("_RemoveResponseFromMeetingActionItemModal", viewModel);
         }
@@ -249,8 +248,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(RemoveResponseFromActionItemStatusViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
-        public PartialViewResult RemoveResponseFromActionItemStatus(RemoveResponseFromActionItemStatusViewModel viewModel)
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActionItemResponseViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult RemoveResponseFromActionItemStatus(DeleteActionItemResponseViewModel viewModel)
         {
             var response = GetRepository<ActionItemResponse>().Get(viewModel.ResponseId);
             _actionItemResponseService.Delete(response);
@@ -348,10 +347,10 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemStatusListViewModels = new List<ActionItemStatusViewModel>();
             foreach (var actionItem in actionItemsForMeeting)
             {
-               var viewModel = _actionItemStatusViewModelBuilder
-                    .SetCurrentUser(GetCurrentUser())
-                    .SetActionItem(actionItem)
-                    .Build();
+                var viewModel = _actionItemStatusViewModelBuilder
+                     .SetCurrentUser(GetCurrentUser())
+                     .SetActionItem(actionItem)
+                     .Build();
 
                 actionItemStatusListViewModels.Add(viewModel);
             }
