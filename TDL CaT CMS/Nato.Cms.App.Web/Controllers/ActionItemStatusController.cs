@@ -223,6 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
                  .SetCurrentUser(GetCurrentUser())
                  .SetActionItem(actionItem)
                  .Build();
+            viewModel.UserIsGroupManager = (GetCurrentUser().GetRoleInGroup(actionItem.Meeting.Group) == AccountRole.GroupManager);
 
             return PartialView("~/Views/ActionItemStatus/_ActionItemStatusResponses.cshtml", viewModel);
         }
@@ -291,6 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Groups = groupsViewModel,
                 CurrentGroup = actionItemRespondingTo.Meeting.Group.Id
             };
+            viewModel.ActionItem.UserIsGroupManager = (GetCurrentUser().GetRoleInGroup(actionItemRespondingTo.Meeting.Group) == AccountRole.GroupManager);
 
             return View("Respond", viewModel);
         }
@@ -348,6 +350,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .SetCurrentUser(GetCurrentUser())
                     .SetActionItem(actionItem)
                     .Build();
+                viewModel.UserIsGroupManager = (GetCurrentUser().GetRoleInGroup(actionItem.Meeting.Group) == AccountRole.GroupManager);
 
                 actionItemStatusListViewModels.Add(viewModel);
             }
