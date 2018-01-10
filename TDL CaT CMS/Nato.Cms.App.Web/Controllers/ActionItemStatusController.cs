@@ -242,7 +242,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_RemoveResponseFromMeetingActionItemModal", viewModel);
         }
 
-        // Thing that actually deletes the response.
+        /// <summary>
+        /// Processes a request to delete an <see cref="ActionItemResponse"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.GroupsManage, nameof(RemoveResponseFromActionItemStatusViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
