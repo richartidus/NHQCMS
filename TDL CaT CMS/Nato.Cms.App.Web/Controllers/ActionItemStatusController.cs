@@ -233,12 +233,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Modal contents with conformation form to remove the <see cref="ActionItemResponse"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManage, "responseId", ResolverIdSource.ActionItemResponseId)]
-        public PartialViewResult DeleteResponseItemModal(int responseId)
+        public PartialViewResult DeleteActionItemResponseModal(int responseId)
         {
             var response = GetRepository<ActionItemResponse>().Get(responseId);
             var viewModel = new DeleteActionItemResponseViewModel(response);
 
-            return PartialView("_RemoveResponseFromMeetingActionItemModal", viewModel);
+            return PartialView("_DeleteActionItemResponseModal", viewModel);
         }
 
         /// <summary>
@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActionItemResponseViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
-        public PartialViewResult RemoveResponseFromActionItemStatus(DeleteActionItemResponseViewModel viewModel)
+        public PartialViewResult DeleteActionItemResponseModal(DeleteActionItemResponseViewModel viewModel)
         {
             var response = GetRepository<ActionItemResponse>().Get(viewModel.ResponseId);
             _actionItemResponseService.Delete(response);

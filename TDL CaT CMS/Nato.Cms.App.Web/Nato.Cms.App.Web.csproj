@@ -639,7 +639,7 @@
     <Content Include="Views\MultinationalOrganisation\New.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Reinstate.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Update.cshtml" />
-    <Content Include="Views\ActionItemStatus\_RemoveResponseFromMeetingActionItemModal.cshtml" />
+    <Content Include="Views\ActionItemStatus\_DeleteActionItemResponseModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
