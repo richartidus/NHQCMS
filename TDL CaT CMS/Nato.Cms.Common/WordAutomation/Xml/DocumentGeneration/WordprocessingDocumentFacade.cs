@@ -212,7 +212,6 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <returns>Full destination path</returns>
         private string createDocumentSavePath(string targetDirectory, string documentName)
         {
-
             var directory = targetDirectory;
             // check that the target directory ends with and if it doesn't adds it
             var targetDirectoryEndCharacter = targetDirectory[targetDirectory.Length - 1];

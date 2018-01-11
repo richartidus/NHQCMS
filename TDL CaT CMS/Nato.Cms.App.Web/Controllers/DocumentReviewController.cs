@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -20,7 +21,6 @@ using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-    /// <inheritdoc> <see cref="CmsController"/></inheritdoc> 
     /// <summary>
     /// Controller for working with the document review workflow for DGWM
     /// </summary>
@@ -517,7 +517,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-                var model = new DgwmNewContributerViewModel(workflowId) {Contributers = GetPossibleReviewers()};
+                var model = new DgwmNewContributerViewModel(workflowId){ Contributers = GetPossibleReviewers() };
                 returnPartial = PartialView("_AddContributerContent", model);
             }
             catch (EntityNotFoundException)
@@ -1069,10 +1069,9 @@ namespace Nato.Cms.App.Web.Controllers
             var reviewLines = new List<int>();
             if (model.State == DgwmWorkflowState.ConfirmingLines)
             {
-                reviewLines.AddRange(from line in model.ReviewLines 
-                    where line.ReviewerType != DgwmReviewerType.Originator &&
-                          line.ReviewerType != DgwmReviewerType.IHubPublishing 
-                    select line.ReviewLineID);
+                reviewLines = model.ReviewLines.Where(line => line.ReviewerType != DgwmReviewerType.Originator &&
+                                                              line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                    .Select(line => line.ReviewLineID) as List<int>;
             }
             else
             {
@@ -1083,10 +1082,8 @@ namespace Nato.Cms.App.Web.Controllers
                             l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
                     if (currentReviewLine != null)
                     {
-                        reviewLines.AddRange(from line in model.ReviewLines 
-                            where line.Order > currentReviewLine.Order 
-                            where line.ReviewerType != DgwmReviewerType.IHubPublishing 
-                            select line.ReviewLineID);
+                        reviewLines = model.ReviewLines.Where(line => line.ReviewerType != DgwmReviewerType.Originator && line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                            .Select(line => line.ReviewLineID) as List<int>;
                     }
                 }
             }

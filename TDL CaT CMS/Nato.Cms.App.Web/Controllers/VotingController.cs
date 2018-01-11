@@ -142,7 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult VotingResults(int groupId, int? periodId)
         {
             ActionResult result;
-            var periodValueId = periodId;
             
             try
             {
@@ -154,6 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(votingPeriod => new VotingPeriodViewModel(votingPeriod));
 
                 // If no period provided, get the latest period.
+                var periodValueId = periodId;
                 if (periodValueId.HasValue == false)
                 {
                     periodValueId = availableVotingPeriods.FirstOrDefault().Id;

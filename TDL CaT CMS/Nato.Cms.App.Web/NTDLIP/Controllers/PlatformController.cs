@@ -271,7 +271,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             try
             {
                 var link =
-                    model.DataLinks.Where(m => m.ImplementationDetail.Reference.ToString() == linkId).FirstOrDefault();
+                    model.DataLinks.FirstOrDefault(m => m.ImplementationDetail.Reference.ToString() == linkId);
                 var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
                 if (link != null)
                 {
@@ -304,7 +304,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             var viewModel = AppendModelLists(model);
-            TempData["Message"] = model.Message;
+            TempData["Message"] = viewModel.Message;
             return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", viewModel);
         }
 

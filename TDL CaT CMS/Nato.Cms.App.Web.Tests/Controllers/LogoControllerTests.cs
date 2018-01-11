@@ -144,7 +144,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             Guid.TryParse(result, out var guid);
 
-            Assert.IsInstanceOfType(guid,typeof(Guid),"Was not a guid");
+            Assert.IsInstanceOfType(guid, typeof(Guid), "Was not a guid");
         }
 
         /// <summary>
@@ -155,10 +155,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <returns>Returns an image</returns>
         private MemoryStream GetImageMemoryStream(int size, ImageFormat format)
         {
-            var image = new Bitmap(size, size);
             var memoryStream = new MemoryStream();
-            image.Save(memoryStream, format);
-            image.Dispose();
+
+            using (var image = new Bitmap(size, size))
+            {
+                image.Save(memoryStream, format);
+            }
+            
             return memoryStream;
         }
 
