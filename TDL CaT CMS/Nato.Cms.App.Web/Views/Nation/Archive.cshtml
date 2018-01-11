@@ -16,28 +16,62 @@
 
         <table class="table table-bordered table-striped">
             <colgroup>
-                <col class="col-xs-1"/>
-                <col class="col-xs-7"/>
+                <col class="col-xs-1" />
+                <col class="col-xs-7" />
             </colgroup>
             <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(item => item.Name)</td>
-                <td>@Html.DisplayTextFor(item => item.Name) @Html.HiddenFor(item => item.Name)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(item => item.Abbreviation)</td>
-                <td>@Html.DisplayTextFor(item => item.Abbreviation) @Html.HiddenFor(item => item.Abbreviation)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(item => item.ShortAbbreviation)</td>
-                <td>@Html.DisplayTextFor(item => item.ShortAbbreviation) @Html.HiddenFor(item => item.ShortAbbreviation)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(item => item.Communities)</td>
-                <td>@Html.DisplayFor(item => item.CommunityNames, "_StringList")</td>
-            </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Name)</td>
+                    <td>@Html.DisplayTextFor(item => item.Name) @Html.HiddenFor(item => item.Name)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Abbreviation)</td>
+                    <td>@Html.DisplayTextFor(item => item.Abbreviation) @Html.HiddenFor(item => item.Abbreviation)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.ShortAbbreviation)</td>
+                    <td>@Html.DisplayTextFor(item => item.ShortAbbreviation) @Html.HiddenFor(item => item.ShortAbbreviation)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Communities)</td>
+                    <td>@Html.DisplayFor(item => item.CommunityNames, "_StringList")</td>
+                </tr>
             </tbody>
         </table>
+
+        <p>
+            In addition, this will remove the nation from the following releasabilities:
+        </p>
+
+        if (Model.ReleasabilityNames.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <colgroup>
+                    <col class="col-xs-1" />
+                    <col class="col-xs-7" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayNameFor(item => item.ReleasabilityNames)</td>
+                        <td>
+                            @foreach (var releasability in Model.ReleasabilityNames)
+                            {
+                                @releasability
+                                <br />
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="well">
+                <p>
+                    This nation is not attached to any releasabilities.
+                </p>
+            </div>
+        }
 
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })

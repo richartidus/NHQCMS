@@ -70,6 +70,10 @@ namespace Nato.Cms.App.Web.Models.Nations
                 viewModel.ShortAbbreviation = _nation.ShortAbbreviation;
                 viewModel.Communities = GetCommunitiesForExistingNation();
                 viewModel.CommunityNames = _nation.Communities.Select(community => community.Name);
+                viewModel.ReleasabilityNames = _nation.Releasabilities
+                    .OrderBy(releasability => releasability.DisplayName)
+                    .Select(releasability => releasability.DisplayName)
+                    .Distinct();
             }
 
             return viewModel;

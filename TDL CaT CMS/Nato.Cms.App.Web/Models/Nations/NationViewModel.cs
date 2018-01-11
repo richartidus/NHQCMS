@@ -69,5 +69,11 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// </summary>
         [DisplayName("Communities")]
         public IEnumerable<string> CommunityNames { get; set; }
+
+        /// <summary>
+        /// Gets or sets the names of all the releasabilities for this nation.
+        /// </summary>
+        [DisplayName("Releasability Names")]
+        public IEnumerable<string> ReleasabilityNames { get; set; }
     }
 }

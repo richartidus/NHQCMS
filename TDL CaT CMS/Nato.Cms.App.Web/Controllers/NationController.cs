@@ -3,9 +3,11 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Nations;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
@@ -34,6 +36,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly NationService _nationService;
 
         /// <summary>
+        /// Service for interacting with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly ReleasabilityService _releasabilityService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="Community"/> entities.
+        /// </summary>
+        private readonly CommunityService _communityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NationController"/> class.
         /// </summary>
         /// <param name="logger">Logger to log information.</param>
@@ -48,6 +60,8 @@ namespace Nato.Cms.App.Web.Controllers
             _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
             _nationDomainModelBuilder = new NationDomainModelBuilder(unitOfWork);
             _nationService = new NationService(unitOfWork, sharePointWebService);
+            _releasabilityService = new ReleasabilityService(unitOfWork);
+            _communityService = new CommunityService(unitOfWork);
         }
 
         /// <summary>
