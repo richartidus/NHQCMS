@@ -80,32 +80,29 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", ResolverIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
-            var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
             var result = default(ActionResult);
-            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
-            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
-            ValidateCloseMeetingViewModel(viewModel);
-
-            var errorMessage =
-                "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
-
-            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
+            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any() ||
+                GetActionItemsWithDeadlinesBeforeMeetingClosedDate(viewModel.Meeting).Any())
             {
-                result = View("CloseMeeting", viewModel);
+                var model = RebuildViewModel(viewModel);
+                result = View("CloseMeeting", model);
             }
             else
             {
+                var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
+                viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
+                viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
+                ValidateCloseMeetingViewModel(viewModel);
+
+                var errorMessage =
+                    "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
+
                 if (ModelState.IsValid)
                 {
                     using (var transaction = GetRepository<Meeting>().BeginTransaction())
                     {
                         try
                         {
-                            if (GetActionItemsWithDeadlinesBeforeMeetingClosedDate(viewModel.Meeting).Any())
-                            {
-                                throw new CannotCloseMeetingException();
-                            }
-
                             CreateNewMeetingAgenda(viewModel.Meeting.Id);
                             var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
 
@@ -209,15 +206,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // Populate list of drafts that will be migrated when the meeting is closed.
-            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork)
-                .SetMeeting(GetGroupsNextMeeting(meeting.Id));
-            viewModel.DocumentNumberChanges = GetRepository<Revision>()
-                .Get()
-                .Where(revision =>
-                    revision.Meeting != null
-                    && revision.Meeting.Id == meeting.Id
-                    && revision.Status.IsDraft())
-                .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
+            viewModel.DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting);
 
             return View(viewModel);
         }
@@ -264,19 +253,42 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Rebuilt view model, containing the properties required by the view.</returns>
         private CloseMeetingViewModel RebuildViewModel(CloseMeetingViewModel viewModelToRebuild)
         {
+            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModelToRebuild.MeetingId);
             return new CloseMeetingViewModel
             {
-                Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModelToRebuild.Meeting.Id),
+                Meeting = meeting,
                 EndDate = DateTime.Today.ToShortDateString(),
                 VotingPeriod = GetRepository<VotingPeriod>()
                     .Get()
-                    .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.Meeting.Id),
-                ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(viewModelToRebuild.Meeting),
-                AllReportActionsClosed = AreAllMeetingActionsDiscussed(viewModelToRebuild.Meeting.Id),
-                ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(viewModelToRebuild.Meeting.Id),
+                    .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.MeetingId),
+                ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting),
+                AllReportActionsClosed = AreAllMeetingActionsDiscussed(viewModelToRebuild.MeetingId),
+                ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(viewModelToRebuild.MeetingId),
                 VotingPeriodStartDate = viewModelToRebuild.VotingPeriodStartDate,
-                ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(viewModelToRebuild.Meeting)
+                ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting),
+                DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting)
             };
+        }
+
+        /// <summary>
+        /// Get the document number change view model.
+        /// </summary>
+        /// <param name="meeting">The meeting to get the document number for.</param>
+        /// <returns>A collection of <see cref="DocumentNumberChangeViewModel"/> view-models.</returns>
+        private IEnumerable<DocumentNumberChangeViewModel> GetDocumentNumberChangeViewModel(Meeting meeting)
+        {
+            var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork)
+                .SetMeeting(GetGroupsNextMeeting(meeting.Id));
+
+            var returnValue = GetRepository<Revision>()
+                .Get()
+                .Where(revision =>
+                    revision.Meeting != null
+                    && revision.Meeting.Id == meeting.Id
+                    && revision.Status.IsDraft())
+                .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
+
+            return returnValue;
         }
 
         /// <summary>
