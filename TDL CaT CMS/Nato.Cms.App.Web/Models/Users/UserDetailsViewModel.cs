@@ -61,6 +61,7 @@ namespace Nato.Cms.App.Web.Models.Users
             CountryId = user.Country.Id;
 
             SuperCurrentUser = currentUser.SuperUser;
+            IsCurrentUser = Equals(currentUser, user);
 
             if (user.Status != Statuses.NATO)
             {
