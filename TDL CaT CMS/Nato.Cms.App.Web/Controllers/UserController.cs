@@ -791,7 +791,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model of the User entity.</returns>
         protected override UserDetailsViewModel ConvertToViewModel(User entity)
         {
-            return new UserDetailsViewModel(entity);
+            return new UserDetailsViewModel(entity, GetCurrentUser());
         }
 
         /// <summary>
@@ -864,7 +864,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var viewModel = new UserDetailsViewModel(user);
+                var viewModel = new UserDetailsViewModel(user, GetCurrentUser());
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
                 result = View("Update", viewModel);
             }
@@ -1109,7 +1109,8 @@ namespace Nato.Cms.App.Web.Controllers
             user.State = model.State;
             user.ZipCode = model.ZipCode;
             user.Country = country;
-
+            user.SuperUser = model.SuperUser;
+            
             return user;
         }
 

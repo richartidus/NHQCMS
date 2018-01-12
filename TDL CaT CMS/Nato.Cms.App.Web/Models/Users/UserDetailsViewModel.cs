@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         /// <param name="user">User to populate the model with.</param>
         /// <remarks>Constructor does not populate SelectList properties.</remarks>
-        public UserDetailsViewModel(User user)
+        public UserDetailsViewModel(User user, User currentUser)
         {
             Id = user.Id;
 
@@ -44,6 +44,7 @@ namespace Nato.Cms.App.Web.Models.Users
             Position = user.Position;
             OrganisationId = user.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
+            SuperUser = user.SuperUser;
 
             Email = user.Email;
             AdditionalEmail = user.AdditionalEmail;
@@ -58,6 +59,8 @@ namespace Nato.Cms.App.Web.Models.Users
             State = user.State;
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
+
+            SuperCurrentUser = currentUser.SuperUser;
 
             if (user.Status != Statuses.NATO)
             {
@@ -170,6 +173,17 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the office symbols available to the user.
         /// </summary>
         public SelectList OfficeSymbols { get; set; }
+        
+        /// <summary> 
+        /// Gets or sets a value indicating whether the user has Super User privileges or not.
+        /// </summary> 
+        [Display(Name = "Super User")] 
+        public bool SuperUser { get; set; } 
+        
+        /// <summary>
+        /// Gets or sets a value indicating whether the current logged in user has Super User privileges or not.
+        /// </summary>
+        public bool SuperCurrentUser { get; } = false;
 
         /// <summary>
         /// Return an update request, containing existing details for the user.

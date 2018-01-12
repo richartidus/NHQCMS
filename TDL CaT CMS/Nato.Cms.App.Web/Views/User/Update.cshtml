@@ -225,6 +225,13 @@
                 @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
+            @if (Model.SuperCurrentUser) 
+            { 
+                <label> 
+                    @Html.CheckBoxFor(model => model.SuperUser) 
+                    @Html.LabelFor(model => model.SuperUser) 
+                </label> 
+            } 
         </div>
 
         <div class="col-md-12">
