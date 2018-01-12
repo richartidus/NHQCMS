@@ -247,7 +247,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var exemptActionee = GetRepository<DocumentOwner>().Get(documentOwner => documentOwner.Id == exemptActioneeId)
                 .FirstOrDefault();
-            var viewModel = new DeleteActioneeFromExemptListViewModel(exemptActionee, actionItemId);
+            var actionItem = GetRepository<BaseActionItem>().Get(baseActionItem => baseActionItem.Id == actionItemId)
+                .FirstOrDefault();
+            var viewModel = new DeleteActioneeFromExemptListViewModel(exemptActionee, actionItem);
             return PartialView("_DeleteActioneeFromExemptListModal", viewModel);
         }
 

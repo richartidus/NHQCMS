@@ -18,10 +18,10 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// Initializes a new instance of the <see cref="DeleteActioneeFromExemptListViewModel"/> class.
         /// </summary>
         /// <param name="exemptActionee">The Actionee this view-model represents.</param>
-        /// <param name="actionItemId">The ID of the <see cref="BaseActionItem"/> being modified.</param>
-        public DeleteActioneeFromExemptListViewModel(DocumentOwner exemptActionee, int actionItemId)
+        /// <param name="actionItem">The <see cref="BaseActionItem"/> being modified.</param>
+        public DeleteActioneeFromExemptListViewModel(DocumentOwner exemptActionee, BaseActionItem actionItem)
         {
-            ActionItemId = actionItemId;
+            ActionItemId = actionItem.Id;
             ActioneeId = exemptActionee.Id;
             ActioneeName = exemptActionee.Name;
             ActioneeAbbreviation = exemptActionee.Abbreviation;
