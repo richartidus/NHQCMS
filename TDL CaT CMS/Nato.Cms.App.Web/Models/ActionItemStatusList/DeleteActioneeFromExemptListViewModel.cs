@@ -29,6 +29,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteActioneeFromExemptListViewModel"/> class.
         /// </summary>
+        /// <remarks>Constructor used for MVC model binding.</remarks>
         public DeleteActioneeFromExemptListViewModel()
         {
         }
