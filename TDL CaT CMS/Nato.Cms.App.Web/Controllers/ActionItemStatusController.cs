@@ -15,6 +15,8 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionI
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -31,6 +33,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
+        /// Service for <see cref="BaseActionItem"/> service.
+        /// </summary>
+        private readonly BaseActionItemService<BaseActionItem> _baseActionItemService;
+
+        /// <summary>
+        /// Service for <see cref="DocumentOwner"/> service.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
@@ -41,6 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
+            _baseActionItemService = new BaseActionItemService<BaseActionItem>(UnitOfWork);
         }
 
         /// <summary>
@@ -243,7 +256,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </remarks>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.GroupsManage, "actionItemId", ResolverIdSource.BaseActionItemId)]
-        public PartialViewResult RemoveActioneeFromExemptList(int exemptActioneeId, int actionItemId)
+        public PartialViewResult DeleteActioneeFromExemptList(int exemptActioneeId, int actionItemId)
         {
             var exemptActionee = GetRepository<DocumentOwner>().Get(documentOwner => documentOwner.Id == exemptActioneeId)
                 .FirstOrDefault();
@@ -266,13 +279,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActioneeFromExemptListViewModel.ActionItemId), ResolverIdSource.BaseActionItemId)]
         public PartialViewResult DeleteAgendaActionItemModal(DeleteActioneeFromExemptListViewModel viewModel)
         {
-            var actionItem = GetRepository<BaseActionItem>().Get(viewModel.ActionItemId);
-            var actionee = GetRepository<DocumentOwner>().Get(viewModel.ActioneeId);
+            var actionItem = _baseActionItemService.Get(viewModel.ActionItemId);
+            var actionee = _documentOwnerService.Get(viewModel.ActioneeId);
             actionItem.RemoveSelfExemptActionee(actionee);
-            GetRepository<BaseActionItem>().Save(actionItem);
+            _baseActionItemService.Save(actionItem);
+
             return default(PartialViewResult);
         }
-
 
         /// <summary>
         /// Gets view to response to an action item.

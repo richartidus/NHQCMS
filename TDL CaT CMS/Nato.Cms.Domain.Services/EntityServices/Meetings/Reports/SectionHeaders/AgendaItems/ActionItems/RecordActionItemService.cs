@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
     /// <summary>
     /// Service for working with <see cref="RecordActionItem"/>.
     /// </summary>
-    public class RecordActionItemService : BaseDbEntityService<RecordActionItem>
+    public class RecordActionItemService : BaseActionItemService<RecordActionItem>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="RecordActionItemService"/> class.
