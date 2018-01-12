@@ -44,6 +44,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Gets or sets the ActionItem <see cref="DataStoreEntityBase.Id"/> value.
         /// </summary>
+        [Required]
         public int ActionItemId { get; set; }
 
         /// <summary>
