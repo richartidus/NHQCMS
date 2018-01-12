@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
@@ -37,6 +38,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Gets or sets the Actionee <see cref="DataStoreEntityBase.Id"/> value.
         /// </summary>
+        [Required]
         public int ActioneeId { get; set; }
 
         /// <summary>
