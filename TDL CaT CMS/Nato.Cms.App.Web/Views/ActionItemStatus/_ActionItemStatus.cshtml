@@ -100,13 +100,14 @@ else
 
                                     @if (Model.UserIsGroupManager)
                                     {
+                                        var closeIconStyle = Model.ParticipatingEntity == actionee.Abbreviation ? "text-impact-red fa fa-close no-underline" : "text-danger fa fa-close no-underline";
                                         @Ajax.ModalLink(
                                                 " ",
                                                 "Delete Exemptions",
                                                 "RemoveActioneeFromExemptList",
                                                 "ActionItemStatus",
                                                 new { exemptActioneeId = actionee.Id, actionItemId = actionItem.Id },
-                                                new { @class = Model.ParticipatingEntity == actionee.Abbreviation ? "text-impact-red fa fa-close no-underline" : "text-danger fa fa-close no-underline" })
+                                                new { @class = closeIconStyle })
                                         }
                                 </span>
                         }
