@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -226,14 +227,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meeting">The close date contained within the meeting details.</param>
         /// <returns>Action Items preventing the <see cref="Meeting"/> from closing.</returns>
-        private IEnumerable<AgendaActionItemPartialItemViewModel> GetActionItemsWithDeadlinesBeforeMeetingClosedDate(Meeting meeting)
+        private IEnumerable<RecordActionItemPartialItemViewModel> GetActionItemsWithDeadlinesBeforeMeetingClosedDate(Meeting meeting)
         {
-            var actionItems = GetRepository<AgendaActionItem>().Get()
+            var actionItems = GetRepository<RecordActionItem>().Get()
                 .Where(agendaActionItem =>
                     agendaActionItem.Meeting.Id == meeting.Id &&
-                    agendaActionItem.Deadline < meeting.End)
-                .Select(agendaActionItem =>
-                    new AgendaActionItemPartialItemViewModel(agendaActionItem));
+                    agendaActionItem.Deadline.Date <= meeting.End.Date)
+                .Select(recordActionItem =>
+                    new RecordActionItemPartialItemViewModel(recordActionItem));
 
             return actionItems;
         }
