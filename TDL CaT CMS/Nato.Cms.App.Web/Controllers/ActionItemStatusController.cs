@@ -246,7 +246,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult RemoveActioneeFromExemptList(int exemptActioneeId, int actionItemId)
         {
             var exemptActionee = GetRepository<DocumentOwner>().Get(m => m.Id == exemptActioneeId).FirstOrDefault();
-            var viewModel = new RemoveActioneeFromExemptListViewModel(exemptActionee, actionItemId);
+            var viewModel = new DeleteActioneeFromExemptListViewModel(exemptActionee, actionItemId);
             return PartialView("_DeleteActioneeFromExemptListModal", viewModel);
         }
 
@@ -260,8 +260,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </remarks>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(RemoveActioneeFromExemptListViewModel.ActionItemId), ResolverIdSource.BaseActionItemId)]
-        public PartialViewResult DeleteAgendaActionItemModal(RemoveActioneeFromExemptListViewModel viewModel)
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActioneeFromExemptListViewModel.ActionItemId), ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult DeleteAgendaActionItemModal(DeleteActioneeFromExemptListViewModel viewModel)
         {
             var actionItem = GetRepository<BaseActionItem>().Get(viewModel.ActionItemId);
             var actionee = GetRepository<DocumentOwner>().Get(viewModel.ActioneeId);

@@ -11,14 +11,14 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
     /// <remarks>
     /// An actionee is a type of <see cref="DocumentOwner"/>.
     /// </remarks>
-    public class RemoveActioneeFromExemptListViewModel
+    public class DeleteActioneeFromExemptListViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="RemoveActioneeFromExemptListViewModel"/> class.
+        /// Initializes a new instance of the <see cref="DeleteActioneeFromExemptListViewModel"/> class.
         /// </summary>
         /// <param name="exemptActionee">The Actionee this view-model represents.</param>
         /// <param name="actionItemId">The ID of the <see cref="BaseActionItem"/> being modified.</param>
-        public RemoveActioneeFromExemptListViewModel(DocumentOwner exemptActionee, int actionItemId)
+        public DeleteActioneeFromExemptListViewModel(DocumentOwner exemptActionee, int actionItemId)
         {
             ActionItemId = actionItemId;
             ActioneeId = exemptActionee.Id;
@@ -27,9 +27,9 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RemoveActioneeFromExemptListViewModel"/> class.
+        /// Initializes a new instance of the <see cref="DeleteActioneeFromExemptListViewModel"/> class.
         /// </summary>
-        public RemoveActioneeFromExemptListViewModel()
+        public DeleteActioneeFromExemptListViewModel()
         {
         }
 
