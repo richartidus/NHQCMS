@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -47,13 +48,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="sharePointWebService">Sharepoint web service.</param>
         public ActionItemStatusController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
             _baseActionItemService = new BaseActionItemService<BaseActionItem>(UnitOfWork);
+            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(UnitOfWork, sharePointWebService);
         }
 
         /// <summary>
