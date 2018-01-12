@@ -92,7 +92,8 @@ else
                     <td class="col-md-1">
                         @foreach (var actionee in actionItem.ExemptActionees)
                         {
-                            <span class="@(@Model.ParticipatingEntity == actionee.Abbreviation ? "label label-danger lable-action-item inline-block" : "label lable-action-item label-action-item-default inline-block" )">
+                            var labelStyling = @Model.ParticipatingEntity == actionee.Abbreviation ? "label label-danger lable-action-item inline-block" : "label lable-action-item label-action-item-default inline-block";
+                            <span class="@(labelStyling)">
                                     <strong>
                                         @actionee.Abbreviation
                                     </strong>
