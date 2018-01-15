@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
-                    .WithAuthor(GetCurrentUser())
+                    .WithAuthor(viewModel.Owner)
                     .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithTitle(viewModel.Title)
                     .WithFile(viewModel.UploadedFile)

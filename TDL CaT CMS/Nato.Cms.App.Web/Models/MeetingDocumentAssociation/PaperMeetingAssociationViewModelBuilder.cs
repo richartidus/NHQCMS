@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Exceptions;
@@ -62,6 +63,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.PaperTypeAbbreviation = PaperType.PaperTypeAbbreviaton;
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
+            viewModel.GroupUsers = new SelectList(SourceGroup.Accounts.Select(account => account.User).ToList());
 
             return viewModel;
         }

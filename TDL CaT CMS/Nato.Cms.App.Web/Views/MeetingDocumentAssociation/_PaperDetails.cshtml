@@ -72,6 +72,14 @@
 </div>
 
 <div class="form-group">
+    @Html.LabelFor(model => model.Owner, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
+        @Html.DropDownListFor(model => model.Owner, Model.GroupUsers, string.Empty, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AssociationDetails.MeetingId)
+    </div>
+</div>
+
+<div class="form-group">
     @Html.LabelFor(model => model.UploadedFile, new { @class = "control-label col-md-3" })
     <div class="col-md-9">
         @Html.EditorFor(model => model.UploadedFile)
