@@ -57,7 +57,7 @@ else
                         <strong>
                             @if (actionItem.IncludeAll)
                             {
-                                <span>Nations and SCs</span>
+                                <span class="label lable-action-item label-action-item-default inline-block">Nations and SCs</span>
                             }
                             else
                             {
@@ -67,22 +67,22 @@ else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary">@actionee.Abbreviation</span>
+                                             <span class="label label-primary lable-action-item inline-block">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
-                                             <span>@actionee.Abbreviation</span>
+                                             <span class="label lable-action-item label-action-item-default inline-block">@actionee.Abbreviation</span>
                                          }
                                      }
                                      else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary">@actionee.Abbreviation</span>
+                                             <span class="label label-primary lable-action-item inline-block">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
-                                             <span>@actionee.Abbreviation, </span>
+                                             <span class="label lable-action-item label-action-item-default inline-block">@actionee.Abbreviation, </span>
                                          }
                                      }
                                  }
