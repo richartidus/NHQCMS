@@ -67,5 +67,14 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             user.Email = "super.user@nato.systems.ltd";
             return user;
         }
+
+        /// <summary>
+        /// Gets a user assigned with a valid account assigned.
+        /// </summary>
+        /// <returns>A populated user with accounts and groups.</returns>
+        public static User GetValidUserWithAccount()
+        {
+            return GetValidUser(1, new[] { AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup()) });
+        }
     }
 }

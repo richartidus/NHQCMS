@@ -199,7 +199,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             actionItem.IncludeAllActionees = true;
 
             var viewModel = builder
-                .SetCurrentUser(CreateUserWithAccountAndGroup())
+                .SetCurrentUser(UserModels.GetValidUserWithAccount())
                 .SetActionItem(actionItem)
                 .Build();
 
@@ -227,7 +227,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Build the view model.
             var viewModel = builder
                 .SetActionItem(RecordActionItemModels.GetValidRecordActionItem())
-                .SetCurrentUser(CreateUserWithAccountAndGroup())
+                .SetCurrentUser(UserModels.GetValidUserWithAccount())
                 .Build();
 
             // Assert property is set correctly.
@@ -247,7 +247,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Get a user to use in the test, and exempt that users entity from the action item.
-            var exemptUser = CreateUserWithAccountAndGroup();
+            var exemptUser = UserModels.GetValidUserWithAccount();
             actionItem.SelfExemptActionee(exemptUser.GetParticipatingEntity());
 
             // Build the view model.
@@ -274,7 +274,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             closedActionItem.State = AgendaItemElementState.Closed;
 
             var viewModel = builder
-                .SetCurrentUser(CreateUserWithAccountAndGroup())
+                .SetCurrentUser(UserModels.GetValidUserWithAccount())
                 .SetActionItem(closedActionItem)
                 .Build();
 
@@ -296,7 +296,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Build the view model using the item created above.
             var viewModel = builder
-                .SetCurrentUser(CreateUserWithAccountAndGroup())
+                .SetCurrentUser(UserModels.GetValidUserWithAccount())
                 .SetActionItem(actionItem)
                 .Build();
 
@@ -328,7 +328,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Build the view model using the item created above.
             var viewModel = builder
-                .SetCurrentUser(CreateUserWithAccountAndGroup())
+                .SetCurrentUser(UserModels.GetValidUserWithAccount())
                 .SetActionItem(actionItem)
                 .Build();
 
@@ -356,18 +356,11 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Set the builder up.
             validBuilder.SetActionItem(RecordActionItemModels.GetValidRecordActionItem());
-            validBuilder.SetCurrentUser(CreateUserWithAccountAndGroup());
+            validBuilder.SetCurrentUser(UserModels.GetValidUserWithAccount());
 
             return validBuilder;
         }
 
-        /// <summary>
-        /// Helper to generate user with accounts and groups.
-        /// </summary>
-        /// <returns>A populated user with accounts and groups.</returns>
-        private static User CreateUserWithAccountAndGroup()
-        {
-            return UserModels.GetValidUser(1, new[] { AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup()) });
-        }
+
     }
 }
