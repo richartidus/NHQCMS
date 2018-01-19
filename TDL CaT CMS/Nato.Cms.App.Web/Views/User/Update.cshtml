@@ -225,13 +225,14 @@
                 @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
-            @if (Model.SuperCurrentUser && !Model.IsCurrentUser) 
-            { 
-                <label> 
-                    @Html.CheckBoxFor(model => model.SuperUser) 
-                    @Html.LabelFor(model => model.SuperUser) 
-                </label> 
-            } 
+
+            @if (Model.IsCurrentSupperUser && Model.IsCurrentUser == false)
+            {
+                <label>
+                    @Html.CheckBoxFor(model => model.SuperUser)
+                    @Html.LabelFor(model => model.SuperUser)
+                </label>
+            }
         </div>
 
         <div class="col-md-12">

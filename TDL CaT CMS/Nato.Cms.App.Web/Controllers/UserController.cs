@@ -1109,8 +1109,14 @@ namespace Nato.Cms.App.Web.Controllers
             user.State = model.State;
             user.ZipCode = model.ZipCode;
             user.Country = country;
-            user.SuperUser = model.SuperUser;
-            
+
+            // Only super users can update the status of another super user.
+            var currentUser = GetCurrentUser();
+            if (currentUser.SuperUser && currentUser.Id != user.Id)
+            {
+                user.SuperUser = model.SuperUser;
+            }
+
             return user;
         }
 
