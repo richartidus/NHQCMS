@@ -226,7 +226,7 @@
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
 
-            @if (Model.IsCurrentSupperUser && Model.IsCurrentUser == false)
+            @if (Model.IsCurrentUserSuperUser && Model.IsCurrentUser == false)
             {
                 <label>
                     @Html.CheckBoxFor(model => model.SuperUser)
