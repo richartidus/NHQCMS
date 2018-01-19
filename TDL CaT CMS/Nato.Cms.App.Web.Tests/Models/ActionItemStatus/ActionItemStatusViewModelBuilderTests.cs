@@ -360,7 +360,5 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             return validBuilder;
         }
-
-
     }
 }
