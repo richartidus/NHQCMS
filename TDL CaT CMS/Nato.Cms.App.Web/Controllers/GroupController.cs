@@ -34,6 +34,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class GroupController : CmsController
     {
         /// <summary>
+        /// Service for working with <see cref="DocumentCollaboration"/> entities.
+        /// </summary>
+        private readonly IDocumentCollaborationService _documentCollaborationService;
+
+        /// <summary>
         /// Service for working with <see cref="SupportStaff"/> entities.
         /// </summary>
         private readonly SupportStaffService _supportStaffService;
@@ -56,14 +61,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        /// <param name="documentCollaborationService">Service for working with <see cref="DocumentCollaboration"/> entities.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
             IMailHandler mailHandler,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            IDocumentCollaborationService documentCollaborationService)
             : base(logger, unitOfWork)
         {
+            _documentCollaborationService = documentCollaborationService ?? throw new ArgumentNullException(nameof(documentCollaborationService));
             _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
             _groupService = new GroupService(unitOfWork);
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
@@ -370,6 +378,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
+            viewModel.CollaborationsViewModel = GetCollaborationViewModel(group.Id);
 
             return View("Index", viewModel);
         }
@@ -976,6 +985,27 @@ namespace Nato.Cms.App.Web.Controllers
 
             ViewBag.GroupName = GetRepository<Group>().Get(groupId).Name;
             return accounts.Select(account => new ParticipantsUserViewModel(account));
+        }
+
+        /// <summary>
+        /// Generate the Collaborations View Model
+        /// </summary>
+        /// <param name="groupId">The ID of the group to get the participants for.</param>
+        /// <returns>View Model containing the documents as an originator and a collaborator</returns>
+        private MyCollaborationViewModel GetCollaborationViewModel(int groupId)
+        {
+            var user = GetCurrentUser();
+            var group = _groupService.Get(groupId);
+
+            var documentsAsCollaborator = _documentCollaborationService.GetActiveForUserAsCollaboratorGroup(user, group).ToList();
+            var documentsAsOriginator = _documentCollaborationService.GetActiveForUserAsOriginatorGroup(user, group).ToList();
+
+            return new MyCollaborationViewModel
+            {
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
+                UsersEmail = GetCurrentUser().Email
+            };
         }
     }
 }

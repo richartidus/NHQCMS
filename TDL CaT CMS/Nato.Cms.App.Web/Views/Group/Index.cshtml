@@ -7,6 +7,8 @@
 
 @{ Html.RenderPartial("DisplayTemplates/HomeGroupPartialView", Model); }
 
+@{ Html.RenderPartial("DisplayTemplates/MyCollaborationsPartial", Model.CollaborationsViewModel); }
+
 @{ Html.RenderAction("ActionItemsPartial", "ActionItemStatus", new { Model.GroupId }); }
 
 
