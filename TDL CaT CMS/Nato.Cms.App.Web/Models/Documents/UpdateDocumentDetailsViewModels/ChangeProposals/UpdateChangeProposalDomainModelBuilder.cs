@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 }
 
                 constructedChangeProposal.Title = _changeProposalViewModel.Title;
-                constructedChangeProposal.TargetEdition = GetConfigurationItemEdition();
+                constructedChangeProposal.TargetEdition = GetConfigurationItemEdition(constructedChangeProposal);
                 constructedChangeProposal.NationalCode = _changeProposalViewModel.NationalCode;
             }
 
@@ -118,8 +118,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// <summary>
         /// Retrieve the selected <see cref="ConfigurationItemEdition"/> for the <see cref="ChangeProposal"/>.
         /// </summary>
+        /// <param name="changeProposal"><see cref="ChangeProposal"/> to retrieve <see cref="ConfigurationItemEdition"/> for.</param>
         /// <returns>The selected <see cref="ConfigurationItemEdition"/>.</returns>
-        private ConfigurationItemEdition GetConfigurationItemEdition()
+        private ConfigurationItemEdition GetConfigurationItemEdition(ChangeProposal changeProposal)
         {
             // Configuration item edition is required if updating the first revision of a proposal.
             if (_changeProposalViewModel.ConfigurationItemEditionId.HasValue == false)
@@ -127,9 +128,16 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 throw new ModelInvalidException(nameof(_changeProposalViewModel.ConfigurationItemEditionId), "Configuration Item Edition is required.");
             }
 
-            return UnitOfWork
+            // Following line forces EF to access the value, otherwise lazy-loading does not allow a new value to be assigned.
+            // When a breakpoint is hit lazy-loading is triggered, making it look like the following line is not required.
+            // When all breakpoints are removed (or running in release) the following line is required.
+            var editionToUpdate = changeProposal.TargetEdition;
+
+            editionToUpdate = UnitOfWork
                 .GetRepository<ConfigurationItemEdition>()
                 .Get(_changeProposalViewModel.ConfigurationItemEditionId.Value);
+
+            return editionToUpdate;
         }
     }
 }
