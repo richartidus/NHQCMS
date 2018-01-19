@@ -8,7 +8,7 @@
 
 <h2 class="inline-block">
     @ViewBag.Title
-    @if (Model.CurrentUser.SuperUser)
+    @if (Model.CurrentUser.SuperUser && Model.SuperUser)
     {
         <span class="btn btn-primary disabled">Super User</span>
     }
