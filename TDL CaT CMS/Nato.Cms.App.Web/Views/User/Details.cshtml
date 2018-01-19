@@ -8,9 +8,9 @@
 
 <h2 class="inline-block">
     @ViewBag.Title
-    @if (Model.CurrentUser.SuperUser && Model.SuperUser)
+    @if (Model.CurrentUser.SuperUser)
     {
-        <span id="isSuperUser" class="btn btn-primary disabled">SuperUser</span>
+        <span class="btn btn-primary disabled">Super User</span>
     }
 </h2>
 @if (ViewBag.ShowEditButton != null)
@@ -39,7 +39,7 @@
             @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
             {
                 <th>Reason</th>
-            }   
+            }
             @if (Model.IsCurrentUser)
             {
                 <th class="dt-no-sort">Email Action Notifications</th>

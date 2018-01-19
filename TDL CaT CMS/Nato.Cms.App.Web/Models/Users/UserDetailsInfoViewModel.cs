@@ -30,7 +30,6 @@ namespace Nato.Cms.App.Web.Models.Users
             OrganisationName = user.Organisation;
             OfficeSymbolName = user.OfficeSymbol?.Name;
             Position = user.Position;
-            SuperUser = user.SuperUser;
 
             Email = user.Email;
             AdditionalEmail = user.AdditionalEmail;
@@ -126,10 +125,5 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets a value of the current User that is using the system.
         /// </summary>
         public User CurrentUser { get; set; }
-        
-        /// <summary>
-        /// Gets if the user is a SuperUser.
-        /// </summary>
-        public bool SuperUser { get; }
     }
 }
