@@ -172,10 +172,10 @@ namespace Nato.Cms.App.Web.Models.Users
         public SelectList OfficeSymbols { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the user that is being edited has Super User privileges.
+        /// Gets or sets a value indicating whether the user that is being edited has Super User privileges.
         /// </summary>
         [Display(Name = "Super User")]
-        public bool SuperUser { get; }
+        public bool SuperUser { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether the current logged in user is the same as the user that is being edited.

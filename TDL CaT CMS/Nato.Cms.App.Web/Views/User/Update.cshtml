@@ -228,10 +228,10 @@
 
             @if (Model.IsCurrentUserSuperUser && Model.IsCurrentUser == false)
             {
-                <label>
+                <div class="form-group">
                     @Html.CheckBoxFor(model => model.SuperUser)
                     @Html.LabelFor(model => model.SuperUser)
-                </label>
+                </div>
             }
         </div>
 
