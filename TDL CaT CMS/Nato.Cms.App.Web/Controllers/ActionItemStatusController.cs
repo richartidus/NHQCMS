@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -30,16 +31,24 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
+        /// Service for working with an <see cref="ActionItemResponse"/>.
+        /// </summary>
+        private readonly ActionItemResponseService _actionItemResponseService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="actionItemResponseService">Service for working with an <see cref="ActionItemResponse"/>.</param>
         public ActionItemStatusController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ActionItemResponseService actionItemResponseService)
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
+            _actionItemResponseService = actionItemResponseService;
         }
 
         /// <summary>
@@ -218,6 +227,37 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for confirming the removal of a response from a meeting action item.
+        /// </summary>
+        /// <param name="responseId">ID of the <see cref="ActionItemResponse"/>.</param>
+        /// <returns>Modal contents with conformation form to remove the <see cref="ActionItemResponse"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "responseId", ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult DeleteActionItemResponseModal(int responseId)
+        {
+            var response = GetRepository<ActionItemResponse>().Get(responseId);
+            var viewModel = new DeleteActionItemResponseViewModel(response);
+
+            return PartialView("_DeleteActionItemResponseModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="ActionItemResponse"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActionItemResponseViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult DeleteActionItemResponseModal(DeleteActionItemResponseViewModel viewModel)
+        {
+            var response = GetRepository<ActionItemResponse>().Get(viewModel.ResponseId);
+            _actionItemResponseService.Delete(response);
+
+            return default(PartialViewResult);
+        }
+
+        /// <summary>
         /// Given a particular meeting and HoD, return the outstanding Action Items.
         /// </summary>
         /// <param name="id">The Meeting Id</param>
@@ -307,10 +347,10 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemStatusListViewModels = new List<ActionItemStatusViewModel>();
             foreach (var actionItem in actionItemsForMeeting)
             {
-               var viewModel = _actionItemStatusViewModelBuilder
-                    .SetCurrentUser(GetCurrentUser())
-                    .SetActionItem(actionItem)
-                    .Build();
+                var viewModel = _actionItemStatusViewModelBuilder
+                     .SetCurrentUser(GetCurrentUser())
+                     .SetActionItem(actionItem)
+                     .Build();
 
                 actionItemStatusListViewModels.Add(viewModel);
             }

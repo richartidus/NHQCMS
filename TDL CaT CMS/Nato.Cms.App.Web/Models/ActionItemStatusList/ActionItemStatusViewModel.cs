@@ -85,5 +85,10 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// Gets or sets the ID of the <see cref="Meeting"/> the item was raised at.
         /// </summary>
         public int MeetingRasiedAtId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current logged in user is a Group Manager.
+        /// </summary>
+        public bool UserIsGroupManager { get; set; }
     }
 }
