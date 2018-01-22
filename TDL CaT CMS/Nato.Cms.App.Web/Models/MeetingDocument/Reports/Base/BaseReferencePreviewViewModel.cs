@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         {
             Position = reference.Position;
             RevisionDocumentNumber = reference.Revision.DocumentName;
-            RevisionId = reference.Revision.Id;
+            ReferenceId = reference.Id;
 
             if (reference.IsInitialRaising)
             {
@@ -37,9 +37,9 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         public string RevisionDocumentNumber { get; }
 
         /// <summary>
-        /// Gets the ID of the revision being referenced.
+        /// Gets the ID of the reference.
         /// </summary>
-        public int RevisionId { get; }
+        public int ReferenceId { get; }
 
         /// <summary>
         /// Gets or sets the styles to apply to the element.
