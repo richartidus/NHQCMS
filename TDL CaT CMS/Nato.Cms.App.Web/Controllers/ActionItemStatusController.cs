@@ -305,10 +305,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(Permission.GroupsManage, "actionItemId", ResolverIdSource.BaseActionItemId)]
         public PartialViewResult DeleteActioneeFromExemptList(int exemptActioneeId, int actionItemId)
         {
-            var exemptActionee = GetRepository<DocumentOwner>().Get(documentOwner => documentOwner.Id == exemptActioneeId)
-                .FirstOrDefault();
-            var actionItem = GetRepository<BaseActionItem>().Get(baseActionItem => baseActionItem.Id == actionItemId)
-                .FirstOrDefault();
+            var exemptActionee = _documentOwnerService.Get(exemptActioneeId);
+            var actionItem = _baseActionItemService.Get(actionItemId);
             var viewModel = new DeleteActioneeFromExemptListViewModel(exemptActionee, actionItem);
             return PartialView("_DeleteActioneeFromExemptListModal", viewModel);
         }
