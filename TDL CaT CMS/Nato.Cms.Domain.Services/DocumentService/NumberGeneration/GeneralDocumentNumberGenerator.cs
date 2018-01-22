@@ -97,7 +97,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             {
                 throw new BuilderException("Date cannot be null.", nameof(SetDate));
             }
-
         }
     }
 }
