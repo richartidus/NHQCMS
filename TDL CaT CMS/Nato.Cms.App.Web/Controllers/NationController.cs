@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Reinstate(NationViewModel viewModel)
         {
             var nationToReinstate = _nationService.Get(viewModel.Id, true);
-            _nationService.ArchiveNation(nationToReinstate, false);
+            _nationService.Archive(nationToReinstate, false);
 
             return RedirectToAction("Archived");
         }
@@ -204,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var entity = _nationService.Get(model.Id);
-                _nationService.Archive(entity);
+                _nationService.ArchiveNation(entity);
             }
 
             return RedirectToAction("Index");

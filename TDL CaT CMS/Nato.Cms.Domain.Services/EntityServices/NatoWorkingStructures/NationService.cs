@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
             {
                 try
                 {
-                    base.Archive(nation);
+                    Archive(nation);
 
                     // For each of the given communities, sever it's link to the archived nation.
                     foreach (var community in nation.Communities.ToList())
