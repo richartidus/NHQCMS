@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         {
             var documentNumber = CreatePaperAssociationNumber(documentDetails);
 
-            var informationPaper = new Paper(documentNumber, documentDetails.Author.GetParticipatingEntity(), documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
+            var informationPaper = new Paper(documentNumber, documentDetails.DocumentOwner, documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
             {
                 Title = documentDetails.Title
             };

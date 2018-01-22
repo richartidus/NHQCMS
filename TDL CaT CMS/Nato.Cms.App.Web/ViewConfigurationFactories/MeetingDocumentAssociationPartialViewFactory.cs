@@ -42,6 +42,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         private readonly User _currentUser;
 
+        /// <summary>
+        /// Get all of the <see cref="DocumentOwner"/>s.
+        /// </summary>
         private readonly DocumentOwnerService<DocumentOwner> _ownerService;
 
         /// <summary>
@@ -54,6 +57,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The user creating a new document.</param>
+        /// <param name="ownerService">DocumentOwnerService to collect <see cref="DocumentOwner"/>.</param>
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
             User currentUser,

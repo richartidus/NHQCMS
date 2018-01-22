@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models
@@ -12,6 +13,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         /// The <see cref="PaperDocumentType"/> for the document.
         /// </summary>
         private PaperDocumentType _paperDocumentType;
+
+        /// <summary>
+        /// The <see cref="DocumentOwner"/> for the document.
+        /// </summary>
+        private DocumentOwner _documentOwner;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PaperDocumentAssociationModelBuilder"/> class.
@@ -32,6 +38,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
             _paperDocumentType = UnitOfWork.GetRepository<PaperDocumentType>().Get(documentTypeId);
             return this;
         }
+        
+        public PaperDocumentAssociationModelBuilder WithDocumentOwner(DocumentOwner documentOwner)
+        {
+            _documentOwner = UnitOfWork.GetRepository<DocumentOwner>().Get(documentOwner.Id);
+            return this;
+        }
 
         /// <summary>
         /// Construct a <see cref="ChangeProposalDocumentAssociationModel"/> from the set values.
@@ -48,7 +60,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
                 Title = Title,
                 UploadedFile = File,
                 PaperDocumentType = _paperDocumentType,
-                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber
+                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber,
+                DocumentOwner = _documentOwner
             };
 
             return paperModel;

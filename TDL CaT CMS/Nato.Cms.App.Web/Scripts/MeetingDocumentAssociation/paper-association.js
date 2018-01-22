@@ -17,7 +17,6 @@
             inputs = paperAssociation.options.inputs;
 
             inputs.documentNumberInputs = [inputs.titleInput, inputs.meetingInput, inputs.sequenceNumberInput, inputs.documentOwnerId];
-            console.log(inputs.documentOwnerId)
             $(inputs.titleInput).focus();
             paperAssociation.bindEventHandlers();
             paperAssociation.updatePrefix();

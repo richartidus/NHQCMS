@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// Selected <see cref="DocumentOwner"/>
         /// </summary>
         [DisplayName("Document Owner")]
-        public DocumentOwner DocumentOwner { get; set; }
+        public int DocumentOwner { get; set; }
 
         /// <summary>
         /// Gets or sets the file that the user will upload for association to a <see cref="Meeting"/>.

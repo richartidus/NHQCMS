@@ -234,14 +234,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
+                var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService,
+                    _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper
-                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+                    .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value,
+                        viewModel.OriginatorsChoice.Members);
+
+                var documentOwner = _ownerService.Get(viewModel.DocumentOwner);
 
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
                     .WithAuthor(GetCurrentUser())
+                    .WithDocumentOwner(documentOwner)
                     .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithTitle(viewModel.Title)
                     .WithFile(viewModel.UploadedFile)

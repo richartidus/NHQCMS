@@ -1,5 +1,4 @@
-﻿@using System.Web.Mvc.Html
-@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
+﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
 
 @Html.AntiForgeryToken()
 @Html.HiddenFor(model => model.GroupId)
@@ -58,8 +57,7 @@
 <div class="form-group">
     @Html.LabelFor(model => model.DocumentOwner, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.DocumentOwner, Model.DocumentOwnerList, "", new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.DocumentOwner)
+        @Html.DropDownListFor(model => model.DocumentOwner, Model.DocumentOwnerList, String.Empty, new { @class = "form-control" })
     </div>
 </div>
 

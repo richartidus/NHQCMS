@@ -71,8 +71,9 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.PaperTypeAbbreviation = PaperType.PaperTypeAbbreviaton;
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
-            viewModel.DocumentOwnerList = new SelectList(_ownerService.GetAll(), "Id", "Name");
-            viewModel.DocumentOwner = CurrentUser.AssociatedBody;
+            var orderedQueryable = _ownerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name);
+            viewModel.DocumentOwnerList = new SelectList(orderedQueryable, "Id", "Name");
+            viewModel.DocumentOwner = CurrentUser.AssociatedBody.Id;
             return viewModel;
         }
 

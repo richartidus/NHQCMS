@@ -105,7 +105,6 @@
             @Html.LabelFor(model => model.DocumentOwner, new { @class = "col-sm-3 control-label" }) 
             <div class="col-sm-9"> 
                 @Html.DropDownListFor(model => model.DocumentOwner, Model.DocumentOwnerList, "", new { @class = "form-control" }) 
-                @Html.ValidationMessageFor(model => model.DocumentOwner) 
             </div> 
         </div> 
         

@@ -35,6 +35,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <summary> 
         /// Gets or sets the details of <see cref="DocumentOwner"/>. 
         /// </summary> 
-        public DocumentOwner DocumentOwner { get; set; }
+        public int DocumentOwner { get; set; }
     }
 }
