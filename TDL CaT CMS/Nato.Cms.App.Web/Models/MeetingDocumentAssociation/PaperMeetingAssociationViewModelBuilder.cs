@@ -16,6 +16,9 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     /// </summary>
     public class PaperMeetingAssociationViewModelBuilder : NewPaperViewModelFactory
     {
+        /// <summary>
+        /// Provides access to <see cref="DocumentOwner"/>.
+        /// </summary>
         private readonly DocumentOwnerService<DocumentOwner> _ownerService;
 
         /// <summary>
@@ -29,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">Current user that is constructing the view model.</param>
         /// <param name="group">Group that the view model is for.</param>
-        /// <param name="ownerService"></param>
+        /// <param name="ownerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/>.</param>
         public PaperMeetingAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> ownerService)
             : base(unitOfWork, currentUser, group)
         {
@@ -68,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.PaperTypeAbbreviation = PaperType.PaperTypeAbbreviaton;
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
-            viewModel.DocumentOwnerList = new SelectList(_ownerService.GetAll(),"Id","Name");
+            viewModel.DocumentOwnerList = new SelectList(_ownerService.GetAll(), "Id", "Name");
             viewModel.DocumentOwner = CurrentUser.AssociatedBody;
             return viewModel;
         }

@@ -4,7 +4,7 @@ using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures; 
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
@@ -22,18 +22,18 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// Gets or sets the abbreviation of the <see cref="PaperDocumentType"/> being associated.
         /// </summary>
         public string PaperTypeAbbreviation { get; set; }
-        
+
         /// <summary>
-        /// Returns the list of users within selected group.
+        /// Returns the list of <see cref="DocumentOwner"/> within selected group.
         /// </summary>
         public SelectList DocumentOwnerList { get; set; }
-        
+
         /// <summary>
-        /// Document is assigned to.
+        /// Selected <see cref="DocumentOwner"/>
         /// </summary>
         [DisplayName("Document Owner")]
         public DocumentOwner DocumentOwner { get; set; }
-        
+
         /// <summary>
         /// Gets or sets the file that the user will upload for association to a <see cref="Meeting"/>.
         /// </summary>

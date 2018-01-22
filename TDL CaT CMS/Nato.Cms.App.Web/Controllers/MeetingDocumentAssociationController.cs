@@ -36,6 +36,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingDocumentAssociationController : DocumentGenerationController
     {
         /// <summary>
+        /// DocumentOwnerService to provide access to <see cref="DocumentOwner"/>.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+
+        /// <summary>
         /// Permission checker for checking permissions.
         /// </summary>
         private IPermissionChecker _permissionChecker;
@@ -50,7 +55,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IDocumentRevisionService _documentRevisionService;
 
-        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationController"/> class.
@@ -60,15 +64,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        /// <param name="ownerService">ownerService</param>
+        /// <param name="ownerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            DocumentOwnerService<DocumentOwner> ownerService
-            )
+            DocumentOwnerService<DocumentOwner> ownerService)
             : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
@@ -131,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(),_ownerService);
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _ownerService);
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
@@ -154,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var paperNumberGenerator = new PaperNumberGenerator(UnitOfWork)
                 .SetPaperType(paperType)
-                .SetOriginator(documentOwner) // Current User's Participating entity.
+                .SetOriginator(documentOwner) // Current User's Participating entity or DocumentOwner.
                 .SetMeeting(meeting);
 
             var json = new JsonContainer()
