@@ -557,7 +557,7 @@ input[type=file] {
         color: black;
     }
 
-.no-underline, 
+.no-underline,
 .no-underline:hover {
     text-decoration: none;
 }
