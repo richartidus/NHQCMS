@@ -1,12 +1,13 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
@@ -15,6 +16,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     /// </summary>
     public class PaperMeetingAssociationViewModelBuilder : NewPaperViewModelFactory
     {
+        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+
         /// <summary>
         /// View model factory for constructing a <see cref="PaperMeetingAssociationViewModel"/>.
         /// </summary>
@@ -26,9 +29,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">Current user that is constructing the view model.</param>
         /// <param name="group">Group that the view model is for.</param>
-        public PaperMeetingAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group)
+        /// <param name="ownerService"></param>
+        public PaperMeetingAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> ownerService)
             : base(unitOfWork, currentUser, group)
         {
+            _ownerService = ownerService;
             _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(unitOfWork, currentUser, group);
         }
 
@@ -63,8 +68,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.PaperTypeAbbreviation = PaperType.PaperTypeAbbreviaton;
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
-            viewModel.GroupUsers = new SelectList(SourceGroup.Accounts.Select(account => account.User).ToList());
-
+            viewModel.DocumentOwnerList = new SelectList(_ownerService.GetAll(),"Id","Name");
+            viewModel.DocumentOwner = CurrentUser.AssociatedBody;
             return viewModel;
         }
 

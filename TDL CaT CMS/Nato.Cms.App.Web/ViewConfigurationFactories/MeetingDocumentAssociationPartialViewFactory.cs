@@ -4,8 +4,10 @@ using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -40,6 +42,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         private readonly User _currentUser;
 
+        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+
         /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
@@ -52,10 +56,12 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="currentUser">The user creating a new document.</param>
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
-            User currentUser)
+            User currentUser,
+            DocumentOwnerService<DocumentOwner> ownerService)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
+            _ownerService = ownerService;
         }
 
         /// <summary>
@@ -98,7 +104,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var paperDocumentType = GetPaperDocumentType(documentType);
             var viewName = GetPaperViewName(documentType);
 
-            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group)
+            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _ownerService)
                 .WithPaperType(paperDocumentType)
                 .Build();
 
@@ -126,7 +132,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             if (GroupHasClosedMeetings(group) == false)
             {
-                throw new NoClosedMeetingException($"Group {group.Name} with an Id of '{group.Id}' does not contain a closed meeting.");
+                throw new NoClosedMeetingException(
+                    $"Group {group.Name} with an Id of '{group.Id}' does not contain a closed meeting.");
             }
         }
 

@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
 {
@@ -21,5 +22,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
         /// Gets or sets a value indicating whether to retrieve the full number.
         /// </summary>
         public bool GetFullNumber { get; set; }
+        
+        /// <summary>
+        /// Gets or sets a value indicating whether to retrieve the full number.
+        /// </summary>
+        public int DocumentOwnerId { get; set; }
     }
 }

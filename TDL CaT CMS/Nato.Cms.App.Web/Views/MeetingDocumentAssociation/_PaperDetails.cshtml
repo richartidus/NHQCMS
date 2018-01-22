@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
+﻿@using System.Web.Mvc.Html
+@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
 
 @Html.AntiForgeryToken()
 @Html.HiddenFor(model => model.GroupId)
@@ -54,6 +55,14 @@
     </div>
 </div>
 
+<div class="form-group">
+    @Html.LabelFor(model => model.DocumentOwner, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
+        @Html.DropDownListFor(model => model.DocumentOwner, Model.DocumentOwnerList, "", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.DocumentOwner)
+    </div>
+</div>
+
 <div class="form-group hide">
     @Html.LabelFor(model => model.AssociationDetails.SelectedSequenceNumber, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
@@ -68,14 +77,6 @@
         <p class="form-control-static">
             <span id="DocumentNumberPrefix"></span><span id="DocumentSequenceNumber"></span><span id="DocumentNumberTitle"></span>
         </p>
-    </div>
-</div>
-
-<div class="form-group">
-    @Html.LabelFor(model => model.Owner, new { @class = "col-sm-3 control-label" })
-    <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.Owner, Model.GroupUsers, string.Empty, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.Owner)
     </div>
 </div>
 
@@ -119,7 +120,8 @@
             paperDocumentTypeId: '@Model.PaperDocumentTypeId',
             sequenceNumberInput: $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)"),
             sequenceGenerationTypeInput: $(".auto-generate-number-option"),
-            sequenceTitleInput: $("#DocumentSequenceNumber")
+            sequenceTitleInput: $("#DocumentSequenceNumber"),
+            documentOwnerId: $("#@Html.IdFor(model => model.DocumentOwner)")
         };
 
         paperAssociation.init();

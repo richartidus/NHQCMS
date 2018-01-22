@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -20,6 +21,7 @@ using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -48,6 +50,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IDocumentRevisionService _documentRevisionService;
 
+        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationController"/> class.
         /// </summary>
@@ -56,17 +60,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="ownerService">ownerService</param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            DocumentOwnerService<DocumentOwner> ownerService
+            )
             : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
             _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService);
             _documentRevisionService = documentRevisionService;
+            _ownerService = ownerService;
         }
 
         /// <summary>
@@ -123,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser());
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(),_ownerService);
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
@@ -142,10 +150,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var paperType = GetRepository<PaperDocumentType>().Get(newNumberRequest.PaperDocumentTypeId);
             var meeting = GetRepository<Meeting>().Get(newNumberRequest.MeetingId);
+            var documentOwner = GetRepository<DocumentOwner>().Get(newNumberRequest.DocumentOwnerId);
 
             var paperNumberGenerator = new PaperNumberGenerator(UnitOfWork)
                 .SetPaperType(paperType)
-                .SetOriginator(GetCurrentUser().GetParticipatingEntity()) // Current User's Participating entity.
+                .SetOriginator(documentOwner) // Current User's Participating entity.
                 .SetMeeting(meeting);
 
             var json = new JsonContainer()
@@ -228,7 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
-                    .WithAuthor(viewModel.Owner)
+                    .WithAuthor(GetCurrentUser())
                     .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithTitle(viewModel.Title)
                     .WithFile(viewModel.UploadedFile)
