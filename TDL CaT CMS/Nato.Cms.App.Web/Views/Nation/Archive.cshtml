@@ -39,8 +39,12 @@
             </tbody>
         </table>
 
+        <h4>
+            Additional considerations
+        </h4>
+
         <p>
-            In addition, this will remove the nation from the following releasabilities:
+            This will remove the nation from the following releasabilities:
         </p>
 
         if (Model.ReleasabilityNames.Any())
@@ -72,6 +76,57 @@
                 </p>
             </div>
         }
+
+        <p>
+            This will remove the nation from the following originators choices:
+        </p>
+
+        if (Model.OriginatorsChoices.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <colgroup>
+                    <col class="col-xs-1" />
+                    <col class="col-xs-7" />
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayNameFor(item => item.OriginatorsChoices)</td>
+                        <td>
+                            @foreach (var originatorsChoice in Model.OriginatorsChoices)
+                            {
+                                @originatorsChoice
+                                <br />
+                            }
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="well">
+                <p>
+                    This nation is not attached to any originators choices.
+                </p>
+            </div>
+        }
+
+        <p>
+            This will remove the nation from the following communities:
+        </p>
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-1" />
+                <col class="col-xs-7" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Communities)</td>
+                    <td>@Html.DisplayFor(item => item.CommunityNames, "_StringList")</td>
+                </tr>
+            </tbody>
+        </table>
 
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })

@@ -75,6 +75,12 @@ namespace Nato.Cms.App.Web.Models.Nations
                 {
                     viewModel.ReleasabilityNames = _nation.Releasabilities
                         .OrderBy(releasability => releasability.DisplayName)
+                        .Where(releasability => releasability.OriginatorsChoice == false)
+                        .Select(releasability => releasability.DisplayName);
+
+                    viewModel.OriginatorsChoices = _nation.Releasabilities
+                        .OrderBy(releasability => releasability.DisplayName)
+                        .Where(releasability => releasability.OriginatorsChoice)
                         .Select(releasability => releasability.DisplayName)
                         .Distinct();
                 }

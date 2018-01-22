@@ -71,6 +71,12 @@ namespace Nato.Cms.App.Web.Models.Nations
         public IEnumerable<string> CommunityNames { get; set; }
 
         /// <summary>
+        /// Gets or sets the name of the originators choice the nation belongs to. Used in list view on index page.
+        /// </summary>
+        [DisplayName("Originators Choices")]
+        public IEnumerable<string> OriginatorsChoices { get; set; }
+
+        /// <summary>
         /// Gets or sets the names of all the releasabilities for this nation.
         /// </summary>
         [DisplayName("Releasability Names")]
