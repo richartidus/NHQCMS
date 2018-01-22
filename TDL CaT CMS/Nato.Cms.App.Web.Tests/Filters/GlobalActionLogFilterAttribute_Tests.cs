@@ -86,49 +86,6 @@ namespace Nato.Cms.App.Web.Tests.Filters
         }
 
         /// <summary>
-        /// Splits a log message into a dictionary of key pairs.
-        /// </summary>
-        /// <param name="logMessage">The log message to split.</param>
-        /// <returns>Dictionary of key pairs.</returns>
-        private Dictionary<string, string> LogMessageToDictionary(string logMessage)
-        {
-            var localLog = RemoveWhiteSpaceFromSeperators(logMessage);
-            var elements = MessageElementsToArray(localLog);
-
-            return elements.Select(ElementToArray).ToDictionary(keyPairArray => keyPairArray[0], keyPairArray => keyPairArray[1]);
-        }
-
-        /// <summary>
-        /// Splits a key pair string into an array with one element containing the key and another containing the value.
-        /// </summary>
-        /// <param name="keyPairElement">The key pair string to split.</param>
-        /// <returns>Array containing the key at [0] and the value at [1].</returns>
-        private string[] ElementToArray(string keyPairElement)
-        {
-            return keyPairElement.Split(':');
-        }
-
-        /// <summary>
-        /// Splits a log message into a string array. Each string in the array contains a key pair separated by a colon.
-        /// </summary>
-        /// <param name="logMessage">The log message to split.</param>
-        /// <returns>Array of log elements.</returns>
-        private string[] MessageElementsToArray(string logMessage)
-        {
-            return logMessage.Split('|');
-        }
-
-        /// <summary>
-        /// Removes whitespace from around log message separation characters.
-        /// </summary>
-        /// <param name="logMessage">The log message to process.</param>
-        /// <returns>Passed string white whitespace removed from around separation characters.</returns>
-        private string RemoveWhiteSpaceFromSeperators(string logMessage)
-        {
-            return logMessage.Replace(" | ", "|").Replace(": ", ":");
-        }
-
-        /// <summary>
         /// Gets a mocked controller context with test route data.
         /// </summary>
         /// <typeparam name="T">The type of context to mock.</typeparam>

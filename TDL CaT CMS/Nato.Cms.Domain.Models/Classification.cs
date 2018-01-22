@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-              var trimValue = value.Trim();
+                var trimValue = value.Trim();
 
                 if (trimValue == string.Empty)
                 {

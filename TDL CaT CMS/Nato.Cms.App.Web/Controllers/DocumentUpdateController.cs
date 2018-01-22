@@ -100,7 +100,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(model).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
-                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), model);
             }
 
             return result;
@@ -143,7 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(model).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
-                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), model);
             }
 
             return result;
@@ -185,7 +183,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
-                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), viewModel);
             }
 
             return result;

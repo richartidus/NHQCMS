@@ -142,7 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult VotingResults(int groupId, int? periodId)
         {
             ActionResult result;
-            
             try
             {
                 // Fetch the group/voting period information.

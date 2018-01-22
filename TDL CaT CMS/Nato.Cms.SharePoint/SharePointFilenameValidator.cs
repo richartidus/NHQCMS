@@ -15,9 +15,8 @@ namespace Nato.Cms.SharePoint
         /// <returns>Escaped file name for use in SharePoint.</returns>
         public static string GetValidSharePointFilename(string fullFilename)
         {
-            var fullFilenameParsed = fullFilename;
             var illegalCharactersRegex = new Regex(@"[~""#%&*:<>?/{|}\\]");
-            fullFilenameParsed = illegalCharactersRegex.Replace(fullFilenameParsed, string.Empty);
+            var fullFilenameParsed = illegalCharactersRegex.Replace(fullFilename, string.Empty);
 
             while (fullFilenameParsed.StartsWith("_") || fullFilenameParsed.StartsWith("."))
             {
@@ -71,8 +70,7 @@ namespace Nato.Cms.SharePoint
                 }
             }
 
-            fullFilenameParsed = fileName + fileExtension;
-            return fullFilenameParsed;
+            return fileName + fileExtension;
         }
     }
 }

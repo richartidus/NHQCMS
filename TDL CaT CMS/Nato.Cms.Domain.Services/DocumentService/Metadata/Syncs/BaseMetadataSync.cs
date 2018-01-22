@@ -155,7 +155,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             var targetPropertyInfo = (PropertyInfo)targetPropertyExpression.Member;
             var targetPropertyValue = (TProperty)targetPropertyInfo.GetValue(targetObject);
 
-            if (Equals(targetPropertyValue, default(TProperty)))
+            if (targetPropertyValue == null)
             {
                 targetPropertyInfo.SetValue(targetObject, value);
             }
@@ -200,7 +200,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     break;
 
                 case MetadataSourcePriority.PrioritiseCmsDataStoreProperty:
-                    if (Equals(cmsPropertyValue, default(TProperty)))
+                    if (cmsPropertyValue != null)
                     {
                         handlerPropertyInfo.SetValue(MetadataHandler, cmsPropertyValue);
                     }
@@ -212,7 +212,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     break;
 
                 case MetadataSourcePriority.PrioritiseDocumentProperty:
-                    if (Equals(handlerValue, default(TProperty)))
+                    if (handlerValue != null)
                     {
                         cmsPropertyInfo.SetValue(cmsModel, handlerValue);
                     }

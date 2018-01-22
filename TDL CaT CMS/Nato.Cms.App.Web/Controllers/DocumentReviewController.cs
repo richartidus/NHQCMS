@@ -263,11 +263,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (defaultActiveReviewer == null)
             {
                 // Validation to guarantee at least two users are selected
-                var validationViewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                var errorViewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                 ModelState.AddModelError(
                     "No Reviewers",
                     "Please select an additional reviewer to allow review process.");
-                returnResult = View("ConfirmReviewLines", validationViewModel);
+                returnResult = View("ConfirmReviewLines", errorViewModel);
             }
             else
             {

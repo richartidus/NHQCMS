@@ -104,8 +104,7 @@ namespace Nato.Cms.Domain.Services.UserService
                 .GetRepository<User>()
                 .Get(user => (user.Email.ToLower() == email.ToLower()))
                 .FirstOrDefault();
-
-            var scopeTime = time;
+ 
             if (_user == null)
             {
                 throw new UserNotFoundException();
@@ -114,7 +113,7 @@ namespace Nato.Cms.Domain.Services.UserService
             _key = key;
 
             // add reset period to log time.
-            scopeTime = time
+            var scopeTime = time
                 .AddMinutes(PasswordResetTime);
 
             // generate password reset code and store in the database.
