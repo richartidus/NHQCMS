@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -21,6 +22,16 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <param name="actionItem">The <see cref="BaseActionItem"/> being modified.</param>
         public DeleteActioneeFromExemptListViewModel(DocumentOwner exemptActionee, BaseActionItem actionItem)
         {
+            if (exemptActionee == null)
+            {
+                throw new ArgumentNullException(nameof(exemptActionee));
+            }
+
+            if (actionItem == null)
+            {
+                throw new ArgumentNullException(nameof(actionItem));
+            }
+
             ActionItemId = actionItem.Id;
             ActioneeId = exemptActionee.Id;
             ActioneeName = exemptActionee.Name;
