@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.Users
             OrganisationName = user.Organisation;
             OfficeSymbolName = user.OfficeSymbol?.Name;
             Position = user.Position;
-            SuperUser = user.SuperUser;
+            IsSuperUser = user.SuperUser;
 
             Email = user.Email;
             AdditionalEmail = user.AdditionalEmail;
@@ -130,6 +130,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets a value indicating whether the user is a SuperUser.
         /// </summary>
-        public bool SuperUser { get; }
+        public bool IsSuperUser { get; }
     }
 }
