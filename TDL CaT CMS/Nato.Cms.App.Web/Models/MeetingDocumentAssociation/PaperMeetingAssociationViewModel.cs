@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         public SelectList DocumentOwnerList { get; set; }
         
         /// <summary>
-        /// User the document is assigned to.
+        /// Document is assigned to.
         /// </summary>
         [DisplayName("Document Owner")]
         public DocumentOwner DocumentOwner { get; set; }

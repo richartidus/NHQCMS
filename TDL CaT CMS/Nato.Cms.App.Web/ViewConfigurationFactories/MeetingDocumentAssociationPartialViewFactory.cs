@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>The <see cref="ViewDto"/> for a <see cref="ChangeProposal"/></returns>
         private ViewDto GetChangeProposalView(Group group)
         {
-            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group)
+            var viewDto = new ChangeProposalAssociationViewModelBuilder(_ownerService, _unitOfWork, _currentUser, group)
                 .Build();
 
             return new ViewDto(ChangeProposalPartial, viewDto);

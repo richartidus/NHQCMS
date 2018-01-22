@@ -100,7 +100,15 @@
                 @Html.ValidationMessageFor(model => model.Ned)
             </div>
         </div>
-
+        
+        <div class="form-group"> 
+            @Html.LabelFor(model => model.DocumentOwner, new { @class = "col-sm-3 control-label" }) 
+            <div class="col-sm-9"> 
+                @Html.DropDownListFor(model => model.DocumentOwner, Model.DocumentOwnerList, "", new { @class = "form-control" }) 
+                @Html.ValidationMessageFor(model => model.DocumentOwner) 
+            </div> 
+        </div> 
+        
         <div class="form-group">
             @Html.LabelFor(model => model.AssociationDetails.MeetingId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
@@ -226,6 +234,9 @@
     /// <field name="documentTitleTemplate" type="String">The templated document number, for non-generated document numbers.</field>
     var documentTitleTemplate;
 
+    /// <field name="documentOwnerId" type="int">Document owner id field.</field>
+    var documentOwnerId;
+
     function assignInputsToGlobals() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
@@ -245,6 +256,8 @@
         sequenceNumberInput = $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)");
         sequenceGenerationTypeInput = $(".auto-generate-number-option");
         sequenceTitleInput = $("#DocumentSequenceNumber");
+        documentOwnerId = $("#@Html.IdFor(model => model.DocumentOwner)");
+
     }
 
     function assignEventHandlers() {
@@ -259,6 +272,7 @@
         newCpForm.submit(onFormSubmit);
         sequenceGenerationTypeInput.change(onSequenceGenerationTypeInputChange);
         sequenceNumberInput.bind("propertychange change click keyup input paste", updateManualDocumentNumber);
+        documentOwnerId.change(updateDocumentNumber);
     }
 
     function onReleasabilityChange() {
@@ -378,7 +392,8 @@
                 ConfigurationItemId: configurationItemInput.val(),
                 MultiLinkId: multiLinkNumberInput.val(),
                 MeetingId: meetingInput.val(),
-                GetFullNumber: isAutomaticallyGenerated()
+                GetFullNumber: isAutomaticallyGenerated(),
+                DocumentOwnerId: inputHelpers.getValueAsInt(documentOwnerId) 
             };
 
             documentNumberAjaxRequest = $.ajax("@Url.Action("GetChangeProposalNumber", "MeetingDocumentAssociation")",

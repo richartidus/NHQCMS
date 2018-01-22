@@ -181,7 +181,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var configurationItem = GetRepository<ConfigurationItem>().Get(newNumberRequest.ConfigurationItemId);
             var meeting = GetRepository<Meeting>().Get(newNumberRequest.MeetingId);
-
+            var documentOwner = GetRepository<DocumentOwner>().Get(newNumberRequest.DocumentOwnerId);
+            
             var existingMultiDocumentGroup = default(MultiDocumentGroup);
             if (newNumberRequest.MultiLinkId != null)
             {
@@ -192,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetChangeProposalType(newNumberRequest.Type)
                 .SetConfigurationItem(configurationItem)
                 .SetMeeting(meeting)
-                .SetOriginator(GetCurrentUser().GetParticipatingEntity())
+                .SetOriginator(documentOwner)
                 .SetMultiDocumentGroup(existingMultiDocumentGroup);
 
             var documentNumber = newNumberRequest.GetFullNumber

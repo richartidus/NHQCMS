@@ -17,5 +17,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
         /// Gets or sets a value indicating whether to retrieve the full number.
         /// </summary>
         public bool GetFullNumber { get; set; }
+        
+        /// <summary>
+        /// Gets or sets a value indicating DocumentOwner.
+        /// </summary>
+        public int DocumentOwnerId { get; set; }
     }
 }

@@ -4,7 +4,9 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
@@ -14,6 +16,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     public class ChangeProposalAssociationViewModelBuilder : NewChangeProposalViewModelFactory
     {
         /// <summary>
+        /// Owner service to collect all owners possable."/>.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+
+        /// <summary>
         /// View model factory for constructing a <see cref="ChangeProposalMeetingAssociationViewModel"/>.
         /// </summary>
         private NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel> _viewModelFactory;
@@ -21,12 +28,15 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalAssociationViewModelBuilder"/> class.
         /// </summary>
+        /// /// <param name="ownerService"></param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
         /// <param name="group">Group to construct the view model.</param>
-        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group)
+        
+        public ChangeProposalAssociationViewModelBuilder(DocumentOwnerService<DocumentOwner> ownerService, UnitOfWork unitOfWork, User currentUser, Group group)
             : base(unitOfWork, currentUser, group)
         {
+            _ownerService = ownerService;
             _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(unitOfWork, currentUser, group);
         }
 
@@ -47,6 +57,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
             viewModel.ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
+            viewModel.DocumentOwnerList = new SelectList(_ownerService.GetAll(), "Id", "Name");
+            viewModel.DocumentOwner = CurrentUser.AssociatedBody;
 
             return viewModel;
         }
