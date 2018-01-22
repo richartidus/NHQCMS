@@ -221,7 +221,8 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItems = GetRepository<RecordActionItem>().Get()
                 .Where(agendaActionItem =>
                     agendaActionItem.Meeting.Id == meeting.Id &&
-                    agendaActionItem.Deadline.Date <= meeting.End.Date)
+                    agendaActionItem.Deadline.Date <= meeting.End.Date &&
+                    agendaActionItem.State == AgendaItemElementState.Open)
                 .Select(recordActionItem =>
                     new RecordActionItemPartialItemViewModel(recordActionItem));
 
