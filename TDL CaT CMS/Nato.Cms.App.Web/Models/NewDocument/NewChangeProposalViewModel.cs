@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public int ConfigurationItemId { get; set; }
 
         [DisplayName("Configuration Item Edition")]
-        public int? ConfigurationItemEditionId { get; set; }
+        public int ConfigurationItemEditionId { get; set; }
 
         [DisplayName("NED")]
         [DataType(DataType.Date)]

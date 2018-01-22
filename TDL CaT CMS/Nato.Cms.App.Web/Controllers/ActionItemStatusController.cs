@@ -44,6 +44,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
+        /// Service for working with an <see cref="ActionItemResponse"/>.
+        /// </summary>
+        private readonly ActionItemResponseService _actionItemResponseService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
@@ -58,6 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
             _baseActionItemService = new BaseActionItemService<BaseActionItem>(UnitOfWork);
             _documentOwnerService = new DocumentOwnerService<DocumentOwner>(UnitOfWork, sharePointWebService);
+
         }
 
         /// <summary>
@@ -236,6 +242,37 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for confirming the removal of a response from a meeting action item.
+        /// </summary>
+        /// <param name="responseId">ID of the <see cref="ActionItemResponse"/>.</param>
+        /// <returns>Modal contents with conformation form to remove the <see cref="ActionItemResponse"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "responseId", ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult DeleteActionItemResponseModal(int responseId)
+        {
+            var response = GetRepository<ActionItemResponse>().Get(responseId);
+            var viewModel = new DeleteActionItemResponseViewModel(response);
+
+            return PartialView("_DeleteActionItemResponseModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="ActionItemResponse"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActionItemResponseViewModel.ResponseId), ResolverIdSource.ActionItemResponseId)]
+        public PartialViewResult DeleteActionItemResponseModal(DeleteActionItemResponseViewModel viewModel)
+        {
+            var response = GetRepository<ActionItemResponse>().Get(viewModel.ResponseId);
+            _actionItemResponseService.Delete(response);
+
+            return default(PartialViewResult);
+        }
+
+        /// <summary>
         /// Given a particular meeting and HoD, return the outstanding Action Items.
         /// </summary>
         /// <param name="id">The Meeting Id</param>
@@ -367,10 +404,10 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemStatusListViewModels = new List<ActionItemStatusViewModel>();
             foreach (var actionItem in actionItemsForMeeting)
             {
-               var viewModel = _actionItemStatusViewModelBuilder
-                    .SetCurrentUser(GetCurrentUser())
-                    .SetActionItem(actionItem)
-                    .Build();
+                var viewModel = _actionItemStatusViewModelBuilder
+                     .SetCurrentUser(GetCurrentUser())
+                     .SetActionItem(actionItem)
+                     .Build();
 
                 actionItemStatusListViewModels.Add(viewModel);
             }

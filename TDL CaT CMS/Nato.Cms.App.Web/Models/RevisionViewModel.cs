@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Models
 
             Id = revision.Id;
             RevisionNumber = revision.RevisionNumber;
+            DocumentNumber = revision.DocumentNumber;
             MeetingNumber = GetMeetingNumber(revision);
             ApprovedDate = revision.ApprovedDate;
             Status = revision.Status;
@@ -42,6 +43,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Revision Number")]
         public int RevisionNumber { get; }
+
+        /// <summary>
+        /// Gets the document number of the revision.
+        /// </summary>
+        public string DocumentNumber;
 
         /// <summary>
         /// Gets a value indicating whether the draft is checked out.
@@ -91,6 +97,15 @@ namespace Nato.Cms.App.Web.Models
         /// Gets the <see cref="RevisionStatus"/> that the <see cref="Revision"/> is currently in.
         /// </summary>
         public RevisionStatus Status { get; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether to show the Collaboration History button.
+        /// </summary>
+        /// <remarks>
+        /// The button is shown depending on if the revision had any collaborations and if
+        /// the viewing user has access to the history.
+        /// </remarks>
+        public bool ShowCollaborationHistoryButton { get; set; }
 
         /// <summary>
         /// Retrieve the <see cref="Meeting"/> number for the <see cref="Revision"/>.

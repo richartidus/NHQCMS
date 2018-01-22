@@ -173,6 +173,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         private void PopulateResponsesReceived()
         {
             _viewModel.MeetingsWithResponses = _actionItem.GetAllResponses();
+            _viewModel.UserIsGroupManager = _currentUser.GetRoleInGroup(_actionItem.Meeting.Group) == AccountRole.GroupManager;
         }
 
         /// <summary>
