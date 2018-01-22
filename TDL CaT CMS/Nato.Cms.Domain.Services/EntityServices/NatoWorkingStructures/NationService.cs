@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         /// Archives a <see cref="Nation"/>.
         /// </summary>
         /// <param name="nation">The <see cref="Nation"/> to archive.</param>
-        public void Archive(Nation nation)
+        public void ArchiveNation(Nation nation)
         {
             using (var transaction = Repository.BeginTransaction())
             {
