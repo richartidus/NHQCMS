@@ -57,13 +57,7 @@
                 <tbody>
                     <tr>
                         <td>@Html.DisplayNameFor(item => item.ReleasabilityNames)</td>
-                        <td>
-                            @foreach (var releasability in Model.ReleasabilityNames)
-                            {
-                                @releasability
-                                <br />
-                            }
-                        </td>
+                        <td>@Html.DisplayFor(item => item.ReleasabilityNames, "_StringList")</td>
                     </tr>
                 </tbody>
             </table>
@@ -91,13 +85,7 @@
                 <tbody>
                     <tr>
                         <td>@Html.DisplayNameFor(item => item.OriginatorsChoices)</td>
-                        <td>
-                            @foreach (var originatorsChoice in Model.OriginatorsChoices)
-                            {
-                                @originatorsChoice
-                                <br />
-                            }
-                        </td>
+                        <td>@Html.DisplayFor(item => item.OriginatorsChoices, "_StringList")</td>
                     </tr>
                 </tbody>
             </table>
