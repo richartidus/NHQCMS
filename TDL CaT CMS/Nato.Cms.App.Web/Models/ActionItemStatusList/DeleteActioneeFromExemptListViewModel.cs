@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
     /// <summary>
-    /// View model to represent an actionee assigned to the exempt list in the <see cref="RecordActionItem"/>.
+    /// View model to represent an actionee assigned to the exempt list in the <see cref="BaseActionItem"/>.
     /// </summary>
     /// <remarks>
     /// An actionee is a type of <see cref="DocumentOwner"/>.
