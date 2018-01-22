@@ -57,7 +57,7 @@ else
                         <strong>
                             @if (actionItem.IncludeAll)
                             {
-                                <span class="label lable-action-item label-action-item-default inline-block">Nations and SCs</span>
+                                <span class="label label-action-item label-action-item-default inline-block">Nations and SCs</span>
                             }
                             else
                             {
@@ -67,22 +67,22 @@ else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary lable-action-item inline-block">@actionee.Abbreviation</span>
+                                             <span class="label label-primary label-action-item inline-block">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
-                                             <span class="label lable-action-item label-action-item-default inline-block">@actionee.Abbreviation</span>
+                                             <span class="label label-action-item label-action-item-default inline-block">@actionee.Abbreviation</span>
                                          }
                                      }
                                      else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary lable-action-item inline-block">@actionee.Abbreviation</span>
+                                             <span class="label label-primary label-action-item inline-block">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
-                                             <span class="label lable-action-item label-action-item-default inline-block">@actionee.Abbreviation, </span>
+                                             <span class="label label-action-item label-action-item-default inline-block">@actionee.Abbreviation, </span>
                                          }
                                      }
                                  }
@@ -92,7 +92,7 @@ else
                     <td class="col-md-1">
                         @foreach (var actionee in actionItem.ExemptActionees)
                         {
-                            var labelStyling = @Model.ParticipatingEntity == actionee.Abbreviation ? "label label-danger lable-action-item inline-block" : "label lable-action-item label-action-item-default inline-block";
+                            var labelStyling = @Model.ParticipatingEntity == actionee.Abbreviation ? "label label-danger label-action-item inline-block" : "label label-action-item label-action-item-default inline-block";
                             <span class="@(labelStyling)">
                                     <strong>
                                         @actionee.Abbreviation

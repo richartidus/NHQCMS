@@ -34,12 +34,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
-        /// Service for <see cref="BaseActionItem"/> service.
+        /// Service for <see cref="BaseActionItem"/>.
         /// </summary>
         private readonly BaseActionItemService<BaseActionItem> _baseActionItemService;
 
         /// <summary>
-        /// Service for <see cref="DocumentOwner"/> service.
+        /// Service for <see cref="DocumentOwner"/>.
         /// </summary>
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
@@ -54,16 +54,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointWebService">Sharepoint web service.</param>
+        /// <param name="baseActionItemService">Injected action item service.</param>
+        /// <param name="documentOwnerService">Injected document owner service.</param>
+        /// <param name="actionItemResponseService">Injected action item response service.</param>
         public ActionItemStatusController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            BaseActionItemService<BaseActionItem> baseActionItemService,
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            ActionItemResponseService actionItemResponseService)
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
-            _baseActionItemService = new BaseActionItemService<BaseActionItem>(UnitOfWork);
-            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(UnitOfWork, sharePointWebService);
-
+            _baseActionItemService = baseActionItemService;
+            _documentOwnerService = documentOwnerService;
+            _actionItemResponseService = actionItemResponseService;
         }
 
         /// <summary>
@@ -525,6 +531,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = $"{NumberOrdinal.Ordinal(meetingNumber)} {meetingGroup} Meeting Action Item Status List";
                 actionItemListViewModel.ParticipatingEntity = GetCurrentUser().GetParticipatingEntity().Abbreviation;
+                actionItemListViewModel.UserIsGroupManager = GetCurrentUser().GetRoleInGroup(currentMeeting.Group) == AccountRole.GroupManager;
             }
 
             // Update title if filter specific to user.
