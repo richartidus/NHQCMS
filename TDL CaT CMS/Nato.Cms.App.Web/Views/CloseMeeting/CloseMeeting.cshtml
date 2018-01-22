@@ -225,7 +225,7 @@
     </div>
 </div>
 
-@if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+@if (Model.CanClose)
 {
     <div class="panel panel-primary">
         <div class="panel-heading">
@@ -261,10 +261,7 @@
 
     @Html.ValidationSummary(true)
 
-    @if (Model.AllReportActionsClosed &&
-        Model.ANewMeetingHasBeenOpened &&
-        Model.ChangeProposalsWithNoMovementsThisMeeting.Any() == false &&
-        Model.ActionItemsWithDeadlinesBeforeMeetingClosedDate.Any() == false)
+    @if (Model.CanClose)
     {
         <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
     }

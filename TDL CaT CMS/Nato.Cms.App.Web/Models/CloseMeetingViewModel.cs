@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.App.Web.Models.Interfaces;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
@@ -47,6 +48,14 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [Display(Name = "Document Voting Association End Date")]
         public DateTimeOffset VotingAssociationEndDate { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the meeting can be closed.
+        /// </summary>
+        public bool CanClose => AllReportActionsClosed &&
+            ANewMeetingHasBeenOpened &&
+            ChangeProposalsWithNoMovementsThisMeeting.ToList().Any() == false &&
+            ActionItemsWithDeadlinesBeforeMeetingClosedDate.ToList().Any() == false;
 
         /// <summary>
         /// Contains a list of all the change proposals without a Movement Record for
