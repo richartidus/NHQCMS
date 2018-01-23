@@ -220,10 +220,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var actionItems = GetRepository<RecordActionItem>()
                 .UnderlyingDbSet()
-                .Where(agendaActionItem =>
-                    agendaActionItem.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Id == meeting.Id &&
-                    agendaActionItem.Deadline <= meeting.End &&
-                    agendaActionItem.State == AgendaItemElementState.Open)
+                .Where(recordActionItem =>
+                    recordActionItem.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Id == meeting.Id &&
+                    recordActionItem.Deadline <= meeting.End &&
+                    recordActionItem.State == AgendaItemElementState.Open)
                 .ToList()
                 .Select(recordActionItem =>
                     new RecordActionItemPartialItemViewModel(recordActionItem));
