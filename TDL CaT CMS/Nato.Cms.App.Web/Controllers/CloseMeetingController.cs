@@ -218,11 +218,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Action Items preventing the <see cref="Meeting"/> from closing.</returns>
         private IEnumerable<RecordActionItemPartialItemViewModel> GetActionItemsWithDeadlinesBeforeMeetingClosedDate(Meeting meeting)
         {
-            var actionItems = GetRepository<RecordActionItem>().Get()
+            var actionItems = GetRepository<RecordActionItem>()
+                .UnderlyingDbSet()
                 .Where(agendaActionItem =>
-                    agendaActionItem.Meeting.Id == meeting.Id &&
-                    agendaActionItem.Deadline.Date <= meeting.End.Date &&
+                    agendaActionItem.RecordAgendaItem.RecordSectionHeader.Record.Meeting.Id == meeting.Id &&
+                    agendaActionItem.Deadline <= meeting.End &&
                     agendaActionItem.State == AgendaItemElementState.Open)
+                .ToList()
                 .Select(recordActionItem =>
                     new RecordActionItemPartialItemViewModel(recordActionItem));
 
