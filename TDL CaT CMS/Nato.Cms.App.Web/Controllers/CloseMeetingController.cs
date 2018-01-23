@@ -259,12 +259,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Meeting = meeting,
                 EndDate = DateTime.Today.ToShortDateString(),
-                VotingPeriod = GetRepository<VotingPeriod>()
-                    .Get()
-                    .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.MeetingId),
+                VotingPeriod = GetRepository<VotingPeriod>().UnderlyingDbSet().FirstOrDefault(vp => vp.Meeting.Id == meeting.Id),
                 ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting),
-                AllReportActionsClosed = AreAllMeetingActionsDiscussed(viewModelToRebuild.MeetingId),
-                ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(viewModelToRebuild.MeetingId),
+                AllReportActionsClosed = AreAllMeetingActionsDiscussed(meeting.Id),
+                ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(meeting.Id),
                 VotingPeriodStartDate = viewModelToRebuild.VotingPeriodStartDate,
                 ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting),
                 DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting)
