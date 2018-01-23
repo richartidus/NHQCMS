@@ -15,10 +15,12 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// </summary>
         /// <param name="allGroups">All groups to display in the filter dropdown.</param>
         /// <param name="user">The <see cref="User"/> viewing the calendar.</param>
-        public CalendarViewModel(IEnumerable<Group> allGroups, User user)
+        /// <param name="canCreateEvents">Whether the user can create events.</param>
+        public CalendarViewModel(IEnumerable<Group> allGroups, User user, bool canCreateEvents)
         {
             FilterGroups = GetFilterGroups(allGroups, user);
             IsNato = user.IsNato();
+            CanCreateEvents = canCreateEvents;
         }
 
         /// <summary>
@@ -30,6 +32,11 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Gets a value indicating whether the user is NATO.
         /// </summary>
         public bool IsNato { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether the user can create calendar events.
+        /// </summary>
+        public bool CanCreateEvents { get; }
 
         /// <summary>
         /// Gets a list of groups that the calendar can be filtered by.

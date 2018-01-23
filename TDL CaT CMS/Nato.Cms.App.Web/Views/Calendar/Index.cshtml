@@ -91,7 +91,8 @@
                     eventClickCallback: calendarEventDetailsModal,
                     newEventClickCallback: newEventModal,
                     eventsUrl: '@Url.Action("GetCalendarEvents", "Calendar")',
-                    isNato: '@Model.IsNato'
+                    isNato: '@Model.IsNato',
+                    canCreateEvents: '@Model.CanCreateEvents'
             });
 
             // Initialise group filtering.

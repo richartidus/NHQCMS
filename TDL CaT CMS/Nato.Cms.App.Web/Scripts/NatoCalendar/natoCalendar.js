@@ -92,10 +92,12 @@ var inputHelpers, Enum;
             height: 'parent'
         };
 
-        calendarOptions.customButtons.createEventBtn = {
-            text: 'New Event',
-            click: function () {
-                options.newEventClickCallback();
+        if (options.canCreateEvents === 'True') {
+            calendarOptions.customButtons.createEventBtn = {
+                text: 'New Event',
+                click: function () {
+                    options.newEventClickCallback();
+                }
             }
         }
 
