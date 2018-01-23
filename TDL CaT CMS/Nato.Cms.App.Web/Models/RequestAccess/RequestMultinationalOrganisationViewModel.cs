@@ -18,6 +18,7 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
         /// Gets or sets the email address to contact once the new <see cref="MultinationalOrganisation"/> has been created.
         /// </summary>
         [Required]
+        [EmailAddress]
         public string Email { get; set; }
     }
 }
