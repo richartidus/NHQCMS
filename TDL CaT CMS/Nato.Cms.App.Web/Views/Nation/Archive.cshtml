@@ -75,7 +75,7 @@
             This will remove the nation from the following originators choices:
         </p>
 
-        if (Model.OriginatorsChoices.Any())
+        if (Model.OriginatorsChoicesNames.Any())
         {
             <table class="table table-bordered table-striped">
                 <colgroup>
@@ -84,8 +84,8 @@
                 </colgroup>
                 <tbody>
                     <tr>
-                        <td>@Html.DisplayNameFor(item => item.OriginatorsChoices)</td>
-                        <td>@Html.DisplayFor(item => item.OriginatorsChoices, "_StringList")</td>
+                        <td>@Html.DisplayNameFor(item => item.OriginatorsChoicesNames)</td>
+                        <td>@Html.DisplayFor(item => item.OriginatorsChoicesNames, "_StringList")</td>
                     </tr>
                 </tbody>
             </table>
