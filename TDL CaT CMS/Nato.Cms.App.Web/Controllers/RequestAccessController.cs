@@ -4,6 +4,7 @@ using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.RequestAccess;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
@@ -202,6 +203,46 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return Json(json);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="MultinationalOrganisation"/>.
+        /// </summary>
+        /// <returns>Modal contents with form to create new <see cref="MultinationalOrganisation"/>.</returns>
+        [HttpGet]
+        public PartialViewResult RequestMultinationalOrganisation()
+        {
+            return PartialView("_RequestMultinationalOrganisation");
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="MultinationalOrganisation"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult RequestMultinationalOrganisation(RequestMultinationalOrganisationViewModel viewModel)
+        {
+            var result = PartialView("_RequestMultinationalOrganisation", viewModel);
+
+            if (ModelState.IsValid)
+            {
+                // Notify all super user's of the request.
+                var superUsers = UnitOfWork.GetRepository<User>().UnderlyingDbSet().Where(user => user.SuperUser);
+                foreach (var superUser in superUsers)
+                {
+                    var email = _mailHandler.NewMailMessageFromSystem(superUser.Email, superUser.AdditionalEmail);
+                    email.Subject = "Request New Non-NATO Organisation";
+                    email.Body = $"A new user has requested the following Non-NATO Organisation to be added to the system: '{viewModel.Name}'" + Environment.NewLine + Environment.NewLine +
+                        $"Once you have added the Non-NATO Organisation, please email {viewModel.Email} to inform them that they can request access.";
+                    _mailHandler.SendMessage(email);
+                }
+
+                result = PartialView("_RequestMultinationalOrganisationConfirm");
+            }
+
+            return result;
         }
 
         /// <summary>

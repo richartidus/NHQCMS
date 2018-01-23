@@ -72,7 +72,22 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.MultinationalOrganisationId)
-                @Html.DropDownListFor(model => model.MultinationalOrganisationId, Model.MultinationalOrganisations, string.Empty, new { @class = "form-control" })
+
+                <div class="input-group">
+                    @Html.DropDownListFor(model => model.MultinationalOrganisationId, Model.MultinationalOrganisations, string.Empty, new { @class = "form-control" })
+
+                    <span class="input-group-btn">
+                        @Ajax.ModalLink(
+                            "Request New",
+                            "Request New Non-NATO Organisation",
+                            "RequestMultinationalOrganisation",
+                            "RequestAccess",
+                            null,
+                            new { @class = "btn btn-primary", id = "requestNewNonNatoOrganisation" },
+                            AjaxModalSize.Medium)
+                    </span>
+                </div>
+
                 @Html.ValidationMessageFor(model => model.MultinationalOrganisationId)
             </div>
 
@@ -233,7 +248,7 @@
     @Scripts.Render("~/bundles/formatter")
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
-<script type="text/javascript">
+    <script type="text/javascript">
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
             /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
@@ -272,5 +287,5 @@
             var formHandler = new RequestAccessDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
         });
-</script>
+    </script>
 }
