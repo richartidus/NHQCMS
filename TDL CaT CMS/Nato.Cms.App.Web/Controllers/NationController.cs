@@ -204,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var entity = _nationService.Get(model.Id);
-                _nationService.Archive(entity);
+                _nationService.ArchiveNation(entity);
             }
 
             return RedirectToAction("Index");

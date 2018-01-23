@@ -25,6 +25,41 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         }
 
         /// <summary>
+        /// Archives a <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="nation">The <see cref="Nation"/> to archive.</param>
+        public void ArchiveNation(Nation nation)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    Archive(nation);
+
+                    // For each of the given communities, sever it's link to the archived nation.
+                    foreach (var community in nation.Communities.ToList())
+                    {
+                        community.Nations.Remove(nation);
+                    }
+
+                    // For each of the given releasabilities, sever it's link to the archived nation.
+                    foreach (var releasability in nation.Releasabilities.ToList())
+                    {
+                        releasability.Nations.Remove(nation);
+                    }
+
+                    Repository.Save(nation);
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="Nation"/> is in a valid state to be commited to a data store.
         /// </summary>
         /// <param name="nation">The <see cref="Nation"/> to validate.</param>
