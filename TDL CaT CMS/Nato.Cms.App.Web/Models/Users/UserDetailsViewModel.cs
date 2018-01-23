@@ -26,8 +26,9 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
         /// </summary>
         /// <param name="user">User to populate the model with.</param>
+        /// <param name="currentUser">The current user.</param>
         /// <remarks>Constructor does not populate SelectList properties.</remarks>
-        public UserDetailsViewModel(User user)
+        public UserDetailsViewModel(User user, User currentUser)
         {
             Id = user.Id;
 
@@ -44,6 +45,7 @@ namespace Nato.Cms.App.Web.Models.Users
             Position = user.Position;
             OrganisationId = user.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
+            SuperUser = user.SuperUser;
 
             Email = user.Email;
             AdditionalEmail = user.AdditionalEmail;
@@ -58,6 +60,9 @@ namespace Nato.Cms.App.Web.Models.Users
             State = user.State;
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
+
+            IsCurrentUser = currentUser.Id == user.Id;
+            IsCurrentUserSuperUser = currentUser.SuperUser;
 
             if (user.Status != Statuses.NATO)
             {
@@ -139,11 +144,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public List<Account> Accounts { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user this object represents is the same as the logged in user.
-        /// </summary>
-        public bool IsCurrentUser { get; set; }
-
-        /// <summary>
         /// Gets or sets the chosen office symbol.
         /// </summary>
         [DisplayName("Office Symbol")]
@@ -170,6 +170,22 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the office symbols available to the user.
         /// </summary>
         public SelectList OfficeSymbols { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user that is being edited has Super User privileges.
+        /// </summary>
+        [Display(Name = "Super User")]
+        public bool SuperUser { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the current logged in user is the same as the user that is being edited.
+        /// </summary>
+        public bool IsCurrentUser { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether the current logged in user has Super User privileges.
+        /// </summary>
+        public bool IsCurrentUserSuperUser { get; }
 
         /// <summary>
         /// Return an update request, containing existing details for the user.
