@@ -459,15 +459,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            //Check if the returnModel is null
-            if (returnModel != null)
-            {
-                TempData["Message"] = returnModel.Message;
-            }
-            else
-            {
-                throw new NullReferenceException("returnModel resulted in null.");
-            }
+            TempData["Message"] = returnModel.Message;
         }
 
         /// <summary>
