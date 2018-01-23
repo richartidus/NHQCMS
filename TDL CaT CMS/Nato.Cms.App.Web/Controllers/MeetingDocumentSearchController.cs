@@ -71,6 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
             return new DocumentSearchHitViewModel()
             {
                 Id = paper.Id,
+                Title = paper.Title,
                 DocumentNumber = paper.DocumentNumber,
                 DateSubmitted =
                     paper.GetLatestPublishedRevision().ApprovedDate != null
