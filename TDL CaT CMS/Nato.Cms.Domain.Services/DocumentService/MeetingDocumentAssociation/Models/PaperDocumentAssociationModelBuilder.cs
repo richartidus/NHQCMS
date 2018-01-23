@@ -38,10 +38,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
             _paperDocumentType = UnitOfWork.GetRepository<PaperDocumentType>().Get(documentTypeId);
             return this;
         }
-        
+
+        /// <summary>
+        /// Sets the <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/>.</param>
+        /// <returns>Builder with the <see cref="DocumentOwner"/> set.</returns>
         public PaperDocumentAssociationModelBuilder WithDocumentOwner(DocumentOwner documentOwner)
         {
-            _documentOwner = UnitOfWork.GetRepository<DocumentOwner>().Get(documentOwner.Id);
+            _documentOwner = documentOwner;
             return this;
         }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
@@ -39,6 +40,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         /// Type of the <see cref="ChangeProposal"/>.
         /// </summary>
         private ChangeProposalType _type;
+
+        /// <summary>
+        /// The <see cref="DocumentOwner"/> for the document.
+        /// </summary>
+        private DocumentOwner _documentOwner;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalDocumentAssociationModelBuilder"/> class.
@@ -120,6 +126,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         }
 
         /// <summary>
+        /// Sets the <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/>.</param>
+        /// <returns>Builder with the <see cref="DocumentOwner"/> set.</returns>
+        public ChangeProposalDocumentAssociationModelBuilder WithDocumentOwner(DocumentOwner documentOwner)
+        {
+            _documentOwner = documentOwner;
+            return this;
+        }
+
+        /// <summary>
         /// Construct a <see cref="ChangeProposalDocumentAssociationModel"/> from the set values.
         /// </summary>
         /// <returns>The constructed model.</returns>
@@ -139,7 +156,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
                 ChangeProposalType = _type,
                 TargetEdition = _targetEdition,
                 UploadedFile = File,
-                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber
+                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber,
+                DocumentOwner = _documentOwner
             };
 
             return changeProposalModel;

@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
 {
@@ -9,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
     public class NewCpDocumentAssociationJsonRequest : NewChangeProposalJsonDocumentNumberRequest
     {
         /// <summary>
-        /// Gets or sets the Id of the <see cref="Meeting"/>.
+        /// Gets or sets the ID of the <see cref="Meeting"/>.
         /// </summary>
         public int MeetingId { get; set; }
 
@@ -17,9 +18,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests
         /// Gets or sets a value indicating whether to retrieve the full number.
         /// </summary>
         public bool GetFullNumber { get; set; }
-        
+
         /// <summary>
-        /// Gets or sets a value indicating DocumentOwner.
+        /// Gets or sets the ID of the <see cref="DocumentOwner"/>.
         /// </summary>
         public int DocumentOwnerId { get; set; }
     }

@@ -100,14 +100,14 @@
                 @Html.ValidationMessageFor(model => model.Ned)
             </div>
         </div>
-        
-        <div class="form-group"> 
-            @Html.LabelFor(model => model.DocumentOwner, new { @class = "col-sm-3 control-label" }) 
-            <div class="col-sm-9"> 
-                @Html.DropDownListFor(model => model.DocumentOwner, Model.DocumentOwnerList, "", new { @class = "form-control" }) 
-            </div> 
-        </div> 
-        
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentOwnerId, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.DropDownListFor(model => model.DocumentOwnerId, Model.DocumentOwnerList, "", new { @class = "form-control" })
+            </div>
+        </div>
+
         <div class="form-group">
             @Html.LabelFor(model => model.AssociationDetails.MeetingId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
@@ -255,8 +255,7 @@
         sequenceNumberInput = $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)");
         sequenceGenerationTypeInput = $(".auto-generate-number-option");
         sequenceTitleInput = $("#DocumentSequenceNumber");
-        documentOwnerId = $("#@Html.IdFor(model => model.DocumentOwner)");
-
+        documentOwnerId = $("#@Html.IdFor(model => model.DocumentOwnerId)");
     }
 
     function assignEventHandlers() {
@@ -392,7 +391,7 @@
                 MultiLinkId: multiLinkNumberInput.val(),
                 MeetingId: meetingInput.val(),
                 GetFullNumber: isAutomaticallyGenerated(),
-                DocumentOwnerId: inputHelpers.getValueAsInt(documentOwnerId) 
+                DocumentOwnerId: inputHelpers.getValueAsInt(documentOwnerId)
             };
 
             documentNumberAjaxRequest = $.ajax("@Url.Action("GetChangeProposalNumber", "MeetingDocumentAssociation")",

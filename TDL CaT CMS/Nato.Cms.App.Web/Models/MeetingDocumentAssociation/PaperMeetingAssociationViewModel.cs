@@ -24,15 +24,15 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         public string PaperTypeAbbreviation { get; set; }
 
         /// <summary>
-        /// Returns the list of <see cref="DocumentOwner"/> within selected group.
-        /// </summary>
-        public SelectList DocumentOwnerList { get; set; }
-
-        /// <summary>
-        /// Selected <see cref="DocumentOwner"/>
+        /// Gets or sets tjhe selected <see cref="DocumentOwnerId"/>.
         /// </summary>
         [DisplayName("Document Owner")]
-        public int DocumentOwner { get; set; }
+        public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="DocumentOwner"/> within selected group.
+        /// </summary>
+        public SelectList DocumentOwnerList { get; set; }
 
         /// <summary>
         /// Gets or sets the file that the user will upload for association to a <see cref="Meeting"/>.

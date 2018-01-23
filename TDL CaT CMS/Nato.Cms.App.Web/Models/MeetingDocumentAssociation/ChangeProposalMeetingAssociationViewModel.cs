@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.NewDocument;
@@ -28,13 +27,14 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         public MeetingAssociationDetailsViewModel AssociationDetails { get; set; } = new MeetingAssociationDetailsViewModel();
 
         /// <summary>
-        /// Gets or sets the details of all <see cref="DocumentOwner"/>.
+        /// Gets or sets tjhe selected <see cref="DocumentOwnerId"/>.
+        /// </summary>
+        [DisplayName("Document Owner")]
+        public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="DocumentOwner"/> within selected group.
         /// </summary>
         public SelectList DocumentOwnerList { get; set; }
-        
-        /// <summary> 
-        /// Gets or sets the details of <see cref="DocumentOwner"/>. 
-        /// </summary> 
-        public int DocumentOwner { get; set; }
     }
 }

@@ -36,9 +36,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingDocumentAssociationController : DocumentGenerationController
     {
         /// <summary>
-        /// DocumentOwnerService to provide access to <see cref="DocumentOwner"/>.
+        /// Service for interaction with <see cref="DocumentOwner"/>.
         /// </summary>
-        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
         /// Permission checker for checking permissions.
@@ -55,7 +55,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private IDocumentRevisionService _documentRevisionService;
 
-
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationController"/> class.
         /// </summary>
@@ -64,20 +63,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        /// <param name="ownerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
+        /// <param name="documentOwnerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            DocumentOwnerService<DocumentOwner> ownerService)
+            DocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
             _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService);
             _documentRevisionService = documentRevisionService;
-            _ownerService = ownerService;
+            _documentOwnerService = documentOwnerService;
         }
 
         /// <summary>
@@ -134,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _ownerService);
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _documentOwnerService);
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
@@ -153,11 +152,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var paperType = GetRepository<PaperDocumentType>().Get(newNumberRequest.PaperDocumentTypeId);
             var meeting = GetRepository<Meeting>().Get(newNumberRequest.MeetingId);
-            var documentOwner = GetRepository<DocumentOwner>().Get(newNumberRequest.DocumentOwnerId);
+            var documentOwner = _documentOwnerService.Get(newNumberRequest.DocumentOwnerId);
 
             var paperNumberGenerator = new PaperNumberGenerator(UnitOfWork)
                 .SetPaperType(paperType)
-                .SetOriginator(documentOwner) // Current User's Participating entity or DocumentOwner.
+                .SetOriginator(documentOwner)
                 .SetMeeting(meeting);
 
             var json = new JsonContainer()
@@ -184,8 +183,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var configurationItem = GetRepository<ConfigurationItem>().Get(newNumberRequest.ConfigurationItemId);
             var meeting = GetRepository<Meeting>().Get(newNumberRequest.MeetingId);
-            var documentOwner = GetRepository<DocumentOwner>().Get(newNumberRequest.DocumentOwnerId);
-            
+            var documentOwner = _documentOwnerService.Get(newNumberRequest.DocumentOwnerId);
+
             var existingMultiDocumentGroup = default(MultiDocumentGroup);
             if (newNumberRequest.MultiLinkId != null)
             {
@@ -234,13 +233,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService,
-                    _documentRevisionService, GetSharePointContext());
+                var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper
-                    .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value,
-                        viewModel.OriginatorsChoice.Members);
-
-                var documentOwner = _ownerService.Get(viewModel.DocumentOwner);
+                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+                var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
@@ -301,12 +297,14 @@ namespace Nato.Cms.App.Web.Controllers
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper
                         .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+                var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
                 var changeProposalModel = new ChangeProposalDocumentAssociationModelBuilder(UnitOfWork)
                     .WithClassificationId(viewModel.ClassificationId)
                     .WithReleasability(releasability)
                     .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithAuthor(GetCurrentUser())
+                    .WithDocumentOwner(documentOwner)
                     .WithTitle(viewModel.Title)
                     .WithConfigurationItemId(viewModel.ConfigurationItemId)
                     .WithCoordinatedImplementation(viewModel.Cir)

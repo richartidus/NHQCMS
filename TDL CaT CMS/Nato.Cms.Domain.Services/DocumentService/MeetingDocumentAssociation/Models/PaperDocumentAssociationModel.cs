@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         public int? SelectedSequenceNumber { get; set; }
 
         /// <summary>
-        /// <see cref="DocumentOwner"/> for Document.
+        /// Gets or sets the <see cref="DocumentOwner"/>.
         /// </summary>
         public DocumentOwner DocumentOwner { get; set; }
     }

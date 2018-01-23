@@ -16,9 +16,9 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     public class ChangeProposalAssociationViewModelBuilder : NewChangeProposalViewModelFactory
     {
         /// <summary>
-        /// Owner service to collect all owners possable."/>.
+        /// Service for interaction with <see cref="DocumentOwner"/>.
         /// </summary>
-        private readonly DocumentOwnerService<DocumentOwner> _ownerService;
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
         /// View model factory for constructing a <see cref="ChangeProposalMeetingAssociationViewModel"/>.
@@ -28,15 +28,14 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalAssociationViewModelBuilder"/> class.
         /// </summary>
-        /// /// <param name="ownerService"></param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
         /// <param name="group">Group to construct the view model.</param>
-        
-        public ChangeProposalAssociationViewModelBuilder(DocumentOwnerService<DocumentOwner> ownerService, UnitOfWork unitOfWork, User currentUser, Group group)
+        /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
+        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(unitOfWork, currentUser, group)
         {
-            _ownerService = ownerService;
+            _documentOwnerService = documentOwnerService;
             _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(unitOfWork, currentUser, group);
         }
 
@@ -57,8 +56,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
             viewModel.ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
-            viewModel.DocumentOwnerList = new SelectList(_ownerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id", "Name");
-            viewModel.DocumentOwner = CurrentUser.AssociatedBody.Id;
+            viewModel.DocumentOwnerList = new SelectList(_documentOwnerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id", "Name");
+            viewModel.DocumentOwnerId = CurrentUser.GetParticipatingEntity().Id;
 
             return viewModel;
         }
