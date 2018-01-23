@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            // Check the any of the user's accounts has the required permission to create calendar events.
+            // Check that any of the user's accounts have the required permission to create calendar events.
             var canCreateEvents = false;
             var roleChecker = new PermissionChecker(
                 UnitOfWork.GetRepository<GlobalPermission>(),
