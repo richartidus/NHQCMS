@@ -282,11 +282,12 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetMeeting(GetGroupsNextMeeting(meeting.Id));
 
             var returnValue = GetRepository<Revision>()
-                .Get()
+                .UnderlyingDbSet()
                 .Where(revision =>
                     revision.Meeting != null
-                    && revision.Meeting.Id == meeting.Id
-                    && revision.Status.IsDraft())
+                    && revision.Meeting.Id == meeting.Id)
+                .ToList()
+                .Where(revision => revision.Status.IsDraft())
                 .Select(revision => viewModelBuilder.SetRevisionChanging(revision).Build());
 
             return returnValue;
