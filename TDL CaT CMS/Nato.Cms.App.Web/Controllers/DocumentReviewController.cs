@@ -331,11 +331,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Decrease a Review Line's order within a list of Review Lines in a workflow
+        /// Decrease a Review Line's order within a list of Review Lines in a workflow.
         /// </summary>
-        /// <param name="orderNumber">The id of the review line to increase order for</param>
-        /// <param name="process">The workflow that the review line is included within</param>
-        /// <returns>Partial view containing the updated list of review lines</returns>
+        /// <param name="orderNumber">The current order number of the review line to increase.</param>
+        /// <param name="process">The workflow that the review line is included within.</param>
+        /// <returns>Partial view containing the updated list of review lines.</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
         public PartialViewResult DecreaseReviewLineOrder(int orderNumber, DgwmWorkflowProcessViewModel process)
