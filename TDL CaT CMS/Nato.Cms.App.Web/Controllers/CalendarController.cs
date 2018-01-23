@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Logging;
@@ -162,11 +163,31 @@ namespace Nato.Cms.App.Web.Controllers
             var partialView = PartialView("_AddCalendarEventModal", viewModel);
             Response.StatusCode = 400;
 
+            var currentUser = GetCurrentUser();
+
+            // Check that any of the user's accounts have the required permission to create calendar events.
+            var canCreateEvents = false;
+            var roleChecker = new PermissionChecker(
+                UnitOfWork.GetRepository<GlobalPermission>(),
+                UnitOfWork.GetRepository<AccountPermission>());
+            foreach (var account in currentUser.Accounts)
+            {
+                if (canCreateEvents == false)
+                {
+                    canCreateEvents = roleChecker.HasPermission(account, Permission.CalendarEdit);
+                }
+            }
+
+            if (canCreateEvents == false)
+            {
+                throw new MissingPermissionException($"Current user does not have the '{nameof(Permission.CalendarEdit)}' permission.");
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var userCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    var userCalendarEvent = viewModel.ToDomainModel(currentUser);
                     _calendarService.CreateCalendarEvent(userCalendarEvent);
                     partialView = default(PartialViewResult);
                     Response.StatusCode = 200;
