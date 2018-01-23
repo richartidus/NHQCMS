@@ -57,23 +57,23 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentException("Value cannot be null or whitespace.", nameof(Name));
                 }
 
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (!Regex.IsMatch(value, CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression))
+                if (!Regex.IsMatch(trimValue, CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression))
                 {
                     throw new ArgumentException(
                         $"Value must match the regex expression: {CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression}",
                         nameof(Name));
                 }
 
-                if (value.Length > NameMaxLength)
+                if (trimValue.Length > NameMaxLength)
                 {
                     throw new ArgumentException(
                         $"Value cannot exceed {NameMaxLength} characters.",
                         nameof(Name));
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 

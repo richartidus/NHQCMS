@@ -236,8 +236,8 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityException ex)
             {
                 Logger.Error(ex.Message);
-                viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
-                returnResult = View("EditReviewLines", viewModel);
+                var errorViewModel = ConvertToProcessViewModel(workflowProcess, true, false);
+                returnResult = View("EditReviewLines", errorViewModel);
             }
 
             return returnResult;
@@ -262,11 +262,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (defaultActiveReviewer == null)
             {
                 // Validation to guarantee at least two users are selected
-                viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                var errorViewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                 ModelState.AddModelError(
                     "No Reviewers",
                     "Please select an additional reviewer to allow review process.");
-                returnResult = View("ConfirmReviewLines", viewModel);
+                returnResult = View("ConfirmReviewLines", errorViewModel);
             }
             else
             {
@@ -288,8 +288,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     transaction.Rollback();
                     Logger.Error(ex.Message);
-                    viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
-                    returnResult = View("ConfirmReviewLines", viewModel);
+                    var errorViewModel = ConvertToProcessViewModel(workflowProcess, true, true);
+                    returnResult = View("ConfirmReviewLines", errorViewModel);
                 }
             }
 
@@ -331,11 +331,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Decrease a Review Line's order within a list of Review Lines in a workflow
+        /// Decrease a Review Line's order within a list of Review Lines in a workflow.
         /// </summary>
-        /// <param name="reviewLineId">The id of the review line to increase order for</param>
-        /// <param name="workflowId">The workflow that the review line is included within</param>
-        /// <returns>Partial view containing the updated list of review lines</returns>
+        /// <param name="orderNumber">The current order number of the review line to increase.</param>
+        /// <param name="process">The workflow that the review line is included within.</param>
+        /// <returns>Partial view containing the updated list of review lines.</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
         public PartialViewResult DecreaseReviewLineOrder(int orderNumber, DgwmWorkflowProcessViewModel process)
@@ -344,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (CurrentUserIsReviewerOfWorkflowProcess(workflowProcess))
             {
                 var reviewLine =
-                    workflowProcess.Workflow.ReviewerLines.Where(m => m.Order == orderNumber).FirstOrDefault();
+                    workflowProcess.Workflow.ReviewerLines.FirstOrDefault(m => m.Order == orderNumber);
                 if (reviewLine != null)
                 {
                     workflowProcess.DecreaseReviewerOrder(reviewLine.Order);
@@ -355,7 +355,7 @@ namespace Nato.Cms.App.Web.Controllers
                 else
                 {
                     throw new NullReferenceException(
-                        string.Format("Review Line with an order value of {0} could not be found.", orderNumber));
+                        $"Review Line with an order value of {orderNumber} could not be found.");
                 }
             }
             else
@@ -490,9 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var reference = Logger.LogUnhandledException(ex);
                 returnMessage = new ProcessViewModelMessage(
                     MessageType.Error,
-                    string.Format(
-                        "An error occurred adding a contributor. Please contact your system administrator. Error Reference - {0}",
-                        ex.Message));
+                    $"An error occurred adding a contributor. Please contact your system administrator. Error Reference - {ex.Message}");
             }
 
             TempData["Message"] = returnMessage;
@@ -510,8 +508,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflow = GetRepository<DgwmWorkflow>().Get(workflowId);
-                var model = new DgwmNewContributerViewModel(workflowId);
-                model.Contributers = GetPossibleReviewers();
+                var model = new DgwmNewContributerViewModel(workflowId) { Contributers = GetPossibleReviewers() };
                 returnPartial = PartialView("_AddContributerContent", model);
             }
             catch (EntityNotFoundException)
@@ -585,11 +582,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var reviewLine =
                 GetRepository<DgwmWorkflowReviewLine>()
-                    .Get(r => r.Comments.Where(c => c.Id == id).Any())
+                    .Get(r => r.Comments.Any(c => c.Id == id))
                     .FirstOrDefault();
             if (GetCurrentUser().Id == userId)
             {
-                var comment = reviewLine.Comments.Where(c => c.Id == id).FirstOrDefault();
+                var comment = reviewLine.Comments.FirstOrDefault(c => c.Id == id);
                 if (comment != null)
                 {
                     reviewLine.Comments.Remove(comment);
@@ -607,7 +604,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (Exception ex)
             {
-                var reference = Logger.LogUnhandledException(ex);
+                Logger.LogUnhandledException(ex);
             }
 
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
@@ -751,23 +748,18 @@ namespace Nato.Cms.App.Web.Controllers
         private void NotifyNewContributerAndOriginator(DgwmWorkflow workflow, User contributer)
         {
             var workflowFromDb = GetRepository<DgwmWorkflow>().Get(workflow.Id);
-            var originatorUserID = workflowFromDb.GetOriginatorUser();
-            var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            var originatorUserId = workflowFromDb.GetOriginatorUser();
+            var originatorUser = GetRepository<User>().Get(originatorUserId.Value);
             var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
             var contributerUser = GetRepository<User>().Get(contributer.Id);
 
-            var contributerMessage = string.Format(
-                "You have been added as a Contributor for document {0} by {1}.",
-                document.DocumentName,
-                UserHelper.GetFullUserName(GetCurrentUser()));
+            var contributerMessage =
+                $"You have been added as a Contributor for document {document.DocumentName} by {UserHelper.GetFullUserName(GetCurrentUser())}.";
             SendEmailAndNotification(contributerMessage, contributerUser, workflow);
 
-            var OriginatorMessage = string.Format(
-                "{0} has been added by {1} as a Contributor for document {2}.",
-                UserHelper.GetFullUserName(contributerUser),
-                UserHelper.GetFullUserName(GetCurrentUser()),
-                document.DocumentName);
-            SendEmailAndNotification(OriginatorMessage, originatorUser, workflow);
+            var originatorMessage =
+                $"{UserHelper.GetFullUserName(contributerUser)} has been added by {UserHelper.GetFullUserName(GetCurrentUser())} as a Contributor for document {document.DocumentName}.";
+            SendEmailAndNotification(originatorMessage, originatorUser, workflow);
         }
 
         /// <summary>
@@ -776,13 +768,13 @@ namespace Nato.Cms.App.Web.Controllers
         private void NotifyReviewerAndOriginator(DgwmWorkflow workflow)
         {
             var workflowFromDb = GetRepository<DgwmWorkflow>().Get(workflow.Id);
-            var originatorUserID = workflowFromDb.GetOriginatorUser();
-            var originatorUser = GetRepository<User>().Get(originatorUserID.Value);
+            var originatorUserId = workflowFromDb.GetOriginatorUser();
+            var originatorUser = GetRepository<User>().Get(originatorUserId.Value);
             var document = GetRepository<Document>().Get(workflowFromDb.Document.Id);
             if (workflow.State != DgwmWorkflowState.Closed)
             {
                 SendEmailAndNotification(
-                    string.Format("New activity on the workflow review for document {0}", document.DocumentName),
+                    $"New activity on the workflow review for document {document.DocumentName}",
                     originatorUser,
                     workflowFromDb);
 
@@ -790,7 +782,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var currentReviewerFromRepo = workflowFromDb.GetReviewingReviewLine().Reviewer;
                     SendEmailAndNotification(
-                        string.Format("Document {0} is ready for your approval", document.DocumentName),
+                        $"Document {document.DocumentName} is ready for your approval",
                         currentReviewerFromRepo,
                         workflowFromDb);
                 }
@@ -799,7 +791,7 @@ namespace Nato.Cms.App.Web.Controllers
                     foreach (var user in GetIHubUsers())
                     {
                         SendEmailAndNotification(
-                            string.Format("Document {0} is ready for your approval.", document.DocumentName),
+                            $"Document {document.DocumentName} is ready for your approval.",
                             user,
                             workflowFromDb);
                     }
@@ -808,18 +800,14 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 SendEmailAndNotification(
-                    string.Format(
-                        "The review workflow has finished and is now closed for document {0}",
-                        document.DocumentName),
+                    $"The review workflow has finished and is now closed for document {document.DocumentName}",
                     originatorUser,
                     workflowFromDb);
 
                 foreach (var user in GetIHubUsers())
                 {
                     SendEmailAndNotification(
-                        string.Format(
-                            "The review workflow has finished and is now closed for document {0}",
-                            document.DocumentName),
+                        $"The review workflow has finished and is now closed for document {document.DocumentName}",
                         user,
                         workflowFromDb);
                 }
@@ -841,7 +829,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Email a user with a message
         /// </summary>
-        /// <param name="message">Body of the email and notification</param>
+        /// <param name="message">Body of the email and notification.</param>
+        /// <param name="user">User to send notification to.</param>
+        /// <param name="workflow">Workflow being processed.</param>
         private void SendEmailAndNotification(string message, User user, DgwmWorkflow workflow)
         {
             _notificationService.SendNotification(
@@ -857,7 +847,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Publish a document that is attached to a workflow
         /// </summary>
-        /// <param name="id">Id of the workflow to publish the document for</param>
+        /// <param name="id">Id of the workflow to publish the document for.</param>
+        /// <param name="domainModel">Current workflowProcess.</param>
         private DgwmWorkflowProcessViewModel Publish(int id, DgwmWorkflowProcess domainModel)
         {
             var returnModel = default(DgwmWorkflowProcessViewModel);
@@ -950,9 +941,7 @@ namespace Nato.Cms.App.Web.Controllers
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(
                     MessageType.Error,
-                    string.Format(
-                        "Error publishing document. Please contact your system administrator. Error Reference - {0}",
-                        errorReference));
+                    $"Error publishing document. Please contact your system administrator. Error Reference - {errorReference}");
             }
 
             return returnModel;
@@ -966,7 +955,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view model to return with message stating wether the rejectiong was successful</returns>
         private DgwmWorkflowProcessViewModel Reject(int? reviewLineId, DgwmWorkflowProcess domainModel)
         {
-            var repo = GetRepository<DgwmWorkflow>();
             var returnModel = default(DgwmWorkflowProcessViewModel);
             if (reviewLineId.HasValue)
             {
@@ -997,9 +985,7 @@ namespace Nato.Cms.App.Web.Controllers
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(
                             MessageType.Error,
-                            string.Format(
-                                "Error publishing document. Please contact your system administrator. Error Reference - {0}",
-                                errorReference));
+                            $"Error publishing document. Please contact your system administrator. Error Reference - {errorReference}");
                     }
                 }
                 else
@@ -1166,8 +1152,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
-                        Id = u.Id
+                        FullName = $"{u.FirstName} {u.LastName}, {u.Nationality.Abbreviation}",
+                        u.Id
                     });
 
             return new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname");
@@ -1190,7 +1176,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool CurrentUserIsReviewerOfWorkflowProcess(DgwmWorkflowProcess process)
         {
             var workflow = process.Workflow;
-            bool isCurrentReviewer = false;
+            var isCurrentReviewer = false;
             switch (workflow.State)
             {
                 case DgwmWorkflowState.ConfirmingLines:
@@ -1204,6 +1190,14 @@ namespace Nato.Cms.App.Web.Controllers
                 case DgwmWorkflowState.UnderReview:
                     isCurrentReviewer = ValidateReviewLineReviewerIsCurrentUser(process.GetCurrentViewLine());
                     break;
+                case DgwmWorkflowState.Starting:
+                    break;
+                case DgwmWorkflowState.Closed:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(
+                        nameof(workflow.State),
+                        $"Unexpected workflow state: '{workflow.State}'.");
             }
 
             return isCurrentReviewer;
@@ -1216,7 +1210,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether the current user is the reviewer of a review line</returns>
         private bool ValidateReviewLineReviewerIsCurrentUser(DgwmWorkflowReviewLine reviewLine)
         {
-            bool isCurrentReviewer = false;
+            var isCurrentReviewer = false;
             if (reviewLine != null)
             {
                 isCurrentReviewer = reviewLine.Reviewer.Id == GetCurrentUser().Id;
@@ -1278,7 +1272,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether the contributer is a valid user within the Workflow Review model</returns>
         private bool ContributerIsValid(User contributer)
         {
-            return GetPossibleReviewers().Where(m => m.Value == contributer.Id.ToString()).Count() > 0;
+            return GetPossibleReviewers().Any(m => m.Value == contributer.Id.ToString());
         }
 
         #endregion

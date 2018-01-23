@@ -1,4 +1,6 @@
-﻿var paperAssociation = function () {
+﻿var inputHelpers;
+
+var paperAssociation = function () {
 
     /// <field name="inputs" type="Object">Inputs provided by the caller.</field>
     var inputs;

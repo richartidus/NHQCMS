@@ -1,4 +1,6 @@
 ﻿'use strict';
+var inputHelpers;
+
 function changeProposalDetails(propertyIds) {
     /// <summary>Responsible for the hiding and showing of elements when modifing change Proposal details.</summary>
     /// <param name="propertyIds" type="Object">The Ids of elements that are interacted with.</param>
@@ -26,9 +28,6 @@ function changeProposalDetails(propertyIds) {
 
         if (properties.configurationItemInput.val() === "") {
             inputHelpers.clearDropdown(properties.configurationItemEditionInput);
-
-            inputHelpers.changeInputRequired(properties.configurationItemEditionInput, false);
-            inputHelpers.setDisabledAttribute(properties.configurationItemEditionInput, true);
         } else {
             loadConfigurationItemEditions();
         }
@@ -64,9 +63,7 @@ function changeProposalDetails(propertyIds) {
         inputHelpers.setDisabledAttribute(properties.configurationItemEditionInput, false);
         inputHelpers.clearDropdown(properties.configurationItemEditionInput);
 
-        if (values.length === 0) {
-            inputHelpers.setDisabledAttribute(properties.configurationItemEditionInput, true);
-        } else {
+        if (values.length !== 0) {
             $.each(values, function (index, value) {
                 $(properties.configurationItemEditionInput).append(inputHelpers.createOption(value.Id, value.Name));
             });

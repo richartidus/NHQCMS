@@ -618,12 +618,12 @@ namespace Nato.Cms.App.Web.Controllers
                         LogExceptionAndAddToModelStateError(exception);
 
                         var targetAccount = GetRepository<Account>().Get(model.AccountId);
-                        model = new AccountRejectionViewModel
+                        var errorViewModel = new AccountRejectionViewModel
                         {
                             Account = targetAccount,
                             AccountId = targetAccount.Id
                         };
-                        result = View("PendingReject", model);
+                        result = View("PendingReject", errorViewModel);
                     }
                 }
             }
@@ -660,8 +660,8 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
-                    model = GetModelWithPopulatedSelectLists(model);
-                    result = View("Update", model);
+                    var errorViewModel = GetModelWithPopulatedSelectLists(model);
+                    result = View("Update", errorViewModel);
                 }
             }
             else
@@ -791,7 +791,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model of the User entity.</returns>
         protected override UserDetailsViewModel ConvertToViewModel(User entity)
         {
-            return new UserDetailsViewModel(entity);
+            return new UserDetailsViewModel(entity, GetCurrentUser());
         }
 
         /// <summary>
@@ -833,8 +833,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View of the New page.</returns>
         protected override ActionResult PrepareNewView(UserDetailsViewModel model)
         {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View(model);
+            var viewModel = GetModelWithPopulatedSelectLists(model);
+            return View(viewModel);
         }
 
         /// <summary>
@@ -864,7 +864,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var viewModel = new UserDetailsViewModel(user);
+                var viewModel = new UserDetailsViewModel(user, GetCurrentUser());
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
                 result = View("Update", viewModel);
             }
@@ -1109,6 +1109,13 @@ namespace Nato.Cms.App.Web.Controllers
             user.State = model.State;
             user.ZipCode = model.ZipCode;
             user.Country = country;
+
+            // Only super users can update the status of another super user.
+            var currentUser = GetCurrentUser();
+            if (currentUser.SuperUser && currentUser.Id != user.Id)
+            {
+                user.SuperUser = model.SuperUser;
+            }
 
             return user;
         }

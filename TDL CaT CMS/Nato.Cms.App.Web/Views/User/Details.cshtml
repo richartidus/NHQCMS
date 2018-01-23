@@ -6,7 +6,13 @@
     ViewBag.Title = "User Details";
 }
 
-<h2 class="inline-block">@ViewBag.Title</h2>
+<h2 class="inline-block">
+    @ViewBag.Title
+    @if (Model.CurrentUser.SuperUser && Model.IsSuperUser)
+    {
+        <span class="btn btn-primary disabled">Super User</span>
+    }
+</h2>
 @if (ViewBag.ShowEditButton != null)
 {
     <a href="@Url.Action("Update", "User", new { id = Model.Id })" class="btn btn-default pull-right"><span class="glyphicon glyphicon-pencil"></span> Edit</a>
@@ -33,7 +39,7 @@
             @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
             {
                 <th>Reason</th>
-            }   
+            }
             @if (Model.IsCurrentUser)
             {
                 <th class="dt-no-sort">Email Action Notifications</th>

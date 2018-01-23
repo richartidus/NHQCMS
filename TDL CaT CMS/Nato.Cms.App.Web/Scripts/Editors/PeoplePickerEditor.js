@@ -1,4 +1,6 @@
 ﻿'use strict';
+var inputHelpers;
+
 function PeoplePickerEditor(editor, autoCompleteUrl, newRowUrl) {
 	/// <summary>Functions needed for the PeoplePickerViewModel editors.</summary>
     /// <param name="editor">The editor to enabled JavaScript on.</param>

@@ -190,12 +190,13 @@ namespace Nato.Cms.Logging
         /// <returns>The passed DateTime if it exists. The current DateTime if null is passed.</returns>
         private DateTime GetCurrentTimeIfNull(DateTime? entryDateTime)
         {
+            var date = entryDateTime;
             if (entryDateTime == null)
             {
-                entryDateTime = DateTime.UtcNow;
+                date = DateTime.UtcNow;
             }
 
-            return entryDateTime.Value;
+            return date.Value;
         }
 
         /// <summary>

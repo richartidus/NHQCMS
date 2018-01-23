@@ -88,17 +88,17 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                 }
 
                 // Trim any white-space from the value.
-                value = value.Trim();
+                var trimValue = value.Trim();
 
                 // Ensure value does not exceed the maximum length.
-                if (value.Length > DescriptionMaxLength)
+                if (trimValue.Length > DescriptionMaxLength)
                 {
                     throw new ArgumentException(
                         $"{nameof(Description)} cannot exceed {DescriptionMaxLength} characters.",
                         nameof(Description));
                 }
 
-                _description = value;
+                _description = trimValue;
             }
         }
     }

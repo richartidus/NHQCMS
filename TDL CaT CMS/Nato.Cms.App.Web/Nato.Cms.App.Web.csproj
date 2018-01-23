@@ -296,6 +296,8 @@
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserHangfireFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
+    <Compile Include="Filters\GroupResolver\ActionItemResponseResolver.cs" />
+    <Compile Include="Filters\GroupResolver\BaseReferenceResolver.cs" />
     <Compile Include="Filters\GroupResolver\RevisionVotingPeriodLinkResolver.cs" />
     <Compile Include="Filters\GroupResolver\AgendaResolver.cs" />
     <Compile Include="Filters\GroupResolver\RecordActionCommentResolver.cs" />
@@ -317,6 +319,8 @@
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusList\DeleteActioneeFromExemptListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusList\DeleteActionItemResponseViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventJsonModel.cs" />
     <Compile Include="Models\Calendar\CalendarViewModel.cs" />
     <Compile Include="Models\Calendar\DeleteCalendarEventViewModel.cs" />
@@ -600,6 +604,7 @@
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
@@ -637,6 +642,7 @@
     <Content Include="Views\MultinationalOrganisation\New.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Reinstate.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Update.cshtml" />
+    <Content Include="Views\ActionItemStatus\_DeleteActionItemResponseModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1816,7 +1822,6 @@
     <Content Include="packages.config">
       <SubType>Designer</SubType>
     </Content>
-    <None Include="Project_Readme.html" />
   </ItemGroup>
   <ItemGroup>
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />

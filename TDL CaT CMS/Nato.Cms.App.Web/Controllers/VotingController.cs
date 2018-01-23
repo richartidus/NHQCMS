@@ -142,7 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult VotingResults(int groupId, int? periodId)
         {
             ActionResult result;
-
             try
             {
                 // Fetch the group/voting period information.
@@ -153,13 +152,14 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(votingPeriod => new VotingPeriodViewModel(votingPeriod));
 
                 // If no period provided, get the latest period.
-                if (periodId.HasValue == false)
+                var periodValueId = periodId;
+                if (periodValueId.HasValue == false)
                 {
-                    periodId = availableVotingPeriods.FirstOrDefault().Id;
+                    periodValueId = availableVotingPeriods.FirstOrDefault().Id;
                 }
 
                 // Fetch the selected voting period information.
-                var selectedVotingPeriod = availableVotingPeriods.SingleOrDefault(votingPeriod => votingPeriod.Id == periodId.Value);
+                var selectedVotingPeriod = availableVotingPeriods.SingleOrDefault(votingPeriod => votingPeriod.Id == periodValueId.Value);
 
                 // Populate the view model with the group/voting period information.
                 var model = new VotingResultsViewModel
@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var documentVotingLinkIds =
                     GetRepository<RevisionVotingPeriodLink>()
-                        .Get(dv => dv.VotingPeriod.Id == periodId.Value)
+                        .Get(dv => dv.VotingPeriod.Id == periodValueId.Value)
                         .Select(dv => dv.Id)
                         .ToList();
                 documentVotingLinkIds.ForEach(d => model.Results.Add(ConvertToVoteResultsViewModel(d, votingEntities)));
@@ -318,9 +318,9 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
-                    model = new VotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
+                    var errorViewModel = new VotingPeriodViewModel(GetRepository<VotingPeriod>().Get(model.Id));
 
-                    view = View("EditPeriod", model);
+                    view = View("EditPeriod", errorViewModel);
                 }
             }
 
@@ -359,8 +359,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                model = RemoveChangeProposalsWithNoVotes(model);
-                returnValue = View("ConfirmVotes", model);
+                var viewModel = RemoveChangeProposalsWithNoVotes(model);
+                returnValue = View("ConfirmVotes", viewModel);
             }
 
             return returnValue;

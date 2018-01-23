@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
+@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 
 @if (Model == null)
@@ -56,7 +57,7 @@ else
                         <strong>
                             @if (actionItem.IncludeAll)
                             {
-                                <span>Nations and SCs</span>
+                                <span class="label label-action-item label-action-item-default inline-block">Nations and SCs</span>
                             }
                             else
                             {
@@ -66,22 +67,22 @@ else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary">@actionee.Abbreviation</span>
+                                             <span class="label label-primary label-action-item inline-block">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
-                                             <span>@actionee.Abbreviation</span>
+                                             <span class="label label-action-item label-action-item-default inline-block">@actionee.Abbreviation</span>
                                          }
                                      }
                                      else
                                      {
                                          if (Model.ParticipatingEntity == actionee.Abbreviation)
                                          {
-                                             <span class="label label-primary">@actionee.Abbreviation</span>
+                                             <span class="label label-primary label-action-item inline-block">@actionee.Abbreviation</span>
                                          }
                                          else
                                          {
-                                             <span>@actionee.Abbreviation, </span>
+                                             <span class="label label-action-item label-action-item-default inline-block">@actionee.Abbreviation</span>
                                          }
                                      }
                                  }
@@ -89,33 +90,27 @@ else
                         </strong>
                     </td>
                     <td class="col-md-1">
-                        <strong>
-                            @foreach (var actionee in actionItem.ExemptActionees)
-                            {
-                                if (actionItem.ExemptActionees.Count() == 1 || actionee.Id == actionItem.ExemptActionees.Last().Id)
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
+                        @foreach (var actionee in actionItem.ExemptActionees)
+                        {
+                            var labelStyling = @Model.ParticipatingEntity == actionee.Abbreviation ? "label label-danger label-action-item inline-block" : "label label-action-item label-action-item-default inline-block";
+                            <span class="@(labelStyling)">
+                                    <strong>
+                                        @actionee.Abbreviation
+                                    </strong>
+
+                                    @if (Model.UserIsGroupManager)
                                     {
-                                        <span class="label label-danger">@actionee.Abbreviation</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation</span>
-                                    }
-                                }
-                                else
-                                {
-                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                    {
-                                        <span class="label label-danger">@actionee.Abbreviation</span>
-                                    }
-                                    else
-                                    {
-                                        <span>@actionee.Abbreviation, </span>
-                                    }
-                                }
-                            }
-                        </strong>
+                                        var closeIconStyle = Model.ParticipatingEntity == actionee.Abbreviation ? "text-impact-red fa fa-close no-underline" : "text-danger fa fa-close no-underline";
+                                        @Ajax.ModalLink(
+                                                " ",
+                                                "Delete Exemption",
+                                                "DeleteActioneeFromExemptList",
+                                                "ActionItemStatus",
+                                                new { exemptActioneeId = actionee.Id, actionItemId = actionItem.Id },
+                                                new { @class = closeIconStyle })
+                                        }
+                                </span>
+                        }
                     </td>
                     <td class="col-md-1 text-center">
                         <strong>

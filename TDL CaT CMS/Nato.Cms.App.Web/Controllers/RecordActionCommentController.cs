@@ -141,12 +141,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new CommentRecordActionViewModel(actionToComment);
+                var errorViewModel = new CommentRecordActionViewModel(actionToComment);
                 ModelState.AddModelErrors(exception.ModelErrors);
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewRecordActionCommentModal", viewModel);
+                result = PartialView("_NewRecordActionCommentModal", errorViewModel);
             }
 
             return result;
@@ -185,12 +185,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new CommentRecordActionViewModel(commentToUpdate);
+                var errorViewModel = new CommentRecordActionViewModel(commentToUpdate);
                 ModelState.AddModelErrors(exception.ModelErrors);
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_UpdateRecordActionCommentModal", viewModel);
+                result = PartialView("_UpdateRecordActionCommentModal", errorViewModel);
             }
 
             return result;

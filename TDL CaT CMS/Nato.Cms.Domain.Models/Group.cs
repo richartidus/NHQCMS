@@ -78,14 +78,14 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException("Name");
                 }
 
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException("Name cannot be empty", "Name");
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 
@@ -101,12 +101,9 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                if (value != null)
-                {
-                    value = value.Trim();
-                }
+                var trimValue = value?.Trim();
 
-                _fullName = value;
+                _fullName = trimValue;
             }
         }
 

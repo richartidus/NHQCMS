@@ -1,4 +1,5 @@
 ﻿"use strict";
+var inputHelpers, Enum;
 
 // =======================================
 // CONSTRUCTOR

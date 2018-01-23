@@ -34,13 +34,14 @@ namespace Nato.Cms.Domain.Services.Archiving
         /// <param name="directory">Name of directory to create.</param>
         public void CreateDirectory(string directory)
         {
+            var directoryEntry = directory;
             // Ensure there is a slash on the end of the name (otherwise will be treated as a file).
             if (directory[directory.Length - 1] != '/' && directory[directory.Length - 1] != '\\')
             {
-                directory += '/';
+                directoryEntry += '/';
             }
 
-            _zipOutputStream.PutNextEntry(directory);
+            _zipOutputStream.PutNextEntry(directoryEntry);
         }
 
         /// <summary>

@@ -1,4 +1,6 @@
 ﻿'use strict';
+var inputHelpers, Enum;
+
 (function ($) {
     $.fn.NatoCalendar = function (options) {
         /// <summary>Initialize the calendar module.</summary>

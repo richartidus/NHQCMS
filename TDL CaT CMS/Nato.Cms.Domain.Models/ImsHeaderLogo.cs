@@ -54,20 +54,20 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (string.IsNullOrWhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(trimValue))
                 {
                     throw new ArgumentException("DisplayName cannot be null or whitespace.");
                 }
 
-                if (value.Length > MAX_DISPLAY_NAME_LENGTH)
+                if (trimValue.Length > MAX_DISPLAY_NAME_LENGTH)
                 {
                     throw new ArgumentException(
-                        string.Format("DisplayName cannot exceed {0} characters.", MAX_DISPLAY_NAME_LENGTH));
+                        $"DisplayName cannot exceed {MAX_DISPLAY_NAME_LENGTH} characters.");
                 }
 
-                m_displayName = value;
+                m_displayName = trimValue;
             }
         }
 

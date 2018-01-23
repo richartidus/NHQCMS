@@ -1,4 +1,8 @@
-﻿var documentGeneration = function () {
+﻿var getAllListItemLinks, getDataValueFromActiveItemInList, setPanelBodyContent, setListItemActive, setPanelHeaderVariable,
+    togglePanelHeaderText, setPanelListVisibility, setPanelActive, getDataValueFromObject, setPanelBodyVisibility,
+    removeActiveFromListItems, urlHelpers;
+
+var documentGeneration = function () {
 
     /// <field name="inputs" type="Object">The inputs that are shown within the Meeting Association view.</field>
     var inputs;

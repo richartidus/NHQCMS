@@ -218,13 +218,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewAgendaSectionHeaderViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewAgendaSectionHeaderViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewAgendaSectionHeaderModal", viewModel);
+                result = PartialView("_NewAgendaSectionHeaderModal", errorViewModel);
             }
 
             return result;
@@ -385,13 +385,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewAgendaAgendaItemViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewAgendaAgendaItemViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewAgendaAgendaItemModal", viewModel);
+                result = PartialView("_NewAgendaAgendaItemModal", errorViewModel);
             }
 
             return result;
@@ -545,13 +545,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewAgendaReferenceViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewAgendaReferenceViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewAgendaReferenceModal", viewModel);
+                result = PartialView("_NewAgendaReferenceModal", errorViewModel);
             }
 
             return result;
@@ -676,14 +676,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new UpdateAgendaActionItemViewModelBuilder(UnitOfWork)
+                var errorViewModel = new UpdateAgendaActionItemViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_UpdateAgendaActionItemModal", viewModel);
+                result = PartialView("_UpdateAgendaActionItemModal", errorViewModel);
             }
 
             return result;

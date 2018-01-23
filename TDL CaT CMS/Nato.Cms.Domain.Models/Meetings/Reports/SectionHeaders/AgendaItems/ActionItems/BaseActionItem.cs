@@ -242,6 +242,23 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
+        /// Remove a self-exempt actionee (<see cref="DocumentOwner"/>) from the item.
+        /// </summary>
+        /// <param name="actionee">Actionee that is self-exempting.</param>
+        public void RemoveSelfExemptActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            if (SelfExemptedActionees.Contains(actionee))
+            {
+                SelfExemptedActionees.Remove(actionee);
+            }
+        }
+
+        /// <summary>
         /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
         /// </summary>
         /// <param name="actionee">Actionee to include.</param>

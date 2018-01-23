@@ -59,6 +59,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
 
             set
             {
+                var trimValue = value;
                 // Check whether value is not null.
                 if (value != null)
                 {
@@ -69,10 +70,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                     }
 
                     // Trim any white-space from the value.
-                    value = value.Trim();
+                    trimValue = value.Trim();
                 }
 
-                _comment = value;
+                _comment = trimValue;
             }
         }
 
