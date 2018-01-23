@@ -30,7 +30,7 @@ var paperAssociation = function () {
             /// <summary>Bind the event handlers for the form.</summary>
 
             inputs.releasabilityInput.change(paperAssociation.onReleasabilityChange);
-            inputs.documentOwnerId.change(paperAssociation.onSequenceGenerationTypeInputChange);
+            inputs.documentOwnerId.change(paperAssociation.updatePrefix);
             inputs.sequenceGenerationTypeInput.change(paperAssociation.onSequenceGenerationTypeInputChange);
 
             $(inputs.sequenceNumberInput).bind("propertychange change click keyup input paste", paperAssociation.updateTitleAndSequenceNumber);
