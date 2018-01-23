@@ -39,82 +39,50 @@
             </tbody>
         </table>
 
-        <h4>
-            Additional Considerations
-        </h4>
-
-        <p>
-            This will remove the nation from the following releasabilities:
-        </p>
-
-        if (Model.ReleasabilityNames.Any())
+        if (Model.CommunityNames.Any() || Model.ReleasabilityNames.Any() || Model.OriginatorsChoicesNames.Any())
         {
+            <h4>
+                Additional Considerations
+            </h4>
+
+            <p>
+                This will remove the nation from the following:
+            </p>
+
             <table class="table table-bordered table-striped">
                 <colgroup>
                     <col class="col-xs-1" />
                     <col class="col-xs-7" />
                 </colgroup>
                 <tbody>
-                    <tr>
-                        <td>@Html.DisplayNameFor(item => item.ReleasabilityNames)</td>
-                        <td>@Html.DisplayFor(item => item.ReleasabilityNames, "_StringList")</td>
-                    </tr>
+
+                    @if (Model.CommunityNames.Any())
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(item => item.CommunityNames)</td>
+                            <td>@Html.DisplayFor(item => item.CommunityNames, "_StringList")</td>
+                        </tr>
+                    }
+
+                    @if (Model.ReleasabilityNames.Any())
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(item => item.ReleasabilityNames)</td>
+                            <td>@Html.DisplayFor(item => item.ReleasabilityNames, "_StringList")</td>
+                        </tr>
+                    }
+
+                    @if (Model.OriginatorsChoicesNames.Any())
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(item => item.OriginatorsChoicesNames)</td>
+                            <td>@Html.DisplayFor(item => item.OriginatorsChoicesNames, "_StringList")</td>
+                        </tr>
+                    }
+
                 </tbody>
             </table>
         }
-        else
-        {
-            <div class="well">
-                <p>
-                    This nation is not attached to any releasabilities.
-                </p>
-            </div>
-        }
-
-        <p>
-            This will remove the nation from the following originators choices:
-        </p>
-
-        if (Model.OriginatorsChoicesNames.Any())
-        {
-            <table class="table table-bordered table-striped">
-                <colgroup>
-                    <col class="col-xs-1" />
-                    <col class="col-xs-7" />
-                </colgroup>
-                <tbody>
-                    <tr>
-                        <td>@Html.DisplayNameFor(item => item.OriginatorsChoicesNames)</td>
-                        <td>@Html.DisplayFor(item => item.OriginatorsChoicesNames, "_StringList")</td>
-                    </tr>
-                </tbody>
-            </table>
-        }
-        else
-        {
-            <div class="well">
-                <p>
-                    This nation is not attached to any originators choices.
-                </p>
-            </div>
-        }
-
-        <p>
-            This will remove the nation from the following communities:
-        </p>
-
-        <table class="table table-bordered table-striped">
-            <colgroup>
-                <col class="col-xs-1" />
-                <col class="col-xs-7" />
-            </colgroup>
-            <tbody>
-                <tr>
-                    <td>@Html.DisplayNameFor(item => item.Communities)</td>
-                    <td>@Html.DisplayFor(item => item.CommunityNames, "_StringList")</td>
-                </tr>
-            </tbody>
-        </table>
 
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
