@@ -254,7 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Rebuilt view model, containing the properties required by the view.</returns>
         private CloseMeetingViewModel RebuildViewModel(CloseMeetingViewModel viewModelToRebuild)
         {
-            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModelToRebuild.MeetingId);
+            var meeting = GetRepository<Meeting>().Get(viewModelToRebuild.MeetingId);
             return new CloseMeetingViewModel
             {
                 Meeting = meeting,
