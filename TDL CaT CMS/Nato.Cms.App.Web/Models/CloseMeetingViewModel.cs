@@ -54,8 +54,8 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public bool CanClose => AllReportActionsClosed &&
             ANewMeetingHasBeenOpened &&
-            ChangeProposalsWithNoMovementsThisMeeting.ToList().Any() == false &&
-            ActionItemsWithDeadlinesBeforeMeetingClosedDate.ToList().Any() == false;
+            ChangeProposalsWithNoMovementsThisMeeting.Any() == false &&
+            ActionItemsWithDeadlinesBeforeMeetingClosedDate.Any() == false;
 
         /// <summary>
         /// Contains a list of all the change proposals without a Movement Record for
