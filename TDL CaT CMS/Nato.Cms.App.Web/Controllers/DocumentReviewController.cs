@@ -1068,9 +1068,14 @@ namespace Nato.Cms.App.Web.Controllers
             var reviewLines = new List<int>();
             if (model.State == DgwmWorkflowState.ConfirmingLines)
             {
-                reviewLines = model.ReviewLines.Where(line => line.ReviewerType != DgwmReviewerType.Originator &&
-                                                              line.ReviewerType != DgwmReviewerType.IHubPublishing)
-                    .Select(line => line.ReviewLineID) as List<int>;
+                foreach (var line in model.ReviewLines)
+                {
+                    if (line.ReviewerType != DgwmReviewerType.Originator &&
+                        line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                    {
+                        reviewLines.Add(line.ReviewLineID);
+                    }
+                }
             }
             else
             {
@@ -1081,8 +1086,16 @@ namespace Nato.Cms.App.Web.Controllers
                             l => l.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing);
                     if (currentReviewLine != null)
                     {
-                        reviewLines = model.ReviewLines.Where(line => line.ReviewerType != DgwmReviewerType.Originator && line.ReviewerType != DgwmReviewerType.IHubPublishing)
-                            .Select(line => line.ReviewLineID) as List<int>;
+                        foreach (var line in model.ReviewLines)
+                        {
+                            if (line.Order > currentReviewLine.Order)
+                            {
+                                if (line.ReviewerType != DgwmReviewerType.IHubPublishing)
+                                {
+                                    reviewLines.Add(line.ReviewLineID);
+                                }
+                            }
+                        }
                     }
                 }
             }
