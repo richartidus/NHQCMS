@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Close(int id)
         {
             var returnable = default(ActionResult);
-            var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+            var meeting = GetRepository<Meeting>().Get(id);
             if (!AreAllMeetingActionsDiscussed(id) || !HasANewMeetingBeenOpened(id) || GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting).Any())
             {
                 returnable = RedirectToAction("CloseMeeting", new { id = id });
