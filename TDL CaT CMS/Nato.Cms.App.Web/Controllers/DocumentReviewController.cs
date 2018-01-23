@@ -1195,7 +1195,9 @@ namespace Nato.Cms.App.Web.Controllers
                 case DgwmWorkflowState.Closed:
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException();
+                    throw new ArgumentOutOfRangeException(
+                        nameof(workflow.State),
+                        $"Unexpected workflow state: '{workflow.State}'.");
             }
 
             return isCurrentReviewer;
