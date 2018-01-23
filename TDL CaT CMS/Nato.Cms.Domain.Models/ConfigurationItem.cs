@@ -102,14 +102,14 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException(nameof(Name));
                 }
 
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException(nameof(Name));
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 
@@ -130,14 +130,14 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException(nameof(Abbreviation));
                 }
 
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException(nameof(Abbreviation));
                 }
 
-                _abbreviation = value;
+                _abbreviation = trimValue;
             }
         }
 

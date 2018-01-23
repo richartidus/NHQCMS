@@ -1,4 +1,6 @@
 ﻿'use strict';
+var inputHelpers;
+
 function changeProposalDetails(propertyIds) {
     /// <summary>Responsible for the hiding and showing of elements when modifing change Proposal details.</summary>
     /// <param name="propertyIds" type="Object">The Ids of elements that are interacted with.</param>

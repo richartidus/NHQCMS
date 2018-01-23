@@ -238,8 +238,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View of the Request Access form using the passed model.</returns>
         private ActionResult GetRequestAccessViewWithPopulatedModel(AccessRequestViewModel model)
         {
-            model = GetModelWithPopulatedSelectLists(model);
-            return View("Index", model);
+            var viewModel = GetModelWithPopulatedSelectLists(model);
+            return View("Index", viewModel);
         }
 
         /// <summary>

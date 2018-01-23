@@ -78,25 +78,25 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
                 if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException($"{nameof(Name)} must contain a value.", nameof(Name));
                 }
 
-                if (value.Length > NameMaxLength)
+                if (trimValue.Length > NameMaxLength)
                 {
                     throw new ArgumentException($"{nameof(Name)} cannot exceed {NameMaxLength} characters.");
                 }
 
                 var regex = new Regex(NameRegex);
-                if (!regex.IsMatch(value))
+                if (!regex.IsMatch(trimValue))
                 {
                     throw new ArgumentException($"{nameof(Name)} contains invalid characters.");
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 
@@ -112,18 +112,18 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
                 var abbreviationValidator = new AbbreviationValidator(
                     AbbreviationLength,
                     LengthType,
                     AbbreviationRegex);
-                if (!abbreviationValidator.Validate(value))
+                if (!abbreviationValidator.Validate(trimValue))
                 {
                     throw new ArgumentException(nameof(Abbreviation));
                 }
 
-                _abbreviation = value;
+                _abbreviation = trimValue;
             }
         }
     }

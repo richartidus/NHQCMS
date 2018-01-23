@@ -1,4 +1,6 @@
 ﻿"use strict";
+var ajaxHelpers;
+
 var inputHelpers = {
     //Helpers for working with Bootstrap HTML input groups with jQuery and jQuery Validate.
 

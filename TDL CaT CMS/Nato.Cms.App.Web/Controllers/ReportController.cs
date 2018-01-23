@@ -225,13 +225,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewRecordSectionHeaderViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewRecordSectionHeaderViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewRecordSectionHeaderModal", viewModel);
+                result = PartialView("_NewRecordSectionHeaderModal", errorViewModel);
             }
 
             return result;
@@ -365,13 +365,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewRecordAgendaItemViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewRecordAgendaItemViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewRecordAgendaItemModal", viewModel);
+                result = PartialView("_NewRecordAgendaItemModal", errorViewModel);
             }
 
             return result;
@@ -498,13 +498,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewRecordReferenceViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewRecordReferenceViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewRecordReferenceModal", viewModel);
+                result = PartialView("_NewRecordReferenceModal", errorViewModel);
             }
 
             return result;
@@ -650,14 +650,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewRecordActionItemModal", viewModel);
+                result = PartialView("_NewRecordActionItemModal", errorViewModel);
             }
 
             return result;
@@ -700,14 +700,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                var errorViewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_UpdateRecordActionItemModal", viewModel);
+                result = PartialView("_UpdateRecordActionItemModal", errorViewModel);
             }
 
             return result;

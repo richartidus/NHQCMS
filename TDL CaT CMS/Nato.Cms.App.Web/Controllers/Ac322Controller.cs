@@ -143,13 +143,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewAc322DocumentAttachmentViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewAc322DocumentAttachmentViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewAc322ReferenceModal", viewModel);
+                result = PartialView("_NewAc322ReferenceModal", errorViewModel);
             }
 
             return result;
@@ -328,13 +328,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewAc322DocumentAttachmentViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewAc322DocumentAttachmentViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewAc322AnnexModal", viewModel);
+                result = PartialView("_NewAc322AnnexModal", errorViewModel);
             }
 
             return result;
@@ -514,13 +514,13 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
-                viewModel = new NewAc322DocumentAttachmentViewModelBuilder(UnitOfWork)
+                var errorViewModel = new NewAc322DocumentAttachmentViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
                 // Set HTTP response to Bad Request to allow handling on client side.
                 Response.StatusCode = 400;
-                result = PartialView("_NewAc322EnclosureModal", viewModel);
+                result = PartialView("_NewAc322EnclosureModal", errorViewModel);
             }
 
             return result;
@@ -668,11 +668,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException)
             {
-                viewModel = new ChangeAc322HeaderLogoViewModelBuilder(UnitOfWork)
+                var errorViewModel = new ChangeAc322HeaderLogoViewModelBuilder(UnitOfWork)
                     .SetViewModel(viewModel)
                     .Build();
 
-                result = PartialView("_ChangeAc322HeaderLogoModal", viewModel);
+                result = PartialView("_ChangeAc322HeaderLogoModal", errorViewModel);
             }
 
             return result;

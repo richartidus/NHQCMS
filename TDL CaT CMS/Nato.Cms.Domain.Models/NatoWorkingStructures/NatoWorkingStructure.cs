@@ -47,14 +47,14 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (NameContainsIllegalCharacters(value))
+                if (NameContainsIllegalCharacters(trimValue))
                 {
                     throw new ModelInvalidException(nameof(Name), $"{nameof(Name)} cannot contain illegal characters.");
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 

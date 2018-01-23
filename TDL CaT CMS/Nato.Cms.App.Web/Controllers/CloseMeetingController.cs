@@ -126,16 +126,16 @@ namespace Nato.Cms.App.Web.Controllers
                             transaction.Rollback();
                             var logId = Logger.LogUnhandledException(ex);
                             ModelState.AddModelError(string.Empty, ex.Message + " " + errorMessage + logId);
-                            viewModel = RebuildViewModel(viewModel);
+                            var errorViewModel = RebuildViewModel(viewModel);
                             viewModel.Errors.Add(logId.ToString());
-                            result = View("CloseMeeting", viewModel);
+                            result = View("CloseMeeting", errorViewModel);
                         }
                     }
                 }
                 else
                 {
-                    viewModel = RebuildViewModel(viewModel);
-                    result = View("CloseMeeting", viewModel);
+                    var errorViewModel = RebuildViewModel(viewModel);
+                    result = View("CloseMeeting", errorViewModel);
                 }
             }
 

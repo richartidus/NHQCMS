@@ -11,7 +11,7 @@ namespace Nato.Cms.SharePoint
     /// <summary>
     /// Helpers methods for interacting with a SharePoint site.
     /// </summary>
-    public class SharePointContextFactory
+    public class SharePointContextFactory :IDisposable
     {
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.
@@ -173,5 +173,20 @@ namespace Nato.Cms.SharePoint
         {
             return cookies.Cast<Cookie>().First(cookie => cookie.Name == AUTH_COOKIE_NAME);
         }
+
+        public void Dispose() 
+        { 
+            Dispose(true); 
+            GC.SuppressFinalize(this); 
+        } 
+         
+        protected virtual void Dispose(bool disposing) 
+        { 
+            if (disposing) 
+            { 
+                m_context?.Dispose();
+            } 
+        } 
+        
     }
 }

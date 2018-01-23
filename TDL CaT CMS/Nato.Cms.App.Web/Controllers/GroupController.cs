@@ -576,8 +576,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (!ModelState.IsValid)
             {
-                model = PopulateJoinGroupRequestViewModel(model);
-                result = View("JoinRequest", model);
+                var validModel = PopulateJoinGroupRequestViewModel(model);
+                result = View("JoinRequest", validModel);
             }
             else
             {
@@ -588,9 +588,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (CurrentUserHasGroupAccount(group))
                     {
                         throw new GroupAccountExistsException(
-                            string.Format(
-                                "Group {0} already contains an account for the current user.",
-                                group.Name));
+                            $"Group {group.Name} already contains an account for the current user.");
                     }
 
                     var currentUser = GetCurrentUser();
