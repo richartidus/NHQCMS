@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         /// <summary>
         /// The maximum length for <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
-        public const ushort AbbreviationLength = 3;
+        public const ushort AbbreviationLength = 10;
 
         /// <summary>
         /// Regular expression to validate <see cref="DocumentOwner.Abbreviation"/>.
@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         /// <summary>
         /// The type of <see cref="AbbreviationLengthType"/> to use.
         /// </summary>
-        private const AbbreviationLengthType LengthType = AbbreviationLengthType.Required;
+        private const AbbreviationLengthType LengthType = AbbreviationLengthType.Max;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MultinationalOrganisation"/> class.

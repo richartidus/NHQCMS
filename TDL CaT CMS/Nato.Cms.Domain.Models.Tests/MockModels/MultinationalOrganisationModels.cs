@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>Object that is considered valid in tests.</returns>
         public static MultinationalOrganisation GetValidMultinationalOrganisation(int id = 1)
         {
-            return new MultinationalOrganisation("Multinational Organisation", "MNO", id);
+            return new MultinationalOrganisation("Multinational Organisation", "MULTIORG", id);
         }
     }
 }
