@@ -12,9 +12,12 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -31,6 +34,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ActionItemStatusViewModelBuilder _actionItemStatusViewModelBuilder;
 
         /// <summary>
+        /// Service for <see cref="BaseActionItem"/>.
+        /// </summary>
+        private readonly BaseActionItemService<BaseActionItem> _baseActionItemService;
+
+        /// <summary>
+        /// Service for <see cref="DocumentOwner"/>.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+
+        /// <summary>
         /// Service for working with an <see cref="ActionItemResponse"/>.
         /// </summary>
         private readonly ActionItemResponseService _actionItemResponseService;
@@ -40,14 +53,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        /// <param name="actionItemResponseService">Service for working with an <see cref="ActionItemResponse"/>.</param>
+        /// <param name="sharePointWebService">Sharepoint web service.</param>
+        /// <param name="baseActionItemService">Injected action item service.</param>
+        /// <param name="documentOwnerService">Injected document owner service.</param>
+        /// <param name="actionItemResponseService">Injected action item response service.</param>
         public ActionItemStatusController(
             ILogger logger,
             UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            BaseActionItemService<BaseActionItem> baseActionItemService,
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
             ActionItemResponseService actionItemResponseService)
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
+            _baseActionItemService = baseActionItemService;
+            _documentOwnerService = documentOwnerService;
             _actionItemResponseService = actionItemResponseService;
         }
 
@@ -272,6 +293,46 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for confirming the removal of an exempt actionee from the <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="exemptActioneeId">ID of the exempt actionee.</param>
+        /// <param name="actionItemId">ID of the <see cref="BaseActionItem"/>.</param>
+        /// <returns>Modal contents with conformation form to remove an exempt actionee.</returns>
+        /// <remarks>
+        /// An actionee is a type of <see cref="DocumentOwner"/>.
+        /// </remarks>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "actionItemId", ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult DeleteActioneeFromExemptList(int exemptActioneeId, int actionItemId)
+        {
+            var exemptActionee = _documentOwnerService.Get(exemptActioneeId);
+            var actionItem = _baseActionItemService.Get(actionItemId);
+            var viewModel = new DeleteActioneeFromExemptListViewModel(exemptActionee, actionItem);
+            return PartialView("_DeleteActioneeFromExemptListModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an exempt actionee.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        /// <remarks>
+        /// An actionee is a type of <see cref="DocumentOwner"/>.
+        /// </remarks>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.GroupsManage, nameof(DeleteActioneeFromExemptListViewModel.ActionItemId), ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult DeleteAgendaActionItemModal(DeleteActioneeFromExemptListViewModel viewModel)
+        {
+            var actionItem = _baseActionItemService.Get(viewModel.ActionItemId);
+            var actionee = _documentOwnerService.Get(viewModel.ActioneeId);
+            actionItem.RemoveSelfExemptActionee(actionee);
+            _baseActionItemService.Save(actionItem);
+
+            return default(PartialViewResult);
+        }
+
+        /// <summary>
         /// Gets view to response to an action item.
         /// </summary>
         /// <param name="id">Database ID of the meeting action item.</param>
@@ -468,6 +529,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = $"{NumberOrdinal.Ordinal(meetingNumber)} {meetingGroup} Meeting Action Item Status List";
                 actionItemListViewModel.ParticipatingEntity = GetCurrentUser().GetParticipatingEntity().Abbreviation;
+                actionItemListViewModel.UserIsGroupManager = GetCurrentUser().GetRoleInGroup(currentMeeting.Group) == AccountRole.GroupManager;
             }
 
             // Update title if filter specific to user.

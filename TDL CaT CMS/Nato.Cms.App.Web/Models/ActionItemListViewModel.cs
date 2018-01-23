@@ -46,5 +46,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <remarks>Used to determine if Action Item links should target an Agenda or Record of Meeting.</remarks>
         public bool HasRecordOfMeeting { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current logged in user is a Group Manager.
+        /// </summary>
+        public bool UserIsGroupManager { get; set; }
     }
 }
