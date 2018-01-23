@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
-                viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
+                viewModel.Meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
                 viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
                 ValidateCloseMeetingViewModel(viewModel);
 
