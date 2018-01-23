@@ -4,9 +4,11 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Logging;
@@ -53,7 +55,22 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = new CalendarViewModel(GetRepository<Group>().UnderlyingDbSet(), GetCurrentUser());
+            var currentUser = GetCurrentUser();
+
+            // Check the any of the user's accounts has the required permission to create calendar events.
+            var canCreateEvents = false;
+            var roleChecker = new PermissionChecker(
+                UnitOfWork.GetRepository<GlobalPermission>(),
+                UnitOfWork.GetRepository<AccountPermission>());
+            foreach (var account in currentUser.Accounts)
+            {
+                if (canCreateEvents == false)
+                {
+                    canCreateEvents = roleChecker.HasPermission(account, Permission.CalendarEdit);
+                }
+            }
+
+            var viewModel = new CalendarViewModel(GetRepository<Group>().UnderlyingDbSet(), currentUser, canCreateEvents);
             return View(viewModel);
         }
 
