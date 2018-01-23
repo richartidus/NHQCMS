@@ -1,6 +1,6 @@
-﻿var bootbox;
+﻿'use strict';
+var bootbox;
 
-'use strict';
 (function ($) {
     $.fn.DownloadPrompt = function () {
         /// <summary>Initialize the Download Prompt module.</summary>

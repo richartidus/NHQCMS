@@ -1,6 +1,5 @@
-﻿var CoreUserDetailsFormHandler, inputHelpers, Enum;
-
-'use strict';
+﻿'use strict';
+var CoreUserDetailsFormHandler, inputHelpers, Enum;
 
 // =======================================
 // CONSTRUCTOR

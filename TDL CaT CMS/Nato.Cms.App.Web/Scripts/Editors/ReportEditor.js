@@ -1,6 +1,6 @@
-﻿var AjaxPanel, ajaxHelpers;
+﻿'use strict';
+var AjaxPanel, ajaxHelpers;
 
-'use strict';
 function ReportEditor(editor) {
     /// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
     var _self = this;
@@ -63,7 +63,7 @@ function ReportEditor(editor) {
         _editor.find('.managing-section-close').click(this.onSectionHeaderClose);
         _editor.find('.managing-agenda-item-close').click(this.onAgendaItemClose);
     }
-    
+
     this.onSectionHeaderClose = function() {
         /// <summary>Event handler for when a section header stops being managed.</summary>
 
