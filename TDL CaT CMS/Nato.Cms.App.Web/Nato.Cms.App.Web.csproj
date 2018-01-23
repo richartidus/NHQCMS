@@ -523,6 +523,7 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
+    <Compile Include="Models\RequestAccess\RequestMultinationalOrganisationViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\FileWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
@@ -643,6 +644,8 @@
     <Content Include="Views\MultinationalOrganisation\Reinstate.cshtml" />
     <Content Include="Views\MultinationalOrganisation\Update.cshtml" />
     <Content Include="Views\ActionItemStatus\_DeleteActionItemResponseModal.cshtml" />
+    <Content Include="Views\RequestAccess\_RequestMultinationalOrganisation.cshtml" />
+    <Content Include="Views\RequestAccess\_RequestMultinationalOrganisationConfirm.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
