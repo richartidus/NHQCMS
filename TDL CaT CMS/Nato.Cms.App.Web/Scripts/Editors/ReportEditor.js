@@ -24,6 +24,8 @@ function ReportEditor(editor) {
     /// <field name="_previewXhr" type="Object">XHR request to load the report preview.</field>
     var _previewXhr = null;
 
+    var parentSection = null;
+
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
@@ -68,6 +70,7 @@ function ReportEditor(editor) {
         // Hide managing breadcrumbs.
         $('.managing-section').addClass('hide');
         $('.managing-agenda-item').addClass('hide');
+        $('#previewWindow').scrollTop(0);
 
         // Show/hide relevant panels.
         _sectionHeaderAjaxPanel.showPanel();
@@ -84,6 +87,8 @@ function ReportEditor(editor) {
         // Show/hide relevant panels.
         _agendaItemAjaxPanel.showPanel();
         _self.hideAgendaItemElementPanels();
+
+        window.location.hash = parentSection;
     }
 
     this.onReportChange = function () {
@@ -118,6 +123,7 @@ function ReportEditor(editor) {
         var sectionHeaderRow = $(event.target).closest('tr');
         var sectionHeaderId = sectionHeaderRow.data('sectionHeaderId');
         var sectionHeaderName = sectionHeaderRow.children('.section-header-name').text();
+        var sectionHeaderPosition = sectionHeaderRow.children('.section-header-position').text();
 
         $('.managing-section-name').text(sectionHeaderName);
         $('.managing-section').removeClass('hide');
@@ -125,6 +131,10 @@ function ReportEditor(editor) {
         _sectionHeaderAjaxPanel.hidePanel();
 
         $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderId);
+
+        var documentPosition = "section-" + sectionHeaderPosition;
+        window.location.hash = documentPosition;
+        parentSection = documentPosition;
     }
 
     this.onAgendaItemChange = function (event, sectionHeaderId) {
@@ -152,6 +162,7 @@ function ReportEditor(editor) {
         var agendaItemRow = $(event.target).closest('tr');
         var agendaItemId = agendaItemRow.data('agendaItemId');
         var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
+        var agendaId = agendaItemRow.data('agenda-item-id');
 
         $('.managing-agenda-item-name').text(agendaItemName);
         $('.managing-agenda-item').removeClass('hide');
@@ -161,6 +172,8 @@ function ReportEditor(editor) {
         $('#reportEditor').trigger('report:referenceChange', agendaItemId);
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
         $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
+
+        window.location.hash = agendaId;
     }
 
     this.onReferenceChange = function(event, agendaItemId) {

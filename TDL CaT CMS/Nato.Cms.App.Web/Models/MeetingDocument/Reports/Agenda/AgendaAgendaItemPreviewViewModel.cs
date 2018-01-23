@@ -20,6 +20,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
             Name = agendaAgendaItem.Name;
             References = agendaAgendaItem.AgendaReferences.Select(reference => new AgendaReferencePreviewViewModel(reference));
             Actions = agendaAgendaItem.AgendaActions.Select(action => new AgendaActionPreviewViewModel(action));
+            Id = agendaAgendaItem.Id;
         }
 
         /// <summary>
@@ -46,5 +47,10 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         /// Gets the styles to apply to the element.
         /// </summary>
         public ReportStyle Styles { get; }
+
+        /// <summary>
+        /// Gets the Id of the agenda item
+        /// </summary>
+        public int Id { get; }
     }
 }
