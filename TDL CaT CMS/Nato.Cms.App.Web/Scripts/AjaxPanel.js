@@ -1,4 +1,6 @@
-﻿// External helper reference.
+﻿'use strict';
+
+// External helper reference.
 var ajaxHelpers;
 
 function AjaxPanel(panelElement, title, endpoint) {
