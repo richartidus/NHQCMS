@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
             }
 
             RecordSectionHeaderId = recordSectionHeader.Id;
+            Position = recordSectionHeader.Position;
 
             if (recordSectionHeader.RecordAgendaItems != null)
             {
@@ -34,6 +35,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
                     .OrderBy(recordAgendaItem => recordAgendaItem.Position);
             }
         }
+
+        /// <summary>
+        /// Gets the position for the item with the parent section header.
+        /// </summary>
+        public int Position { get; private set; }
 
         /// <summary>
         /// Gets the database ID of the parent <see cref="RecordSectionHeader"/>.
