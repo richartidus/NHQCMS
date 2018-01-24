@@ -64,7 +64,7 @@ function ReportEditor(editor) {
         _editor.find('.managing-section-close').click(this.onSectionHeaderClose);
         _editor.find('.managing-agenda-item-close').click(this.onAgendaItemClose);
     }
-    
+
     this.onSectionHeaderClose = function() {
         /// <summary>Event handler for when a section header stops being managed.</summary>
 
@@ -167,9 +167,9 @@ function ReportEditor(editor) {
         /// <param name="event">Details of the event being handled.</param>
 
         var agendaItemRow = $(event.target).closest('tr');
-        var agendaItemId = agendaItemRow.data('agendaitemid');
+        var agendaItemId = agendaItemRow.data('agenda-item-id');
         var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
-        var position = agendaItemRow.data('position');
+        var agendaItemPosition = agendaItemRow.data('agenda-item-position');
         var sectionPosition = agendaItemRow.data('section-position');
 
         $('.managing-agenda-item-name').text(agendaItemName);
@@ -181,7 +181,7 @@ function ReportEditor(editor) {
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
         $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
 
-        window.location.hash = "agenda-" + sectionPosition + "-section-" + position;
+        window.location.hash = "section-" + sectionPosition + "-agenda-" + agendaItemPosition;
     }
 
     this.onReferenceChange = function(event, agendaItemId) {
