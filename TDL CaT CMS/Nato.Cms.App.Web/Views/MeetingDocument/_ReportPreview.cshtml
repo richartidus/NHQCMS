@@ -59,7 +59,7 @@
         foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(agendaItem => agendaItem.Position))
         {
             <h3 class="@WriteReportStyleClasses(agendaItem.Styles)">
-                <span class="indent">@sectionHeader.Position</span>
+                <span class="indent">@sectionHeader.Position.@agendaItem.Position</span>
                 <span id="agenda-@sectionHeader.Position-section-@agendaItem.Position">@agendaItem.Name</span>
             </h3>
 

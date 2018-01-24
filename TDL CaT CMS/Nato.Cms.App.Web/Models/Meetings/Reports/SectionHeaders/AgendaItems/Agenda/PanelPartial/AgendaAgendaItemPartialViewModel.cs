@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ag
                 throw new ArgumentNullException(nameof(agendaSectionHeader));
             }
 
+            AgendaSectionPosition = agendaSectionHeader.Position;
             AgendaSectionHeaderId = agendaSectionHeader.Id;
 
             if (agendaSectionHeader.AgendaAgendaItems != null)
@@ -45,5 +46,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ag
         /// <see cref="AgendaSectionHeader"/>.
         /// </summary>
         public IEnumerable<AgendaAgendaItemPartialItemViewModel> AgendaAgendaItems { get; private set; }
+
+        /// <summary>
+        /// Gets the agenda section position of the parent <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        public int AgendaSectionPosition { get; private set; }
     }
 }

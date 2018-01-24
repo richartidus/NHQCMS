@@ -167,9 +167,10 @@ function ReportEditor(editor) {
         /// <param name="event">Details of the event being handled.</param>
 
         var agendaItemRow = $(event.target).closest('tr');
-        var agendaItemId = agendaItemRow.data('agendaItemId');
+        var agendaItemId = agendaItemRow.data('agendaitemid');
         var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
-        var agendaId = agendaItemRow.data('agenda-item-id');
+        var position = agendaItemRow.data('position');
+        var sectionPosition = agendaItemRow.data('section-position');
 
         $('.managing-agenda-item-name').text(agendaItemName);
         $('.managing-agenda-item').removeClass('hide');
@@ -180,7 +181,7 @@ function ReportEditor(editor) {
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
         $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
 
-        window.location.hash = agendaId;
+        window.location.hash = "agenda-" + sectionPosition + "-section-" + position;
     }
 
     this.onReferenceChange = function(event, agendaItemId) {
