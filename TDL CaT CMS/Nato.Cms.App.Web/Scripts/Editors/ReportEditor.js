@@ -24,7 +24,8 @@ function ReportEditor(editor) {
     /// <field name="_previewXhr" type="Object">XHR request to load the report preview.</field>
     var _previewXhr = null;
 
-    var parentSection = null;
+    /// <field name="_parentSection" type="Object">Object to store the section anchor that was selected.</field>
+    var _parentSection = null;
 
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
@@ -70,12 +71,17 @@ function ReportEditor(editor) {
         // Hide managing breadcrumbs.
         $('.managing-section').addClass('hide');
         $('.managing-agenda-item').addClass('hide');
+
+        // Scroll the preview window back to the top.
         $('#previewWindow').scrollTop(0);
 
         // Show/hide relevant panels.
         _sectionHeaderAjaxPanel.showPanel();
         _agendaItemAjaxPanel.hidePanel();
         _self.hideAgendaItemElementPanels();
+
+        // Reset the parent section.
+        _parentSection = null;
     }
 
     this.onAgendaItemClose = function () {
@@ -88,7 +94,8 @@ function ReportEditor(editor) {
         _agendaItemAjaxPanel.showPanel();
         _self.hideAgendaItemElementPanels();
 
-        window.location.hash = parentSection;
+        // Move the preview panel back to the top level section.
+        window.location.hash = _parentSection;
     }
 
     this.onReportChange = function () {
@@ -134,7 +141,7 @@ function ReportEditor(editor) {
 
         var documentPosition = "section-" + sectionHeaderPosition;
         window.location.hash = documentPosition;
-        parentSection = documentPosition;
+        _parentSection = documentPosition;
     }
 
     this.onAgendaItemChange = function (event, sectionHeaderId) {

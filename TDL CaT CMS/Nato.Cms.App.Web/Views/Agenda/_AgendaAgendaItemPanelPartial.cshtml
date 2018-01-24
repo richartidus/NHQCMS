@@ -26,7 +26,7 @@ else
             @foreach (var agendaAgendaItem in Model.AgendaAgendaItems)
             {
                 <tr data-agenda-item-id="@agendaAgendaItem.Id">
-                    <td style="width: 80px;"> @Html.DisplayFor(model => agendaAgendaItem.Position)</td>
+                    <td style="width: 80px;">@Html.DisplayFor(model => agendaAgendaItem.Position)</td>
                     <td class="agenda-item-name">@Html.DisplayFor(model => agendaAgendaItem.Name)</td>
                     <td class="text-right" style="width: 345px;">
                         <div class="btn-group reorder-group">

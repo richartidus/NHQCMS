@@ -59,8 +59,8 @@
         foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(agendaItem => agendaItem.Position))
         {
             <h3 class="@WriteReportStyleClasses(agendaItem.Styles)">
-                <span class="indent">@agendaItem.Position</span>
-                <span id="@agendaItem.Id">@agendaItem.Name</span>
+                <span class="indent">@sectionHeader.Position</span>
+                <span id="agenda-@sectionHeader.Position-section-@agendaItem.Position">@agendaItem.Name</span>
             </h3>
 
             if (agendaItem.References.Any())

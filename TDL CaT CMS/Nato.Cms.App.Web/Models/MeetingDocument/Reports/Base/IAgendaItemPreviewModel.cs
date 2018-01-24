@@ -29,10 +29,5 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// Gets the details of any <see cref="BaseAction"/>s associated with the item.
         /// </summary>
         IEnumerable<IActionPreviewModel> Actions { get; }
-
-        /// <summary>
-        /// Gets the Id of the agenda item
-        /// </summary>
-        int Id { get; }
     }
 }

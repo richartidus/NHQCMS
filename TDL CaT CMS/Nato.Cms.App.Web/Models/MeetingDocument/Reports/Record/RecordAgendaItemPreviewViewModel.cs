@@ -20,7 +20,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
             Name = agendaItem.Name;
             References = agendaItem.RecordReferences.Select(reference => new RecordReferencePreviewViewModel(reference));
             Actions = agendaItem.RecordActions.Select(action => new RecordActionPreviewViewModel(action));
-            Id = agendaItem.Id;
 
             if (agendaItem.AllDiscussed)
             {
@@ -57,10 +56,5 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// Gets the styles to apply to the element.
         /// </summary>
         public ReportStyle Styles { get; }
-
-        /// <summary>
-        /// Gets the Id of the agenda item
-        /// </summary>
-        public int Id { get; }
     }
 }
