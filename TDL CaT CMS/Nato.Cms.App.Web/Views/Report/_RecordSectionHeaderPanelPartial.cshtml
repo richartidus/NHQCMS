@@ -26,7 +26,7 @@ else
             @foreach (var recordSectionHeader in Model.RecordSectionHeaders)
             {
                 <tr data-section-header-id="@recordSectionHeader.Id">
-                    <td style="width: 80px;">@Html.DisplayFor(model => recordSectionHeader.Position)</td>
+                    <td class="section-header-position" style="width: 80px;">@Html.DisplayFor(model => recordSectionHeader.Position)</td>
                     <td class="section-header-name">@Html.DisplayFor(model => recordSectionHeader.Name)</td>
                     <td class="text-right" style="width: 345px;">
                         <div class="btn-group reorder-group">

@@ -26,6 +26,9 @@ function ReportEditor(editor) {
     /// <field name="_previewXhr" type="Object">XHR request to load the report preview.</field>
     var _previewXhr = null;
 
+    /// <field name="_parentSection" type="Object">Object to store the section anchor that was selected.</field>
+    var _parentSection = null;
+
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
@@ -71,10 +74,16 @@ function ReportEditor(editor) {
         $('.managing-section').addClass('hide');
         $('.managing-agenda-item').addClass('hide');
 
+        // Scroll the preview window back to the top.
+        $('#previewWindow').scrollTop(0);
+
         // Show/hide relevant panels.
         _sectionHeaderAjaxPanel.showPanel();
         _agendaItemAjaxPanel.hidePanel();
         _self.hideAgendaItemElementPanels();
+
+        // Reset the parent section.
+        _parentSection = null;
     }
 
     this.onAgendaItemClose = function () {
@@ -86,6 +95,9 @@ function ReportEditor(editor) {
         // Show/hide relevant panels.
         _agendaItemAjaxPanel.showPanel();
         _self.hideAgendaItemElementPanels();
+
+        // Move the preview panel back to the top level section.
+        window.location.hash = _parentSection;
     }
 
     this.onReportChange = function () {
@@ -120,6 +132,7 @@ function ReportEditor(editor) {
         var sectionHeaderRow = $(event.target).closest('tr');
         var sectionHeaderId = sectionHeaderRow.data('sectionHeaderId');
         var sectionHeaderName = sectionHeaderRow.children('.section-header-name').text();
+        var sectionHeaderPosition = sectionHeaderRow.children('.section-header-position').text();
 
         $('.managing-section-name').text(sectionHeaderName);
         $('.managing-section').removeClass('hide');
@@ -127,6 +140,10 @@ function ReportEditor(editor) {
         _sectionHeaderAjaxPanel.hidePanel();
 
         $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderId);
+
+        var documentPosition = "section-" + sectionHeaderPosition;
+        window.location.hash = documentPosition;
+        _parentSection = documentPosition;
     }
 
     this.onAgendaItemChange = function (event, sectionHeaderId) {
@@ -152,8 +169,10 @@ function ReportEditor(editor) {
         /// <param name="event">Details of the event being handled.</param>
 
         var agendaItemRow = $(event.target).closest('tr');
-        var agendaItemId = agendaItemRow.data('agendaItemId');
+        var agendaItemId = agendaItemRow.data('agenda-item-id');
         var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
+        var agendaItemPosition = agendaItemRow.data('agenda-item-position');
+        var sectionPosition = agendaItemRow.data('section-position');
 
         $('.managing-agenda-item-name').text(agendaItemName);
         $('.managing-agenda-item').removeClass('hide');
@@ -163,6 +182,8 @@ function ReportEditor(editor) {
         $('#reportEditor').trigger('report:referenceChange', agendaItemId);
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
         $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
+
+        window.location.hash = "section-" + sectionPosition + "-agenda-" + agendaItemPosition;
     }
 
     this.onReferenceChange = function(event, agendaItemId) {
