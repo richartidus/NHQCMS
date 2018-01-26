@@ -104,7 +104,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.DocumentOwnerId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.DocumentOwnerId, Model.DocumentOwnerList, "", new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.DocumentOwnerId, Model.DocumentOwnerList, string.Empty, new { @class = "form-control" })
             </div>
         </div>
 
