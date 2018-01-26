@@ -1,8 +1,10 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
@@ -23,5 +25,16 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// Gets or sets the details of the <see cref="Paper"/> association to a <see cref="Meeting"/>.
         /// </summary>
         public MeetingAssociationDetailsViewModel AssociationDetails { get; set; } = new MeetingAssociationDetailsViewModel();
+
+        /// <summary>
+        /// Gets or sets the selected <see cref="DocumentOwnerId"/>.
+        /// </summary>
+        [DisplayName("Document Owner")]
+        public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="DocumentOwner"/> within selected group.
+        /// </summary>
+        public SelectList DocumentOwnerList { get; set; }
     }
 }
