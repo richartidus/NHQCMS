@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         public string PaperTypeAbbreviation { get; set; }
 
         /// <summary>
-        /// Gets or sets tjhe selected <see cref="DocumentOwnerId"/>.
+        /// Gets or sets the selected <see cref="DocumentOwnerId"/>.
         /// </summary>
         [DisplayName("Document Owner")]
         public int DocumentOwnerId { get; set; }
