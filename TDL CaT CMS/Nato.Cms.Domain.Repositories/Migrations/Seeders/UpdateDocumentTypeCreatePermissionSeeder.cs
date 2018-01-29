@@ -23,6 +23,15 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
+            // Update CapabilityTeamDocumentTypes.
+            // Must be done before PaperDocumentTypes because they inherit from CapabilityTeamDocumentType (otherwise the value
+            // set here will override any values already set).
+            var capabilityTeamDocumentTypes = DbContext.Set<CapabilityTeamDocumentType>();
+            foreach (var capabilityTeamDocumentType in capabilityTeamDocumentTypes)
+            {
+                capabilityTeamDocumentType.CreatePermission = Permission.ChangeProposalCreate;
+            }
+
             // Update PaperDocumentTypes.
             var paperDocumentTypes = DbContext.Set<PaperDocumentType>();
             foreach (var paperDocumentType in paperDocumentTypes)
@@ -35,13 +44,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             foreach (var generalDocumentType in generalDocumentTypes)
             {
                 generalDocumentType.CreatePermission = Permission.DocumentsCreateDraftDocuments;
-            }
-
-            // Update CapabilityTeamDocumentTypes.
-            var capabilityTeamDocumentTypes = DbContext.Set<CapabilityTeamDocumentType>();
-            foreach (var capabilityTeamDocumentType in capabilityTeamDocumentTypes)
-            {
-                capabilityTeamDocumentType.CreatePermission = Permission.ChangeProposalCreate;
             }
 
             // Update ImsDocumentTypes.
