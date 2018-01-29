@@ -172,7 +172,7 @@ namespace Nato.Cms.Domain.Services
             var notificationMessage = string.Format(
                 NewCollaborationMessageBody,
                 $"{message.Author.FirstName} {message.Author.LastName}",
-                message.Collaboration.Revision.Document.DocumentNumber,
+                message.Collaboration.Revision.Document.DocumentName,
                 message.TimeSubmitted.ToLongTimeString());
 
             // Send the message to the users.
@@ -261,7 +261,7 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                _documentCollaboration.Revision.Document.DocumentNumber,
+                _documentCollaboration.Revision.Document.DocumentName,
                 _changeReasonDisplayName);
         }
 
@@ -280,7 +280,7 @@ namespace Nato.Cms.Domain.Services
             // Main body content.
             var mainBody = string.Format(
                 @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}.",
-                _documentCollaboration.Revision.Document.DocumentNumber,
+                _documentCollaboration.Revision.Document.DocumentName,
                 _documentCollaboration.TargetEndDate.ToLongDateString());
             if (collaboratorDetails != default(Collaborator))
             {
@@ -309,7 +309,7 @@ namespace Nato.Cms.Domain.Services
             return string.Format(
                 @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
                 _changeReasonDisplayName,
-                _documentCollaboration.Revision.Document.DocumentNumber);
+                _documentCollaboration.Revision.Document.DocumentName);
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 "Collaboration on document: {0} has been actioned by the collaborator.",
-                _documentCollaboration.Revision.Document.DocumentNumber);
+                _documentCollaboration.Revision.Document.DocumentName);
         }
 
         /// <summary>

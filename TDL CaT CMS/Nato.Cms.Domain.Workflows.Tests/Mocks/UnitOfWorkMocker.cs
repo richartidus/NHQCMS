@@ -82,6 +82,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AccountPermission>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ChangeProposal>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MultinationalOrganisation>>().Object);
             return mockUnitOfWork;
         }
 
@@ -574,8 +575,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                     NatoAgencyModels.GetValidNatoAgency(),
                     NatoBodyModels.GetValidNatoBody(),
                     NationModels.GetValidNation(),
-                    DocumentOwnerModels.GetValidSupportStaff()
+                    DocumentOwnerModels.GetValidSupportStaff(),
+                    MultinationalOrganisationModels.GetValidMultinationalOrganisation()
                 });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{MultinationalOrganisation}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<MultinationalOrganisation>> MockMultinationalOrganisationSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultinationalOrganisation>, MultinationalOrganisation>(
+                new List<MultinationalOrganisation> { MultinationalOrganisationModels.GetValidMultinationalOrganisation() });
         }
     }
 }

@@ -56,7 +56,7 @@ namespace DocumentMigrationTool.Verification
                 }
                 else
                 {
-                    result.AssociatedRevisionNumber = databaseFileRevision.DocumentNumberForRevision;
+                    result.AssociatedRevisionNumber = databaseFileRevision.DocumentName;
                     result.OriginatorName = databaseFileRevision.Document.Originator.Name;
                     result.AssociatedRevisionStatus = databaseFileRevision.Status.ToString();
 

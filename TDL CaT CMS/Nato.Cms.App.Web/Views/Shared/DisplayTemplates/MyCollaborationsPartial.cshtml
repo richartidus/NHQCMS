@@ -2,8 +2,6 @@
 
 <h2>My Collaborations</h2>
 
-<hr/>
-
 <div class="row">
     <div class="col-md-6">
         <div class="panel panel-primary">
@@ -24,7 +22,7 @@
                     {
                         <tr>
                             <td>
-                                @Html.ActionLink(collaboration.Revision.DocumentNumberForRevision, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
+                                @Html.ActionLink(collaboration.Revision.DocumentName, "Document", "Documents", new { id = collaboration.Revision.Document.Id }, null)
                             </td>
                             <td>
                                 @if (DateTime.UtcNow.Date >= collaboration.TargetEndDate.Date)
@@ -80,7 +78,7 @@
                     {
                         <tr>
                             <td>
-                                @Html.ActionLink(origination.Revision.DocumentNumberForRevision, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
+                                @Html.ActionLink(origination.Revision.DocumentName, "Document", "Documents", new { id = origination.Revision.Document.Id }, null)
                             </td>
                             <td>
                                 @if (DateTime.UtcNow.Date >= origination.TargetEndDate.Date)

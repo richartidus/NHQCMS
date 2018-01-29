@@ -41,69 +41,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedOut(Document, User)"/>
-        /// method is called.
-        /// </summary>
-        [TestMethod]
-        public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
-        {
-            var document = NewDocument();
-            var user = UserModels.GetValidUser();
-            var notificationService = NewNotificationServiceForDocumentStatusChanging();
-            var expectedMessage = string.Format(
-                "Draft document '{0}' has been checked out by {1} {2}.",
-                document.DocumentNumber,
-                user.FirstName,
-                user.LastName);
-
-            notificationService.NotifyDraftCheckedOut(document, user);
-
-            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
-        }
-
-        /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckOutDiscarded(Document, User)"/>
-        /// method is called.
-        /// </summary>
-        [TestMethod]
-        public void NotifyDraftCheckOutDiscarded_GivenDocument_EmailContainsTheDocumentNumber()
-        {
-            var document = NewDocument();
-            var user = UserModels.GetValidUser();
-            var notificationService = NewNotificationServiceForDocumentStatusChanging();
-            var expectedMessage = string.Format(
-                "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                document.DocumentNumber,
-                user.FirstName,
-                user.LastName);
-
-            notificationService.NotifyDraftCheckOutDiscarded(document, user);
-
-            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
-        }
-
-        /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedIn(Document, User)"/>
-        /// method is called.
-        /// </summary>
-        [TestMethod]
-        public void NotifyDraftCheckedIn_GivenDocument_EmailContainsTheDocumentNumber()
-        {
-            var document = NewDocument();
-            var user = UserModels.GetValidUser();
-            var notificationService = NewNotificationServiceForDocumentStatusChanging();
-            var expectedMessage = string.Format(
-                "Draft document '{0}' has been checked in by {1} {2}.",
-                document.DocumentNumber,
-                user.FirstName,
-                user.LastName);
-
-            notificationService.NotifyDraftCheckedIn(document, user);
-
-            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
-        }
-
-        /// <summary>
         /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftPublishRequest(Document, User)"/>
         /// method is called.
         /// </summary>
@@ -115,7 +52,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                 "{1} {2} has requested that draft document '{0}' should be published.",
-                document.DocumentNumber,
+                document.DocumentName,
                 user.FirstName,
                 user.LastName);
 
@@ -136,7 +73,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expectedMessage = string.Format(
                     "{0} has published '{1}' to the {2} group.",
                     document.Originator.Name,
-                    document.DocumentNumber,
+                    document.DocumentName,
                     document.GetLatestPublishedRevision().Meeting.Group.Name);
 
             notificationService.NotifyDraftPublish(document);
@@ -158,7 +95,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var expectedMessage = string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
-                        document.DocumentNumber,
+                        document.DocumentName,
                         user.FirstName,
                         user.LastName,
                         reason);
@@ -175,7 +112,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Delete_NullNotification_Throws()
         {
-            var notificationService = GetNotificationServiceWithMocks();
+            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -218,7 +155,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void DeleteAllForUser_NullUser_Throws()
         {
-            var notificationService = GetNotificationServiceWithMocks();
+            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -266,7 +203,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void MarkAllAsReadForUser_NullUser_Throws()
         {
-            var notificationService = GetNotificationServiceWithMocks();
+            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -319,13 +256,8 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Setting to null will create repositories containing no data.
         /// </param>
         /// <returns>Created service.</returns>
-        private static NotificationService GetNotificationServiceWithMocks(UnitOfWork unitOfWork = null)
+        private static NotificationService GetNotificationServiceWithMocks(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                unitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
-            }
-
             var mailHandler = new Mock<IMailHandler>().Object;
             var urlService = new Mock<IUrlService>().Object;
 

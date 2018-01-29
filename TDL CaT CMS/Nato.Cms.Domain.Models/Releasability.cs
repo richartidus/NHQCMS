@@ -58,20 +58,20 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException($"{nameof(Name)} cannot be empty.", nameof(Name));
                 }
 
                 // Ensure value is not too long.
-                if (value.Length > NameMaxLength)
+                if (trimValue.Length > NameMaxLength)
                 {
                     throw new ModelInvalidException(nameof(Name), $"Cannot exceed {NameMaxLength} characters.");
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 

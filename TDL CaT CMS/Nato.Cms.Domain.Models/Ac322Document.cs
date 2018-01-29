@@ -299,12 +299,12 @@ namespace Nato.Cms.Domain.Models
             {
                 if (reference.Id != references.Last().Id)
                 {
-                    returnValue.AppendLine(reference.AttachedRevision.DocumentNumberForRevision);
+                    returnValue.AppendLine(reference.AttachedRevision.DocumentName);
                 }
                 else
                 {
                     // This is the last reference, don't append a new line.
-                    returnValue.Append(reference.AttachedRevision.DocumentNumberForRevision);
+                    returnValue.Append(reference.AttachedRevision.DocumentName);
                 }
             }
 
@@ -324,12 +324,12 @@ namespace Nato.Cms.Domain.Models
             {
                 if (annex.Id != annexes.Last().Id)
                 {
-                    returnValue.AppendLine(annex.AttachedRevision.DocumentNumberForRevision);
+                    returnValue.AppendLine(annex.AttachedRevision.DocumentName);
                 }
                 else
                 {
                     // This is the last annex, don't append a new line.
-                    returnValue.Append(annex.AttachedRevision.DocumentNumberForRevision);
+                    returnValue.Append(annex.AttachedRevision.DocumentName);
                 }
             }
 
@@ -349,12 +349,12 @@ namespace Nato.Cms.Domain.Models
             {
                 if (enclosure.Id != enclosures.Last().Id)
                 {
-                    returnValue.AppendLine(enclosure.AttachedRevision.DocumentNumberForRevision);
+                    returnValue.AppendLine(enclosure.AttachedRevision.DocumentName);
                 }
                 else
                 {
                     // This is the last enclosure, don't append a new line.
-                    returnValue.Append(enclosure.AttachedRevision.DocumentNumberForRevision);
+                    returnValue.Append(enclosure.AttachedRevision.DocumentName);
                 }
             }
 

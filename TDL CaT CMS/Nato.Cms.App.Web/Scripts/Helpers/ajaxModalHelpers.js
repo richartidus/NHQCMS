@@ -1,4 +1,6 @@
 ﻿'use strict';
+var modalHelpers;
+
 var ajaxModalHelpers = {
     // Helper methods for working with a modal loaded via AJAX. Used in conjunction with AjaxHelperExtensions.
 
@@ -37,7 +39,16 @@ var ajaxModalHelpers = {
         /// <summary>Adds the response from the server to the modal-body element on failure.</summary>
         /// <param name="responseDetails" type="Object">The response from the server.</param>
 
-        $('#ajaxModal').find('.modal-body').html(responseDetails.responseText);
+        var modalBody = $('#ajaxModal').find('.modal-body');
+
+        if (responseDetails.status === 0 && !responseDetails.responseText) {
+            // Could not contact server or server couldn't get response back (i.e. network issues).
+            // Show generic error message.
+            modalBody.html('<div class="alert alert-danger" role="alert">Unable to contact server.</div>');
+        } else {
+            // Error was server-side, show response from server.
+            modalBody.html(responseDetails.responseText);
+        }
     },
 
     replaceResponse: function (response) {

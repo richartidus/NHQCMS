@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
             nameof(DeleteAccountViewModel.AccountId), ResolverIdSource.AccountId)]
         public ActionResult Delete(DeleteAccountViewModel viewModel)
         {
-            ActionResult result = RedirectToAction("Details", "User", new { id = viewModel.AccountId });
+            ActionResult result = RedirectToAction("Details", "User", new { id = viewModel.UserId });
 
             // Get the user the account is assigned to before we delete the account, so we can redirect to the users
             // details page after deleting.

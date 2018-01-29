@@ -17,7 +17,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
     /// <summary>
     /// Builder to create a ZIP archive for a <see cref="Meeting"/>.
     /// </summary>
-    internal class MeetingArchiveBuilder
+    internal class MeetingArchiveBuilder : IDisposable
     {
         /// <summary>
         /// Unit of work to use for data access.
@@ -215,7 +215,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                                 }
                                 else
                                 {
-                                    ErrorFileNotFound(referenceFolder, $"Published file {reference.Revision.DocumentNumberForRevision} does not exist");
+                                    ErrorFileNotFound(referenceFolder, $"Published file {reference.Revision.DocumentName} does not exist");
                                 }
                             }
                         }
@@ -248,7 +248,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                         }
                         else
                         {
-                            ErrorFileNotFound(referenceResponseLocation, $"Published file {response.Revision.DocumentNumberForRevision} does not exist");
+                            ErrorFileNotFound(referenceResponseLocation, $"Published file {response.Revision.DocumentName} does not exist");
                         }
                     }
                 }
@@ -296,7 +296,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                 }
                 else
                 {
-                    ErrorFileNotFound(revisionSubmissionFolder, $"Published file {publishedRevision.DocumentNumberForRevision} does not exist");
+                    ErrorFileNotFound(revisionSubmissionFolder, $"Published file {publishedRevision.DocumentName} does not exist");
                 }
             }
 
@@ -336,7 +336,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     }
                     else
                     {
-                        ErrorFileNotFound(singleLinkLocation, $"Published file {singleLinkChangeProposalRecord.ChangeProposalRevision.DocumentNumberForRevision} does not exist");
+                        ErrorFileNotFound(singleLinkLocation, $"Published file {singleLinkChangeProposalRecord.ChangeProposalRevision.DocumentName} does not exist");
                     }
 
                     // For each comment sheet....
@@ -356,7 +356,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                         }
                         else
                         {
-                            ErrorFileNotFound(commentSheetLocation, $"Published file {singleLinkCommentSheetRevision.DocumentNumberForRevision} does not exist");
+                            ErrorFileNotFound(commentSheetLocation, $"Published file {singleLinkCommentSheetRevision.DocumentName} does not exist");
                         }
                     }
                 }
@@ -382,7 +382,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     }
                     else
                     {
-                        ErrorFileNotFound(multiLinkLocation, $"Published file {multiLinkChangeProposalRecord.ChangeProposalRevision.DocumentNumberForRevision} does not exist");
+                        ErrorFileNotFound(multiLinkLocation, $"Published file {multiLinkChangeProposalRecord.ChangeProposalRevision.DocumentName} does not exist");
                     }
                 }
 
@@ -403,7 +403,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     }
                     else
                     {
-                        ErrorFileNotFound(commentSheetLocation, $"Published file {multiLinkCommentSheetRevision.DocumentNumberForRevision} does not exist");
+                        ErrorFileNotFound(commentSheetLocation, $"Published file {multiLinkCommentSheetRevision.DocumentName} does not exist");
                     }
                 }
             }
@@ -492,6 +492,20 @@ namespace Nato.Cms.Domain.Services.MeetingServices
             }
 
             return actionItemsForMeeting;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _errorLogWriter.Dispose();
+            }
         }
     }
 }

@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             }
 
             // Create the default paragraph.
-            var referenceParagraph = WordprocessingMLHelper.QuickParagraphCreate(agendaReference.Revision.DocumentNumberForRevision);
+            var referenceParagraph = WordprocessingMLHelper.QuickParagraphCreate(agendaReference.Revision.DocumentName);
 
             // Should we include hyperlink?
             if (_withHyperlink)
@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     var fileHyperlink = _document.AddHyperLinkRelationshipToDocument(fileUri, true);
 
                     // Update paragraph with hyperlink.
-                    referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(agendaReference.Revision.DocumentNumberForRevision)))
+                    referenceParagraph = new Paragraph(new Hyperlink(new Run(new Text(agendaReference.Revision.DocumentName)))
                     {
                         Id = fileHyperlink.Id
                     });

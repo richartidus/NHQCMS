@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Models.Calendar
             var viewDto = default(ViewDto);
             if (calendarEvent.UserCanModify(currentUser))
             {
-                viewDto = GetEditCalendarEventView(calendarEvent);
+                viewDto = GetEditCalendarEventView(calendarEvent, currentUser);
             }
             else
             {
@@ -148,10 +148,11 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// Retrieve the view for editing a calendar event.
         /// </summary>
         /// <param name="calendarEvent">Calendar event to retrieve the view for.</param>
+        /// <param name="currentUser">The user viewing the event.</param>
         /// <returns>The data transfer object for viewing a calendar event.</returns>
-        private static ViewDto GetEditCalendarEventView(ICalendarEvent calendarEvent)
+        private static ViewDto GetEditCalendarEventView(ICalendarEvent calendarEvent, User currentUser)
         {
-            var viewModel = new UpdateCalendarEventViewModel(calendarEvent);
+            var viewModel = new UpdateCalendarEventViewModel(calendarEvent, currentUser.IsNato());
             return new ViewDto(EditPartialView, viewModel);
         }
     }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -143,6 +144,8 @@ namespace Nato.Cms.App.Web.Models.Documents
             var draftViewModel = new DocumentsDraftViewModel
             {
                 DocumentId = Document.Id,
+                RevisionId = draftRevision.Id,
+                DocumentNumber = draftRevision.DocumentNumber,
                 RevisionStatus = draftRevision.Status,
                 UserCanStartCollaborationOnDocument = Document.CanStartCollaborationOnDocument(User),
                 UserHasPermissionToStartOrCancelCollaborationOnDocument =
@@ -525,8 +528,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                     previousCollaborations.Remove(draftRevision.ActiveCollaboration);
                 }
             }
-
-            draftViewModel.CollaborationHistory = new CollaborationHistoryViewModel(previousCollaborations);
         }
 
         private void AddUserInformationToViewModel()
@@ -583,8 +584,23 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             ViewModel.Revisions = Document
                 .GetPublishedRevisions()
-                .Select(revision => new RevisionViewModel(revision))
+                .Select(revision => new RevisionViewModel(revision)
+                {
+                    ShowCollaborationHistoryButton = CanViewCollaborationHistory(revision)
+                })
                 .OrderByDescending(revision => revision.RevisionNumber);
+        }
+
+        /// <summary>
+        /// Checks if <see cref="User"/> can view the collaboration history of a specific <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">Revision to get collaboration history of.</param>
+        /// <returns>True if can view collaboration history of the revision.</returns>
+        private bool CanViewCollaborationHistory(Revision revision)
+        {
+            return revision.Collaborations.Any()
+                && (revision.Document.Originator.Id == User.GetParticipatingEntity().Id
+                    || revision.Collaborations.Any(collaboration => collaboration.Collaborators.Any(collaborator => collaborator.User.Id == User.Id)));
         }
     }
 }

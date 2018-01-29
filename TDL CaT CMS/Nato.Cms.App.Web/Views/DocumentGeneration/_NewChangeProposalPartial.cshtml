@@ -55,7 +55,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.ConfigurationItemEditionId, new { @class = "col-sm-3 control-label" })
         <div class="col-sm-9">
-            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control", @disabled = "disabled" })
+            @Html.DropDownListFor(model => model.ConfigurationItemEditionId, Enumerable.Empty<SelectListItem>(), string.Empty, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ConfigurationItemEditionId)
         </div>
     </div>
@@ -97,6 +97,14 @@
         <div class="col-sm-9">
             @Html.EditorFor(model => model.Ned, new { htmlAttributes = new { @class = "form-control" } })
             @Html.ValidationMessageFor(model => model.Ned)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.NationalCode, new { @class = "col-sm-3 control-label" })
+        <div class="col-sm-9">
+            @Html.TextBoxFor(model => model.NationalCode, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.NationalCode)
         </div>
     </div>
 

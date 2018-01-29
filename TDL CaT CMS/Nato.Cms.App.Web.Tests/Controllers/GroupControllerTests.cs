@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -166,7 +167,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockRepository.Object,
                 mockUrlService.Object,
                 mockMail.Object,
-                MockObject.Get<ISharePointWebService>());
+                MockObject.Get<ISharePointWebService>(),
+                MockObject.Get<IDocumentCollaborationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -210,7 +212,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockRepository.Object,
                 mockUrlService.Object,
                 mockMail.Object,
-                MockObject.Get<ISharePointWebService>());
+                MockObject.Get<ISharePointWebService>(),
+                MockObject.Get<IDocumentCollaborationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -292,7 +295,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockRepository.Object,
                 mockUrlService.Object,
                 mockMail.Object,
-                MockObject.Get<ISharePointWebService>());
+                MockObject.Get<ISharePointWebService>(),
+                MockObject.Get<IDocumentCollaborationService>());
             return controller;
         }
 
@@ -328,7 +332,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockRepository.Object,
                 mockUrlService.Object,
                 mockMail.Object,
-                MockObject.Get<ISharePointWebService>());
+                MockObject.Get<ISharePointWebService>(),
+                MockObject.Get<IDocumentCollaborationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -355,7 +360,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockRepository.Object,
                 mockUrlService.Object,
                 mockMail.Object,
-                MockObject.Get<ISharePointWebService>());
+                MockObject.Get<ISharePointWebService>(),
+                MockObject.Get<IDocumentCollaborationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 

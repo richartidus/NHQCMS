@@ -731,6 +731,11 @@ namespace Nato.Cms.Domain.Models
         public virtual MilitaryService MilitaryService { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="MultinationalOrganisation"/>.
+        /// </summary>
+        public virtual MultinationalOrganisation MultinationalOrganisation { get; set; }
+
+        /// <summary>
         /// Gets or sets <see cref="Notification"/> that belong to this <see cref="User"/>.
         /// </summary>
         public virtual ICollection<Notification> Notifications { get; set; }
@@ -745,7 +750,14 @@ namespace Nato.Cms.Domain.Models
 
             if (AssociatedBody == null)
             {
-                participatingEntity = Nationality;
+                if (MultinationalOrganisation == null)
+                {
+                    participatingEntity = Nationality;
+                }
+                else
+                {
+                    participatingEntity = MultinationalOrganisation;
+                }
             }
             else
             {
@@ -774,10 +786,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>
+        /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
         /// </summary>
         /// <returns>
-        /// Boolean value indicating whether the <see cref="Status"/> for the user is set to <see cref="Statuses.National"/>
+        /// Boolean value indicating whether the <see cref="Status"/> for the user is set to <see cref="Statuses.NATO"/>.
         /// </returns>
         public bool IsNato()
         {

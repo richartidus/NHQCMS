@@ -21,7 +21,7 @@
                     <tr>
                         <td>
                             @Html.ActionLink(
-                           viewModel.ChangeProposal.GetLatestPublishedRevision().DocumentNumberForRevision,
+                           viewModel.ChangeProposal.GetLatestPublishedRevision().DocumentNumber,
                            "Document",
                            "Documents",
                            new { id = viewModel.ChangeProposal.GetLatestPublishedRevision().Document.Id },

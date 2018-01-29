@@ -16,15 +16,15 @@ namespace Nato.Cms.SharePoint
         public static string GetValidSharePointFilename(string fullFilename)
         {
             var illegalCharactersRegex = new Regex(@"[~""#%&*:<>?/{|}\\]");
-            fullFilename = illegalCharactersRegex.Replace(fullFilename, string.Empty);
+            var fullFilenameParsed = illegalCharactersRegex.Replace(fullFilename, string.Empty);
 
-            while (fullFilename.StartsWith("_") || fullFilename.StartsWith("."))
+            while (fullFilenameParsed.StartsWith("_") || fullFilenameParsed.StartsWith("."))
             {
-                fullFilename = fullFilename.Remove(0, 1);
+                fullFilenameParsed = fullFilenameParsed.Remove(0, 1);
             }
 
-            var fileName = Path.GetFileNameWithoutExtension(fullFilename);
-            var fileExtension = Path.GetExtension(fullFilename);
+            var fileName = Path.GetFileNameWithoutExtension(fullFilenameParsed);
+            var fileExtension = Path.GetExtension(fullFilenameParsed);
 
             while (fileName.Contains(".."))
             {
@@ -70,8 +70,7 @@ namespace Nato.Cms.SharePoint
                 }
             }
 
-            fullFilename = fileName + fileExtension;
-            return fullFilename;
+            return fileName + fileExtension;
         }
     }
 }

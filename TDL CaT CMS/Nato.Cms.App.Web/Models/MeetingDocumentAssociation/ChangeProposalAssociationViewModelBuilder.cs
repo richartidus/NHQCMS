@@ -4,7 +4,9 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
@@ -13,6 +15,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     /// </summary>
     public class ChangeProposalAssociationViewModelBuilder : NewChangeProposalViewModelFactory
     {
+        /// <summary>
+        /// Service for interaction with <see cref="DocumentOwner"/>.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+
         /// <summary>
         /// View model factory for constructing a <see cref="ChangeProposalMeetingAssociationViewModel"/>.
         /// </summary>
@@ -24,9 +31,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
         /// <param name="group">Group to construct the view model.</param>
-        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group)
+        /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
+        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(unitOfWork, currentUser, group)
         {
+            _documentOwnerService = documentOwnerService;
             _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(unitOfWork, currentUser, group);
         }
 
@@ -47,6 +56,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
             viewModel.ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
+            viewModel.DocumentOwnerList = new SelectList(_documentOwnerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id", "Name");
+            viewModel.DocumentOwnerId = CurrentUser.GetParticipatingEntity().Id;
 
             return viewModel;
         }

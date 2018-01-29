@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -42,5 +43,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the reason the user is requesting access.
         /// </summary>
         string Reason { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="MultinationalOrganisation"/> the user is requesting (if applicable).
+        /// </summary>
+        int? MultinationalOrganisationId { get; set; }
     }
 }

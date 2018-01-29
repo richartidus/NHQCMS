@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -8,10 +9,15 @@ using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -31,15 +37,33 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RecordService _recordService;
 
         /// <summary>
+        /// Service for interacting with entities that inherit <see cref="BaseReference"/>.
+        /// </summary>
+        private readonly BaseReferenceService<BaseReference> _baseReferenceService;
+
+        /// <summary>
+        /// Service for working with document revisions.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Unit of Work for interaction with the database.</param>
-        public MeetingDocumentController(ILogger logger, UnitOfWork unitOfWork)
+        /// <param name="baseReferenceService">Service for interacting with entities that inherit <see cref="BaseReference"/>.</param>
+        /// <param name="documentRevisionService">Service for working with document revisions.</param>
+        public MeetingDocumentController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            BaseReferenceService<BaseReference> baseReferenceService,
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _agendaService = new AgendaService(unitOfWork);
             _recordService = new RecordService(unitOfWork);
+            _baseReferenceService = baseReferenceService ?? throw new ArgumentNullException(nameof(baseReferenceService));
+            _documentRevisionService = documentRevisionService ?? throw new ArgumentNullException(nameof(documentRevisionService));
         }
 
         /// <summary>
@@ -235,6 +259,72 @@ namespace Nato.Cms.App.Web.Controllers
             return new FileStreamResult(wordDocument.GetStream(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             {
                 FileDownloadName = wordDocument.DocumentName + ".docx"
+            };
+        }
+
+        /// <summary>
+        /// Downloads a referenced document revision.
+        /// </summary>
+        /// <param name="id">Database ID of the <see cref="BaseReference"/> containing the revision to download.</param>
+        /// <returns>File stream of the requested revision document.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", ResolverIdSource.BaseReferenceId)]
+        [RequireMeetingAgendaReleasability("id", ResolverIdSource.BaseReferenceId)]
+        public ActionResult ViewReferencedRevision(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var reference = _baseReferenceService.Get(id);
+                var revision = reference.Revision;
+
+                var revisionFile = revision.PublishedFile;
+
+                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
+
+                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
+                {
+                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
+                };
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound($"View published - revision {id} could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn($"View published - could not open revision {id}. Releasability server error: {exception.Message}");
+
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
+            }
+            catch (RevisionFileNotFoundException exception)
+            {
+                Logger.Warn($"View published - could not open revision {id}. SharePoint server error: {exception.Message}");
+
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Electronic Copy Not Found",
+                    Message = "The electronic copy of the requested document could not be found."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets an <see cref="ErrorAlertView"/> containing an error message for when a
+        /// <see cref="User"/> is denied access to a document.
+        /// </summary>
+        /// <returns><see cref="ErrorAlertView"/> containing document access denied error message.</returns>
+        private ErrorAlertView GetDocumentAccessDeniedErrorView()
+        {
+            return new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You cannot access this document.",
+                Description = "Access has been restricted based on your account information."
             };
         }
     }

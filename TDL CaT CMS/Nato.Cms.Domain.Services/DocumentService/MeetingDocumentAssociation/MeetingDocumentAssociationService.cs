@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
         {
             var documentNumber = CreatePaperAssociationNumber(documentDetails);
 
-            var informationPaper = new Paper(documentNumber, documentDetails.Author.GetParticipatingEntity(), documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
+            var informationPaper = new Paper(documentNumber, documentDetails.DocumentOwner, documentDetails.PaperDocumentType, documentDetails.Meeting.Group)
             {
                 Title = documentDetails.Title
             };
@@ -196,7 +196,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
 
             var changeProposal = new ChangeProposal(
                 numberGenerator.GetNumber(),
-                documentDetails.Author.GetParticipatingEntity(),
+                documentDetails.DocumentOwner,
                 documentDetails.ConfigurationItem,
                 number,
                 changeProposalType,
@@ -245,7 +245,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
                 .SetConfigurationItem(documentDetails.ConfigurationItem)
                 .SetMultiDocumentGroup(documentDetails.MultiDocumentGroup)
                 .SetMeeting(documentDetails.Meeting)
-                .SetOriginator(documentDetails.Author.GetParticipatingEntity())
+                .SetOriginator(documentDetails.DocumentOwner)
                 .SetSequenceNumber(documentDetails.SelectedSequenceNumber)
                 .GetNumber();
 
@@ -284,7 +284,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation
             var paperNumberGenerator = new PaperNumberGenerator(_unitOfWork);
 
             paperNumberGenerator.SetPaperType(details.PaperDocumentType)
-                .SetOriginator(details.Author.GetParticipatingEntity())
+                .SetOriginator(details.DocumentOwner)
                 .SetMeeting(details.Meeting)
                 .SetSequenceNumber(details.SelectedSequenceNumber);
 

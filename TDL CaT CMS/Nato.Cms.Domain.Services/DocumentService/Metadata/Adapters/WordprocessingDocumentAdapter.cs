@@ -5,6 +5,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
@@ -44,6 +45,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             : base(document)
         {
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
+        }
+
+        /// <summary>
+        /// Sets the Title metadata.
+        /// </summary>
+        /// <param name="title">New value for the metadata.</param>
+        public override void SetTitle(string title)
+        {
+            base.SetTitle(title);
+
+            SetContentControlBlockValue(
+                "DescriptiveTitle",
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(title, "Title")),
+                true);
         }
 
         /// <summary>
@@ -138,6 +153,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the <see cref="ConfigurationItem"/> type.
+        /// </summary>
+        /// <param name="configurationItem">The <see cref="ConfigurationItem"/> type to use.</param>
+        public void SetConfigurationItemType(ConfigurationItem configurationItem)
+        {
+            var isSponsored = false;
+            if (configurationItem != null)
+            {
+                isSponsored = configurationItem.Sponsored;
+            }
+
+            SetContentControlRunValue("ChangeTypeTitle", GetChangeTypeTitleContentBlock(isSponsored));
+            SetContentControlRunValue("ChangeTypeNumber", GetChangeTypeNumberContentBlock(isSponsored));
+            SetContentControlRunValue("ChangeTypeVersion", GetChangeTypeVersionContentBlock(isSponsored));
+        }
+
+        /// <summary>
         /// Update the page count.
         /// </summary>
         public void UpdatePageCount()
@@ -154,7 +186,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             var sdtRuns = Package.MainDocumentPart.Document.Descendants<SdtRun>();
             var controlRun = sdtRuns.FirstOrDefault(
-                run => run.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+                run => run.SdtProperties.GetFirstChild<Tag>()?.Val.Value == controlTag);
             if (controlRun != null)
             {
                 controlRun.SdtContentRun = newContent;
@@ -167,15 +199,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="controlTag">The name of the tag property of the content control to change.</param>
         /// <param name="newContent">The new <see cref="SdtContentBlock"/> to use for the content control.</param>
-        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent)
+        /// <param name="removeControlTag">Whether to remove the control tag after its found.</param>
+        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent, bool removeControlTag = false)
         {
             var sdtBlocks = Package.MainDocumentPart.Document.Descendants<SdtBlock>();
             var controlBlock = sdtBlocks.FirstOrDefault(
-                block => block.SdtProperties.GetFirstChild<Tag>().Val.Value == controlTag);
+                block => block.SdtProperties.GetFirstChild<Tag>()?.Val.Value == controlTag);
             if (controlBlock != null)
             {
                 controlBlock.SdtContentBlock = newContent;
                 RemovePlaceholders(controlBlock);
+
+                if (removeControlTag)
+                {
+                    controlBlock.SdtProperties.GetFirstChild<Tag>().Remove();
+                }
             }
         }
 
@@ -210,7 +248,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     contentBlock.AppendChild(
                         new Paragraph(
                             new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                            new Run(new Text(reference.AttachedRevision.DocumentNumberForRevision))));
+                            new Run(new Text(reference.AttachedRevision.DocumentName))));
                 }
             }
             else
@@ -294,7 +332,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new Run(
                                 new Text($"Annex {annex.Position}:"),
                                 new TabChar(),
-                                new Text(annex.AttachedRevision.DocumentNumberForRevision))));
+                                new Text(annex.AttachedRevision.DocumentName))));
                 }
 
                 foreach (var enclosure in enclosures.OrderBy(enclosure => enclosure.Position))
@@ -305,7 +343,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                             new Run(
                                 new Text($"Enclosure {enclosure.Position}:"),
                                 new TabChar(),
-                                new Text(enclosure.AttachedRevision.DocumentNumberForRevision))));
+                                new Text(enclosure.AttachedRevision.DocumentName))));
                 }
 
                 contentBlock.AppendChild(new Paragraph(
@@ -414,6 +452,39 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             return new SdtContentRun(new Run(new Text(
                 Package.ExtendedFilePropertiesPart.Properties.Pages.Text)));
+        }
+
+        /// <summary>
+        /// Gets the content block for the change type title.
+        /// </summary>
+        /// <param name="isSponsored">Whether the associated configuration item is sponsored.</param>
+        /// <returns>SdtContentRun.</returns>
+        private SdtContentRun GetChangeTypeTitleContentBlock(bool isSponsored)
+        {
+            return new SdtContentRun(new Run(new Text(
+                isSponsored ? "CHANGE REQUEST" : "CHANGE PROPOSAL")));
+        }
+
+        /// <summary>
+        /// Gets the content block for the change type number.
+        /// </summary>
+        /// <param name="isSponsored">Whether the associated configuration item is sponsored.</param>
+        /// <returns>SdtContentRun.</returns>
+        private SdtContentRun GetChangeTypeNumberContentBlock(bool isSponsored)
+        {
+            return new SdtContentRun(new Run(new DocumentFormat.OpenXml.Wordprocessing.RunProperties { Bold = new Bold { Val = true } }, new Text(
+                isSponsored ? "CR NUMBER" : "CP NUMBER")));
+        }
+
+        /// <summary>
+        /// Gets the content block for the change type version.
+        /// </summary>
+        /// <param name="isSponsored">Whether the associated configuration item is sponsored.</param>
+        /// <returns>SdtContentRun.</returns>
+        private SdtContentRun GetChangeTypeVersionContentBlock(bool isSponsored)
+        {
+            return new SdtContentRun(new Run(new DocumentFormat.OpenXml.Wordprocessing.RunProperties { Bold = new Bold { Val = true } }, new Text(
+                isSponsored ? "SPONSORED ITEM VERSION" : "CONFIGURATION ITEM VERSION")));
         }
     }
 }

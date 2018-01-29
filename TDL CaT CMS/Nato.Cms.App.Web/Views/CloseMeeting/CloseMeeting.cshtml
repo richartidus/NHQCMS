@@ -62,6 +62,22 @@
                                 </td>
                             }
                         </tr>
+                        <tr>
+                            @if (Model.ActionItemsWithDeadlinesBeforeMeetingClosedDate.Any() == false)
+                            {
+                                <td class="alert-success">
+                                    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                                    All action items have deadlines after the meeting close date.
+                                </td>
+                            }
+                            else
+                            {
+                                <td class="alert alert-warning">
+                                    <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span>
+                                    Not all action items have deadlines before the meeting close date.
+                                </td>
+                            }
+                        </tr>
                     </table>
                 </div>
             </div>
@@ -172,7 +188,44 @@
     </div>
 </div>
 
-@if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && Model.ChangeProposalsWithNoMovementsThisMeeting.Count() == 0)
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Action Items</h3>
+    </div>
+    <div class="panel-body">
+        <p>
+            The following actions items should be closed before the meeting is closed. Please close these action items or update them with a new deadline.
+        </p>
+
+        <table class="table table-condensed table-striped sortable-table">
+            <thead>
+                <tr>
+                    <th>Number</th>
+                    <th>Description</th>
+                    <th class="dt-no-sort">Deadline</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var actionItem in Model.ActionItemsWithDeadlinesBeforeMeetingClosedDate)
+                {
+                    <tr>
+                        <td>
+                            @actionItem.FormattedNumber
+                        </td>
+                        <td>
+                            @actionItem.Description
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => actionItem.Deadline)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.CanClose)
 {
     <div class="panel panel-primary">
         <div class="panel-heading">
@@ -208,7 +261,7 @@
 
     @Html.ValidationSummary(true)
 
-    @if (Model.AllReportActionsClosed && Model.ANewMeetingHasBeenOpened && !Model.ChangeProposalsWithNoMovementsThisMeeting.Any())
+    @if (Model.CanClose)
     {
         <button id="closeMeeting" class="btn btn-danger btn-lg">Close Meeting</button>
     }

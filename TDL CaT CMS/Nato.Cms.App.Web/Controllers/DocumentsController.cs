@@ -202,8 +202,6 @@ namespace Nato.Cms.App.Web.Controllers
                 _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), "Checked in via the NATO CMS.");
                 UnitOfWork.GetRepository<Revision>().Save(documentCheckingIn.Draft);
 
-                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
-                notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
                 NotifyOriginator(documentCheckingIn);
 
                 TempData["CheckInSuccess"] = true;
@@ -324,9 +322,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 _documentRevisionService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
 
-                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
-                notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
-
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
             }
@@ -390,9 +385,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 _documentRevisionService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
 
-                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
-                notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
-
                 NotifyOriginator(documentDiscarding);
 
                 TempData["DiscardCheckOutSuccess"] = true;
@@ -451,7 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (document.HasDraft == false)
             {
-                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentNumber}");
+                throw new RevisionNotFoundException($"A draft revision cannot be found for document {document.DocumentName}");
             }
 
             _documentRevisionService.DraftDelete(document.Draft, GetCurrentUser());
@@ -539,6 +531,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     DocumentId = changeProposal.Id,
                     ClassificationId = changeProposal.Classification.Id,
+                    CreateTemplate = true
                 };
                 PopulateNewCommentViewModelFields(viewModel, changeProposal);
 
@@ -596,7 +589,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     classification,
                     releasability,
-                    GetSharePointContext());
+                    GetSharePointContext(),
+                    model.CreateTemplate);
 
                 result = RedirectToAction("Document", new { id = commentSheetId });
             }
@@ -650,6 +644,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MultiLinkGroupId = changeProposalGroup.Id,
                     MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
                     ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
+                    CreateTemplate = true
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
 
@@ -708,7 +703,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     classification,
                     releasability,
-                    GetSharePointContext());
+                    GetSharePointContext(),
+                    model.CreateTemplate);
 
                 result = RedirectToAction("Document", new { id = commentSheetId });
             }
@@ -1155,7 +1151,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     DocumentId = revision.Document.Id,
                     Title = revision.Document.Title,
-                    DocumentNumber = revision.DocumentNumberForRevision,
+                    DocumentNumber = revision.DocumentNumber,
                     Classification = revision.Classification.Name,
                     Owner = revision.Document.Originator.Abbreviation,
                     Type = revision.Document.Type.Name,
@@ -1273,7 +1269,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateNewCommentViewModelFields(NewCommentViewModel model, Document document)
         {
             model.DocumentId = document.Id;
-            model.DocumentNumber = document.DocumentNumber;
+            model.DocumentNumber = document.DocumentName;
             PopulateNewCommentBaseViewModelFields(model, document);
         }
 
@@ -1301,7 +1297,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
         {
             model.DocumentId = document.Id;
-            model.DocumentNumber = document.DocumentNumber;
+            model.DocumentNumber = document.DocumentName;
             model.Classifications = GetClassificationsSelectList();
             model.Releasability = BuildReleasabiltyModelForDocument(document);
         }

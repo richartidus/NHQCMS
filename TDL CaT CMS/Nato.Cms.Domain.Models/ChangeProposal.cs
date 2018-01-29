@@ -65,6 +65,11 @@ namespace Nato.Cms.Domain.Models
         public DateTime? NatoEffectiveDate { get; set; }
 
         /// <summary>
+        /// Gets or sets the national code.
+        /// </summary>
+        public string NationalCode { get; set; }
+
+        /// <summary>
         /// Gets or sets the edition of the configuration item being targeted
         /// </summary>
         public virtual ConfigurationItemEdition TargetEdition { get; set; }
@@ -200,7 +205,7 @@ namespace Nato.Cms.Domain.Models
                          ||
                          (commentSheet.GetUnpublishedRevision() != null &&
                           commentSheet.GetUnpublishedRevision().Meeting.Id == meeting.Id))
-                        && commentSheet.DocumentNumber.Contains(changeProposalRevision.DocumentNumberForRevision));
+                        && commentSheet.DocumentNumber.Contains(changeProposalRevision.DocumentNumber));
 
             return documentOwnerCommentSheets.FirstOrDefault();
         }
@@ -314,13 +319,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Determines the revision number for a given revision.
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number to get document number for.</param>
-        /// <returns>The revision number for a given revision.</returns>
-        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentNumber(int revisionNumber)
         {
-            return string.Format("{0}-R{1}", DocumentNumberBase, revisionNumber);
+            return $"{DocumentNumberBase}-R{revisionNumber}";
+        }
+
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentName(int revisionNumber)
+        {
+            return $"{DocumentNumberBase}-R{revisionNumber}";
         }
 
         /// <summary>
@@ -340,13 +355,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>New comment sheet number for the current published revision of the Change Proposal.</returns>
         private string GetNewCommentSheetNumber(DocumentOwner originator, Meeting meetingRaisedAt)
         {
-            var commentSheetNumber = string.Format(
-                "{0}-{1}-C-M{2}",
-                GetLatestPublishedRevision().DocumentNumberForRevision,
-                originator.Abbreviation,
-                meetingRaisedAt.Number);
-
-            return commentSheetNumber;
+            return $"{GetLatestPublishedRevision().DocumentNumber}-{originator.Abbreviation}-C-M{meetingRaisedAt.Number}";
         }
     }
 }

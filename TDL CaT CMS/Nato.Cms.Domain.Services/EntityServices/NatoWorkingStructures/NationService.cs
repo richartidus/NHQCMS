@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices;
 
-namespace Nato.Cms.Domain.Services.EntityServices
+namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
 {
     /// <summary>
     /// Service for interacting with <see cref="Nation"/> entities.
@@ -22,6 +22,41 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public NationService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
             : base(unitOfWork, sharePointWebService)
         {
+        }
+
+        /// <summary>
+        /// Archives a <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="nation">The <see cref="Nation"/> to archive.</param>
+        public void ArchiveNation(Nation nation)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    Archive(nation);
+
+                    // For each of the given communities, sever it's link to the archived nation.
+                    foreach (var community in nation.Communities.ToList())
+                    {
+                        community.Nations.Remove(nation);
+                    }
+
+                    // For each of the given releasabilities, sever it's link to the archived nation.
+                    foreach (var releasability in nation.Releasabilities.ToList())
+                    {
+                        releasability.Nations.Remove(nation);
+                    }
+
+                    Repository.Save(nation);
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         /// <summary>

@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -166,6 +167,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(GetMockCommunityRepository());
             mockUnitOfWork.RegisterMockRepository(GetMockMilitaryServiceRepository());
             mockUnitOfWork.RegisterMockRepository(GetMockOfficeSymbolRepository());
+            mockUnitOfWork.RegisterMockRepository(GetMockMultinationalOrganisationRepository());
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
@@ -224,6 +226,22 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
                 <GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleOfficeSymbols);
+
+            return mockRepository.Object;
+        }
+
+        /// <summary>
+        /// Gets a repository with mocked <see cref="MultinationalOrganisation"/> entities.
+        /// </summary>
+        /// <returns>Repository with mocked <see cref="MultinationalOrganisation"/> entities.</returns>
+        private static GenericRepository<MultinationalOrganisation> GetMockMultinationalOrganisationRepository()
+        {
+            var sampleMultinationalOrganisations = new List<MultinationalOrganisation>
+            {
+                MultinationalOrganisationModels.GetValidMultinationalOrganisation()
+            };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
+                <GenericRepository<MultinationalOrganisation>, MultinationalOrganisation>(sampleMultinationalOrganisations);
 
             return mockRepository.Object;
         }

@@ -5,7 +5,9 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
 {
@@ -15,9 +17,14 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
     public class PaperMeetingAssociationViewModelBuilder : NewPaperViewModelFactory
     {
         /// <summary>
+        /// Service for interaction with <see cref="DocumentOwner"/>.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+
+        /// <summary>
         /// View model factory for constructing a <see cref="PaperMeetingAssociationViewModel"/>.
         /// </summary>
-         private NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel> _viewModelFactory;
+        private NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel> _viewModelFactory;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PaperMeetingAssociationViewModelBuilder"/> class.
@@ -25,9 +32,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">Current user that is constructing the view model.</param>
         /// <param name="group">Group that the view model is for.</param>
-        public PaperMeetingAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group)
+        /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
+        public PaperMeetingAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(unitOfWork, currentUser, group)
         {
+            _documentOwnerService = documentOwnerService;
             _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(unitOfWork, currentUser, group);
         }
 
@@ -62,7 +71,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.PaperTypeAbbreviation = PaperType.PaperTypeAbbreviaton;
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
-
+            viewModel.DocumentOwnerList = new SelectList(_documentOwnerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id", "Name");
+            viewModel.DocumentOwnerId = CurrentUser.GetParticipatingEntity().Id;
             return viewModel;
         }
 

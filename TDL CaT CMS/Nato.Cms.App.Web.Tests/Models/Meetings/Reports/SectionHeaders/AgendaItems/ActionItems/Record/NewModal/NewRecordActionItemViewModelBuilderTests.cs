@@ -130,6 +130,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
                 UnitOfWorkMocker.MockNatoBodySetup().Object.Get().Select(natoBody => natoBody.Id));
             expectedActioneeIds.Add(
                 MeetingModels.GetValidMeeting().Group.SupportStaff.Id);
+            expectedActioneeIds.AddRange(
+                UnitOfWorkMocker.MockMultinationalOrganisationSetup().Object.Get().Select(multinationalOrganisation => multinationalOrganisation.Id));
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
@@ -151,6 +153,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRecordAgendaItemSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMultinationalOrganisationSetup().Object);
 
             return new NewRecordActionItemViewModelBuilder(mockUnitOfWork.Object);
         }

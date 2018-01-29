@@ -12,6 +12,26 @@ namespace Nato.Cms.Domain.Models
     public class ConfigurationItem : DataStoreEntityBase
     {
         /// <summary>
+        /// Maximum length for <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 100;
+
+        /// <summary>
+        /// Regex to use when validating <see cref="Name"/>.
+        /// </summary>
+        public const string NameRegex = "[a-zA-Z0-9\\s\\(\\)\\.\\-/]+";
+
+        /// <summary>
+        /// Maximum length for <see cref="Abbreviation"/>.
+        /// </summary>
+        public const int AbbreviationMaxLength = 10;
+
+        /// <summary>
+        /// Regex to use when validating <see cref="Abbreviation"/>.
+        /// </summary>
+        public const string AbbreviationRegex = "[a-zA-Z0-9\\-]+";
+
+        /// <summary>
         /// Storage for property <see cref="Name"/>.
         /// </summary>
         private string _name;
@@ -82,14 +102,14 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException(nameof(Name));
                 }
 
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException(nameof(Name));
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
 
@@ -110,14 +130,14 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException(nameof(Abbreviation));
                 }
 
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException(nameof(Abbreviation));
                 }
 
-                _abbreviation = value;
+                _abbreviation = trimValue;
             }
         }
 
@@ -171,18 +191,8 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<ConfigurationItemEdition> Editions { get; protected set; } = new Collection<ConfigurationItemEdition>();
 
         /// <summary>
-        /// Gets or sets a value indicating whether the configuration item is active.
+        /// Gets or sets a value indicating whether this is a sponsored item.
         /// </summary>
-        public bool Active { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the configuration item is dormant.
-        /// </summary>
-        public bool Dormant { get; set; }
-
-        /// <summary>
-        /// Gets or sets configuration item ordering.
-        /// </summary>
-        public int CiOrder { get; set; }
+        public bool Sponsored { get; set; }
     }
 }

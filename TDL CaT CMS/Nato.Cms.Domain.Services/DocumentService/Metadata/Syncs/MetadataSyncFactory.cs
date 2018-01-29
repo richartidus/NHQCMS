@@ -153,6 +153,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     _revision,
                     new ChangeProposalMetadata(_metadataAdapter));
             }
+            else if (_revision.Document is CommentSheet)
+            {
+                capabilityTeamMetadataSync = new CommentSheetSync
+                    <CommentSheetMetadata>(
+                    _revision,
+                    new CommentSheetMetadata(_metadataAdapter));
+            }
             else if (_revision.Document is CapabilityTeamDocument)
             {
                 capabilityTeamMetadataSync = new DocumentRevisionSync

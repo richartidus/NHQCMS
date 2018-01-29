@@ -8,6 +8,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
     /// </summary>
     public class NatoBodyMap : EntityTypeConfiguration<NatoBody>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoBodyMap"/> class.
+        /// </summary>
         public NatoBodyMap()
         {
             ToTable(nameof(NatoBody));

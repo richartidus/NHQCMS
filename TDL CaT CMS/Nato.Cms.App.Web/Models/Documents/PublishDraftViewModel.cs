@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public PublishDraftViewModel(IDocument document)
         {
             DocumentId = document.Id;
-            DocumentNumber = document.GetUnpublishedRevision().DocumentNumberForRevision;
+            DocumentNumber = document.GetUnpublishedRevision().DocumentName;
         }
 
         /// <summary>

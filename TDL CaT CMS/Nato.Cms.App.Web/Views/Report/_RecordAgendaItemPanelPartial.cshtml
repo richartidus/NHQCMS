@@ -25,7 +25,7 @@ else
         <tbody id="recordAgendaItemTableContent">
             @foreach (var recordAgendaItem in Model.RecordAgendaItems)
             {
-                <tr data-agenda-item-id="@recordAgendaItem.Id">
+                <tr data-agenda-item-id="@recordAgendaItem.Id" data-agenda-item-position="@recordAgendaItem.Position" data-section-position="@Model.RecordSectionHeaderPosition">
                     <td style="width: 80px;">@Html.DisplayFor(model => recordAgendaItem.Position)</td>
                     <td class="agenda-item-name">@Html.DisplayFor(model => recordAgendaItem.Name)</td>
                     <td class="text-right" style="width: 325px;">

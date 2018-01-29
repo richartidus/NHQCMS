@@ -4,8 +4,10 @@ using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -46,16 +48,24 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Service for interaction with <see cref="DocumentOwner"/>.
+        /// </summary>
+        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationPartialViewFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The user creating a new document.</param>
+        /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
-            User currentUser)
+            User currentUser,
+            DocumentOwnerService<DocumentOwner> documentOwnerService)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
+            _documentOwnerService = documentOwnerService;
         }
 
         /// <summary>
@@ -98,7 +108,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var paperDocumentType = GetPaperDocumentType(documentType);
             var viewName = GetPaperViewName(documentType);
 
-            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group)
+            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService)
                 .WithPaperType(paperDocumentType)
                 .Build();
 
@@ -112,7 +122,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>The <see cref="ViewDto"/> for a <see cref="ChangeProposal"/></returns>
         private ViewDto GetChangeProposalView(Group group)
         {
-            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group)
+            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService)
                 .Build();
 
             return new ViewDto(ChangeProposalPartial, viewDto);

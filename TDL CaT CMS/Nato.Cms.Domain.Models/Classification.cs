@@ -44,14 +44,14 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException("Name");
                 }
 
-                _name = value;
+                _name = trimValue;
             }
         }
     }

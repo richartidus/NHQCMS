@@ -72,9 +72,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
         {
+            var model = viewModel;
             var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
-            var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(viewModel.DocumentId);
-            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), viewModel);
+            var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), model);
             Response.StatusCode = 400;
 
             try
@@ -83,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var paperUpdateService = new PaperMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
                     var newPaper = new UpdatePaperDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
-                        .WithViewModel(viewModel)
+                        .WithViewModel(model)
                         .Build();
 
                     paperUpdateService.UpdateMetadata(newPaper, GetCurrentUser());
@@ -92,12 +93,12 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    viewModel = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(viewModel).Build();
+                    model = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(model).Build();
                 }
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(viewModel).Build();
+                model = viewModelBuilder.WithPaper(paperToUpdate).WithViewModel(model).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
@@ -113,9 +114,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel viewModel)
         {
+            var model = viewModel;
             var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
-            var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(viewModel.DocumentId);
-            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), viewModel);
+            var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), model);
             Response.StatusCode = 400;
 
             try
@@ -124,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var generalDocumentUpdateService = new GeneralDocumentMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
                     var newGeneralDocument = new UpdateGeneralDocumentDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
-                        .WithViewModel(viewModel)
+                        .WithViewModel(model)
                         .Build();
 
                     generalDocumentUpdateService.UpdateMetadata(newGeneralDocument, GetCurrentUser());
@@ -133,12 +135,12 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    viewModel = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(viewModel).Build();
+                    model = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(model).Build();
                 }
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(viewModel).Build();
+                model = viewModelBuilder.WithGeneralDocument(generalDocumentToUpdate).WithViewModel(model).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
@@ -154,9 +156,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
+            var model = viewModel;
             var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
-            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(viewModel.DocumentId);
-            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), viewModel);
+            var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), model);
             Response.StatusCode = 400;
 
             try
@@ -165,7 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
                     var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
-                        .WithViewModel(viewModel)
+                        .WithViewModel(model)
                         .Build();
                     changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
                     result = default(PartialViewResult);
@@ -173,12 +176,12 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
+                    model = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
                 }
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
+                model = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 

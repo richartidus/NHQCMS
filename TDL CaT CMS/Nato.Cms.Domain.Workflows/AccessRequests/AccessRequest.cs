@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -189,6 +190,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public int? MilitaryServiceId { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="MultinationalOrganisation"/> the user is requesting (if applicable).
+        /// </summary>
+        public int? MultinationalOrganisationId { get; set; }
+
+        /// <summary>
         /// Casts an <see cref="Account"/> to an <see cref="AccessRequest"/>.
         /// </summary>
         /// <param name="account">Account to cast from.</param>
@@ -260,6 +266,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             AssociatedBodyId = user.AssociatedBody?.Id;
             NatoAgencyId = user.NatoAgency?.Id;
             MilitaryServiceId = user.MilitaryService?.Id;
+            MultinationalOrganisationId = user.MultinationalOrganisation?.Id;
         }
     }
 }

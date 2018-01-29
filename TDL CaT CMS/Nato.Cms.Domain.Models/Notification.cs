@@ -100,14 +100,14 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
-                if (value == string.Empty)
+                if (trimValue == string.Empty)
                 {
                     throw new ArgumentException("Message cannot be empty.");
                 }
 
-                m_Message = value;
+                m_Message = trimValue;
             }
         }
 
@@ -123,12 +123,13 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                if (!string.IsNullOrEmpty(value))
+                var trimValue = value;
+                if (!string.IsNullOrEmpty(trimValue))
                 {
-                    value = value.Trim();
+                    trimValue = value.Trim();
                 }
 
-                m_Controller = value;
+                m_Controller = trimValue;
             }
         }
 
@@ -144,12 +145,13 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                if (!string.IsNullOrEmpty(value))
+                var trimValue = value;
+                if (!string.IsNullOrEmpty(trimValue))
                 {
-                    value = value.Trim();
+                    trimValue = value.Trim();
                 }
 
-                m_Action = value;
+                m_Action = trimValue;
             }
         }
 

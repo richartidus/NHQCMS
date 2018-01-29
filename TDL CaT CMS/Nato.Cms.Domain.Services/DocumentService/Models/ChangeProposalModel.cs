@@ -35,6 +35,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public DateTime? Ned { get; set; }
 
         /// <summary>
+        /// Gets or sets the national code.
+        /// </summary>
+        public string NationalCode { get; set; }
+
+        /// <summary>
         /// Gets or sets the Configuration Item Edition.
         /// </summary>
         public ConfigurationItemEdition TargetEdition { get; set; }

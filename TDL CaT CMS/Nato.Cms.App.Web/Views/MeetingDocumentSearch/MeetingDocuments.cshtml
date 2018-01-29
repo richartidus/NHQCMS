@@ -64,14 +64,15 @@
 
 <table id="resultsTable" class="table table-hover table-middle">
     <thead>
-    <tr>
-        <th>Title</th>
-        <th>Date Submitted</th>
-        <th>Nation</th>
-        <th>Meeting</th>
-        <th>Document Type</th>
-        <th>Classification</th>
-    </tr>
+        <tr>
+            <th>Document Number</th>
+            <th>Title</th>
+            <th>Date Submitted</th>
+            <th>Nation</th>
+            <th>Meeting</th>
+            <th>Document Type</th>
+            <th>Classification</th>
+        </tr>
     </thead>
 </table>
 
@@ -90,8 +91,11 @@
                     columns: [
                         {
                             "data": "DocumentNumber",
-                            "render": renderHyperLink,
-                            "width": "50%"
+                            "render": renderHyperLink
+                        },
+                        {
+                            "data": "Title",
+                            "width": "30%"
                         },
                         {
                             "data": "DateSubmitted",

@@ -72,17 +72,18 @@ namespace Nato.Cms.Domain.Models
         public int? SequenceNumber { get; set; }
 
         /// <summary>
-        /// Gets the identifying number for the document
+        /// Gets the <see cref="Document"/> number the latest <see cref="Revision"/>.
         /// </summary>
-        public string DocumentNumber
-        {
-            get
-            {
-                return GetPublishedRevisions().Any()
-                    ? GetDocumentNumberForRevision(GetLatestPublishedRevision().RevisionNumber)
-                    : GetDocumentNumberForRevision(0);
-            }
-        }
+        public string DocumentNumber => GetPublishedRevisions().Any()
+            ? RevisionDocumentNumber(GetLatestPublishedRevision().RevisionNumber)
+            : RevisionDocumentNumber(0);
+
+        /// <summary>
+        /// Gets the <see cref="Document"/> name the latest <see cref="Revision"/>.
+        /// </summary>
+        public string DocumentName => GetPublishedRevisions().Any()
+            ? RevisionDocumentName(GetLatestPublishedRevision().RevisionNumber)
+            : RevisionDocumentName(0);
 
         /// <summary>
         /// Gets or sets the base part of the document number.
@@ -258,19 +259,35 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns the document number of a given revision
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision to get number for</param>
-        /// <returns>Document number for that revision</returns>
-        /// <exception cref="ArgumentException">Thrown if the document doesn't contain a revision matching that number</exception>
-        public string DocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        /// <exception cref="ArgumentException">Thrown if the <see cref="Document"/> doesn't contain a <see cref="Revision"/> matching that number.</exception>
+        public string RevisionDocumentNumber(int revisionNumber)
         {
-            if (!ContainsRevision(revisionNumber))
+            if (ContainsRevision(revisionNumber) == false)
             {
-                throw new ArgumentException("revisionNumber");
+                throw new ArgumentException(nameof(revisionNumber));
             }
 
-            return GetDocumentNumberForRevision(revisionNumber);
+            return GenerateRevisionDocumentNumber(revisionNumber);
+        }
+
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        /// <exception cref="ArgumentException">Thrown if the <see cref="Document"/> doesn't contain a <see cref="Revision"/> matching that number.</exception>
+        public string RevisionDocumentName(int revisionNumber)
+        {
+            if (ContainsRevision(revisionNumber) == false)
+            {
+                throw new ArgumentException(nameof(revisionNumber));
+            }
+
+            return GenerateRevisionDocumentName(revisionNumber);
         }
 
         /// <summary>
@@ -363,11 +380,18 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number to get revision for</param>
-        /// <returns>The document number for a given revision.</returns>
-        protected abstract string GetDocumentNumberForRevision(int revisionNumber);
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        protected abstract string GenerateRevisionDocumentNumber(int revisionNumber);
+
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        protected abstract string GenerateRevisionDocumentName(int revisionNumber);
 
         /// <summary>
         /// Checks whether a revision with the supplied number exists.

@@ -448,7 +448,7 @@ namespace DocumentMigrationTool.SharePointHelpers
                     string.Format(
                         "Could not find a published PDF for revision ID {0} ({1}). The list '{2}' in SharePoint web '{3}' does not contain a file named '{4}'.",
                         revision.Id,
-                        revision.DocumentNumberForRevision,
+                        revision.DocumentName,
                         publishedList.Title,
                         publishedList.ParentWebUrl,
                         pdfFileName));

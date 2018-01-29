@@ -21,6 +21,7 @@ The v-nexus server has been configured to prioritise the correct feed for the Op
 Before you can build/test/run the project, you will need to configure the following files:
 
 - Copy the file 'Private.AppSettings.config.sample' to 'Private.AppSettings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
+  - `ROOT_URL` set to `http://localhost:50810/NATO CMS`
   - `SHAREPOINT_NHQC3S_URL` set to `http://sp-nat001-dev/sites/XXX/NHQC3S` (where `XXX` is your initials)
   - `CMS_System_ACCOUNT_USERNAME` set to `cms@nato.systems.ltd`
   - `CMS_System_ACCOUNT_PASSWORD` set to `B0rw3ll!`
@@ -29,8 +30,8 @@ Before you can build/test/run the project, you will need to configure the follow
   - `MAIL_NO_REPLY_ADDRESS` set to `noreply@dev.nato.systems.ltd`
 
 - Copy the file 'Private.ConnectionStrings.config.sample' to 'Private.ConnectionStrings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
-  - `CMS_DB_SERVER` set to `localhost`
-  - `CMS_DB_NAME` set to `CMS`
+  - `CMS_DB_SERVER` set to `DEV-MSSQL`
+  - `CMS_DB_NAME` set to `NAT001_XX_DEV` (where `XX` is your initials)
   - `EXTRANET_DB_SERVER` set to `DEV-MSSQL`
 
 To use the Package Manager Console cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.

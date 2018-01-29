@@ -127,19 +127,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets document number of comment sheet for a specified revision
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number</param>
-        /// <returns>Document number</returns>
-        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentNumber(int revisionNumber)
         {
-            var documentNumber = DocumentNumberBase;
-            if (revisionNumber > 0)
-            {
-                documentNumber = string.Format("{0}-R{1}", documentNumber, revisionNumber);
-            }
+            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}" : DocumentNumberBase;
+        }
 
-            return documentNumber;
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentName(int revisionNumber)
+        {
+            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}-{Title}" : $"{DocumentNumberBase}-{Title}";
         }
     }
 }

@@ -73,20 +73,20 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 
             set
             {
-                value = value.Trim();
+                var trimValue = value.Trim();
 
                 var abbreviationValidator = new AbbreviationValidator(
                     ShortAbbreviationLength,
                     AbbreviationLengthType,
                     AbbreviationValidRegex);
-                if (!abbreviationValidator.Validate(value))
+                if (!abbreviationValidator.Validate(trimValue))
                 {
                     throw new ModelInvalidException(
                         nameof(ShortAbbreviation),
                         $"Incorrect Short Abbreviation format.");
                 }
 
-                _shortAbbreviation = value;
+                _shortAbbreviation = trimValue;
             }
         }
 

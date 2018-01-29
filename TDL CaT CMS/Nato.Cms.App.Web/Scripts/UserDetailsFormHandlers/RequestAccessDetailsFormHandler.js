@@ -1,4 +1,5 @@
 ﻿'use strict';
+var CoreUserDetailsFormHandler, inputHelpers, Enum;
 
 // =======================================
 // CONSTRUCTOR
@@ -40,7 +41,8 @@ RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
         'officeSymbol',
         'associatedBody',
         'group',
-        'userType'
+        'userType',
+        'multinationalOrganisation'
     ];
     jQuery.each(expectedInputs, $.proxy(CoreUserDetailsFormHandler.validateInput, this));
 }
@@ -64,7 +66,8 @@ RequestAccessDetailsFormHandler.prototype.showInputsWithValues = function () {
         this.inputFields.officeSymbol,
         this.inputFields.associatedBody,
         this.inputFields.group,
-        this.inputFields.userType
+        this.inputFields.userType,
+        this.inputFields.multinationalOrganisation
     ];
     jQuery.each(inputsToCheck, $.proxy(CoreUserDetailsFormHandler.showNonBlankInput, this));
 }
@@ -141,7 +144,8 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
         this.inputFields.officeSymbol,
         this.inputFields.associatedBody,
         this.inputFields.group,
-        this.inputFields.userType
+        this.inputFields.userType,
+        this.inputFields.multinationalOrganisation
     ];
     inputHelpers.hideInputs(inputsToHide);
 
@@ -160,6 +164,12 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
         case Enum.Statuses.Industry:
             inputsToRequire = [
                 this.inputFields.group
+            ];
+            break;
+        case Enum.Statuses.MultinationalOrganisation:
+            inputsToRequire = [
+                this.inputFields.group,
+                this.inputFields.multinationalOrganisation
             ];
             break;
     }

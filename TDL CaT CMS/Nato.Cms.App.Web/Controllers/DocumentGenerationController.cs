@@ -373,13 +373,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
-                var edition = default(ConfigurationItemEdition);
-
-                if (model.ConfigurationItemEditionId != null)
-                {
-                    edition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId.Value);
-                }
-
                 var currentMeeting = configurationItem.Group.CurrentMeeting;
                 var existingMultiLink = default(MultiDocumentGroup);
                 if (model.ExistingMultilinkId != null)
@@ -398,9 +391,10 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItem = configurationItem,
                     CoordinatedImplementation = model.Cir,
                     Ned = model.Ned,
+                    NationalCode = model.NationalCode,
                     MultiDocumentGroup = existingMultiLink,
                     ChangeProposalType = model.Type.Value,
-                    TargetEdition = edition
+                    TargetEdition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId)
                 };
 
                 var newDocumentId = default(int);
@@ -985,13 +979,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the document types supported by the supplied group.
         /// </summary>
         /// <returns>Document types that are supported by the passed group.</returns>
-        protected IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
+        protected IEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
         {
-            return GetRepository<DocumentType>().Get(type =>
-                    type.IsDeprecated == false
-                    && type.CanCreate
-                    && type.GroupTypeSubmissibleTo == GroupType.CATLevel)
-                .OrderBy(type => type.Name);
+            var documentTypes = GetRepository<DocumentType>().UnderlyingDbSet().
+                Where(documentType =>
+                    documentType.IsDeprecated == false
+                    && documentType.CanCreate
+                    && documentType.GroupTypeSubmissibleTo == GroupType.CATLevel);
+
+            // Limit to allow all document types for multinational organisations.
+            if (GetCurrentUser().Status == Statuses.MultinationalOrganisation)
+            {
+                documentTypes = documentTypes.Where(documentType => documentType.AllowAllCreate);
+            }
+
+            return documentTypes.OrderBy(type => type.Name);
         }
 
         /// <summary>

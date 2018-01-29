@@ -104,10 +104,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
+                var errorViewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
                     .SetViewModel(viewModel)
                     .Build();
-                result = View(viewModel);
+                result = View(errorViewModel);
 
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
@@ -153,10 +153,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ModelInvalidException exception)
             {
-                viewModel = new UpdateDistributionListViewModelBuilder(_userService, _urlService)
+                var errorViewModel = new UpdateDistributionListViewModelBuilder(_userService, _urlService)
                     .SetViewModel(viewModel)
                     .Build();
-                result = View(viewModel);
+                result = View(errorViewModel);
 
                 ModelState.AddModelErrors(exception.ModelErrors);
             }

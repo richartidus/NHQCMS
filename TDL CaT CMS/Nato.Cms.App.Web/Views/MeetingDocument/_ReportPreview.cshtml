@@ -53,14 +53,14 @@
     {
         <h2 class="@WriteReportStyleClasses(sectionHeader.Styles)">
             <span class="indent">@sectionHeader.Position</span>
-            @sectionHeader.Name
+            <span id="section-@sectionHeader.Position">@sectionHeader.Name</span>
         </h2>
 
         foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(agendaItem => agendaItem.Position))
         {
             <h3 class="@WriteReportStyleClasses(agendaItem.Styles)">
                 <span class="indent">@sectionHeader.Position.@agendaItem.Position</span>
-                @agendaItem.Name
+                <span id="section-@sectionHeader.Position-agenda-@agendaItem.Position">@agendaItem.Name</span>
             </h3>
 
             if (agendaItem.References.Any())
@@ -70,7 +70,7 @@
                     @foreach (var reference in agendaItem.References.OrderBy(reference => reference.Position))
                     {
                         <li class="@WriteReportStyleClasses(reference.Styles)">
-                            @Html.ActionLink(reference.RevisionDocumentNumber, "ViewRevision", "Documents", new { id = reference.RevisionId, original = false }, null)
+                            @Html.ActionLink(reference.RevisionDocumentNumber, "ViewReferencedRevision", "MeetingDocument", new { id = reference.ReferenceId }, null)
                         </li>
                     }
                 </ol>

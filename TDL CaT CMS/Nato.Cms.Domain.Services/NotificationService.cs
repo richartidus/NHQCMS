@@ -89,94 +89,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Sends notifications to relevant users about a check out on a draft revision being discarded.
-        /// </summary>
-        /// <param name="document">The document where the check out has been discarded.</param>
-        /// <param name="userDiscardingCheckOut">The user that has discarded the check out.</param>
-        public void NotifyDraftCheckOutDiscarded(Document document, User userDiscardingCheckOut)
-        {
-            var draftRevision = document.GetUnpublishedRevision();
-
-            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
-            foreach (var userToNotify in usersToNotify)
-            {
-                var notificationMessage =
-                    string.Format(
-                        "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.DocumentNumber,
-                        userDiscardingCheckOut.FirstName,
-                        userDiscardingCheckOut.LastName);
-
-                SendNotification(
-                    userToNotify,
-                    document.Group,
-                    Notification.Categories.Information,
-                    notificationMessage,
-                    "Documents",
-                    "Document",
-                    document.Id);
-            }
-        }
-
-        /// <summary>
-        /// Sends notifications to relevant users about a draft revision of a document being checked out.
-        /// </summary>
-        /// <param name="document">The document that has been checked out.</param>
-        /// <param name="userCheckingOut">The user that the document has been checked out to.</param>
-        public void NotifyDraftCheckedOut(Document document, User userCheckingOut)
-        {
-            var draftRevision = document.GetUnpublishedRevision();
-
-            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
-            foreach (var userToNotify in usersToNotify)
-            {
-                var notificationMessage = string.Format(
-                    "Draft document '{0}' has been checked out by {1} {2}.",
-                    document.DocumentNumber,
-                    userCheckingOut.FirstName,
-                    userCheckingOut.LastName);
-
-                SendNotification(
-                    userToNotify,
-                    document.Group,
-                    Notification.Categories.Information,
-                    notificationMessage,
-                    "Documents",
-                    "Document",
-                    document.Id);
-            }
-        }
-
-        /// <summary>
-        /// Sends notifications to relevant users about a draft revision of a document being checked in.
-        /// </summary>
-        /// <param name="document">The document that has been checked in.</param>
-        /// <param name="userCheckingIn">The user that the document was checked out to.</param>
-        public void NotifyDraftCheckedIn(Document document, User userCheckingIn)
-        {
-            var draftRevision = document.GetUnpublishedRevision();
-
-            var usersToNotify = GetUsersToNotifyForDraft(draftRevision);
-            foreach (var userToNotify in usersToNotify)
-            {
-                var notificationMessage = string.Format(
-                    "Draft document '{0}' has been checked in by {1} {2}.",
-                    document.DocumentNumber,
-                    userCheckingIn.FirstName,
-                    userCheckingIn.LastName);
-
-                SendNotification(
-                    userToNotify,
-                    document.Group,
-                    Notification.Categories.Information,
-                    notificationMessage,
-                    "Documents",
-                    "Document",
-                    document.Id);
-            }
-        }
-
-        /// <summary>
         /// Sends notifications to relevant users about a draft revision of a document being requested for publishing.
         /// </summary>
         /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
@@ -192,7 +104,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage =
                     string.Format(
                         "{1} {2} has requested that draft document '{0}' should be published.",
-                        document.DocumentNumber,
+                        document.DocumentName,
                         userRequestingPublish.FirstName,
                         userRequestingPublish.LastName);
 
@@ -217,7 +129,7 @@ namespace Nato.Cms.Domain.Services
 
             foreach (var userToNotify in usersToNotify)
             {
-                var notificationMessage = $"{document.Originator.Name} has published '{document.DocumentNumber}' to the {document.Group.Name} group.";
+                var notificationMessage = $"{document.Originator.Name} has published '{document.DocumentName}' to the {document.Group.Name} group.";
 
                 SendNotification(
                     userToNotify,
@@ -248,7 +160,7 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
-                        document.DocumentNumber,
+                        document.DocumentName,
                         userRejectingDraft.FirstName,
                         userRejectingDraft.LastName,
                         reason);

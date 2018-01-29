@@ -82,6 +82,6 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the messages submitted within the collaboration.
         /// </summary>
-        public virtual ICollection<CollaborationMessage> CollaborationMessages { get; set; }
+        public virtual ICollection<CollaborationMessage> CollaborationMessages { get; set; } = new List<CollaborationMessage>();
     }
 }

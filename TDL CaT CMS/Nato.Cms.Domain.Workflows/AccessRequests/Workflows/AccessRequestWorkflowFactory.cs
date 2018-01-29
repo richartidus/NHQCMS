@@ -91,6 +91,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 case Statuses.NATO:
                     workflow = GetNatoWorkflow(account, organisationId);
                     break;
+                case Statuses.MultinationalOrganisation:
+                    workflow = new AccessRequestMultinationalOrganisationWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+                    break;
             }
 
             return workflow;

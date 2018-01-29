@@ -1,4 +1,6 @@
 ﻿'use strict';
+var inputHelpers, Enum;
+
 (function ($) {
     $.fn.NatoCalendar = function (options) {
         /// <summary>Initialize the calendar module.</summary>
@@ -11,6 +13,21 @@
 
         /// <field name="natoTdyEventFilterId" type="Number">Filter ID to use for NATO TDY events (non-group events).</field>
         var natoTdyEventFilterId = -3;
+
+        /// <field name="externalMeetingEventFilterId" type="Number">Filter ID to use for meeting events (external events).</field>
+        var externalMeetingEventFilterId = -4;
+
+        /// <field name="externalVisitEventFilterId" type="Number">Filter ID to use for visit events (external events).</field>
+        var externalVisitEventFilterId = -5;
+
+        /// <field name="externalConferenceEventFilterId" type="Number">Filter ID to use for conference events (external events).</field>
+        var externalConferenceEventFilterId = -6;
+
+        /// <field name="externalExerciseEventFilterId" type="Number">Filter ID to use for exercise events (external events).</field>
+        var externalExerciseEventFilterId = -7;
+
+        /// <field name="externalHolidayEventFilterId" type="Number">Filter ID to use for holiday events (external events).</field>
+        var externalHolidayEventFilterId = -8;
 
         /// <field name="calendar" type="Object">The calendar object showing events.</field>
         var calendar = $(this);
@@ -75,7 +92,7 @@
             height: 'parent'
         };
 
-        if (options.isNato === 'True') {
+        if (options.canCreateEvents === 'True') {
             calendarOptions.customButtons.createEventBtn = {
                 text: 'New Event',
                 click: function () {
@@ -121,6 +138,16 @@
                 } else if (event.eventType === 2 && filterIds.indexOf(natoSickEventFilterId) >= 0) {
                     return true;
                 } else if (event.eventType === 3 && filterIds.indexOf(natoTdyEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 4 && filterIds.indexOf(externalMeetingEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 5 && filterIds.indexOf(externalVisitEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 6 && filterIds.indexOf(externalConferenceEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 7 && filterIds.indexOf(externalExerciseEventFilterId) >= 0) {
+                    return true;
+                } else if (event.eventType === 8 && filterIds.indexOf(externalHolidayEventFilterId) >= 0) {
                     return true;
                 } else {
                     return false;

@@ -25,9 +25,14 @@ namespace Nato.Cms.Domain.Models.Interfaces
         string Title { get; set; }
 
         /// <summary>
-        /// Gets the identifying number for the document.
+        /// Gets the <see cref="Document"/> number the latest <see cref="Revision"/>.
         /// </summary>
         string DocumentNumber { get; }
+
+        /// <summary>
+        /// Gets the <see cref="Document"/> name the latest <see cref="Revision"/>.
+        /// </summary>
+        string DocumentName { get; }
 
         /// <summary>
         /// Gets the base part of the document number.
@@ -127,11 +132,18 @@ namespace Nato.Cms.Domain.Models.Interfaces
         IEnumerable<Revision> GetPublishedRevisions();
 
         /// <summary>
-        /// Returns the document number of a given revision
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision to get number for</param>
-        /// <returns>Document number for that revision</returns>
-        string DocumentNumberForRevision(int revisionNumber);
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        string RevisionDocumentNumber(int revisionNumber);
+
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        string RevisionDocumentName(int revisionNumber);
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.

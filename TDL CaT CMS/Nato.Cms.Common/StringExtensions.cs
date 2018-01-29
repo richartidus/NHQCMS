@@ -36,12 +36,13 @@ namespace Nato.Cms.Common
         /// <returns>Source string without whitespace.</returns>
         public static string TrimIfNotNull(this string source)
         {
+            var trimSource = source;
             if (source != null)
             {
-                source = source.Trim();
+                trimSource = source.Trim();
             }
 
-            return source;
+            return trimSource;
         }
     }
 }

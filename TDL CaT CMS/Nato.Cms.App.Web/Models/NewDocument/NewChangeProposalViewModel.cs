@@ -35,8 +35,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [DisplayName("Configuration Item")]
         public int ConfigurationItemId { get; set; }
 
-        [DisplayName("Target Configuration Item Edition")]
-        public int? ConfigurationItemEditionId { get; set; }
+        [DisplayName("Configuration Item Edition")]
+        public int ConfigurationItemEditionId { get; set; }
 
         [DisplayName("NED")]
         [DataType(DataType.Date)]
@@ -50,6 +50,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public string OwnerAbbreviation { get; set; }
 
         public int CurrentMeeting { get; set; }
+
+        [DisplayName("National Code")]
+        public string NationalCode { get; set; }
 
         public SelectList ConfigurationItems { get; set; }
 

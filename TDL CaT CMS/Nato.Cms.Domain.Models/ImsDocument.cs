@@ -97,13 +97,23 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this
+        /// Returns the <see cref="Document"/> number of a given <see cref="Revision"/>.
         /// </summary>
-        /// <param name="revisionNumber">Revision number to get revision for</param>
-        /// <returns></returns>
-        protected override string GetDocumentNumberForRevision(int revisionNumber)
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> number of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentNumber(int revisionNumber)
         {
             return DocumentNumberBase;
+        }
+
+        /// <summary>
+        /// Returns the <see cref="Document"/> name of a given <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revisionNumber"><see cref="Revision"/> number to use.</param>
+        /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
+        protected override string GenerateRevisionDocumentName(int revisionNumber)
+        {
+            return GenerateRevisionDocumentNumber(revisionNumber);
         }
 
         /// <summary>

@@ -1,4 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.NavBarModel
+<div id="progressbar" class="progress-label"></div>
+
 <nav class="navbar navbar-nato navbar-fixed-top">
     <div class="container-fluid">
 
@@ -60,7 +62,7 @@
                 </li>
 
                 @if (Model.CurrentUserIsSuperUser)
-            {
+                {
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                             <i class="fa fa-cog nav-icon" aria-hidden="true"></i>
@@ -81,6 +83,7 @@
                             <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
                             <li>@Html.ActionLink("NATO Office Symbols", "Index", "OfficeSymbol")</li>
                             <li>@Html.ActionLink("NATO Ranks, Titles & Grades", "Index", "NatoRankTitle")</li>
+                            <li>@Html.ActionLink("Non-NATO Organisation", "Index", "MultinationalOrganisation")</li>
                             <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>
                             <li>
                                 <a href="@Url.Action(string.Empty, "Hangfire")" target="_blank">
@@ -102,3 +105,37 @@
         </div>
     </div>
 </nav>
+
+@*Script that shows the progress on network requests.*@
+<script>
+    var progressbar = $( '#progressbar' );
+    var progressbarValue = progressbar.find( '.ui-progressbar-value' );
+
+    progressbar.progressbar({ value: false });
+
+    function progress(percentage) {
+        var val;
+        if (percentage != undefined) {
+            val = percentage;
+        } else {
+            val = progressbar.progressbar( 'value' ) || 0;
+        }
+        progressbar.progressbar( 'value', val + 2 );
+
+        if ( val < 99 ) {
+            setTimeout( progress, 10 * (val + 1) );
+        }
+    }
+
+    $( document ).ajaxStart( function() {
+        progress(0);
+        progressbar.show();
+    });
+
+    $( document ).ajaxComplete( function() {
+        progress(100);
+        setTimeout( function() {
+            progressbar.hide();
+        }, 750);
+    });
+</script>

@@ -4,9 +4,12 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Logging;
@@ -53,7 +56,22 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var viewModel = new CalendarViewModel(GetRepository<Group>().UnderlyingDbSet(), GetCurrentUser());
+            var currentUser = GetCurrentUser();
+
+            // Check that any of the user's accounts have the required permission to create calendar events.
+            var canCreateEvents = false;
+            var roleChecker = new PermissionChecker(
+                UnitOfWork.GetRepository<GlobalPermission>(),
+                UnitOfWork.GetRepository<AccountPermission>());
+            foreach (var account in currentUser.Accounts)
+            {
+                if (canCreateEvents == false)
+                {
+                    canCreateEvents = roleChecker.HasPermission(account, Permission.CalendarEdit);
+                }
+            }
+
+            var viewModel = new CalendarViewModel(GetRepository<Group>().UnderlyingDbSet(), currentUser, canCreateEvents);
             return View(viewModel);
         }
 
@@ -84,7 +102,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
         {
-
             var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
             var viewModel = _viewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
 
@@ -97,7 +114,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The id of the <see cref="ICalendarEvent"/> to delete.</param>
         /// <returns>View containing the details of the <see cref="ICalendarEvent"/> to delete.</returns>
         [HttpGet]
-        [RequireNatoUser]
         public PartialViewResult DeleteCalendarEventModal(int id)
         {
             var currentUser = GetCurrentUser();
@@ -113,7 +129,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the event to be deleted.</param>
         /// <returns>Partial view containing the result of the delete operation.</returns>
         [HttpPost]
-        [RequireNatoUser]
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult DeleteCalendarEvent(int id)
         {
@@ -129,10 +144,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Modal for creating a calendar event.</returns>
         [HttpGet]
-        [RequireNatoUser]
         public PartialViewResult NewCalendarEventModal()
         {
-            var viewModel = new NewCalendarEventViewModel();
+            var viewModel = new NewCalendarEventViewModel(GetCurrentUser().IsNato());
 
             return PartialView("_AddCalendarEventModal", viewModel);
         }
@@ -143,19 +157,38 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing the data for creating a new calendar event.</param>
         /// <returns>Partial view containing the data for creating a new calendar event.</returns>
         [HttpPost]
-        [RequireNatoUser]
         [ValidateAntiForgeryToken]
         public PartialViewResult NewCalendarEventModal(NewCalendarEventViewModel viewModel)
         {
             var partialView = PartialView("_AddCalendarEventModal", viewModel);
             Response.StatusCode = 400;
 
+            var currentUser = GetCurrentUser();
+
+            // Check that any of the user's accounts have the required permission to create calendar events.
+            var canCreateEvents = false;
+            var roleChecker = new PermissionChecker(
+                UnitOfWork.GetRepository<GlobalPermission>(),
+                UnitOfWork.GetRepository<AccountPermission>());
+            foreach (var account in currentUser.Accounts)
+            {
+                if (canCreateEvents == false)
+                {
+                    canCreateEvents = roleChecker.HasPermission(account, Permission.CalendarEdit);
+                }
+            }
+
+            if (canCreateEvents == false)
+            {
+                throw new MissingPermissionException($"Current user does not have the '{nameof(Permission.CalendarEdit)}' permission.");
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var natoUserCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
-                    _calendarService.CreateCalendarEvent(natoUserCalendarEvent);
+                    var userCalendarEvent = viewModel.ToDomainModel(currentUser);
+                    _calendarService.CreateCalendarEvent(userCalendarEvent);
                     partialView = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }
@@ -174,7 +207,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing the data for updating a calendar event.</param>
         /// <returns>Partial view result containing the success of the operation.</returns>
         [HttpPost]
-        [RequireNatoUser]
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult UpdateCalendarEvent(UpdateCalendarEventViewModel viewModel)
         {
@@ -185,8 +217,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var natoCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
-                    _calendarService.UpdateCalendarEvent(natoCalendarEvent, GetCurrentUser());
+                    var userCalendarEvent = viewModel.ToDomainModel(GetCurrentUser());
+                    _calendarService.UpdateCalendarEvent(userCalendarEvent, GetCurrentUser());
                     partialView = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }

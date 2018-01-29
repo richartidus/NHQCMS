@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ag
             }
 
             AgendaSectionHeaderId = agendaSectionHeader.Id;
+            AgendaSectionHeaderPosition = agendaSectionHeader.Position;
 
             if (agendaSectionHeader.AgendaAgendaItems != null)
             {
@@ -39,6 +40,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ag
         /// Gets the database ID of the parent <see cref="AgendaSectionHeader"/>.
         /// </summary>
         public int AgendaSectionHeaderId { get; private set; }
+
+        /// <summary>
+        /// Gets the agenda item's section position of the parent <see cref="AgendaSectionHeader"/>.
+        /// </summary>
+        public int AgendaSectionHeaderPosition { get; private set; }
 
         /// <summary>
         /// Gets the list of view models that represent the list of <see cref="AgendaAgendaItems"/> that belong to the

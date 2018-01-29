@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Linq;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
@@ -29,6 +30,7 @@ namespace Nato.Cms.App.Web.Models.Groups.Participants
             PermissionRole = account.AdditionalRole.HasValue
                 ? EnumHelper.GetValueDisplayName<AdditionalRole>(account.AdditionalRole)
                 : GroupPosition;
+            HasAdditionalPermissions = account.AccountPermissions.Any();
         }
 
         /// <summary>
@@ -47,5 +49,10 @@ namespace Nato.Cms.App.Web.Models.Groups.Participants
         /// </summary>
         [DisplayName("Permission")]
         public string PermissionRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user already has additional permissions set.
+        /// </summary>
+        public bool HasAdditionalPermissions { get; set; }
     }
 }

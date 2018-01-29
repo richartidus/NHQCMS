@@ -114,6 +114,30 @@
     <Compile Include="Migrations\201709081334512_AddSequenceNumber.Designer.cs">
       <DependentUpon>201709081334512_AddSequenceNumber.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201712181411349_AddSponsoredToConfigurationItem.cs" />
+    <Compile Include="Migrations\201712181411349_AddSponsoredToConfigurationItem.Designer.cs">
+      <DependentUpon>201712181411349_AddSponsoredToConfigurationItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712190942130_RemoveUnusedCiProperties.cs" />
+    <Compile Include="Migrations\201712190942130_RemoveUnusedCiProperties.Designer.cs">
+      <DependentUpon>201712190942130_RemoveUnusedCiProperties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.cs" />
+    <Compile Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.Designer.cs">
+      <DependentUpon>201712200940142_AddMultinationalOrganisationDocumentOwner.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.cs" />
+    <Compile Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.Designer.cs">
+      <DependentUpon>201712201646465_AddMultinationalOrganisationToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.cs" />
+    <Compile Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.Designer.cs">
+      <DependentUpon>201712211055363_AddAllowAllCreateToDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712221449570_AddNationalCode.cs" />
+    <Compile Include="Migrations\201712221449570_AddNationalCode.Designer.cs">
+      <DependentUpon>201712221449570_AddNationalCode.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -121,6 +145,7 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
@@ -159,6 +184,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferenceMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\References\RecordReferenceMap.cs" />
     <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
+    <Compile Include="ModelMapping\NatoWorkingStructures\MultinationalOrganisationMap.cs" />
     <Compile Include="ModelMapping\NatoWorkingStructures\NatoWorkingStructureMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
@@ -259,6 +285,24 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201709081334512_AddSequenceNumber.resx">
       <DependentUpon>201709081334512_AddSequenceNumber.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712181411349_AddSponsoredToConfigurationItem.resx">
+      <DependentUpon>201712181411349_AddSponsoredToConfigurationItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712190942130_RemoveUnusedCiProperties.resx">
+      <DependentUpon>201712190942130_RemoveUnusedCiProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712200940142_AddMultinationalOrganisationDocumentOwner.resx">
+      <DependentUpon>201712200940142_AddMultinationalOrganisationDocumentOwner.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712201646465_AddMultinationalOrganisationToUser.resx">
+      <DependentUpon>201712201646465_AddMultinationalOrganisationToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712211055363_AddAllowAllCreateToDocumentType.resx">
+      <DependentUpon>201712211055363_AddAllowAllCreateToDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712221449570_AddNationalCode.resx">
+      <DependentUpon>201712221449570_AddNationalCode.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

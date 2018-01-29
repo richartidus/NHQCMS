@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models
@@ -12,6 +13,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         /// The <see cref="PaperDocumentType"/> for the document.
         /// </summary>
         private PaperDocumentType _paperDocumentType;
+
+        /// <summary>
+        /// The <see cref="DocumentOwner"/> for the document.
+        /// </summary>
+        private DocumentOwner _documentOwner;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PaperDocumentAssociationModelBuilder"/> class.
@@ -34,6 +40,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
         }
 
         /// <summary>
+        /// Sets the <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/>.</param>
+        /// <returns>Builder with the <see cref="DocumentOwner"/> set.</returns>
+        public PaperDocumentAssociationModelBuilder WithDocumentOwner(DocumentOwner documentOwner)
+        {
+            _documentOwner = documentOwner;
+            return this;
+        }
+
+        /// <summary>
         /// Construct a <see cref="ChangeProposalDocumentAssociationModel"/> from the set values.
         /// </summary>
         /// <returns>The constructed model.</returns>
@@ -48,7 +65,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Mo
                 Title = Title,
                 UploadedFile = File,
                 PaperDocumentType = _paperDocumentType,
-                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber
+                SelectedSequenceNumber = AutoGenerateNumber ? null : SequenceNumber,
+                DocumentOwner = _documentOwner
             };
 
             return paperModel;

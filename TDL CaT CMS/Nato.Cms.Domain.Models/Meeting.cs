@@ -220,7 +220,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public void Close()
         {
-            End = DateTime.Now;
             Status = MeetingStatus.Closed;
         }
     }

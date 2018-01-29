@@ -23,7 +23,7 @@
                 {
                     <tr>
                         <td>
-                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                            @Html.ActionLink(revision.DocumentName, "Document", "Documents", new { id = revision.Document.Id }, null)
                         </td>
                         <td>
                             @revision.Releasability.DisplayName

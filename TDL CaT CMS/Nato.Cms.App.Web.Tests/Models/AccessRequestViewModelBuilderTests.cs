@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Tests.Models
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("unitOfWork", exception.ParamName);
+                Assert.AreEqual("sharePointWebService", exception.ParamName);
             }
         }
 

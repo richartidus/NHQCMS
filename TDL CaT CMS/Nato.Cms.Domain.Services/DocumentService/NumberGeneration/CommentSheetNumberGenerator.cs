@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
             {
                 documentNumber = string.Format(
                     "{0}-{1}-C-M{2}",
-                    _changeProposal.GetLatestPublishedRevision().DocumentNumberForRevision,
+                    _changeProposal.GetLatestPublishedRevision().DocumentNumber,
                     Originator.Abbreviation,
                     Meeting.Number);
             }

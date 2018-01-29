@@ -1,4 +1,6 @@
-﻿var paperAssociation = function () {
+﻿var inputHelpers;
+
+var paperAssociation = function () {
 
     /// <field name="inputs" type="Object">Inputs provided by the caller.</field>
     var inputs;
@@ -16,7 +18,7 @@
             options = paperAssociation.options;
             inputs = paperAssociation.options.inputs;
 
-            inputs.documentNumberInputs = [inputs.titleInput, inputs.meetingInput, inputs.sequenceNumberInput];
+            inputs.documentNumberInputs = [inputs.titleInput, inputs.meetingInput, inputs.sequenceNumberInput, inputs.documentOwnerId];
             $(inputs.titleInput).focus();
             paperAssociation.bindEventHandlers();
             paperAssociation.updatePrefix();
@@ -28,6 +30,7 @@
             /// <summary>Bind the event handlers for the form.</summary>
 
             inputs.releasabilityInput.change(paperAssociation.onReleasabilityChange);
+            inputs.documentOwnerId.change(paperAssociation.updatePrefix);
             inputs.sequenceGenerationTypeInput.change(paperAssociation.onSequenceGenerationTypeInputChange);
 
             $(inputs.sequenceNumberInput).bind("propertychange change click keyup input paste", paperAssociation.updateTitleAndSequenceNumber);
@@ -100,8 +103,9 @@
             var jsonData = {
                 MeetingId: inputs.meetingInput.val(),
                 PaperDocumentTypeId: inputs.paperDocumentTypeId,
-                GetFullNumber: paperAssociation.isAutomaticallyGenerated()
-            }
+                GetFullNumber: paperAssociation.isAutomaticallyGenerated(),
+                DocumentOwnerId: inputHelpers.getValueAsInt(inputs.documentOwnerId)
+            };
 
             $.ajax(options.paperNumberUrl,
                 {

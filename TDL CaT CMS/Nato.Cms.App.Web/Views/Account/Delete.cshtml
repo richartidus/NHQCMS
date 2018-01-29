@@ -30,6 +30,7 @@
     {
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.AccountId)
+        @Html.HiddenFor(model => model.UserId)
 
         <table class="table table-bordered table-striped">
             <colgroup>
