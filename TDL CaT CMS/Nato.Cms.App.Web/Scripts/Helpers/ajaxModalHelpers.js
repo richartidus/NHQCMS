@@ -69,12 +69,12 @@ var ajaxModalHelpers = {
     hide: function () {
         /// <summary>Hides the ajax modal.</summary>
 
-        $("#ajaxModal").hide();
+        $("#ajaxModal").modal('hide');
     },
 
     show: function () {
         /// <summary>Shows the ajax modal.</summary>
 
-        $("#ajaxModal").show();
+        $("#ajaxModal").modal('show');
     }
 }
