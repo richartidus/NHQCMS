@@ -138,6 +138,10 @@
     <Compile Include="Migrations\201712221449570_AddNationalCode.Designer.cs">
       <DependentUpon>201712221449570_AddNationalCode.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.cs" />
+    <Compile Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.Designer.cs">
+      <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -145,6 +149,7 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateDocumentTypeCreatePermissionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
@@ -303,6 +308,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201712221449570_AddNationalCode.resx">
       <DependentUpon>201712221449570_AddNationalCode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.resx">
+      <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
