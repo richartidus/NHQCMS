@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models
+﻿using Nato.Cms.Domain.Models.Enums;
+
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Abstract class that
@@ -54,5 +56,10 @@
         /// Gets or sets a value indicating whether the document type can be created by any user type.
         /// </summary>
         public bool AllowAllCreate { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Permission"/> required to create the type of document.
+        /// </summary>
+        public Permission CreatePermission { get; set; }
     }
 }

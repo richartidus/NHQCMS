@@ -113,7 +113,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetSupportedDocumentAssociationTypesForGroup(int id)
         {
-            var supportedTypes = GetDocumentTypesSupportedByGroup()
+            var groupAccount = GetCurrentUser().Accounts.Single(account => account.Group.Id == id);
+
+            var supportedTypes = GetDocumentTypesSupportedByGroup(groupAccount)
                 .Where(type => type.RequiresMeeting)
                 .Select(type => new { typeName = type.Name, id = type.Id });
 

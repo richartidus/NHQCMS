@@ -47,6 +47,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set information paper/presentation to allow all to create, if not yet set.
             new UpdateDocumentTypeSeeder(context).Seed();
+
+            // Set create permissions on existing document types.
+            new UpdateDocumentTypeCreatePermissionSeeder(context).Seed();
         }
     }
 }

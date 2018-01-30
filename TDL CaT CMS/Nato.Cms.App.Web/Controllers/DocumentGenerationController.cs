@@ -112,13 +112,14 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var supportedTypes = new List<DocumentType>();
+            var groupAccount = GetCurrentUser().Accounts.Single(account => account.Group.Id == id);
 
             if (CurrentUserNatoHqStaff())
             {
                 supportedTypes.AddRange(GetImsDocumentTypes());
             }
 
-            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup());
+            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(groupAccount));
 
             var supportedTypesPropertiesToReturn = supportedTypes
                 .Select(type => new { typeName = type.Name, id = type.Id });
@@ -979,13 +980,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the document types supported by the supplied group.
         /// </summary>
         /// <returns>Document types that are supported by the passed group.</returns>
-        protected IEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
+        protected IEnumerable<DocumentType> GetDocumentTypesSupportedByGroup(Account account)
         {
             var documentTypes = GetRepository<DocumentType>().UnderlyingDbSet().
                 Where(documentType =>
                     documentType.IsDeprecated == false
                     && documentType.CanCreate
-                    && documentType.GroupTypeSubmissibleTo == GroupType.CATLevel);
+                    && documentType.GroupTypeSubmissibleTo == GroupType.CATLevel)
+                .ToList() // ToList because PermissionChecker on following line cannot be converted to SQL.
+                .Where(documentType => PermissionChecker.HasPermission(account, documentType.CreatePermission));
 
             // Limit to allow all document types for multinational organisations.
             if (GetCurrentUser().Status == Statuses.MultinationalOrganisation)
