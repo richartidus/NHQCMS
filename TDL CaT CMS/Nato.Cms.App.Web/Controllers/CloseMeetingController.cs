@@ -80,17 +80,19 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
             var result = default(ActionResult);
-            if (GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any() ||
-                GetActionItemsWithDeadlinesBeforeMeetingClosedDate(viewModel.Meeting).Any())
+
+            var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
+
+            if (GetListOfChangeProposalsWithNoMovements(oldMeeting).Any() ||
+                GetActionItemsWithDeadlinesBeforeMeetingClosedDate(oldMeeting).Any())
             {
                 var model = RebuildViewModel(viewModel);
                 result = View("CloseMeeting", model);
             }
             else
             {
-                var oldMeeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
-                viewModel.Meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
-                viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
+                viewModel.Meeting = oldMeeting;
+                viewModel.VotingPeriodStartDate = oldMeeting.End.Date.AddDays(1);
                 ValidateCloseMeetingViewModel(viewModel);
 
                 var errorMessage =
@@ -102,14 +104,13 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            CreateNewMeetingAgenda(viewModel.Meeting.Id);
-                            var newMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                            CreateNewMeetingAgenda(oldMeeting.Id);
+                            var newMeeting = GetGroupsNextMeeting(oldMeeting.Id);
 
                             viewModel.NewMeetingNumber = newMeeting.Number;
                             viewModel.NewMeetingId = newMeeting.Id;
-                            viewModel.Meeting = oldMeeting;
-                            viewModel.Meeting.Close();
-                            GetRepository<Meeting>().Save(viewModel.Meeting);
+                            oldMeeting.Close();
+                            GetRepository<Meeting>().Save(oldMeeting);
                             newMeeting.Status = MeetingStatus.Open;
                             GetRepository<Meeting>().Save(newMeeting);
 
