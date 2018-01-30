@@ -90,6 +90,12 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             var newDocumentNumber = default(string);
 
             var newDocumentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(_unitOfWork);
+
+            if (_revisionChanging.Document is Paper)
+            {
+                _revisionChanging.Document.SequenceNumber = 0;
+            }
+
             var newDocumentNumberGenerator =
                 newDocumentNumberGeneratorFactory.GetGenerator(_revisionChanging.Document, _meeting);
 
