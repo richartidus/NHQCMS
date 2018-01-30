@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             return new DocumentNumberChangeViewModel
             {
                 DocumentId = _revisionChanging.Document.Id,
-                CurrentDocumentNumber = _revisionChanging.DocumentName,
+                CurrentDocumentNumber = _revisionChanging.DocumentNumber,
                 NewDocumentNumber = GetNewDocumentNumber(),
                 DocumentType = _revisionChanging.Document.Type.Name
             };
