@@ -62,6 +62,13 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                 // Only revision 0 needs to have their document number regenerated.
                 if (draftToMigrate.RevisionNumber == 0)
                 {
+                    if (draftToMigrate.Document is Paper)
+                    {
+                        // R0 Sequence numbers are reset for Paper documents during meeting migration.
+                        // Set to null to make generator re-calculate sequence number.
+                        draftToMigrate.Document.SequenceNumber = null;
+                    }
+
                     var documentNumberGenerator =
                         _documentNumberGeneratorFactory.GetGenerator(draftToMigrate.Document, targetMeeting);
 
