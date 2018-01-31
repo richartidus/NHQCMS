@@ -1,3 +1,7 @@
+---
+title: "NATO - CMS: Install Guide"
+---
+
 # NATO - CMS: Install Guide
 
 ## Introduction
