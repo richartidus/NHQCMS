@@ -3,7 +3,6 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -19,25 +18,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public ReleasabilityService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
-        }
-
-        /// <summary>
-        /// Retrieve an entity, dependent on whether it is archived or not, or an Originators Choice Releasability.
-        /// </summary>
-        /// <param name="id">Id of the entity to retrieve.</param>
-        /// <param name="includeArchived">Boolean value indicating whether the entity can be archived or not.</param>
-        /// <returns>Entity retrieved from the database.</returns>
-        public override Releasability Get(int id, bool includeArchived = false)
-        {
-            var entity = base.Get(id, includeArchived);
-
-            var originatorsChoice = Repository.GetOriginatorsChoice();
-            if (entity.Id == originatorsChoice.Id)
-            {
-                throw new EntityNotFoundException($"Unable to find an un-archived {nameof(Releasability)} with the ID {id}.");
-            }
-
-            return entity;
         }
 
         /// <summary>

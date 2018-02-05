@@ -13,6 +13,11 @@ namespace Nato.Cms.App.Web.Helpers
     public class ReleasabilityHelper
     {
         /// <summary>
+        /// Gets the ID to use for the Originators Choice releasability option.
+        /// </summary>
+        public const int OriginatorsChoiceId = -1;
+
+        /// <summary>
         /// Repository for <see cref="Releasability"/> entities.
         /// </summary>
         private readonly GenericRepository<Releasability> _releasabilityRepository;
@@ -81,8 +86,7 @@ namespace Nato.Cms.App.Web.Helpers
             var choices = _releasabilityRepository.GetDisplayableReleasabilities()
                 .Where(
                     releasability =>
-                        _user.Nationality.IsInReleasability(releasability) ||
-                        releasability.Id == _releasabilityRepository.GetOriginatorsChoice().Id);
+                        _user.Nationality.IsInReleasability(releasability));
 
             return choices;
         }

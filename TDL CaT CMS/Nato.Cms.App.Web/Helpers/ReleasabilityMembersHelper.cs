@@ -166,17 +166,21 @@ namespace Nato.Cms.App.Web.Helpers
         /// </remarks>
         public Releasability DetermineReleasabilityFromViewModel(int releasabilityId, ReleasabilityMembersViewModel members)
         {
-            // Get the provided releasability.
-            var releasability = _releasabilityRepository.Get(releasabilityId);
+            var releasability = default(Releasability);
 
             // Check if the provided releasability was Originators Choice. If it was create and use a generated
             // Originators Choice releasability instead.
-            if (releasability.Id == _releasabilityRepository.GetOriginatorsChoice().Id)
+            if (releasabilityId == ReleasabilityHelper.OriginatorsChoiceId)
             {
                 var generatedOriginatorsChoiceReleasability =
                     ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
                 _releasabilityRepository.Save(generatedOriginatorsChoiceReleasability);
                 releasability = generatedOriginatorsChoiceReleasability;
+            }
+            else
+            {
+                // Get the provided releasability from the DB.
+                releasability = _releasabilityRepository.Get(releasabilityId);
             }
 
             return releasability;

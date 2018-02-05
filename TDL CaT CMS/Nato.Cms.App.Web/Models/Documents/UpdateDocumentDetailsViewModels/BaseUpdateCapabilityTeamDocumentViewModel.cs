@@ -62,11 +62,5 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         [DisplayName("Originators Choice")]
         public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
             = new ReleasabilityMembersViewModelModal();
-
-        /// <summary>
-        /// Gets or sets the Originators choice releasability.
-        /// </summary>
-        /// <remarks>Used in JS to work out when Originators Choice has been selected.</remarks>
-        public Releasability OriginatorsChoiceReleasability { get; set; }
     }
 }

@@ -353,7 +353,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
             model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
-            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
 
             var view = View("New", model);
             return view;
@@ -425,7 +424,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
             model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
-            model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
             model.ReleasabilityId = meeting.Releasability.Id;
 
             if (meeting.Releasability.OriginatorsChoice)
@@ -509,8 +507,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Start = DateTime.UtcNow,
                 End = DateTime.UtcNow.AddDays(1),
                 Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoice = originatorsChoiceViewModelModal,
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice()
+                OriginatorsChoice = originatorsChoiceViewModelModal
             };
             return model;
         }

@@ -1,5 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.NewDocument.NewGeneralDocumentViewModel
 @using Nato.Cms.App.Web.Extensions;
+@using Nato.Cms.App.Web.Helpers
 <div id="createDocument">
     @{
         // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
@@ -167,7 +168,7 @@
     function onReleasabilityChange() {
         /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+        var ORIGINATORS_CHOICE_ID = @ReleasabilityHelper.OriginatorsChoiceId;
 
         var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 

@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
+﻿@using Nato.Cms.App.Web.Helpers
+@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
 
 @Html.AntiForgeryToken()
 @Html.HiddenFor(model => model.GroupId)
@@ -114,7 +115,7 @@
             documentPrefixSpan: $("#DocumentNumberPrefix"),
             documentNumberTitleSpan: $("#DocumentNumberTitle"),
             meetingInput: $("#@Html.IdFor(model => model.AssociationDetails.MeetingId)"),
-            originatorsChoiceReleasability: @Model.OriginatorsChoiceReleasability.Id,
+            originatorsChoiceReleasability: @ReleasabilityHelper.OriginatorsChoiceId,
             originatorsChoiceModal: $("#@Html.IdFor(model => model.OriginatorsChoice)-modal"),
             paperDocumentTypeId: '@Model.PaperDocumentTypeId',
             sequenceNumberInput: $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)"),

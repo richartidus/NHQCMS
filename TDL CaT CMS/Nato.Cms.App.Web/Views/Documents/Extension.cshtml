@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.Domain.Models
+﻿@using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.Domain.Models
 @model  Nato.Cms.App.Web.Models.NewDocument.NewAc322ExtensionViewModel
 
 @{
@@ -229,7 +230,7 @@
     function onReleasabilityChange() {
         /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+        var ORIGINATORS_CHOICE_ID = @ReleasabilityHelper.OriginatorsChoiceId;
 
         var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 

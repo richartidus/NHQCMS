@@ -86,7 +86,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             viewModel.Releasabilities = ReleasabilityHelper.GetReleasabilitiesSelectList();
             viewModel.Classifications = GetClassificationsSelectList();
             viewModel.OriginatorsChoice = GetOriginatorsChoiceModal();
-            viewModel.OriginatorsChoiceReleasability = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
         }
 
         /// <summary>
@@ -132,7 +131,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
 
             if (BaseDocument.Releasability.OriginatorsChoice)
             {
-                releasabiiltyId = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice().Id;
+                releasabiiltyId = ReleasabilityHelper.OriginatorsChoiceId;
             }
 
             return releasabiiltyId;

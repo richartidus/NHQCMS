@@ -83,12 +83,6 @@ namespace Nato.Cms.App.Web.Models.Meetings
         public SelectList Releasabilities { get; set; }
 
         /// <summary>
-        /// Gets or sets the Originators Choice releasability.
-        /// </summary>
-        /// <remarks>Used in JS to work out when Originators Choice has been selected.</remarks>
-        public Releasability OriginatorsChoiceReleasability { get; set; }
-
-        /// <summary>
         /// Gets or sets the selected communities/nations for Originators Choice (if selected as a releasability).
         /// </summary>
         [DisplayName("Originators Choice")]

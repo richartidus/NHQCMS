@@ -1130,8 +1130,6 @@ namespace Nato.Cms.App.Web.Controllers
                         GetCurrentUser().Nationality)
             };
 
-            releasabilityViewModel.OriginatorsChoiceReleasability =
-                GetRepository<Releasability>().GetOriginatorsChoice();
             releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
             releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
 
@@ -1205,8 +1203,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityRepository = GetRepository<Releasability>();
             var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
 
-            bool userPickedOriginatorsChoice =
-                selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
+            bool userPickedOriginatorsChoice = selectedReleasability.Id == ReleasabilityHelper.OriginatorsChoiceId;
 
             if (userPickedOriginatorsChoice)
             {
