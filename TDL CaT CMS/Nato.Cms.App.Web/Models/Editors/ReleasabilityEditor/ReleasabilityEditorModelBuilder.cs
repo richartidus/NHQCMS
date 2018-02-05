@@ -23,6 +23,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         private User _editorUser;
 
         /// <summary>
+        /// <see cref="ReleasabilityEditorModel"/> to build.
+        /// </summary>
+        private ReleasabilityEditorModel _modelBuilding;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityEditorModelBuilder"/> class.
         /// </summary>
         /// <param name="releasabilityService">Service to interact with <see cref="Releasability"/> entities.</param>
@@ -43,6 +48,18 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         }
 
         /// <summary>
+        /// Sets the model to build.
+        /// </summary>
+        /// <param name="modelBuilding">Model to build.</param>
+        /// <returns>Updated builder.</returns>
+        /// <remarks>If not called or set to null the builder will create a new model instead.</remarks>
+        public ReleasabilityEditorModelBuilder SetModel(ReleasabilityEditorModel modelBuilding)
+        {
+            _modelBuilding = modelBuilding;
+            return this;
+        }
+
+        /// <summary>
         /// Builds a <see cref="ReleasabilityEditorModel"/>.
         /// </summary>
         /// <returns>Built <see cref="ReleasabilityEditorModel"/>.</returns>
@@ -50,21 +67,16 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         {
             Validate();
 
-            var releasabilityOptions = GetSelectableReleasabilitiesForUser()
-                .Select(releasability => new
-                {
-                    releasability.Id,
-                    releasability.Name
-                })
-                .OrderBy(releasability => releasability.Name);
-
-            return new ReleasabilityEditorModel
+            // If an existing model has not been set, create a new one and build against it.
+            if (_modelBuilding == null)
             {
-                Releasabilities = new SelectList(
-                    releasabilityOptions,
-                    nameof(Releasability.Id),
-                    nameof(Releasability.Name))
-            };
+                _modelBuilding = new ReleasabilityEditorModel();
+            }
+
+            // Set properties on model.
+            _modelBuilding.Releasabilities = GetReleasabilitiesSelectList();
+
+            return _modelBuilding;
         }
 
         /// <summary>
@@ -76,6 +88,25 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             {
                 throw new BuilderException($"{nameof(SetEditorUser)} not called or set to null.", nameof(SetEditorUser));
             }
+        }
+
+        /// <summary>
+        /// Gets the <see cref="SelectList"/> to use for the releasability editor.
+        /// </summary>
+        /// <returns>Populated list of releasabilities.</returns>
+        private SelectList GetReleasabilitiesSelectList()
+        {
+            // Get releasabilities user can choose from, then sort by name.
+            var releasabilityOptions = GetSelectableReleasabilitiesForUser()
+                .Select(releasability => new SelectListItem
+                {
+                    Value = releasability.Id.ToString(),
+                    Text = releasability.Name
+                })
+                .OrderBy(releasability => releasability.Text);
+
+            // Convert to SelectList.
+            return new SelectList(releasabilityOptions, nameof(SelectListItem.Value), nameof(SelectListItem.Text));
         }
 
         /// <summary>
