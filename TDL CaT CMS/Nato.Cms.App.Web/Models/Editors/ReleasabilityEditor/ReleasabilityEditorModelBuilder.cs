@@ -50,11 +50,13 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         {
             Validate();
 
-            var releasabilityOptions = GetSelectableReleasabilitiesForUser().Select(releasability => new
-            {
-                releasability.Id,
-                releasability.Name
-            });
+            var releasabilityOptions = GetSelectableReleasabilitiesForUser()
+                .Select(releasability => new
+                {
+                    releasability.Id,
+                    releasability.Name
+                })
+                .OrderBy(releasability => releasability.Name);
 
             return new ReleasabilityEditorModel
             {
