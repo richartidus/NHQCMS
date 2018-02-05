@@ -21,6 +21,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Gets all displayable releasabilities for use in drop-downs.
+        /// </summary>
+        /// <returns>List of releasabilities that should be used in views.</returns>
+        public IQueryable<Releasability> GetDisplayableReleasabilities()
+        {
+            return GetAll().Where(releasability => !releasability.OriginatorsChoice);
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="Releasability"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="releasability">The <see cref="Releasability"/> to validate.</param>

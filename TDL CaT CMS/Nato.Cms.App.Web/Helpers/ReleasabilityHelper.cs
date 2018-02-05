@@ -3,7 +3,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -83,7 +82,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>List of releasabilities the user can choose.</returns>
         private IEnumerable<Releasability> GetReleasabilitiesChoicesForCurrentUser()
         {
-            var choices = _releasabilityRepository.GetDisplayableReleasabilities()
+            var choices = _releasabilityRepository.Get(releasability => releasability.OriginatorsChoice == false)
                 .Where(
                     releasability =>
                         _user.Nationality.IsInReleasability(releasability));
