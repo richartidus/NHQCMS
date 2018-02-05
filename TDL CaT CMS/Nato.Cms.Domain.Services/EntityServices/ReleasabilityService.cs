@@ -21,12 +21,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Gets all displayable releasabilities for use in drop-downs.
+        /// Gets all selectable releasabilities.
         /// </summary>
         /// <returns>List of releasabilities that should be used in views.</returns>
-        public IQueryable<Releasability> GetDisplayableReleasabilities()
+        public IQueryable<Releasability> GetSelectableReleasabilities()
         {
-            return GetAll().Where(releasability => !releasability.OriginatorsChoice);
+            return GetAll().Where(releasability => releasability.OriginatorsChoice == false);
         }
 
         /// <summary>
