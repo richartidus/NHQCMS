@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// <summary>
         /// Gets the list of communities.
         /// </summary>
-        /// <returns>Modifiable <see cref="List{T}"/> of communities.</returns>
+        /// <returns>Modifiable <see cref="List{CheckableListTableViewModel}"/> of communities.</returns>
         private List<CheckableListTableViewModel> GetCommunitiesList()
         {
             var communitiesList = _communityService
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// <summary>
         /// Gets the list of nations.
         /// </summary>
-        /// <returns>Modifiable <see cref="List{T}"/> of nations.</returns>
+        /// <returns>Modifiable <see cref="List{LinkedCheckableListTableViewModel}"/> of nations.</returns>
         private List<LinkedCheckableListTableViewModel> GetNationsList()
         {
             var nationsList = _nationService
