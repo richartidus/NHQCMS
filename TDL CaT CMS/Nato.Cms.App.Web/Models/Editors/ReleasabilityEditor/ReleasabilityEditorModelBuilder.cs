@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             }
 
             LoadSelectableReleasabilities();
-            LoadSelectedReleasability();
+            LoadSelectedReleasabilityFromModel();
 
             // Set properties on model.
             _modelBuilding.Releasabilities = GetReleasabilitiesSelectList();
@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <remarks>
         /// Will only load selected <see cref="Releasability"/> from model if one has not been specified via <see cref="SetSelectedReleasability"/>.
         /// </remarks>
-        private void LoadSelectedReleasability()
+        private void LoadSelectedReleasabilityFromModel()
         {
             if (_selectedReleasability == null && _modelBuilding.ReleasabilityId.HasValue)
             {
