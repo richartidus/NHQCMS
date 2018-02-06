@@ -45,19 +45,20 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// <returns>Built model.</returns>
         public ReleasabilityMembersViewModel Build()
         {
-            var communities = GetCommunitiesList();
-            communities.Single(c => c.Id == NatoCommunityId).Forced = true;
-
             return new ReleasabilityMembersViewModel
             {
-                CommunitiesList = communities,
+                CommunitiesList = GetCommunitiesList(),
                 NationsList = GetNationsList()
             };
         }
 
+        /// <summary>
+        /// Gets the list of communities.
+        /// </summary>
+        /// <returns>Modifiable <see cref="List{T}"/> of communities.</returns>
         private List<CheckableListTableViewModel> GetCommunitiesList()
         {
-            return _communityService
+            var communitiesList = _communityService
                 .GetAll()
                 .Select(community => new CheckableListTableViewModel
                 {
@@ -65,7 +66,12 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                     Label = community.Name
                 })
                 .OrderBy(community => community.Label)
-                .ToList();
+                .ToList(); // ToList because the view model is modified in the following statements.
+
+            // The NATO community is always included. Force selection here.
+            communitiesList.Single(community => community.Id == NatoCommunityId).Forced = true;
+
+            return communitiesList;
         }
 
         private List<LinkedCheckableListTableViewModel> GetNationsList()
