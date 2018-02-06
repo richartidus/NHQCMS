@@ -19,6 +19,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         private readonly ReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service to interact with <see cref="ReleasabilityMembersViewModelBuilder"/> entities.
+        /// </summary>
+        private readonly ReleasabilityMembersViewModelBuilder _releasabilityMembersViewModelBuilder;
+
+        /// <summary>
         /// <see cref="User"/> that will be using the editor.
         /// </summary>
         private User _editorUser;
@@ -42,9 +47,13 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// Initializes a new instance of the <see cref="ReleasabilityEditorModelBuilder"/> class.
         /// </summary>
         /// <param name="releasabilityService">Service to interact with <see cref="Releasability"/> entities.</param>
-        public ReleasabilityEditorModelBuilder(ReleasabilityService releasabilityService)
+        /// <param name="releasabilityMembersViewModelBuilder">Builder for <see cref="ReleasabilityMembersViewModelBuilder"/>.</param>
+        public ReleasabilityEditorModelBuilder(
+            ReleasabilityService releasabilityService,
+            ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
         {
             _releasabilityService = releasabilityService ?? throw new ArgumentNullException(nameof(releasabilityService));
+            _releasabilityMembersViewModelBuilder = releasabilityMembersViewModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityMembersViewModelBuilder));
         }
 
         /// <summary>
@@ -101,6 +110,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             // Set properties on model.
             _modelBuilding.Releasabilities = GetReleasabilitiesSelectList();
             _modelBuilding.ReleasabilityId = _selectedReleasability?.Id;
+            _modelBuilding.OriginatorsChoiceMembers = _releasabilityMembersViewModelBuilder.Build();
 
             return _modelBuilding;
         }
