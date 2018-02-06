@@ -50,6 +50,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         private ReleasabilityMembersViewModel _modelBuilding;
 
         /// <summary>
+        /// Whether to force the selection of the <see cref="_editorUser"/>s nationality.
+        /// </summary>
+        private bool _forceEditorUsersNationality = true;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityMembersViewModelBuilder"/> class.
         /// </summary>
         /// <param name="communityService">Service to use for <see cref="Community"/> entities.</param>
@@ -91,6 +96,17 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         public ReleasabilityMembersViewModelBuilder SetExistingModel(ReleasabilityMembersViewModel existingModel)
         {
             _existingModel = existingModel;
+            return this;
+        }
+
+        /// <summary>
+        /// Set whether the <see cref="SetEditorUser"/>s nationality is force selected.
+        /// </summary>
+        /// <param name="forceEditorUsersNationality">True to force selection, false to allow de-selection of nationality.</param>
+        /// <returns>Updated builder.</returns>
+        public ReleasabilityMembersViewModelBuilder SetForceEditorUsersNationality(bool forceEditorUsersNationality)
+        {
+            _forceEditorUsersNationality = forceEditorUsersNationality;
             return this;
         }
 
@@ -262,8 +278,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
             // The NATO community is always included. Force selection here.
             _modelBuilding.CommunitiesList.Single(community => community.Id == NatoCommunityId).Forced = true;
 
-            // The current users nationality is always included. Force selection here.
-            _modelBuilding.NationsList.Single(nation => nation.Id == _editorUser.Nationality.Id).Forced = true;
+            if (_forceEditorUsersNationality)
+            {
+                // The current users nationality is required to be included. Force selection here.
+                _modelBuilding.NationsList.Single(nation => nation.Id == _editorUser.Nationality.Id).Forced = true;
+            }
         }
     }
 }
