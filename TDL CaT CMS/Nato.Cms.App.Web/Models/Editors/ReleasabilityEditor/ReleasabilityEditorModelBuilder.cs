@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
@@ -127,13 +126,14 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         {
             if (_selectedReleasability == null && _modelBuilding.ReleasabilityId.HasValue)
             {
-                try
+                // Only try to load the releasability if it exists and the user is allowed to select it.
+                if (_selectableReleasabilities.ContainsKey(_modelBuilding.ReleasabilityId.Value))
                 {
                     _selectedReleasability = _releasabilityService.Get(_modelBuilding.ReleasabilityId.Value);
                 }
-                catch (EntityNotFoundException)
+                else
                 {
-                    // An unknown releasability has been selected, reset the selected releasability.
+                    // The user has selected a non-selectable releasability, reset the selected releasability.
                     _modelBuilding.ReleasabilityId = null;
                     _modelBuilding.OriginatorsChoiceMembers = null;
                     _selectedReleasability = null;
