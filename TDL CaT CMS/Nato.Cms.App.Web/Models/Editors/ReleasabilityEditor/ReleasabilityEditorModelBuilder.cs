@@ -119,11 +119,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <summary>
         /// Loads the selected <see cref="Releasability"/> from the model into <see cref="_selectedReleasability"/>.
         /// </summary>
-        /// <remarks>
-        /// Will only load selected <see cref="Releasability"/> from model if one has not been specified via <see cref="SetSelectedReleasability"/>.
-        /// </remarks>
         private void LoadSelectedReleasabilityFromModel()
         {
+            // Only load from model if a selected releasability has not been specified and there is a selected releasability to load.
             if (_selectedReleasability == null && _modelBuilding.ReleasabilityId.HasValue)
             {
                 // Only try to load the releasability if it exists and the user is allowed to select it.
