@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
@@ -22,6 +23,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <see cref="User"/> that will be using the editor.
         /// </summary>
         private User _editorUser;
+
+        /// <summary>
+        /// <see cref="Releasabilities"/> that the <see cref="_editorUser"/> can select from.
+        /// </summary>
+        private Dictionary<int, string> _selectableReleasabilities;
 
         /// <summary>
         /// <see cref="ReleasabilityEditorModel"/> to build.
@@ -90,7 +96,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                 _modelBuilding = new ReleasabilityEditorModel();
             }
 
-            // Loads the currently selected releasability (if any).
+            LoadSelectableReleasabilities();
             LoadSelectedReleasability();
 
             // Set properties on model.
@@ -142,11 +148,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         private SelectList GetReleasabilitiesSelectList()
         {
             // Get releasabilities user can choose from, then sort by name.
-            var releasabilityOptions = GetSelectableReleasabilitiesForUser()
+            var releasabilityOptions = _selectableReleasabilities
                 .Select(releasability => new SelectListItem
                 {
-                    Value = releasability.Id.ToString(),
-                    Text = releasability.Name
+                    Value = releasability.Key.ToString(),
+                    Text = releasability.Value
                 })
                 .OrderBy(releasability => releasability.Text);
 
@@ -157,10 +163,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <summary>
         /// Gets a list of releasabilities that the current user can choose from.
         /// </summary>
-        /// <returns>List of releasabilities the user can choose.</returns>
-        private IQueryable<Releasability> GetSelectableReleasabilitiesForUser()
+        private void LoadSelectableReleasabilities()
         {
-            return _releasabilityService
+            _selectableReleasabilities = _releasabilityService
                 .GetSelectableReleasabilities()
                 .Where(releasability =>
 
@@ -168,7 +173,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                     releasability.Nations.Any(nation => nation.Id == _editorUser.Nationality.Id) ||
 
                     // Check for users nationality in nations included via a community.
-                    releasability.Communities.Any(community => community.Nations.Any(communityNation => communityNation.Id == _editorUser.Nationality.Id)));
+                    releasability.Communities.Any(community => community.Nations.Any(communityNation => communityNation.Id == _editorUser.Nationality.Id)))
+                .Select(releasability => new { releasability.Id, releasability.Name }) // Select to only load required columns from DB.
+                .ToDictionary(releasability => releasability.Id, releasability => releasability.Name);
         }
     }
 }
