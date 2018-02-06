@@ -35,6 +35,16 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         private User _editorUser;
 
         /// <summary>
+        /// Existing <see cref="ReleasabilityMembersViewModel"/> to populate the built one from.
+        /// </summary>
+        private ReleasabilityMembersViewModel _existingModel;
+
+        /// <summary>
+        /// New <see cref="ReleasabilityMembersViewModel"/> being built.
+        /// </summary>
+        private ReleasabilityMembersViewModel _modelBuilding;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityMembersViewModelBuilder"/> class.
         /// </summary>
         /// <param name="communityService">Service to use for <see cref="Community"/> entities.</param>
@@ -57,6 +67,17 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         }
 
         /// <summary>
+        /// Sets an existing <see cref="ReleasabilityMembersViewModel"/> to populate the newly built one from.
+        /// </summary>
+        /// <param name="existingModel">Existing selections to base new model on.</param>
+        /// <returns>Updated builder.</returns>
+        public ReleasabilityMembersViewModelBuilder SetExistingModel(ReleasabilityMembersViewModel existingModel)
+        {
+            _existingModel = existingModel;
+            return this;
+        }
+
+        /// <summary>
         /// Builds the <see cref="ReleasabilityMembersViewModel"/>.
         /// </summary>
         /// <returns>Built model.</returns>
@@ -64,11 +85,15 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         {
             Validate();
 
-            return new ReleasabilityMembersViewModel
+            _modelBuilding = new ReleasabilityMembersViewModel
             {
                 CommunitiesList = GetCommunitiesList(),
                 NationsList = GetNationsList()
             };
+
+            SetExistingModelSelections();
+
+            return _modelBuilding;
         }
 
         /// <summary>
@@ -128,6 +153,52 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
             nationsList.Single(nation => nation.Id == _editorUser.Nationality.Id).Forced = true;
 
             return nationsList;
+        }
+
+        /// <summary>
+        /// Sets any existing selections from <see cref="_existingModel"/> on the new model.
+        /// </summary>
+        private void SetExistingModelSelections()
+        {
+            // Only set existing selections if an existing model was provided.
+            if (_existingModel != null)
+            {
+                // Only set existing nation selections if there were previously existing selections.
+                if (_existingModel.NationsList != null)
+                {
+                    foreach (var existingNationSelection in _existingModel.NationsList)
+                    {
+                        // Find selected nation in new models nation list.
+                        var matchingNation = _modelBuilding
+                            .NationsList
+                            .SingleOrDefault(nation => nation.Id == existingNationSelection.Id);
+
+                        // Only set the existing selection if it appears in the new models nation list.
+                        if (matchingNation != null)
+                        {
+                            matchingNation.Checked = existingNationSelection.Checked;
+                        }
+                    }
+                }
+
+                // Only set existing community selections if there were previously existing selections.
+                if (_existingModel.CommunitiesList != null)
+                {
+                    foreach (var existingCommunitySelection in _existingModel.CommunitiesList)
+                    {
+                        // Find selected community in new models community list.
+                        var matchingCommunity = _modelBuilding
+                            .CommunitiesList
+                            .SingleOrDefault(community => community.Id == existingCommunitySelection.Id);
+
+                        // Only set the existing selection if it appears in the new models communities list.
+                        if (matchingCommunity != null)
+                        {
+                            matchingCommunity.Checked = existingCommunitySelection.Checked;
+                        }
+                    }
+                }
+            }
         }
     }
 }
