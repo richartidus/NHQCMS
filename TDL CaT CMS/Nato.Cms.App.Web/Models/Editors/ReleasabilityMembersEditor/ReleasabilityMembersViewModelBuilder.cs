@@ -92,6 +92,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
             };
 
             SetExistingModelSelections();
+            ForceRequiredSelections();
 
             return _modelBuilding;
         }
@@ -123,9 +124,6 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                 .OrderBy(community => community.Label)
                 .ToList();
 
-            // The NATO community is always included. Force selection here.
-            communitiesList.Single(community => community.Id == NatoCommunityId).Forced = true;
-
             return communitiesList;
         }
 
@@ -148,9 +146,6 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                 })
                 .OrderBy(nation => nation.Label)
                 .ToList();
-
-            // The current users nationality is always included. Force selection here.
-            nationsList.Single(nation => nation.Id == _editorUser.Nationality.Id).Forced = true;
 
             return nationsList;
         }
@@ -199,6 +194,18 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Force required options to be selected.
+        /// </summary>
+        private void ForceRequiredSelections()
+        {
+            // The NATO community is always included. Force selection here.
+            _modelBuilding.CommunitiesList.Single(community => community.Id == NatoCommunityId).Forced = true;
+
+            // The current users nationality is always included. Force selection here.
+            _modelBuilding.NationsList.Single(nation => nation.Id == _editorUser.Nationality.Id).Forced = true;
         }
     }
 }
