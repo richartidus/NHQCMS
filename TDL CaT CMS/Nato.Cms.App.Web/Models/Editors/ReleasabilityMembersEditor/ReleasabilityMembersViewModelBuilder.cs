@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                     Label = community.Name
                 })
                 .OrderBy(community => community.Label)
-                .ToList(); // ToList because the view model is modified in the following statements.
+                .ToList();
 
             // The NATO community is always included. Force selection here.
             communitiesList.Single(community => community.Id == NatoCommunityId).Forced = true;
