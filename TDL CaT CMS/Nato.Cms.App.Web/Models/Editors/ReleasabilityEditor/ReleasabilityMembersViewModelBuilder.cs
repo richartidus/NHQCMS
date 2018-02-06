@@ -1,0 +1,72 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+
+namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
+{
+    /// <summary>
+    /// Builder for <see cref="ReleasabilityMembersViewModel"/>.
+    /// </summary>
+    public class ReleasabilityMembersViewModelBuilder
+    {
+        /// <summary>
+        /// Service to use for <see cref="Community"/> entities.
+        /// </summary>
+        private readonly CommunityService _communityService;
+
+        /// <summary>
+        /// Service to use for <see cref="Nation"/> entities.
+        /// </summary>
+        private readonly NationService _nationService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityMembersViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="communityService">Service to use for <see cref="Community"/> entities.</param>
+        /// <param name="nationService">Service to use for <see cref="Nation"/> entities.</param>
+        public ReleasabilityMembersViewModelBuilder(CommunityService communityService, NationService nationService)
+        {
+            _communityService = communityService ?? throw new ArgumentNullException(nameof(communityService));
+            _nationService = nationService ?? throw new ArgumentNullException(nameof(nationService));
+        }
+
+        public ReleasabilityMembersViewModel Build()
+        {
+            return new ReleasabilityMembersViewModel
+            {
+                CommunitiesList = GetCommunitiesList(),
+                NationsList = GetNationsList()
+            };
+        }
+
+        private List<CheckableListTableViewModel> GetCommunitiesList()
+        {
+            return _communityService
+                .GetAll()
+                .Select(community => new CheckableListTableViewModel
+                {
+                    Id = community.Id,
+                    Label = community.Name
+                })
+                .ToList();
+        }
+
+        private List<LinkedCheckableListTableViewModel> GetNationsList()
+        {
+            return _nationService
+                .GetAll()
+                .Select(nation => new LinkedCheckableListTableViewModel
+                {
+                    Id = nation.Id,
+                    Label = nation.Name,
+                    LinkedIds = nation.Communities.Select(community => community.Id)
+                })
+                .ToList();
+        }
+    }
+}
