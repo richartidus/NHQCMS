@@ -53,6 +53,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                     Id = community.Id,
                     Label = community.Name
                 })
+                .OrderBy(community => community.Label)
                 .ToList();
         }
 
@@ -66,6 +67,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                     Label = nation.Name,
                     LinkedIds = nation.Communities.Select(community => community.Id)
                 })
+                .OrderBy(nation => nation.Label)
                 .ToList();
         }
     }
