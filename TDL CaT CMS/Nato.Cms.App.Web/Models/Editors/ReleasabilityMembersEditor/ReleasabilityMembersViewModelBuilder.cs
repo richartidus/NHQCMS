@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
-namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
+namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
 {
     /// <summary>
     /// Builder for <see cref="ReleasabilityMembersViewModel"/>.
