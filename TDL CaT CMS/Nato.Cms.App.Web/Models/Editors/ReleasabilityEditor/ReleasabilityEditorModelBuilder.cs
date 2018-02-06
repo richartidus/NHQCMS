@@ -3,6 +3,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
@@ -26,6 +27,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <see cref="ReleasabilityEditorModel"/> to build.
         /// </summary>
         private ReleasabilityEditorModel _modelBuilding;
+
+        /// <summary>
+        /// <see cref="Releasability"/> that is currently selected.
+        /// </summary>
+        private Releasability _selectedReleasability;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityEditorModelBuilder"/> class.
@@ -60,6 +66,17 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         }
 
         /// <summary>
+        /// Sets the <see cref="Releasability"/> that should be selected.
+        /// </summary>
+        /// <param name="selectedReleasability">Releasability to select by default.</param>
+        /// <returns>Updated builder.</returns>
+        public ReleasabilityEditorModelBuilder SetSelectedReleasability(Releasability selectedReleasability)
+        {
+            _selectedReleasability = selectedReleasability;
+            return this;
+        }
+
+        /// <summary>
         /// Builds a <see cref="ReleasabilityEditorModel"/>.
         /// </summary>
         /// <returns>Built <see cref="ReleasabilityEditorModel"/>.</returns>
@@ -73,8 +90,12 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                 _modelBuilding = new ReleasabilityEditorModel();
             }
 
+            // Loads the currently selected releasability (if any).
+            LoadSelectedReleasability();
+
             // Set properties on model.
             _modelBuilding.Releasabilities = GetReleasabilitiesSelectList();
+            _modelBuilding.ReleasabilityId = _selectedReleasability?.Id;
 
             return _modelBuilding;
         }
@@ -87,6 +108,30 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             if (_editorUser == null)
             {
                 throw new BuilderException($"{nameof(SetEditorUser)} not called or set to null.", nameof(SetEditorUser));
+            }
+        }
+
+        /// <summary>
+        /// Loads the selected <see cref="Releasability"/> from the model into <see cref="_selectedReleasability"/>.
+        /// </summary>
+        /// <remarks>
+        /// Will only load selected <see cref="Releasability"/> from model if one has not been specified via <see cref="SetSelectedReleasability"/>.
+        /// </remarks>
+        private void LoadSelectedReleasability()
+        {
+            if (_selectedReleasability == null && _modelBuilding.ReleasabilityId.HasValue)
+            {
+                try
+                {
+                    _selectedReleasability = _releasabilityService.Get(_modelBuilding.ReleasabilityId.Value);
+                }
+                catch (EntityNotFoundException)
+                {
+                    // An unknown releasability has been selected, reset the selected releasability.
+                    _modelBuilding.ReleasabilityId = null;
+                    _modelBuilding.OriginatorsChoiceMembers = null;
+                    _selectedReleasability = null;
+                }
             }
         }
 
