@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Nato.Cms.App.Web.Models.Releasabilities
+namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
 {
     /// <summary>
     /// View model used to represent the members (communities/nations) of a releasability.

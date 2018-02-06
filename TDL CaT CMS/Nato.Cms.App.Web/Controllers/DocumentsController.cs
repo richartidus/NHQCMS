@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -30,7 +31,6 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
-using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {

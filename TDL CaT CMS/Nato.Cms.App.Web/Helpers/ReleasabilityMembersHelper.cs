@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {

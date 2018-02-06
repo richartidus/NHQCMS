@@ -1137,7 +1137,7 @@
     <Compile Include="Models\SubmissionLog\SubmissionLogDateRevisionsViewModel.cs" />
     <Compile Include="Models\SubmissionLog\SubmissionLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
-    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
+    <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
     <Compile Include="Models\StopCollaborationViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
