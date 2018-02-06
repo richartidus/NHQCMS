@@ -35,6 +35,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         private User _editorUser;
 
         /// <summary>
+        /// Existing <see cref="Releasability"/> being edited by the view model being built.
+        /// </summary>
+        private Releasability _existingReleasability;
+
+        /// <summary>
         /// Existing <see cref="ReleasabilityMembersViewModel"/> to populate the built one from.
         /// </summary>
         private ReleasabilityMembersViewModel _existingModel;
@@ -67,6 +72,18 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         }
 
         /// <summary>
+        /// Sets an existing <see cref="Releasability"/> this editor is editing.
+        /// </summary>
+        /// <param name="existingReleasability">Existing releasability being edited.</param>
+        /// <returns>Updated builder.</returns>
+        /// <remarks>If an existing <see cref="Releasability"/> is set the <see cref="SetExistingModel"/> value will be ignored.</remarks>
+        public ReleasabilityMembersViewModelBuilder SetExistingReleasability(Releasability existingReleasability)
+        {
+            _existingReleasability = existingReleasability;
+            return this;
+        }
+
+        /// <summary>
         /// Sets an existing <see cref="ReleasabilityMembersViewModel"/> to populate the newly built one from.
         /// </summary>
         /// <param name="existingModel">Existing selections to base new model on.</param>
@@ -85,13 +102,24 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         {
             Validate();
 
+            // Create view model with lists with no selections.
             _modelBuilding = new ReleasabilityMembersViewModel
             {
                 CommunitiesList = GetCommunitiesList(),
                 NationsList = GetNationsList()
             };
 
-            SetExistingModelSelections();
+            // Select initial options depending on existing data.
+            if (_existingReleasability != null)
+            {
+                SetExistingReleasabilitySelections();
+            }
+            else if (_existingModel != null)
+            {
+                SetExistingModelSelections();
+            }
+
+            // Force required options to be selected.
             ForceRequiredSelections();
 
             return _modelBuilding;
@@ -151,46 +179,76 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         }
 
         /// <summary>
+        /// Sets existing selections from <see cref="_existingReleasability"/> on the model.
+        /// </summary>
+        private void SetExistingReleasabilitySelections()
+        {
+            foreach (var existingCommunity in _existingReleasability.Communities)
+            {
+                // Find selected community in new models community list.
+                var matchingCommunity = _modelBuilding
+                    .CommunitiesList
+                    .SingleOrDefault(community => community.Id == existingCommunity.Id);
+
+                // Only set the existing selection if it appears in the models communities list.
+                if (matchingCommunity != null)
+                {
+                    matchingCommunity.Checked = true;
+                }
+            }
+
+            foreach (var existingNation in _existingReleasability.Nations)
+            {
+                // Find selected nation in new models nation list.
+                var matchingNation = _modelBuilding
+                    .NationsList
+                    .SingleOrDefault(nation => nation.Id == existingNation.Id);
+
+                // Only set the existing selection if it appears in the models nation list.
+                if (matchingNation != null)
+                {
+                    matchingNation.Checked = true;
+                }
+            }
+        }
+
+        /// <summary>
         /// Sets any existing selections from <see cref="_existingModel"/> on the new model.
         /// </summary>
         private void SetExistingModelSelections()
         {
-            // Only set existing selections if an existing model was provided.
-            if (_existingModel != null)
+            // Only set existing nation selections if there were previously existing selections.
+            if (_existingModel.NationsList != null)
             {
-                // Only set existing nation selections if there were previously existing selections.
-                if (_existingModel.NationsList != null)
+                foreach (var existingNationSelection in _existingModel.NationsList)
                 {
-                    foreach (var existingNationSelection in _existingModel.NationsList)
-                    {
-                        // Find selected nation in new models nation list.
-                        var matchingNation = _modelBuilding
-                            .NationsList
-                            .SingleOrDefault(nation => nation.Id == existingNationSelection.Id);
+                    // Find selected nation in new models nation list.
+                    var matchingNation = _modelBuilding
+                        .NationsList
+                        .SingleOrDefault(nation => nation.Id == existingNationSelection.Id);
 
-                        // Only set the existing selection if it appears in the new models nation list.
-                        if (matchingNation != null)
-                        {
-                            matchingNation.Checked = existingNationSelection.Checked;
-                        }
+                    // Only set the existing selection if it appears in the new models nation list.
+                    if (matchingNation != null)
+                    {
+                        matchingNation.Checked = existingNationSelection.Checked;
                     }
                 }
+            }
 
-                // Only set existing community selections if there were previously existing selections.
-                if (_existingModel.CommunitiesList != null)
+            // Only set existing community selections if there were previously existing selections.
+            if (_existingModel.CommunitiesList != null)
+            {
+                foreach (var existingCommunitySelection in _existingModel.CommunitiesList)
                 {
-                    foreach (var existingCommunitySelection in _existingModel.CommunitiesList)
-                    {
-                        // Find selected community in new models community list.
-                        var matchingCommunity = _modelBuilding
-                            .CommunitiesList
-                            .SingleOrDefault(community => community.Id == existingCommunitySelection.Id);
+                    // Find selected community in new models community list.
+                    var matchingCommunity = _modelBuilding
+                        .CommunitiesList
+                        .SingleOrDefault(community => community.Id == existingCommunitySelection.Id);
 
-                        // Only set the existing selection if it appears in the new models communities list.
-                        if (matchingCommunity != null)
-                        {
-                            matchingCommunity.Checked = existingCommunitySelection.Checked;
-                        }
+                    // Only set the existing selection if it appears in the new models communities list.
+                    if (matchingCommunity != null)
+                    {
+                        matchingCommunity.Checked = existingCommunitySelection.Checked;
                     }
                 }
             }
