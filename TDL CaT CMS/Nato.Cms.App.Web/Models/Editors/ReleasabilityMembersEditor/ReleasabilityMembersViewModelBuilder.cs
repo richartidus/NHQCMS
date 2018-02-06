@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                 {
                     Id = nation.Id,
                     Label = nation.Name,
-                    LinkedIds = nation.Communities.Select(community => community.Id)
+                    LinkedIds = nation.Communities.Where(community => community.Archived == false).Select(community => community.Id)
                 })
                 .OrderBy(nation => nation.Label)
                 .ToList();
