@@ -40,6 +40,10 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             _nationService = nationService ?? throw new ArgumentNullException(nameof(nationService));
         }
 
+        /// <summary>
+        /// Builds the <see cref="ReleasabilityMembersViewModel"/>.
+        /// </summary>
+        /// <returns>Built model.</returns>
         public ReleasabilityMembersViewModel Build()
         {
             var communities = GetCommunitiesList();
