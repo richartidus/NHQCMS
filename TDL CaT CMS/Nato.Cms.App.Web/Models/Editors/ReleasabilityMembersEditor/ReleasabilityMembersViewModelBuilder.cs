@@ -74,6 +74,10 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
             return communitiesList;
         }
 
+        /// <summary>
+        /// Gets the list of nations.
+        /// </summary>
+        /// <returns>Modifiable <see cref="List{T}"/> of nations.</returns>
         private List<LinkedCheckableListTableViewModel> GetNationsList()
         {
             return _nationService
