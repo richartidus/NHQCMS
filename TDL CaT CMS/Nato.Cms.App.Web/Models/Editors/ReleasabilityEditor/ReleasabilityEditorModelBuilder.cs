@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <param name="modelBuilding">Model to build.</param>
         /// <returns>Updated builder.</returns>
         /// <remarks>If not called or set to null the builder will create a new model instead.</remarks>
-        public ReleasabilityEditorModelBuilder SetModel(ReleasabilityEditorModel modelBuilding)
+        public ReleasabilityEditorModelBuilder SetModelBuilding(ReleasabilityEditorModel modelBuilding)
         {
             _modelBuilding = modelBuilding;
             return this;
