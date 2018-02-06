@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -29,6 +30,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         private readonly NationService _nationService;
 
         /// <summary>
+        /// <see cref="User"/> that will be using the editor.
+        /// </summary>
+        private User _editorUser;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityMembersViewModelBuilder"/> class.
         /// </summary>
         /// <param name="communityService">Service to use for <see cref="Community"/> entities.</param>
@@ -40,16 +46,40 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         }
 
         /// <summary>
+        /// Sets the <see cref="User"/> that will be using the editor.
+        /// </summary>
+        /// <param name="editorUser"><see cref="User"/> that will be using the editor.</param>
+        /// <returns>Updated builder.</returns>
+        public ReleasabilityMembersViewModelBuilder SetEditorUser(User editorUser)
+        {
+            _editorUser = editorUser;
+            return this;
+        }
+
+        /// <summary>
         /// Builds the <see cref="ReleasabilityMembersViewModel"/>.
         /// </summary>
         /// <returns>Built model.</returns>
         public ReleasabilityMembersViewModel Build()
         {
+            Validate();
+
             return new ReleasabilityMembersViewModel
             {
                 CommunitiesList = GetCommunitiesList(),
                 NationsList = GetNationsList()
             };
+        }
+
+        /// <summary>
+        /// Validates that the builder is in a valid state to call <see cref="Build"/>.
+        /// </summary>
+        private void Validate()
+        {
+            if (_editorUser == null)
+            {
+                throw new BuilderException($"{nameof(SetEditorUser)} not called or set to null.", nameof(SetEditorUser));
+            }
         }
 
         /// <summary>
@@ -80,7 +110,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// <returns>Modifiable <see cref="List{T}"/> of nations.</returns>
         private List<LinkedCheckableListTableViewModel> GetNationsList()
         {
-            return _nationService
+            var nationsList = _nationService
                 .GetAll()
                 .Select(nation => new LinkedCheckableListTableViewModel
                 {
@@ -93,6 +123,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                 })
                 .OrderBy(nation => nation.Label)
                 .ToList();
+
+            // The current users nationality is always included. Force selection here.
+            nationsList.Single(nation => nation.Id == _editorUser.Nationality.Id).Forced = true;
+
+            return nationsList;
         }
     }
 }
