@@ -15,6 +15,11 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
     public class ReleasabilityMembersViewModelBuilder
     {
         /// <summary>
+        /// Database ID of the "North Atlantic Treaty Organisation" community.
+        /// </summary>
+        private const int NatoCommunityId = 1;
+
+        /// <summary>
         /// Service to use for <see cref="Community"/> entities.
         /// </summary>
         private readonly CommunityService _communityService;
@@ -37,9 +42,12 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
 
         public ReleasabilityMembersViewModel Build()
         {
+            var communities = GetCommunitiesList();
+            communities.Single(c => c.Id == NatoCommunityId).Forced = true;
+
             return new ReleasabilityMembersViewModel
             {
-                CommunitiesList = GetCommunitiesList(),
+                CommunitiesList = communities,
                 NationsList = GetNationsList()
             };
         }
