@@ -76,6 +76,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                 {
                     Id = nation.Id,
                     Label = nation.Name,
+
+                    // Get IDs of active communities the nation is associated with.
+                    // Used to determine if a nation is implicitly included via a community.
                     LinkedIds = nation.Communities.Where(community => community.Archived == false).Select(community => community.Id)
                 })
                 .OrderBy(nation => nation.Label)
