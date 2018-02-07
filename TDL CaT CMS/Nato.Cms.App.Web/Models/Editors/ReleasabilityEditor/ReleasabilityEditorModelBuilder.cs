@@ -99,6 +99,8 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         {
             Validate();
 
+            ConfigureReleasabilityMembersViewModelBuilder();
+
             // If an existing model has not been set, create a new one and build against it.
             if (_modelBuilding == null)
             {
@@ -125,6 +127,17 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             {
                 throw new BuilderException($"{nameof(SetEditorUser)} not called or set to null.", nameof(SetEditorUser));
             }
+        }
+
+        /// <summary>
+        /// Configures the builder used to populate <see cref="ReleasabilityEditorModel.OriginatorsChoiceMembers"/>.
+        /// </summary>
+        private void ConfigureReleasabilityMembersViewModelBuilder()
+        {
+            _releasabilityMembersViewModelBuilder
+                .SetEditorUser(_editorUser)
+                .SetExistingModel(_modelBuilding?.OriginatorsChoiceMembers)
+                .SetExistingReleasability(_selectedReleasability);
         }
 
         /// <summary>
