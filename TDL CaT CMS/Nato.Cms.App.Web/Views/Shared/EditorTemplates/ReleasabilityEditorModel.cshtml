@@ -1,0 +1,11 @@
+﻿@model Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor.ReleasabilityEditorModel
+
+<div class="form-group">
+    @Html.LabelFor(model => model.ReleasabilityId)
+    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, new { @class = "form-control" })
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.OriginatorsChoiceMembers)
+    @Html.EditorFor(model => model.OriginatorsChoiceMembers)
+</div>
