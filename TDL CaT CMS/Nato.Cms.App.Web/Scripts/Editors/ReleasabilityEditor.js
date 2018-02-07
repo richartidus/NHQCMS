@@ -2,9 +2,6 @@
 function ReleasabilityEditor(editor) {
     /// <summary>Functions needed for the Releasability editors.</summary>
 
-    /// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
-    var _self = this;
-
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
     var _editor = editor;
 
