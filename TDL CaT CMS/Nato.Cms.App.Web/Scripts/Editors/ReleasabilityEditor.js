@@ -15,16 +15,16 @@ function ReleasabilityEditor(editor) {
     this.setInitialValues = function () {
         /// <summary>Shows / hides Originators Choice options depending on initial editor values.</summary>
 
-        this.onReleasabilityChange();
+        this.updateOriginatorsChoiceVisibility();
     }
 
     this.addEventHandlers = function () {
         /// <summary>Attaches event handlers to the editor.</summary>
 
-        $(_editor).find('.releasability-dropdown').change(this.onReleasabilityChange);
+        $(_editor).find('.releasability-dropdown').change(this.updateOriginatorsChoiceVisibility);
     }
 
-    this.onReleasabilityChange = function () {
+    this.updateOriginatorsChoiceVisibility = function () {
         /// <summary>Shows/hides relevant nations when a community is selected/unselected.</summary>
 
         var originatorsChoiceSelected = $(_editor).find('.releasability-dropdown').val() === '-1';
