@@ -5,7 +5,10 @@
     @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, new { @class = "form-control" })
 </div>
 
-<div class="form-group">
-    @Html.LabelFor(model => model.OriginatorsChoiceMembers)
-    @Html.EditorFor(model => model.OriginatorsChoiceMembers)
+<div class="form-group hide">
+    @Html.LabelFor(model => model.OriginatorsChoiceMembers, new { @class = "control-label" })
+    <div>
+        @Html.EditorFor(model => model.OriginatorsChoiceMembers)
+        @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
+    </div>
 </div>
