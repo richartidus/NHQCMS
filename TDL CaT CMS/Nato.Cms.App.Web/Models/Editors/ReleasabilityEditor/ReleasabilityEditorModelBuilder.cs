@@ -107,6 +107,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                 _modelBuilding = new ReleasabilityEditorModel();
             }
 
+            // Load data from DB.
             LoadSelectableReleasabilities();
             LoadSelectedReleasabilityFromModel();
 
