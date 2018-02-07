@@ -605,6 +605,7 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />

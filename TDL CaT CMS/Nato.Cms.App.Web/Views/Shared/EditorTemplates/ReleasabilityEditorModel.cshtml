@@ -1,14 +1,26 @@
 ﻿@model Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor.ReleasabilityEditorModel
+@{
+    // Unique ID for use in view and JS; used to identify the editor instance.
+    var editorHtmlId = $"{Html.IdForModel()}-editor";
+}
 
-<div class="form-group">
-    @Html.LabelFor(model => model.ReleasabilityId)
-    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-</div>
+<div id="@editorHtmlId">
+    <div class="form-group">
+        @Html.LabelFor(model => model.ReleasabilityId)
+        @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
+    </div>
 
-<div class="form-group hide">
-    @Html.LabelFor(model => model.OriginatorsChoiceMembers, new { @class = "control-label" })
-    <div>
-        @Html.EditorFor(model => model.OriginatorsChoiceMembers)
-        @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
+    <div class="originators-choice-container form-group hide">
+        @Html.LabelFor(model => model.OriginatorsChoiceMembers, new { @class = "control-label" })
+        <div>
+            @Html.EditorFor(model => model.OriginatorsChoiceMembers)
+            @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
+        </div>
     </div>
 </div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        ReleasabilityEditor.initialise($("#@editorHtmlId"));
+    });
+</script>
