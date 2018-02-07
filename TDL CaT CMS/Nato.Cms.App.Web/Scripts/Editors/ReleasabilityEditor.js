@@ -16,7 +16,9 @@ function ReleasabilityEditor(editor) {
     }
 
     this.setInitialValues = function () {
-        /// <summary>Hides nations that are selected via a community on editor load.</summary>
+        /// <summary>Shows / hides Originators Choice options depending on initial editor values.</summary>
+
+        this.onReleasabilityChange();
     }
 
     this.addEventHandlers = function () {
@@ -28,7 +30,7 @@ function ReleasabilityEditor(editor) {
     this.onReleasabilityChange = function () {
         /// <summary>Shows/hides relevant nations when a community is selected/unselected.</summary>
 
-        var originatorsChoiceSelected = this.value === '-1';
+        var originatorsChoiceSelected = $(_editor).find('.releasability-dropdown').val() === '-1';
 
         if (originatorsChoiceSelected) {
             $('.originators-choice-container').removeClass('hide');
