@@ -148,8 +148,8 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// </summary>
         private void LoadSelectedReleasabilityFromModel()
         {
-            // Only load from model if a selected releasability has not been specified and there is a selected releasability to load.
-            if (_selectedReleasability == null && _modelBuilding.ReleasabilityId.HasValue)
+            // Only load from model if a releasability has been specified in the model.
+            if (_modelBuilding.ReleasabilityId.HasValue)
             {
                 // Only try to load the releasability if it exists and the user is allowed to select it.
                 if (_selectableReleasabilities.ContainsKey(_modelBuilding.ReleasabilityId.Value))
