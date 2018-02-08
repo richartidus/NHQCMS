@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Common.Exceptions;
+﻿using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
@@ -14,8 +15,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="user">User that is creating the view model.</param>
-        public UpdatePaperDetailsViewModelBuilder(UnitOfWork unitOfWork, User user)
-            : base(unitOfWork, user)
+        public UpdatePaperDetailsViewModelBuilder(UnitOfWork unitOfWork, User user, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, user, releasabilityEditorModelBuilder)
         {
         }
 

@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -7,6 +8,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -26,6 +28,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IDocumentRevisionService _documentRevisionService;
 
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
         /// <summary>
         /// Helper for handling the selecting of a <see cref="Releasability"/>.
         /// </summary>
@@ -40,10 +44,12 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentUpdateController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
@@ -56,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup("id", ResolverIdSource.RevisionId)]
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
-            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser());
+            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
             var document = UnitOfWork.GetRepository<Document>().Get(id);
             var viewDto = viewDtoFactory.GetViewForDocument(document);
 
@@ -73,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
+            var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
             var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), model);
             Response.StatusCode = 400;
@@ -115,7 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
+            var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
             var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), model);
             Response.StatusCode = 400;
@@ -157,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser());
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), model);
             Response.StatusCode = 400;

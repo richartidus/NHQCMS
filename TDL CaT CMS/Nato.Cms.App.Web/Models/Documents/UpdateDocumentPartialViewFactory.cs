@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -39,12 +40,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private readonly User _currentUser;
 
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDocumentPartialViewFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interactions with the database.</param>
         /// <param name="currentUser">Current user that is retrieving the view.</param>
-        public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser)
+        public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             if (unitOfWork == null)
             {
@@ -58,6 +61,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
         /// <summary>
@@ -132,7 +136,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
         private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
         {
-            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder);
             var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
             return new ViewDto(ChangeProposalUpdateViewName, viewModel);
@@ -145,7 +149,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial View result for a <see cref="Paper"/>.</returns>
         private ViewDto GetPaperPartialView(Paper paper)
         {
-            var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder);
             var viewModel = builder.WithPaper(paper).Build();
 
             return new ViewDto(PaperUpdateViewName, viewModel);
@@ -158,7 +162,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial view result for a <see cref="GeneralDocument"/>.</returns>
         private ViewDto GetGeneralDocumentView(GeneralDocument document)
         {
-            var builder = new UpdateGeneralDocumentDetailsViewModelBuilder(_unitOfWork, _currentUser);
+            var builder = new UpdateGeneralDocumentDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder);
             var viewModel = builder.WithGeneralDocument(document).Build();
 
             return new ViewDto(GeneralDocumentViewName, viewModel);
