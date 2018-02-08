@@ -1,7 +1,7 @@
 ﻿@model  IEnumerable<Nato.Cms.App.Web.Models.GroupViewModel>
 
 @{
-    ViewBag.Title = "Activate Group";
+    ViewBag.Title = "Activate Other Groups";
 }
 
 @section Styles{
@@ -19,7 +19,7 @@
 {
     @Html.AntiForgeryToken()
     <input type="hidden" name="id" id="selectedGroup" />
-    
+
     <table class="table sortable-table table-middle table-hover">
         <thead>
             <tr>
