@@ -24,6 +24,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// </summary>
         private readonly User _currentUser;
 
+        /// <summary>
+        /// Builder to create <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
@@ -31,6 +34,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         public BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder(UnitOfWork unitOfWork, User currentUser, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             if (unitOfWork == null)

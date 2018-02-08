@@ -28,6 +28,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IDocumentRevisionService _documentRevisionService;
 
+        /// <summary>
+        /// Builder to create <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
@@ -41,6 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         public DocumentUpdateController(
             ILogger logger,
             UnitOfWork unitOfWork,

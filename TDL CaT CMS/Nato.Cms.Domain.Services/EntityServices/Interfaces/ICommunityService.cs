@@ -2,6 +2,9 @@
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
 {
+    /// <summary>
+    /// Interface for services that interact with <see cref="Community"/> entities.
+    /// </summary>
     public interface ICommunityService : IBaseDbEntityService<Community>
     {
     }

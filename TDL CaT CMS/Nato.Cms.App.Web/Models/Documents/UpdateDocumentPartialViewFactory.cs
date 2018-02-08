@@ -40,6 +40,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private readonly User _currentUser;
 
+        /// <summary>
+        /// Builder to create <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
@@ -47,6 +50,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interactions with the database.</param>
         /// <param name="currentUser">Current user that is retrieving the view.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             if (unitOfWork == null)
