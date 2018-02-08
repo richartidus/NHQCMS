@@ -22,7 +22,6 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <summary>
         /// Gets or sets the selected communities / nations for Originators Choice (if selected as a releasability).
         /// </summary>
-        [DisplayName("Originators Choice")]
         public ReleasabilityMembersViewModel OriginatorsChoiceMembers { get; set; }
 
         /// <summary>
