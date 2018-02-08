@@ -232,7 +232,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityToReinstate = _releasabilityService.Get(viewModel.Id, true);
            _releasabilityService.Archive(releasabilityToReinstate, false);
 
-            return RedirectToAction("Archived");
+            return RedirectToAction(nameof(Archived));
         }
     }
 }
