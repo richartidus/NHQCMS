@@ -11,11 +11,8 @@
     </div>
 
     <div class="originators-choice-container form-group hide">
-        @Html.LabelFor(model => model.OriginatorsChoiceMembers, new { @class = "control-label" })
-        <div>
-            @Html.EditorFor(model => model.OriginatorsChoiceMembers)
-            @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
-        </div>
+        @Html.EditorFor(model => model.OriginatorsChoiceMembers)
+        @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
     </div>
 </div>
 
