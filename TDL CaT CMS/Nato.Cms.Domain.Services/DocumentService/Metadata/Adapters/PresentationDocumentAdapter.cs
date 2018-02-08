@@ -20,6 +20,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Gets a value indicating whether the adapter modifies the stream.
+        /// </summary>
+        public bool ModifiesStream => true;
+
+        /// <summary>
         /// Sets the Title metadata.
         /// </summary>
         /// <param name="title">New value for the metadata.</param>

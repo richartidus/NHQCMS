@@ -221,10 +221,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
                 var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
-                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                var metadataAdapter = adapterFactory.GetAdapter();
+                var metadataSyncFactory = new MetadataSyncFactory(revision, metadataAdapter);
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync(prioritizeCms);
-                sharePointFile.SaveBinary(revisionStream);
+
+                if (metadataAdapter.ModifiesStream)
+                {
+                    sharePointFile.SaveBinary(revisionStream);
+                }
             }
             catch (MetadataSyncException)
             {
