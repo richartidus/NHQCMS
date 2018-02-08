@@ -5,6 +5,7 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
@@ -22,12 +23,12 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// <summary>
         /// Service to use for <see cref="Community"/> entities.
         /// </summary>
-        private readonly CommunityService _communityService;
+        private readonly ICommunityService _communityService;
 
         /// <summary>
         /// Service to use for <see cref="Nation"/> entities.
         /// </summary>
-        private readonly NationService _nationService;
+        private readonly INationService _nationService;
 
         /// <summary>
         /// <see cref="User"/> that will be using the editor.
@@ -59,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// </summary>
         /// <param name="communityService">Service to use for <see cref="Community"/> entities.</param>
         /// <param name="nationService">Service to use for <see cref="Nation"/> entities.</param>
-        public ReleasabilityMembersViewModelBuilder(CommunityService communityService, NationService nationService)
+        public ReleasabilityMembersViewModelBuilder(ICommunityService communityService, INationService nationService)
         {
             _communityService = communityService ?? throw new ArgumentNullException(nameof(communityService));
             _nationService = nationService ?? throw new ArgumentNullException(nameof(nationService));

@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
 {
@@ -18,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <summary>
         /// Service to interact with <see cref="Releasability"/> entities.
         /// </summary>
-        private readonly ReleasabilityService _releasabilityService;
+        private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
         /// Service to interact with <see cref="ReleasabilityMembersViewModelBuilder"/> entities.
@@ -51,7 +52,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <param name="releasabilityService">Service to interact with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityMembersViewModelBuilder">Builder for <see cref="ReleasabilityMembersViewModelBuilder"/>.</param>
         public ReleasabilityEditorModelBuilder(
-            ReleasabilityService releasabilityService,
+            IReleasabilityService releasabilityService,
             ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
         {
             _releasabilityService = releasabilityService ?? throw new ArgumentNullException(nameof(releasabilityService));

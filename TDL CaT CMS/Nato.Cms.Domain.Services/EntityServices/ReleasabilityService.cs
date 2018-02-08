@@ -3,13 +3,14 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for interaction with <see cref="Releasability"/> entities.
     /// </summary>
-    public class ReleasabilityService : BaseDbEntityService<Releasability>
+    public class ReleasabilityService : BaseDbEntityService<Releasability>, IReleasabilityService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityService"/> class.
