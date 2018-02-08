@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
@@ -14,11 +12,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     /// </summary>
     public abstract class BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
     {
-        /// <summary>
-        /// Helper for constructing a <see cref="ReleasabilityMembersViewModel"/> model.
-        /// </summary>
-        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
-
         /// <summary>
         /// The current user.
         /// </summary>
@@ -50,8 +43,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             _currentUser = currentUser;
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
             UnitOfWork = unitOfWork;
-            ReleasabilityHelper = new ReleasabilityHelper(currentUser, unitOfWork.GetRepository<Releasability>());
-            _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
         /// <summary>
@@ -68,11 +59,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// Gets or sets the view model that is currently being built.
         /// </summary>
         protected BaseUpdateCapabilityTeamDocumentViewModel BaseViewModel { get; set; }
-
-        /// <summary>
-        /// Gets the helper for interacting with <see cref="Releasabilities"/>.
-        /// </summary>
-        protected ReleasabilityHelper ReleasabilityHelper { get; private set; }
 
         /// <summary>
         /// Append properties to an existing view model.
@@ -107,26 +93,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
                 "Id",
                 "Name");
             return classificationsList;
-        }
-
-        /// <summary>
-        /// Retrieve the Id of the <see cref="Releasability"/> for the <see cref="CapabilityTeamDocument"/>.
-        /// </summary>
-        /// <returns>Id of the <see cref="Releasability"/> for the <see cref="CapabilityTeamDocument"/>.</returns>
-        /// <remarks>
-        /// If the previously selected <see cref="Releasability"/> was an Originators Choice, the ID returned is
-        /// set to the original Originators Choice selection.
-        /// </remarks>
-        protected int GetReleasabilityId()
-        {
-            var releasabiiltyId = BaseDocument.Releasability.Id;
-
-            if (BaseDocument.Releasability.OriginatorsChoice)
-            {
-                releasabiiltyId = ReleasabilityHelper.OriginatorsChoiceId;
-            }
-
-            return releasabiiltyId;
         }
     }
 }
