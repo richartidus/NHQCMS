@@ -25,7 +25,7 @@ function ReleasabilityEditor(editor) {
     }
 
     this.updateOriginatorsChoiceVisibility = function () {
-        /// <summary>Shows/hides relevant nations when a community is selected/unselected.</summary>
+        /// <summary>Shows/hides Originators Choice options depending on selected Releasability.</summary>
 
         var originatorsChoiceSelected = $(_editor).find('.releasability-dropdown').val() === '-1';
         inputHelpers.changeFormGroupVisibility($(_editor).find('.releasability-members-editor'), originatorsChoiceSelected);
