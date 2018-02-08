@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var releasabilities = _releasabilityService
                 .GetSelectableReleasabilities()
+                .ToList()
                 .Select(
                     releasability => _releasabilityViewModelBuilder
                         .WithDomainModel(releasability)
