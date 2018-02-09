@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -6,8 +7,7 @@ using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with <see cref="Releasability"/> entities.
         /// </summary>
-        private readonly ReleasabilityService _releasabilityService;
+        private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
         /// Builder for constructing <see cref="ReleasabilityViewModel"/>s.
@@ -38,14 +38,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="releasabilityService">Service for interacting with <see cref="Releasability"/> entities.</param>
+        /// <param name="releasabilityViewModelBuilder">Builder for constructing <see cref="ReleasabilityViewModel"/>s.</param>
+        /// <param name="releasabilityDomainModelBuilder">Builder for constructing <see cref="Releasability"/> models.</param>
         public ReleasabilityController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IReleasabilityService releasabilityService,
+            ReleasabilityViewModelBuilder releasabilityViewModelBuilder,
+            ReleasabilityDomainModelBuilder releasabilityDomainModelBuilder)
             : base(logger, unitOfWork)
         {
-            _releasabilityService = new ReleasabilityService(unitOfWork);
-            _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(unitOfWork);
-            _releasabilityDomainModelBuilder = new ReleasabilityDomainModelBuilder(unitOfWork);
+            _releasabilityService = releasabilityService ?? throw new ArgumentNullException(nameof(releasabilityService));
+            _releasabilityViewModelBuilder = releasabilityViewModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityViewModelBuilder));
+            _releasabilityDomainModelBuilder = releasabilityDomainModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityDomainModelBuilder));
         }
 
         /// <summary>

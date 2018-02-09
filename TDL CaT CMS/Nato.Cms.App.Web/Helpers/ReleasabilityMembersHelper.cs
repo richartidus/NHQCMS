@@ -69,27 +69,6 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Populates the <see cref="ReleasabilityMembersViewModel.CommunitiesList"/> and <see cref="GetNationsList"/>
-        /// from an existing <see cref="Releasability"/>.
-        /// </summary>
-        /// <param name="releasability">Releasability to construct view model from.</param>
-        /// <param name="forcedCommunity">The community to force, if any.</param>
-        /// <param name="forcedNation">The nation to force, if any.</param>
-        /// <returns>View model with properties filled.</returns>
-        public ReleasabilityMembersViewModel PopulateCommunityNations(
-            Releasability releasability,
-            Community forcedCommunity = null,
-            Nation forcedNation = null)
-        {
-            var viewModel = PopulateCommunityNations(new ReleasabilityMembersViewModel(), forcedCommunity, forcedNation);
-
-            AddReleasabilityCommunitiesToViewModel(releasability, viewModel.CommunitiesList);
-            AddReleasabilityNationsToViewModel(releasability, viewModel.NationsList);
-
-            return viewModel;
-        }
-
-        /// <summary>
         /// Converts a ReleasabilityMembersViewModel to an originators choice Releasability.
         /// </summary>
         /// <param name="viewModel">The members to convert to a generated originators choice releasability.</param>
@@ -209,38 +188,6 @@ namespace Nato.Cms.App.Web.Helpers
             return CheckableListTableHelpers.EntitiesToCheckableList(
                 communities,
                 community => community.Name);
-        }
-
-        /// <summary>
-        /// Add the <see cref="Community"/> entities from a <see cref="Releasability"/> to the provided view model.
-        /// </summary>
-        /// <param name="releasability">Releasability to retrieve <see cref="Community"/> entities from.</param>
-        /// <param name="communitiesViewModel">View model to modify.</param>
-        private void AddReleasabilityCommunitiesToViewModel(Releasability releasability, List<CheckableListTableViewModel> communitiesViewModel)
-        {
-            foreach (var viewModel in communitiesViewModel)
-            {
-                if (releasability.Communities.Any(community => community.Id == viewModel.Id))
-                {
-                    viewModel.Checked = true;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Add the <see cref="Nation"/> entities from a <see cref="Releasability"/> to the provided view model.
-        /// </summary>
-        /// <param name="releasability">Releasability to retrieve <see cref="Nation"/> entities from.</param>
-        /// <param name="nationsViewModel">View model to modify.</param>
-        private void AddReleasabilityNationsToViewModel(Releasability releasability, List<LinkedCheckableListTableViewModel> nationsViewModel)
-        {
-            foreach (var viewModel in nationsViewModel)
-            {
-                if (releasability.Nations.Any(nation => nation.Id == viewModel.Id))
-                {
-                    viewModel.Checked = true;
-                }
-            }
         }
 
         /// <summary>

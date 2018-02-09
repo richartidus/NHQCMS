@@ -4,9 +4,7 @@ using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
 {
@@ -71,6 +69,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// </summary>
         /// <param name="editorUser"><see cref="User"/> that will be using the editor.</param>
         /// <returns>Updated builder.</returns>
+        /// <remarks>Optional if <see cref="SetForceEditorUsersNationality"/> is false.</remarks>
         public ReleasabilityMembersViewModelBuilder SetEditorUser(User editorUser)
         {
             _editorUser = editorUser;
@@ -147,9 +146,12 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
         /// </summary>
         private void Validate()
         {
-            if (_editorUser == null)
+            if (_forceEditorUsersNationality && _editorUser == null)
             {
-                throw new BuilderException($"{nameof(SetEditorUser)} not called or set to null.", nameof(SetEditorUser));
+                throw new BuilderException(
+                    $"{nameof(SetEditorUser)} not called or set to null. " +
+                    $"{nameof(SetEditorUser)} is required when {nameof(SetForceEditorUsersNationality)} is true.",
+                    nameof(SetEditorUser));
             }
         }
 
