@@ -114,8 +114,8 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             LoadSelectedReleasabilityFromModel();
 
             // Set properties on model.
+            SetReleasabilityId();
             _modelBuilding.Releasabilities = GetReleasabilitiesSelectList();
-            _modelBuilding.ReleasabilityId = _selectedReleasability?.Id;
             _modelBuilding.OriginatorsChoiceMembers = _releasabilityMembersViewModelBuilder.Build();
 
             return _modelBuilding;
@@ -211,6 +211,21 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
                     releasability.Communities.Any(community => community.Nations.Any(communityNation => communityNation.Id == _editorUser.Nationality.Id)))
                 .Select(releasability => new { releasability.Id, releasability.Name }) // Select to only load required columns from DB.
                 .ToDictionary(releasability => releasability.Id, releasability => releasability.Name);
+        }
+
+        /// <summary>
+        /// Sets the <see cref="ReleasabilityEditorModel.ReleasabilityId"/> on the model.
+        /// </summary>
+        private void SetReleasabilityId()
+        {
+            if (_selectedReleasability != null && _selectedReleasability.OriginatorsChoice)
+            {
+                _modelBuilding.ReleasabilityId = ReleasabilityHelper.OriginatorsChoiceId;
+            }
+            else
+            {
+                _modelBuilding.ReleasabilityId = _selectedReleasability?.Id;
+            }
         }
     }
 }
