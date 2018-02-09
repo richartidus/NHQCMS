@@ -15,6 +15,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="user">User that is creating the view model.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         public UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork unitOfWork, User user, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(unitOfWork, user, releasabilityEditorModelBuilder)
         {
