@@ -127,13 +127,13 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
             };
 
             // Select initial options depending on existing data.
-            if (_existingReleasability != null)
-            {
-                SetExistingReleasabilitySelections();
-            }
-            else if (_existingModel != null)
+            if (_existingModel != null)
             {
                 SetExistingModelSelections();
+            }
+            else if (_existingReleasability != null)
+            {
+                SetExistingReleasabilitySelections();
             }
 
             // Force required options to be selected.

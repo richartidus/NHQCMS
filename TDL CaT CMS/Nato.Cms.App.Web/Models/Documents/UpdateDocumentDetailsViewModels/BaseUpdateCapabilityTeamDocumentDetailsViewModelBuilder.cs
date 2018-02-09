@@ -78,6 +78,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             viewModel.Classifications = GetClassificationsSelectList();
             viewModel.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(_currentUser)
+                .SetModelBuilding(viewModel.Releasability)
                 .SetSelectedReleasability(BaseDocument.Releasability)
                 .Build();
         }
