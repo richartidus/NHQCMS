@@ -2,11 +2,11 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
@@ -40,11 +40,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public ReleasabilityController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
             : base(logger, unitOfWork)
         {
             _releasabilityService = new ReleasabilityService(unitOfWork);
-            _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(unitOfWork);
+            _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(releasabilityMembersViewModelBuilder);
             _releasabilityDomainModelBuilder = new ReleasabilityDomainModelBuilder(unitOfWork);
         }
 
