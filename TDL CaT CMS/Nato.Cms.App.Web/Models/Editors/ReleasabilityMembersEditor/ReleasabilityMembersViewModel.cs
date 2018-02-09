@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Nato.Cms.App.Web.Models.Releasabilities
+namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
 {
     /// <summary>
     /// View model used to represent the members (communities/nations) of a releasability.
@@ -17,13 +17,21 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         }
 
         /// <summary>
-        /// List of communities. This is not stored in the actual model.
+        /// Gets or sets the list of communities.
         /// </summary>
+        /// <remarks>
+        /// <see cref="List{T}"/> instead of <see cref="IEnumerable{T}"/> so contents of list
+        /// can be edited (e.g. marking checked / forced items).
+        /// </remarks>
         public List<CheckableListTableViewModel> CommunitiesList { get; set; }
 
         /// <summary>
-        /// List of nations. This is not stored in the actual model.
+        /// Gets or sets the list of nations.
         /// </summary>
+        /// <remarks>
+        /// <see cref="List{T}"/> instead of <see cref="IEnumerable{T}"/> so contents of list
+        /// can be edited (e.g. marking checked / forced items).
+        /// </remarks>
         public List<LinkedCheckableListTableViewModel> NationsList { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Releasabilities

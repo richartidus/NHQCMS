@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for the interaction with a <see cref="CommunityService"/> entity.
     /// </summary>
-    public class CommunityService : BaseDbEntityService<Community>
+    public class CommunityService : BaseDbEntityService<Community>, ICommunityService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="CommunityService"/> class.

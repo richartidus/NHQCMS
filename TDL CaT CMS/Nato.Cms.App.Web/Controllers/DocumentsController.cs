@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
@@ -30,7 +31,6 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
-using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -1130,8 +1130,6 @@ namespace Nato.Cms.App.Web.Controllers
                         GetCurrentUser().Nationality)
             };
 
-            releasabilityViewModel.OriginatorsChoiceReleasability =
-                GetRepository<Releasability>().GetOriginatorsChoice();
             releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
             releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
 
@@ -1205,8 +1203,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityRepository = GetRepository<Releasability>();
             var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
 
-            bool userPickedOriginatorsChoice =
-                selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
+            bool userPickedOriginatorsChoice = selectedReleasability.Id == ReleasabilityHelper.OriginatorsChoiceId;
 
             if (userPickedOriginatorsChoice)
             {

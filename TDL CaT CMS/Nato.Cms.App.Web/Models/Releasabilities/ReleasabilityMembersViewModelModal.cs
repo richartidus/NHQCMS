@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.App.Web.Models.Releasabilities
+﻿using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
+
+namespace Nato.Cms.App.Web.Models.Releasabilities
 {
     /// <summary>
     /// View modal used when a ReleasabilityMembersViewModel editor is displayed in a modal.

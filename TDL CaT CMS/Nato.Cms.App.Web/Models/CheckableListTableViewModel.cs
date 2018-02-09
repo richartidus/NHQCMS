@@ -1,8 +1,11 @@
-﻿namespace Nato.Cms.App.Web.Models
+﻿using System.Web.Mvc;
+
+namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// Represents a checkable item in a CheckableListTable EditorFor view
     /// </summary>
+    [Bind(Include="Id,Checked")]
     public class CheckableListTableViewModel
     {
         /// <summary>

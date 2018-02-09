@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewMcmDocumentViewModel
+﻿@using Nato.Cms.App.Web.Helpers
+@model Nato.Cms.App.Web.Models.NewDocument.NewMcmDocumentViewModel
 
 <div id="createDocument">
     @using (Ajax.BeginForm(
@@ -178,7 +179,7 @@
     function onReleasabilityChange() {
         /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
+        var ORIGINATORS_CHOICE_ID = @ReleasabilityHelper.OriginatorsChoiceId;
 
         var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 

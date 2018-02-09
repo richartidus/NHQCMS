@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments.UpdateGeneralDocumentDetailsViewModel
+﻿@using Nato.Cms.App.Web.Helpers
+@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments.UpdateGeneralDocumentDetailsViewModel
 @{
     // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event binding.
     const string formId = "updateGeneralDocumentDetailsForm";
@@ -35,9 +36,6 @@
 
     @Scripts.Render("~/bundles/jqueryval")
     <script>
-        /// <field name="releasabilityInput" type="String">Id for the Releasability input.</field>
-        var releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-
         $(function () {
             /// <summary>Initialises the jQuery UI date picker on all elements with the class 'datepicker'.</summary>
 
@@ -45,25 +43,7 @@
 
             // Disables client-side validation because our jquery.validate.js only supports US date formats.
             $(".datepicker").rules("remove", "date");
-
-            $(releasabilityInput).change(onReleasabilityChange);
-            onReleasabilityChange();
         });
-
-        function onReleasabilityChange() {
-            /// <summary>When the Releasability input field is changed, show the Originators Choice editor if required.</summary>
-
-            var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
-
-            var selectedReleasabilityId = inputHelpers.getValueAsInt(releasabilityInput);
-
-            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-                inputHelpers.changeFormGroupVisibility($("#@Html.IdFor(model => model.OriginatorsChoice.Members)"), true);
-            }
-            else{
-                inputHelpers.changeFormGroupVisibility($("#@Html.IdFor(model => model.OriginatorsChoice.Members)"), false);
-            }
-        }
 
         function onbeginFormAjax() {
             /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>

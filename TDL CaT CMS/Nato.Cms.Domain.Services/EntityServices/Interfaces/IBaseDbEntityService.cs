@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
@@ -23,6 +24,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// </summary>
         /// <returns>IEnumerable of entities.</returns>
         IEnumerable<TEntity> Get();
+
+        /// <summary>
+        /// Gets a queryable of all entities.
+        /// </summary>
+        /// <param name="includeArchived">Whether to include archived entities.</param>
+        /// <returns>Queryable of all items in repository.</returns>
+        IQueryable<TEntity> GetAll(bool includeArchived = false);
 
         /// <summary>
         /// Get all entities that are set to archived.

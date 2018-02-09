@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -54,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
                 Cir = true,
                 Ned = DateTime.UtcNow,
                 ClassificationId = 1,
-                ReleasabilityId = 1,
+                Releasability = new ReleasabilityEditorModel { ReleasabilityId = 1 },
                 Title = "Example Change Proposal",
                 ConfigurationItemId = 1,
                 ConfigurationItemEditionId = 1
@@ -134,7 +135,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
                 .Returns(revisions);
 
             var updatedChangeProposal = _unitOfWork.Object.GetRepository<ChangeProposal>().Get(_viewModel.DocumentId);
-            var expectedReleasability = _unitOfWork.Object.GetRepository<Releasability>().Get(_viewModel.ReleasabilityId);
+            var expectedReleasability = _unitOfWork.Object.GetRepository<Releasability>().Get(_viewModel.Releasability.ReleasabilityId.Value);
             var expectedClassification = _unitOfWork.Object.GetRepository<Classification>().Get(_viewModel.ClassificationId);
             var domainModelBuilder = new UpdateChangeProposalDomainModelBuilder(_unitOfWork.Object, _releasabilityHelper);
 
@@ -156,7 +157,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
         [TestMethod]
         public void Build_GivenChangeProposalWithSingleRevisionSameConfigurationItem_AssignsProperties()
         {
-            var expectedReleasability = _unitOfWork.Object.GetRepository<Releasability>().Get(_viewModel.ReleasabilityId);
+            var expectedReleasability = _unitOfWork.Object.GetRepository<Releasability>().Get(_viewModel.Releasability.ReleasabilityId.Value);
             var expectedClassification = _unitOfWork.Object.GetRepository<Classification>().Get(_viewModel.ClassificationId);
             var expectedConfigurationItem = _unitOfWork.Object.GetRepository<ConfigurationItem>().Get(_viewModel.ConfigurationItemId);
             var domainModelBuilder = new UpdateChangeProposalDomainModelBuilder(_unitOfWork.Object, _releasabilityHelper);

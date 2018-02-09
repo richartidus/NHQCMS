@@ -361,6 +361,9 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
+    <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
+    <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
     <Compile Include="Models\GeneralDocumentViewModel.cs" />
     <Compile Include="Models\Documents\GeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
@@ -602,10 +605,12 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
     <Content Include="Views\SharePointExplorer\DiscardCheckOutOnFile.cshtml" />
     <Content Include="Views\ActionItemStatus\_ActionItemAllGroups.cshtml" />
@@ -1134,7 +1139,7 @@
     <Compile Include="Models\SubmissionLog\SubmissionLogDateRevisionsViewModel.cs" />
     <Compile Include="Models\SubmissionLog\SubmissionLogViewModel.cs" />
     <Compile Include="Models\StartCollaborationViewModel.cs" />
-    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
+    <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
     <Compile Include="Models\StopCollaborationViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />

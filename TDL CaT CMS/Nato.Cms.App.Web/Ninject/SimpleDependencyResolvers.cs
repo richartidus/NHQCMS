@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Services.DocumentService.FileStates;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -30,6 +31,9 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IMembershipService>().To<AspMembershipService>();
             Bind<IMissingFileService>().To<MissingFileService>();
             Bind<INotificationService>().To<NotificationService>();
+            Bind<ICommunityService>().To<CommunityService>();
+            Bind<INationService>().To<NationService>();
+            Bind<IReleasabilityService>().To<ReleasabilityService>();
             Bind<IUserService>().To<UserService>();
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
         }

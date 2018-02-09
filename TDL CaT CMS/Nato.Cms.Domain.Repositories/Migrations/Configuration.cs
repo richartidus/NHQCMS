@@ -50,6 +50,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set create permissions on existing document types.
             new UpdateDocumentTypeCreatePermissionSeeder(context).Seed();
+
+            // Remove Originators Choice releasability.
+            new RemoveOriginatorsChoiceReleasability(context).Seed();
         }
     }
 }

@@ -1,10 +1,10 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -36,7 +36,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
-                OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
                 OriginatorsChoice = GetOriginatorsChoiceModal(),
                 GroupId = SourceGroup.Id
             };

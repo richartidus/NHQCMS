@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
 {
@@ -15,21 +13,22 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     public abstract class BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
     {
         /// <summary>
-        /// Helper for constructing a <see cref="ReleasabilityMembersViewModel"/> model.
-        /// </summary>
-        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
-
-        /// <summary>
         /// The current user.
         /// </summary>
         private readonly User _currentUser;
+
+        /// <summary>
+        /// Builder to create <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
-        public BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder(UnitOfWork unitOfWork, User currentUser)
+        /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
+        public BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder(UnitOfWork unitOfWork, User currentUser, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             if (unitOfWork == null)
             {
@@ -42,9 +41,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             }
 
             _currentUser = currentUser;
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
             UnitOfWork = unitOfWork;
-            ReleasabilityHelper = new ReleasabilityHelper(currentUser, unitOfWork.GetRepository<Releasability>());
-            _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
         /// <summary>
@@ -63,11 +61,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         protected BaseUpdateCapabilityTeamDocumentViewModel BaseViewModel { get; set; }
 
         /// <summary>
-        /// Gets the helper for interacting with <see cref="Releasabilities"/>.
-        /// </summary>
-        protected ReleasabilityHelper ReleasabilityHelper { get; private set; }
-
-        /// <summary>
         /// Append properties to an existing view model.
         /// </summary>
         /// <param name="viewModel">View model to append properties to.</param>
@@ -76,17 +69,18 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             if (BaseViewModel == null)
             {
                 viewModel.Title = BaseDocument.Title;
-                viewModel.ReleasabilityId = GetReleasabilityId();
                 viewModel.ClassificationId = BaseDocument.Classification.Id;
             }
 
             viewModel.DocumentId = BaseDocument.Id;
             viewModel.RevisionId = BaseDocument.GetLatestCreatedRevision().Id;
             viewModel.IsFirstRevision = BaseDocument.Revisions.Count == 1;
-            viewModel.Releasabilities = ReleasabilityHelper.GetReleasabilitiesSelectList();
             viewModel.Classifications = GetClassificationsSelectList();
-            viewModel.OriginatorsChoice = GetOriginatorsChoiceModal();
-            viewModel.OriginatorsChoiceReleasability = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
+            viewModel.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(_currentUser)
+                .SetModelBuilding(viewModel.Releasability)
+                .SetSelectedReleasability(BaseDocument.Releasability)
+                .Build();
         }
 
         /// <summary>
@@ -101,41 +95,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
                 "Id",
                 "Name");
             return classificationsList;
-        }
-
-        /// <summary>
-        /// Retrieve the modal for the Originators Choice.
-        /// </summary>
-        /// <returns>Modal for the Originators Choice.</returns>
-        protected ReleasabilityMembersViewModelModal GetOriginatorsChoiceModal()
-        {
-            return new ReleasabilityMembersViewModelModal()
-            {
-                Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    BaseDocument.Releasability,
-                    UnitOfWork.GetRepository<Community>().GetNatoCommunity(),
-                    _currentUser.Nationality)
-            };
-        }
-
-        /// <summary>
-        /// Retrieve the Id of the <see cref="Releasability"/> for the <see cref="CapabilityTeamDocument"/>.
-        /// </summary>
-        /// <returns>Id of the <see cref="Releasability"/> for the <see cref="CapabilityTeamDocument"/>.</returns>
-        /// <remarks>
-        /// If the previously selected <see cref="Releasability"/> was an Originators Choice, the ID returned is
-        /// set to the original Originators Choice selection.
-        /// </remarks>
-        protected int GetReleasabilityId()
-        {
-            var releasabiiltyId = BaseDocument.Releasability.Id;
-
-            if (BaseDocument.Releasability.OriginatorsChoice)
-            {
-                releasabiiltyId = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice().Id;
-            }
-
-            return releasabiiltyId;
         }
     }
 }

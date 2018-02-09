@@ -55,10 +55,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var originatorsChoice = GetRepository<Releasability>().GetOriginatorsChoice();
-            var releasabilities = GetRepository<Releasability>()
-                .GetDisplayableReleasabilities()
-                .Where(releasability => releasability.Id != originatorsChoice.Id)
+            var releasabilities = _releasabilityService
+                .GetSelectableReleasabilities()
+                .ToList()
                 .Select(
                     releasability => _releasabilityViewModelBuilder
                         .WithDomainModel(releasability)
@@ -234,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityToReinstate = _releasabilityService.Get(viewModel.Id, true);
            _releasabilityService.Archive(releasabilityToReinstate, false);
 
-            return RedirectToAction("Archived");
+            return RedirectToAction(nameof(Archived));
         }
     }
 }

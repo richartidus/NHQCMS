@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -166,17 +165,21 @@ namespace Nato.Cms.App.Web.Helpers
         /// </remarks>
         public Releasability DetermineReleasabilityFromViewModel(int releasabilityId, ReleasabilityMembersViewModel members)
         {
-            // Get the provided releasability.
-            var releasability = _releasabilityRepository.Get(releasabilityId);
+            var releasability = default(Releasability);
 
             // Check if the provided releasability was Originators Choice. If it was create and use a generated
             // Originators Choice releasability instead.
-            if (releasability.Id == _releasabilityRepository.GetOriginatorsChoice().Id)
+            if (releasabilityId == ReleasabilityHelper.OriginatorsChoiceId)
             {
                 var generatedOriginatorsChoiceReleasability =
                     ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
                 _releasabilityRepository.Save(generatedOriginatorsChoiceReleasability);
                 releasability = generatedOriginatorsChoiceReleasability;
+            }
+            else
+            {
+                // Get the provided releasability from the DB.
+                releasability = _releasabilityRepository.Get(releasabilityId);
             }
 
             return releasability;

@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -77,11 +76,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Drop down list of Releasabilities.
         /// </summary>
         public SelectList Releasabilities { get; set; }
-
-        /// <summary>
-        /// Originators Choice releasability, used in JS to work out when Originators Choice has been selected.
-        /// </summary>
-        public Releasability OriginatorsChoiceReleasability { get; set; }
 
         /// <summary>
         /// Selected communities/nations for Originators Choice (if selected as a releasability).
