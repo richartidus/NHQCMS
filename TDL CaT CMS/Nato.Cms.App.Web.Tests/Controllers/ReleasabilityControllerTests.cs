@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -38,7 +39,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object);
+                mockContext.Object,
+                ReleasabilityMembersViewModelBuilderMocker.GetMockedBuilder());
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);
@@ -67,7 +69,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object);
+                mockContext.Object,
+                ReleasabilityMembersViewModelBuilderMocker.GetMockedBuilder());
             var view = controller.New() as ViewResult;
 
             Assert.AreEqual("New", view.ViewName);
@@ -121,7 +124,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                ReleasabilityMembersViewModelBuilderMocker.GetMockedBuilder());
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -183,7 +187,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                ReleasabilityMembersViewModelBuilderMocker.GetMockedBuilder());
 
             foreach (var model in testViewModels)
             {
@@ -255,7 +260,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
+                mockFacade.Object,
+                ReleasabilityMembersViewModelBuilderMocker.GetMockedBuilder());
             foreach (var model in testViewModels)
             {
                 controller.New(model);
