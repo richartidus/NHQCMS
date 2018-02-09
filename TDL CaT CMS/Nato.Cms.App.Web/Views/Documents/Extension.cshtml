@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.App.Web.Helpers
-@using Nato.Cms.Domain.Models
+﻿@using Nato.Cms.Domain.Models
 @model  Nato.Cms.App.Web.Models.NewDocument.NewAc322ExtensionViewModel
 
 @{
@@ -37,21 +36,7 @@
         </div>
     </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-1 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ReleasabilityId)
-        </div>
-    </div>
-
-    <div class="form-group hide">
-        @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-1 control-label" })
-        <div class="col-sm-7">
-            @Html.EditorFor(model => model.OriginatorsChoice)
-            @Html.ValidationMessageFor(model => model.OriginatorsChoice)
-        </div>
-    </div>
+    @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
 
     <div class="form-group">
         @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-1 control-label" })
@@ -227,23 +212,6 @@
         });
     }
 
-    function onReleasabilityChange() {
-        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-        var ORIGINATORS_CHOICE_ID = @ReleasabilityHelper.OriginatorsChoiceId;
-
-        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-        var originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-
-        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            inputHelpers.showInput(originatorsChoiceInput, false);
-            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-        } else {
-            inputHelpers.hideInput(originatorsChoiceInput);
-        }
-    }
-
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
         if ($("#@Html.IdFor(model => model.SubType)").val() === "") {
@@ -285,7 +253,6 @@
         DetermineDisplayActionControls();
         SetUpDateTimePicker();
 
-        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
         $("#@Html.IdFor(model => model.SubType)").change(onDocumentDetailsChange);
 
         $("#@Html.IdFor(model => model.ActionType)").change(onActionTypeChange);

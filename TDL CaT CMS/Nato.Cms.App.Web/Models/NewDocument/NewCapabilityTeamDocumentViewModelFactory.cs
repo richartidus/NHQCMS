@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
+﻿using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -16,14 +16,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 
         public override T Build()
         {
-            var documentFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup);
+            var documentFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
             var viewModel = documentFactory.Build();
 
             viewModel.GroupId = SourceGroup.Id;

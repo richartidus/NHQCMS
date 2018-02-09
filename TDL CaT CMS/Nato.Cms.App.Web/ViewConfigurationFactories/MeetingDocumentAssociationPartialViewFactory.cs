@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -52,6 +53,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationPartialViewFactory"/> class.
         /// </summary>
@@ -61,11 +64,13 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
             User currentUser,
-            DocumentOwnerService<DocumentOwner> documentOwnerService)
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _documentOwnerService = documentOwnerService;
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder;
         }
 
         /// <summary>
@@ -108,7 +113,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var paperDocumentType = GetPaperDocumentType(documentType);
             var viewName = GetPaperViewName(documentType);
 
-            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService)
+            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService, _releasabilityEditorModelBuilder)
                 .WithPaperType(paperDocumentType)
                 .Build();
 
@@ -122,7 +127,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>The <see cref="ViewDto"/> for a <see cref="ChangeProposal"/></returns>
         private ViewDto GetChangeProposalView(Group group)
         {
-            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService)
+            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService, _releasabilityEditorModelBuilder)
                 .Build();
 
             return new ViewDto(ChangeProposalPartial, viewDto);

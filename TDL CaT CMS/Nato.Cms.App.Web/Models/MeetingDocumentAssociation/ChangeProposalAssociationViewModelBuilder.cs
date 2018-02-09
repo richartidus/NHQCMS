@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -32,11 +33,11 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="currentUser">The current user that is building the view model.</param>
         /// <param name="group">Group to construct the view model.</param>
         /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
-        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService)
-            : base(unitOfWork, currentUser, group)
+        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, group, releasabilityEditorModelBuilder)
         {
             _documentOwnerService = documentOwnerService;
-            _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(unitOfWork, currentUser, group);
+            _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(unitOfWork, currentUser, group, releasabilityEditorModelBuilder);
         }
 
         /// <summary>
@@ -46,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         public new ChangeProposalMeetingAssociationViewModel Build()
         {
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(UnitOfWork, CurrentUser, SourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<ChangeProposalMeetingAssociationViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
 
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
 

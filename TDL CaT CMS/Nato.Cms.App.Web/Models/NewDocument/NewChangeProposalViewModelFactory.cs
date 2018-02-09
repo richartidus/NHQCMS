@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
@@ -16,8 +17,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
         /// <param name="sourceGroup">The group that the view model is for.</param>
         /// <param name="currentUser">User the view is for.</param>
-        public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 
@@ -28,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public override NewChangeProposalViewModel Build()
         {
             var capabilityTeamViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(UnitOfWork, CurrentUser, SourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
 
             var viewModel = capabilityTeamViewModelFactory.Build();
 

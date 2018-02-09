@@ -1,6 +1,7 @@
-﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
+﻿using System;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -17,11 +18,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
         /// <param name="currentUser">User the view is for.</param>
         /// <param name="sourceGroup">Group the document is being submitted from.</param>
-        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
+        protected NewDocumentViewModelFactoryBase(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             CurrentUser = currentUser;
             UnitOfWork = unitOfWork;
             SourceGroup = sourceGroup;
+            ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
         /// <summary>
@@ -38,6 +44,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Gets the group the document is being submitted from.
         /// </summary>
         protected Group SourceGroup { get; private set; }
+
+        /// <summary>
+        /// Gets the builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        protected ReleasabilityEditorModelBuilder ReleasabilityEditorModelBuilder { get; private set; }
 
         /// <summary>
         /// Gets or sets the view model the factory is currently building.

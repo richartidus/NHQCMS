@@ -651,6 +651,7 @@
     <Content Include="Views\ActionItemStatus\_DeleteActionItemResponseModal.cshtml" />
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisation.cshtml" />
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisationConfirm.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModelModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

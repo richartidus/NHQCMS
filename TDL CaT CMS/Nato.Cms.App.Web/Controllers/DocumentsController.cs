@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
@@ -43,6 +44,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send mail and notifications regarding collaboration
         /// </summary>
         private readonly ICollaborationMailSender _collaborationMailBuilder;
+
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
         /// Service to check the permissions between the current user and a document.
@@ -100,7 +103,8 @@ namespace Nato.Cms.App.Web.Controllers
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            ICollaborationMailSender collaborationMailSender)
+            ICollaborationMailSender collaborationMailSender,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -116,6 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
                 PermissionChecker,
                 documentRevisionService);
             _collaborationMailBuilder = collaborationMailSender;
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder;
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
@@ -479,7 +484,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     document.Group,
                     document,
-                    _imsHeaderLogoService);
+                    _imsHeaderLogoService,
+                    _releasabilityEditorModelBuilder);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
             }
