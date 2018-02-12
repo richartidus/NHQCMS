@@ -65,6 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,

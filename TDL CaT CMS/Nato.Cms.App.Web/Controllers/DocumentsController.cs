@@ -43,6 +43,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly ICollaborationMailSender _collaborationMailBuilder;
 
+        /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModelBuilder"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
