@@ -38,16 +38,6 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Gets a SelectList of releasabilities ordered by name.
-        /// </summary>
-        /// <returns>SelectList of releasabilities ordered by name.</returns>
-        public SelectList GetReleasabilitiesSelectList()
-        {
-            var releasabilitiesList = BuildSelectListFromReleasabilities(GetReleasabilitiesChoicesForCurrentUser());
-            return releasabilitiesList;
-        }
-
-        /// <summary>
         /// Generate select list of <see cref="Releasability"/> entities, within a <see cref="SelectList"/>, for the given document.
         /// </summary>
         /// <param name="document">
