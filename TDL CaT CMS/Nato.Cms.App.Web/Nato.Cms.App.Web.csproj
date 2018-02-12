@@ -27,6 +27,7 @@
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -1102,7 +1103,6 @@
     <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
-    <Compile Include="Helpers\ReleasabilityHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
@@ -1891,18 +1891,12 @@
   </Target>
   <Target Name="SetBuildNumber" Condition="'$(VersionSuffix)' != ''">
     <!-- TODO: Remove this target once all legacy csproj files have been converted to the dotnet SDK. -->
-
     <!-- File(s) to set the version number in. All legacy csproj's in the CMS use this shared info file. -->
     <ItemGroup>
       <AssemblyInfoFiles Include="..\SharedAssemblyInfo.cs" />
     </ItemGroup>
-
     <!-- An extra 0 is added to AssemblyVersion because it must have 4 numeric components. AssemblyInformationalVersion contains the full SemVer number. -->
-    <AssemblyInfo
-      AssemblyInfoFiles="@(AssemblyInfoFiles)"
-      AssemblyVersion="$(VersionPrefix).0"
-      UpdateAssemblyInformationalVersion="true"
-      AssemblyInformationalVersion="$(VersionPrefix)-$(VersionSuffix)" />
+    <AssemblyInfo AssemblyInfoFiles="@(AssemblyInfoFiles)" AssemblyVersion="$(VersionPrefix).0" UpdateAssemblyInformationalVersion="true" AssemblyInformationalVersion="$(VersionPrefix)-$(VersionSuffix)" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets. -->
