@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -37,6 +38,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(Releasability releasability, Dictionary<string, string> modelErrors)
         {
+            // Originators choice is treated as a special releasability by the system and should not be used.
+            if (string.Equals(releasability.Name, "Originators Choice", StringComparison.OrdinalIgnoreCase))
+            {
+                modelErrors.Add(nameof(releasability.Name), $"The {nameof(releasability.Name)} 'Originators Choice' cannot be used.");
+            }
+
             if (NameExists(releasability))
             {
                 modelErrors.Add(nameof(releasability.Name), $"The {nameof(releasability.Name)} '{releasability.Name}' already exists.");
