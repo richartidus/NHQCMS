@@ -37,6 +37,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         private readonly Group _group;
 
+        /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
@@ -46,6 +49,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="currentUser">The user creating a new document.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="group">Group document is being generated from.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
             User currentUser,
