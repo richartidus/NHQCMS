@@ -64,6 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="documentOwnerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
