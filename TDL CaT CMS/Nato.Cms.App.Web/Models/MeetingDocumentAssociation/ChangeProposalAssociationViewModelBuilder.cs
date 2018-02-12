@@ -28,7 +28,13 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="currentUser">The current user that is building the view model.</param>
         /// <param name="group">Group to construct the view model.</param>
         /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
-        public ChangeProposalAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public ChangeProposalAssociationViewModelBuilder(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group group,
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(unitOfWork, currentUser, group, releasabilityEditorModelBuilder)
         {
             _documentOwnerService = documentOwnerService;
