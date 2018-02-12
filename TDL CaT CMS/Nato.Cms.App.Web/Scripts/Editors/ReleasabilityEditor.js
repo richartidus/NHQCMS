@@ -33,7 +33,12 @@ function ReleasabilityEditor(editor, modalEditor) {
         var originatorsChoiceSelected = $(_editor).find('.releasability-dropdown').val() === '-1';
 
         if (_modalEditor) {
-            inputHelpers.changeFormGroupVisibility($(_editor).find('.members-modal-trigger'), originatorsChoiceSelected);
+            var container = $(_editor).find('.members-modal-trigger').parent();
+            if (originatorsChoiceSelected) {
+                container.removeClass('hide');
+            } else {
+                container.addClass('hide');
+            }
         } else {
             inputHelpers.changeFormGroupVisibility($(_editor).find('.releasability-members-editor'), originatorsChoiceSelected);
         }

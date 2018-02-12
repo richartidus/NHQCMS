@@ -18,7 +18,12 @@
     </div>
 </div>
 
-@Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
+<div class="form-group">
+    @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
+        @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
+    </div>
+</div>
 
 <div class="form-group">
     @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-3 control-label" })

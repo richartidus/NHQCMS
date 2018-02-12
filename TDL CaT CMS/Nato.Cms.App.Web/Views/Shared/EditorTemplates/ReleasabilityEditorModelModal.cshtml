@@ -8,23 +8,18 @@
 }
 
 <div id="@editorHtmlId">
-    <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
-            @Html.ValidationMessageFor(model => model.ReleasabilityId)
-        </div>
+    @* Releasability drop-down. *@
+    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
+    @Html.ValidationMessageFor(model => model.ReleasabilityId)
+
+    @* Originators Choice button. *@
+    @* Hidden by default, will be shown via JS when Originators Choice is selected as the releasability. *@
+    <div class="hide">
+        <button id="@Html.IdForModel()" type="button" class="members-modal-trigger btn btn-default" data-toggle="modal" data-target="#@modalHtmlId">Change Communities/Nations</button>
+        @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
     </div>
 
-    <div class="originators-choice-container form-group hide">
-        <div class="col-sm-offset-3">
-            <div class="col-sm-9">
-                <button id="@Html.IdForModel()" type="button" class="members-modal-trigger btn btn-default" data-toggle="modal" data-target="#@modalHtmlId">Change Communities/Nations</button>
-                @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
-            </div>
-        </div>
-    </div>
-
+    @* Originators Choice modal. *@
     <div id="@modalHtmlId" class="modal modal-body-scroll modal-vcenter">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -47,6 +42,7 @@
 
 <script type="text/javascript">
     $(document).ready(function() {
+        // Once DOM is ready initialise the JS for the editor.
         ReleasabilityEditor.initialise($("#@editorHtmlId"), true);
     });
 </script>
