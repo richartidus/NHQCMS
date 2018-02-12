@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ICollaborationMailSender _collaborationMailBuilder;
 
         /// <summary>
-        /// Builder for <see cref="ReleasabilityEditorModelBuilder"/>.
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
         /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
@@ -95,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -121,10 +122,10 @@ namespace Nato.Cms.App.Web.Controllers
                 PermissionChecker,
                 documentRevisionService);
             _collaborationMailBuilder = collaborationMailSender;
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder;
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
         /// <summary>
