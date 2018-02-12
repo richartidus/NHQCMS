@@ -14,6 +14,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
     public class ReleasabilityService : BaseDbEntityService<Releasability>, IReleasabilityService
     {
         /// <summary>
+        /// ID to use for the Originators Choice releasability option.
+        /// </summary>
+        public const int OriginatorsChoiceId = -1;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>

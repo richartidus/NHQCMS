@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.App.Web.Helpers
+﻿@using Nato.Cms.Domain.Services.EntityServices
 @model Nato.Cms.App.Web.Models.EditorForReleasabilityViewModel
 <div class="form-group">
     @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-md-2 control-label" })
@@ -35,7 +35,7 @@
     function onReleasabilityChange() {
         /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
-        var ORIGINATORS_CHOICE_ID = @ReleasabilityHelper.OriginatorsChoiceId;
+        var ORIGINATORS_CHOICE_ID = @ReleasabilityService.OriginatorsChoiceId;
 
         var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
 

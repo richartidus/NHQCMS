@@ -7,9 +7,5 @@ namespace Nato.Cms.App.Web.Helpers
     /// </summary>
     public class ReleasabilityHelper
     {
-        /// <summary>
-        /// Gets the ID to use for the Originators Choice releasability option.
-        /// </summary>
-        public const int OriginatorsChoiceId = -1;
     }
 }

@@ -184,7 +184,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
             // Add the Originators Choice option to the drop down so custom releasabilities can be chosen.
             releasabilityOptions.Add(new SelectListItem
             {
-                Value = ReleasabilityHelper.OriginatorsChoiceId.ToString(),
+                Value = ReleasabilityService.OriginatorsChoiceId.ToString(),
                 Text = "Originators Choice"
             });
 
@@ -220,7 +220,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         {
             if (_selectedReleasability != null && _selectedReleasability.OriginatorsChoice)
             {
-                _modelBuilding.ReleasabilityId = ReleasabilityHelper.OriginatorsChoiceId;
+                _modelBuilding.ReleasabilityId = ReleasabilityService.OriginatorsChoiceId;
             }
             else
             {

@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -120,7 +121,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             // Check if the provided releasability was Originators Choice. If it was create and use a generated
             // Originators Choice releasability instead.
-            if (releasabilityId == ReleasabilityHelper.OriginatorsChoiceId)
+            if (releasabilityId == ReleasabilityService.OriginatorsChoiceId)
             {
                 var generatedOriginatorsChoiceReleasability =
                     ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
