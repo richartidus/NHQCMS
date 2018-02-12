@@ -23,11 +23,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
-        /// View model factory for constructing a <see cref="PaperMeetingAssociationViewModel"/>.
-        /// </summary>
-        private NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel> _viewModelFactory;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="PaperMeetingAssociationViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -38,7 +33,6 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             : base(unitOfWork, currentUser, group, releasabilityEditorModelBuilder)
         {
             _documentOwnerService = documentOwnerService;
-            _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(unitOfWork, currentUser, group, ReleasabilityEditorModelBuilder);
         }
 
         /// <summary>
