@@ -1888,10 +1888,12 @@
   </Target>
   <Target Name="SetBuildNumber" Condition="'$(VersionSuffix)' != ''">
     <!-- TODO: Remove this target once all legacy csproj files have been converted to the dotnet SDK. -->
+
     <!-- File(s) to set the version number in. All legacy csproj's in the CMS use this shared info file. -->
     <ItemGroup>
       <AssemblyInfoFiles Include="..\SharedAssemblyInfo.cs" />
     </ItemGroup>
+
     <!-- An extra 0 is added to AssemblyVersion because it must have 4 numeric components. AssemblyInformationalVersion contains the full SemVer number. -->
     <AssemblyInfo
       AssemblyInfoFiles="@(AssemblyInfoFiles)"
