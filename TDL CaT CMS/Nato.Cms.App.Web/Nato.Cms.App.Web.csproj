@@ -1133,7 +1133,6 @@
     <Compile Include="Models\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
-    <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
     <Compile Include="Models\ChangePasswordViewModel.cs" />
     <Compile Include="Models\MeetingDatesViewModel.cs" />
@@ -1307,7 +1306,6 @@
     <Content Include="Views\Shared\EditorTemplates\CheckableListTableViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
-    <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\LinkedCheckableListTableViewModel.cshtml" />
