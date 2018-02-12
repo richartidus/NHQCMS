@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// Ensure that action to update a meeting with a view model result in a call to the repository and that the view is redirected
         /// </summary>
         [TestMethod]
-        public void UpdateNation_Test()
+        public void UpdateMeeting_Test()
         {
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             var saveCallCount = 0;
