@@ -57,8 +57,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
-        protected readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
@@ -77,7 +75,6 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder;
             _documentsService = new DocumentsService(
                 unitOfWork,
                 logger,
@@ -86,7 +83,13 @@ namespace Nato.Cms.App.Web.Controllers
                 documentRevisionService);
             _groupService = new GroupService(unitOfWork);
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
+
+        /// <summary>
+        /// Gets the builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        protected ReleasabilityEditorModelBuilder ReleasabilityEditorModelBuilder { get; }
 
         /// <summary>
         /// Index for document generation, gets user to select the group they wish to generate a document for.
@@ -1242,7 +1245,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetCurrentUser(),
                 _imsHeaderLogoService,
                 group,
-                _releasabilityEditorModelBuilder);
+                ReleasabilityEditorModelBuilder);
             var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
             RequireCurrentUserHasGroupPermission(group, viewConfiguration.Permission);
 

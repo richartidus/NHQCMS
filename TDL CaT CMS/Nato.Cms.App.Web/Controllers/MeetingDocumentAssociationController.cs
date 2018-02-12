@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _documentOwnerService, _releasabilityEditorModelBuilder);
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _documentOwnerService, ReleasabilityEditorModelBuilder);
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
