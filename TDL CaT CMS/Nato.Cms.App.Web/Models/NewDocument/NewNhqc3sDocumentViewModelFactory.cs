@@ -20,6 +20,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {

@@ -35,6 +35,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="currentUser">The user attempting to view the create extension view page</param>
         /// <param name="document">The base document that the ac322 document extension derives from</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public NewAc322ExtensionViewModelFactory(
             UnitOfWork unitOfWork,
             User currentUser,

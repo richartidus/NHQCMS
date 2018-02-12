@@ -20,6 +20,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
         /// <param name="sourceGroup">The group that the view model is for.</param>
         /// <param name="currentUser">User the view is for.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public NewGeneralDocumentViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {

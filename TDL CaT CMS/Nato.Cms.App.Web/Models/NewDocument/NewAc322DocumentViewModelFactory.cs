@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public NewAc322DocumentViewModelFactory(
             UnitOfWork unitOfWork,
             User currentUser,
