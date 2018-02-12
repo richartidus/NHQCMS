@@ -53,6 +53,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// </summary>
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
+        /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
@@ -61,6 +64,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The user creating a new document.</param>
         /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
             User currentUser,
