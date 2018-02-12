@@ -33,6 +33,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
+        /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         public MeetingController(
