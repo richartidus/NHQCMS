@@ -20,7 +20,8 @@
                     @Html.ValidationMessageFor(model => model.ClassificationId)
                 </div>
             </div>
-            @Html.EditorFor(m => m.Releasability, new { htmlAttributes = new { @class = "col-md-3" } })
+
+            @Html.EditorFor(m => m.Releasability, "ReleasabilityEditorModelModal")
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-3">
