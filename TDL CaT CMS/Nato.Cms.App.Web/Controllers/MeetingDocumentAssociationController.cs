@@ -5,7 +5,6 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
@@ -95,12 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Permission.DocumentsUploadLegacyDocuments))
                 .OrderBy(group => group.Name);
 
-            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
-                new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality);
-
-            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
+            var model = new DocumentGenerationIndexViewModel(activeGroups);
 
             return View("Index", model);
         }

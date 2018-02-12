@@ -41,34 +41,6 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Populates the CommunitiesList and NationsList fields within a ReleasabilityMembersViewModel.
-        /// </summary>
-        /// <param name="viewModel">View model containing lists to populate.</param>
-        /// <param name="forcedCommunity">The community to force, if any.</param>
-        /// <param name="forcedNation">The nation to force, if any.</param>
-        /// <returns>Passed view model with properties filled.</returns>
-        public ReleasabilityMembersViewModel PopulateCommunityNations(
-            ReleasabilityMembersViewModel viewModel,
-            Community forcedCommunity = null,
-            Nation forcedNation = null)
-        {
-            viewModel.CommunitiesList = GetCommunitiesList();
-            viewModel.NationsList = GetNationsList();
-
-            if (forcedCommunity != null)
-            {
-                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, forcedCommunity);
-            }
-
-            if (forcedNation != null)
-            {
-                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);
-            }
-
-            return viewModel;
-        }
-
-        /// <summary>
         /// Converts a ReleasabilityMembersViewModel to an originators choice Releasability.
         /// </summary>
         /// <param name="viewModel">The members to convert to a generated originators choice releasability.</param>
@@ -173,37 +145,6 @@ namespace Nato.Cms.App.Web.Helpers
         private static bool NationIsIncludedViaCommunity(IEnumerable<Community> communities, Nation nation)
         {
             return communities.Any(community => community.Nations.Contains(nation));
-        }
-
-        /// <summary>
-        /// Retrieve the <see cref="Community"/> list for the view model.
-        /// </summary>
-        /// <returns><see cref="Community"/> list for the view model.</returns>
-        private List<CheckableListTableViewModel> GetCommunitiesList()
-        {
-            var communities = _communityRepository.Get()
-               .OrderBy(community => community.Name)
-               .ToList();
-
-            return CheckableListTableHelpers.EntitiesToCheckableList(
-                communities,
-                community => community.Name);
-        }
-
-        /// <summary>
-        /// Retrieve the <see cref="Nation"/> list for the view model.
-        /// </summary>
-        /// <returns><see cref="Nation"/> list for the view model.</returns>
-        private List<LinkedCheckableListTableViewModel> GetNationsList()
-        {
-            var nations = _nationRepository.Get()
-                .OrderBy(nation => nation.Name)
-                .ToList();
-
-            return CheckableListTableHelpers.EntitiesToLinkedCheckableList(
-                nations,
-                nation => nation.Name,
-                nation => nation.Communities.Select(community => community.Id));
         }
     }
 }

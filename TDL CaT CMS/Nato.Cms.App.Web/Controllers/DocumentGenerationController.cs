@@ -9,7 +9,6 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
@@ -98,12 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality);
-
-            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
+            var model = new DocumentGenerationIndexViewModel(activeGroups);
 
             return View("Index", model);
         }
