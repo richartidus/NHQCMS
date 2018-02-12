@@ -9,14 +9,20 @@
 
 <div id="@editorHtmlId">
     <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId)
-        @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
-        @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+        <div class="col-sm-9">
+            @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
+            @Html.ValidationMessageFor(model => model.ReleasabilityId)
+        </div>
     </div>
 
     <div class="originators-choice-container form-group hide">
-        <button id="@Html.IdForModel()" type="button" class="members-modal-trigger btn btn-default" data-toggle="modal" data-target="#@modalHtmlId">Change Communities/Nations</button>
-        @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
+        <div class="col-sm-offset-3">
+            <div class="col-sm-9">
+                <button id="@Html.IdForModel()" type="button" class="members-modal-trigger btn btn-default" data-toggle="modal" data-target="#@modalHtmlId">Change Communities/Nations</button>
+                @Html.ValidationMessageFor(model => model.OriginatorsChoiceMembers)
+            </div>
+        </div>
     </div>
 
     <div id="@modalHtmlId" class="modal modal-body-scroll modal-vcenter">
