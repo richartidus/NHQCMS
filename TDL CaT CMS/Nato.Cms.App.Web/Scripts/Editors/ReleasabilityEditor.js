@@ -1,9 +1,12 @@
 ﻿'use strict';
-function ReleasabilityEditor(editor) {
+function ReleasabilityEditor(editor, modalEditor) {
     /// <summary>Functions needed for the Releasability editors.</summary>
 
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
     var _editor = editor;
+
+    /// <field name="_modalEditor" type="Boolean">True if originators choice options appear in a modal. False if inline.</field>
+    var _modalEditor = modalEditor;
 
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
@@ -28,16 +31,27 @@ function ReleasabilityEditor(editor) {
         /// <summary>Shows/hides Originators Choice options depending on selected Releasability.</summary>
 
         var originatorsChoiceSelected = $(_editor).find('.releasability-dropdown').val() === '-1';
-        inputHelpers.changeFormGroupVisibility($(_editor).find('.releasability-members-editor'), originatorsChoiceSelected);
+
+        if (_modalEditor) {
+            var container = $(_editor).find('.members-modal-trigger').parent();
+            if (originatorsChoiceSelected) {
+                container.removeClass('hide');
+            } else {
+                container.addClass('hide');
+            }
+        } else {
+            inputHelpers.changeFormGroupVisibility($(_editor).find('.releasability-members-editor'), originatorsChoiceSelected);
+        }
     }
 }
 
-ReleasabilityEditor.initialise = function (container) {
+ReleasabilityEditor.initialise = function (container, modalEditor) {
     /// <summary>Initialises the provided Releasability editor.</summary>
     /// <param name="container" type="Object">jQuery object of the editor container.</param>
+    /// <param name="modalEditor" type="Boolean">True if originators choice options appear in a modal. False if inline.</param>
     /// <returns type="Object">The created editor JS object.</returns>
 
-    var editorJsInstance = new ReleasabilityEditor(container);
+    var editorJsInstance = new ReleasabilityEditor(container, modalEditor);
     editorJsInstance.initialiseEditor();
 
     return editorJsInstance;

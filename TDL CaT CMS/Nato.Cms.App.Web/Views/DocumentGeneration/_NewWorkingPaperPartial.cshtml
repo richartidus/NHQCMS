@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.App.Web.Helpers
-@model Nato.Cms.App.Web.Models.NewDocument.NewPaperViewModel
+﻿@model Nato.Cms.App.Web.Models.NewDocument.NewPaperViewModel
 
 <div id="createDocument">
 
@@ -27,18 +26,9 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ReleasabilityId)
-            </div>
-        </div>
-
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.EditorFor(model => model.OriginatorsChoice)
-                @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+                @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
             </div>
         </div>
 
@@ -81,12 +71,6 @@
         /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
         var titleInput;
 
-        /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
-        var releasabilityInput;
-
-        /// <field name="originatorsChoiceInput" type="Object">jQuery object of the Originators Choice input element.</field>
-        var originatorsChoiceInput;
-
         /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
         var documentNumberTitleSpan;
 
@@ -100,8 +84,6 @@
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
             titleInput = $("#@Html.IdFor(model => model.Title)");
-            releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
-            originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
             documentNumberTitleSpan = $("#DocumentNumberTitle");
             templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
             templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
@@ -114,7 +96,6 @@
                 updateDocumentNumber();
             });
 
-            releasabilityInput.change(onReleasabilityChange);
             templateInput.change(onTemplateChange);
         }
 
@@ -125,21 +106,6 @@
                 inputHelpers.showAndRequireInput(templateTypeInput);
             } else {
                 inputHelpers.hideInput(templateTypeInput);
-            }
-        }
-
-        function onReleasabilityChange() {
-            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-            var ORIGINATORS_CHOICE_ID = @ReleasabilityHelper.OriginatorsChoiceId;
-
-            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-            if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-                inputHelpers.showInput(originatorsChoiceInput, false);
-                $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-            } else {
-                inputHelpers.hideInput(originatorsChoiceInput);
             }
         }
 

@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -16,8 +17,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewPaperViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public NewPaperViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 
@@ -46,7 +48,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private NewPaperViewModel BuildPaperViewModel()
         {
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(UnitOfWork, CurrentUser, SourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
 
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
             return viewModel;

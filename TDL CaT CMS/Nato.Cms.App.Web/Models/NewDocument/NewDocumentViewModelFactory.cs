@@ -1,11 +1,8 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
-using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -21,8 +18,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public NewDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 
@@ -32,43 +30,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>New view model</returns>
         public override T Build()
         {
+            var releasabilityBuilder = ReleasabilityEditorModelBuilder
+                .SetEditorUser(CurrentUser)
+                .Build();
+
             ViewModelBeingBuilt = new T
             {
                 Classifications = GetClassificationsSelectList(),
-                Releasabilities = GetReleasabilitiesSelectList(),
-                OriginatorsChoice = GetOriginatorsChoiceModal(),
+                Releasability = releasabilityBuilder,
                 GroupId = SourceGroup.Id
             };
 
             return ViewModelBeingBuilt;
-        }
-
-        /// <summary>
-        /// Gets releasbility members select modal
-        /// </summary>
-        /// <returns></returns>
-        private ReleasabilityMembersViewModelModal GetOriginatorsChoiceModal()
-        {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members =
-                    releasabilityMembersHelper.PopulateCommunityNations(
-                        new ReleasabilityMembersViewModel(),
-                        GetRepository<Community>().GetNatoCommunity(),
-                        CurrentUser.Nationality)
-            };
-            return originatorsChoiceViewModelModal;
-        }
-
-        /// <summary>
-        /// Gets releasabilities select list
-        /// </summary>
-        /// <returns></returns>
-        private SelectList GetReleasabilitiesSelectList()
-        {
-            var releasabilityHelper = new ReleasabilityHelper(CurrentUser, GetRepository<Releasability>());
-            return releasabilityHelper.GetReleasabilitiesSelectList();
         }
 
         /// <summary>

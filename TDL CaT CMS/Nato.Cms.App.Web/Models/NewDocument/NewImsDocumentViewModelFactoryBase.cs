@@ -2,9 +2,9 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
@@ -26,8 +26,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewImsDocumentViewModelFactoryBase(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public NewImsDocumentViewModelFactoryBase(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 
@@ -50,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup);
+            var documentViewFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
 
             var viewModel = documentViewFactory.Build();
 

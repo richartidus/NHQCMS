@@ -4,7 +4,7 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
@@ -64,14 +64,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="documentOwnerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            DocumentOwnerService<DocumentOwner> documentOwnerService)
-            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService)
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityEditorModelBuilder)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
             _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService);
@@ -93,12 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Permission.DocumentsUploadLegacyDocuments))
                 .OrderBy(group => group.Name);
 
-            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
-                new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality);
-
-            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
+            var model = new DocumentGenerationIndexViewModel(activeGroups);
 
             return View("Index", model);
         }
@@ -135,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _documentOwnerService);
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _documentOwnerService, ReleasabilityEditorModelBuilder);
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
@@ -236,8 +233,9 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
-                var releasability = _releasabilityMembersHelper
-                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+                var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    viewModel.Releasability.ReleasabilityId.Value,
+                    viewModel.Releasability.OriginatorsChoiceMembers);
                 var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
@@ -297,8 +295,9 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
-                var releasability = _releasabilityMembersHelper
-                        .DetermineReleasabilityFromViewModel(viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members);
+                var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    viewModel.Releasability.ReleasabilityId.Value,
+                    viewModel.Releasability.OriginatorsChoiceMembers);
                 var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
                 var changeProposalModel = new ChangeProposalDocumentAssociationModelBuilder(UnitOfWork)

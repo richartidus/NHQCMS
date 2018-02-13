@@ -7,9 +7,8 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Meetings;
-using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -34,13 +33,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
+        /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
         public MeetingController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             m_meetingModelConverter = new MeetingModelConverter();
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
         /// <summary>
@@ -277,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
                     meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.ReleasabilityId, model.OriginatorsChoice.Members);
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     if (meetingToUpdate.Status == MeetingStatus.Planned)
@@ -349,10 +355,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The prepared view</returns>
         protected override ActionResult PrepareNewView(MeetingViewModel model)
         {
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-
             model.AvailableHosts = BuildAvailableHostsSelectList();
-            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
+            model.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .Build();
 
             var view = View("New", model);
             return view;
@@ -399,8 +405,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
             var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                model.ReleasabilityId,
-                model.OriginatorsChoice.Members);
+                model.Releasability.ReleasabilityId.Value,
+                model.Releasability.OriginatorsChoiceMembers);
 
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
@@ -420,35 +426,12 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ActionResult PrepareUpdateView(MeetingViewModel model)
         {
             var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
-            model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
-            model.ReleasabilityId = meeting.Releasability.Id;
-
-            if (meeting.Releasability.OriginatorsChoice)
-            {
-                var releasabilities = model.Releasabilities.ToList();
-                releasabilities.Insert(
-                    0,
-                    new SelectListItem()
-                    {
-                        Value = model.ReleasabilityId.ToString(),
-                        Text = meeting.Releasability.DisplayName,
-                        Selected = true
-                    });
-                model.Releasabilities = new SelectList(releasabilities, "Value", "Text");
-            }
-
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality)
-            };
-
-            model.OriginatorsChoice = originatorsChoiceViewModelModal;
+            model.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .SetSelectedReleasability(meeting.Releasability)
+                .Build();
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
@@ -490,24 +473,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
 
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality)
-            };
-
             var model = new MeetingViewModel
             {
                 Number = suggestedNumber,
                 GroupId = id,
                 Start = DateTime.UtcNow,
                 End = DateTime.UtcNow.AddDays(1),
-                Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList(),
-                OriginatorsChoice = originatorsChoiceViewModelModal
+                Releasability = _releasabilityEditorModelBuilder
+                    .SetEditorUser(GetCurrentUser())
+                    .Build()
             };
             return model;
         }

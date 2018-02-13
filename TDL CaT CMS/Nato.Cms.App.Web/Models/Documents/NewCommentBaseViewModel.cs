@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -22,9 +23,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         public SelectList Classifications { get; set; }
 
         /// <summary>
-        /// Contains releasability information for the new revision
+        /// Gets or sets the releasability information for the new revision.
         /// </summary>
-        public EditorForReleasabilityViewModel Releasability { get; set; }
+        public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
         /// Whether a template should be created for the new document.

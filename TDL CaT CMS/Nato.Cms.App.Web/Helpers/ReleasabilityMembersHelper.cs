@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -38,34 +39,6 @@ namespace Nato.Cms.App.Web.Helpers
             _communityRepository = unitOfWork.GetRepository<Community>();
             _nationRepository = unitOfWork.GetRepository<Nation>();
             _releasabilityRepository = unitOfWork.GetRepository<Releasability>();
-        }
-
-        /// <summary>
-        /// Populates the CommunitiesList and NationsList fields within a ReleasabilityMembersViewModel.
-        /// </summary>
-        /// <param name="viewModel">View model containing lists to populate.</param>
-        /// <param name="forcedCommunity">The community to force, if any.</param>
-        /// <param name="forcedNation">The nation to force, if any.</param>
-        /// <returns>Passed view model with properties filled.</returns>
-        public ReleasabilityMembersViewModel PopulateCommunityNations(
-            ReleasabilityMembersViewModel viewModel,
-            Community forcedCommunity = null,
-            Nation forcedNation = null)
-        {
-            viewModel.CommunitiesList = GetCommunitiesList();
-            viewModel.NationsList = GetNationsList();
-
-            if (forcedCommunity != null)
-            {
-                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, forcedCommunity);
-            }
-
-            if (forcedNation != null)
-            {
-                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);
-            }
-
-            return viewModel;
         }
 
         /// <summary>
@@ -148,7 +121,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             // Check if the provided releasability was Originators Choice. If it was create and use a generated
             // Originators Choice releasability instead.
-            if (releasabilityId == ReleasabilityHelper.OriginatorsChoiceId)
+            if (releasabilityId == ReleasabilityService.OriginatorsChoiceId)
             {
                 var generatedOriginatorsChoiceReleasability =
                     ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
@@ -173,37 +146,6 @@ namespace Nato.Cms.App.Web.Helpers
         private static bool NationIsIncludedViaCommunity(IEnumerable<Community> communities, Nation nation)
         {
             return communities.Any(community => community.Nations.Contains(nation));
-        }
-
-        /// <summary>
-        /// Retrieve the <see cref="Community"/> list for the view model.
-        /// </summary>
-        /// <returns><see cref="Community"/> list for the view model.</returns>
-        private List<CheckableListTableViewModel> GetCommunitiesList()
-        {
-            var communities = _communityRepository.Get()
-               .OrderBy(community => community.Name)
-               .ToList();
-
-            return CheckableListTableHelpers.EntitiesToCheckableList(
-                communities,
-                community => community.Name);
-        }
-
-        /// <summary>
-        /// Retrieve the <see cref="Nation"/> list for the view model.
-        /// </summary>
-        /// <returns><see cref="Nation"/> list for the view model.</returns>
-        private List<LinkedCheckableListTableViewModel> GetNationsList()
-        {
-            var nations = _nationRepository.Get()
-                .OrderBy(nation => nation.Name)
-                .ToList();
-
-            return CheckableListTableHelpers.EntitiesToLinkedCheckableList(
-                nations,
-                nation => nation.Name,
-                nation => nation.Communities.Select(community => community.Id));
         }
     }
 }

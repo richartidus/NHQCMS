@@ -8,9 +8,8 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
-using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -43,6 +42,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send mail and notifications regarding collaboration
         /// </summary>
         private readonly ICollaborationMailSender _collaborationMailBuilder;
+
+        /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
         /// Service to check the permissions between the current user and a document.
@@ -91,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -100,7 +105,8 @@ namespace Nato.Cms.App.Web.Controllers
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            ICollaborationMailSender collaborationMailSender)
+            ICollaborationMailSender collaborationMailSender,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -119,6 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
         /// <summary>
@@ -479,7 +486,8 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     document.Group,
                     document,
-                    _imsHeaderLogoService);
+                    _imsHeaderLogoService,
+                    _releasabilityEditorModelBuilder);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
             }
@@ -582,7 +590,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
+                var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
 
                 var commentSheetId = _documentsService.RaiseCommentSheet(
                     changeProposal,
@@ -696,7 +705,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
+                var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
 
                 var commentSheetId = _documentsService.RaiseMultiLinkCommentSheet(
                     changeProposalGroup,
@@ -814,7 +824,8 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
+                var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
 
                 var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
                 documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
@@ -1111,32 +1122,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Builds the model used by the releasability view model editor for.
-        /// </summary>
-        /// <param name="document">Document to build the releasability model for.</param>
-        /// <returns>Built releasability model.</returns>
-        private EditorForReleasabilityViewModel BuildReleasabiltyModelForDocument(Document document)
-        {
-            var releasabilityViewModel = new EditorForReleasabilityViewModel();
-
-            releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
-
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members =
-                    _releasabilityMembersHelper.PopulateCommunityNations(
-                        new ReleasabilityMembersViewModel(),
-                        GetRepository<Community>().GetNatoCommunity(),
-                        GetCurrentUser().Nationality)
-            };
-
-            releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
-            releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
-
-            return releasabilityViewModel;
-        }
-
-        /// <summary>
         /// Gets an enumerable of view models for a specific entry in the draft documents list.
         /// </summary>
         /// <param name="draftRevisions">Draft revisions to convert to view models.</param>
@@ -1193,39 +1178,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the document releasability from the post back data.
-        /// </summary>
-        /// <param name="releasabilityInformation">Model to get releasability from.</param>
-        /// <returns>The chosen releasbility.</returns>
-        private Releasability GetDocumentReleasabilityFromPostBackData(
-            EditorForReleasabilityViewModel releasabilityInformation)
-        {
-            var releasabilityRepository = GetRepository<Releasability>();
-            var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
-
-            bool userPickedOriginatorsChoice = selectedReleasability.Id == ReleasabilityHelper.OriginatorsChoiceId;
-
-            if (userPickedOriginatorsChoice)
-            {
-                selectedReleasability = SaveNewReleasabilityFromOriginatorChoiceData(releasabilityInformation);
-                releasabilityInformation.ReleasabilityId = selectedReleasability.Id;
-            }
-
-            return selectedReleasability;
-        }
-
-        /// <summary>
-        /// Gets the select list of releasabilties relevant to document
-        /// </summary>
-        /// <param name="document">Document to produce select list for</param>
-        /// <returns>Generated select list</returns>
-        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
-        {
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
-        }
-
-        /// <summary>
         /// If the document is under collaboration, notify the documents originator that the
         /// document status has been updated
         /// </summary>
@@ -1255,7 +1207,10 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model, Document document)
         {
             model.Classifications = GetClassificationsSelectList();
-            model.Releasability = BuildReleasabiltyModelForDocument(document);
+            model.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .SetSelectedReleasability(document.Releasability)
+                .Build();
         }
 
         /// <summary>
@@ -1296,23 +1251,10 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentName;
             model.Classifications = GetClassificationsSelectList();
-            model.Releasability = BuildReleasabiltyModelForDocument(document);
-        }
-
-        /// <summary>
-        /// Generates a new releasability
-        /// </summary>
-        /// <param name="releasabilityInformation">Model to get releasability from.</param>
-        /// <returns>The releasability saved in the database</returns>
-        private Releasability SaveNewReleasabilityFromOriginatorChoiceData(
-            EditorForReleasabilityViewModel releasabilityInformation)
-        {
-            var generatedOriginatorsChoiceReleasability = _releasabilityMembersHelper
-                .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
-                    releasabilityInformation.OriginatorsChoice.Members);
-            GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-
-            return generatedOriginatorsChoiceReleasability;
+            model.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .SetSelectedReleasability(document.Releasability)
+                .Build();
         }
 
         /// <summary>

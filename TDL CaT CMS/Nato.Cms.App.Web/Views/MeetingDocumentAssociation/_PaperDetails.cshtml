@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.App.Web.Helpers
-@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
+﻿@model Nato.Cms.App.Web.Models.MeetingDocumentAssociation.PaperMeetingAssociationViewModel
 
 @Html.AntiForgeryToken()
 @Html.HiddenFor(model => model.GroupId)
@@ -23,18 +22,9 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+    @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.ReleasabilityId)
-    </div>
-</div>
-
-<div class="form-group hide">
-    @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-3 control-label" })
-    <div class="col-sm-9">
-        @Html.EditorFor(model => model.OriginatorsChoice)
-        @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+        @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
     </div>
 </div>
 
@@ -110,13 +100,9 @@
 
         paperAssociation.options.inputs = {
             titleInput: $("#@Html.IdFor(model => model.Title)"),
-            releasabilityInput: $("#@Html.IdFor(model => model.ReleasabilityId)"),
-            originatorsChoiceInput: $("#@Html.IdFor(model => model.OriginatorsChoice)"),
             documentPrefixSpan: $("#DocumentNumberPrefix"),
             documentNumberTitleSpan: $("#DocumentNumberTitle"),
             meetingInput: $("#@Html.IdFor(model => model.AssociationDetails.MeetingId)"),
-            originatorsChoiceReleasability: @ReleasabilityHelper.OriginatorsChoiceId,
-            originatorsChoiceModal: $("#@Html.IdFor(model => model.OriginatorsChoice)-modal"),
             paperDocumentTypeId: '@Model.PaperDocumentTypeId',
             sequenceNumberInput: $("#@Html.IdFor(model => model.AssociationDetails.SelectedSequenceNumber)"),
             sequenceGenerationTypeInput: $(".auto-generate-number-option"),
