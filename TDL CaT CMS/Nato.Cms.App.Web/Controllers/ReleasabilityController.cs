@@ -94,7 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            var model = _releasabilityViewModelBuilder
+                .WithViewModel(viewModel)
+                .Build();
+            ActionResult result = View(model);
 
             if (ModelState.IsValid)
             {
@@ -140,15 +143,19 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(ReleasabilityViewModel model)
         {
-            ActionResult returnView = View(model);
+            var releasabilityToUpdate = _releasabilityService.Get(model.Id);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToUpdate)
+                .WithViewModel(model)
+                .Build();
+            ActionResult returnView = View(viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var releasabilityToUpdate = _releasabilityService.Get(model.Id);
                     var releasability = _releasabilityDomainModelBuilder
-                        .WithViewModel(model)
+                        .WithViewModel(viewModel)
                         .WithDomainModel(releasabilityToUpdate)
                         .Build();
 
