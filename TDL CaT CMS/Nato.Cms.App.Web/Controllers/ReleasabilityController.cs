@@ -94,7 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            var rebuiltModel = _releasabilityViewModelBuilder
+                .WithViewModel(viewModel)
+                .Build();
+            ActionResult result = View(rebuiltModel);
 
             if (ModelState.IsValid)
             {
@@ -134,21 +137,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Updates the Releasability within the database
         /// </summary>
-        /// <param name="model">View model the form will bind to</param>
+        /// <param name="viewModel">View model the form will bind to</param>
         /// <returns>Redirect to index on success, view with errors otherwise</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ReleasabilityViewModel model)
+        public ActionResult Update(ReleasabilityViewModel viewModel)
         {
-            ActionResult returnView = View(model);
+            var releasabilityToUpdate = _releasabilityService.Get(viewModel.Id);
+            var rebuiltModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToUpdate)
+                .WithViewModel(viewModel)
+                .Build();
+            ActionResult returnView = View(rebuiltModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var releasabilityToUpdate = _releasabilityService.Get(model.Id);
                     var releasability = _releasabilityDomainModelBuilder
-                        .WithViewModel(model)
+                        .WithViewModel(rebuiltModel)
                         .WithDomainModel(releasabilityToUpdate)
                         .Build();
 

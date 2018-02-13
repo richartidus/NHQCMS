@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         private Releasability _releasability;
 
         /// <summary>
+        /// Existing view model to base the new view model on.
+        /// </summary>
+        private ReleasabilityViewModel _existingModel;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityViewModelBuilder"/> class.
         /// </summary>
         /// <param name="releasabilityMembersViewModelBuilder">Builder to populate members.</param>
@@ -40,6 +45,17 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         }
 
         /// <summary>
+        /// Sets an existing view model to base the new view model on.
+        /// </summary>
+        /// <param name="existingModel">Existing model.</param>
+        /// <returns>The current builder object.</returns>
+        public ReleasabilityViewModelBuilder WithViewModel(ReleasabilityViewModel existingModel)
+        {
+            _existingModel = existingModel;
+            return this;
+        }
+
+        /// <summary>
         /// Builds a new <see cref="ReleasabilityViewModel"/>.
         /// </summary>
         /// <returns>A new <see cref="ReleasabilityViewModel"/>.</returns>
@@ -47,15 +63,38 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         {
             var releasabilitiesMembersViewModel = _releasabilityMembersViewModelBuilder
                 .SetExistingReleasability(_releasability)
+                .SetExistingModel(_existingModel?.Members)
                 .SetForceEditorUsersNationality(false)
                 .Build();
 
             return new ReleasabilityViewModel
             {
                 Id = _releasability == null ? default(int) : _releasability.Id,
-                Name = _releasability == null ? string.Empty : _releasability.Name,
+                Name = GetReleasabilityName(),
                 Members = releasabilitiesMembersViewModel
             };
+        }
+
+        /// <summary>
+        /// Gets the name to use for <see cref="ReleasabilityViewModel.Name"/>.
+        /// </summary>
+        /// <returns>Name to use.</returns>
+        private string GetReleasabilityName()
+        {
+            var releasabilityName = string.Empty;
+
+            if (_existingModel != null)
+            {
+                // The user provided a name, use it.
+                releasabilityName = _existingModel.Name;
+            }
+            else if (_releasability != null)
+            {
+                // No user provided name, but we are using an existing releasability, so use it's name.
+                releasabilityName = _releasability.Name;
+            }
+
+            return releasabilityName;
         }
     }
 }
