@@ -94,10 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
-            var model = _releasabilityViewModelBuilder
+            var rebuiltModel = _releasabilityViewModelBuilder
                 .WithViewModel(viewModel)
                 .Build();
-            ActionResult result = View(model);
+            ActionResult result = View(rebuiltModel);
 
             if (ModelState.IsValid)
             {
@@ -137,25 +137,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Updates the Releasability within the database
         /// </summary>
-        /// <param name="model">View model the form will bind to</param>
+        /// <param name="viewModel">View model the form will bind to</param>
         /// <returns>Redirect to index on success, view with errors otherwise</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ReleasabilityViewModel model)
+        public ActionResult Update(ReleasabilityViewModel viewModel)
         {
-            var releasabilityToUpdate = _releasabilityService.Get(model.Id);
-            var viewModel = _releasabilityViewModelBuilder
+            var releasabilityToUpdate = _releasabilityService.Get(viewModel.Id);
+            var rebuiltModel = _releasabilityViewModelBuilder
                 .WithDomainModel(releasabilityToUpdate)
-                .WithViewModel(model)
+                .WithViewModel(viewModel)
                 .Build();
-            ActionResult returnView = View(viewModel);
+            ActionResult returnView = View(rebuiltModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
                     var releasability = _releasabilityDomainModelBuilder
-                        .WithViewModel(viewModel)
+                        .WithViewModel(rebuiltModel)
                         .WithDomainModel(releasabilityToUpdate)
                         .Build();
 
