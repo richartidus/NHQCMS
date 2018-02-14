@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
@@ -19,8 +20,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="currentUser">The user generating the document.</param>
         /// <param name="sourceGroup">The group the new document is originating from.</param>
-        public NewMcmDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public NewMcmDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 

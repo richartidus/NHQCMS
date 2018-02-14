@@ -19,18 +19,9 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+    @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.ReleasabilityId)
-    </div>
-</div>
-
-<div class="form-group hide">
-    @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-3 control-label" })
-    <div class="col-sm-9">
-        @Html.EditorFor(model => model.OriginatorsChoice)
-        @Html.ValidationMessageFor(model => model.OriginatorsChoice)
+        @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
     </div>
 </div>
 
@@ -126,27 +117,9 @@
         }
     }
 
-    function onReleasabilityChange() {
-        /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-        var ORIGINATORS_CHOICE_ID = @Model.OriginatorsChoiceReleasability.Id;
-
-        var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-        var originatorsChoiceInput = $("#@Html.IdFor(model => model.OriginatorsChoice)");
-
-        if (selectedReleasabilityId === ORIGINATORS_CHOICE_ID) {
-            inputHelpers.showInput(originatorsChoiceInput, false);
-            $(originatorsChoiceInput).parent().find("#@Html.IdFor(model => model.OriginatorsChoice)-modal").modal("show");
-        } else {
-            inputHelpers.hideInput(originatorsChoiceInput);
-        }
-    }
-
     function assignEventHandlers() {
         /// <summary>Assigned event handlers to inputs and buttons.</summary>
 
-        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
         $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
     }
 

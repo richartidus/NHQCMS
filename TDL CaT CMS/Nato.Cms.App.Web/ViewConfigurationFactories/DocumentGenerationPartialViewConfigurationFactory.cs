@@ -1,14 +1,14 @@
 ﻿using System;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
@@ -38,22 +38,30 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly Group _group;
 
         /// <summary>
+        /// Builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationPartialViewConfigurationFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="currentUser">The user creating a new document.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="group">Group document is being generated from.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
             User currentUser,
             IImsHeaderLogoFileService imsHeaderLogoService,
-            Group group)
+            Group group,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
             _group = group;
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder;
         }
 
         /// <summary>
@@ -142,7 +150,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(
                 _unitOfWork,
                 _currentUser,
-                _group);
+                _group,
+                _releasabilityEditorModelBuilder);
 
             return viewModelFactory.Build();
         }
@@ -182,7 +191,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>Populated MCM document view model.</returns>
         private NewMcmDocumentViewModel GetNewMcmDocumentViewModel()
         {
-            var viewModelFactory = new NewMcmDocumentViewModelFactory(_unitOfWork, _currentUser, _group);
+            var viewModelFactory = new NewMcmDocumentViewModelFactory(_unitOfWork, _currentUser, _group, _releasabilityEditorModelBuilder);
             var viewModel = viewModelFactory.Build();
 
             return viewModel;
@@ -199,7 +208,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(
                 _unitOfWork,
                 _currentUser,
-                _group);
+                _group,
+                _releasabilityEditorModelBuilder);
 
             var viewModel = viewModelFactory.Build();
             viewModel.NewDocumentType = newDocumentType;
@@ -230,7 +240,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(
                 _unitOfWork,
                 _currentUser,
-                _group);
+                _group,
+                _releasabilityEditorModelBuilder);
 
             return viewModelFactory.Build();
         }
@@ -269,7 +280,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 _unitOfWork,
                 _currentUser,
                 _group,
-                _imsHeaderLogoService);
+                _imsHeaderLogoService,
+                _releasabilityEditorModelBuilder);
 
             return viewModelFactory.Build();
         }
@@ -313,7 +325,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>Built view model.</returns>
         private NewPaperViewModel GetPaperViewModel(PaperDocumentType paperType)
         {
-            var viewModelFactory = new NewPaperViewModelFactory(_unitOfWork, _currentUser, _group)
+            var viewModelFactory = new NewPaperViewModelFactory(_unitOfWork, _currentUser, _group, _releasabilityEditorModelBuilder)
             {
                 PaperType = paperType
             };
@@ -344,7 +356,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New Change proposal view model.</returns>
         private NewChangeProposalViewModel GetNewChangeProposalViewModel()
         {
-            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(_unitOfWork, _currentUser, _group);
+            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(_unitOfWork, _currentUser, _group, _releasabilityEditorModelBuilder);
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;
         }
@@ -371,7 +383,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New General document view model.</returns>
         private NewGeneralDocumentViewModel GetNewGeneralDocumentViewModel()
         {
-            var generalDocumentViewModelBuilder = new NewGeneralDocumentViewModelBuilder(_unitOfWork, _currentUser, _group);
+            var generalDocumentViewModelBuilder = new NewGeneralDocumentViewModelBuilder(_unitOfWork, _currentUser, _group, _releasabilityEditorModelBuilder);
             return generalDocumentViewModelBuilder.Build();
         }
     }

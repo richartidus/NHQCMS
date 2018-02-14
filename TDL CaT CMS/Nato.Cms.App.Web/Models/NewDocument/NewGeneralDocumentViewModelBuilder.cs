@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -19,11 +20,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
         /// <param name="sourceGroup">The group that the view model is for.</param>
         /// <param name="currentUser">User the view is for.</param>
-        public NewGeneralDocumentViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public NewGeneralDocumentViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
             _baseFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewGeneralDocumentViewModel>(UnitOfWork, CurrentUser, SourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<NewGeneralDocumentViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
         }
 
         /// <summary>

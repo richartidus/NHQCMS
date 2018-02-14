@@ -1,7 +1,7 @@
 ﻿using System.Web.Mvc;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -20,8 +20,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
-        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
-            : base(unitOfWork, currentUser, sourceGroup)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
         }
 
@@ -45,7 +46,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>(
                 UnitOfWork,
                 CurrentUser,
-                SourceGroup);
+                SourceGroup,
+                ReleasabilityEditorModelBuilder);
 
             var viewModel = documentViewFactory.Build();
 

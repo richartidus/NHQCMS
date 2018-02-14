@@ -1,17 +1,23 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for interaction with <see cref="Releasability"/> entities.
     /// </summary>
-    public class ReleasabilityService : BaseDbEntityService<Releasability>
+    public class ReleasabilityService : BaseDbEntityService<Releasability>, IReleasabilityService
     {
+        /// <summary>
+        /// ID to use for the Originators Choice releasability option.
+        /// </summary>
+        public const int OriginatorsChoiceId = -1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityService"/> class.
         /// </summary>
@@ -22,22 +28,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Retrieve an entity, dependent on whether it is archived or not, or an Originators Choice Releasability.
+        /// Gets all selectable releasabilities.
         /// </summary>
-        /// <param name="id">Id of the entity to retrieve.</param>
-        /// <param name="includeArchived">Boolean value indicating whether the entity can be archived or not.</param>
-        /// <returns>Entity retrieved from the database.</returns>
-        public override Releasability Get(int id, bool includeArchived = false)
+        /// <returns>List of releasabilities that should be used in views.</returns>
+        public IQueryable<Releasability> GetSelectableReleasabilities()
         {
-            var entity = base.Get(id, includeArchived);
-
-            var originatorsChoice = Repository.GetOriginatorsChoice();
-            if (entity.Id == originatorsChoice.Id)
-            {
-                throw new EntityNotFoundException($"Unable to find an un-archived {nameof(Releasability)} with the ID {id}.");
-            }
-
-            return entity;
+            return GetAll().Where(releasability => releasability.OriginatorsChoice == false);
         }
 
         /// <summary>
@@ -47,6 +43,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(Releasability releasability, Dictionary<string, string> modelErrors)
         {
+            // Originators choice is treated as a special releasability by the system and should not be used.
+            if (string.Equals(releasability.Name, "Originators Choice", StringComparison.OrdinalIgnoreCase))
+            {
+                modelErrors.Add(nameof(releasability.Name), $"The {nameof(releasability.Name)} 'Originators Choice' cannot be used.");
+            }
+
             if (NameExists(releasability))
             {
                 modelErrors.Add(nameof(releasability.Name), $"The {nameof(releasability.Name)} '{releasability.Name}' already exists.");

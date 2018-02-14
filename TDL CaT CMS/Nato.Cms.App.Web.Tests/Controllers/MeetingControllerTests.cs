@@ -7,8 +7,10 @@ using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -41,6 +43,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
         private Mock<UnitOfWork> MockRepositoryFacade { get; set; }
 
+        /// <summary>
+        /// Model used as releasability in meeting view models.
+        /// </summary>
+        private ReleasabilityEditorModel _releasabilityEditorModel;
+
         [TestInitialize]
         public void InitaliseTests()
         {
@@ -50,6 +57,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             PrepareMeetingRepository();
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
+
+            // Create a releasability model to use in meeting view models.
+            _releasabilityEditorModel = ReleasabilityEditorModelBuilderMocker
+                .GetMockedBuilder()
+                .SetEditorUser(UserModels.GetValidUser())
+                .SetSelectedReleasability(ReleasabilityModels.GetValidReleasability())
+                .Build();
         }
 
         /// <summary>
@@ -88,7 +102,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 GroupId = m_SampleGroup.Id,
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
-                ReleasabilityId = ReleasabilityModels.GetValidReleasability().Id
+                Releasability = _releasabilityEditorModel
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -131,7 +145,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object);
+                MockRepositoryFacade.Object,
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -152,7 +167,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object);
+                MockRepositoryFacade.Object,
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -163,7 +179,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// Ensure that action to update a meeting with a view model result in a call to the repository and that the view is redirected
         /// </summary>
         [TestMethod]
-        public void UpdateNation_Test()
+        public void UpdateMeeting_Test()
         {
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             var saveCallCount = 0;
@@ -176,7 +192,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
                 Id = 1,
-                ReleasabilityId = ReleasabilityModels.GetValidReleasability().Id
+                Releasability = _releasabilityEditorModel
             };
 
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -300,7 +316,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockReleasabilitySetup().Object);
             var meetingController = new MeetingController(
                 MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object);
+                MockRepositoryFacade.Object,
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
 

@@ -30,7 +30,7 @@ function ReleasabilityMembersEditor(editor) {
         $(m_editor).find(COMMUNITY_TABLE_SELECTOR + " :checked").each(function () {
             var nationRowsToHide = m_self.getNationsInCommunity($(this).data("id"));
             nationRowsToHide.each(function () {
-                $(this).toggle();
+                $(this).hide();
                 $(this).find(":checkbox").prop("checked", false);
             });
         });

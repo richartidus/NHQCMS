@@ -3,6 +3,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
@@ -27,6 +29,11 @@ namespace Nato.Cms.App.Web.Tests.Models
         private User _user;
 
         /// <summary>
+        /// Builder to create releasability editor models.
+        /// </summary>
+        private ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
+        /// <summary>
         /// Setup the enviornment for the tests.
         /// </summary>
         [TestInitialize]
@@ -40,7 +47,9 @@ namespace Nato.Cms.App.Web.Tests.Models
             _unitOfWork.RegisterMockRepository(natoCommunityRepo.Object);
             _unitOfWork.RegisterMockRepository(nationRepo.Object);
             _unitOfWork.RegisterMockRepository(releasabilityRepo.Object);
+
             _user = UserModels.GetValidUser();
+            _releasabilityEditorModelBuilder = ReleasabilityEditorModelBuilderMocker.GetMockedBuilder();
         }
 
         /// <summary>
@@ -51,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                var factory = new UpdateDocumentPartialViewFactory(null, MockObject.Get<User>());
+                var factory = new UpdateDocumentPartialViewFactory(null, MockObject.Get<User>(), _releasabilityEditorModelBuilder);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -68,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                var factory = new UpdateDocumentPartialViewFactory(MockObject.Get<UnitOfWork>(), null);
+                var factory = new UpdateDocumentPartialViewFactory(MockObject.Get<UnitOfWork>(), null, _releasabilityEditorModelBuilder);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -84,7 +93,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         [TestMethod]
         public void GetViewForDocument_GivenNull_ThrowsArgumentNullException()
         {
-            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user);
+            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _releasabilityEditorModelBuilder);
             try
             {
                 factory.GetViewForDocument(null);
@@ -106,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             const string partialViewName = "_UpdateChangeProposalMetadata.cshtml";
 
-            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user);
+            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _releasabilityEditorModelBuilder);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var view = factory.GetViewForDocument(changeProposal);
 
@@ -121,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         [TestMethod]
         public void GetViewForDocument_GivenChangeProposal_ReturnsChangeProposalModel()
         {
-            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user);
+            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _releasabilityEditorModelBuilder);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var view = factory.GetViewForDocument(changeProposal);
 

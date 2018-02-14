@@ -565,3 +565,8 @@ input[type=file] {
 .no-underline:hover {
     text-decoration: none;
 }
+
+.members-modal-trigger {
+    /* Add spacing between Releasability drop-downs and the originators choice button. */
+    margin-top: 15px;
+}

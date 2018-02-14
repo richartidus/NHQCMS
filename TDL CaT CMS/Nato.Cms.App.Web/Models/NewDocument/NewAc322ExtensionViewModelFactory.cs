@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -34,13 +35,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="currentUser">The user attempting to view the create extension view page</param>
         /// <param name="document">The base document that the ac322 document extension derives from</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public NewAc322ExtensionViewModelFactory(
             UnitOfWork unitOfWork,
             User currentUser,
             Group sourceGroup,
             Ac322Document document,
-            IImsHeaderLogoFileService imsHeaderLogoService)
-            : base(unitOfWork, currentUser, sourceGroup)
+            IImsHeaderLogoFileService imsHeaderLogoService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
             if (document == null)
             {
@@ -57,7 +60,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             var documentViewFactory = new NewDocumentViewModelFactory<NewAc322ExtensionViewModel>(
                 UnitOfWork,
                 CurrentUser,
-                SourceGroup);
+                SourceGroup,
+                ReleasabilityEditorModelBuilder);
             ViewModelBeingBuilt = documentViewFactory.Build();
             ViewModelBeingBuilt.Ac322DocumentId = _BaseAc322Document.Id;
             ViewModelBeingBuilt.ActionType = _BaseAc322Document.ActionType;
@@ -70,7 +74,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 ? _BaseAc322Document.EndOfCommentOrSilence.Value.Date
                 : default(DateTime);
             ViewModelBeingBuilt.FrenchTranslationRequired = _BaseAc322Document.FrenchTranslationRequired;
-            ViewModelBeingBuilt.ReleasabilityId = _BaseAc322Document.Releasability.Id;
             ViewModelBeingBuilt.Remarks = _BaseAc322Document.Remarks;
             ViewModelBeingBuilt.Time = _BaseAc322Document.EndOfCommentOrSilence.HasValue
                 ? _BaseAc322Document.EndOfCommentOrSilence.Value.ToShortTimeString()

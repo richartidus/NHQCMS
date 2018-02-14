@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -78,29 +78,11 @@ namespace Nato.Cms.App.Web.Models.Meetings
         public MeetingStatus MeetingState { get; set; }
 
         /// <summary>
-        /// Gets or sets a drop down list of releasabilities.
-        /// </summary>
-        public SelectList Releasabilities { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Originators Choice releasability.
-        /// </summary>
-        /// <remarks>Used in JS to work out when Originators Choice has been selected.</remarks>
-        public Releasability OriginatorsChoiceReleasability { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected communities/nations for Originators Choice (if selected as a releasability).
-        /// </summary>
-        [DisplayName("Originators Choice")]
-        public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
-            = new ReleasabilityMembersViewModelModal();
-
-        /// <summary>
-        /// Gets or sets the database ID of the releasability for the meeting.
+        /// Gets or sets the releasability for the meeting.
         /// </summary>
         [Required]
         [DisplayName("Releasability")]
-        public int ReleasabilityId { get; set; }
+        public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
         /// Gets or sets the model containing action drop-down options for the meeting list page.

@@ -29,7 +29,6 @@ var paperAssociation = function () {
         bindEventHandlers: function () {
             /// <summary>Bind the event handlers for the form.</summary>
 
-            inputs.releasabilityInput.change(paperAssociation.onReleasabilityChange);
             inputs.documentOwnerId.change(paperAssociation.updatePrefix);
             inputs.sequenceGenerationTypeInput.change(paperAssociation.onSequenceGenerationTypeInputChange);
 
@@ -49,19 +48,6 @@ var paperAssociation = function () {
 
             paperAssociation.updatePrefix();
             inputHelpers.changeFormGroupVisibility(inputs.sequenceNumberInput, $(this).val() === "False");
-        },
-
-        onReleasabilityChange: function () {
-            /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
-
-            var selectedReleasabilityId = inputHelpers.getValueAsInt($(this));
-
-            if (selectedReleasabilityId === inputs.originatorsChoiceReleasability) {
-                inputHelpers.showInput(inputs.originatorsChoiceInput, false);
-                $(inputs.originatorsChoiceModal).modal("show");
-            } else {
-                inputHelpers.hideInput(inputs.originatorsChoiceInput);
-            }
         },
 
         setGenerationType: function() {
