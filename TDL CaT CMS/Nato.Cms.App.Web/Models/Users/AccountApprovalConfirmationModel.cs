@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Users
             WorkingEntity = account.User.Status;
             EmailAddress = account.User.Email;
             Action = approvalActionType;
-            ActualRole = selectedRole;
+            ActualRole = account.Approved ? account.Role : selectedRole;
             SetNatoOrganisationAndSupportStaff(account);
         }
 
