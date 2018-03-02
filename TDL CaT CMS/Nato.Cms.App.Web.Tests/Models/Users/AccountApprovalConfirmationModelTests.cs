@@ -1,11 +1,11 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.App.Web.Models.Users;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.App.Web.Models.Users.Enums;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Models.Users.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users
 {
