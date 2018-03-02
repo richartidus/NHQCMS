@@ -1,0 +1,63 @@
+﻿@using Nato.Cms.Domain.Models.Enums
+@using Nato.Cms.App.Web.Models.Users.Enums;
+@using Nato.Cms.App.Web.Models;
+@model IEnumerable<PendingAccountApprovalViewModel>
+<div class="row-fluid">
+    <h3>Awaiting Group Manager Activation</h3>
+    <p>
+        The following accounts are awaiting your activation as a group manager.
+        Activating these accounts will grant the user access with the displayed role.
+        If the user does not have login credentials yet they will be created.
+    </p>
+    @foreach (var approvalRequest in Model)
+    {
+        var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<AccountRole>(approvalRequest.Account.Role);
+        using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("AccountId", approvalRequest.Account.Id)
+            <div class="panel panel-default">
+                <div class="panel-heading" style="font-size: 24px;">
+                    @approvalRequest.Account.User.FirstName @approvalRequest.Account.User.LastName
+                </div>
+
+                <div class="panel-body">
+                    @{ Html.RenderPartial("PendingAccounts/_PendingAccountDetail", approvalRequest);}
+                </div>
+
+                <div class="panel-footer">
+                    <div class="btn-toolbar pull-right">
+                        <div class="input-group" style="max-width: 400px;">
+                            <span class="input-group-addon">Requested User Type</span>
+                            <input type="text" value="@requestedRole" class="form-control" readonly />
+                        </div>
+
+                        @if (approvalRequest.Account.Approved)
+                        {
+                            <div class="input-group" style="max-width: 450px;">
+                                @Html.Hidden("Action", AccountApprovalActionType.Activate)
+                                <button name="Action" value="Activate" type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="input-group" style="max-width: 450px;">
+                                <span class="input-group-addon">Actual User Type</span>
+                                @Html.DropDownList(nameof(PendingAccountApprovalViewModel.ActualRole), approvalRequest.UserTypes, new { name = "ActualRole", @class = "form-control" })
+                                <span class="input-group-btn">
+                                    @Html.Hidden("Action", AccountApprovalActionType.Activate)
+                                    <button name="Action" value="Activate" type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                </span>
+                            </div>
+                        }
+
+                        <div class="btn-group">
+                            <a href="@Url.Action("PendingReject", new { id = @approvalRequest.Account.Id })" class="btn btn-danger">Reject</a>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        }
+    }
+</div>

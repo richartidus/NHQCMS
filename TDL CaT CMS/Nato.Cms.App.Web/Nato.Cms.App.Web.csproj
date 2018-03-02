@@ -1443,6 +1443,10 @@
     <Content Include="Views\SharePointExplorer\_FileList.cshtml" />
     <Content Include="Views\SharePointExplorer\_UserList.cshtml" />
     <Content Include="Views\User\_AccessRequestConfirmationModal.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingGroupManagerApprovalAccounts.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingHodApprovalAccounts.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingSuperUserApprovalAccounts.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingAccountDetail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
