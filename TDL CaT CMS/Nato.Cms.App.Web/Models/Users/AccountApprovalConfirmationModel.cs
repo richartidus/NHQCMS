@@ -23,6 +23,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <param name="account">The <see cref="Account"/> that is being </param>
         /// <param name="selectedRole">The <see cref="Role"/> that has been selected for the <see cref="Account"/>.</param>
         /// <param name="approvalActionType">The type of <see cref="AccountApprovalActionType"/> action.</param>
+        /// <exception cref="ArgumentNullException">Thrown if the <see cref="Account"/> is null.</exception>
         public AccountApprovalConfirmationModel(Account account, AccountRole selectedRole, AccountApprovalActionType approvalActionType)
         {
             if (account == null)
