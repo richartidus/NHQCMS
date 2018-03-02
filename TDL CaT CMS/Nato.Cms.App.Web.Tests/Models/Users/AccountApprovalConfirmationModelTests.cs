@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users
 {
@@ -241,32 +242,50 @@ namespace Nato.Cms.App.Web.Tests.Models.Users
 
         /// <summary>
         /// Ensures that provided a <see cref="AccountApprovalActionType"/>, it will be set to the
-        /// <see cref="AccountApprovalConfirmationModel.ApprovalType"/> field.
+        /// <see cref="AccountApprovalConfirmationModel.Action"/> field.
         /// </summary>
         [TestMethod]
-        public void Constructor_GivenApprovalType_SetsApprovalType()
+        public void Constructor_GivenApprovalType_SetsAction()
         {
             const AccountApprovalActionType approvalType = AccountApprovalActionType.Approve;
             var mockAccount = AccountModels.GetValidAccount(AccountRole.User);
 
             var model = new AccountApprovalConfirmationModel(mockAccount, AccountRole.User, approvalType);
 
-            Assert.AreEqual(approvalType, model.ApprovalType);
+            Assert.AreEqual(approvalType, model.Action);
         }
 
         /// <summary>
         /// Ensures that provided a <see cref="AccountRole"/>, it will be set to the
-        /// <see cref="AccountApprovalConfirmationModel.Role"/> field.
+        /// <see cref="PendingAccountActionViewModel.ActualRole"/> field.
         /// </summary>
         [TestMethod]
-        public void Constructor_GivenAccountRole_SetsAccountRole()
+        public void Constructor_GivenAccountRole_SetsActualRole()
         {
             const AccountRole selectedRole = AccountRole.HeadOfDelegation;
             var mockAccount = AccountModels.GetValidAccount(AccountRole.User);
 
             var model = new AccountApprovalConfirmationModel(mockAccount, selectedRole, AccountApprovalActionType.Activate);
 
-            Assert.AreEqual(selectedRole, model.Role);
+            Assert.AreEqual(selectedRole, model.ActualRole);
+        }
+
+        /// <summary>
+        /// Ensure that if the <see cref="Account"/> is <see cref="Account.Approved"/>,
+        /// the <see cref="PendingAccountActionViewModel.ActualRole"/> is set to its existing <see cref="Account.Role"/>.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_GivenAccountApproved_KeepsSelectedRole()
+        {
+            const AccountRole selectedRole = AccountRole.HeadOfDelegation;
+            const AccountRole accountRole = AccountRole.User;
+
+            var mockAccount = AccountModels.GetValidAccount(accountRole);
+            mockAccount.Approved = true;
+
+            var model = new AccountApprovalConfirmationModel(mockAccount, selectedRole, AccountApprovalActionType.Activate);
+
+            Assert.AreEqual(accountRole, model.ActualRole);
         }
     }
 }
