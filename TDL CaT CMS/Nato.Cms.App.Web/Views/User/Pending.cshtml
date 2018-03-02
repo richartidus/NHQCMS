@@ -1,7 +1,6 @@
 ﻿@using Nato.Cms.Domain.Models.Enums
-@using Nato.Cms.App.Web.Extensions
-@using Nato.Cms.App.Web.Models;
 @using Nato.Cms.App.Web.Models.Users.Enums;
+@using Nato.Cms.App.Web.Controllers;
 @model Nato.Cms.App.Web.Models.PendingAccountsViewModel
 @{
     ViewBag.Title = "Pending";
@@ -9,7 +8,7 @@
 
 <h2>Pending</h2>
 
-@if (TempData["ApprovalSuccess"] != null)
+@if (TempData[UserController.TempDataPendingAccountApprovalSuccessKey] != null)
 {
     <div class="row-fluid">
         <div class="alert alert-success" role="alert">
@@ -198,7 +197,8 @@ else
                                     <span class="input-group-addon">Actual User Type</span>
                                     @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
                                     <span class="input-group-btn">
-                                        <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button>
+                                        @Html.Hidden("Action", AccountApprovalActionType.Approve)
+                                        <button name="Action" value="Approve" type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button>
                                     </span>
                                 </div>
 
@@ -226,9 +226,9 @@ else
             @foreach (var approvalRequest in Model.PendingManagerActivations)
             {
                 var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<AccountRole>(approvalRequest.Account.Role);
-                @Html.AntiForgeryToken()
                 using (Html.BeginForm())
                 {
+                    @Html.AntiForgeryToken()
                     @Html.Hidden("AccountId", approvalRequest.Account.Id)
                     <div class="panel panel-default">
                         <div class="panel-heading" style="font-size: 24px;">
@@ -365,7 +365,8 @@ else
                                 @if (approvalRequest.Account.Approved)
                                 {
                                     <div class="input-group" style="max-width: 450px;">
-                                        <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                        @Html.Hidden("Action", AccountApprovalActionType.Activate)
+                                        <button name="Action" value="Activate" type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                     </div>
                                 }
                                 else
@@ -375,7 +376,7 @@ else
                                         @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
                                         <span class="input-group-btn">
                                             @Html.Hidden("Action", AccountApprovalActionType.Activate)
-                                            <button name="Action" value="Activate" type="submit" class="btn btn-success form-submit"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                            <button name="Action" value="Activate" type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                         </span>
                                     </div>
                                 }
