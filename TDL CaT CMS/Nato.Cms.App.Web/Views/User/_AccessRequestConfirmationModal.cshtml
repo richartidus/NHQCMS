@@ -12,7 +12,7 @@
     };
 }
 
-@using (Ajax.BeginForm("AccessRequestConfirmation", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("AccessRequestConfirmationAjax", null, ajaxOptions, new { id = formId }))
 {
     @Html.HiddenFor(model => model.AccountId)
     @Html.AntiForgeryToken()
