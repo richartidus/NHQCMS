@@ -13,11 +13,6 @@
         /// <summary>
         /// The Activate type.
         /// </summary>
-        Activate = 1,
-
-        /// <summary>
-        /// The Reject type.
-        /// </summary>
-        Reject = 2
+        Activate = 1
     }
 }
