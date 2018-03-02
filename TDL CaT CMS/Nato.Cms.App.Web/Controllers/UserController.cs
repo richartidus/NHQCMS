@@ -71,6 +71,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
 
+
+        /// <summary>
+        /// The TempData key for the approval/activation of a pending <see cref="Account"/>.
+        /// </summary>
+        public const string TempDataPendingAccountApprovalSuccessKey = "AccountApprovalActivationSuccess";
+
         /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
@@ -517,51 +523,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            if (ModelState.IsValid)
-            {
-                var targetAccount = GetRepository<Account>().Get(model.AccountId);
-                var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
+            // Handle the request.
+            HandlePendingAccountRequest(model);
 
-                var currentUser = GetCurrentUser();
-
-                using (var transaction = GetRepository<Account>().BeginTransaction())
-                {
-                    try
-                    {
-                        switch (model.Action)
-                        {
-                            case AccountApprovalActionType.Approve:
-                                workflow.Approve(currentUser, model.ActualRole);
-                                break;
-                            case AccountApprovalActionType.Activate:
-                                workflow.Activate(currentUser, model.ActualRole);
-                                break;
-                            default:
-                                throw new Exception("Invalid action.");
-                        }
-
-                        transaction.Commit();
-                        TempData["ApprovalSuccess"] = true;
-                    }
-                    catch (SmtpException exception)
-                    {
-                        transaction.Rollback();
-
-                        Logger.Fatal(exception.Message);
-                        TempData["ApprovalError"] = "Unable to send email. If problems persist contact system support.";
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
-                }
-            }
-            else
-            {
-                TempData["ApprovalError"] = "Actual User Type is required.";
-            }
-
+            // Redirect to the pending page, showing the temp data messages.
             result = RedirectToAction("Pending", "User");
             return result;
         }
@@ -601,11 +566,21 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Handles the activation/approval of a pending <see cref="Account"/>.
+        /// </summary>
+        /// <param name="model">The model containing details of the account approval/activation request.</param>
+        /// <returns>An action result for the activiation/approval process.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult AccessRequestConfirmation(PendingAccountActionViewModel model)
+        public ActionResult AccessRequestConfirmationAjax(PendingAccountActionViewModel model)
         {
-            return Pending(model);
+            // Handle the pending account request.
+            HandlePendingAccountRequest(model);
+
+            // Errors are handled either via the Exception Filter or TempData,
+            // Which is shown via redirect.
+            return default(ActionResult);
         }
 
         /// <summary>
@@ -1193,6 +1168,66 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Handle a pending <see cref="Account"/> approval/activation request.
+        /// </summary>
+        /// <param name="model">The model containing an <see cref="Account"/> approval/activation request.</param>
+        /// <remarks>
+        /// The success of the approval operation is stored in the <see cref="TempDataPendingAccountApprovalSuccessKey"/>
+        /// Temporary Data entry.
+        /// </remarks>
+        private void HandlePendingAccountRequest(PendingAccountActionViewModel model)
+        {
+            // Temporary data indicating whether the operation was successful.
+            // This is necessary as the method triggers a redirection elsewhere.
+            TempData[TempDataPendingAccountApprovalSuccessKey] = false;
+
+            if (ModelState.IsValid)
+            {
+                var targetAccount = GetRepository<Account>().Get(model.AccountId);
+                var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
+
+                var currentUser = GetCurrentUser();
+
+                using (var transaction = GetRepository<Account>().BeginTransaction())
+                {
+                    try
+                    {
+                        switch (model.Action)
+                        {
+                            case AccountApprovalActionType.Approve:
+                                workflow.Approve(currentUser, model.ActualRole);
+                                break;
+                            case AccountApprovalActionType.Activate:
+                                workflow.Activate(currentUser, model.ActualRole);
+                                break;
+                            default:
+                                throw new Exception("Invalid action.");
+                        }
+
+                        transaction.Commit();
+                        TempData[TempDataPendingAccountApprovalSuccessKey] = true;
+                    }
+                    catch (SmtpException exception)
+                    {
+                        transaction.Rollback();
+
+                        Logger.Fatal(exception.Message);
+                        TempData["ApprovalError"] = "Unable to send email. If problems persist contact system support.";
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+            else
+            {
+                TempData["ApprovalError"] = "Actual User Type is required.";
+            }
         }
     }
 }
