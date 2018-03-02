@@ -12,9 +12,9 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Groups.Participants;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -32,7 +32,6 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
-using Nato.Cms.App.Web.Models.Users.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
