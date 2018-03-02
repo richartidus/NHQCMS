@@ -541,7 +541,8 @@ else
                                     <span class="input-group-addon">Actual User Type</span>
                                     @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
                                     <span class="input-group-btn">
-                                        <button name="Action" value="Activate" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
+                                        @Html.Hidden("Action", AccountApprovalActionType.Activate)
+                                        <button name="Action" value="Approve" type="submit" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Activate</button>
                                     </span>
                                 </div>
 
@@ -574,7 +575,8 @@ else
         function BindOnAccessRequestConfirmation() {
             $(document).on('accessRequestConfirmed', "form", function () {
                 /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
-                ajaxModalHelpers.hide();
+
+                window.location = "@Url.Action("Pending", "User")";
             });
         }
 
