@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var revisionFile = revision.PublishedFile;
 
-                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
+                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser(), true);
 
                 result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {

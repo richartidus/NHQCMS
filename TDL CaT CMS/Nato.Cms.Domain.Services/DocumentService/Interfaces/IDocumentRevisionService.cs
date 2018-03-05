@@ -115,8 +115,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
         /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="skipPermissionCheck">Whether the additional permission checks can be skipped.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
-        Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction);
+        Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false);
 
         /// <summary>
         /// Moves a draft revision from one meeting to another.
