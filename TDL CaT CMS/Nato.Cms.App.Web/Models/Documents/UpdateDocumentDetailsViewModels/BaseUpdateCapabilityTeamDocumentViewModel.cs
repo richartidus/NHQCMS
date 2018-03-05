@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
@@ -33,16 +33,10 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         public bool IsFirstRevision { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Releasability"/> entities for selection.
-        /// </summary>
-        public SelectList Releasabilities { get; set; }
-
-        /// <summary>
         /// Gets or sets the selected <see cref="Releasability"/>.
         /// </summary>
         [Required]
-        [DisplayName("Releasability")]
-        public int ReleasabilityId { get; set; }
+        public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="Classification"/> entities available for selection.
@@ -55,18 +49,5 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         [Required]
         [DisplayName("Classification")]
         public int ClassificationId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected communities/nations for Originators Choice (if selected as a releasability).
-        /// </summary>
-        [DisplayName("Originators Choice")]
-        public ReleasabilityMembersViewModelModal OriginatorsChoice { get; set; }
-            = new ReleasabilityMembersViewModelModal();
-
-        /// <summary>
-        /// Gets or sets the Originators choice releasability.
-        /// </summary>
-        /// <remarks>Used in JS to work out when Originators Choice has been selected.</remarks>
-        public Releasability OriginatorsChoiceReleasability { get; set; }
     }
 }

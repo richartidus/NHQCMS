@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
@@ -14,6 +15,12 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
         /// Unit of work to use for data access.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Dictionary containing how many times each type of Paper document has been counted
+        /// (i.e. How many Working Papers, Information Papers, Presentations are being rolled over to next meeting)
+        /// </summary>
+        private readonly Dictionary<string, int> _paperCounts = new Dictionary<string, int>();
 
         /// <summary>
         /// The revision that needs its document number changing.
@@ -75,7 +82,7 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             return new DocumentNumberChangeViewModel
             {
                 DocumentId = _revisionChanging.Document.Id,
-                CurrentDocumentNumber = _revisionChanging.DocumentName,
+                CurrentDocumentNumber = _revisionChanging.DocumentNumber,
                 NewDocumentNumber = GetNewDocumentNumber(),
                 DocumentType = _revisionChanging.Document.Type.Name
             };
@@ -90,6 +97,12 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             var newDocumentNumber = default(string);
 
             var newDocumentNumberGeneratorFactory = new DocumentNumberGeneratorFactory(_unitOfWork);
+
+            if (_revisionChanging.Document is Paper)
+            {
+                _revisionChanging.Document.SequenceNumber = 0;
+            }
+
             var newDocumentNumberGenerator =
                 newDocumentNumberGeneratorFactory.GetGenerator(_revisionChanging.Document, _meeting);
 
@@ -101,6 +114,23 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             else
             {
                 newDocumentNumber = _revisionChanging.DocumentNumber;
+            }
+
+            if (_revisionChanging.Document is Paper)
+            {
+                // Each type of Paper will have the sequence number 0, so we can use them as a key.
+                if (_paperCounts.ContainsKey(newDocumentNumber) == false)
+                {
+                    // This is the first time this type of Paper has had a number generated, so add it to list
+                    // so we can track how many have been generated (for use as sequence number).
+                    _paperCounts.Add(newDocumentNumber, 0);
+                }
+
+                // Increment the number of times this type of Paper has been used.
+                _paperCounts[newDocumentNumber]++;
+
+                // Replace temporary 00 in number with current sequence number for type of Paper.
+                newDocumentNumber = $"{newDocumentNumber.TrimEnd('0')}{_paperCounts[newDocumentNumber]:d2}";
             }
 
             return newDocumentNumber;

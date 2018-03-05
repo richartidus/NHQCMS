@@ -5,6 +5,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
     /// <summary>
     /// Service for interacting with <see cref="Nation"/> entities.
     /// </summary>
-    public class NationService : DocumentOwnerService<Nation>
+    public class NationService : DocumentOwnerService<Nation>, INationService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NationService"/> class.

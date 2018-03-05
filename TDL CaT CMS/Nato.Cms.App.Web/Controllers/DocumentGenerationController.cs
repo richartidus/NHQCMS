@@ -8,10 +8,10 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.NewDocument.NewNumberJsonRequests;
-using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -65,12 +65,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -82,7 +84,13 @@ namespace Nato.Cms.App.Web.Controllers
                 documentRevisionService);
             _groupService = new GroupService(unitOfWork);
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
+
+        /// <summary>
+        /// Gets the builder for <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        protected ReleasabilityEditorModelBuilder ReleasabilityEditorModelBuilder { get; }
 
         /// <summary>
         /// Index for document generation, gets user to select the group they wish to generate a document for.
@@ -93,12 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var releasabilityMembersViewModel = _releasabilityMembersHelper.PopulateCommunityNations(
-                    new ReleasabilityMembersViewModel(),
-                    GetRepository<Community>().GetNatoCommunity(),
-                    GetCurrentUser().Nationality);
-
-            var model = new DocumentGenerationIndexViewModel(activeGroups, releasabilityMembersViewModel);
+            var model = new DocumentGenerationIndexViewModel(activeGroups);
 
             return View("Index", model);
         }
@@ -112,13 +115,14 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var supportedTypes = new List<DocumentType>();
+            var groupAccount = GetCurrentUser().Accounts.Single(account => account.Group.Id == id);
 
             if (CurrentUserNatoHqStaff())
             {
                 supportedTypes.AddRange(GetImsDocumentTypes());
             }
 
-            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup());
+            supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(groupAccount));
 
             var supportedTypesPropertiesToReturn = supportedTypes
                 .Select(type => new { typeName = type.Name, id = type.Id });
@@ -150,7 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title,
@@ -248,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title,
@@ -310,7 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        viewModel.ReleasabilityId.Value, viewModel.OriginatorsChoice.Members),
+                        viewModel.Releasability.ReleasabilityId.Value, viewModel.Releasability.OriginatorsChoiceMembers),
                     Author = GetCurrentUser(),
                     Title = viewModel.Title,
                     TemplateType = viewModel.TemplateType,
@@ -384,7 +388,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
@@ -923,7 +927,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.ClassificationId),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -979,13 +983,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the document types supported by the supplied group.
         /// </summary>
         /// <returns>Document types that are supported by the passed group.</returns>
-        protected IEnumerable<DocumentType> GetDocumentTypesSupportedByGroup()
+        protected IEnumerable<DocumentType> GetDocumentTypesSupportedByGroup(Account account)
         {
             var documentTypes = GetRepository<DocumentType>().UnderlyingDbSet().
                 Where(documentType =>
                     documentType.IsDeprecated == false
                     && documentType.CanCreate
-                    && documentType.GroupTypeSubmissibleTo == GroupType.CATLevel);
+                    && documentType.GroupTypeSubmissibleTo == GroupType.CATLevel)
+                .ToList() // ToList because PermissionChecker on following line cannot be converted to SQL.
+                .Where(documentType => PermissionChecker.HasPermission(account, documentType.CreatePermission));
 
             // Limit to allow all document types for multinational organisations.
             if (GetCurrentUser().Status == Statuses.MultinationalOrganisation)
@@ -1079,7 +1085,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Year = model.Year,
                 Classification = GetRepository<Classification>().Get(model.ClassificationId),
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
+                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
@@ -1111,7 +1117,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Year = document.Year,
                 Classification = document.Classification,
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.ReleasabilityId.Value, model.OriginatorsChoice.Members),
+                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 TargetSubstructure = document.Group,
                 CapabilityTeam = document.CapabilityTeam,
@@ -1239,7 +1245,8 @@ namespace Nato.Cms.App.Web.Controllers
                 UnitOfWork,
                 GetCurrentUser(),
                 _imsHeaderLogoService,
-                group);
+                group,
+                ReleasabilityEditorModelBuilder);
             var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
             RequireCurrentUserHasGroupPermission(group, viewConfiguration.Permission);
 

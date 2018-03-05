@@ -9,6 +9,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
     public interface IMetadataAdapter
     {
         /// <summary>
+        /// Gets a value indicating whether the adapter modifies the stream.
+        /// </summary>
+        bool ModifiesStream { get; }
+
+        /// <summary>
         /// Gets the value of a SharePoint server property.
         /// </summary>
         /// <param name="property">Name of the property to get the value of.</param>

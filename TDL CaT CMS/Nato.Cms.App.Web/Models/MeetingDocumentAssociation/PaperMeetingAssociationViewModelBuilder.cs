@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -22,22 +23,22 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
-        /// View model factory for constructing a <see cref="PaperMeetingAssociationViewModel"/>.
-        /// </summary>
-        private NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel> _viewModelFactory;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="PaperMeetingAssociationViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">Current user that is constructing the view model.</param>
         /// <param name="group">Group that the view model is for.</param>
         /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
-        public PaperMeetingAssociationViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group group, DocumentOwnerService<DocumentOwner> documentOwnerService)
-            : base(unitOfWork, currentUser, group)
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        public PaperMeetingAssociationViewModelBuilder(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group group,
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, group, releasabilityEditorModelBuilder)
         {
             _documentOwnerService = documentOwnerService;
-            _viewModelFactory = new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(unitOfWork, currentUser, group);
         }
 
         /// <summary>
@@ -60,7 +61,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             Validate();
 
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(UnitOfWork, CurrentUser, SourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
 
             // Retrieve the base capability team build of the view model.
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();

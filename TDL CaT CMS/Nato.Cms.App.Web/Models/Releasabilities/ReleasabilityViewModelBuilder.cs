@@ -1,8 +1,6 @@
-﻿using System.Linq;
-using Nato.Cms.App.Web.Helpers;
+﻿using System;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Releasabilities
 {
@@ -12,9 +10,9 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
     public class ReleasabilityViewModelBuilder
     {
         /// <summary>
-        /// Unit of Work for interaction with the database.
+        /// Builder to populate members.
         /// </summary>
-        private readonly UnitOfWork _unitOfWork;
+        private readonly ReleasabilityMembersViewModelBuilder _releasabilityMembersViewModelBuilder;
 
         /// <summary>
         /// The releasability that the view model will be constructed with.
@@ -22,12 +20,17 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         private Releasability _releasability;
 
         /// <summary>
+        /// Existing view model to base the new view model on.
+        /// </summary>
+        private ReleasabilityViewModel _existingModel;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public ReleasabilityViewModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="releasabilityMembersViewModelBuilder">Builder to populate members.</param>
+        public ReleasabilityViewModelBuilder(ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
         {
-            _unitOfWork = unitOfWork;
+            _releasabilityMembersViewModelBuilder = releasabilityMembersViewModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityMembersViewModelBuilder));
         }
 
         /// <summary>
@@ -42,44 +45,56 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         }
 
         /// <summary>
+        /// Sets an existing view model to base the new view model on.
+        /// </summary>
+        /// <param name="existingModel">Existing model.</param>
+        /// <returns>The current builder object.</returns>
+        public ReleasabilityViewModelBuilder WithViewModel(ReleasabilityViewModel existingModel)
+        {
+            _existingModel = existingModel;
+            return this;
+        }
+
+        /// <summary>
         /// Builds a new <see cref="ReleasabilityViewModel"/>.
         /// </summary>
         /// <returns>A new <see cref="ReleasabilityViewModel"/>.</returns>
         public ReleasabilityViewModel Build()
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(_unitOfWork);
+            var releasabilitiesMembersViewModel = _releasabilityMembersViewModelBuilder
+                .SetExistingReleasability(_releasability)
+                .SetExistingModel(_existingModel?.Members)
+                .SetForceEditorUsersNationality(false)
+                .Build();
 
-            var model = new ReleasabilityViewModel
+            return new ReleasabilityViewModel
             {
                 Id = _releasability == null ? default(int) : _releasability.Id,
-                Name = _releasability == null ? string.Empty : _releasability.Name,
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+                Name = GetReleasabilityName(),
+                Members = releasabilitiesMembersViewModel
             };
-
-            CheckSelectedCommunitiesAndNations(model);
-
-            return model;
         }
 
         /// <summary>
-        /// Check the <see cref="Community"/>  and <see cref="Nation"/> entities that have already been selected
-        /// for a <see cref="ReleasabilityViewModel"/>.
+        /// Gets the name to use for <see cref="ReleasabilityViewModel.Name"/>.
         /// </summary>
-        /// <param name="viewModel">View model to check existing <see cref="Community"/> and <see cref="Nation"/> entities for.</param>
-        private void CheckSelectedCommunitiesAndNations(ReleasabilityViewModel viewModel)
+        /// <returns>Name to use.</returns>
+        private string GetReleasabilityName()
         {
-            if (_releasability != null)
-            {
-                foreach (var community in _releasability.Communities)
-                {
-                    viewModel.Members.CommunitiesList.Single(listItem => listItem.Id == community.Id).Checked = true;
-                }
+            var releasabilityName = string.Empty;
 
-                foreach (var nation in _releasability.Nations)
-                {
-                    viewModel.Members.NationsList.Single(listItem => listItem.Id == nation.Id).Checked = true;
-                }
+            if (_existingModel != null)
+            {
+                // The user provided a name, use it.
+                releasabilityName = _existingModel.Name;
             }
+            else if (_releasability != null)
+            {
+                // No user provided name, but we are using an existing releasability, so use it's name.
+                releasabilityName = _releasability.Name;
+            }
+
+            return releasabilityName;
         }
     }
 }

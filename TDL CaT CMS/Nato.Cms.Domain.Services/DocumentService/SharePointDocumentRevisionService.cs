@@ -221,10 +221,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
                 var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
-                var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                var metadataAdapter = adapterFactory.GetAdapter();
+                var metadataSyncFactory = new MetadataSyncFactory(revision, metadataAdapter);
                 var metadataSync = metadataSyncFactory.GetMetadataSync();
                 metadataSync.Sync(prioritizeCms);
-                sharePointFile.SaveBinary(revisionStream);
+
+                if (metadataAdapter.ModifiesStream)
+                {
+                    sharePointFile.SaveBinary(revisionStream);
+                }
             }
             catch (MetadataSyncException)
             {
@@ -480,8 +485,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
         /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="skipPermissionCheck">Whether the additional permission checks can be skipped.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
-        public Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction)
+        public Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false)
         {
             // Fetch the revision published file from SharePoint.
             var sharePointFile = GetPublishedFileDetails(revision, revisionFile);
@@ -490,10 +496,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             CheckRevisionSecurityRequirements(revision, userPerformingAction);
 
             // Ensure user is allowed to view a published revision.
-            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
-            if (documentPermissionService.HasDocumentPermission(revision.Document, Permission.DocumentsViewPublishedDocuments) == false)
+            if (skipPermissionCheck == false)
             {
-                throw new UnauthorizedAccessException("File cannot be viewed as user does not have the required permission.");
+                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
+                if (documentPermissionService.HasDocumentPermission(revision.Document, Permission.DocumentsViewPublishedDocuments) == false)
+                {
+                    throw new UnauthorizedAccessException("File cannot be viewed as user does not have the required permission.");
+                }
             }
 
             // Return the file stream.

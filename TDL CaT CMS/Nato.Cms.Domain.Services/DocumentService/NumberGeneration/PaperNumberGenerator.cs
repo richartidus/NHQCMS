@@ -105,11 +105,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 
             if (_revisionNumber.HasValue && _revisionNumber > 0)
             {
-                documentNumber = $"{GetNumber()}-R{_revisionNumber}-{_title}";
+                documentNumber = $"{GetNumber()}-R{_revisionNumber}";
             }
             else
             {
-                documentNumber = $"{GetNumber()}-{_title}";
+                documentNumber = $"{GetNumber()}";
             }
 
             return documentNumber;

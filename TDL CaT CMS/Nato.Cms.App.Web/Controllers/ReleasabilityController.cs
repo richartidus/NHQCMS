@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -6,8 +7,7 @@ using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with <see cref="Releasability"/> entities.
         /// </summary>
-        private readonly ReleasabilityService _releasabilityService;
+        private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
         /// Builder for constructing <see cref="ReleasabilityViewModel"/>s.
@@ -38,14 +38,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="releasabilityService">Service for interacting with <see cref="Releasability"/> entities.</param>
+        /// <param name="releasabilityViewModelBuilder">Builder for constructing <see cref="ReleasabilityViewModel"/>s.</param>
+        /// <param name="releasabilityDomainModelBuilder">Builder for constructing <see cref="Releasability"/> models.</param>
         public ReleasabilityController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IReleasabilityService releasabilityService,
+            ReleasabilityViewModelBuilder releasabilityViewModelBuilder,
+            ReleasabilityDomainModelBuilder releasabilityDomainModelBuilder)
             : base(logger, unitOfWork)
         {
-            _releasabilityService = new ReleasabilityService(unitOfWork);
-            _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(unitOfWork);
-            _releasabilityDomainModelBuilder = new ReleasabilityDomainModelBuilder(unitOfWork);
+            _releasabilityService = releasabilityService ?? throw new ArgumentNullException(nameof(releasabilityService));
+            _releasabilityViewModelBuilder = releasabilityViewModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityViewModelBuilder));
+            _releasabilityDomainModelBuilder = releasabilityDomainModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityDomainModelBuilder));
         }
 
         /// <summary>
@@ -55,10 +61,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var originatorsChoice = GetRepository<Releasability>().GetOriginatorsChoice();
-            var releasabilities = GetRepository<Releasability>()
-                .GetDisplayableReleasabilities()
-                .Where(releasability => releasability.Id != originatorsChoice.Id)
+            var releasabilities = _releasabilityService
+                .GetSelectableReleasabilities()
+                .ToList()
                 .Select(
                     releasability => _releasabilityViewModelBuilder
                         .WithDomainModel(releasability)
@@ -89,7 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            var rebuiltModel = _releasabilityViewModelBuilder
+                .WithViewModel(viewModel)
+                .Build();
+            ActionResult result = View(rebuiltModel);
 
             if (ModelState.IsValid)
             {
@@ -129,21 +137,25 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Updates the Releasability within the database
         /// </summary>
-        /// <param name="model">View model the form will bind to</param>
+        /// <param name="viewModel">View model the form will bind to</param>
         /// <returns>Redirect to index on success, view with errors otherwise</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ReleasabilityViewModel model)
+        public ActionResult Update(ReleasabilityViewModel viewModel)
         {
-            ActionResult returnView = View(model);
+            var releasabilityToUpdate = _releasabilityService.Get(viewModel.Id);
+            var rebuiltModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToUpdate)
+                .WithViewModel(viewModel)
+                .Build();
+            ActionResult returnView = View(rebuiltModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var releasabilityToUpdate = _releasabilityService.Get(model.Id);
                     var releasability = _releasabilityDomainModelBuilder
-                        .WithViewModel(model)
+                        .WithViewModel(rebuiltModel)
                         .WithDomainModel(releasabilityToUpdate)
                         .Build();
 
@@ -234,7 +246,7 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityToReinstate = _releasabilityService.Get(viewModel.Id, true);
            _releasabilityService.Archive(releasabilityToReinstate, false);
 
-            return RedirectToAction("Archived");
+            return RedirectToAction(nameof(Archived));
         }
     }
 }

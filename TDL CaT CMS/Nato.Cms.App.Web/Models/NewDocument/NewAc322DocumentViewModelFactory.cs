@@ -1,12 +1,11 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -27,12 +26,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         public NewAc322DocumentViewModelFactory(
             UnitOfWork unitOfWork,
             User currentUser,
             Group sourceGroup,
-            ImsHeaderLogoService imsHeaderLogoService)
-            : base(unitOfWork, currentUser, sourceGroup)
+            ImsHeaderLogoService imsHeaderLogoService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
         }
@@ -57,7 +58,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(
                 UnitOfWork,
                 CurrentUser,
-                SourceGroup);
+                SourceGroup,
+                ReleasabilityEditorModelBuilder);
 
             var viewModel = documentViewFactory.Build();
 
