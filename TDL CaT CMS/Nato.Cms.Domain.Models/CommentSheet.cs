@@ -143,7 +143,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns><see cref="Document"/> name of a given <see cref="Revision"/>.</returns>
         protected override string GenerateRevisionDocumentName(int revisionNumber)
         {
-            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}-{Title}" : $"{DocumentNumberBase}-{Title}";
+            return revisionNumber > 0 ? $"{DocumentNumberBase}-R{revisionNumber}" : DocumentNumberBase;
         }
     }
 }
