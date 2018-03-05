@@ -1202,8 +1202,6 @@ namespace Nato.Cms.App.Web.Controllers
                             case AccountApprovalActionType.Activate:
                                 workflow.Activate(currentUser, model.ActualRole);
                                 break;
-                            default:
-                                throw new Exception("Invalid action.");
                         }
 
                         transaction.Commit();
