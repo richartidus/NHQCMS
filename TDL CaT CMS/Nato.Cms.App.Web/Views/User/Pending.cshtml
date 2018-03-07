@@ -101,11 +101,11 @@ else
                     success: function (responseData) {
                         ajaxModalHelpers.replaceResponse(responseData);
                         $("#ajaxModalLabel").text("Action Confirmation");
-                        $("#ajaxModal").modal('show');
+                        ajaxModalHelpers.show();
                     },
                     error: function (responseData) {
                         ajaxModalHelpers.replaceResponse(responseData.responseText);
-                        $("#ajaxModal").modal('show');
+                        ajaxModalHelpers.show();
                     }
                 });
             });
