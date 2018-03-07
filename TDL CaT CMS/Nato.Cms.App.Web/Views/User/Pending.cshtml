@@ -17,7 +17,7 @@
     </div>
 }
 
-@if (TempData["RejectionSuccess"] != null)
+@if (TempData[UserController.TempDataPendingAccountRejectionSuccessKey] != null)
 {
     <div class="row-fluid">
         <div class="alert alert-success" role="alert">
@@ -26,11 +26,11 @@
     </div>
 }
 
-@if (TempData["ApprovalError"] != null)
+@if (TempData[UserController.TempDataPendingAccountApprovalErrorKey] != null)
 {
     <div class="row-fluid">
         <div class="alert alert-danger" role="alert">
-            <span class="glyphicon glyphicon-exclamation-sign"></span> @TempData["ApprovalError"]
+            <span class="glyphicon glyphicon-exclamation-sign"></span> @TempData[UserController.TempDataPendingAccountApprovalErrorKey]
         </div>
     </div>
 }

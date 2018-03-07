@@ -42,6 +42,21 @@ namespace Nato.Cms.App.Web.Controllers
     public class UserController : StandardMvcControllerBase<UserDetailsViewModel, User>
     {
         /// <summary>
+        /// The TempData key for the success of an approval/activation of a pending <see cref="Account"/>.
+        /// </summary>
+        public const string TempDataPendingAccountApprovalSuccessKey = "AccountApprovalActivationSuccess";
+
+        /// <summary>
+        /// The TempData key for the error message for the approval/activation of a pending <see cref="Account"/>.
+        /// </summary>
+        public const string TempDataPendingAccountApprovalErrorKey = "AccountApprovalActivationError";
+
+        /// <summary>
+        /// The TempData key for the rejection of a rejection of a pending <see cref="Account"/>.
+        /// </summary>
+        public const string TempDataPendingAccountRejectionSuccessKey = "AccountRejectionSuccess";
+
+        /// <summary>
         /// The length of the creation token.
         /// </summary>
         private const int CreationTokenLength = 24;
@@ -70,12 +85,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Access request factory for generating work flows.
         /// </summary>
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
-
-
-        /// <summary>
-        /// The TempData key for the approval/activation of a pending <see cref="Account"/>.
-        /// </summary>
-        public const string TempDataPendingAccountApprovalSuccessKey = "AccountApprovalActivationSuccess";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
@@ -627,7 +636,7 @@ namespace Nato.Cms.App.Web.Controllers
                         workflow.Reject(GetCurrentUser(), model.Reason);
                         transaction.Commit();
 
-                        TempData["RejectionSuccess"] = true;
+                        TempData[TempDataPendingAccountRejectionSuccessKey] = true;
                         result = RedirectToAction("Pending");
                     }
                     catch (Exception exception)
@@ -1215,7 +1224,7 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Rollback();
 
                         Logger.Fatal(exception.Message);
-                        TempData["ApprovalError"] = "Unable to send email. If problems persist contact system support.";
+                        TempData[TempDataPendingAccountApprovalErrorKey] = "Unable to send email. If problems persist contact system support.";
                     }
                     catch (Exception)
                     {
@@ -1226,7 +1235,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                TempData["ApprovalError"] = "Actual User Type is required.";
+                TempData[TempDataPendingAccountApprovalErrorKey] = "Actual User Type is required.";
             }
         }
     }
