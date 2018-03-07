@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
@@ -1202,6 +1203,8 @@ namespace Nato.Cms.App.Web.Controllers
                             case AccountApprovalActionType.Activate:
                                 workflow.Activate(currentUser, model.ActualRole);
                                 break;
+                            default:
+                                throw new InvalidEnumArgumentException(nameof(model.Action), (int)model.Action, typeof(AccountApprovalActionType));
                         }
 
                         transaction.Commit();
