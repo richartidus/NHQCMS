@@ -77,12 +77,6 @@ var ajaxModalHelpers = {
         $('#ajaxModalContent').append($('<div/>').addClass('modal-footer'));
     },
 
-    hide: function () {
-        /// <summary>Hides the ajax modal.</summary>
-
-        $("#ajaxModal").modal('hide');
-    },
-
     show: function () {
         /// <summary>Shows the ajax modal.</summary>
 
