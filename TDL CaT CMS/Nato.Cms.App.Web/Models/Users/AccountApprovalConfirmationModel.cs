@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             if (account == null)
             {
-                throw new ArgumentNullException(nameof(Account), "Account cannot be null.");
+                throw new ArgumentNullException(nameof(account), "Account cannot be null.");
             }
 
             AccountId = account.Id;

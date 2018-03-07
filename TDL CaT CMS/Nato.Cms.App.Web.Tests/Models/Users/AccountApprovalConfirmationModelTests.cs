@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual(nameof(Account), exception.ParamName);
+                Assert.AreEqual("account", exception.ParamName);
             }
         }
 
