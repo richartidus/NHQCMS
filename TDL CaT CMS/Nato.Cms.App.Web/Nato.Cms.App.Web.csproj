@@ -531,6 +531,7 @@
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\NodeType.cs" />
+    <Compile Include="Models\Users\AccountApprovalConfirmationModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
@@ -595,6 +596,7 @@
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
+    <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependencyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoFileServiceDependencyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
@@ -1443,6 +1445,11 @@
     <Content Include="Views\SharePointExplorer\_RootFolderList.cshtml" />
     <Content Include="Views\SharePointExplorer\_FileList.cshtml" />
     <Content Include="Views\SharePointExplorer\_UserList.cshtml" />
+    <Content Include="Views\User\_AccessRequestConfirmationModal.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingGroupManagerApprovalAccounts.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingHodApprovalAccounts.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingSuperUserApprovalAccounts.cshtml" />
+    <Content Include="Views\User\PendingAccounts\_PendingAccountDetail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

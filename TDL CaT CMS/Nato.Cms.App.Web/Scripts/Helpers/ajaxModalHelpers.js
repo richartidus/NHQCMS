@@ -75,5 +75,11 @@ var ajaxModalHelpers = {
         $('#ajaxModalContent').empty();
         $('#ajaxModalContent').append($('<div/>').addClass('modal-body'));
         $('#ajaxModalContent').append($('<div/>').addClass('modal-footer'));
+    },
+
+    show: function () {
+        /// <summary>Shows the ajax modal.</summary>
+
+        $("#ajaxModal").modal('show');
     }
 }
