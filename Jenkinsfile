@@ -200,6 +200,9 @@ pipeline {
 
         stage('Deploy - Master') {
             agent { label 'vs2017 && net46' }
+            when {
+                branch 'master'
+            }
             steps {
                 dir('deploy-master') {
                     // Deploy SharePoint solution to SP-NAT001-DEV (hosts master and development SharePoint sites).
