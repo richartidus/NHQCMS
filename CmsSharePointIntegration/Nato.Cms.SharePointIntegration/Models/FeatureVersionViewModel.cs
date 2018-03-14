@@ -18,7 +18,6 @@ namespace Nato.Cms.SharePointIntegration.Models
         {
             DisplayName = feature.GetTitle(CultureInfo.InvariantCulture);
             Version = feature.Version.ToString();
-            UIVersion = feature.UIVersion;
         }
 
         /// <summary>
@@ -30,11 +29,6 @@ namespace Nato.Cms.SharePointIntegration.Models
         /// Gets or sets the version number of the feature.
         /// </summary>
         public string Version { get; set; }
-
-        /// <summary>
-        /// Gets or sets the UI version number of the feature.
-        /// </summary>
-        public string UIVersion { get; set; }
 
         /// <summary>
         /// Converts an enumerable of features to view models.

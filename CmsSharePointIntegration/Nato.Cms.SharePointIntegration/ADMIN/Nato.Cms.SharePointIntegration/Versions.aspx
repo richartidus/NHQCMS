@@ -31,7 +31,7 @@
             <% foreach (var feature in Model) { %>
                 <tr>
                     <td><%: feature.DisplayName %></td>
-                    <td><%: feature.UIVersion %> (<%: feature.Version %>)</td>
+                    <td><%: feature.Version %></td>
                 </tr>
             <% } %>
         </tbody>
