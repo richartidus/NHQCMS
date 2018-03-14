@@ -40,7 +40,7 @@ namespace Nato.Cms.SharePointIntegration.Common.BuildTools
 
                 var assemblyInformationalVersion = FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).ProductVersion;
                 Log.LogMessage(MessageImportance.Normal, string.Format("Setting feature UI version to: {0}", assemblyInformationalVersion));
-                feature.UIVersion = assemblyVersion;
+                feature.UIVersion = assemblyVersion.ToString();
 
                 FeatureManager.WriteFeature(feature, fullPath);
             }
