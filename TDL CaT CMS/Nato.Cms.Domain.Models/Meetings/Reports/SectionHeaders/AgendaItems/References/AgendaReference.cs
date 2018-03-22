@@ -33,8 +33,8 @@
         public virtual AgendaAgendaItem AgendaAgendaItem { get; set; }
 
         /// <summary>
-        /// Gets the positional scope (<see cref="AgendaAgendaItem"/>) the reference belongs to.
+        /// Gets the positional context (<see cref="AgendaAgendaItem"/>) the reference belongs to.
         /// </summary>
-        public override IDataStoreEntity PositionScope => AgendaAgendaItem;
+        public override IDataStoreEntity PositionContext => AgendaAgendaItem;
     }
 }

@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ref
     /// <summary>
     /// Represents shared properties between all references.
     /// </summary>
-    public abstract class BaseReference : BaseAgendaItemElement<BaseReference>, IScopedPositionalEntity
+    public abstract class BaseReference : BaseAgendaItemElement<BaseReference>, IPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -54,9 +54,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ref
         }
 
         /// <summary>
-        /// Gets the positional scope (agenda item) the reference belongs to.
+        /// Gets the positional context (agenda item) the reference belongs to.
         /// </summary>
-        public abstract IDataStoreEntity PositionScope { get; }
+        public abstract IDataStoreEntity PositionContext { get; }
 
         /// <summary>
         /// Gets or sets the <see cref="Revision"/> being referenced.

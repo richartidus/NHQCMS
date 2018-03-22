@@ -6,11 +6,11 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
-    /// Service for working with instances of <see cref="IScopedPositionalEntity"/>.
+    /// Service for working with instances of <see cref="IPositionalEntity"/>.
     /// </summary>
     /// <typeparam name="TPositionalEntity">Type of the positional entity.</typeparam>
     public class PositionalEntityService<TPositionalEntity> : BaseDbEntityService<TPositionalEntity>
-        where TPositionalEntity : DataStoreEntityBase, IScopedPositionalEntity
+        where TPositionalEntity : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="PositionalEntityService{TEntity}"/> class.
@@ -22,10 +22,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Swaps the <see cref="IScopedPositionalEntity.Position"/> values of two <see cref="IScopedPositionalEntity"/> entities.
+        /// Swaps the <see cref="IPositionalEntity.Position"/> values of two <see cref="IPositionalEntity"/> entities.
         /// </summary>
-        /// <param name="entityA">First <see cref="IScopedPositionalEntity"/> to swap.</param>
-        /// <param name="entityB">Second <see cref="IScopedPositionalEntity"/> to swap.</param>
+        /// <param name="entityA">First <see cref="IPositionalEntity"/> to swap.</param>
+        /// <param name="entityB">Second <see cref="IPositionalEntity"/> to swap.</param>
         public void SwapPositions(TPositionalEntity entityA, TPositionalEntity entityB)
         {
             if (entityA == null)
@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             }
 
             // Ensure entities are part of the same context.
-            if (entityA.PositionScope.Id != entityB.PositionScope.Id)
+            if (entityA.PositionContext.Id != entityB.PositionContext.Id)
             {
                 throw new DifferentPositionContextException<TPositionalEntity>(entityA, entityB);
             }

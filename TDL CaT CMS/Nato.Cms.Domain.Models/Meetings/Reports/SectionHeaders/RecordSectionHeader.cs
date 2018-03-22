@@ -33,9 +33,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         }
 
         /// <summary>
-        /// Gets the positional scope (<see cref="Record"/>) the header belongs to.
+        /// Gets the positional context (<see cref="Record"/>) the header belongs to.
         /// </summary>
-        public override IDataStoreEntity PositionScope => Record;
+        public override IDataStoreEntity PositionContext => Record;
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaItemElementState"/> of the reference.
