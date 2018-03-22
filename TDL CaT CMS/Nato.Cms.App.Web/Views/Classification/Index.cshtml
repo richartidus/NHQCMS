@@ -27,9 +27,39 @@
         <tbody>
             @foreach (var item in Model)
             {
-                <tr>
+                <tr data-classification-id="@item.Id">
                     <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
-                    <td class="text-right">@Html.ActionLink("Archive", "Archive", new { id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
+                    <td class="text-right">
+                        <div class="btn-group reorder-group">
+                            @if (item.Id == Model.First().Id)
+                            {
+                                <button class="btn btn-sm btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="up" class="btn btn-sm btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-up"></span>
+                                </button>
+                            }
+
+                            @if (item.Id == Model.Last().Id)
+                            {
+                                <button class="btn btn-sm btn-default" disabled="disabled">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                            else
+                            {
+                                <button data-direction="down" class="btn btn-sm btn-default reorder-btn">
+                                    <span class="glyphicon glyphicon-arrow-down"></span>
+                                </button>
+                            }
+                        </div>
+
+                        @Html.ActionLink("Archive", "Archive", new { id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                    </td>
                 </tr>
             }
         </tbody>
@@ -40,4 +70,52 @@
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 @section scripts{
+    <script>
+        $(document).ready(function () {
+            /// <summary>Bind event handlers for the panel.</summary>
+
+            $(".reorder-btn").click(onReorderButtonClick);
+        });
+
+        function onReorderButtonClick() {
+            /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+            // Disable buttons to prevent further user input.
+            disableButtons();
+
+            // Store data related to the clicked button before it is removed from the DOM by a processing message.
+            var direction = $(this).data('direction');
+            var movingRow = $(this).closest('tr');
+
+            // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+            movingRow
+                .find('.btn-group')
+                .replaceWith(ajaxHelpers.getProcessingSpan());
+
+            // Get the row being swapped with, based on the arrow that was clicked.
+            var swappingRow;
+            if (direction === 'up') {
+                swappingRow = movingRow.prev();
+            } else {
+                swappingRow = movingRow.next();
+            }
+
+            // Create the object that will be sent to the server via AJAX.
+            var postData = {
+                classificationAId: movingRow.data('classificationId'),
+                classificationBId: swappingRow.data('classificationId')
+            };
+
+            // Begin the request to swap the items. Replace the panel with the content returned by the server.
+            $.post("@Url.Action("SwapPositions")", postData, function(response) {
+                window.location.reload();
+            });
+        }
+
+        function disableButtons() {
+            /// <summary>Disables all buttons / links within the view.</summary>
+
+            $('a, :button').attr('disabled', 'disabled');
+        };
+    </script>
 }

@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -46,6 +47,24 @@ namespace Nato.Cms.App.Web.Controllers
                 .OrderBy(classification => classification.Position);
 
             return View("Index", classifications);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="Classification"/> entities.
+        /// </summary>
+        /// <param name="classificationAId">Id of the first <see cref="Classification"/> to swap.</param>
+        /// <param name="classificationBId">Id of the second <see cref="Classification"/> to swap.</param>
+        /// <returns>OK result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public HttpStatusCodeResult SwapPositions(int classificationAId, int classificationBId)
+        {
+            var classificationA = _classificationService.Get(classificationAId);
+            var classificationB = _classificationService.Get(classificationBId);
+
+            _classificationService.SwapPositions(classificationA, classificationB);
+
+            return new HttpStatusCodeResult(HttpStatusCode.OK);
         }
 
         /// <summary>
