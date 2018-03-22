@@ -8,15 +8,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <see cref="IScopedPositionalEntity.PositionScope"/>.
     /// </summary>
     /// <typeparam name="T">Type of <see cref="IScopedPositionalEntity"/> that mismatched.</typeparam>
-    public class DifferentPositionContextException<T> : Exception
+    public class DifferentPositionScopeException<T> : Exception
         where T : IScopedPositionalEntity
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DifferentPositionContextException{T}"/> class.
+        /// Initializes a new instance of the <see cref="DifferentPositionScopeException{T}"/> class.
         /// </summary>
-        /// <param name="entityA">First <see cref="IScopedPositionalEntity"/> with mismatching context.</param>
-        /// <param name="entityB">Second <see cref="IScopedPositionalEntity"/> with mismatching context.</param>
-        public DifferentPositionContextException(T entityA, T entityB)
+        /// <param name="entityA">First <see cref="IScopedPositionalEntity"/> with mismatching scope.</param>
+        /// <param name="entityB">Second <see cref="IScopedPositionalEntity"/> with mismatching scope.</param>
+        public DifferentPositionScopeException(T entityA, T entityB)
             : base($"{nameof(T)} entities have different {nameof(IScopedPositionalEntity.PositionScope)} values.")
         {
             EntityA = entityA;
