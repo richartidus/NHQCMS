@@ -16,6 +16,7 @@ namespace Nato.Cms.App.Web.Models
         {
             Id = classification.Id;
             Name = classification.Name;
+            Position = classification.Position;
         }
 
         /// <summary>
@@ -35,6 +36,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the position of the Classification.
+        /// </summary>
+        public int Position { get; set; }
 
         /// <summary>
         /// Returns the view model represented as a domain model.
