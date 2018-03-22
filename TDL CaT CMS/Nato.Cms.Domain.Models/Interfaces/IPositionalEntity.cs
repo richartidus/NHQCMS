@@ -1,7 +1,7 @@
 ﻿namespace Nato.Cms.Domain.Models.Interfaces
 {
     /// <summary>
-    /// Interface for entities that can be positioned within a scope (parent object).
+    /// Interface for entities that can be positioned.
     /// </summary>
     public interface IPositionalEntity : IDataStoreEntity
     {
