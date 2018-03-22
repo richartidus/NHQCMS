@@ -35,9 +35,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Gets the positional context (<see cref="AgendaSectionHeader"/>) the reference belongs to.
+        /// Gets the positional scope (<see cref="AgendaSectionHeader"/>) the reference belongs to.
         /// </summary>
-        public override IDataStoreEntity PositionContext => AgendaSectionHeader;
+        public override IDataStoreEntity PositionScope => AgendaSectionHeader;
 
         /// <summary>
         /// Gets or sets the <see cref="AgendaSectionHeader"/> the <see cref="AgendaAgendaItem"/> was raised against.

@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     /// <summary>
     /// Represents shared properties between all Actions.
     /// </summary>
-    public abstract class BaseAction : BaseAgendaItemElement<BaseAction>, IPositionalEntity
+    public abstract class BaseAction : BaseAgendaItemElement<BaseAction>, IScopedPositionalEntity
     {
         /// <summary>
         /// Maximum length for the <see cref="Description"/> property.
@@ -65,9 +65,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets the positional context (agenda item) the action belongs to.
+        /// Gets the positional scope (agenda item) the action belongs to.
         /// </summary>
-        public abstract IDataStoreEntity PositionContext { get; }
+        public abstract IDataStoreEntity PositionScope { get; }
 
         /// <summary>
         /// Gets or sets the description of the action.

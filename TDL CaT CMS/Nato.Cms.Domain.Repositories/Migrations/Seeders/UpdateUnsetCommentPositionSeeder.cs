@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Where(comment => comment.Position == unsetPositionValue)
                 .OrderBy(comment => comment.Id)
                 .ToList()
-                .GroupBy(comment => comment.PositionContext.Id);
+                .GroupBy(comment => comment.PositionScope.Id);
 
             foreach (var unsetCommentContext in unsetCommentContexts)
             {

@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
     /// <summary>
     /// A comment for a <see cref="RecordAction"/>.
     /// </summary>
-    public class RecordActionComment : DataStoreEntityBase, IPositionalEntity
+    public class RecordActionComment : DataStoreEntityBase, IScopedPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Comment"/>.
@@ -93,8 +93,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public int Position { get; set; }
 
         /// <summary>
-        /// Gets the positional context (<see cref="RecordAction"/>) the comment belongs to.
+        /// Gets the positional scope (<see cref="RecordAction"/>) the comment belongs to.
         /// </summary>
-        public IDataStoreEntity PositionContext => RecordAction;
+        public IDataStoreEntity PositionScope => RecordAction;
     }
 }

@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
 {
-    public abstract class BaseAgendaItem : DataStoreEntityBase, IPositionalEntity
+    public abstract class BaseAgendaItem : DataStoreEntityBase, IScopedPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -57,9 +57,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems
         }
 
         /// <summary>
-        /// Gets the positional context (<see cref="AgendaSectionHeader"/>) the reference belongs to.
+        /// Gets the positional scope (<see cref="AgendaSectionHeader"/>) the reference belongs to.
         /// </summary>
-        public abstract IDataStoreEntity PositionContext { get; }
+        public abstract IDataStoreEntity PositionScope { get; }
 
         /// <summary>
         /// Gets or sets the name of the <see cref="AgendaAgendaItem"/>.

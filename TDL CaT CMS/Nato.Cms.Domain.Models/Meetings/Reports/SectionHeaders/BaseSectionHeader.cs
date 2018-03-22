@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
 {
-    public abstract class BaseSectionHeader : DataStoreEntityBase, IPositionalEntity
+    public abstract class BaseSectionHeader : DataStoreEntityBase, IScopedPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -57,9 +57,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders
         }
 
         /// <summary>
-        /// Gets the positional context the header belongs to.
+        /// Gets the positional scope the header belongs to.
         /// </summary>
-        public abstract IDataStoreEntity PositionContext { get; }
+        public abstract IDataStoreEntity PositionScope { get; }
 
         /// <summary>
         /// Gets or sets the name of the <see cref="BaseSectionHeader"/>.

@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
     {
         /// <summary>
         /// Ensures <see cref="PositionalEntityService{TPositionalEntity}.SwapPositions"/> correctly swaps the
-        /// <see cref="IPositionalEntity.Position"/> properties of two <see cref="IPositionalEntity"/> entities.
+        /// <see cref="IScopedPositionalEntity.Position"/> properties of two <see cref="IScopedPositionalEntity"/> entities.
         /// </summary>
         [TestMethod]
         public void SwapPositions_Valid_Swaps()
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
         /// <summary>
         /// Ensures <see cref="PositionalEntityService{TPositionalEntity}.SwapPositions"/> throws if the provided
-        /// entities have different parent <see cref="IPositionalEntity.PositionContext"/>s.
+        /// entities have different parent <see cref="IScopedPositionalEntity.PositionScope"/>s.
         /// </summary>
         [TestMethod]
         public void SwapPositions_DifferentContext_Throws()

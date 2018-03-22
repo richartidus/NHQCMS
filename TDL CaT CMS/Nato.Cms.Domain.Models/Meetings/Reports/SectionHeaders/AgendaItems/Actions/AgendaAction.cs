@@ -42,9 +42,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = new List<AgendaActionItem>();
 
         /// <summary>
-        /// Gets the positional context (<see cref="AgendaAgendaItem"/>) the action belongs to.
+        /// Gets the positional scope (<see cref="AgendaAgendaItem"/>) the action belongs to.
         /// </summary>
-        public override IDataStoreEntity PositionContext => AgendaAgendaItem;
+        public override IDataStoreEntity PositionScope => AgendaAgendaItem;
 
         /// <summary>
         /// Gets the <see cref="Meeting"/> the action was raised at.

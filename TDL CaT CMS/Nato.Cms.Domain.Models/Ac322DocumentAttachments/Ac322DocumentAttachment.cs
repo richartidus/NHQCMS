@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Models.Ac322DocumentAttachments
     /// <summary>
     /// Represents a attachment between an <see cref="Ac322Document"/> and a <see cref="Revision"/>.
     /// </summary>
-    public abstract class Ac322DocumentAttachment : DataStoreEntityBase, IPositionalEntity
+    public abstract class Ac322DocumentAttachment : DataStoreEntityBase, IScopedPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Position"/>.
@@ -69,9 +69,9 @@ namespace Nato.Cms.Domain.Models.Ac322DocumentAttachments
         }
 
         /// <summary>
-        /// Gets the positional context (<see cref="Ac322Document"/>) that the attachment is within.
+        /// Gets the positional scope (<see cref="Ac322Document"/>) that the attachment is within.
         /// </summary>
-        public IDataStoreEntity PositionContext => Ac322Document;
+        public IDataStoreEntity PositionScope => Ac322Document;
 
         /// <summary>
         /// Gets the ID of <see cref="Ac322Document"/>.
