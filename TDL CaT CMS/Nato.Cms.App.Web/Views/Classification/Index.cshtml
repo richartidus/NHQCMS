@@ -82,7 +82,7 @@
 @section scripts{
     <script>
         $(document).ready(function () {
-            /// <summary>Bind event handlers for the panel.</summary>
+            /// <summary>Bind event handlers for the view.</summary>
 
             $(".reorder-btn").click(onReorderButtonClick);
         });
@@ -116,8 +116,8 @@
                 classificationBId: swappingRow.data('classificationId')
             };
 
-            // Begin the request to swap the items. Replace the panel with the content returned by the server.
-            $.post("@Url.Action("SwapPositions")", postData, function(response) {
+            // Begin the request to swap the items. Reload the page on success
+            $.post("@Url.Action("SwapPositions")", postData, function() {
                 window.location.reload();
             });
         }
