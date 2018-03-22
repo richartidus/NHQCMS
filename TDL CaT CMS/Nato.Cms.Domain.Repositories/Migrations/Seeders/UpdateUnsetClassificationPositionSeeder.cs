@@ -32,8 +32,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             // Look for any Classifications with a Position of 0.
             var unsetClassifications = DbContext
                 .Set<Classification>()
-                .Where(comment => comment.Position == unsetPositionValue)
-                .OrderBy(comment => comment.Id)
+                .Where(classification => classification.Position == unsetPositionValue)
+                .OrderBy(classification => classification.Id)
                 .ToList();
 
             if (unsetClassifications.Any())
@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 // have become mixed in with set positions).
                 var highestPosition = DbContext
                     .Set<Classification>()
-                    .Max(comment => comment.Position);
+                    .Max(classification => classification.Position);
 
                 foreach (var unsetClassification in unsetClassifications)
                 {
