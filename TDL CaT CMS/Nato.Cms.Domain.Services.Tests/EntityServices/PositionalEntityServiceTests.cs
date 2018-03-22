@@ -144,9 +144,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             try
             {
                 service.SwapPositions(positionalEntityA, positionalEntityB);
-                Assert.Fail($"{nameof(DifferentPositionScopeException<AgendaAction>)} not thrown.");
+                Assert.Fail($"{nameof(DifferentPositionContextException<AgendaAction>)} not thrown.");
             }
-            catch (DifferentPositionScopeException<AgendaAction> exception)
+            catch (DifferentPositionContextException<AgendaAction> exception)
             {
                 Assert.AreSame(positionalEntityA, exception.EntityA);
                 Assert.AreSame(positionalEntityB, exception.EntityB);
