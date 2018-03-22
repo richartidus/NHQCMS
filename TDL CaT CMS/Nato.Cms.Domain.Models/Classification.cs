@@ -1,11 +1,12 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Model for Classifications
     /// </summary>
-    public class Classification : DataStoreEntityBase
+    public class Classification : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
         /// Member variable for <see cref="Name"/> property
@@ -54,5 +55,10 @@ namespace Nato.Cms.Domain.Models
                 _name = trimValue;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the position of the entity.
+        /// </summary>
+        public int Position { get; set; }
     }
 }
