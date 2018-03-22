@@ -57,8 +57,13 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the position of the entity.
+        /// Gets or sets the position of the entity within <see cref="PositionContext"/>.
         /// </summary>
         public int Position { get; set; }
+
+        /// <summary>
+        /// Gets the context (parent object) that the positional entity belongs to.
+        /// </summary>
+        public IDataStoreEntity PositionContext => null;
     }
 }
