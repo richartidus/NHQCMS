@@ -64,6 +64,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the context (parent object) that the positional entity belongs to.
         /// </summary>
+        /// <remarks>Null because Classifications are global; they are not part of a context.</remarks>
         public IDataStoreEntity PositionContext => null;
     }
 }
