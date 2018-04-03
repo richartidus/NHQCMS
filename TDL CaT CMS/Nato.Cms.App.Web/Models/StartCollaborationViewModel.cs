@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Nato.Cms.App.Web.Filters.Validation;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -34,6 +35,8 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Collaborators to work on document
         /// </summary>
+        [Required]
+        [EnsureMinimumElements(1, ErrorMessage = "Cannot start collaboration without collaborators." )]
         public List<CollaboratorViewModel> Collaborators { get; set; }
 
         /// <summary>
