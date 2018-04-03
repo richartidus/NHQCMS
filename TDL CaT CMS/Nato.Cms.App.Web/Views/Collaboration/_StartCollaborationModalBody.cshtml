@@ -37,25 +37,22 @@
 <br />
 
 <div class="row row-margin">
-
-    <div class="col-md-6">
+    <div class="col-xs-6">
         <div class="ui-front">
             <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" />
         </div>
     </div>
-    <div class="col-md-5">
+    <div class="col-xs-5">
         @Html.DropDownList("UserAccess", EnumHelper.GetSelectList(typeof(CollaborationRight)), new { id = "collaborationRight", @class = "form-control" })
     </div>
-    <div class="col-md-1">
-        <p id="addCollaborator" class="btn btn-primary">
+    <div class="col-xs-1">
+        <button type="button" id="addCollaborator" class="btn btn-primary">
             <span class="glyphicon glyphicon-plus"></span>
-        </p>
+        </button>
     </div>
 </div>
 <div class="row row-margin">
-
     <hr />
-
     <div class="col-md-4">
         <label>Collaboration Message</label>
     </div>
