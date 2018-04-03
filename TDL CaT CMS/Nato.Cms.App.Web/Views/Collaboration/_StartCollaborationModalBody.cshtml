@@ -13,25 +13,20 @@
         @Html.HiddenFor(m => m.DocumentId)
         @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
         @Html.ValidationMessageFor(m => m.EndDate)
-
     </div>
 </div>
 
-
 <div id="collaboratorList">
-
     <div class="col-md-6">
         <label>Collaborators</label>
     </div>
     <div class="col-md-6">
         <label>Access Rights</label>
     </div>
-
     @foreach (var collaborator in Model.Collaborators)
     {
         Html.RenderPartial("_CollaboratorRow", collaborator);
     }
-
 </div>
 
 <br />
