@@ -1131,7 +1131,7 @@
     <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
     <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
-    <Compile Include="Models\MyCollaborationViewModel.cs" />
+    <Compile Include="Models\Collaborations\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
@@ -1139,10 +1139,10 @@
     <Compile Include="Models\MeetingDatesViewModel.cs" />
     <Compile Include="Models\SubmissionLog\SubmissionLogDateRevisionsViewModel.cs" />
     <Compile Include="Models\SubmissionLog\SubmissionLogViewModel.cs" />
-    <Compile Include="Models\StartCollaborationViewModel.cs" />
+    <Compile Include="Models\Collaborations\StartCollaborationViewModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
-    <Compile Include="Models\StopCollaborationViewModel.cs" />
+    <Compile Include="Models\Collaborations\StopCollaborationViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
