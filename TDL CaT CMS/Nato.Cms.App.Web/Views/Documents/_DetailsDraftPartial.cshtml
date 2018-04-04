@@ -199,22 +199,16 @@
             ]
         });
 
-        $("#startCollaboration-button").click(function() {
-            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function() {
+        $("#startCollaboration-button").click(function () {
+            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function () {
                 $("#startCollaboration-modal").modal("show");
-                });
-            });
-
-        $("#stopCollaboration-button").click(function() {
-            $("#collaborationModal-Target").load(encodeURI("@Url.Action("ConfirmStopModal", "Collaboration", new { id = Model.DocumentId })"), function() {
-                $("#stopCollaboration-modal").modal("show");
-                });
             });
         });
 
-    $("#PublishButton").click(function(event) {
-        window.location.href = $(this).attr("href");
-        $(this).attr("disabled", "disabled").button("publishing");
-        event.preventDefault();
+        $("#PublishButton").click(function (event) {
+            window.location.href = $(this).attr("href");
+            $(this).attr("disabled", "disabled").button("publishing");
+            event.preventDefault();
+        });
     });
 </script>
