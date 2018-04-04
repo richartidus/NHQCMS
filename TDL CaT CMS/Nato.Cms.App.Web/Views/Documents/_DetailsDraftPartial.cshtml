@@ -92,86 +92,86 @@
 
     <div class="panel-footer">
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckIn))
-    {
-        @Html.ActionLink("Check In", "CheckIn", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-}
+        {
+            @Html.ActionLink("Check In", "CheckIn", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
-    {
-        @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default btn-view-draft" })
-}
+        {
+            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default btn-view-draft" })
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckOut))
-    {
-        @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-}
+        {
+            @Html.ActionLink("Check Out", "DraftCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
-    {
-        @Ajax.ModalLink(
-             "Publish",
-             "Publish",
-             "PublishDraftModal",
-             "Documents",
-             new { id = Model.DocumentId },
-             new { @class = "btn btn-default" },
-             AjaxModalSize.Medium)
-}
+        {
+            @Ajax.ModalLink(
+                      "Publish",
+                      "Publish",
+                      "PublishDraftModal",
+                      "Documents",
+                      new { id = Model.DocumentId },
+                      new { @class = "btn btn-default" },
+                      AjaxModalSize.Medium)
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
-    {
-        @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-}
+        {
+            @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Reject))
-    {
-        <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
-        <div id="reject-draft-modal" class="modal modal-vcenter">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", new DraftRejectionViewModel())
+        {
+            <button type="button" class="btn btn-default" data-toggle="modal" data-target="#reject-draft-modal">Reject</button>
+            <div id="reject-draft-modal" class="modal modal-vcenter">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        @Html.Partial("RejectDraftModal/_RejectDraftModalFormPartial", new DraftRejectionViewModel())
+                    </div>
                 </div>
             </div>
-        </div>
-}
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Edit))
-    {
-        @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-}
+        {
+            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.DiscardCheckOut))
-    {
-        @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-}
+        {
+            @Html.ActionLink("Discard Check Out", "DraftDiscardCheckOut", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Delete))
-    {
-        @Ajax.ModalLink(
-             "Delete Draft",
-             "Delete Draft",
-             "DeleteDraftModal",
-             "Documents",
-             new { id = Model.DocumentId },
-             new { @class = "btn btn-default" },
-             AjaxModalSize.Medium)
-}
+        {
+            @Ajax.ModalLink(
+                      "Delete Draft",
+                      "Delete Draft",
+                      "DeleteDraftModal",
+                      "Documents",
+                      new { id = Model.DocumentId },
+                      new { @class = "btn btn-default" },
+                      AjaxModalSize.Medium)
+        }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
-    {
-        <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
-}
+        {
+            <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
         {
             @Ajax.ModalLink(
-                         "Start Collaboration",
-                         "Start Collaboration",
-                         "Start",
-                         "Collaboration",
-                         new { id = Model.DocumentId },
-                         new { @class = "btn btn-default" })
+                              "Start Collaboration",
+                              "Start Collaboration",
+                              "Start",
+                              "Collaboration",
+                              new { id = Model.DocumentId },
+                              new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
-    {
-        @Ajax.ModalLink(
-             "Collaboration History",
-             $"{Model.DocumentNumber} Collaboration History",
-             "CollaborationHistoryModal",
-             "Collaboration",
-             new { id = Model.RevisionId },
-             new { @class = "btn btn-default" })
-}
+        {
+            @Ajax.ModalLink(
+                      "Collaboration History",
+                      $"{Model.DocumentNumber} Collaboration History",
+                      "CollaborationHistoryModal",
+                      "Collaboration",
+                      new { id = Model.RevisionId },
+                      new { @class = "btn btn-default" })
+        }
 
     </div>
 </div>
