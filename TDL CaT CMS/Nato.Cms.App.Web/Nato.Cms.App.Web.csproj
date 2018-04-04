@@ -512,7 +512,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferencePartialItemViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyDomainModelBuilder.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
-    <Compile Include="Models\CollaborationSummaryViewModel.cs" />
+    <Compile Include="Models\Collaborations\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoDomainModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBase.cs" />
