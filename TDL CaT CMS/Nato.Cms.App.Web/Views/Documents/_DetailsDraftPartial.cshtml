@@ -150,7 +150,13 @@
         }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
-            <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
+            @Ajax.ModalLink(
+                "Stop Collaboration",
+                "Stop Collaboration",
+                "ConfirmStopModal",
+                "Collaboration",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
         {
