@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Classifications;
@@ -18,6 +19,24 @@ namespace Nato.Cms.App.Web.Tests.Models.Classifications
     [TestClass]
     public class NewClassificationDomainModelBuilderTests
     {
+        /// <summary>
+        /// Ensures the constructor of <see cref="NewClassificationDomainModelBuilder"/> throws if a null <see cref="ClassificationService"/>
+        /// is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullService_Throws()
+        {
+            try
+            {
+                new NewClassificationDomainModelBuilder(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException argumentNullException)
+            {
+                Assert.AreEqual("classificationService", argumentNullException.ParamName);
+            }
+        }
+
         /// <summary>
         /// Ensures <see cref="NewClassificationDomainModelBuilder.Build"/> throws if <see cref="NewClassificationDomainModelBuilder.SetViewModel"/>
         /// has not been set.

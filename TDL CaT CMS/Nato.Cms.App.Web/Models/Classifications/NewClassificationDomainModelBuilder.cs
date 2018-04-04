@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Classifications
         /// <param name="classificationService">Service to use when querying <see cref="Classification"/> entities.</param>
         public NewClassificationDomainModelBuilder(ClassificationService classificationService)
         {
-            _classificationService = classificationService;
+            _classificationService = classificationService ?? throw new ArgumentNullException(nameof(classificationService));
         }
 
         /// <summary>
