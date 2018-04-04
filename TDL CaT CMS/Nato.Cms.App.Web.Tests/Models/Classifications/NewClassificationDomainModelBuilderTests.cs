@@ -135,6 +135,31 @@ namespace Nato.Cms.App.Web.Tests.Models.Classifications
         }
 
         /// <summary>
+        /// Ensures <see cref="NewClassificationDomainModelBuilder.Build"/> sets <see cref="Classification.Position"/>
+        /// to the next highest value (1 higher than the current highest <see cref="Classification"/>, including archived).
+        /// </summary>
+        [TestMethod]
+        public void Build_Valid_SetsNextPositionIncludingArchived()
+        {
+            // Create an archived entity with a high position.
+            var archivedClassification = GetValidClassificationWithPosition(9999);
+            archivedClassification.Archived = true;
+
+            // Create service with existing archived classification.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork
+                .Setup(unitOfWork => unitOfWork.GetRepository<Classification>())
+                .Returns(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(new[] { archivedClassification }).Object);
+            var classificationService = new ClassificationService(mockUnitOfWork.Object);
+
+            var domainModel = new NewClassificationDomainModelBuilder(classificationService)
+                .SetViewModel(GetValidViewModel())
+                .Build();
+
+            Assert.AreEqual(archivedClassification.Position + 1, domainModel.Position);
+        }
+
+        /// <summary>
         /// Gets a mock <see cref="ClassificationService"/>.
         /// </summary>
         /// <returns>Mocked service.</returns>

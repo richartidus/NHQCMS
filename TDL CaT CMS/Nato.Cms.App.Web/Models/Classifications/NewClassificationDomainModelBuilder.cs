@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Models.Classifications
         {
             // Get highest position value in data store, or use default(int) if there are no entities currently in data store.
             var currentHighestPosition = _classificationService
-                .GetAll()
+                .GetAll(true)
                 .Select(classification => (int?)classification.Position)
                 .Max() ?? default(int);
 
