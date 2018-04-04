@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels.Collaborations
+{
+    /// <summary>
+    /// Mocked <see cref="DocumentCollaboration"/> models for use in tests.
+    /// </summary>
+    public static class DocumentCollaborationModels
+    {
+        /// <summary>
+        /// Returns a <see cref="DocumentCollaboration"/> considered valid in tests.
+        /// </summary>
+        /// <param name="id">The id of the collaboration.</param>
+        /// <returns>A <see cref="DocumentCollaboration"/> considered valid in tests.</returns>
+        public static DocumentCollaboration GetCollaboration(int id = 1)
+        {
+            return new DocumentCollaboration(DateTime.Now, RevisionModels.GetValidRevision(), UserModels.GetValidUser(), id)
+            {
+                CollaborationMessages = new List<CollaborationMessage>()
+                {
+                    CollaborationMessageModels.GetCollaborationMessage("Test Message 1"),
+                    CollaborationMessageModels.GetCollaborationMessage("Test Message 2"),
+                    CollaborationMessageModels.GetCollaborationMessage("Test Message 3"),
+                    CollaborationMessageModels.GetCollaborationMessage("Test Message 4")
+                }
+            };
+        }
+    }
+}
