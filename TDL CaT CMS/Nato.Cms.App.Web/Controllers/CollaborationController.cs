@@ -340,7 +340,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
         {
-            ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
+            ActionResult returnResult = PartialView("Messages/_NewCollaborationMessageModal", viewModel);
+            Response.StatusCode = 400;
+
             if (ModelState.IsValid)
             {
                 using (var transaction = GetRepository<DocumentCollaboration>().BeginTransaction())
@@ -349,8 +351,10 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
                         _collaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
-                        returnResult = Json(new { success = true });
                         transaction.Commit();
+
+                        returnResult = default(ActionResult);
+                        Response.StatusCode = 200;
                     }
                     catch (Exception ex)
                     {
