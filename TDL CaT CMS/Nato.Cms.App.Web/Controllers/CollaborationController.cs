@@ -190,6 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
         /// <returns>View for stopping collaboration</returns>
+        [HttpGet]
         public ActionResult ConfirmStopModal(int id)
         {
             RequireUserCanStartCollaboration(id);
