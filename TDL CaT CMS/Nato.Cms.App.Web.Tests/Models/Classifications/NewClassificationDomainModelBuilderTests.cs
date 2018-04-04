@@ -62,6 +62,24 @@ namespace Nato.Cms.App.Web.Tests.Models.Classifications
         }
 
         /// <summary>
+        /// Ensures <see cref="NewClassificationDomainModelBuilder.Build"/> sets <see cref="Classification.Position"/>
+        /// when there are no other <see cref="Classification"/> entities in the data store.
+        /// </summary>
+        [TestMethod]
+        public void Build_Valid_SetsInitialPosition()
+        {
+            const int initialPosition = 1;
+
+            var validViewModel = GetValidViewModel();
+
+            var domainModel = new NewClassificationDomainModelBuilder()
+                .SetViewModel(validViewModel)
+                .Build();
+
+            Assert.AreEqual(initialPosition, domainModel.Position);
+        }
+
+        /// <summary>
         /// Gets a valid <see cref="ClassificationViewModel"/> for use in tests.
         /// </summary>
         /// <returns>Valid model.</returns>

@@ -32,7 +32,10 @@ namespace Nato.Cms.App.Web.Models.Classifications
         {
             Validate();
 
-            return new Classification(_viewModel.Name);
+            return new Classification(_viewModel.Name)
+            {
+                Position = 1
+            };
         }
 
         /// <summary>
