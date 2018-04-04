@@ -289,6 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
         /// </summary>
         /// <param name="id">Document Id</param>
+        /// <returns>Redirection result for the operation.</returns>
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
             RequireUserCanStartCollaboration(id);
