@@ -1,7 +1,7 @@
-﻿using Nato.Cms.App.Web.Filters.Validation;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Filters.Validation;
 
 namespace Nato.Cms.App.Web.Models
 {
