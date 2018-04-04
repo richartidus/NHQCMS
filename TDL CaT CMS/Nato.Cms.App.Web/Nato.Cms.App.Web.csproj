@@ -1630,7 +1630,6 @@
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
     <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
-    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModalBody.cshtml" />
     <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
