@@ -559,7 +559,7 @@
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsPaperViewModel.cs" />
-    <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
+    <Compile Include="Models\Collaborations\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewAc322ExtensionNumberJsonRequest.cs" />
