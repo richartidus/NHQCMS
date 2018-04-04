@@ -316,6 +316,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns the modal for creating a new <see cref="CollaborationMessage"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> that the <see cref="CollaborationMessage"/> is for.</param>
+        /// <returns>The modal for creating a new <see cref="CollaborationMessage"/>.</returns>
+        [RequireInCollaboration("id")]
+        [HttpGet]
+        public ActionResult AddCollaborationMessageModal(int id)
+        {
+            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            var newMessageViewModel = new NewCollaborationMessageViewModel(collaboration);
+
+            return PartialView("Messages/_NewCollaborationMessageModal", newMessageViewModel);
+        }
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="viewModel">View model containing information that will construct the message.</param>
