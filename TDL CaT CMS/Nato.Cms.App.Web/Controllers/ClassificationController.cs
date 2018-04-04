@@ -4,6 +4,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -74,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", new ClassificationViewModel());
+            return View("New", new NewClassificationViewModel());
         }
 
         /// <summary>
@@ -84,14 +85,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(ClassificationViewModel viewModel)
+        public ActionResult New(NewClassificationViewModel viewModel)
         {
             ActionResult result = View(viewModel);
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _classificationService.Save(viewModel.ToDomainModel());
+                    var domainModel = new NewClassificationDomainModelBuilder(_classificationService)
+                        .SetViewModel(viewModel)
+                        .Build();
+
+                    _classificationService.Save(domainModel);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)

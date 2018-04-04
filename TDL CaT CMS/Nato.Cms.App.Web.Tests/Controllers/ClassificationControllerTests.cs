@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -57,8 +58,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ClassificationViewModel() { Name = "EAPC" },
-                new ClassificationViewModel() { Name = "PfP" }
+                new NewClassificationViewModel() { Name = "EAPC" },
+                new NewClassificationViewModel() { Name = "PfP" }
             };
 
             var mockContext = new Mock<GenericRepository<Classification>>();

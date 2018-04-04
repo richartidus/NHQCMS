@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -145,12 +144,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Classifications
         }
 
         /// <summary>
-        /// Gets a valid <see cref="ClassificationViewModel"/> for use in tests.
+        /// Gets a valid <see cref="NewClassificationViewModel"/> for use in tests.
         /// </summary>
         /// <returns>Valid model.</returns>
-        private static ClassificationViewModel GetValidViewModel()
+        private static NewClassificationViewModel GetValidViewModel()
         {
-            return new ClassificationViewModel
+            return new NewClassificationViewModel
             {
                 Name = "NATO Unclassified"
             };

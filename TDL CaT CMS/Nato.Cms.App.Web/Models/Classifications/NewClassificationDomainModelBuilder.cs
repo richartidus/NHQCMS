@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Services.EntityServices;
 namespace Nato.Cms.App.Web.Models.Classifications
 {
     /// <summary>
-    /// Builder to convert <see cref="ClassificationViewModel"/> to a new <see cref="Classification"/> domain model.
+    /// Builder to convert <see cref="NewClassificationViewModel"/> to a new <see cref="Classification"/> domain model.
     /// </summary>
     public class NewClassificationDomainModelBuilder
     {
@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Classifications
         /// <summary>
         /// View model to convert to a domain model.
         /// </summary>
-        private ClassificationViewModel _viewModel;
+        private NewClassificationViewModel _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NewClassificationDomainModelBuilder"/> class.
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.Classifications
         /// </summary>
         /// <param name="viewModel">Model to convert from.</param>
         /// <returns>Updated builder.</returns>
-        public NewClassificationDomainModelBuilder SetViewModel(ClassificationViewModel viewModel)
+        public NewClassificationDomainModelBuilder SetViewModel(NewClassificationViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
