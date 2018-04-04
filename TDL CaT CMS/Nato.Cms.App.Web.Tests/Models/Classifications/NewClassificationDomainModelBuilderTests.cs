@@ -33,23 +33,44 @@ namespace Nato.Cms.App.Web.Tests.Models.Classifications
         }
 
         /// <summary>
+        /// Ensures <see cref="NewClassificationDomainModelBuilder.Build"/> doesn't set <see cref="DataStoreEntityBase.Id"/>.
+        /// </summary>
+        /// <remarks>Id should be left at the default value so the database sets an auto-incremented Id when saving.</remarks>
+        [TestMethod]
+        public void Build_Valid_DefaultId()
+        {
+            var domainModel = new NewClassificationDomainModelBuilder()
+                .SetViewModel(GetValidViewModel())
+                .Build();
+
+            Assert.AreEqual(default(int), domainModel.Id);
+        }
+
+        /// <summary>
         /// Ensures <see cref="NewClassificationDomainModelBuilder.Build"/> sets <see cref="Classification.Name"/>.
         /// </summary>
         [TestMethod]
         public void Build_Valid_SetsName()
         {
-            const string validName = "NATO Unclassified";
-
-            var validViewModel = new ClassificationViewModel
-            {
-                Name = validName
-            };
+            var validViewModel = GetValidViewModel();
 
             var domainModel = new NewClassificationDomainModelBuilder()
                 .SetViewModel(validViewModel)
                 .Build();
 
-            Assert.AreEqual(validName, domainModel.Name);
+            Assert.AreEqual(validViewModel.Name, domainModel.Name);
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="ClassificationViewModel"/> for use in tests.
+        /// </summary>
+        /// <returns>Valid model.</returns>
+        private static ClassificationViewModel GetValidViewModel()
+        {
+            return new ClassificationViewModel
+            {
+                Name = "NATO Unclassified"
+            };
         }
     }
 }
