@@ -1,36 +1,71 @@
-﻿@model Nato.Cms.App.Web.Models.CollaborationSummaryViewModel
-<div id="addMessageModal" class="modal fade" role="dialog">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal"></button>
-                <h4 class="modal-title">Add Collaboration Message</h4>
+﻿@model Nato.Cms.App.Web.Models.NewCollaborationMessageViewModel
+@{
+    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+    // event binding.
+    const string formId = "newCollaborationMessageModal";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("AddMessage", "Collaboration", ajaxOptions, new { id = formId }))
+{
+    @Html.HiddenFor(model => model.CollaborationId)
+    <div class="modal-body">
+        <div class="row-fluid">
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                <span>This message will be shown to all members of the collaboration.</span>
             </div>
-            @using (Ajax.BeginForm("AddMessage", "Collaboration", FormMethod.Post,
-            new AjaxOptions
-            {
-                HttpMethod = "post",
-                InsertionMode = InsertionMode.Replace,
-                UpdateTargetId = "newCollaborationMessageBody",
-                OnSuccess = "closeModalOnSuccess"
-            }))
-            {
-                <div class="modal-body">
-                    <div class="row-fluid">
-                        <div class="alert alert-info" role="alert">
-                            <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                            <span>This message will be shown to all members of the collaboration.</span>
-                        </div>
-                    </div>
-                    <div class="form-horizontal" id="newCollaborationMessageBody">
-                        @{ Html.RenderPartial("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", Model.NewMessageViewModel); }
-                    </div>
+        </div>
+        <div class="form-horizontal" id="newCollaborationMessageBody">
+            <div class="form-group">
+                <div class="col-md-12">
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(false, "Error adding message.", new { @class = "alert alert-danger" }, "strong")
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Save</button>
+                @Html.LabelFor(model => model.Message, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    @Html.TextAreaFor(model => model.Message,
+                      new
+                      {
+                          style = "height: 100px;",
+                          placeholder = "Enter Message Here...",
+                          @class = "form-control",
+                          autofocus = true
+                      })
                 </div>
-             }
+            </div>
         </div>
     </div>
-</div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+}
+
+<script type="text/javascript">
+      function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $('#ajaxModal').modal('hide');
+        $('#@formId').trigger('collaborationMessageAdded');
+    }
+</script>
