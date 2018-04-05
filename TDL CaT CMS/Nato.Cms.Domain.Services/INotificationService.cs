@@ -1,12 +1,13 @@
 ﻿using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
     /// Notification services are responsible for raising and sending notifications to the user
     /// </summary>
-    public interface INotificationService
+    public interface INotificationService : IBaseDbEntityService<Notification>
     {
         /// <summary>
         /// Sends notification to user

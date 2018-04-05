@@ -5,6 +5,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Service for working with notifications.
     /// </summary>
-    public class NotificationService : INotificationService
+    public class NotificationService : BaseDbEntityService<Notification>, INotificationService
     {
         /// <summary>
         /// Mail handler to use when working with mail messages.
@@ -36,6 +37,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="mailHandler">Mail handler to use when sending emails.</param>
         /// <param name="urlService">Service for generating system URLs.</param>
         public NotificationService(UnitOfWork unitOfWork, IMailHandler mailHandler, IUrlService urlService)
+            : base(unitOfWork)
         {
             _unitOfWork = unitOfWork;
             _mailHandler = mailHandler;
