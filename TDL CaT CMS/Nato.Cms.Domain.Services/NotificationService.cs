@@ -191,24 +191,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Deletes all notifications for a <see cref="User"/>.
-        /// </summary>
-        /// <param name="user"><see cref="User"/> to delete all notifications for.</param>
-        public void DeleteAllForUser(User user)
-        {
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user));
-            }
-
-            // Iterate over users notifications (need to ToList because the original collection will be modified).
-            foreach (var userNotification in user.Notifications.ToList())
-            {
-                Delete(userNotification);
-            }
-        }
-
-        /// <summary>
         /// Marks all <see cref="Notification"/> for the passed <see cref="User"/> as read.
         /// </summary>
         /// <param name="user">User to mark notifications as read for.</param>

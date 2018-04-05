@@ -139,7 +139,6 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public RedirectToRouteResult DeleteAll()
         {
-            _notificationService.DeleteAllForUser(GetCurrentUser());
             return RedirectToAction("Index");
         }
 
