@@ -29,6 +29,12 @@ namespace Nato.Cms.Domain.Services
             int? actionId = null);
 
         /// <summary>
+        /// Marks all notifications for the passed <see cref="User"/> as read.
+        /// </summary>
+        /// <param name="user">User to mark notifications as read for.</param>
+        void MarkAllAsReadForUser(User user);
+
+        /// <summary>
         /// Deletes a <see cref="Notification"/>.
         /// </summary>
         /// <param name="notification">Entity to delete.</param>
