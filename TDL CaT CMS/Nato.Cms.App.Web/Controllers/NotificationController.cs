@@ -106,11 +106,40 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="ids">The ids of <see cref="Notification"/> objects to retrieve.</param>
         /// <returns>The modal for deleting <see cref="Notification"/>objects.</returns>
         [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult DeleteNotificationsModal(IEnumerable<int> ids)
         {
             var viewModels = ids ?? new List<int>();
             return PartialView("_DeleteNotificationsConfirmationModal", viewModels);
         }
+
+        /// <summary>
+        /// Delete a selection of <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="ids">The Ids of the <see cref="Notification"/> to be deleted.</param>
+        /// <returns>The result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult DeleteNotifications(IEnumerable<int> ids)
+        {
+            // Get all of the notifications requested.
+            var notifications = _notificationService.GetAll()
+                .Where(notification => ids.Contains(notification.Id))
+                .ToList();
+
+            foreach (var notification in notifications)
+            {
+                // Validate each notification, if they are valid, delete.
+                RequireNotificationIsForCurrentUser(notification);
+                _notificationService.Delete(notification);
+            }
+
+            // Create a temporary feedback message for when the page is reloaded.
+            TempData["Message"] = new ProcessViewModelMessage(
+                       MessageType.Success,
+                       "Notification deleted successfully.");
+
+            return default(ActionResult);
         }
 
         /// <summary>
