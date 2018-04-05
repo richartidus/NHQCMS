@@ -101,37 +101,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Deletes a <see cref="Notification"/>.
-        /// </summary>
-        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the <see cref="Notification"/> to delete.</param>
-        /// <returns>Confirmation view to delete <see cref="Notification"/>.</returns>
-        [HttpGet]
-        public ActionResult Delete(int id)
-        {
-            var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(id);
-            RequireNotificationIsForCurrentUser(notificationToDelete);
-
-            return View(new DeleteNotificationViewModel(notificationToDelete));
-        }
-
-        /// <summary>
-        /// Processes a request to delete a <see cref="Notification"/>.
-        /// </summary>
-        /// <param name="model">Details of the notification to delete.</param>
-        /// <returns>Redirect to Index on success.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public RedirectToRouteResult Delete(DeleteNotificationViewModel model)
-        {
-            var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(model.Id);
-            RequireNotificationIsForCurrentUser(notificationToDelete);
-
-            _notificationService.Delete(notificationToDelete);
-
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
         /// Processes a request to retrieve the delete <see cref="Notification"/>s modal.
         /// </summary>
         /// <param name="ids">The ids of <see cref="Notification"/> objects to retrieve.</param>
