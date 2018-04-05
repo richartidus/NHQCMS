@@ -130,14 +130,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Deletes all notifications for the currently logged in user.
+        /// Processes a request to retrieve the delete <see cref="Notification"/>s modal.
         /// </summary>
-        /// <returns>Redirect to the index page.</returns>
+        /// <param name="ids">The ids of <see cref="Notification"/> objects to retrieve.</param>
+        /// <returns>The modal for deleting <see cref="Notification"/>objects.</returns>
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public RedirectToRouteResult DeleteAll()
+        public ActionResult DeleteNotificationsModal(IEnumerable<int> ids)
         {
-            return RedirectToAction("Index");
+            var viewModels = ids ?? new List<int>();
+            return PartialView("_DeleteNotificationsConfirmationModal", viewModels);
+        }
         }
 
         /// <summary>
