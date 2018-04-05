@@ -20,23 +20,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with <see cref="Notification"/> entities.
         /// </summary>
-        private readonly NotificationService _notificationService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NotificationController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        /// <param name="mailHandler">Handler to send mail messages with.</param>
-        /// <param name="urlService">Service for resolving URLs to the application.</param>
+        /// <param name="notificationService">Service for notifications within the application.</param>
         public NotificationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMailHandler mailHandler,
-            IUrlService urlService)
+            INotificationService notificationService)
             : base(logger, unitOfWork)
         {
-            _notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
+            _notificationService = notificationService;
         }
 
         /// <summary>
