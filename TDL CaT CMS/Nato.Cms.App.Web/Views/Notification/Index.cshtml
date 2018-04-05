@@ -112,21 +112,69 @@
     @Scripts.Render("~/bundles/DataTables-Basic")
 
     <script>
-        //Initialises a basic DataTable on any tables with the sortable-table class.
+
+        // The data table within the view.
+        var dataTable;
+
         $(document).ready(function () {
-            ApplyDatatableStyling();
+            ///<summary>Initial page setup.</summary>
+
+            SetupDataTable();
+            BindEventHandlers();
         });
 
-        function ApplyDatatableStyling() {
+        function SetupDataTable() {
+            ///<summary>Setup the data table within the page.</summary>
+
             $.fn.dataTable.moment("DD/MM/YYYY HH:mm:ss");
-            $(".sortable-table").dataTable({
+            dataTable = $("#notificationsTable").DataTable({
                 paging: false,
                 searching: false,
                 columnDefs: [
-                    { "targets": "dt-no-sort", "orderable": false }
+                    {
+                        "targets": "dt-no-sort",
+                        "orderable": false
+                    }
                 ],
-                order: [[ 1, 'desc' ]]
+                order: [[ 2, 'desc' ]]
             });
+        }
+
+        function BindEventHandlers() {
+            ///<summary>Bind all of the event handlers for the page.</summary>
+
+            $("#deleteItemsBtn").click(DeleteItemsConfirmModal);
+            $(".select-checkbox").click(SelectAllCheckBoxes);
+            $(document).on("notificationsDeleted", window.location.reload);
+        }
+
+        function DeleteItemsConfirmModal() {
+            ///<summary>Show the Delete Items confirmation modal.</summary>
+
+            // Retrieve the form data.
+            var formData = dataTable.$('.selectCheckbox:checked').map(function () {
+                return $(this).data('notificationId');
+            }).get();
+
+            // Options for the ajax request.
+            var options = {
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Delete Notifications"); },
+                url: '@Url.Action("DeleteNotificationsModal", "Notification")',
+                data: { ids: formData },
+                type: "POST"
+            }
+
+            // Send the ajax request.
+            $.ajax(options)
+              .error(ajaxModalHelpers.onFailure)
+              .success(ajaxModalHelpers.replaceResponse);
+        }
+
+        function SelectAllCheckBoxes() {
+            ///<summary>On clicking of the select all checkbox, check all of the checkboxes visible.</summary>
+
+            var rows = table.rows({ 'search': 'applied' }).nodes();
+            $('input[type="checkbox"]', rows).prop('checked', this.checked);
         }
     </script>
 }
