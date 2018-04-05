@@ -60,6 +60,9 @@
 
                     <tr>
                         <td>
+                            <input class="selectCheckbox" data-notification-id="@notification.Id" type="checkbox" />
+                        </td>
+                        <td>
                             <span title="@categoryTitle Category" class="glyphicon @categoryIconClass"></span>
 
                             @if (notification.Read == false)
