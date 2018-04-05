@@ -29,6 +29,12 @@ namespace Nato.Cms.Domain.Services
             int? actionId = null);
 
         /// <summary>
+        /// Deletes a <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="notification">Entity to delete.</param>
+        void Delete(Notification notification);
+
+        /// <summary>
         /// Get the object responsible for dealing with sending emails to users within the system
         /// </summary>
         /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
