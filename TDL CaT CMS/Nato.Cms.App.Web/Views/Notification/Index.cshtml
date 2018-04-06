@@ -31,7 +31,7 @@
         <table class="table table-hover table-middle sortable-table" id="notificationsTable">
             <thead>
                 <tr>
-                    <th class="dt-no-sort"><input type="checkbox" class="select-checkbox" value="1" /></th>
+                    <th class="dt-no-sort"><input type="checkbox" class="select-checkbox-all" value="1" /></th>
                     <th class="dt-no-sort"></th>
                     <th>@Html.DisplayNameFor(model => model.Time)</th>
                     <th>@Html.DisplayNameFor(model => model.Message)</th>
@@ -61,7 +61,7 @@
 
                     <tr>
                         <td>
-                            <input class="selectCheckbox" data-notification-id="@notification.Id" type="checkbox" />
+                            <input class="select-checkbox" data-notification-id="@notification.Id" type="checkbox" />
                         </td>
                         <td>
                             <span title="@categoryTitle Category" class="glyphicon @categoryIconClass"></span>
@@ -110,6 +110,7 @@
 }
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Basic")
+    @Scripts.Render("~/bundles/multiSelectDatabase")
 
     <script>
 
@@ -117,14 +118,14 @@
         var dataTable;
 
         $(document).ready(function () {
-            ///<summary>Initial page setup.</summary>
+            /// <summary>Initial page setup.</summary>
 
             SetupDataTable();
             BindEventHandlers();
         });
 
         function SetupDataTable() {
-            ///<summary>Setup the data table within the page.</summary>
+            /// <summary>Setup the data table within the page.</summary>
 
             $.fn.dataTable.moment("DD/MM/YYYY HH:mm:ss");
             dataTable = $("#notificationsTable").DataTable({
@@ -138,22 +139,23 @@
                 ],
                 order: [[ 2, 'desc' ]]
             });
+
+            $.fn.dataTable.multiSelectDatatable(dataTable);
         }
 
         function BindEventHandlers() {
-            ///<summary>Bind all of the event handlers for the page.</summary>
+            /// <summary>Bind all of the event handlers for the page.</summary>
 
             $("#deleteItemsBtn").click(DeleteItemsConfirmModal);
-            $(".select-checkbox").click(SelectAllCheckBoxes);
-            $(document).on("notificationsDeleted", window.location.reload);
+            $(document).on("notificationsDeleted", function () { window.location.reload(); });
         }
 
         function DeleteItemsConfirmModal() {
-            ///<summary>Show the Delete Items confirmation modal.</summary>
+            /// <summary>Show the Delete Items confirmation modal.</summary>
 
             // Retrieve the form data.
-            var formData = dataTable.$('.selectCheckbox:checked').map(function () {
-                return $(this).data('notificationId');
+            var formData = dataTable.$(".select-checkbox:checked").map(function () {
+                return $(this).data("notificationId");
             }).get();
 
             // Options for the ajax request.
@@ -168,13 +170,6 @@
             $.ajax(options)
               .error(ajaxModalHelpers.onFailure)
               .success(ajaxModalHelpers.replaceResponse);
-        }
-
-        function SelectAllCheckBoxes() {
-            ///<summary>On clicking of the select all checkbox, check all of the checkboxes visible.</summary>
-
-            var rows = table.rows({ 'search': 'applied' }).nodes();
-            $('input[type="checkbox"]', rows).prop('checked', this.checked);
         }
     </script>
 }
