@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Hangfire;
+﻿using Hangfire;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
@@ -49,5 +47,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="currentUser">The current user performing the action.</param>
         /// <returns>Created collaboration document</returns>
         DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser);
+
+        /// <summary>
+        /// Returns a boolean value as to whether the provided <see cref="User"/> is the originator
+        /// of the provided <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="documentCollaboration">The <see cref="DocumentCollaboration"/> for originator check.</param>
+        /// <param name="currentUser">The current <see cref="User"/> for the originator check.</param>
+        /// <returns>A boolean value as to whether the provided <see cref="User"/> is the originator.</returns>
+        bool IsOriginator(DocumentCollaboration documentCollaboration, User currentUser);
     }
 }

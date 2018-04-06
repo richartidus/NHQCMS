@@ -174,6 +174,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Returns a boolean value as to whether the provided <see cref="User"/> is the originator
+        /// of the provided <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="documentCollaboration">The <see cref="DocumentCollaboration"/> for originator check.</param>
+        /// <param name="currentUser">The current <see cref="User"/> for the originator check.</param>
+        /// <returns>A boolean value as to whether the provided <see cref="User"/> is the originator.</returns>
+        public bool IsOriginator(DocumentCollaboration documentCollaboration, User currentUser)
+        {
+            // Ensure both arguments are not null.
+            ValidateCollaboration(documentCollaboration);
+            ValidateUser(currentUser);
+
+            return documentCollaboration.OriginatorUser.Id == currentUser.Id;
+        }
+
+        /// <summary>
         /// Save the collaboration message and notify the users of the collaboration.
         /// </summary>
         /// <param name="message">Collaboration Message to save and notify users for.</param>

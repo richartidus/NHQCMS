@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using System;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentService
 {
@@ -113,5 +114,86 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             Assert.AreEqual(collaboration, itemToBeSaved.Collaboration);
         }
 
+        /// <summary>
+        /// Ensures that providing a <see cref="User"/> that was not the originator to the <see cref="DocumentCollaboration"/>
+        /// returns false.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenNonOriginatorUser_ReturnsFalse()
+        {
+            // Setup the service.
+            var user = UserModels.GetValidUser(1);
+            var collaboration = new Mock<DocumentCollaboration>();
+            collaboration.Setup(c => c.OriginatorUser).Returns(UserModels.GetValidUser(2));
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            // Conduct the 'IsOriginator' check.
+            bool isOriginator = collaborationService.IsOriginator(collaboration.Object, user);
+
+            // Check that the user is not the originator.
+            Assert.IsFalse(isOriginator);
+        }
+
+        /// <summary>
+        /// Ensures that providing a <see cref="User"/> that was the originator to the <see cref="DocumentCollaboration"/>
+        /// returns true.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenOriginatorUser_ReturnsTrue()
+        {
+            // Setup the service.
+            var user = UserModels.GetValidUser(1);
+            var collaboration = new Mock<DocumentCollaboration>();
+            collaboration.Setup(c => c.OriginatorUser).Returns(user);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            // Conduct the 'IsOriginator' check.
+            bool isOriginator = collaborationService.IsOriginator(collaboration.Object, user);
+
+            // Check that the user is not the originator.
+            Assert.IsTrue(isOriginator);
+        }
+
+        /// <summary>
+        /// Ensures that providing a null <see cref="DocumentCollaboration"/> throws an
+        /// <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenNullCollaboration_ThrowsArgumentNullException()
+        {
+            var user = UserModels.GetValidUser(1);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            try
+            {
+                bool isOriginator = collaborationService.IsOriginator(null, user);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual(ex.ParamName, "collaboration");
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing a null <see cref="User"/> throws an
+        /// <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenUser_ThrowsArgumentNullException()
+        {
+            var collaborationService = new CollaborationService(null, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = new Mock<DocumentCollaboration>();
+
+            try
+            {
+                bool isOriginator = collaborationService.IsOriginator(documentCollaboration.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual(ex.ParamName, "user");
+            }
+        }
     }
 }
