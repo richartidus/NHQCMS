@@ -89,7 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             RequireUserCanStartCollaboration(model.DocumentId);
 
-            ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
+            ActionResult returnAction = PartialView("_StartCollaborationModal", model);
+            Response.StatusCode = 400;
 
             if (ModelState.IsValid)
             {
@@ -112,7 +113,8 @@ namespace Nato.Cms.App.Web.Controllers
                             };
 
                             _collaborationService.StartCollaboration(collaborationDetails, currentUser);
-                            returnAction = Json(new { success = true });
+                            returnAction = default(ActionResult);
+                            Response.StatusCode = 200;
                         }
                         catch (Exception ex)
                         {

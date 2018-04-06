@@ -106,13 +106,13 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
             @Ajax.ModalLink(
-                "Publish",
-                "Publish",
-                "PublishDraftModal",
-                "Documents",
-                new { id = Model.DocumentId },
-                new { @class = "btn btn-default"},
-                AjaxModalSize.Medium)
+                      "Publish",
+                      "Publish",
+                      "PublishDraftModal",
+                      "Documents",
+                      new { id = Model.DocumentId },
+                      new { @class = "btn btn-default" },
+                      AjaxModalSize.Medium)
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
         {
@@ -140,13 +140,13 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Delete))
         {
             @Ajax.ModalLink(
-                "Delete Draft",
-                "Delete Draft",
-                "DeleteDraftModal",
-                "Documents",
-                new { id = Model.DocumentId },
-                new { @class = "btn btn-default"},
-                AjaxModalSize.Medium)
+                      "Delete Draft",
+                      "Delete Draft",
+                      "DeleteDraftModal",
+                      "Documents",
+                      new { id = Model.DocumentId },
+                      new { @class = "btn btn-default" },
+                      AjaxModalSize.Medium)
         }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
@@ -160,17 +160,23 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
         {
-            <button id="startCollaboration-button" class="btn btn-default">Start Collaboration</button>
+            @Ajax.ModalLink(
+                              "Start Collaboration",
+                              "Start Collaboration",
+                              "Start",
+                              "Collaboration",
+                              new { id = Model.DocumentId },
+                              new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
         {
             @Ajax.ModalLink(
-                "Collaboration History",
-                $"{Model.DocumentNumber} Collaboration History",
-                "CollaborationHistoryModal",
-                "Collaboration",
-                new { id = Model.RevisionId },
-                new { @class = "btn btn-default" })
+                      "Collaboration History",
+                      $"{Model.DocumentNumber} Collaboration History",
+                      "CollaborationHistoryModal",
+                      "Collaboration",
+                      new { id = Model.RevisionId },
+                      new { @class = "btn btn-default" })
         }
 
     </div>
@@ -199,16 +205,10 @@
             ]
         });
 
-        $("#startCollaboration-button").click(function () {
-            $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function () {
-                $("#startCollaboration-modal").modal("show");
-            });
-        });
 
-        $("#PublishButton").click(function (event) {
-            window.location.href = $(this).attr("href");
-            $(this).attr("disabled", "disabled").button("publishing");
-            event.preventDefault();
-        });
+    $("#PublishButton").click(function(event) {
+        window.location.href = $(this).attr("href");
+        $(this).attr("disabled", "disabled").button("publishing");
+        event.preventDefault();
     });
 </script>
