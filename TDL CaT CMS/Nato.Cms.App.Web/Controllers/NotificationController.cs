@@ -133,9 +133,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // Create a temporary feedback message for when the page is reloaded.
-            TempData["Message"] = new ProcessViewModelMessage(
-                       MessageType.Success,
-                       "Notification deleted successfully.");
+            if (notifications.Any())
+            {
+                TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, "Notification deleted successfully.");
+            }
 
             return default(ActionResult);
         }
