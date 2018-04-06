@@ -3,7 +3,7 @@
 
 <div class="row row-margin">
     <div class="col-md-12">
-        @Html.ValidationSummary(true, "Unable to start collaboration.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(false, "Unable to start collaboration.", new { @class = "alert alert-danger" }, "strong")
     </div>
 </div>
 <div class="row row-margin">
@@ -14,60 +14,52 @@
         @Html.HiddenFor(m => m.DocumentId)
         @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
         @Html.ValidationMessageFor(m => m.EndDate)
-
     </div>
 </div>
 
-
 <div id="collaboratorList">
-
     <div class="col-md-6">
         <label>Collaborators</label>
     </div>
     <div class="col-md-6">
         <label>Access Rights</label>
     </div>
-
     @foreach (var collaborator in Model.Collaborators)
     {
         Html.RenderPartial("_CollaboratorRow", collaborator);
     }
-
 </div>
 
 <br />
 
 <div class="row row-margin">
-
-    <div class="col-md-6">
+    <div class="col-xs-6">
         <div class="ui-front">
             <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" />
         </div>
     </div>
-    <div class="col-md-5">
+    <div class="col-xs-5">
         @Html.DropDownList("UserAccess", EnumHelper.GetSelectList(typeof(CollaborationRight)), new { id = "collaborationRight", @class = "form-control" })
     </div>
-    <div class="col-md-1">
-        <p id="addCollaborator" class="btn btn-primary">
+    <div class="col-xs-1">
+        <button type="button" id="addCollaborator" class="btn btn-primary">
             <span class="glyphicon glyphicon-plus"></span>
-        </p>
+        </button>
     </div>
 </div>
 <div class="row row-margin">
-
     <hr />
-
     <div class="col-md-4">
         <label>Collaboration Message</label>
     </div>
     <div class="col-md-8">
         @Html.TextAreaFor(model => model.Message, new
-           {
-               @class = "form-control no-resize",
-               style = "height: 100px;",
-               placeholder = "Enter Message Here...",
-               autofocus = true
-           })
+        {
+            @class = "form-control no-resize",
+            style = "height: 100px;",
+            placeholder = "Enter Message Here...",
+            autofocus = true
+        })
     </div>
 </div>
 <script type="text/javascript">
