@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// View model data for start collaboration modal

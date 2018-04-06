@@ -1,8 +1,8 @@
-﻿using Nato.Cms.Domain.Models;
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// Represents a new message to be submitted to a <see cref="DocumentCollaboration"/>.

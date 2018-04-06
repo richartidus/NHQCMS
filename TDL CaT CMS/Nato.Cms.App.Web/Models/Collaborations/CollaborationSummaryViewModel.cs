@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// A summary model for a <see cref="DocumentCollaboration"/>.
