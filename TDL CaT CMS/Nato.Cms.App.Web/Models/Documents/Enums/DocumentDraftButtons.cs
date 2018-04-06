@@ -71,6 +71,11 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
         /// <summary>
         /// Indicates that the Delete Draft button should be shown.
         /// </summary>
-        Delete = 2048
+        Delete = 2048,
+
+        /// <summary>
+        /// Indicates that the Add Collaborators button should be shown.
+        /// </summary>
+        AddCollaborators = 4096,
     }
 }
