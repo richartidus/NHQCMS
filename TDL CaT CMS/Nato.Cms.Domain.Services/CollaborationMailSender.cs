@@ -5,6 +5,7 @@ using System.Text;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services

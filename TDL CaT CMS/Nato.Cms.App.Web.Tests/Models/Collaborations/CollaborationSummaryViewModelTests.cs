@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.App.Web.Models.Collaborations;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Tests.MockModels.Collaborations;
 
 namespace Nato.Cms.App.Web.Tests.Models.Collaborations

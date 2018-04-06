@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {

@@ -1,4 +1,5 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {

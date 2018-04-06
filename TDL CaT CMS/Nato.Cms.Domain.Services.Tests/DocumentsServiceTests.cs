@@ -5,14 +5,15 @@ using System.Linq.Expressions;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 using Moq.Language.Flow;
 using Nato.Cms.Common;
-using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 using Nato.Cms.Common.Extensions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Tests;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
