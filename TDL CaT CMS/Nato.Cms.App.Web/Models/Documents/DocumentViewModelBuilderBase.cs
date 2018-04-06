@@ -33,6 +33,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         private IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service to use when a document has a collaboration associated to it.
+        /// </summary>
+        private ICollaborationService _collaborationService;
+
+        /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
         /// </summary>
         private Revision _latestRevision;
@@ -69,6 +74,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         /// <summary>Construct the view model.</summary>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="collaborationService">Service for collaboration on <see cref="Document"/> entities.</param>
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
@@ -76,12 +82,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
+            ICollaborationService collaborationService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork,
             ILogger logger)
         {
             _documentRevisionService = documentRevisionService;
+            _collaborationService = collaborationService;
             Document = document;
             User = user;
             UnitOfWork = unitOfWork;
