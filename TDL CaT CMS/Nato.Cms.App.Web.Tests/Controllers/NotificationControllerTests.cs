@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             // Assert that a success feedback message was provided.
             Assert.IsTrue(notificationController.TempData.ContainsKey("Message"));
             Assert.IsNotNull(notificationController.TempData["Message"]);
-            Assert.IsInstanceOfType(notificationController.TempData, typeof(ProcessViewModelMessage));
+            Assert.IsInstanceOfType(notificationController.TempData["Message"], typeof(ProcessViewModelMessage));
             var message = notificationController.TempData["Message"] as ProcessViewModelMessage;
             Assert.IsTrue(message.MessageType == MessageType.Success);
         }
