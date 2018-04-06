@@ -1,7 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using Hangfire;
+﻿using Hangfire;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 

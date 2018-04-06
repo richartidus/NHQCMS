@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
     /// Details on a phase of collaboration on a document
@@ -16,8 +16,9 @@ namespace Nato.Cms.Domain.Models
         /// <param name="endDate">End date of the collaboration.</param>
         /// <param name="revision">Revision of document to be collaborated on.</param>
         /// <param name="user">User that started the collaboration.</param>
-        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
-        public DocumentCollaboration(DateTime endDate, Revision revision, User user)
+        /// <param name="id">The Id of the collaboration.</param>
+        public DocumentCollaboration(DateTime endDate, Revision revision, User user, int id = default(int))
+            : base(id)
         {
             StartDate = DateTime.UtcNow;
             TargetEndDate = endDate.ToEndOfDay();
@@ -28,6 +29,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaboration"/> class.
         /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
         protected DocumentCollaboration()
         {
         }

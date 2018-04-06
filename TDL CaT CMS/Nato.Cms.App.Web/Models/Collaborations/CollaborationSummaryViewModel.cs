@@ -1,8 +1,9 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Collaborations;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// A summary model for a <see cref="DocumentCollaboration"/>.
@@ -15,9 +16,13 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="collaboration">Collaboration to construct the view model with.</param>
         public CollaborationSummaryViewModel(DocumentCollaboration collaboration)
         {
+            if (collaboration == null)
+            {
+                throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
+            }
+
             Messages = collaboration.CollaborationMessages.OrderByDescending(message => message.TimeSubmitted);
-            Collaboration = collaboration;
-            NewMessageViewModel = new NewCollaborationMessageViewModel(collaboration);
+            CollaborationId = collaboration.Id;
         }
 
         /// <summary>
@@ -26,13 +31,8 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<CollaborationMessage> Messages { get; set; }
 
         /// <summary>
-        /// Gets or sets the view model for submitting a new message for the collaboration.
+        /// Gets or sets the Id for the <see cref="DocumentCollaboration"/>.
         /// </summary>
-        public NewCollaborationMessageViewModel NewMessageViewModel { get; set; }
-
-        /// <summary>
-        /// Gets or sets the collaboration that the model is composed of.
-        /// </summary>
-        public DocumentCollaboration Collaboration { get; set; }
+        public int CollaborationId { get; set; }
     }
 }

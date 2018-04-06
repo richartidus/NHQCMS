@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Groups.Participants;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;

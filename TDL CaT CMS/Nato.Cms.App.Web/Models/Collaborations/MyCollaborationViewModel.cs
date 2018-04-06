@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     public class MyCollaborationViewModel
     {
