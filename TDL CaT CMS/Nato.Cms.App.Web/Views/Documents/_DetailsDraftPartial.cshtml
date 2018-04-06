@@ -162,7 +162,7 @@
                      new { id = Model.DocumentId },
                      new { @class = "btn btn-default" })
         }
-        @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.AddCollaborators))
         {
             @Ajax.ModalLink(
                      "Add Collaborators",

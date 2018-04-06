@@ -274,6 +274,15 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
             }
 
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
+            {
+                var collaboration = draftRevision.ActiveCollaboration;
+                if (_collaborationService.IsOriginator(collaboration, User))
+                {
+                    buttonsToShow |= DocumentDraftButtons.AddCollaborators;
+                }
+            }
+
             if (draftRevision.Status == RevisionStatus.Draft && Document.CanStartCollaborationOnDocument(User))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
