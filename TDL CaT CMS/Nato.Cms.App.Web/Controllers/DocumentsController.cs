@@ -288,6 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
             var builder = builderFactory.GetBuilder(requestedDocument, _documentRevisionService);
             var viewModel = builder.Build(
                 _documentRevisionService,
+                _collaborationService,
                 requestedDocument,
                 GetCurrentUser(),
                 UnitOfWork,
