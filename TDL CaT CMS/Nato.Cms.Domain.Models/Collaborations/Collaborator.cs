@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Domain.Models
+﻿namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
     /// Collaborator working on a document

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Filters.Validation;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// View model data for start collaboration modal

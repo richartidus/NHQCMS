@@ -1,15 +1,15 @@
 ﻿using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
-    /// Contains
+    /// Database mapping information for <see cref="DocumentCollaboration"/>.
     /// </summary>
     public class DocumentCollaborationMap : EntityTypeConfiguration<DocumentCollaboration>
     {
         /// <summary>
-        /// Constructor for map
+        /// Initializes a new instance of the <see cref="DocumentCollaborationMap"/> class.
         /// </summary>
         public DocumentCollaborationMap()
         {

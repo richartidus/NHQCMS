@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
     /// Represents a message submitted by a collaboration user within a <see cref="DocumentCollaboration"/>.

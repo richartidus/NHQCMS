@@ -4,6 +4,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
