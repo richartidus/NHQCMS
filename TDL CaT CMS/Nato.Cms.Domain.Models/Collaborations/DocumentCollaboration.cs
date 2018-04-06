@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
     /// Details on a phase of collaboration on a document
