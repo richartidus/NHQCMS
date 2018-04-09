@@ -203,10 +203,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a row for a collaborator
+        /// Returns a row for a <see cref="Collaborator"/>.
         /// </summary>
-        /// <param name="userId"></param>
-        /// <returns></returns>
+        /// <param name="userId">The Id of the <see cref="User"/>.</param>
+        /// <returns>The partial view result for a row of a <see cref="Collaborator"/>.</returns>
         public PartialViewResult GetCollaboratorRow(int userId, CollaborationRight collaborationRight)
         {
             var user = GetRepository<User>()
