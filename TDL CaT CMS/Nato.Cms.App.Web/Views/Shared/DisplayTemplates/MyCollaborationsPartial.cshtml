@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.MyCollaborationViewModel
+﻿@model Nato.Cms.App.Web.Models.Collaborations.MyCollaborationViewModel
 
 <h2>My Collaborations</h2>
 
@@ -37,7 +37,7 @@
                                 }
                             </td>
                             <td>
-                                @if (collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault() == Nato.Cms.Domain.Models.CollaborationRight.ReadWrite)
+                                @if (collaboration.Collaborators.Where(c => c.User.Email == Model.UsersEmail).Select(c => c.CollaborationRight).FirstOrDefault() == Nato.Cms.Domain.Models.Collaborations.CollaborationRight.ReadWrite)
                                 {
                                     <span>Read/Write</span>
                                 }

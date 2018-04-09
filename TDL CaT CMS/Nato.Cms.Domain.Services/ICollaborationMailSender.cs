@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services

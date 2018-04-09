@@ -5,6 +5,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services
@@ -12,17 +13,12 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Service for working with notifications.
     /// </summary>
-    public class NotificationService : INotificationService
+    public class NotificationService : BaseDbEntityService<Notification>, INotificationService
     {
         /// <summary>
         /// Mail handler to use when working with mail messages.
         /// </summary>
         private readonly IMailHandler _mailHandler;
-
-        /// <summary>
-        /// Unit of Work to use for database operations.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Service to use for generating system URLs.
@@ -36,8 +32,8 @@ namespace Nato.Cms.Domain.Services
         /// <param name="mailHandler">Mail handler to use when sending emails.</param>
         /// <param name="urlService">Service for generating system URLs.</param>
         public NotificationService(UnitOfWork unitOfWork, IMailHandler mailHandler, IUrlService urlService)
+            : base(unitOfWork)
         {
-            _unitOfWork = unitOfWork;
             _mailHandler = mailHandler;
             _urlService = urlService;
         }
@@ -72,7 +68,7 @@ namespace Nato.Cms.Domain.Services
                 ActionId = actionId
             };
 
-            _unitOfWork.GetRepository<Notification>().Save(notification);
+            UnitOfWork.GetRepository<Notification>().Save(notification);
             if (IsReceiveEmailNotificationsOn(user, source, category))
             {
                 SendNotificationEmail(notification);
@@ -187,25 +183,7 @@ namespace Nato.Cms.Domain.Services
                 throw new ArgumentNullException(nameof(notification));
             }
 
-            _unitOfWork.GetRepository<Notification>().Delete(notification.Id);
-        }
-
-        /// <summary>
-        /// Deletes all notifications for a <see cref="User"/>.
-        /// </summary>
-        /// <param name="user"><see cref="User"/> to delete all notifications for.</param>
-        public void DeleteAllForUser(User user)
-        {
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user));
-            }
-
-            // Iterate over users notifications (need to ToList because the original collection will be modified).
-            foreach (var userNotification in user.Notifications.ToList())
-            {
-                Delete(userNotification);
-            }
+            UnitOfWork.GetRepository<Notification>().Delete(notification.Id);
         }
 
         /// <summary>
@@ -223,7 +201,7 @@ namespace Nato.Cms.Domain.Services
             foreach (var unreadNotification in unreadNotifications)
             {
                 unreadNotification.Read = true;
-                _unitOfWork.GetRepository<Notification>().Save(unreadNotification);
+                UnitOfWork.GetRepository<Notification>().Save(unreadNotification);
             }
         }
 
@@ -358,7 +336,7 @@ namespace Nato.Cms.Domain.Services
             var associatedGroup = draftRevision.Meeting.Group;
 
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
+            var usersInGroup = UnitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == AccountStatus.Activated
@@ -371,7 +349,7 @@ namespace Nato.Cms.Domain.Services
         private IEnumerable<User> GetUsersInGroup(Group group)
         {
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
+            var usersInGroup = UnitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == group.Id
                     && account.Status == AccountStatus.Activated)
@@ -393,7 +371,7 @@ namespace Nato.Cms.Domain.Services
             var emailNotificationOn = true;
 
             var groupAccountMatches =
-                _unitOfWork.GetRepository<Account>()
+                UnitOfWork.GetRepository<Account>()
                     .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
 
             if (groupAccountMatches.Any())

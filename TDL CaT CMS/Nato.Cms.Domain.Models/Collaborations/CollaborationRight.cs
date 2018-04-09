@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
     /// Rights that a collaborator has on a file

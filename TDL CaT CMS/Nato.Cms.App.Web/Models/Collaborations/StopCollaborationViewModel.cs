@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
     /// View model for use with the stop collaoration views

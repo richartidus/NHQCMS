@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -192,6 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
         /// <returns>View for stopping collaboration</returns>
+        [HttpGet]
         public ActionResult ConfirmStopModal(int id)
         {
             RequireUserCanStartCollaboration(id);
@@ -291,6 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
         /// </summary>
         /// <param name="id">Document Id</param>
+        /// <returns>Redirection result for the operation.</returns>
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
             RequireUserCanStartCollaboration(id);
@@ -317,6 +319,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns the modal for creating a new <see cref="CollaborationMessage"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> that the <see cref="CollaborationMessage"/> is for.</param>
+        /// <returns>The modal for creating a new <see cref="CollaborationMessage"/>.</returns>
+        [RequireInCollaboration("id")]
+        [HttpGet]
+        public ActionResult AddCollaborationMessageModal(int id)
+        {
+            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            var newMessageViewModel = new NewCollaborationMessageViewModel(collaboration);
+
+            return PartialView("Messages/_NewCollaborationMessageModal", newMessageViewModel);
+        }
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="viewModel">View model containing information that will construct the message.</param>
@@ -326,7 +343,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
         {
-            ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
+            ActionResult returnResult = PartialView("Messages/_NewCollaborationMessageModal", viewModel);
+            Response.StatusCode = 400;
+
             if (ModelState.IsValid)
             {
                 using (var transaction = GetRepository<DocumentCollaboration>().BeginTransaction())
@@ -335,8 +354,10 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
                         _collaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
-                        returnResult = Json(new { success = true });
                         transaction.Commit();
+
+                        returnResult = default(ActionResult);
+                        Response.StatusCode = 200;
                     }
                     catch (Exception ex)
                     {

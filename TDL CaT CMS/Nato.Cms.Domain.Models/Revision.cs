@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models

@@ -149,54 +149,6 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="NotificationService.DeleteAllForUser"/> throws if a null
-        /// <see cref="User"/> is provided.
-        /// </summary>
-        [TestMethod]
-        public void DeleteAllForUser_NullUser_Throws()
-        {
-            var notificationService = GetNotificationServiceWithMocks(UnitOfWorkMocker.MockUnitOfWork().Object);
-
-            try
-            {
-                notificationService.DeleteAllForUser(null);
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
-            }
-            catch (ArgumentNullException exception)
-            {
-                Assert.AreEqual("user", exception.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensure <see cref="NotificationService.DeleteAllForUser"/> deletes all notifications
-        /// for the passed user.
-        /// </summary>
-        [TestMethod]
-        public void DeleteAllForUser_UserWithNotifications_DeletesNotifications()
-        {
-            // Create a notification to delete and assign to a user.
-            var sampleNotification = NotificationModels.GetValidNotification();
-            var userWithNotifications = UserModels.GetValidUser();
-            userWithNotifications.Notifications = new[] { sampleNotification };
-
-            // Create the notification repository so we can call Verify later on.
-            var mockNotificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
-                new[] { sampleNotification });
-
-            // Create unit of work and assign the repository to it.
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(mockNotificationRepository.Object);
-
-            // Create notification service and delete the notification.
-            var notificationService = GetNotificationServiceWithMocks(mockUnitOfWork.Object);
-            notificationService.DeleteAllForUser(userWithNotifications);
-
-            // Make sure the notification was passed to the repository for deletion.
-            mockNotificationRepository.Verify(repository => repository.Delete(sampleNotification.Id));
-        }
-
-        /// <summary>
         /// Ensures <see cref="NotificationService.MarkAllAsReadForUser"/> throws if a null
         /// <see cref="User"/> is provided.
         /// </summary>
