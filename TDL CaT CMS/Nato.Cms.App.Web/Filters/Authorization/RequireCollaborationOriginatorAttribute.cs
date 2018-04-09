@@ -87,5 +87,4 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             }
         }
     }
-    }
 }
