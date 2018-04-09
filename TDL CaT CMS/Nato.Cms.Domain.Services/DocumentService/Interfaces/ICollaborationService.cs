@@ -3,13 +3,14 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
 {
     /// <summary>
     /// Interface for services that interact with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public interface ICollaborationService
+    public interface ICollaborationService : IBaseDbEntityService<DocumentCollaboration>
     {
         /// <summary>
         /// Add a message to a collaboration.

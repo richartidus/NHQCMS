@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -15,13 +16,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Service for the interaction with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public class CollaborationService : ICollaborationService
+    public class CollaborationService : BaseDbEntityService<DocumentCollaboration>, ICollaborationService
     {
-        /// <summary>
-        /// Unit of Work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// Mail sender used to mail collaboration participants.
         /// </summary>
@@ -39,8 +35,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
         public CollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
+            : base(unitOfWork)
         {
-            _unitOfWork = unitOfWork;
             _collaborationMailSender = mailSender;
             _logger = logger;
         }
@@ -79,8 +75,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="currentUser">The current user performing the action.</param>
         public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser)
         {
-            var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
-            using (var transaction = collaborationRepository.BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
@@ -95,7 +90,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         TimeSubmitted = DateTime.UtcNow
                     });
 
-                    collaborationRepository.Save(documentCollaboration);
+                    Save(documentCollaboration);
                     transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
@@ -140,7 +135,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = _unitOfWork.GetRepository<DocumentCollaboration>()
+            var itemUnderCollaboration = Repository
                 .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
                 .ToList();
 
@@ -198,7 +193,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private void SaveCollaborationMessage(CollaborationMessage message, User user)
         {
             // Add message to collaboartion.
-            var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
+            var collaborationMessageRepo = UnitOfWork.GetRepository<CollaborationMessage>();
             collaborationMessageRepo.Save(message);
 
             // Send notification.
@@ -300,12 +295,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="currentUser">The current user performing the action.</param>
         private void InitiateCollaboration(DocumentCollaboration collaboration, string message, User currentUser)
         {
-            var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
-            using (var transaction = collaborationRepository.BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
-                    collaborationRepository.Save(collaboration);
+                    Save(collaboration);
                     _collaborationMailSender
                         .SetDocumentCollaboration(collaboration)
                         .SetReason(CollaborationChangeReason.NewCollaboration)
