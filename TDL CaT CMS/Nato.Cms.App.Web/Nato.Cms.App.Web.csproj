@@ -582,7 +582,6 @@
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
-    <Compile Include="Models\Notifications\DeleteNotificationViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
@@ -608,6 +607,7 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
@@ -655,6 +655,7 @@
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisation.cshtml" />
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisationConfirm.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModelModal.cshtml" />
+    <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1330,7 +1331,6 @@
     <Content Include="Views\Group\Archived.cshtml" />
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
-    <Content Include="Views\Notification\Delete.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
     <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
     <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />

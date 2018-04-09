@@ -214,6 +214,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/bootstrap-multiselect").Include(
                     "~/node_modules/bootstrap-multiselect/dist/js/bootstrap-multiselect.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/multiSelectDatabase").Include(
+                    "~/Scripts/DataTables-Plugins/selecting/multiSelectDatatable.js"));
         }
     }
 }
