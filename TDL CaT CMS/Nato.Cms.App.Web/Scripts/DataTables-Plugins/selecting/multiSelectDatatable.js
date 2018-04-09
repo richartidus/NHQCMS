@@ -1,14 +1,14 @@
 ﻿'use strict';
 
 (function ($) {
-    $.fn.dataTable.multiSelectDatatable = function (dataTable, options) {
+    $.fn.dataTable.multiSelectDatatable = function (dataTable, customOptions) {
         /// <summary>Initialize the multi select datatable plugin.</summary>
         /// <param name="dataTable" type="Object">jQuery data table object.</param>
         /// <param name="options" type="Object">The options for the plugin.</param>
         /// <returns type="Object">An instance of the plugin.</returns>
 
         var multiSelectDatatable = $(this);
-        var options = $.extend({}, $.fn.dataTable.multiSelectDatatable.defaults, options);
+        var options = $.extend({}, $.fn.dataTable.multiSelectDatatable.defaults, customOptions);
         multiSelectDatatable.DataTable = dataTable;
 
         multiSelectDatatable.OnSelectCheckboxChange = function () {
