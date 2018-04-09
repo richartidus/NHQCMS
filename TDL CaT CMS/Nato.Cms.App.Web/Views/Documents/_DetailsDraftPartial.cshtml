@@ -209,16 +209,17 @@
         $("#collaborationHistory-table").dataTable({
             paging: false,
             searching: false,
-            "order": [[ 1, "asc" ]],
+            "order": [[1, "asc"]],
             columnDefs: [
                 { "targets": "dt-no-sort", "orderable": false }
             ]
         });
 
 
-    $("#PublishButton").click(function(event) {
-        window.location.href = $(this).attr("href");
-        $(this).attr("disabled", "disabled").button("publishing");
-        event.preventDefault();
+        $("#PublishButton").click(function (event) {
+            window.location.href = $(this).attr("href");
+            $(this).attr("disabled", "disabled").button("publishing");
+            event.preventDefault();
+        });
     });
 </script>
