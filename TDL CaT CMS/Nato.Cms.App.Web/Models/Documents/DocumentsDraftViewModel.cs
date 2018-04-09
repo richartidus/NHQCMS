@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -88,8 +89,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         public DocumentDraftButtons DraftButtons { get; set; }
 
         /// <summary>
-        /// Gets or sets the date the collaboration is set to end
+        /// Gets or sets the date the <see cref="DocumentCollaboration"/> is set to end.
         /// </summary>
         public DateTime CollaborationTargetEndDate { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        public int CollaborationId { get; set; }
     }
 }

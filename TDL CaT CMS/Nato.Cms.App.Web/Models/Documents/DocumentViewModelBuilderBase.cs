@@ -529,6 +529,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 if (collaboration != null)
                 {
                     draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
+                    draftViewModel.CollaborationId = collaboration.Id;
 
                     foreach (var collaborator in collaboration.Collaborators)
                     {
