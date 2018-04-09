@@ -1,7 +1,52 @@
-﻿
-<div class="row row-margin">
-    <div class="col-md-12">
-        @Html.ValidationSummary(false, "Unable to add collaborator.", new { @class = "alert alert-danger" }, "strong")
+﻿@using Nato.Cms.App.Web.Models.Collaborations;
+@model Nato.Cms.App.Web.Models.Collaborations.AddCollaboratorsViewModel
+@{
+    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+    // event binding.
+    const string formId = "addCollaboratorsModal";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("AddCollaborators", "Collaboration", ajaxOptions, new { id = formId }))
+{
+    @Html.HiddenFor(m => m.CollaborationId)
+    @Html.AntiForgeryToken()
+    <div id="startCollaboration-modalBody" class="modal-body">
+        @Html.EditorFor(m => Model)
     </div>
-</div>
-<p>Some stuff.</p>
+    <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary">Save</button>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        $(".datepicker").datepicker({ dateFormat: 'dd/mm/yy' });
+    });
+
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $('#ajaxModal').modal('hide');
+        window.location.reload(true);   // Force the reload of the page.
+    }
+</script>
