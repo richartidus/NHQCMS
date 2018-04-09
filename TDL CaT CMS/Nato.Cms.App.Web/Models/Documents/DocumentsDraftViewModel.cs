@@ -46,37 +46,39 @@ namespace Nato.Cms.App.Web.Models.Documents
         public bool CheckedOut { get; set; }
 
         /// <summary>
-        /// Gets or sets the CMS ID of the user the file is checked out to.
+        /// Gets or sets the CMS ID of the <see cref="User"/> the <see cref="File"/> is checked out to.
         /// </summary>
         public int CheckedOutToCmsId { get; set; }
 
         /// <summary>
-        /// Gets or sets the full name of the user the file is checked out to.
+        /// Gets or sets the full name of the <see cref="User"/> the <see cref="File"/> is checked out to.
         /// </summary>
         public string CheckedOutTo { get; set; }
 
         /// <summary>
-        /// Gets or sets the status of the draft revision.
+        /// Gets or sets the status of the draft <see cref="Revision"/>.
         /// </summary>
         public RevisionStatus RevisionStatus { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user is allowed to start collaboration on a document
+        /// Gets or sets a value indicating whether the <see cref="User"/> is allowed to start <see cref="DocumentCollaboration"/>
+        /// on a <see cref="Document"/>.
         /// </summary>
         public bool UserCanStartCollaborationOnDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user is allowed to start collaboration on a document
+        /// Gets or sets a value indicating whether the <see cref="User"/> is allowed to start <see cref="DocumentCollaboration"/>
+        /// on a <see cref="Document"/>.
         /// </summary>
         public bool UserHasPermissionToStartOrCancelCollaborationOnDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the current user can publish the document
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can publish the document
         /// </summary>
         public bool UserCanPublishDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a list of collaborators for the document.
+        /// Gets or sets a list of <see cref="Collaborator"/> for the document.
         /// </summary>
         public ICollection<CollaboratorViewModel> Collaborators { get; set; }
 
