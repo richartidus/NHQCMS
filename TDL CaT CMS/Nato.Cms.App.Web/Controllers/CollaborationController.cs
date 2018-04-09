@@ -61,6 +61,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>A view for adding a new <see cref="Collaborator"/> to a <see cref="DocumentCollaboration"/>.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+
+        public ActionResult AddCollaboratorsModal(int id)
+        {
+            var collaboration = _collaborationService.Get(id);
+            return PartialView("_AddCollaborationsModal", new { collaboration.Id });
+        }
+
+        /// <summary>
         /// Returns view for starting a collaboration phase for the document
         /// </summary>
         /// <param name="id">Id of the document</param>
