@@ -14,7 +14,7 @@
         multiSelectDatatable.OnSelectCheckboxChange = function () {
             /// <summary> Maintain the select-all checkbox state.</summary>
 
-            if (multiSelectDatatable.AllCheckBoxesChecked()) {
+            if (multiSelectDatatable.AllCheckBoxesChecked() === false) {
                 $(options.headerCheckboxSelector).prop("checked", false);
             }
         }
@@ -39,9 +39,11 @@
             /// <returns type="Boolean">Value as to whether all of the datatable checkboxes are checked.</returns>
 
             var checkboxes = multiSelectDatatable.GetAllCheckBoxes();
-            return $.grep(checkboxes, function (checkbox, index) {
-                return $(checkbox).prop("checked") != true;
+            var unselectedCheckboxes = $.grep(checkboxes, function (checkbox, index) {
+                return $(checkbox).prop("checked") === false;
             });
+
+            return !unselectedCheckboxes;
         }
 
         $(options.headerCheckboxSelector).click(multiSelectDatatable.SelectAllCheckBoxes);
