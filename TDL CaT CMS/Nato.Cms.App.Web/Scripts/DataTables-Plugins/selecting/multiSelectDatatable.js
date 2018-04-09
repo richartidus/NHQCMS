@@ -54,7 +54,6 @@
 
     // Declares the defaults for the plugin.
     $.fn.dataTable.multiSelectDatatable.defaults = {
-
         headerCheckboxSelector: ".select-checkbox-all",
         rowCheckboxSelector: ".select-checkbox"
     }
