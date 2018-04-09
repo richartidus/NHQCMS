@@ -71,7 +71,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AddCollaboratorsModal(int id)
         {
             var collaboration = _collaborationService.Get(id);
-            return PartialView("_AddCollaborationsModal", new { collaboration.Id });
+            var viewModel = new AddCollaboratorsViewModel(collaboration);
+
+            return PartialView("_AddCollaboratorsModal", viewModel);
         }
 
         /// <summary>
