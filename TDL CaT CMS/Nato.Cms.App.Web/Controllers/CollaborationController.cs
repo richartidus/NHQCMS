@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Extensions;
@@ -153,6 +154,23 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnAction;
+        }
+
+        [HttpPost]
+        public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
+        {
+            // Convert collaborator view models to domain models.
+            var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
+
+            // Only add unique collaborators.
+            var collaboration = _collaborationService.Get(viewModel.CollaborationId);
+            var uniqueCollaborators = collaborators
+                .Where(collaborator => collaboration.Collaborators.Any(c => collaborator.User.Id == c.User.Id == false));
+            collaboration.Collaborators.AddRange(uniqueCollaborators);
+
+            _collaborationService.Save(collaboration);
+
+            return default(ActionResult);
         }
 
         /// <summary>
