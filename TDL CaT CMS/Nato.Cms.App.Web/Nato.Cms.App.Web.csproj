@@ -660,7 +660,7 @@
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModelModal.cshtml" />
     <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
     <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
-    <Content Include="Views\Shared\EditorTemplates\AddCollaboratorsViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1126,7 +1126,7 @@
     <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
-    <Compile Include="Models\Collaborations\CollaboratorViewModel.cs" />
+    <Compile Include="Models\Editors\Collaborators\CollaboratorListViewModelItem.cs" />
     <Compile Include="Models\Documents\CheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
