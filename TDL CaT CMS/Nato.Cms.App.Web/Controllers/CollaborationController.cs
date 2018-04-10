@@ -67,6 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The view model containing details to add <see cref="Collaborator"/> entities.</param>
         /// <returns>The result of the operation.</returns>
         [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireCollaborationOriginator("CollaborationId")]
         public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
         {
             var returnResult = PartialView("_AddCollaboratorsModal", viewModel);
