@@ -364,6 +364,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\Editors\Collaborators\CollaboratorsListViewModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
