@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.Collaborations.StartCollaborationViewModel
+﻿@using Nato.Cms.Domain.Models.Collaborations
+@model Nato.Cms.App.Web.Models.Collaborations.StartCollaborationViewModel
 
 <div class="row row-margin">
     <div class="col-md-12">
@@ -15,7 +16,37 @@
         @Html.ValidationMessageFor(m => m.EndDate)
     </div>
 </div>
-@Html.EditorFor(m => Model.Collaborators)
+
+<div id="collaboratorList">
+    <div class="col-md-6">
+        <label>Collaborators</label>
+    </div>
+    <div class="col-md-6">
+        <label>Access Rights</label>
+    </div>
+    @foreach (var collaborator in Model.Collaborators)
+    {
+        Html.RenderPartial("_CollaboratorRow", collaborator);
+    }
+</div>
+
+<br />
+
+<div class="row row-margin">
+    <div class="col-xs-6">
+        <div class="ui-front">
+            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" />
+        </div>
+    </div>
+    <div class="col-xs-5">
+        @Html.DropDownList("UserAccess", EnumHelper.GetSelectList(typeof(CollaborationRight)), new { id = "collaborationRight", @class = "form-control" })
+    </div>
+    <div class="col-xs-1">
+        <button type="button" id="addCollaborator" class="btn btn-primary">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
 <div class="row row-margin">
     <hr />
     <div class="col-md-4">
@@ -31,3 +62,92 @@
         })
     </div>
 </div>
+<script type="text/javascript">
+
+    $(function() {
+        SetUpAddCollaboratorButton();
+        SetUpCollaboratorSearchBox();
+    });
+
+    function SetUpCollaboratorSearchBox() {
+        ///<summary>Sets up the collaborator search box to return user names</summary>
+        var _autoCompleteRetrieveAction = function(request, response) {
+
+            var _userSearchSuccess = function(data) {
+
+                var autocompleteData = $.map(data, function(user) {
+                    return { label: user.title + " " + user.name + ", " + user.nation, value: user.id };
+                });
+                response(autocompleteData);
+            };
+            $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("SearchForCollaborator", "Collaboration")',
+                data: JSON.stringify({
+                    documentId: @Model.DocumentId,
+                    searchText: request.term
+                })
+            }).done(_userSearchSuccess);
+        };
+        $("#search").autocomplete(
+        {
+            minLength: 1,
+            delay: 200,
+            source: _autoCompleteRetrieveAction,
+            select: function(event, ui) {
+                event.preventDefault();
+                $("#search").val(ui.item.label);
+                $("#search").data("collaborator", ui.item.value);
+            },
+            focus: function(event, ui) {
+                event.preventDefault();
+                $("#search").val(ui.item.label);
+                $("#search").data("collaborator", ui.item.value);
+            }
+        });
+    }
+
+    function SetUpAddCollaboratorButton() {
+        ///<summary>Sets up the handler for the add collaborator button click event</summary>
+        $("#addCollaborator").click(function() {
+            var name = $("#search").val().trim();
+            if (isValidCollaborator(name)) {
+                $.ajax({
+                    method: "POST",
+                    contentType: "application/json",
+                    url: '@Url.Action("GetCollaboratorRow", "Collaboration")',
+                    data: JSON.stringify({
+                        userId: $("#search").data("collaborator"),
+                        collaborationRight: $("#collaborationRight").val()
+                    })
+                }).done(function(html) {
+                    $("#collaboratorList").append(html);
+                    $("#search").val("");
+                    $("#search").data("collaborator", "");
+                });
+            }
+        });
+    }
+
+    function isValidCollaborator(name) {
+        /// <summary>Checks if the collaborator is valid.</summary>
+
+        var valid = name !== "";
+
+        // Check if the collaborator already exists.
+        var found = false;
+        $(".collaboratorRow").each(function(index, value) {
+            if(found === false){
+                $.each(value, function(i, element) {
+                    if(element){
+                        found = element.toString().indexOf(name) !== -1;
+                    }
+                    return !found;
+                });
+            }
+        });
+        return !found && valid;
+    }
+
+</script>

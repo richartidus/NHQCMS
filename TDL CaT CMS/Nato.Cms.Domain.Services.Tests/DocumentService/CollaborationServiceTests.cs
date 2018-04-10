@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
@@ -7,7 +6,6 @@ using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -174,47 +172,6 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual(ex.ParamName, "collaboration");
-            }
-        }
-
-        /// <summary>
-        /// Ensures that providing a null <see cref="Collaborator"/> throws a <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void AddCollaborators_GivenNullCollaborator_ThrowsArgumentNullException()
-        {
-            var user = UserModels.GetValidUser(1);
-            ICollaborationService collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
-            var mockCollaboration = new Mock<DocumentCollaboration>();
-
-            try
-            {
-                collaborationService.AddCollaborators(null, mockCollaboration.Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual(ex.ParamName, "collaborators");
-            }
-        }
-
-        /// <summary>
-        /// Ensure that providing a null <see cref="DocumentCollaboration"/> throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void AddCollaborators_GivenNullCollaboration_ThrowsArgumentNullException()
-        {
-            var user = UserModels.GetValidUser(1);
-            ICollaborationService collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
-
-            try
-            {
-                collaborationService.AddCollaborators(new List<Collaborator>(), null);
-                Assert.Fail("${nameof(ArgumentNullException} not thrown.");
-            }
-            catch (ArgumentNullException exception)
-            {
-                Assert.AreEqual(exception.ParamName, "collaboration");
             }
         }
 
