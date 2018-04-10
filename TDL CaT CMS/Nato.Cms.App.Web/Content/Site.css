@@ -570,3 +570,7 @@ input[type=file] {
     /* Add spacing between Releasability drop-downs and the originators choice button. */
     margin-top: 15px;
 }
+
+#addCollaborator-modalBody {
+    min-height:225px;
+}
