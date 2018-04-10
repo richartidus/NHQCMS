@@ -225,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
             var user = GetRepository<User>()
                 .Get(userId);
 
-            var model = new CollaboratorViewModel()
+            var model = new CollaboratorListViewModelItem()
             {
                 UserId = user.Id,
                 DisplayName = user.DisplayName,
@@ -450,8 +450,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="collaboratorViewModels"></param>
         /// <returns></returns>
-        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(
-            IEnumerable<CollaboratorViewModel> collaboratorViewModels)
+        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(CollaboratorsListViewModel collaboratorViewModels)
         {
             var collaborators = new List<Collaborator>();
 
