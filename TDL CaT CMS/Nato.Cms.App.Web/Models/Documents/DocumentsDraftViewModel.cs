@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
+using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 
@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public DocumentsDraftViewModel()
         {
-            Collaborators = new List<CollaboratorViewModel>();
+            Collaborators = new List<CollaboratorListViewModelItem>();
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets or sets a list of <see cref="Collaborator"/> for the document.
         /// </summary>
-        public ICollection<CollaboratorViewModel> Collaborators { get; set; }
+        public ICollection<CollaboratorListViewModelItem> Collaborators { get; set; }
 
         /// <summary>
         /// Gets or sets an enum of flags to work out which draft buttons to display.

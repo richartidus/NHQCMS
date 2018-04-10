@@ -535,7 +535,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                     {
                         var collaborationUser = collaborator.User;
                         draftViewModel.Collaborators.Add(
-                            new CollaboratorViewModel()
+                            new CollaboratorListViewModelItem()
                             {
                                 UserId = collaborationUser.Id,
                                 DisplayName = collaborationUser.DisplayName,

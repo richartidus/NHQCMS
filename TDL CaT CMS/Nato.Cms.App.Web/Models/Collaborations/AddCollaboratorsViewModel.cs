@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.Office.Client.Education;
 using Nato.Cms.App.Web.Filters.Validation;
+using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.App.Web.Models.Collaborations
@@ -18,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         public AddCollaboratorsViewModel(DocumentCollaboration collaboration)
         {
             CollaborationId = collaboration.Id;
-            DocumentId = collaboration.Revision.Document.Id;
+            Collaborators = new CollaboratorsListViewModel(collaboration.Revision.Document.Id);
         }
 
         /// <summary>
@@ -30,21 +31,16 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         }
 
         /// <summary>
-        /// Gets or sets a list of <see cref="CollaboratorViewModel"/> entities.
+        /// Gets or sets a list of <see cref="CollaboratorListViewModel"/> entities.
         /// </summary>
         [Required]
         [EnsureMinimumElements(1, ErrorMessage = "No collaborators selected.")]
-        public List<CollaboratorViewModel> Collaborators { get; set; } = new List<CollaboratorViewModel>();
+        public CollaboratorsListViewModel Collaborators { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="DocumentCollaboration"/> that the new <see cref="Collaborator"/>s are for.
         /// </summary>
         [Required]
         public int CollaborationId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Id of the <see cref="Document"/> that the <see cref="DocumentCollaboration"/> is for.
-        /// </summary>
-        public int DocumentId { get; set; }
     }
 }
