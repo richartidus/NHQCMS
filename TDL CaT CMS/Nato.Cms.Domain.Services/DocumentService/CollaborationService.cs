@@ -243,25 +243,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Adds collaborators to the collaboration.
-        /// </summary>
-        /// <param name="collaborators">Collaborators to add to the collaboration process.</param>
-        /// <param name="collaboration">Collaboration to add the collaboration to.</param>
-        private static void AddCollaboratorsToCollaboration(
-            IEnumerable<Collaborator> collaborators,
-            DocumentCollaboration collaboration)
-        {
-            foreach (var collaborator in collaborators)
-            {
-                collaboration.Collaborators.Add(collaborator);
-            }
-        }
-
-        /// <summary>
         /// Ensures the values for starting a <see cref="DocumentCollaboration"/> are valid.
         /// </summary>
         /// <param name="details">The details of the <see cref="DocumentCollaboration"/>.</param>
-        private static void ValidateStartCollaborationParameters(NewCollaborationDetails details)
+        private void ValidateStartCollaborationParameters(NewCollaborationDetails details)
         {
             if (details.EndDate.Date < DateTime.UtcNow.Date)
             {
