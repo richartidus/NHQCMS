@@ -62,6 +62,37 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to add <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model containing details to add <see cref="Collaborator"/> entities.</param>
+        /// <returns>The result of the operation.</returns>
+        [HttpPost]
+        public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
+        {
+            var returnResult = PartialView("_AddCollaboratorsModal", viewModel);
+            Response.StatusCode = 400;
+            if (ModelState.IsValid)
+            {
+                // Convert collaborator view models to domain models.
+                var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
+                var collaboration = _collaborationService.Get(viewModel.CollaborationId);
+
+                try
+                {
+                    _collaborationService.AddCollaborators(collaborators, collaboration);
+                    returnResult = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
@@ -154,23 +185,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnAction;
-        }
-
-        [HttpPost]
-        public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
-        {
-            // Convert collaborator view models to domain models.
-            var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
-
-            // Only add unique collaborators.
-            var collaboration = _collaborationService.Get(viewModel.CollaborationId);
-            var uniqueCollaborators = collaborators
-                .Where(collaborator => collaboration.Collaborators.Any(c => collaborator.User.Id == c.User.Id == false));
-            collaboration.Collaborators.AddRange(uniqueCollaborators);
-
-            _collaborationService.Save(collaboration);
-
-            return default(ActionResult);
         }
 
         /// <summary>
