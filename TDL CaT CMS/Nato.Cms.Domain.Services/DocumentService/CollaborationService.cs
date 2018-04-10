@@ -2,8 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -170,6 +173,45 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Add a list of <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The <see cref="Collaborator"/> entities to add to the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add to the <see cref="Collaborator"/>.</param>
+        public void AddCollaborators(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration)
+        {
+            // Validate that the parameters are in a valid state.
+            ValidateAddCollaboratorsParameters(collaborators, collaboration);
+
+            collaboration.Collaborators.AddRange(collaborators.Distinct());
+
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    Save(collaboration);
+
+                    transaction.Commit();
+
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaborators)
+                        .SetNewCollaborators(collaborators.Distinct())
+                        .NotifyCollaborators(null);
+                }
+                catch (SmtpException smtpException)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred attempting to send email notifications.", smtpException);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred while starting the collaboration.", exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Returns a boolean value as to whether the provided <see cref="User"/> is the originator
         /// of the provided <see cref="DocumentCollaboration"/>.
         /// </summary>
@@ -261,15 +303,56 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Validate that the provided <see cref="Collaborator"/> and <see cref="DocumentCollaboration"/> entities
+        /// are valid, before adding the <see cref="Collaborator"/> entities to the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The <see cref="Collaborator"/> for the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add <see cref="Collaborator"/> entities to.</param>
+        private void ValidateAddCollaboratorsParameters(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            ValidateCollaboration(collaboration);
+
+            if (collaborators == null)
+            {
+                throw new ArgumentNullException(nameof(collaborators), "Collaborators cannot be null.");
+            }
+
+            if (collaboration.Status != DocumentCollaborationStatus.Open)
+            {
+                modelErrors.Add(nameof(collaboration), "Collaboration is not open.");
+            }
+
+            var uniqueNewCollaborators = collaborators
+               .Where(collaborator => collaboration.Collaborators.Any(c => collaborator.User.Id == c.User.Id) == false)
+               .Distinct();
+
+            if (uniqueNewCollaborators.Any() == false)
+            {
+                modelErrors.Add(nameof(collaborators), "No new collaborators provided.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration.
         /// </summary>
         /// <param name="collaborationDetails">The details of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>New collaboration, constructed from the objects provided.</returns>
-        private static DocumentCollaboration CreateCollaboration(NewCollaborationDetails collaborationDetails)
+        private DocumentCollaboration CreateCollaboration(NewCollaborationDetails collaborationDetails)
         {
             var collaboration = new DocumentCollaboration(collaborationDetails.EndDate, collaborationDetails.Revision, collaborationDetails.User);
             collaboration.Revision.SetToUnderCollaboration();
-            AddCollaboratorsToCollaboration(collaborationDetails.Collaborators, collaboration);
+
+            foreach (var collaborator in collaborationDetails.Collaborators)
+            {
+                collaboration.Collaborators.Add(collaborator);
+            }
+
             return collaboration;
         }
 

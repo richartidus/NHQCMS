@@ -1,4 +1,5 @@
-﻿using Hangfire;
+﻿using System.Collections.Generic;
+using Hangfire;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -19,6 +20,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="message">Message to add to the collaboration.</param>
         /// <param name="user">The user who created the message.</param>
         void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User user);
+
+        /// <summary>
+        /// Add a list of <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The <see cref="Collaborator"/> entities to add to the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add to the <see cref="Collaborator"/>.</param>
+        void AddCollaborators(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration);
 
         /// <summary>
         /// Ends the collaboration in the CMS
