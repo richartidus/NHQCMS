@@ -2,12 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
+using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -201,6 +205,13 @@ namespace Nato.Cms.App.Web.Controllers
             var revision = GetRepository<Document>().Get(documentId).GetUnpublishedRevision();
 
             var eligibleUsers = GetEligibleUsers(revision, searchText);
+            if (revision.ActiveCollaboration != null)
+            {
+                // If there is a collaboration, do not include users that are in the collaboration.
+                eligibleUsers = eligibleUsers
+                    .Where(user => revision.ActiveCollaboration.Collaborators
+                        .Any(collaborator => collaborator.User.Id == user.Id) == false);
+            }
 
             var collaborators = eligibleUsers
                 .Select(
