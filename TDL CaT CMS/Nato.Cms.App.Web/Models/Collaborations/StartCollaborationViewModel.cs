@@ -13,13 +13,23 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <summary>
         /// Initializes a new instance of the <see cref="StartCollaborationViewModel"/> class.
         /// </summary>
+        /// <remarks>Required for model binding.</remarks>
         public StartCollaborationViewModel()
         {
-            Collaborators = new List<CollaboratorViewModel>();
         }
 
         /// <summary>
-        /// The date the collaboration will be set to end
+        /// Initializes a new instance of the <see cref="StartCollaborationViewModel"/> class.
+        /// </summary>
+        /// <param name="documentId">The Id of the <see cref="Document"/> that the collaboratiuon is for.</param>
+        public StartCollaborationViewModel(int documentId)
+        {
+            DocumentId = documentId;
+            Collaborators = new CollaboratorsListViewModel(documentId);
+        }
+
+        /// <summary>
+        /// Gets or sets the date the <see cref="DocumentCollaboration"/> will be set to end.
         /// </summary>
         [Required]
         [Display(Name = "End Date")]
