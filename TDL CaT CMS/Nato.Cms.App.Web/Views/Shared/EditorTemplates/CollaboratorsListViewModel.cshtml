@@ -1,5 +1,6 @@
 ﻿@using Nato.Cms.Domain.Models.Collaborations
-@model Nato.Cms.App.Web.Models.Collaborations.AddCollaboratorsViewModel
+@model Nato.Cms.App.Web.Models.Editors.Collaborators.CollaboratorsListViewModel
+@Html.HiddenFor(m => m.DocumentId)
 <div id="collaboratorList">
     <div class="col-md-6">
         <label>Collaborators</label>
@@ -7,18 +8,16 @@
     <div class="col-md-6">
         <label>Access Rights</label>
     </div>
-    @foreach (var collaborator in Model.Collaborators)
+    @foreach (var collaborator in Model)
     {
-        Html.RenderPartial("_CollaboratorRow", collaborator);
+        Html.Partial("_CollaboratorRow", collaborator);
     }
 </div>
-
 <br />
-
 <div class="row row-margin">
     <div class="col-xs-6">
         <div class="ui-front">
-            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" />
+            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" styyle="" />
         </div>
     </div>
     <div class="col-xs-5">
