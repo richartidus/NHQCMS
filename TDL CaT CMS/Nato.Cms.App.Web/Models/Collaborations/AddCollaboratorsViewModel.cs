@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to construct the model with.</param>
         public AddCollaboratorsViewModel(DocumentCollaboration collaboration)
         {
-            CollaborationId = collaboration.Id;
+            CollaborationId = collaboration?.Id ?? throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
             Collaborators = new CollaboratorsListViewModel(collaboration.Revision.Document.Id);
         }
 
