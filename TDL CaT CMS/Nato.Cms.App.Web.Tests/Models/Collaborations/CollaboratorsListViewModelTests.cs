@@ -1,6 +1,6 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
-using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests.Models.Collaborations
 {

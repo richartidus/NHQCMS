@@ -4,11 +4,9 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -105,7 +103,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A view for adding a new <see cref="Collaborator"/> to a <see cref="DocumentCollaboration"/>.</returns>
         [HttpGet]
         [RequireCollaborationOriginator("id")]
-
         public ActionResult AddCollaboratorsModal(int id)
         {
             var collaboration = _collaborationService.Get(id);
