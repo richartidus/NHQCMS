@@ -85,6 +85,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ChangeProposal>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MultinationalOrganisation>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentCollaboration>>().Object);
             return mockUnitOfWork;
         }
 

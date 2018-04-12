@@ -12,22 +12,24 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Collaborations
         /// <summary>
         /// Returns a <see cref="DocumentCollaboration"/> considered valid in tests.
         /// </summary>
+        /// <param name="endDate">The End date of the <see cref="DocumentCollaboration"/>.</param>
         /// <param name="id">The id of the collaboration.</param>
         /// <returns>A <see cref="DocumentCollaboration"/> considered valid in tests.</returns>
-        public static DocumentCollaboration GetCollaboration(int id = 1)
+        public static DocumentCollaboration GetCollaboration(DateTime endDate, int id = 1)
         {
-            return GetCollaboration(RevisionModels.GetValidRevision(), id);
+            return GetCollaboration(endDate, RevisionModels.GetValidRevision(), id);
         }
 
         /// <summary>
         /// Returns a <see cref="DocumentCollaboration"/> considered valid in tests.
         /// </summary>
+        /// <param name="endDate">The End date of the <see cref="DocumentCollaboration"/>.</param>
         /// <param name="revision">The revision that the <see cref="DocumentCollaboration"/> is for.</param>
         /// <param name="id">The id of the collaboration.</param>
         /// <returns>A <see cref="DocumentCollaboration"/> considered valid in tests.</returns>
-        public static DocumentCollaboration GetCollaboration(Revision revision, int id = 1)
+        public static DocumentCollaboration GetCollaboration(DateTime endDate, Revision revision, int id = 1)
         {
-            return new DocumentCollaboration(DateTime.Now, revision, UserModels.GetValidUser(), id)
+            return new DocumentCollaboration(endDate, revision, UserModels.GetValidUser(), id)
             {
                 CollaborationMessages = new List<CollaborationMessage>()
                 {

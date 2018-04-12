@@ -2,11 +2,16 @@
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Collaborations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -25,6 +30,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         private Mock<UnitOfWork> _unitOfWork;
 
         /// <summary>
+        /// Mocked Generic Repositoiry for the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        private Mock<GenericRepository<DocumentCollaboration>> _documentCollaborationRepo;
+
+        /// <summary>
         /// Mail sender for the collaboration service.
         /// </summary>
         private Mock<ICollaborationMailSender> _mailSender;
@@ -35,9 +45,13 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestInitialize]
         public void InitializeTest()
         {
-            _unitOfWork = new Mock<UnitOfWork>();
+            _documentCollaborationRepo = UnitOfWorkMocker.MockCollaborationSetup();
+            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
+                .RegisterMockRepository(_documentCollaborationRepo.Object);
 
-            _mailSender = new Mock<ICollaborationMailSender>();
+            _mailSender = new Mock<ICollaborationMailSender>(MockBehavior.Loose);
+            _mailSender.SetupAllProperties();
+            _mailSender.DefaultValue = DefaultValue.Mock;
         }
 
         /// <summary>
@@ -85,6 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         {
             var documentCollaborationRepo = new Mock<GenericRepository<DocumentCollaboration>>();
             _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
+
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
@@ -237,6 +252,124 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             {
                 Assert.AreEqual(ex.ParamName, "user");
             }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="DocumentCollaboration"/> that is not <see cref="DocumentCollaborationStatus.Open"/>
+        /// throws a <see cref="ModelInvalidException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddCallaborators_CollaborationNotOpen_ThrowsModelInvalidException()
+        {
+            var collaborationEndDate = DateTime.UtcNow.AddDays(-1);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(collaborationEndDate);
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(), CollaborationRight.Read)
+            };
+
+            Assert.IsTrue(documentCollaboration.Status == DocumentCollaborationStatus.Closed);
+
+            try
+            {
+                collaborationService.AddCollaborators(collaborators, documentCollaboration);
+                Assert.Fail($"Name of {nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.ContainsKey("Status"));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing <see cref="Collaborator"/> entities that are already within the <see cref="DocumentCollaboration"/>
+        /// throws a <see cref="ModelInvalidException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_NoNewCollaborators_ThrowsModelInvalidException()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
+
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(1), CollaborationRight.Read),
+                new Collaborator(UserModels.GetValidUser(2), CollaborationRight.Read),
+                new Collaborator(UserModels.GetValidUser(3), CollaborationRight.Read),
+            };
+
+            // Add them to the collaboration. This should thrown an error later in the test.
+            documentCollaboration.Collaborators.AddRange(collaborators);
+
+            try
+            {
+                collaborationService.AddCollaborators(collaborators, documentCollaboration);
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.ContainsKey("collaborators"));
+            }
+        }
+
+        /// <summary>
+        /// Ensure that provided with valid parameters, the <see cref="DocumentCollaboration"/> is saved 
+        /// with new <see cref="Collaborator"/> attached.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_GivenValidParameters_SavesCollaborationWithNewCollaborators()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
+
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(1), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(2), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(3), CollaborationRight.ReadWrite)
+            };
+
+            collaborationService.AddCollaborators(collaborators, documentCollaboration);
+
+            _documentCollaborationRepo.Verify(repo => repo.Save(documentCollaboration));
+        }
+
+        /// <summary>
+        /// Ensure that when <see cref="Collaborator"/>s have been added, the <see cref="ICollaborationMailSender"/>
+        /// is used to notifiy the relevent <see cref="User"/>s.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_GivenValidParameters_SendsNotification()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
+
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(1), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(2), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(3), CollaborationRight.ReadWrite)
+            };
+
+            collaborationService.AddCollaborators(collaborators, documentCollaboration);
+
+            // Verify that the mail sender was setup correctly, and that the notification was sent.
+            _mailSender.Verify(sender => sender.SetDocumentCollaboration(documentCollaboration));
+
+            _mailSender.Verify(sender => sender
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators));
+
+            _mailSender.Verify(sender => sender
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
+                .SetNewCollaborators(collaborators));
+
+            _mailSender.Verify(sender => sender
+             .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
+                .SetNewCollaborators(collaborators)
+                .NotifyCollaborators(null));
         }
     }
 }

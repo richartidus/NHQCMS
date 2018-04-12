@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         public void AddCollaboratorsViewModel_GivenCollaboration_SetsCollaborationId()
         {
             const int collaborationId = 5;
-            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(5);
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 5);
 
             var viewModel = new AddCollaboratorsViewModel(documentCollaboration);
 
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
             const int documentId = 5;
             var mockDocument = DocumentModels.GetValidChangeProposal(documentId);
             var mockRevision = RevisionModels.GetValidRevisionWithDocument(mockDocument);
-            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(mockRevision.Object);
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, mockRevision.Object);
 
             var viewModel = new AddCollaboratorsViewModel(documentCollaboration);
 
