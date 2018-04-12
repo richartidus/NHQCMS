@@ -225,7 +225,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void IsOriginator_GivenUser_ThrowsArgumentNullException()
         {
-            var collaborationService = new CollaborationService(null, _mailSender.Object, It.IsAny<ILogger>());
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var documentCollaboration = new Mock<DocumentCollaboration>();
 
             try
