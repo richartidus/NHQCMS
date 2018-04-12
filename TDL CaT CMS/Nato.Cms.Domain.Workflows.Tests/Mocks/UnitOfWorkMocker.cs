@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
@@ -13,6 +14,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Collaborations;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
@@ -84,6 +86,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ChangeProposal>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MultinationalOrganisation>>().Object);
             return mockUnitOfWork;
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{DocumentCollaboration}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<DocumentCollaboration>> MockCollaborationSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DocumentCollaboration>, DocumentCollaboration>(
+                new List<DocumentCollaboration>
+                {
+                    DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 1),
+                    DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 2),
+                    DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 3)
+                });
         }
 
         /// <summary>
