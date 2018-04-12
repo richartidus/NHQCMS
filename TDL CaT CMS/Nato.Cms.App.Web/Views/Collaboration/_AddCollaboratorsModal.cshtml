@@ -12,13 +12,19 @@
         OnFailure = "onFailureFormAjax"
     };
 }
+
 @using (Ajax.BeginForm("AddCollaborators", "Collaboration", ajaxOptions, new { id = formId }))
 {
     @Html.HiddenFor(m => m.CollaborationId)
     @Html.AntiForgeryToken()
-    <div id="startCollaboration-modalBody" class="modal-body">
-        @Html.EditorFor(m => Model)
+<div id="addCollaborator-modalBody" class="modal-body">
+    <div class="row row-margin">
+        <div class="col-md-12">
+            @Html.ValidationSummary(false, "Unable to add collaborators", new { @class = "alert alert-danger" }, "strong")
+        </div>
     </div>
+    @Html.EditorFor(m => Model.Collaborators)
+</div>
     <div class="modal-footer">
         <button class="btn btn-default" data-dismiss="modal">Cancel</button>
         <button type="submit" class="btn btn-primary">Save</button>
@@ -46,7 +52,7 @@
     function onSuccessFormAjax() {
         /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
 
-        $('#ajaxModal').modal('hide');
+        
         window.location.reload(true);   // Force the reload of the page.
     }
 </script>
