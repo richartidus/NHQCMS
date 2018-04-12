@@ -305,7 +305,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (collaboration.Status != DocumentCollaborationStatus.Open)
             {
-                modelErrors.Add(nameof(collaboration), "Collaboration is not open.");
+                modelErrors.Add(nameof(collaboration.Status), "Collaboration is not open.");
             }
 
             var uniqueNewCollaborators = collaborators
