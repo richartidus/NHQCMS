@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
-using Microsoft.Office.Client.Education;
 using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -31,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         }
 
         /// <summary>
-        /// Gets or sets a list of <see cref="CollaboratorListViewModel"/> entities.
+        /// Gets or sets a list of <see cref="CollaboratorsListViewModel"/> entities.
         /// </summary>
         [Required]
         [EnsureMinimumElements(1, ErrorMessage = "No collaborators selected.")]
