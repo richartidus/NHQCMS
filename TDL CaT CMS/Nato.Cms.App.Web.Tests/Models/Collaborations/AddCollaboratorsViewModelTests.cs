@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         }
 
         /// <summary>
-        /// Ensure that providing a <see cref="DocumentCollaboration"/> set s the <see cref="AddCollaboratorsViewModel.Collaborators"/>
+        /// Ensure that providing a <see cref="DocumentCollaboration"/> sets the <see cref="AddCollaboratorsViewModel.Collaborators"/>
         /// property correctly.
         /// </summary>
         [TestMethod]

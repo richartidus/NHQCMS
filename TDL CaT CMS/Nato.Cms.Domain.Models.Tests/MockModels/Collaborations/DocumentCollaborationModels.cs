@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Collaborations
         /// <summary>
         /// Returns a <see cref="DocumentCollaboration"/> considered valid in tests.
         /// </summary>
-        /// <param name="endDate">The End date of the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="endDate">The end date of the <see cref="DocumentCollaboration"/>.</param>
         /// <param name="id">The id of the collaboration.</param>
         /// <returns>A <see cref="DocumentCollaboration"/> considered valid in tests.</returns>
         public static DocumentCollaboration GetCollaboration(DateTime endDate, int id = 1)

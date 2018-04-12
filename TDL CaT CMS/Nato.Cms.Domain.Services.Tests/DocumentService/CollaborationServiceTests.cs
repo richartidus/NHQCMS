@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         private Mock<UnitOfWork> _unitOfWork;
 
         /// <summary>
-        /// Mocked Generic Repositoiry for the <see cref="DocumentCollaboration"/>.
+        /// Mocked Generic Repository for the <see cref="DocumentCollaboration"/>.
         /// </summary>
         private Mock<GenericRepository<DocumentCollaboration>> _documentCollaborationRepo;
 
