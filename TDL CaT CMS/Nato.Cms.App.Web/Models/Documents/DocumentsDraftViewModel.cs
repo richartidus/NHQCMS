@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public bool UserHasPermissionToStartOrCancelCollaborationOnDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the current <see cref="User"/> can publish the document
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can publish the document.
         /// </summary>
         public bool UserCanPublishDocument { get; set; }
 

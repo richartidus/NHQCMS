@@ -325,7 +325,7 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Retrieve the email body message for when <see cref="Collaborator"/> entites are added to a <see cref="DocumentCollaboration"/>.
         /// </summary>
-        /// <returns>The email </returns>
+        /// <returns>The email.</returns>
         private string NewCollaborators()
         {
             var stringBuilder = new StringBuilder();

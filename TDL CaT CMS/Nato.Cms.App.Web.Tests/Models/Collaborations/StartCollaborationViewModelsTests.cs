@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Collaborations
         }
 
         /// <summary>
-        /// Ensures that providing a documesnt id sets the <see cref="StartCollaborationViewModel.Collaborators"/>
+        /// Ensures that providing a document id sets the <see cref="StartCollaborationViewModel.Collaborators"/>.
         /// </summary>
         [TestMethod]
         public void StartCollaborationViewModel_GivenDocumentId_SetsCollaboratorsDocumentId()
