@@ -83,7 +83,26 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ChangeProposal>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MultinationalOrganisation>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AdditionalAccountRole>>().Object);
             return mockUnitOfWork;
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{AdditionalAccountRole}"/>.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<AdditionalAccountRole>> MockAdditionalAccountRoleRepo()
+        {
+            var additionalAccountRoles = new List<AdditionalAccountRole>()
+            {
+                new AdditionalAccountRole("Chairperson") { Abbreviation = "CHP", Role = AdditionalRole.Chairperson },
+                new AdditionalAccountRole("Co-Chairperson") { Abbreviation = "CCHP", Role = AdditionalRole.CoChairperson },
+                new AdditionalAccountRole("Vice-Chairperson") { Abbreviation = "VCP", Role = AdditionalRole.ViceChairperson },
+                new AdditionalAccountRole("Co-Vice-Chairperson") { Abbreviation = "CVCP", Role = AdditionalRole.CoViceChairperson },
+                new AdditionalAccountRole("Secretary") { Abbreviation = "SEC", Role = AdditionalRole.Secretary }
+            };
+
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AdditionalAccountRole>, AdditionalAccountRole>(additionalAccountRoles);
         }
 
         /// <summary>
