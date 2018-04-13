@@ -45,11 +45,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Starts a phase of a collaboration on a document revision
+        /// Starts a phase of a collaboration on a document revision.
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        /// <returns>Created collaboration document</returns>
+        /// <returns>Created collaboration document.</returns>
         public DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser)
         {
             // Check details are valid.
@@ -71,9 +71,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ends the collaboration in the CMS
+        /// Ends the collaboration in the CMS.
         /// </summary>
-        /// <param name="documentCollaboration">List of collaborations to update in the database</param>
+        /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
         public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser)
@@ -134,7 +134,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
+        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
         /// </summary>
         public void EndElapsedCollaborations()
         {
@@ -234,7 +234,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="user">The user who created the message.</param>
         private void SaveCollaborationMessage(CollaborationMessage message, User user)
         {
-            // Add message to collaboartion.
+            // Add message to collaboration.
             var collaborationMessageRepo = UnitOfWork.GetRepository<CollaborationMessage>();
             collaborationMessageRepo.Save(message);
 
@@ -343,7 +343,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
         /// <summary>
         /// Helper function to handle exceptions thrown during system actions.
-        /// Logs the error in the database and returns and application exception message to be shown to the user
+        /// Logs the error in the database and returns and application exception message to be shown to the user.
         /// </summary>
         /// <param name="applicationExceptionMessage">The message that will be contained within the <see cref="ApplicationException"/>.</param>
         /// <param name="causeOfError">Exception that is being handled.</param>
@@ -356,9 +356,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Initiates the collaboration in the CMS
+        /// Initiates the collaboration in the CMS.
         /// </summary>
-        /// <param name="collaboration">Collaboration to be initiated</param>
+        /// <param name="collaboration">Collaboration to be initiated.</param>
         /// <param name="message">The optional message to send to the Collaborators.</param>
         /// <param name="currentUser">The current user performing the action.</param>
         private void InitiateCollaboration(DocumentCollaboration collaboration, string message, User currentUser)

@@ -15,12 +15,12 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
         public int UserId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Name to display for the <see cref="Collaborator"/>
+        /// Gets or sets the Name to display for the <see cref="Collaborator"/>.
         /// </summary>
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// Gets or sets the Access rights for the collaborator
+        /// Gets or sets the Access rights for the collaborator.
         /// </summary>
         [Display(Name = "Read/Write")]
         public CollaborationRight CollaborationRight { get; set; }
