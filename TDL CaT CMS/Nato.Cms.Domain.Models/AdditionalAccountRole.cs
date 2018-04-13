@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -58,6 +59,11 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the role being held.
         /// </summary>
         public AdditionalRole Role { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Account"/>s that are associated with an <see cref="AdditionalAccountRole"/>.
+        /// </summary>
+        public virtual IEnumerable<Account> Accounts { get; set; }
 
         /// <summary>
         /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.
