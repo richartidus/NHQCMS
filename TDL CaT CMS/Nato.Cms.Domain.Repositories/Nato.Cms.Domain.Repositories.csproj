@@ -146,6 +146,7 @@
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="Migrations\Seeders\AddAdditionalAccountRolesSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
