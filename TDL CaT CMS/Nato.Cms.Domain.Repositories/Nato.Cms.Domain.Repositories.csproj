@@ -141,9 +141,9 @@
     <Compile Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.Designer.cs">
       <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201804130929307_AddAdditionalAccountRole.cs" />
-    <Compile Include="Migrations\201804130929307_AddAdditionalAccountRole.Designer.cs">
-      <DependentUpon>201804130929307_AddAdditionalAccountRole.cs</DependentUpon>
+    <Compile Include="Migrations\201804131952530_AddAdditionalAccountRole.cs" />
+    <Compile Include="Migrations\201804131952530_AddAdditionalAccountRole.Designer.cs">
+      <DependentUpon>201804131952530_AddAdditionalAccountRole.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -318,8 +318,8 @@
     <EmbeddedResource Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.resx">
       <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201804130929307_AddAdditionalAccountRole.resx">
-      <DependentUpon>201804130929307_AddAdditionalAccountRole.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201804131952530_AddAdditionalAccountRole.resx">
+      <DependentUpon>201804131952530_AddAdditionalAccountRole.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

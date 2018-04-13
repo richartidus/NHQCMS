@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the <see cref="Account"/>s that are associated with an <see cref="AdditionalAccountRole"/>.
         /// </summary>
-        public virtual IEnumerable<Account> Accounts { get; set; }
+        public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
         /// Gets the regex to check for a valid <see cref="NatoWorkingStructure.Name"/>.

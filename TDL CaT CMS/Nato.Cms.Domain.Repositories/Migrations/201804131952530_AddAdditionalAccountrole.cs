@@ -7,6 +7,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     {
         public override void Up()
         {
+            RenameTable(name: "dbo.OfficeSymbolNatoBodies", newName: "NatoBodyOfficeSymbols");
+            DropPrimaryKey("dbo.NatoBodyOfficeSymbols");
             CreateTable(
                 "dbo.AdditionalAccountRole",
                 c => new
@@ -19,6 +21,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.Id);
             
             AddColumn("dbo.Account", "AdditionalAccountRole_Id", c => c.Int());
+            AddPrimaryKey("dbo.NatoBodyOfficeSymbols", new[] { "NatoBody_Id", "OfficeSymbol_Id" });
             CreateIndex("dbo.Account", "AdditionalAccountRole_Id");
             AddForeignKey("dbo.Account", "AdditionalAccountRole_Id", "dbo.AdditionalAccountRole", "Id");
         }
@@ -29,8 +32,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.Account", "AdditionalAccountRole_Id", "dbo.AdditionalAccountRole");
             DropIndex("dbo.AdditionalAccountRole", new[] { "Id" });
             DropIndex("dbo.Account", new[] { "AdditionalAccountRole_Id" });
+            DropPrimaryKey("dbo.NatoBodyOfficeSymbols");
             DropColumn("dbo.Account", "AdditionalAccountRole_Id");
             DropTable("dbo.AdditionalAccountRole");
+            AddPrimaryKey("dbo.NatoBodyOfficeSymbols", new[] { "OfficeSymbol_Id", "NatoBody_Id" });
+            RenameTable(name: "dbo.NatoBodyOfficeSymbols", newName: "OfficeSymbolNatoBodies");
         }
     }
 }

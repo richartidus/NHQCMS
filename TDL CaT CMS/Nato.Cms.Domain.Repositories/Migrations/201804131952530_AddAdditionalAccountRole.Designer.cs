@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201804130929307_AddAdditionalAccountRole"; }
+            get { return "201804131952530_AddAdditionalAccountrole"; }
         }
         
         string IMigrationMetadata.Source
