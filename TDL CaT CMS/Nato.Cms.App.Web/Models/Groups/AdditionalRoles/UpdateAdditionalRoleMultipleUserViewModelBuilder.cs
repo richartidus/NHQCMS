@@ -25,9 +25,9 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private Group _group;
 
         /// <summary>
-        /// The <see cref="AdditionalRole"/> to construct the view model with.
+        /// The <see cref="AdditionalAccountRole"/> to construct the view model with.
         /// </summary>
-        private AdditionalRole _additionalRole;
+        private AdditionalAccountRole _additionalRole;
 
         /// <summary>
         /// The <see cref="IUrlService"/> to construct the view model with.
@@ -56,11 +56,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Sets the <see cref="AdditionalRole"/> option within the builder.
+        /// Sets the <see cref="AdditionalAccountRole"/> option within the builder.
         /// </summary>
         /// <param name="additionalRole">Account role to set within the builder.</param>
-        /// <returns>The builder, with the <see cref="AdditionalRole"/> option set.</returns>
-        public UpdateAdditionalRoleMultipleUserViewModelBuilder WithAdditionalRole(AdditionalRole additionalRole)
+        /// <returns>The builder, with the <see cref="AdditionalAccountRole"/> option set.</returns>
+        public UpdateAdditionalRoleMultipleUserViewModelBuilder WithAdditionalRole(AdditionalAccountRole additionalRole)
         {
             _additionalRole = additionalRole;
             return this;
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             var viewModel = new UpdateAdditionalRoleMultipleUserViewModel
             {
                 GroupId = _group.Id,
-                Role = _additionalRole,
+                Role = _additionalRole.Role,
                 IncludedUsers = GetIncludedUsersViewModel()
             };
 
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Valdidate that the builder is in a state that is valid.
+        /// Validate that the builder is in a state that is valid.
         /// </summary>
         /// <exception cref="BuilderException">Thrown when the builder is invalid.</exception>
         private void Validate()
@@ -102,8 +102,8 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>Constructed view model.</returns>
         private PeoplePickerViewModel GetIncludedUsersViewModel()
         {
-            var users = _group.Accounts
-                .Where(account => account.AdditionalAccountRole?.Role == _additionalRole && account.Status == AccountStatus.Activated)
+            var users = _additionalRole.Accounts
+                .Where(account => _group.Id == account.Group.Id && account.Status == AccountStatus.Activated)
                 .Select(account => account.User);
 
             var peoplePickerViewModel = new PeoplePickerViewModel
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
                 AutoCompleteAction = _urlService.GetAbsoluteUrl(
                    AdditionalRolesControllerUrl,
                    nameof(AdditionalRolesController.SearchRoleUsers),
-                   new { groupId = _group.Id, role = _additionalRole }),
+                   new { groupId = _group.Id, role = _additionalRole.Role }),
 
                 NewRowAction = _urlService.GetAbsoluteUrl(
                     AdditionalRolesControllerUrl, nameof(AdditionalRolesController.GetIncludedUserRow), new { groupId = _group.Id })
