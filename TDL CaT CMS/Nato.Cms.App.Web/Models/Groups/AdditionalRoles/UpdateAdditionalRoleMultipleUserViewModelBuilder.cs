@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private PeoplePickerViewModel GetIncludedUsersViewModel()
         {
             var users = _group.Accounts
-                .Where(account => account.AdditionalRole == _additionalRole && account.Status == AccountStatus.Activated)
+                .Where(account => account.AdditionalAccountRole?.Role == _additionalRole && account.Status == AccountStatus.Activated)
                 .Select(account => account.User);
 
             var peoplePickerViewModel = new PeoplePickerViewModel

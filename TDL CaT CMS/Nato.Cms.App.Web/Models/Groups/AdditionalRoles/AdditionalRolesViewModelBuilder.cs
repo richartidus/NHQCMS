@@ -67,11 +67,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>Constructed view model.</returns>
         private AdditionalRoleUserViewModel GetSingleRoleViewModel(AdditionalRole role)
         {
-            var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalRole == role);
+            var account = _group.Accounts.FirstOrDefault(searchedAccount => searchedAccount.AdditionalAccountRole?.Role == role);
             var viewModel = new AdditionalRoleUserViewModel
             {
                 UserId = account?.User.Id,
-                UserName = account?.User.DisplayName
+                UserName = account?.User.DisplayName,
             };
 
             return viewModel;
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>Constructed view model.</returns>
         private IEnumerable<AdditionalRoleUserViewModel> GetMultipleRoleViewModel(AdditionalRole role)
         {
-            var accounts = _group.Accounts.Where(searchAccount => searchAccount.AdditionalRole == role);
+            var accounts = _group.Accounts.Where(searchAccount => searchAccount.AdditionalAccountRole?.Role == role);
             var viewModels = accounts.Select(account => new AdditionalRoleUserViewModel
             {
                 UserId = account.User.Id,

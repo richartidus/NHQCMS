@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for additional role interaction for a <see cref="Group"/>.
         /// </summary>
-        private readonly AdditionalRoleService _roleService;
+        private readonly IAdditionalAccountRoleService _roleService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AdditionalRolesController"/> class.
@@ -47,18 +47,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="urlService">Service for interacting with Urls.</param>
-        /// <param name="userService">Service for interacting with Users.</param>
+        /// <param name="additionalAccountRoleService">Service for interacting with Users.</param>
         public AdditionalRolesController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
-            IUserService userService)
+            IAdditionalAccountRoleService additionalAccountRoleService)
             : base(logger, unitOfWork)
         {
             _indexViewModelBuilder = new AdditionalRolesViewModelBuilder();
             _updateMultipleUserViewModelBuilder = new UpdateAdditionalRoleMultipleUserViewModelBuilder(urlService);
             _updateSingleUserViewModelBuilder = new UpdateAdditionalRoleSingleUserViewModelBuilder();
-            _roleService = new AdditionalRoleService(unitOfWork, userService);
+            _roleService = additionalAccountRoleService;
         }
 
         /// <summary>

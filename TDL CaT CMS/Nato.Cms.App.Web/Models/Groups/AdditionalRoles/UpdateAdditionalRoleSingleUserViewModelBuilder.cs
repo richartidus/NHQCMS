@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>The currently selected <see cref="User"/> Id.</returns>
         private int? GetSelectedUserId()
         {
-            return _group.Accounts.FirstOrDefault(account => account.AdditionalRole == _additionalRole)?.Id;
+            return _group.Accounts.FirstOrDefault(account => account.AdditionalAccountRole?.Role == _additionalRole)?.Id;
         }
 
         /// <summary>
@@ -79,8 +79,8 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private SelectList GetAvailableUsers()
         {
             var users = _group.Accounts
-                .Where(account => account.Status == AccountStatus.Activated && (account.AdditionalRole == _additionalRole || account.AdditionalRole.HasValue == false))
-                .Select(account => new { Id = account.User.Id, Name = account.User.DisplayName });
+                .Where(account => account.Status == AccountStatus.Activated && account.AdditionalAccountRole?.Role != _additionalRole)
+                .Select(account => new { account.User.Id, Name = account.User.DisplayName });
 
             return new SelectList(users, "Id", "Name");
         }

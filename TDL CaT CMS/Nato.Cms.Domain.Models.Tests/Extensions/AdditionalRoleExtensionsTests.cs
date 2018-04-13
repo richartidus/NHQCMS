@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models.Extensions;
 namespace Nato.Cms.Domain.Models.Tests.Extensions
 {
     /// <summary>
-    /// Tests for the <see cref="AdditionalRoleExtensions"/> class.
+    /// Tests for the <see cref="AdditionalAccountRoleExtensions"/> class.
     /// </summary>
     [TestClass]
     public class AdditionalRoleExtensionsTests
