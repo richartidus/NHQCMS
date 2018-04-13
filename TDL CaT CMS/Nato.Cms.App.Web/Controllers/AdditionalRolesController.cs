@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
             IAdditionalAccountRoleService additionalAccountRoleService)
             : base(logger, unitOfWork)
         {
-            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder();
+            _indexViewModelBuilder = new AdditionalRolesViewModelBuilder(additionalAccountRoleService);
             _updateMultipleUserViewModelBuilder = new UpdateAdditionalRoleMultipleUserViewModelBuilder(urlService);
             _updateSingleUserViewModelBuilder = new UpdateAdditionalRoleSingleUserViewModelBuilder();
             _roleService = additionalAccountRoleService;
@@ -88,7 +88,8 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateAdditionalRoleSingleUserModal(int groupId, AdditionalRole additionalRole)
         {
             var group = GetRepository<Group>().Get(groupId);
-            var viewModel = _updateSingleUserViewModelBuilder.WithGroup(group).WithAdditionalRole(additionalRole).Build();
+            var role = _roleService.GetRole(additionalRole);
+            var viewModel = _updateSingleUserViewModelBuilder.WithGroup(group).WithAdditionalRole(role).Build();
 
             return PartialView("_UpdateAdditionalRoleSingleUserModal", viewModel);
         }
@@ -104,7 +105,8 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateAdditionalRoleMultipleUserModal(int groupId, AdditionalRole additionalRole)
         {
             var group = GetRepository<Group>().Get(groupId);
-            var viewModel = _updateMultipleUserViewModelBuilder.WithGroup(group).WithAdditionalRole(additionalRole).Build();
+            var role = _roleService.GetRole(additionalRole);
+            var viewModel = _updateMultipleUserViewModelBuilder.WithGroup(group).WithAdditionalRole(role).Build();
 
             return PartialView("_UpdateAdditionalRoleMultipleUserModal", viewModel);
         }
@@ -135,9 +137,10 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
+                var additionalRole = _roleService.GetRole(roleViewModel.Role);
                 var viewModel = _updateSingleUserViewModelBuilder
                     .WithGroup(group)
-                    .WithAdditionalRole(roleViewModel.Role)
+                    .WithAdditionalRole(additionalRole)
                     .Build();
 
                 result = PartialView("_UpdateAdditionalRoleSingleUserModal", viewModel);
@@ -169,9 +172,10 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
+                var role = _roleService.GetRole(roleViewModel.Role);
                 var viewModel = _updateMultipleUserViewModelBuilder
                     .WithGroup(group)
-                    .WithAdditionalRole(roleViewModel.Role)
+                    .WithAdditionalRole(role)
                     .Build();
 
                 result = PartialView("_UpdateAdditionalRoleMultipleUserModal", viewModel);
