@@ -50,7 +50,13 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// <returns>A <see cref="AdditionalAccountRole"/>, retrieved via its <see cref="AdditionalRole"/>.</returns>
         public AdditionalAccountRole GetRole(AdditionalRole role)
         {
-            return GetAll().SingleOrDefault(additionalRole => additionalRole.Role == role);
+            var accountRole = GetAll().SingleOrDefault(additionalRole => additionalRole.Role == role);
+            if (accountRole == null)
+            {
+                throw new EntityNotFoundException("Additional Role not found.");
+            }
+
+            return accountRole;
         }
 
         /// <summary>
