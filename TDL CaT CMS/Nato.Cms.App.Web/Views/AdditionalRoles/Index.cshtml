@@ -24,6 +24,9 @@
             <th>
                 User(s)
             </th>
+            <th>
+                Abbreviation
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -34,6 +37,9 @@
             </td>
             <td>
                 @Html.DisplayFor(model => model.ChairpersonRole.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.ChairpersonRoleAbbreviation)
             </td>
             <td class="text-right">
                 @Ajax.ModalLink(
@@ -59,6 +65,9 @@
                     }
                 </ul>
             </td>
+            <td>
+                @Html.DisplayFor(model => model.CoChairpersonRoleAbbreviation)
+            </td>
             <td class="text-right">
                 @Ajax.ModalLink(
                             "Update",
@@ -76,14 +85,17 @@
             <td>
                 @Html.DisplayFor(model => model.ViceChairpersonRole.UserName)
             </td>
+            <td>
+                @Html.DisplayFor(model => model.ViceChairpersonRoleAbbreviation)
+            </td>
             <td class="text-right">
                 @Ajax.ModalLink(
-                            "Update",
-                            "Modify Additional Role",
-                            "UpdateAdditionalRoleSingleUserModal",
-                            "AdditionalRoles",
-                            new { groupId = Model.GroupId, additionalRole = AdditionalRole.ViceChairperson },
-                            new { @class = "btn btn-default" })
+                         "Update",
+                         "Modify Additional Role",
+                         "UpdateAdditionalRoleSingleUserModal",
+                         "AdditionalRoles",
+                         new { groupId = Model.GroupId, additionalRole = AdditionalRole.ViceChairperson },
+                         new { @class = "btn btn-default" })
             </td>
         </tr>
         <tr>
@@ -99,6 +111,9 @@
                         </li>
                     }
                 </ul>
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.CoViceChairpersonRoleAbbreviation)
             </td>
             <td class="text-right">
                 @Ajax.ModalLink(
@@ -123,6 +138,9 @@
                         </li>
                     }
                 </ul>
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.SecretaryRoleAbbreviation)
             </td>
             <td class="text-right">
                 @Ajax.ModalLink(
