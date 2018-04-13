@@ -79,7 +79,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
 
-
         /// <summary>
         /// Gets the name of the support staff team.
         /// </summary>
