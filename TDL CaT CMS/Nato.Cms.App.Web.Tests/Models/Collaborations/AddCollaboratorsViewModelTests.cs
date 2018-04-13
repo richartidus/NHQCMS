@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         public void AddCollaboratorsViewModel_GivenCollaboration_SetsCollaborationId()
         {
             const int collaborationId = 5;
-            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 5);
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, collaborationId);
 
             var viewModel = new AddCollaboratorsViewModel(documentCollaboration);
 

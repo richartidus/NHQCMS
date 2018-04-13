@@ -138,14 +138,18 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void IsOriginator_GivenNonOriginatorUser_ReturnsFalse()
         {
+            const int userAId = 1;
+            const int userBId = 2;
+
             // Setup the service.
-            var user = UserModels.GetValidUser(1);
+            var userA = UserModels.GetValidUser(userAId);
+            var userB = UserModels.GetValidUser(userBId);
             var collaboration = new Mock<DocumentCollaboration>();
-            collaboration.Setup(c => c.OriginatorUser).Returns(UserModels.GetValidUser(2));
+            collaboration.Setup(c => c.OriginatorUser).Returns(userB);
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
 
             // Conduct the 'IsOriginator' check.
-            bool isOriginator = collaborationService.IsOriginator(collaboration.Object, user);
+            bool isOriginator = collaborationService.IsOriginator(collaboration.Object, userA);
 
             // Check that the user is not the originator.
             Assert.IsFalse(isOriginator);
@@ -313,7 +317,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         }
 
         /// <summary>
-        /// Ensure that provided with valid parameters, the <see cref="DocumentCollaboration"/> is saved 
+        /// Ensure that provided with valid parameters, the <see cref="DocumentCollaboration"/> is saved
         /// with new <see cref="Collaborator"/> attached.
         /// </summary>
         [TestMethod]
