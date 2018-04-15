@@ -121,7 +121,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             RequireUserCanStartCollaboration(id);
 
-            var viewModel = new StartCollaborationViewModel(id);
+            var viewModel = new StartCollaborationViewModel(id)
+            {
+                EndDate = DateTime.UtcNow.Date
+            };
 
             return PartialView("_StartCollaborationModal", viewModel);
         }
