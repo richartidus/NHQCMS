@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The result of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireCollaborationOriginator(nameof(AddCollaboratorsViewModel.CollaborationId)]
+        [RequireCollaborationOriginator(nameof(AddCollaboratorsViewModel.CollaborationId))]
         public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
         {
             var returnResult = PartialView("_AddCollaboratorsModal", viewModel);
