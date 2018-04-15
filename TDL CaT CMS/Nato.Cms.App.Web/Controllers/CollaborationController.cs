@@ -64,13 +64,28 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>A view for adding a new <see cref="Collaborator"/> to a <see cref="DocumentCollaboration"/>.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        public ActionResult AddCollaboratorsModal(int id)
+        {
+            var collaboration = _collaborationService.Get(id);
+            var viewModel = new AddCollaboratorsViewModel(collaboration);
+
+            return PartialView("_AddCollaboratorsModal", viewModel);
+        }
+
+        /// <summary>
         /// Processes a request to add <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="viewModel">The view model containing details to add <see cref="Collaborator"/> entities.</param>
         /// <returns>The result of the operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireCollaborationOriginator("CollaborationId")]
+        [RequireCollaborationOriginator(nameof(AddCollaboratorsViewModel.CollaborationId)]
         public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
         {
             var returnResult = PartialView("_AddCollaboratorsModal", viewModel);
@@ -79,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 // Convert collaborator view models to domain models.
                 var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
-                var collaboration = _collaborationService.Get(viewModel.CollaborationId);
+                var collaboration = _collaborationService.Get(viewModel.CollaborationId.Value);
 
                 try
                 {
@@ -94,21 +109,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
-        }
-
-        /// <summary>
-        /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
-        /// <returns>A view for adding a new <see cref="Collaborator"/> to a <see cref="DocumentCollaboration"/>.</returns>
-        [HttpGet]
-        [RequireCollaborationOriginator("id")]
-        public ActionResult AddCollaboratorsModal(int id)
-        {
-            var collaboration = _collaborationService.Get(id);
-            var viewModel = new AddCollaboratorsViewModel(collaboration);
-
-            return PartialView("_AddCollaboratorsModal", viewModel);
         }
 
         /// <summary>
