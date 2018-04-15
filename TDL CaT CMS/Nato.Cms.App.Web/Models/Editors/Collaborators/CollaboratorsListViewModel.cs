@@ -13,18 +13,18 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
         /// <summary>
         /// Initializes a new instance of the <see cref="CollaboratorsListViewModel"/> class.
         /// </summary>
-        /// <remarks>Empty constructor for MVC.</remarks>
-        public CollaboratorsListViewModel()
+        /// <param name="documentId">The Id of the <see cref="Document"/>being used.</param>
+        public CollaboratorsListViewModel(int documentId)
         {
+            DocumentId = documentId;
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CollaboratorsListViewModel"/> class.
         /// </summary>
-        /// <param name="documentId">The Id of the <see cref="Document"/>being used.</param>
-        public CollaboratorsListViewModel(int documentId)
+        /// <remarks>Empty constructor for MVC.</remarks>
+        public CollaboratorsListViewModel()
         {
-            DocumentId = documentId;
         }
 
         /// <summary>
