@@ -40,6 +40,6 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// Gets or sets the Id of the <see cref="DocumentCollaboration"/> that the new <see cref="Collaborator"/>s are for.
         /// </summary>
         [Required]
-        public int CollaborationId { get; set; }
+        public int? CollaborationId { get; set; }
     }
 }
