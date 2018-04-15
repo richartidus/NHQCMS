@@ -98,11 +98,11 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Set a list of new <see cref="Collaborator"/> entities for the <see cref="DocumentCollaboration"/>.
         /// </summary>
-        /// <param name="collaborators">The <see cref="Collaborator"/> entities added to the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="newCollaborators">The <see cref="Collaborator"/> entities added to the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>This object.</returns>
-        public ICollaborationMailSender SetNewCollaborators(IEnumerable<Collaborator> collaborators)
+        public ICollaborationMailSender SetNewCollaborators(IEnumerable<Collaborator> newCollaborators)
         {
-            _newCollaborators = collaborators;
+            _newCollaborators = newCollaborators;
             return this;
         }
 
@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Services
             // Remove the current user, as they are the one sending the message.
             users.Remove(currentUser);
 
-            // Form the mesage to send.
+            // Form the message to send.
             var notificationMessage = string.Format(
                 NewCollaborationMessageBody,
                 $"{message.Author.FirstName} {message.Author.LastName}",
@@ -262,7 +262,7 @@ namespace Nato.Cms.Domain.Services
                 throw new BuilderException("You must set a document collaboration.", nameof(_documentCollaboration));
             }
 
-            // Check the document collaboration has some collaboartors!
+            // Check the document collaboration has some collaborators!
             if (_documentCollaboration.Collaborators.Any() == false)
             {
                 throw new ArgumentException("Collaborators cannot be empty.");
@@ -323,7 +323,7 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Retrieve the email body message for when <see cref="Collaborator"/> entites are added to a <see cref="DocumentCollaboration"/>.
+        /// Retrieve the email body message for when <see cref="Collaborator"/> entities are added to a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <returns>The email.</returns>
         private string NewCollaborators()
@@ -331,7 +331,7 @@ namespace Nato.Cms.Domain.Services
             var stringBuilder = new StringBuilder();
 
             // Main body content.
-            stringBuilder.AppendLine($"New collaborators have been added to the collaboration on document {_documentCollaboration.Revision.Document.DocumentName} :");
+            stringBuilder.AppendLine($"New collaborators have been added to the collaboration on document {_documentCollaboration.Revision.Document.DocumentName}:");
             stringBuilder.AppendLine();
             stringBuilder.AppendLine();
 
