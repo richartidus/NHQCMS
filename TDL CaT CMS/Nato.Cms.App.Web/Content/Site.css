@@ -572,5 +572,6 @@ input[type=file] {
 }
 
 #addCollaborator-modalBody {
-    min-height:225px;
+    /* Increases the minimum modal body size within the Add Collaborators modal.*/
+    min-height: 225px;
 }
