@@ -192,7 +192,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual(ex.ParamName, "collaboration");
+                Assert.AreEqual("collaboration", ex.ParamName);
             }
         }
 
@@ -213,7 +213,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual(ex.ParamName, "collaborators");
+                Assert.AreEqual("collaborators", ex.ParamName);
             }
         }
 
@@ -233,7 +233,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual(exception.ParamName, "collaboration");
+                Assert.AreEqual("collaboration", exception.ParamName);
             }
         }
 
@@ -254,7 +254,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual(ex.ParamName, "user");
+                Assert.AreEqual("user", ex.ParamName);
             }
         }
 
@@ -309,6 +309,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             try
             {
                 collaborationService.AddCollaborators(collaborators, documentCollaboration);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
             {
