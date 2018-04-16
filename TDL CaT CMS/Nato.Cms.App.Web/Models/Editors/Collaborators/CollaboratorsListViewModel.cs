@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
         /// <summary>
         /// Initializes a new instance of the <see cref="CollaboratorsListViewModel"/> class.
         /// </summary>
-        /// <param name="documentId">The Id of the <see cref="Document"/>being used.</param>
+        /// <param name="documentId">The Id of the <see cref="Document"/> being used.</param>
         public CollaboratorsListViewModel(int documentId)
         {
             DocumentId = documentId;
@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
         /// <summary>
         /// Gets or sets the items to show in the list.
         /// </summary>
-        public IEnumerable<CollaboratorListViewModelItem> CollaboratorViewModels{ get; set; }
+        public IEnumerable<CollaboratorListViewModelItem> CollaboratorViewModels { get; set; }
             = new List<CollaboratorListViewModelItem>();
 
         /// <summary>
